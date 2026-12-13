@@ -22,7 +22,7 @@ import com.duskvorn.social.mobile.network.UpdateWalletResponse
 import com.duskvorn.social.mobile.network.UsernameStatusResponse
 import com.duskvorn.social.mobile.network.UsernameUpdateRequest
 import com.duskvorn.social.mobile.network.UsernameUpdateResponse
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -96,7 +96,7 @@ class SettingsRepository {
      * fallback for when a failed response's `error` field is itself
      * falsy, but this route (src/app/api/user/route.ts) always returns
      * a real one on every failure path it has (400 "Invalid Solana
-     * wallet address", 401 "Unauthorized"), so zrpErrorMessage()
+     * wallet address", 401 "Unauthorized"), so duskvornErrorMessage()
      * already surfaces the real reason and this repository's own
      * generic fallback below only ever covers an actual network
      * failure, matching every other method in this class.
@@ -170,20 +170,20 @@ class SettingsRepository {
      * flow to lean on here. Filename is built client-side from the
      * already-known session username rather than parsed off the
      * response's Content-Disposition header, matching the real route's
-     * own "zrp-data-export-<username>.json" pattern exactly.
+     * own "duskvorn-data-export-<username>.json" pattern exactly.
      */
     suspend fun exportData(cacheDir: File, username: String): Result<File> {
         return try {
             val body = ApiClient.settingsApi.exportData()
             val file = withContext(Dispatchers.IO) {
                 val exportsDir = File(cacheDir, "exports").apply { mkdirs() }
-                val target = File(exportsDir, "zrp-data-export-$username.json")
+                val target = File(exportsDir, "duskvorn-data-export-$username.json")
                 body.byteStream().use { input -> target.outputStream().use { output -> input.copyTo(output) } }
                 target
             }
             Result.success(file)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't export your data. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't export your data. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -193,7 +193,7 @@ class SettingsRepository {
         return try {
             Result.success(block())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: genericError))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: genericError))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
