@@ -60,7 +60,7 @@ import com.duskvorn.social.mobile.ui.support.supportPriorityLabel
 import com.duskvorn.social.mobile.ui.support.supportStatusColor
 import com.duskvorn.social.mobile.ui.support.supportStatusLabel
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // The exact enum values the PUT route validates against.
@@ -171,7 +171,7 @@ fun AdminSupportTicketDetailScreen(ticketId: String, isAdmin: Boolean, onBack: (
             text = { Text(stringResource(R.string.admin_ticket_update_confirm)) },
             confirmButton = {
                 TextButton(onClick = { showUpdateConfirm = false; viewModel.submitUpdate() }) {
-                    Text(stringResource(R.string.admin_ticket_update), color = ZrpRed)
+                    Text(stringResource(R.string.admin_ticket_update), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -411,11 +411,11 @@ private fun FieldDropdown(
                 text = if (value.isEmpty()) "-" else optionLabel(value),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .padding(top = 4.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .clickable { menuOpen = true }
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             )
@@ -504,7 +504,7 @@ private fun ResolveDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(resolution) }) {
-                Text(stringResource(R.string.admin_ticket_resolve), color = ZrpRed)
+                Text(stringResource(R.string.admin_ticket_resolve), color = DuskVornRed)
             }
         },
         dismissButton = {
@@ -522,7 +522,7 @@ private fun UserLine(username: String, dateTime: String, isAdmin: Boolean) {
             Text(
                 text = stringResource(R.string.admin_ticket_admin_badge),
                 style = MaterialTheme.typography.labelSmall,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(start = 4.dp),
             )
         }
@@ -537,11 +537,11 @@ private fun UserLine(username: String, dateTime: String, isAdmin: Boolean) {
 
 @Composable
 private fun InitialAvatar(username: String) {
-    Surface(shape = CircleShape, color = ZrpRed.copy(alpha = 0.2f)) {
+    Surface(shape = CircleShape, color = DuskVornRed.copy(alpha = 0.2f)) {
         Box(modifier = Modifier.size(32.dp), contentAlignment = Alignment.Center) {
             Text(
                 text = username.take(1).uppercase(),
-                color = ZrpRed,
+                color = DuskVornRed,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.labelMedium,
             )
