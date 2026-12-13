@@ -193,7 +193,7 @@ input[type="tel"],
 
 /* ─── Keyboard focus ────────────────────────────────────────────────
    Interactive elements had no consistent focus indicator: form controls
-   set focus:ring-2 focus:ring-zrp-red individually, but links, buttons
+   set focus:ring-2 focus:ring-primary individually, but links, buttons
    and custom controls fell back to whatever the browser drew - which
    Tailwind's preflight removes. Keyboard-only users could tab through
    the header, the nav and every auth screen with nothing visible.
