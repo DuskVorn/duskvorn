@@ -1,7 +1,7 @@
 package com.duskvorn.social.mobile.ui.live
 
 /**
- * Pure, Android-free logic behind ZRP Live's chat/gift/reaction state -
+ * Pure, Android-free logic behind DuskVorn Live's chat/gift/reaction state -
  * pulled out of LiveInteractionsController so it has real JUnit coverage
  * (src/test/.../ui/live/LiveInteractionsLogicTest.kt) without a fake
  * repository or coroutine test seam, the same split
