@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.ui.call.CallViewModel
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
  * Which thread this two-pane Messages tab currently has open in its
@@ -107,7 +107,7 @@ fun MessagesHomeScreen(
                     onOpenHashtag = onOpenHashtag,
                 )
                 null -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.ChatBubbleOutline,
                         title = stringResource(R.string.messages_select_conversation),
                     )
