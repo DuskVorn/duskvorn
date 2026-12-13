@@ -2,7 +2,7 @@ import Foundation
 
 /// The single HTTP entry point for the whole app.
 ///
-/// Talks to the same REST API the ZRP website itself calls
+/// Talks to the same REST API the DuskVorn website itself calls
 /// (`src/app/api/**`) - there is no mobile backend, no gateway, and no
 /// parallel contract. Authenticated requests replay the mobile session
 /// token as the exact cookie NextAuth's browser session uses, which is
@@ -21,11 +21,11 @@ final class ApiClient: @unchecked Sendable {
     /// Posted when the server rejects the stored session with a 401. The
     /// session has already been cleared by the time this fires; the app's
     /// root view listens and returns the user to sign-in.
-    static let sessionExpiredNotification = Notification.Name("one.zrp.social.sessionExpired")
+    static let sessionExpiredNotification = Notification.Name("com.duskvorn.social.sessionExpired")
 
-    /// Production ZRP. The app ships pointing at the live API - the same
+    /// Production DuskVorn. The app ships pointing at the live API - the same
     /// one the website and the Android app use.
-    private let baseURL = URL(string: "https://zrp.one/api/")!
+    private let baseURL = URL(string: "https://www.duskvorn.com/api/")!
 
     private let session: URLSession
     private let sessionStore: SessionStore
@@ -158,7 +158,7 @@ final class ApiClient: @unchecked Sendable {
 
     private func makeRequest(_ endpoint: Endpoint) throws -> URLRequest {
         // `relativeTo:` against a base ending in "/api/" - so a path of
-        // "posts/explore" resolves to https://zrp.one/api/posts/explore.
+        // "posts/explore" resolves to https://www.duskvorn.com/api/posts/explore.
         // A path must therefore never start with "/", which would reset
         // it to the domain root.
         // A path that will not parse must fail loudly. Falling back to
@@ -258,7 +258,7 @@ final class ApiClient: @unchecked Sendable {
 
     // MARK: - Dates
 
-    /// ZRP serialises timestamps with `JSON.stringify(Date)`, i.e.
+    /// DuskVorn serialises timestamps with `JSON.stringify(Date)`, i.e.
     /// `2025-01-02T03:04:05.123Z`. A few routes hand back values without
     /// fractional seconds, so both are accepted rather than failing a
     /// whole feed page on one timestamp.
