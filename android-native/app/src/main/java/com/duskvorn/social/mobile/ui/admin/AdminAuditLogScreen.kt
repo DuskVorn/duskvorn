@@ -47,7 +47,7 @@ import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminAuditEntry
 import com.duskvorn.social.mobile.ui.support.formatTicketDateTime
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -205,7 +205,7 @@ private fun AuditFilters(
         )
         Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             TextButton(onClick = onApply) {
-                Text(stringResource(R.string.admin_audit_apply_filters), color = ZrpRed)
+                Text(stringResource(R.string.admin_audit_apply_filters), color = DuskVornRed)
             }
             TextButton(onClick = onClear) { Text(stringResource(R.string.admin_audit_clear_filters)) }
         }
