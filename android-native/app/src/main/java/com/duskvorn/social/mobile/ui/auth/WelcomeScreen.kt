@@ -46,9 +46,9 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpDeepBlack
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornDeepBlack
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -98,7 +98,7 @@ fun WelcomeScreen(
             .fillMaxSize()
             .background(
                 Brush.radialGradient(
-                    colors = listOf(ZrpRed.copy(alpha = 0.22f), ZrpDeepBlack),
+                    colors = listOf(DuskVornRed.copy(alpha = 0.22f), DuskVornDeepBlack),
                     center = Offset(0.5f, 0.15f),
                     radius = 1400f,
                 ),
@@ -120,7 +120,7 @@ fun WelcomeScreen(
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.displaySmall,
-                color = ZrpWhite,
+                color = DuskVornWhite,
                 fontWeight = FontWeight.Black,
                 modifier = Modifier.padding(top = Spacing.md),
             )
@@ -128,14 +128,14 @@ fun WelcomeScreen(
             Text(
                 text = stringResource(R.string.auth_tagline_line1),
                 style = MaterialTheme.typography.titleMedium,
-                color = ZrpWhite.copy(alpha = 0.85f),
+                color = DuskVornWhite.copy(alpha = 0.85f),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = Spacing.lg),
             )
             Text(
                 text = stringResource(R.string.auth_tagline_line2),
                 style = MaterialTheme.typography.bodyLarge,
-                color = ZrpWhite.copy(alpha = 0.65f),
+                color = DuskVornWhite.copy(alpha = 0.65f),
                 textAlign = TextAlign.Center,
             )
 
@@ -143,7 +143,7 @@ fun WelcomeScreen(
 
             Button(
                 onClick = onCreateAccount,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(TouchTarget.comfortable),
@@ -157,7 +157,7 @@ fun WelcomeScreen(
 
             OutlinedButton(
                 onClick = onSignIn,
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = ZrpWhite),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = DuskVornWhite),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = Spacing.md)
@@ -173,7 +173,7 @@ fun WelcomeScreen(
             Text(
                 text = stringResource(R.string.auth_or),
                 style = MaterialTheme.typography.bodySmall,
-                color = ZrpWhite.copy(alpha = 0.5f),
+                color = DuskVornWhite.copy(alpha = 0.5f),
                 modifier = Modifier.padding(top = Spacing.lg, bottom = Spacing.md),
             )
 
@@ -187,7 +187,7 @@ fun WelcomeScreen(
                     if (googleSubmitting) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(IconSize.md),
-                            color = ZrpWhite,
+                            color = DuskVornWhite,
                             strokeWidth = 2.dp,
                         )
                     } else {
@@ -206,7 +206,7 @@ fun WelcomeScreen(
                     Icon(
                         imageVector = Icons.Filled.MailOutline,
                         contentDescription = null,
-                        tint = ZrpWhite,
+                        tint = DuskVornWhite,
                         modifier = Modifier.size(IconSize.md),
                     )
                 }
@@ -242,25 +242,25 @@ fun WelcomeScreen(
             Spacer(Modifier.height(Spacing.xxl))
 
             Row {
-                TextButton(onClick = { uriHandler.openUri("https://zrp.one/privacy") }) {
+                TextButton(onClick = { uriHandler.openUri("https://duskvorn.one/privacy") }) {
                     Text(
                         text = stringResource(R.string.auth_footer_privacy),
                         style = MaterialTheme.typography.bodySmall,
-                        color = ZrpWhite.copy(alpha = 0.5f),
+                        color = DuskVornWhite.copy(alpha = 0.5f),
                     )
                 }
-                TextButton(onClick = { uriHandler.openUri("https://zrp.one/terms") }) {
+                TextButton(onClick = { uriHandler.openUri("https://duskvorn.one/terms") }) {
                     Text(
                         text = stringResource(R.string.auth_footer_terms),
                         style = MaterialTheme.typography.bodySmall,
-                        color = ZrpWhite.copy(alpha = 0.5f),
+                        color = DuskVornWhite.copy(alpha = 0.5f),
                     )
                 }
-                TextButton(onClick = { uriHandler.openUri("https://zrp.one/help") }) {
+                TextButton(onClick = { uriHandler.openUri("https://duskvorn.one/help") }) {
                     Text(
                         text = stringResource(R.string.nav_help_center),
                         style = MaterialTheme.typography.bodySmall,
-                        color = ZrpWhite.copy(alpha = 0.5f),
+                        color = DuskVornWhite.copy(alpha = 0.5f),
                     )
                 }
             }
@@ -277,7 +277,7 @@ private fun WelcomeMethodIcon(
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = ZrpWhite.copy(alpha = 0.08f),
+        color = DuskVornWhite.copy(alpha = 0.08f),
         modifier = Modifier
             .size(TouchTarget.comfortable)
             .semantics { this.contentDescription = contentDescription },
