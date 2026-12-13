@@ -48,6 +48,9 @@ jobs:
   build:
     name: Build release AAB
     runs-on: ubuntu-latest
+    env:
+      # Keep TypeScript and Next.js builds below the hosted runner's memory ceiling.
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout
         uses: actions/checkout@v4
