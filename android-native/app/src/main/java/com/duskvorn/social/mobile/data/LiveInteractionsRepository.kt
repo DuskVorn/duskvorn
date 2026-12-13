@@ -162,7 +162,7 @@ class LiveInteractionsRepository {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            Result.failure(LiveApiException(LiveApiException.CODE_NETWORK, 0, ZrpErrors.NETWORK, null))
+            Result.failure(LiveApiException(LiveApiException.CODE_NETWORK, 0, DuskVornErrors.NETWORK, null))
         }
     }
 }
