@@ -20,7 +20,7 @@ system built for this mission.
 | `signupSource` | **No, immutable** | Computed once at registration from `ref`/`utm_source`/`utm_campaign` | Honest acquisition bucket: `DIRECT`, `REFERRAL`, `CAMPAIGN`, or `UNKNOWN` (pre-migration rows only - see below). |
 | `signupCampaign` | **No, immutable** | Raw `utm_campaign`/`utm_source`/ambassador invitation code | Drill-down detail behind `signupSource`. |
 | `signupPlatform` | **No, immutable** | `X-DuskVorn-Platform` request header (legacy clients may still send `X-Zrp-Platform`) (`web`/`android`/`ios`), defaults to `web` when absent | Which client the account was created from. |
-| `languageCode` | Yes, current preference | `zrp-lang` cookie at signup, then profile updates | Current language preference, for analytics and (future) language-aware ranking. |
+| `languageCode` | Yes, current preference | `duskvorn-lang` cookie at signup (legacy `zrp-lang` fallback), then profile updates | Current language preference, for analytics and (future) language-aware ranking. |
 | `headline`, `company`, `position`, `skills` | Yes, user-edited | Profile form | Professional-profile fields (see Section 6). `category` (pre-existing) remains the industry taxonomy; these are not a duplicate of it. |
 
 **No raw IP address is ever stored.** `resolveCountryFromIp()` performs a
