@@ -28,7 +28,7 @@ import com.duskvorn.social.mobile.network.SocketMessageDeletedPayload
 import com.duskvorn.social.mobile.network.SocketMessageEditedPayload
 import com.duskvorn.social.mobile.network.SocketReactionUpdatedPayload
 import com.duskvorn.social.mobile.network.SocketUserStatusPayload
-import com.duskvorn.social.mobile.network.ZrpSocket
+import com.duskvorn.social.mobile.network.DuskVornSocket
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -113,7 +113,7 @@ class GroupConversationViewModel(
 
     private fun connectSocket() {
         val tokenStore = ApiClient.getTokenStore()
-        val liveSocket = ZrpSocket.connect(tokenStore)
+        val liveSocket = DuskVornSocket.connect(tokenStore)
         socket = liveSocket
 
         liveSocket.on(Socket.EVENT_CONNECT, Emitter.Listener {
