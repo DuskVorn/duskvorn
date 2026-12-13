@@ -64,7 +64,7 @@ import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 private val QUICK_QUANTITIES = listOf(1, 5, 10, 50)
 
@@ -200,7 +200,7 @@ fun LiveGiftPanel(
             Button(
                 onClick = { if (selected != null) onSend(selected.key, quantity) },
                 enabled = selected != null && affordable && !state.sending,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed, contentColor = Color.White),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed, contentColor = Color.White),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = Spacing.md, bottom = Spacing.lg)
@@ -260,7 +260,7 @@ private fun GiftCell(gift: LiveGift, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .clip(RoundedCornerShape(Radius.sm))
             .border(
-                BorderStroke(if (selected) 2.dp else 1.dp, if (selected) ZrpRed else MaterialTheme.colorScheme.outlineVariant),
+                BorderStroke(if (selected) 2.dp else 1.dp, if (selected) DuskVornRed else MaterialTheme.colorScheme.outlineVariant),
                 RoundedCornerShape(Radius.sm),
             )
             .clickable(role = Role.Button, onClickLabel = name, onClick = onClick)
