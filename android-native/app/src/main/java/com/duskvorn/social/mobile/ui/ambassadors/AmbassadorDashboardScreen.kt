@@ -44,7 +44,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AmbassadorsRepository
 import com.duskvorn.social.mobile.network.AmbassadorProfile
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
 
@@ -90,7 +90,7 @@ fun AmbassadorDashboardScreen(onBack: () -> Unit, onApply: () -> Unit) {
                 }
             }
             state.error -> {
-                ZrpEmptyState(
+                DuskVornEmptyState(
                     icon = Icons.Filled.Refresh,
                     title = stringResource(R.string.ambassadors_dashboard_err_load),
                     primaryAction = EmptyStateAction(
@@ -100,7 +100,7 @@ fun AmbassadorDashboardScreen(onBack: () -> Unit, onApply: () -> Unit) {
                 )
             }
             state.profile == null -> {
-                ZrpEmptyState(
+                DuskVornEmptyState(
                     icon = Icons.Filled.Public,
                     title = stringResource(R.string.ambassadors_dashboard_not_applied_title),
                     body = stringResource(R.string.ambassadors_dashboard_not_applied_body),
