@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where a DuskVorn or legacy zrp.one link leads inside the app.
+/// Where a DuskVorn link leads inside the app.
 ///
 /// A tab and, when the link names something deeper than that tab's root,
 /// a route to push into it.
@@ -23,7 +23,7 @@ struct DeepLinkTarget: Equatable {
 /// registers as App Links, so a link shared from any DuskVorn client opens the
 /// same place on both.
 ///
-/// Legacy zrp.one links remain accepted during the domain transition.\n/// Anything this app has no screen for returns `nil`, and the caller
+/// Only DuskVorn hosts are accepted.\n/// Anything this app has no screen for returns `nil`, and the caller
 /// falls back to opening the page on the web. That is deliberate: a link
 /// to a module iOS has not built yet should show the real page in a
 /// browser, not be swallowed by the app.
@@ -33,7 +33,7 @@ enum DeepLink {
     /// optional `www.`, because links are shared as typed.
     static func isDuskVornHost(_ url: URL) -> Bool {
         guard let host = url.host()?.lowercased() else { return false }
-        return host == "duskvorn.com" || host == "www.duskvorn.com"\n            || host == "zrp.one" || host == "www.zrp.one"
+        return host == "duskvorn.com" || host == "www.duskvorn.com"\n
     }
 
     /// The target a URL names, or `nil` if the app has no screen for it.
