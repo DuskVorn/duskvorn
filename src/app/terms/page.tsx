@@ -23,9 +23,8 @@ export default function TermsPage() {
     { id: "liability", number: "12", title: t("terms.nav.liability") },
     { id: "charity", number: "13", title: t("terms.nav.charity") },
     { id: "payments-wallets", number: "14", title: t("terms.nav.paymentsWallets") },
-    { id: "launchpad", number: "15", title: t("terms.nav.launchpad") },
-    { id: "changes", number: "16", title: t("terms.nav.changes") },
-    { id: "contact", number: "17", title: t("terms.nav.contact") },
+    { id: "changes", number: "15", title: t("terms.nav.changes") },
+    { id: "contact", number: "16", title: t("terms.nav.contact") },
   ];
 
   const lastUpdated = new Date().toLocaleDateString(getDateLocale(language), {
@@ -626,44 +625,6 @@ export default function TermsPage() {
 
                 {/* 15 */}
                 <section
-                  id="launchpad"
-                  className="legal-section"
-                >
-                  <SectionHeader
-                    number="15"
-                    title={t("terms.h.launchpad")}
-                  />
-
-                  <Text>
-                    {t("terms.launchpad.p1")}
-                  </Text>
-
-                  <Text>
-                    {t("terms.launchpad.p2")}
-                  </Text>
-
-                  <Callout variant="red">
-                    <strong>{t("terms.launchpad.calloutBold")}</strong>{" "}
-                    {t("terms.launchpad.calloutText")}
-                  </Callout>
-
-                  <BulletList
-                    items={[
-                      <>{t("terms.launchpad.item1")}</>,
-                      <>{t("terms.launchpad.item2")}</>,
-                      <>{t("terms.launchpad.item3")}</>,
-                      <>{t("terms.launchpad.item4")}</>,
-                      <>{t("terms.launchpad.item5")}</>,
-                    ]}
-                  />
-
-                  <Text>
-                    {t("terms.launchpad.availabilityText")}
-                  </Text>
-                </section>
-
-                {/* 16 */}
-                <section
                   id="changes"
                   className="legal-section"
                 >
@@ -693,7 +654,7 @@ export default function TermsPage() {
                   </Text>
                 </section>
 
-                {/* 17 */}
+                {/* 16 */}
                 <section
                   id="contact"
                   className="legal-section"
