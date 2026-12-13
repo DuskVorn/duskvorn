@@ -148,7 +148,7 @@ fun DuskVornEmptyState(
 /** Temporary source-compatibility bridge for screens not yet migrated. */
 @Deprecated("Use DuskVornEmptyState")
 @Composable
-fun ZrpEmptyState(
+fun DuskVornEmptyState(
     icon: ImageVector,
     title: String,
     body: String? = null,
