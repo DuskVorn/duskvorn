@@ -1,24 +1,24 @@
-# ZRP Social
+# DuskVorn
 
-> ZRP Social is a Swiss-European social media platform, built around free speech, privacy, and security. 35% of platform profits go to charities supporting orphans, schools, hospitals, and climate relief.
+> DuskVorn is a Swiss-European social media platform, built around free speech, privacy, and security. 35% of platform profits go to charities supporting orphans, schools, hospitals, and climate relief.
 
 ## Docs
 
-- [About](https://zrp.one/about): Mission and background of ZRP Social
-- [FAQ](https://zrp.one/faq): Frequently asked questions about accounts, posting, messaging, privacy, and plans
-- [Help Center](https://zrp.one/help): Guides for using ZRP Social
-- [Pricing](https://zrp.one/pricing): Free, Pro, and Business plan details
-- [Privacy Policy](https://zrp.one/privacy): How ZRP Social collects, uses, and protects data
-- [Terms of Service](https://zrp.one/terms): Terms governing use of the platform
+- [About](https://www.duskvorn.com/about): Mission and background of DuskVorn
+- [FAQ](https://www.duskvorn.com/faq): Frequently asked questions about accounts, posting, messaging, privacy, and plans
+- [Help Center](https://www.duskvorn.com/help): Guides for using DuskVorn
+- [Pricing](https://www.duskvorn.com/pricing): Free, Pro, and Business plan details
+- [Privacy Policy](https://www.duskvorn.com/privacy): How DuskVorn collects, uses, and protects data
+- [Terms of Service](https://www.duskvorn.com/terms): Terms governing use of the platform
 
 ## News
 
-- [ZRP News](https://zrp.one/news): Latest stories from Switzerland, Europe, and around the world
+- [DuskVorn News](https://www.duskvorn.com/news): Latest stories from Switzerland, Europe, and around the world
 
 ## Company
 
-- [Careers](https://zrp.one/careers): Open roles at ZRP Social
-- [Charity Commitment](https://zrp.one/charity): 35% of platform profits go to charity
-- [Investors](https://zrp.one/investors): Investment information
-- [Press Kit](https://zrp.one/press): Media resources and brand assets
-- [Contact](https://zrp.one/contact): Get in touch with the ZRP Social team
+- [Careers](https://www.duskvorn.com/careers): Open roles at DuskVorn
+- [Charity Commitment](https://www.duskvorn.com/charity): 35% of platform profits go to charity
+- [Investors](https://www.duskvorn.com/investors): Investment information
+- [Press Kit](https://www.duskvorn.com/press): Media resources and brand assets
+- [Contact](https://www.duskvorn.com/contact): Get in touch with the DuskVorn team
