@@ -13,13 +13,14 @@ const hasRealDatabaseUrl =
 
 function registerReq(
   body: Record<string, unknown>,
-  opts: { ip?: string; platform?: string; langCookie?: string } = {}
+  opts: { ip?: string; platform?: string; legacyPlatform?: string; langCookie?: string } = {}
 ) {
   const headers: Record<string, string> = { "content-type": "application/json" };
   if (opts.ip) headers["x-forwarded-for"] = opts.ip;
-  if (opts.platform) headers["x-zrp-platform"] = opts.platform;
-  if (opts.langCookie) headers["cookie"] = `zrp-lang=${opts.langCookie}`;
-  return new NextRequest("https://zrp.one/api/auth/register", {
+  if (opts.platform) headers["x-duskvorn-platform"] = opts.platform;
+  if (opts.legacyPlatform) headers["x-zrp-platform"] = opts.legacyPlatform;
+  if (opts.langCookie) headers["cookie"] = `duskvorn-lang=${opts.langCookie}`;
+  return new NextRequest("https://www.duskvorn.com/api/auth/register", {
     method: "POST",
     headers,
     body: JSON.stringify(body),
@@ -46,7 +47,7 @@ describe.skipIf(!hasRealDatabaseUrl)("POST /api/auth/register - signup attributi
   async function registerAndFetch(
     label: string,
     body: Record<string, unknown>,
-    opts: { ip: string; platform?: string; langCookie?: string }
+    opts: { ip: string; platform?: string; legacyPlatform?: string; langCookie?: string }
   ) {
     const email = `register-attr-${label}-${runId}@example.com`;
     emails.push(email);
@@ -128,11 +129,14 @@ describe.skipIf(!hasRealDatabaseUrl)("POST /api/auth/register - signup attributi
     expect(user.signupCampaign).toBe("spring-launch");
   });
 
-  it("records signupPlatform from X-Zrp-Platform, defaulting to web when the header is absent", async () => {
+  it("records signupPlatform from X-DuskVorn-Platform and keeps the legacy X-Zrp-Platform fallback", async () => {
     const androidUser = await registerAndFetch("android", {}, { ip: "203.0.113.50", platform: "android" });
     expect(androidUser.signupPlatform).toBe("android");
 
-    const webUser = await registerAndFetch("webdefault", {}, { ip: "203.0.113.51" });
+    const legacyAndroidUser = await registerAndFetch("androidlegacy", {}, { ip: "203.0.113.52", legacyPlatform: "android" });
+    expect(legacyAndroidUser.signupPlatform).toBe("android");
+
+    const webUser = await registerAndFetch("webdefault", {}, { ip: "203.0.113.53" });
     expect(webUser.signupPlatform).toBe("web");
   });
 
@@ -149,7 +153,7 @@ describe.skipIf(!hasRealDatabaseUrl)("POST /api/auth/register - signup attributi
 
 /*
  * ZRP platform policy: minimum age 16. Required outright only for
- * `X-Zrp-Platform: ios` (the one client built to collect it -
+ * `X-DuskVorn-Platform: ios (legacy X-Zrp-Platform remains accepted)` (the one client built to collect it -
  * RegisterView.swift) - see the module-level comment above MINIMUM_AGE
  * in ../route.ts for why Android/web cannot be made to require it
  * overnight without breaking every existing registration they send.
