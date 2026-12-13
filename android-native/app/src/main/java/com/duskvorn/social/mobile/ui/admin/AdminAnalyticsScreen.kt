@@ -52,7 +52,7 @@ import com.duskvorn.social.mobile.network.AdminAnalyticsCountBucket
 import com.duskvorn.social.mobile.network.AdminAnalyticsDaily
 import com.duskvorn.social.mobile.network.AdminAnalyticsTopPost
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val dailyDateFormat = ThreadLocal.withInitial {
@@ -291,7 +291,7 @@ private fun AnalyticsStatCard(label: String, value: String) {
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .padding(Spacing.md),
     ) {
-        Text(text = value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = ZrpRed)
+        Text(text = value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = DuskVornRed)
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
@@ -340,7 +340,7 @@ private fun DailyActivityChart(daily: List<AdminAnalyticsDaily>) {
             daily.forEachIndexed { index, day ->
                 val barHeight = (day.posts / maxValue) * size.height
                 drawRect(
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     topLeft = Offset(x = index * slot + (slot - barWidth) / 2f, y = size.height - barHeight),
                     size = Size(width = barWidth, height = barHeight),
                 )
@@ -417,7 +417,7 @@ private fun TopPostRow(rank: Int, post: AdminAnalyticsTopPost) {
             text = post.engagement.toString(),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            color = ZrpRed,
+            color = DuskVornRed,
         )
     }
 }
@@ -477,7 +477,7 @@ private fun BucketBarList(buckets: List<AdminAnalyticsCountBucket>, labelFor: @C
                             .fillMaxHeight()
                             .fillMaxWidth(fraction = (bucket.count.toFloat() / maxCount).coerceAtLeast(0.04f))
                             .clip(RoundedCornerShape(50))
-                            .background(ZrpRed),
+                            .background(DuskVornRed),
                     )
                 }
                 Text(
