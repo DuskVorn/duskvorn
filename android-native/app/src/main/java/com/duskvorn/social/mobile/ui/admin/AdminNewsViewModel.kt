@@ -145,7 +145,7 @@ data class AdminNewsUiState(
 }
 
 /**
- * Ported from src/app/admin/news/page.tsx - the ZRP News editorial desk.
+ * Ported from src/app/admin/news/page.tsx - the DuskVorn News editorial desk.
  *
  * Two distinct jobs live on the one page, exactly as they do on the
  * website: full CRUD over NewsArticle (create/edit/delete any article,
