@@ -2,8 +2,8 @@ package com.duskvorn.social.mobile.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Mirrors the zrp.* palette in tailwind.config.js exactly - this is the
-// single native source of truth for ZRP brand color, kept in sync by
+// Mirrors the DuskVorn palette in tailwind.config.js exactly - this is the
+// single native source of truth for DuskVorn brand color, kept in sync by
 // hand with the web app's values rather than generated, since there is
 // no shared design-token pipeline between the two frontends yet.
 val ZrpRed = Color(0xFFFF2D2D)
@@ -17,7 +17,7 @@ val ZrpBlueDark = Color(0xFF1D4ED8)
 
 // Tailwind's green-500 - matches the website's repost/success accent
 // (see PostCard.tsx's reposted state: text-green-500) exactly, since
-// that's the one UI meaning ZRP's palette doesn't already cover.
+// that's the one UI meaning the DuskVorn palette doesn't already cover.
 val ZrpGreen = Color(0xFF22C55E)
 
 // A short ramp of near-black grays, each a little lighter than the
