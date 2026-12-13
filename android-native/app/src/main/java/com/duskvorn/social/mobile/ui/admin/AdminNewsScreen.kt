@@ -89,11 +89,11 @@ import com.duskvorn.social.mobile.ui.journalist.journalistArticleStatusColor
 import com.duskvorn.social.mobile.ui.journalist.journalistArticleStatusLabel
 import com.duskvorn.social.mobile.ui.news.newsCategoryLabel
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * The native ZRP News editorial desk - ported from
+ * The native DuskVorn News editorial desk - ported from
  * src/app/admin/news/page.tsx. See AdminNewsViewModel's own KDoc for
  * what the two halves of this screen are and why it is staff-wide
  * rather than ADMIN-only.
@@ -162,7 +162,7 @@ fun AdminNewsScreen(onBack: () -> Unit, onViewArticle: (String) -> Unit) {
             text = { Text(stringResource(R.string.admin_news_confirm_delete, pendingDelete.title)) },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmDelete() }) {
-                    Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                    Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -191,7 +191,7 @@ fun AdminNewsScreen(onBack: () -> Unit, onViewArticle: (String) -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmReject(note) }) {
-                    Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                    Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -261,7 +261,7 @@ private fun AdminNewsListBody(
                 Icon(
                     Icons.Filled.Add,
                     contentDescription = stringResource(R.string.admin_news_new_article),
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                 )
             }
         }
@@ -404,7 +404,7 @@ private fun NewsStatsRow(state: AdminNewsUiState) {
                     text = value.toString(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
                 Text(
                     text = label,
@@ -435,13 +435,13 @@ private fun AdminNewsRow(
     ) {
         Row {
             // The website's own thumbnail: the cover if there is one,
-            // otherwise a red ZRP block.
+            // otherwise a red DuskVorn block.
             Box(
                 modifier = Modifier
                     .width(80.dp)
                     .height(56.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(if (article.coverImage.isNullOrBlank()) ZrpRed else MaterialTheme.colorScheme.surfaceContainerHigh),
+                    .background(if (article.coverImage.isNullOrBlank()) DuskVornRed else MaterialTheme.colorScheme.surfaceContainerHigh),
                 contentAlignment = Alignment.Center,
             ) {
                 if (!article.coverImage.isNullOrBlank()) {
@@ -453,7 +453,7 @@ private fun AdminNewsRow(
                     )
                 } else {
                     Text(
-                        text = "ZRP",
+                        text = "DuskVorn",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Black,
                         color = Color.White,
@@ -467,7 +467,7 @@ private fun AdminNewsRow(
                         Icon(
                             Icons.Filled.Star,
                             contentDescription = stringResource(R.string.admin_news_featured_title),
-                            tint = ZrpRed,
+                            tint = DuskVornRed,
                             modifier = Modifier.size(16.dp).padding(end = 4.dp),
                         )
                     }
@@ -518,10 +518,10 @@ private fun AdminNewsRow(
                 text = newsCategoryLabel(article.category),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -570,7 +570,7 @@ private fun AdminNewsRow(
                         Text(stringResource(R.string.admin_news_approve_title))
                     }
                     TextButton(onClick = onReject) {
-                        Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                        Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                     }
                 }
                 Box(modifier = Modifier.weight(1f))
@@ -595,7 +595,7 @@ private fun AdminNewsRow(
                     Icon(
                         Icons.Filled.Delete,
                         contentDescription = stringResource(R.string.admin_news_delete_article_title),
-                        tint = ZrpRed,
+                        tint = DuskVornRed,
                     )
                 }
             }
@@ -729,7 +729,7 @@ private fun AdminNewsEditorBody(
             )
 
             // Plain text, exactly like the website's own <textarea>: a
-            // ZRP News body is stored and rendered as plain text with
+            // DuskVorn News body is stored and rendered as plain text with
             // paragraph breaks, so there is no rich-text or markdown
             // toolbar to port.
             OutlinedTextField(
