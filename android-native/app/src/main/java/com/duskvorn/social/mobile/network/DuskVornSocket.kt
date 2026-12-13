@@ -35,7 +35,7 @@ import com.duskvorn.social.mobile.data.TokenStore
  * not a functional gap, since every screen still disconnects cleanly on
  * its own instead of leaking a handshake for a screen that's gone.
  */
-object ZrpSocket {
+object DuskVornSocket {
     private const val SOCKET_URL = "https://www.duskvorn.com"
     private const val SOCKET_PATH = "/api/socket.io"
 
