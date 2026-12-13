@@ -5,12 +5,10 @@ name: Native Android App Build
 # WebView shell (android/), which its own separate workflow
 # (android-release.yml) continues to build unchanged.
 #
-# Two jobs: a debug APK on every change (this module has no Play Store
-# new independent Play listing, with internal testing as the first release),
-# and a release .aab using the exact same real upload keystore already
-# validated as this repo's ANDROID_KEYSTORE_* secrets for android/ - see
-# the release job's own comments for why reusing it (rather than a
-# second keystore) is correct here. Runs on GitHub's infrastructure
+# Two jobs: a debug APK on every change and a release .aab for DuskVorn's
+# new independent Play listing, starting with internal testing. Release
+# signing uses the existing upload-key material stored in this repository's
+# ANDROID_KEYSTORE_* secrets. Runs on GitHub's infrastructure
 # because the Android SDK (dl.google.com) isn't reachable from every
 # development environment.
 on:
@@ -174,13 +172,10 @@ jobs:
 
       # ── Release signing ────────────────────────────────────────────
       # DuskVorn is a NEW Play application with applicationId
-      # already uses to sign android/ (the Capacitor app) - not a second
-      # keystore. Both apps ship under the identical applicationId
-      # "one.zrp.social" (see app/build.gradle's own comment on that), and
-      # this native app is the eventual replacement for that same Play
-      # Store listing, so it has to be signed with the same upload key for
-      # Play to ever accept it as an update rather than a conflicting app.
-      # Never invent a separate keystore here.
+      # "com.duskvorn.social". The existing upload keystore is reused as
+      # the upload key for this new listing; Google Play App Signing manages
+      # the app-signing key for this application independently. Never commit
+      # the keystore or its passwords.
       #
       # The keystore is decoded to a file under $RUNNER_TEMP - a per-run
       # temporary directory outside the git working tree, never included
@@ -305,7 +300,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          KEYSTORE_PATH="$RUNNER_TEMP/zrp-native-release.keystore"
+          KEYSTORE_PATH="$RUNNER_TEMP/duskvorn-native-release.keystore"
           if [ ! -f "$KEYSTORE_PATH" ]; then
             echo "No keystore was decoded this run - nothing to fingerprint."
             exit 0
@@ -326,4 +321,4 @@ jobs:
       # remainder of the job.
       - name: Clean up temporary signing material
         if: always()
-        run: rm -f "$RUNNER_TEMP/zrp-native-release.keystore" android-native/keystore.properties
+        run: rm -f "$RUNNER_TEMP/duskvorn-native-release.keystore" android-native/keystore.properties
