@@ -20,7 +20,7 @@ import com.duskvorn.social.mobile.network.StartLiveRecordingResponse
 import retrofit2.HttpException
 
 /**
- * Which of the two parallel ZRP Live backends a room lives on. Every
+ * Which of the two parallel DuskVorn Live backends a room lives on. Every
  * room-scoped interaction route (gifts, chat, reactions, reminders,
  * replay) exists identically under both prefixes, and the room's
  * Socket.IO channel is joined with `join-<prefix>-room`.
@@ -35,7 +35,7 @@ enum class LiveRoomKind(val pathSegment: String) {
 }
 
 /**
- * A typed ZRP Live API failure. Every live route maps its errors through
+ * A typed DuskVorn Live API failure. Every live route maps its errors through
  * liveAudioErrorResponseBody ({ error, code, retryAfter? }), so [code] is
  * the machine-readable value the UI branches on (insufficient_balance,
  * slow_mode, chat_muted, replay_not_configured, ...) and [serverMessage]
@@ -86,7 +86,7 @@ internal fun HttpException.toLiveApiException(): LiveApiException {
 }
 
 /**
- * ZRP Live gifts, coin balance, chat, reactions, reminders and replay -
+ * DuskVorn Live gifts, coin balance, chat, reactions, reminders and replay -
  * one repository for both room kinds (see [LiveRoomKind]). Unlike
  * LiveAudioRepository (which flattens failures to a display string),
  * every failure here is a [LiveApiException] so the UI can branch on
