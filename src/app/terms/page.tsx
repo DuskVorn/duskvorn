@@ -59,7 +59,7 @@ export default function TermsPage() {
               <div className="flex-shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="ZRP Social"
+                  alt="DuskVorn"
                   width={72}
                   height={72}
                   className="w-[72px] h-[72px] object-contain"
@@ -68,7 +68,7 @@ export default function TermsPage() {
 
               <div>
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-full text-xs text-white/90 font-medium mb-4">
-                  🇨🇭 ZRP Social · {t("terms.badgeSuffix")}
+                  🇨🇭 DuskVorn · {t("terms.badgeSuffix")}
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
@@ -493,10 +493,10 @@ export default function TermsPage() {
                   <Text>
                     {t("terms.disputes.contactPrefix")}{" "}
                     <a
-                      href="mailto:support@zrp.one"
+                      href="mailto:legal@duskvorn.com"
                       className="legal-link"
                     >
-                      support@zrp.one
+                      legal@duskvorn.com
                     </a>{" "}
                     {t("terms.disputes.contactSuffix")}
                   </Text>
@@ -708,12 +708,12 @@ export default function TermsPage() {
 
                     <ContactCard
                       title={t("terms.contact.generalSupport")}
-                      email="support@zrp.one"
+                      email="legal@duskvorn.com"
                     />
 
                     <ContactCard
                       title={t("terms.contact.privacyInquiries")}
-                      email="privacy@zrp.one"
+                      email="legal@duskvorn.com"
                     />
 
                   </div>
@@ -795,7 +795,7 @@ export default function TermsPage() {
 
             <Image
               src="/logo.png"
-              alt="ZRP Social"
+              alt="DuskVorn"
               width={56}
               height={56}
               className="w-14 h-14 object-contain mx-auto mb-5"
@@ -810,7 +810,7 @@ export default function TermsPage() {
             </p>
 
             <a
-              href="mailto:support@zrp.one"
+              href="mailto:legal@duskvorn.com"
               className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
             >
               {t("terms.cta.button")}
