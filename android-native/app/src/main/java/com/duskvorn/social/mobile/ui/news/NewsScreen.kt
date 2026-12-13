@@ -47,10 +47,10 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.NewsRepository
 import com.duskvorn.social.mobile.network.NEWS_CATEGORIES
 import com.duskvorn.social.mobile.network.NewsArticleSummary
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatCount
 
-/** ZRP News - ported from NewsPage.tsx: category filter, featured hero, article grid, load more. */
+/** DuskVorn News - ported from NewsPage.tsx: category filter, featured hero, article grid, load more. */
 @Composable
 fun NewsScreen(onBack: () -> Unit, onOpenArticle: (String) -> Unit) {
     val viewModel: NewsViewModel = viewModel(
@@ -207,8 +207,8 @@ private fun FeaturedNewsCard(article: NewsArticleSummary, onClick: () -> Unit) {
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
-                Box(modifier = Modifier.fillMaxSize().background(ZrpRed), contentAlignment = Alignment.Center) {
-                    Text(text = "ZRP", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black, color = Color.White)
+                Box(modifier = Modifier.fillMaxSize().background(DuskVornRed), contentAlignment = Alignment.Center) {
+                    Text(text = "DuskVorn", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black, color = Color.White)
                 }
             }
             Text(
@@ -220,7 +220,7 @@ private fun FeaturedNewsCard(article: NewsArticleSummary, onClick: () -> Unit) {
                     .align(Alignment.TopStart)
                     .padding(12.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed)
+                    .background(DuskVornRed)
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             )
         }
@@ -229,7 +229,7 @@ private fun FeaturedNewsCard(article: NewsArticleSummary, onClick: () -> Unit) {
                 text = newsCategoryLabel(article.category),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
             )
             Text(
                 text = article.title,
@@ -280,8 +280,8 @@ private fun NewsArticleCard(article: NewsArticleSummary, onClick: () -> Unit, mo
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
-                Box(modifier = Modifier.fillMaxSize().background(ZrpRed), contentAlignment = Alignment.Center) {
-                    Text(text = "ZRP", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = Color.White)
+                Box(modifier = Modifier.fillMaxSize().background(DuskVornRed), contentAlignment = Alignment.Center) {
+                    Text(text = "DuskVorn", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black, color = Color.White)
                 }
             }
         }
@@ -290,7 +290,7 @@ private fun NewsArticleCard(article: NewsArticleSummary, onClick: () -> Unit, mo
                 text = newsCategoryLabel(article.category),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
             )
             Text(
                 text = article.title,
