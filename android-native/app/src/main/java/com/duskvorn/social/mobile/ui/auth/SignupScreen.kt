@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AuthRepository
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -215,7 +215,7 @@ fun SignupScreen(authViewModel: AuthViewModel, onSignIn: () -> Unit) {
         Button(
             onClick = { viewModel.submit() },
             enabled = !state.isSubmitting && state.usernameStatus != UsernameStatus.CHECKING,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 24.dp)
