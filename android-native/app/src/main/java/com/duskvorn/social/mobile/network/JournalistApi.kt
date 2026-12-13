@@ -104,7 +104,7 @@ data class UpdateJournalistArticleRequest(
 )
 
 /**
- * ZRP Journalist - the real /api/journalist/ routes the website's own
+ * DuskVorn Journalist - the real /api/journalist/ routes the website's own
  * /journalist dashboard and article editor pages use. Full status
  * state machine, ported verbatim from journalist/page.tsx and
  * ArticleEditorForm.tsx:
