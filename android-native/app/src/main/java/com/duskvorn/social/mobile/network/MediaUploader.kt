@@ -39,8 +39,8 @@ private data class UploadedFileResponse(
  * client-side.
  *
  * Deliberately its own plain OkHttpClient rather than ApiClient's: the
- * presigned URL points at UploadThing's own storage host, not zrp.one,
- * and ZRP's session cookie (attached to every ApiClient request by its
+ * presigned URL points at UploadThing's own storage host, not duskvorn.one,
+ * and DuskVorn's session cookie (attached to every ApiClient request by its
  * sessionCookieInterceptor) must never be sent to a third-party host.
  */
 object MediaUploader {
