@@ -247,7 +247,7 @@ export default function Sidebar() {
       "
     >
       {/*
-        The ZRP mark is deliberately not repeated here.
+        The DuskVorn mark is deliberately not repeated here.
 
         Header renders on every route, signed in or out, and already
         shows it - so at lg and above the same logo painted twice, 85px
@@ -561,7 +561,7 @@ export default function Sidebar() {
 
                 <hr className="my-1 border-gray-200 dark:border-gray-700" />
 
-                {/* About ZRP */}
+                {/* About DuskVorn */}
                 <button
                   type="button"
                   onClick={() => setAboutOpen((value) => !value)}
