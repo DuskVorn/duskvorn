@@ -136,6 +136,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: "/favicon.svg",
+        type: "image/svg+xml",
+        sizes: "any",
+      },
+      {
         url: "/icon.jpg",
         type: "image/jpeg",
         sizes: "any",
@@ -145,6 +150,7 @@ export const metadata: Metadata = {
       {
         url: "/icon.jpg",
         type: "image/jpeg",
+        sizes: "any",
       },
     ],
   },
@@ -285,7 +291,8 @@ export default async function RootLayout({
 
         <link rel="apple-touch-icon" href="/icon.jpg" />
 
-        <link rel="icon" type="image/jpeg" href="/icon.jpg" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="alternate icon" type="image/jpeg" href="/icon.jpg" />
       </head>
 
       <body
