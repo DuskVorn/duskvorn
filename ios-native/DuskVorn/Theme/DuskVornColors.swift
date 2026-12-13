@@ -90,10 +90,6 @@ enum DuskVornColor {
     }
 }
 
-/// Temporary source-compatibility alias while older SwiftUI views are migrated.
-@available(*, deprecated, renamed: "DuskVornColor")
-typealias ZrpColor = DuskVornColor
-
 extension Color {
     /// `Color(hex: 0xFF2D2D)` - opaque sRGB from a packed 24-bit value.
     init(hex: UInt32) {
