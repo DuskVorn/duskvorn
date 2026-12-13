@@ -24,7 +24,7 @@ import com.duskvorn.social.mobile.R
  * `composable(route = ...)` registrations, not only by the bottom bar),
  * so a destination that moved OUT of the bottom bar (Notifications) stays
  * in this enum rather than being deleted - only `isBottomBarItem` changed,
- * so every existing `ZrpDestination.Notifications.route` reference
+ * so every existing `DuskVornDestination.Notifications.route` reference
  * elsewhere in the nav graph keeps working unchanged.
  *
  * Bottom bar is exactly five items: Home, Explore, Create, Messages,
@@ -42,7 +42,7 @@ import com.duskvorn.social.mobile.R
  * indicator pill doing that work. Create is the one exception: it's an
  * action button, not a persisted selection state, so it stays filled.
  */
-enum class ZrpDestination(
+enum class DuskVornDestination(
     val route: String,
     @StringRes val labelRes: Int,
     val selectedIcon: ImageVector,

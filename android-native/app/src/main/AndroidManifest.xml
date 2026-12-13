@@ -66,7 +66,7 @@
          a backup of an authenticated session is exactly the kind of
          artifact the httpOnly cookie on the web can never become. -->
     <application
-        android:name=".ZrpApplication"
+        android:name=".DuskVornApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -123,7 +123,7 @@
 
             <!--
                 Deep links into www.duskvorn.com URLs (profile pages, and the
-                app's own core tabs) - handled by ZrpNavHost's deepLinks
+                app's own core tabs) - handled by DuskVornNavHost's deepLinks
                 entries. Verified via android:autoVerify="true" below:
                 release signing is now live (android-native-build.yml's
                 release job, confirmed by its own "Release signing:
@@ -143,7 +143,7 @@
         </activity>
 
         <service
-            android:name=".push.ZrpFirebaseMessagingService"
+            android:name=".push.DuskVornFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -165,7 +165,7 @@
         </service>
 
         <!-- Used for any push that arrives without an explicit
-             channel id (see ZrpFirebaseMessagingService's channel setup)
+             channel id (see DuskVornFirebaseMessagingService's channel setup)
              so a plain data-only message still lands somewhere sane. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

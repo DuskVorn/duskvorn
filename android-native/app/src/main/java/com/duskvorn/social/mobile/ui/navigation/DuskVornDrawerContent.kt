@@ -67,11 +67,11 @@ import com.duskvorn.social.mobile.ui.theme.ZrpRed
 
 /**
  * The left drawer's navigation targets, grouped exactly like the bottom
- * bar's own goTo* lambdas in ZrpNavHost - reusing those same lambdas
+ * bar's own goTo* lambdas in DuskVornNavHost - reusing those same lambdas
  * (not raw route strings) so a drawer tap and a deep link/other call
  * site can never disagree about how to reach a screen.
  */
-data class ZrpDrawerActions(
+data class DuskVornDrawerActions(
     val goHome: () -> Unit,
     val goExplore: () -> Unit,
     val goNotifications: () -> Unit,
@@ -117,16 +117,16 @@ private data class DrawerRow(
  * destinations, like "Aid" or "Opportunity", have no universally obvious
  * glyph) and sized to at least TouchTarget.comfortable.
  *
- * Row content only - callers (ModalNavigationDrawer in ZrpNavHost) own
+ * Row content only - callers (ModalNavigationDrawer in DuskVornNavHost) own
  * closing the drawer after a tap, since that's shared UI-state the
  * drawer's own content shouldn't need to know about.
  */
 @Composable
-fun ZrpDrawerContent(
+fun DuskVornDrawerContent(
     currentUser: MobileUser?,
     unreadNotifications: Int,
     unreadMessages: Int,
-    actions: ZrpDrawerActions,
+    actions: DuskVornDrawerActions,
     onItemSelected: () -> Unit,
 ) {
     val isStaff = currentUser?.role == "ADMIN" || currentUser?.role == "MODERATOR"

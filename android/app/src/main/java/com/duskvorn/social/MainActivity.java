@@ -1,4 +1,4 @@
-package one.zrp.social;
+package com.duskvorn.social;
 
 import com.getcapacitor.BridgeActivity;
 

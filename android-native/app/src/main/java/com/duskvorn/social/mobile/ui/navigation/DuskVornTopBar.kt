@@ -32,13 +32,13 @@ import com.duskvorn.social.mobile.ui.theme.ZrpRed
  * Notifications row are the two ways to reach it now).
  *
  * Deliberately NOT shown on every screen in the graph - only these four
- * routes register it (see ZrpNavHost's Scaffold), so a drill-down screen
+ * routes register it (see DuskVornNavHost's Scaffold), so a drill-down screen
  * (Settings, a conversation thread, another user's profile) keeps its
  * own existing back-button header instead of stacking a second bar.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ZrpTopBar(
+fun DuskVornTopBar(
     unreadNotifications: Int,
     onMenuClick: () -> Unit,
     onNotificationsClick: () -> Unit,

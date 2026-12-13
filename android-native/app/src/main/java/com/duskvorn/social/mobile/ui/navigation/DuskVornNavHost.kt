@@ -215,7 +215,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpWhite
  */
 @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @Composable
-fun ZrpNavHost(
+fun DuskVornNavHost(
     onLogout: () -> Unit,
     currentUser: MobileUser?,
     windowSizeClass: WindowSizeClass,
@@ -401,7 +401,7 @@ fun ZrpNavHost(
     // clean popUpTo(inclusive = false) always lands on the real Home
     // feed, which is what "go home after posting" means.
     val goHome: () -> Unit = {
-        navController.navigate(ZrpDestination.Home.route) {
+        navController.navigate(DuskVornDestination.Home.route) {
             popUpTo(navController.graph.findStartDestination().id) { inclusive = false }
             launchSingleTop = true
         }
@@ -451,7 +451,7 @@ fun ZrpNavHost(
     // A single ModalNavigationDrawer wraps the whole Scaffold, matching
     // the standard Compose pattern - the drawer slides in over
     // everything rather than being scoped to one screen. Content is
-    // gated (ZrpDrawerContent's own isStaff/isJournalist checks) exactly
+    // gated (DuskVornDrawerContent's own isStaff/isJournalist checks) exactly
     // like Settings/the admin routes already gate their own rows, so
     // the drawer can never offer a destination the signed-in user isn't
     // actually allowed to reach.
@@ -460,7 +460,7 @@ fun ZrpNavHost(
     val openDrawer: () -> Unit = { coroutineScope.launch { drawerState.open() } }
     val closeDrawer: () -> Unit = { coroutineScope.launch { drawerState.close() } }
 
-    val goToOwnTab: (ZrpDestination) -> Unit = { destination ->
+    val goToOwnTab: (DuskVornDestination) -> Unit = { destination ->
         navController.navigate(destination.route) {
             popUpTo(navController.graph.findStartDestination().id) { inclusive = false }
             launchSingleTop = true
@@ -468,30 +468,30 @@ fun ZrpNavHost(
     }
     val goToNotificationsTab: () -> Unit = {
         unreadBadgeViewModel.clear()
-        goToOwnTab(ZrpDestination.Notifications)
+        goToOwnTab(DuskVornDestination.Notifications)
     }
 
     val topLevelBackStackEntry by navController.currentBackStackEntryAsState()
     val topLevelRoute = topLevelBackStackEntry?.destination?.route
     val showDuskVornTopBar = topLevelRoute in setOf(
-        ZrpDestination.Home.route,
-        ZrpDestination.Search.route,
-        ZrpDestination.Messages.route,
-        ZrpDestination.Profile.route,
+        DuskVornDestination.Home.route,
+        DuskVornDestination.Search.route,
+        DuskVornDestination.Messages.route,
+        DuskVornDestination.Profile.route,
     )
 
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            ZrpDrawerContent(
+            DuskVornDrawerContent(
                 currentUser = currentUser,
                 unreadNotifications = unreadCount,
                 unreadMessages = unreadMessageCount,
-                actions = ZrpDrawerActions(
-                    goHome = { goToOwnTab(ZrpDestination.Home) },
-                    goExplore = { goToOwnTab(ZrpDestination.Search) },
+                actions = DuskVornDrawerActions(
+                    goHome = { goToOwnTab(DuskVornDestination.Home) },
+                    goExplore = { goToOwnTab(DuskVornDestination.Search) },
                     goNotifications = goToNotificationsTab,
-                    goMessages = { goToOwnTab(ZrpDestination.Messages) },
+                    goMessages = { goToOwnTab(DuskVornDestination.Messages) },
                     goCommunities = goToCommunities,
                     goPlay = goToPlay,
                     goNews = goToNews,
@@ -512,7 +512,7 @@ fun ZrpNavHost(
                     goLists = goToLists,
                     goSettings = goToSettings,
                     goHelpCenter = goToHelpCenter,
-                    goOwnProfile = { goToOwnTab(ZrpDestination.Profile) },
+                    goOwnProfile = { goToOwnTab(DuskVornDestination.Profile) },
                     onSignOut = onLogout,
                 ),
                 onItemSelected = closeDrawer,
@@ -536,7 +536,7 @@ fun ZrpNavHost(
     Scaffold(
         topBar = {
             if (showDuskVornTopBar) {
-                ZrpTopBar(
+                DuskVornTopBar(
                     unreadNotifications = unreadCount,
                     onMenuClick = openDrawer,
                     onNotificationsClick = goToNotificationsTab,
@@ -610,11 +610,11 @@ fun ZrpNavHost(
         CompositionLocalProvider(LocalInAppLinkHandler provides inAppLinkHandler) {
         NavHost(
             navController = navController,
-            startDestination = ZrpDestination.Home.route,
+            startDestination = DuskVornDestination.Home.route,
             modifier = androidx.compose.ui.Modifier.padding(innerPadding),
         ) {
             composable(
-                route = ZrpDestination.Home.route,
+                route = DuskVornDestination.Home.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/" }),
             ) {
                 HomeScreen(
@@ -635,7 +635,7 @@ fun ZrpNavHost(
                 )
             }
             composable(
-                route = ZrpDestination.Search.route,
+                route = DuskVornDestination.Search.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/search" }),
             ) {
                 SearchScreen(
@@ -726,9 +726,9 @@ fun ZrpNavHost(
                     onAuthorClick = goToProfile,
                 )
             }
-            composable(ZrpDestination.Create.route) { CreatePostScreen(onPosted = goHome) }
+            composable(DuskVornDestination.Create.route) { CreatePostScreen(onPosted = goHome) }
             composable(
-                route = ZrpDestination.Notifications.route,
+                route = DuskVornDestination.Notifications.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/notifications" }),
             ) {
                 NotificationsScreen(
@@ -741,7 +741,7 @@ fun ZrpNavHost(
                 )
             }
             composable(
-                route = ZrpDestination.Messages.route,
+                route = DuskVornDestination.Messages.route,
                 deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/messages" }),
             ) {
                 // Real WindowSizeClass-driven split (see WindowSize.kt's
@@ -796,7 +796,7 @@ fun ZrpNavHost(
                     onBack = { navController.popBackStack() },
                     onCreated = { conversationId ->
                         navController.navigate("messages/group/$conversationId") {
-                            popUpTo(ZrpDestination.Messages.route) { inclusive = false }
+                            popUpTo(DuskVornDestination.Messages.route) { inclusive = false }
                         }
                     },
                 )
@@ -817,13 +817,13 @@ fun ZrpNavHost(
                             // thread screens can no longer show anything
                             // real once membership is gone (see
                             // GroupParticipantsViewModel's own KDoc).
-                            navController.popBackStack(ZrpDestination.Messages.route, inclusive = false)
+                            navController.popBackStack(DuskVornDestination.Messages.route, inclusive = false)
                         },
                         onOpenProfile = goToProfile,
                     )
                 }
             }
-            composable(ZrpDestination.Profile.route) {
+            composable(DuskVornDestination.Profile.route) {
                 ProfileScreen(
                     username = null,
                     onLogout = onLogout,
@@ -2044,15 +2044,15 @@ private fun ZrpBottomBar(
     // Messages, Profile) - Notifications moved to the top app bar's bell
     // plus the left drawer, per the approved architecture. Filtering on
     // isBottomBarItem rather than listing five entries directly keeps
-    // ZrpDestination the single source of truth for the route string
+    // DuskVornDestination the single source of truth for the route string
     // every other part of the nav graph (including Notifications' own
     // composable() registration) already depends on.
-    val bottomBarDestinations = remember { ZrpDestination.entries.filter { it.isBottomBarItem } }
+    val bottomBarDestinations = remember { DuskVornDestination.entries.filter { it.isBottomBarItem } }
 
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
         bottomBarDestinations.forEach { destination ->
             val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true
-            val isCreate = destination == ZrpDestination.Create
+            val isCreate = destination == DuskVornDestination.Create
             val iconScale by animateFloatAsState(
                 targetValue = if (selected) 1f else 0.92f,
                 animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
@@ -2067,12 +2067,12 @@ private fun ZrpBottomBar(
                     // comment) - for Home specifically, that's the
                     // signal to scroll the active feed back to the top
                     // instead of doing anything nav-related.
-                    if (destination == ZrpDestination.Home && selected) {
+                    if (destination == DuskVornDestination.Home && selected) {
                         onHomeReselected()
                         return@NavigationBarItem
                     }
                     // Notifications is no longer a bottom-bar destination
-                    // (bell icon + drawer instead - see ZrpTopBar/ZrpDrawerContent),
+                    // (bell icon + drawer instead - see DuskVornTopBar/DuskVornDrawerContent),
                     // so every remaining item here refreshes badges the
                     // same way onOtherTabSelected already did.
                     onOtherTabSelected()
@@ -2139,7 +2139,7 @@ private fun ZrpBottomBar(
                             )
                         }
                     }
-                    val badgeCount = if (destination == ZrpDestination.Messages) unreadMessageCount else 0
+                    val badgeCount = if (destination == DuskVornDestination.Messages) unreadMessageCount else 0
                     if (badgeCount > 0) {
                         BadgedBox(
                             badge = {

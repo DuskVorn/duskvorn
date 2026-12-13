@@ -5,9 +5,9 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
 import com.duskvorn.social.mobile.network.ApiClient
-import com.duskvorn.social.mobile.push.ZrpFirebaseMessagingService
+import com.duskvorn.social.mobile.push.DuskVornFirebaseMessagingService
 
-class ZrpApplication : Application() {
+class DuskVornApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         ApiClient.init(this)
@@ -21,7 +21,7 @@ class ZrpApplication : Application() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 
         val channel = NotificationChannel(
-            ZrpFirebaseMessagingService.CHANNEL_ID,
+            DuskVornFirebaseMessagingService.CHANNEL_ID,
             getString(R.string.notification_channel_general_name),
             NotificationManager.IMPORTANCE_DEFAULT,
         )

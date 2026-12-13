@@ -43,9 +43,9 @@ import com.duskvorn.social.mobile.ui.call.CallPhase
 import com.duskvorn.social.mobile.ui.call.CallScreen
 import com.duskvorn.social.mobile.ui.call.CallViewModel
 import com.duskvorn.social.mobile.ui.call.CallViewModelFactory
-import com.duskvorn.social.mobile.ui.navigation.ZrpNavHost
+import com.duskvorn.social.mobile.ui.navigation.DuskVornNavHost
 import com.duskvorn.social.mobile.ui.onboarding.OnboardingScreen
-import com.duskvorn.social.mobile.ui.theme.ZrpSocialTheme
+import com.duskvorn.social.mobile.ui.theme.DuskVornSocialTheme
 import com.duskvorn.social.mobile.ui.theme.resolveDarkTheme
 import androidx.compose.foundation.isSystemInDarkTheme
 
@@ -78,7 +78,7 @@ class MainActivity : AppCompatActivity() {
             // reactively, so this still recomputes correctly on every
             // such change; nothing here needed to change for that.
             val windowSizeClass = calculateWindowSizeClass(this)
-            ZrpSocialApp(windowSizeClass = windowSizeClass)
+            DuskVornSocialApp(windowSizeClass = windowSizeClass)
         }
     }
 
@@ -93,7 +93,7 @@ class MainActivity : AppCompatActivity() {
      * Because the release App Link intent-filter (see
      * AndroidManifest.xml's own comment) verifies the www.duskvorn.com host
      * with no path restriction, tapping either link now opens this app
-     * directly instead of a browser. ZrpNavHost's `deepLinks` entries
+     * directly instead of a browser. DuskVornNavHost's `deepLinks` entries
      * have no route registered for these two paths, so without this
      * check Jetpack Navigation silently falls through to whatever the
      * default logged-in/logged-out screen is, and the reset/verification
@@ -136,8 +136,8 @@ internal fun isWebOnlyDeepLinkPath(host: String?, path: String?): Boolean {
 
 @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
 @Composable
-fun ZrpSocialApp(windowSizeClass: WindowSizeClass) {
-    // ApiClient.init() already ran in ZrpApplication.onCreate() before
+fun DuskVornSocialApp(windowSizeClass: WindowSizeClass) {
+    // ApiClient.init() already ran in DuskVornApplication.onCreate() before
     // this Activity exists, so AuthRepository() is safe to construct
     // here with no context of its own.
     val authViewModel: AuthViewModel = viewModel(
@@ -148,7 +148,7 @@ fun ZrpSocialApp(windowSizeClass: WindowSizeClass) {
         ActivityResultContracts.RequestPermission(),
     ) { /* Granted or denied, FCM registration itself doesn't depend on
           this - only whether a delivered push actually shows in the
-          system tray does (see ZrpFirebaseMessagingService). */ }
+          system tray does (see DuskVornFirebaseMessagingService). */ }
 
     // See GoogleSignInAttemptMarker's own KDoc and AuthViewModel's
     // loginWithGoogle/reportInterruptedGoogleSignIn - this is the one
@@ -192,7 +192,7 @@ fun ZrpSocialApp(windowSizeClass: WindowSizeClass) {
         systemDark = isSystemInDarkTheme(),
     )
 
-    ZrpSocialTheme(darkTheme = darkTheme) {
+    DuskVornSocialTheme(darkTheme = darkTheme) {
         Surface(modifier = Modifier.fillMaxSize()) {
             val authState by authViewModel.authState.collectAsState()
             val loginForm by authViewModel.loginForm.collectAsState()
@@ -306,7 +306,7 @@ fun ZrpSocialApp(windowSizeClass: WindowSizeClass) {
                         // session. Here that's this composable - created
                         // once per Composition at this level (not inside
                         // any NavHost destination), so it lives as long as
-                        // ZrpNavHost itself does, independent of which
+                        // DuskVornNavHost itself does, independent of which
                         // screen is currently showing.
                         val callViewModel: CallViewModel = viewModel(
                             factory = remember { CallViewModelFactory() },
@@ -318,7 +318,7 @@ fun ZrpSocialApp(windowSizeClass: WindowSizeClass) {
                         }
 
                         Box(modifier = Modifier.fillMaxSize()) {
-                            ZrpNavHost(
+                            DuskVornNavHost(
                                 onLogout = {
                                     callViewModel.disconnectSignaling()
                                     authViewModel.logout()

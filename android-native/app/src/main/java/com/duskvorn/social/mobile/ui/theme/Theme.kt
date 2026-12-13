@@ -11,14 +11,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-// ZRP ships dark-first (the web app defaults to a black/red dark theme),
+// DuskVorn ships dark-first (the web app defaults to a black/red dark theme),
 // so the dark scheme is the "real" one; light exists for system light
 // mode rather than as the primary design target. Surface levels form a
 // deliberate elevation ramp (each a little lighter than the last, the
 // Android dark-theme convention) so a card, a sheet, and the page
 // behind them read as distinct depths instead of one flat black - see
 // the ZrpSurface... and ZrpOutline... constants in Color.kt.
-private val ZrpDarkColorScheme = darkColorScheme(
+private val DuskVornDarkColorScheme = darkColorScheme(
     primary = ZrpRed,
     onPrimary = ZrpWhite,
     secondary = ZrpBlue,
@@ -41,7 +41,7 @@ private val ZrpDarkColorScheme = darkColorScheme(
     error = ZrpDarkRed,
 )
 
-private val ZrpLightColorScheme = lightColorScheme(
+private val DuskVornLightColorScheme = lightColorScheme(
     primary = ZrpRed,
     onPrimary = ZrpWhite,
     secondary = ZrpBlueDark,
@@ -63,11 +63,11 @@ private val ZrpLightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun ZrpSocialTheme(
+fun DuskVornSocialTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = if (darkTheme) ZrpDarkColorScheme else ZrpLightColorScheme
+    val colorScheme = if (darkTheme) DuskVornDarkColorScheme else DuskVornLightColorScheme
 
     // enableEdgeToEdge() in MainActivity.onCreate() only picks the status/
     // navigation bar icon contrast ONCE, from the system's dark/light state

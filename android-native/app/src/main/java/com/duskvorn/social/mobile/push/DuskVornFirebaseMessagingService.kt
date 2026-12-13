@@ -26,11 +26,11 @@ import com.duskvorn.social.mobile.network.ApiClient
  * whenever the server side sends via its Firebase service-account
  * credential; see src/lib/fcm.ts on the web repo). The default
  * notification channel ("duskvorn_general") is created once in
- * ZrpApplication.onCreate() rather than lazily here, since Android
+ * DuskVornApplication.onCreate() rather than lazily here, since Android
  * requires a channel to exist before any notification posted to it
  * will show.
  */
-class ZrpFirebaseMessagingService : FirebaseMessagingService() {
+class DuskVornFirebaseMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
 
@@ -69,7 +69,7 @@ class ZrpFirebaseMessagingService : FirebaseMessagingService() {
         // MainActivity to wherever it was" Intent this used to build)
         // reuses the same real, already-verified deep-link intent-filter
         // AndroidManifest.xml declares for www.duskvorn.com links - the same
-        // mechanism ZrpNavHost's own composables already register
+        // mechanism DuskVornNavHost's own composables already register
         // per-route deepLinks for, not a new/invented navigation path.
         // setPackage keeps this resolving straight to this app instead of
         // a disambiguation dialog. A missing/blank url (defensive only -
@@ -117,7 +117,7 @@ class ZrpFirebaseMessagingService : FirebaseMessagingService() {
 
     companion object {
         // Matches R.string.default_notification_channel_id and the
-        // channel ZrpApplication creates at startup.
+        // channel DuskVornApplication creates at startup.
         const val CHANNEL_ID = "duskvorn_general"
     }
 }
