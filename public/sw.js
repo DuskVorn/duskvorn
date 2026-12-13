@@ -1,7 +1,8 @@
-const CACHE_NAME = 'duskvorn-v10'; // Bumped: Next.js App Router client-side (RSC) navigation/prefetch requests are no longer treated as cacheable static assets - see the fetch handler's own comment below
+const CACHE_NAME = 'duskvorn-v11'; // Bumped: Next.js App Router client-side (RSC) navigation/prefetch requests are no longer treated as cacheable static assets - see the fetch handler's own comment below
 const STATIC_ASSETS = [
   '/favicon.svg',
   '/logo.png',
+  '/splash.svg',
   '/icon.jpg',
   '/offline.html',
 ];
