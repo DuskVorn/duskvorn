@@ -103,10 +103,10 @@ jobs:
       # certificate on every CI runner. Google Sign-In (Credential
       # Manager) will not return a credential for a signing certificate
       # that isn't registered as an Android OAuth client in the
-      # "zrp-social" Firebase/Google Cloud project - confirmed by
+      # "duskvorn-f5c70" Firebase/Google Cloud project - confirmed by
       # google-services.json's own empty "oauth_client": []. Printing
       # this here gives whoever owns that Console the exact value to
-      # register, once, for package "one.zrp.social".
+      # register, once, for package "com.duskvorn.social".
       - name: Print debug certificate fingerprint (for Google Sign-In setup)
         run: |
           keytool -list -v -keystore android-native/debug.keystore -alias androiddebugkey -storepass android 2>/dev/null | grep -E "SHA1:|SHA256:"
@@ -114,7 +114,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zrp-social-native-debug-apk
+          name: duskvorn-native-debug-apk
           path: android-native/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -296,7 +296,7 @@ jobs:
       # A certificate's SHA-256 fingerprint is the public half of the
       # signing key pair - the same value Play Console itself displays
       # under App Integrity, and exactly what a
-      # https://zrp.one/.well-known/assetlinks.json needs to turn on
+      # https://www.duskvorn.com/.well-known/assetlinks.json needs to turn on
       # verified Android App Links (see AndroidManifest.xml's intent-filter
       # comment on android:autoVerify). Safe to print: unlike the keystore
       # passwords or the .jks file itself, this is meant to be published.
@@ -316,7 +316,7 @@ jobs:
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zrp-social-native-release-aab
+          name: duskvorn-native-release-aab
           path: android-native/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30
