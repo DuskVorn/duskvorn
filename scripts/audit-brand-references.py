@@ -5,6 +5,7 @@ This is intentionally report-only during the cutover. Historical Prisma
 migration identifiers are classified separately because renaming applied
 migration history can make Prisma re-run or lose track of migrations.
 """
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,8 +16,6 @@ SKIP = {
 }
 hits = 0
 path_hits = 0
-
-import os
 
 for current_root, directories, filenames in os.walk(ROOT, topdown=True):
     # Prune excluded directories before os.walk descends into them.
@@ -30,7 +29,7 @@ for current_root, directories, filenames in os.walk(ROOT, topdown=True):
             path_hits += 1
         try:
             raw = path.read_bytes()
-            if b"\\x00" in raw:
+            if b"\x00" in raw:
                 continue
             content = raw.decode("utf-8")
         except (OSError, UnicodeDecodeError):
