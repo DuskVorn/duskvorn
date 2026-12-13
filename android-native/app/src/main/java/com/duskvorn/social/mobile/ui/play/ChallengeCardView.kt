@@ -25,7 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.PlayChallengeSummary
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /** Ported from ChallengeCard.tsx - used in the trending grid on PLAY home. */
 @Composable
@@ -40,12 +40,12 @@ fun ChallengeCardView(challenge: PlayChallengeSummary, onClick: () -> Unit) {
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                Icon(challengeTypeIcon(challenge.type), contentDescription = null, tint = ZrpRed, modifier = Modifier.size(14.dp))
+                Icon(challengeTypeIcon(challenge.type), contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(14.dp))
                 Text(
                     text = challengeTypeLabel(challenge.type),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             }
