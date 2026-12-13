@@ -41,7 +41,7 @@ import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicArtistListItem
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The same real GET /music/artists list src/app/music/artists/page.tsx
@@ -134,7 +134,7 @@ private fun ArtistCard(artist: MusicArtistListItem, onClick: () -> Unit) {
                 Icon(
                     imageVector = Icons.Filled.VerifiedUser,
                     contentDescription = stringResource(R.string.music_verified_artist),
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier.padding(start = 3.dp, top = 8.dp).size(12.dp),
                 )
             }
