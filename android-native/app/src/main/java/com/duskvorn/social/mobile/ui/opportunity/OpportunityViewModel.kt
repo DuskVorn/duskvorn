@@ -24,7 +24,7 @@ data class OpportunityUiState(
 )
 
 /**
- * ZRP OPPORTUNITY browse - the same real GET /opportunity public browse
+ * DuskVorn OPPORTUNITY browse - the same real GET /opportunity public browse
  * endpoint OpportunityHomePage uses, with an in-place type filter and
  * remote-only toggle exactly matching the web page's own filter row.
  */
