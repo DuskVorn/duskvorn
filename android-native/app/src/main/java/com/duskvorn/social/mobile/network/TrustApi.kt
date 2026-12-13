@@ -58,11 +58,11 @@ data class TrustPassportResponse(
 )
 
 /**
- * ZRP Trust Passport - the real, session-optional GET
+ * DuskVorn Trust Passport - the real, session-optional GET
  * /api/users/{username}/trust route src/app/trust/[username]/page.tsx
  * itself calls: a transparent trust score built entirely from public,
  * already-authoritative account signals (email verification, profile
- * completeness, account age, community activity, ZRP verification
+ * completeness, account age, community activity, DuskVorn verification
  * badge) - explicitly not an identity, popularity, financial, or
  * moderation score. No auth required server-side, matching the real
  * route (which has no session check at all) - any account's Trust
