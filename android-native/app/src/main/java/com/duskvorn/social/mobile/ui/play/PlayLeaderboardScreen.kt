@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.PlayRepository
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 private val SCOPES = listOf("global", "country", "friends")
 
@@ -99,7 +99,7 @@ fun PlayLeaderboardScreen(onBack: () -> Unit, onOpenProfile: (String) -> Unit) {
             }
             state.entries.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.EmojiEvents,
                         title = stringResource(R.string.play_no_leaderboard_data),
                     )
