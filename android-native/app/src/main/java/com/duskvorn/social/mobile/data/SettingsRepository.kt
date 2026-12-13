@@ -185,7 +185,7 @@ class SettingsRepository {
         } catch (e: HttpException) {
             Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't export your data. Please try again."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -195,7 +195,7 @@ class SettingsRepository {
         } catch (e: HttpException) {
             Result.failure(Exception(e.zrpErrorMessage() ?: genericError))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
