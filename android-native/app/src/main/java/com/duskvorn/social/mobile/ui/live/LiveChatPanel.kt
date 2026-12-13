@@ -56,7 +56,7 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 private val SLOW_MODE_OPTIONS = listOf(0, 5, 10, 30, 60)
 
@@ -120,7 +120,7 @@ fun LiveChatPanel(
                     modifier = Modifier.align(Alignment.BottomStart).padding(Spacing.sm),
                 ) {
                     Text(stringResource(R.string.live_chat_history_error), color = mutedTextColor, style = MaterialTheme.typography.bodySmall)
-                    TextButton(onClick = onRetryHistory) { Text(stringResource(R.string.action_retry), color = if (onMedia) Color.White else ZrpRed) }
+                    TextButton(onClick = onRetryHistory) { Text(stringResource(R.string.action_retry), color = if (onMedia) Color.White else DuskVornRed) }
                 }
                 !state.historyLoaded && state.messages.isEmpty() -> CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.BottomStart).padding(Spacing.sm).size(IconSize.sm),
@@ -291,7 +291,7 @@ private fun ChatRow(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = name,
-                        color = if (isHostMessage) ZrpRed else mutedTextColor,
+                        color = if (isHostMessage) DuskVornRed else mutedTextColor,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
@@ -301,7 +301,7 @@ private fun ChatRow(
                     if (isHostMessage) {
                         Text(
                             text = stringResource(R.string.live_audio_host_badge),
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             style = MaterialTheme.typography.labelSmall,
                             modifier = Modifier.padding(start = Spacing.xs),
                         )
@@ -316,7 +316,7 @@ private fun ChatRow(
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             if (canDelete) {
                 DropdownMenuItem(
-                    text = { Text(stringResource(R.string.chat_delete_message), color = ZrpRed) },
+                    text = { Text(stringResource(R.string.chat_delete_message), color = DuskVornRed) },
                     onClick = {
                         menuOpen = false
                         onDelete()
@@ -410,7 +410,7 @@ private fun ChatComposer(
         )
         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(start = Spacing.xs)) {
             when {
-                state.sending -> CircularProgressIndicator(modifier = Modifier.size(IconSize.md), strokeWidth = 2.dp, color = if (onMedia) Color.White else ZrpRed)
+                state.sending -> CircularProgressIndicator(modifier = Modifier.size(IconSize.md), strokeWidth = 2.dp, color = if (onMedia) Color.White else DuskVornRed)
                 cooldown > 0 -> Text(
                     text = stringResource(R.string.live_chat_cooldown, cooldown),
                     color = mutedTextColor,
@@ -421,7 +421,7 @@ private fun ChatComposer(
                     Icon(
                         Icons.Filled.Send,
                         contentDescription = stringResource(R.string.message_send_cd),
-                        tint = if (canSend) ZrpRed else mutedTextColor,
+                        tint = if (canSend) DuskVornRed else mutedTextColor,
                     )
                 }
             }
