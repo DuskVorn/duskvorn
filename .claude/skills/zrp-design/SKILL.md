@@ -19,7 +19,7 @@ Read these before touching anything.
 
 ### The logo is untouchable
 
-The official ZRP mark lives at `public/logo.png` (and `assets/logo.png`,
+The official DuskVorn mark lives at `public/logo.png` (and `assets/logo.png`,
 `public/icon-*.png`, `public/favicon.*`, `public/og-image.png`,
 `store-assets/`, and the native asset catalogues).
 
@@ -44,7 +44,7 @@ not a brand change, and is allowed. Changing the asset is never allowed.
 | `zrp-blue.*` | `#3B82F6` … | **Secondary only**: trust/info surfaces, admin data viz. Never a primary action or a brand surface (profile activity graph, pinned-post frame, selected/active states are red) |
 
 `yellow`, `amber` and `orange` are deliberately remapped to neutral greys
-in `tailwind.config.js`. That is intentional: ZRP has no warm accent. Do
+in `tailwind.config.js`. That is intentional: DuskVorn has no warm accent. Do
 not reintroduce one, and do not use a raw hex to get around it.
 
 Red is the only primary action colour. If a screen has three red buttons,
