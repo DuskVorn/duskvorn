@@ -34,7 +34,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.PlayRepository
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /** A single duel - ported from PlayDuelDetailPage.tsx. */
 @Composable
@@ -104,7 +104,7 @@ fun PlayDuelDetailScreen(
                         text = challengeTypeLabel(duel.challenge.type),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                     )
                     Text(
                         text = duel.challenge.title,
@@ -143,7 +143,7 @@ fun PlayDuelDetailScreen(
                     ) {
                         when {
                             duel.status == "COMPLETED" -> {
-                                Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = ZrpRed)
+                                Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = DuskVornRed)
                                 Text(
                                     text = when {
                                         duel.winnerId == null -> stringResource(R.string.play_tied)
