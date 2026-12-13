@@ -38,7 +38,7 @@ final class AdminHomeViewModel: ObservableObject {
 /// `ios-native/PARITY.md`.
 ///
 /// Reachability here is a UI convenience, not the access boundary: this
-/// screen itself is only reachable from `ZrpMenuView`'s gated row, and
+/// screen itself is only reachable from `DuskVornMenuView`'s gated row, and
 /// every section it links to re-asks its own route for `requireStaff`/
 /// `requireAdmin` regardless of how somebody got here.
 struct AdminHomeView: View {
