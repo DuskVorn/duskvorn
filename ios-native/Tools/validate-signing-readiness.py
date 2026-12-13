@@ -72,7 +72,7 @@ def main() -> int:
             "No Apple Developer Program Team ID supplied.",
             "This is the single blocker a signed archive needs that cannot be "
             "resolved inside this repository. Enroll in the Apple Developer "
-            "Program for one.zrp.social, then re-run this script as "
+            "Program for com.duskvorn.social, then re-run this script as "
             "`DEVELOPMENT_TEAM=<your 10-character team id> python3 "
             "Tools/validate-signing-readiness.py`. Do not invent or guess an "
             "ID - an invalid one produces a confusing signing failure deeper "
