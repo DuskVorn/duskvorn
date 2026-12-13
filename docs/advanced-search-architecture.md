@@ -1,4 +1,4 @@
-# ZRP Advanced Search: Architecture
+# DuskVorn Advanced Search: Architecture
 
 Status: backend contract fully implemented (`GET /api/search`, `src/lib/search/`),
 Postgres trigram indexes in place, Web/Android/iOS UIs all rebuilt against the
@@ -256,4 +256,4 @@ future migration.
   (§4): a pragmatic MVP simplification, not a claimed fairness guarantee.
 - `Post` has no `language` column, so the `language` filter on `posts`
   keys off the *author's* `languageCode`, not the post's actual written
-  language (which ZRP does not track anywhere).
+  language (which DuskVorn does not track anywhere).
