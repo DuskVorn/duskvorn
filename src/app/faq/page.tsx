@@ -58,9 +58,9 @@ const CATEGORY_KEYS: Record<string, TranslationKey> = {
   "Posts & Interactions": "faq.cat.postsInteractions",
   "Messaging & Calls": "faq.cat.messagingCalls",
   "Privacy & Safety": "faq.cat.privacySafety",
-  "ZRP Trust Passport": "faq.cat.trustPassport",
+  "DuskVorn Trust Passport": "faq.cat.trustPassport",
   "Charity & Impact": "faq.cat.charityImpact",
-  "ZRP Market Plus": "faq.cat.marketPlus",
+  "DuskVorn Market Plus": "faq.cat.marketPlus",
   "Web3 & Digital": "faq.cat.web3Digital",
   "Administration": "faq.cat.administration",
   "Support & Tickets": "faq.cat.supportTickets",
@@ -444,7 +444,7 @@ export default function FAQPage() {
 
           <p className="text-sm">
             {t("faq.hashtagsMentions.exampleLabel")}{" "}
-            <span className="text-zrp-red font-medium">#ZRP</span> or{" "}
+            <span className="text-zrp-red font-medium">#DuskVorn</span> or{" "}
             <span className="text-zrp-red font-medium">#Web3</span>
           </p>
 
@@ -678,11 +678,11 @@ export default function FAQPage() {
     },
 
     // ============================================================
-    // ZRP TRUST PASSPORT
+    // DuskVorn TRUST PASSPORT
     // ============================================================
     {
       id: "what-is-trust-passport",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.whatIsTrustPassport.q"),
       icon: ShieldCheck,
       answer: (
@@ -716,7 +716,7 @@ export default function FAQPage() {
 
     {
       id: "trust-score-calculation",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustScoreCalc.q"),
       icon: Sparkles,
       answer: (
@@ -749,7 +749,7 @@ export default function FAQPage() {
 
     {
       id: "trust-levels",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustLevels.q"),
       icon: BadgeCheck,
       answer: (
@@ -815,7 +815,7 @@ export default function FAQPage() {
 
     {
       id: "trust-score-change",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustScoreChange.q"),
       icon: Zap,
       answer: (
@@ -837,7 +837,7 @@ export default function FAQPage() {
 
     {
       id: "trust-score-not-popularity",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustNotPopularity.q"),
       icon: Heart,
       answer: (
@@ -859,7 +859,7 @@ export default function FAQPage() {
 
     {
       id: "trust-score-not-identity",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustNotIdentity.q"),
       icon: Lock,
       answer: (
@@ -881,7 +881,7 @@ export default function FAQPage() {
 
     {
       id: "trust-passport-private-data",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustPrivateData.q"),
       icon: Shield,
       answer: (
@@ -911,7 +911,7 @@ export default function FAQPage() {
 
     {
       id: "trust-passport-location",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustLocation.q"),
       icon: Eye,
       answer: (
@@ -934,7 +934,7 @@ export default function FAQPage() {
 
     {
       id: "trust-passport-verification",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustVerification.q"),
       icon: BadgeCheck,
       answer: (
@@ -978,7 +978,7 @@ export default function FAQPage() {
 
     {
       id: "trust-passport-not-moderation",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustNotModeration.q"),
       icon: ShieldCheck,
       answer: (
@@ -1000,7 +1000,7 @@ export default function FAQPage() {
 
     {
       id: "trust-passport-guarantee",
-      category: "ZRP Trust Passport",
+      category: "DuskVorn Trust Passport",
       question: t("faq.trustGuarantee.q"),
       icon: Shield,
       answer: (
@@ -1075,11 +1075,11 @@ export default function FAQPage() {
     },
 
     // ============================================================
-    // ZRP MARKET PLUS
+    // DuskVorn MARKET PLUS
     // ============================================================
     {
       id: "what-is-market-plus",
-      category: "ZRP Market Plus",
+      category: "DuskVorn Market Plus",
       question: t("faq.whatIsMarketPlus.q"),
       icon: Store,
       answer: (
@@ -1099,7 +1099,7 @@ export default function FAQPage() {
 
     {
       id: "how-to-list-market",
-      category: "ZRP Market Plus",
+      category: "DuskVorn Market Plus",
       question: t("faq.howToListMarket.q"),
       icon: Upload,
       answer: (
@@ -1123,7 +1123,7 @@ export default function FAQPage() {
 
     {
       id: "market-plus-limits",
-      category: "ZRP Market Plus",
+      category: "DuskVorn Market Plus",
       question: t("faq.marketLimits.q"),
       icon: Lock,
       answer: (
@@ -1154,7 +1154,7 @@ export default function FAQPage() {
 
     {
       id: "market-plus-moderation",
-      category: "ZRP Market Plus",
+      category: "DuskVorn Market Plus",
       question: t("faq.marketModeration.q"),
       icon: ShieldCheck,
       answer: (
@@ -1172,7 +1172,7 @@ export default function FAQPage() {
 
     {
       id: "contact-seller-market",
-      category: "ZRP Market Plus",
+      category: "DuskVorn Market Plus",
       question: t("faq.contactSeller.q"),
       icon: MessageSquare,
       answer: (
@@ -1781,7 +1781,7 @@ export default function FAQPage() {
         </div>
 
         <p className="text-xs uppercase tracking-[0.25em] text-zrp-red font-semibold mb-2">
-          ZRP SOCIAL
+          DuskVorn SOCIAL
         </p>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
