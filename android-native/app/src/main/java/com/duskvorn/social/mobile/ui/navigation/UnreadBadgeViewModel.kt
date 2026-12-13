@@ -19,7 +19,7 @@ import com.duskvorn.social.mobile.util.aggregateUnreadCount
 // only session-long socket is CallViewModel's own signaling connection,
 // which carries no unread-count events), so without this poll a new DM
 // or notification never bumped either badge until the user switched
-// tabs (UnreadBadgeViewModelFactory's own scope above ZrpNavHost) or
+// tabs (UnreadBadgeViewModelFactory's own scope above DuskVornNavHost) or
 // pulled to refresh a relevant screen - the badge could sit stale for
 // the user's entire time on one tab.
 private const val UNREAD_POLL_INTERVAL_MS = 30_000L
@@ -28,7 +28,7 @@ private const val UNREAD_POLL_INTERVAL_MS = 30_000L
  * Backs the bottom nav's unread-notifications badge - real
  * GET /notifications/unread, the same endpoint the website's bell icon
  * uses for its own unread dot. Scoped above the NavHost (created once,
- * in ZrpNavHost, not per-screen) since the badge needs to stay visible
+ * in DuskVornNavHost, not per-screen) since the badge needs to stay visible
  * while any tab is showing, not just the Notifications tab's own
  * ViewModel, which only exists while that screen is composed.
  */
