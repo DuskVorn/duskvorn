@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MarketplaceRepository
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /** The same real GET /listings/favorites route MarketplaceFavoritesPage uses. */
 @Composable
@@ -67,7 +67,7 @@ fun ListingFavoritesScreen(onBack: () -> Unit, onListingClick: (String) -> Unit)
             }
             state.listings.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.FavoriteBorder,
                         title = stringResource(R.string.marketplace_no_favorites_yet),
                     )
