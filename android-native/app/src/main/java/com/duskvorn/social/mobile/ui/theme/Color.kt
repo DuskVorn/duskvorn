@@ -42,7 +42,7 @@ val DuskVornLightSurfaceContainer = Color(0xFFF9FAFB)
 val DuskVornLightSurfaceHigh = Color(0xFFF3F4F6)
 val DuskVornLightOutline = Color(0xFFE5E7EB)
 
-// Temporary source-compatibility aliases. Remove after all call sites are migrated.
+// Temporary source-compatibility aliases. Remove only after a repository-wide reference scan and successful native build.
 @Deprecated("Use DuskVornRed")
 val ZrpRed = DuskVornRed
 
