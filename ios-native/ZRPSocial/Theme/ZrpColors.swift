@@ -1,14 +1,14 @@
 import SwiftUI
 import UIKit
 
-/// The ZRP brand palette.
+/// The DuskVorn brand palette.
 ///
-/// Mirrors the `zrp.*` values in the web app's `tailwind.config.js`
-/// exactly. This is the single native source of truth for ZRP colour on
+/// Mirrors the DuskVorn design tokens in the web app's `tailwind.config.js`
+/// exactly. This is the single native source of truth for DuskVorn colour on
 /// iOS, kept in sync by hand with the web values rather than generated -
 /// there is no shared design-token pipeline between the frontends yet.
 ///
-/// The dark values are the primary design target (ZRP's black/red brand
+/// The dark values are the primary design target (DuskVorn's black/red brand
 /// identity); light exists for users who prefer or default to system
 /// light mode. Corrected from an earlier version of this comment that
 /// claimed the web app *defaults* to dark - it doesn't: `ThemeContext.tsx`
@@ -31,7 +31,7 @@ enum ZrpColor {
 
     /// Tailwind `green-500` - the website's repost/success accent
     /// (`PostCard.tsx` uses `text-green-500` for a reposted post). The one
-    /// UI meaning ZRP's own palette does not already cover.
+    /// UI meaning the DuskVorn palette does not already cover.
     static let green = Color(hex: 0x22C55E)
 
     /// Tailwind `yellow-500` - the website's "awaiting reply" state on a
@@ -44,7 +44,7 @@ enum ZrpColor {
 
     /// The badge palette, ported value-for-value from the website's
     /// `VerifiedBadge.tsx` (`BADGE_STYLES`) so an account reads the same
-    /// on every ZRP client. Tokens rather than hex in the badge view, so
+    /// across every DuskVorn client. Tokens rather than hex in the badge view, so
     /// the one place these are written down is here. They are a trust
     /// signal shared across platforms, not a UI accent: changing one
     /// here alone would make the same account look different on iOS
