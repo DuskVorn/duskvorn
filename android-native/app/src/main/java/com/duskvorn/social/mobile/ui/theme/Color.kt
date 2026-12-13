@@ -44,58 +44,58 @@ val DuskVornLightOutline = Color(0xFFE5E7EB)
 
 // Temporary source-compatibility aliases. Remove only after a repository-wide reference scan and successful native build.
 @Deprecated("Use DuskVornRed")
-val ZrpRed = DuskVornRed
+val DuskVornRed = DuskVornRed
 
 @Deprecated("Use DuskVornDarkRed")
-val ZrpDarkRed = DuskVornDarkRed
+val DuskVornDarkRed = DuskVornDarkRed
 
 @Deprecated("Use DuskVornWhite")
-val ZrpWhite = DuskVornWhite
+val DuskVornWhite = DuskVornWhite
 
 @Deprecated("Use DuskVornSilver")
-val ZrpSilver = DuskVornSilver
+val DuskVornSilver = DuskVornSilver
 
 @Deprecated("Use DuskVornCharcoal")
-val ZrpCharcoal = DuskVornCharcoal
+val DuskVornCharcoal = DuskVornCharcoal
 
 @Deprecated("Use DuskVornDeepBlack")
-val ZrpDeepBlack = DuskVornDeepBlack
+val DuskVornDeepBlack = DuskVornDeepBlack
 
 @Deprecated("Use DuskVornBlue")
-val ZrpBlue = DuskVornBlue
+val DuskVornBlue = DuskVornBlue
 
 @Deprecated("Use DuskVornBlueDark")
-val ZrpBlueDark = DuskVornBlueDark
+val DuskVornBlueDark = DuskVornBlueDark
 
 @Deprecated("Use DuskVornGreen")
-val ZrpGreen = DuskVornGreen
+val DuskVornGreen = DuskVornGreen
 
 @Deprecated("Use DuskVornSurfaceDim")
-val ZrpSurfaceDim = DuskVornSurfaceDim
+val DuskVornSurfaceDim = DuskVornSurfaceDim
 
 @Deprecated("Use DuskVornSurfaceLow")
-val ZrpSurfaceLow = DuskVornSurfaceLow
+val DuskVornSurfaceLow = DuskVornSurfaceLow
 
 @Deprecated("Use DuskVornSurfaceContainer")
-val ZrpSurfaceContainer = DuskVornSurfaceContainer
+val DuskVornSurfaceContainer = DuskVornSurfaceContainer
 
 @Deprecated("Use DuskVornSurfaceHigh")
-val ZrpSurfaceHigh = DuskVornSurfaceHigh
+val DuskVornSurfaceHigh = DuskVornSurfaceHigh
 
 @Deprecated("Use DuskVornSurfaceHighest")
-val ZrpSurfaceHighest = DuskVornSurfaceHighest
+val DuskVornSurfaceHighest = DuskVornSurfaceHighest
 
 @Deprecated("Use DuskVornOutline")
-val ZrpOutline = DuskVornOutline
+val DuskVornOutline = DuskVornOutline
 
 @Deprecated("Use DuskVornOutlineFaint")
-val ZrpOutlineFaint = DuskVornOutlineFaint
+val DuskVornOutlineFaint = DuskVornOutlineFaint
 
 @Deprecated("Use DuskVornLightSurfaceContainer")
-val ZrpLightSurfaceContainer = DuskVornLightSurfaceContainer
+val DuskVornLightSurfaceContainer = DuskVornLightSurfaceContainer
 
 @Deprecated("Use DuskVornLightSurfaceHigh")
-val ZrpLightSurfaceHigh = DuskVornLightSurfaceHigh
+val DuskVornLightSurfaceHigh = DuskVornLightSurfaceHigh
 
 @Deprecated("Use DuskVornLightOutline")
-val ZrpLightOutline = DuskVornLightOutline
+val DuskVornLightOutline = DuskVornLightOutline
