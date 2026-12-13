@@ -31,7 +31,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MessagesRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -72,7 +72,7 @@ fun GroupCreateScreen(onBack: () -> Unit, onCreated: (conversationId: String) ->
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
                 TextButton(onClick = { viewModel.create(onCreated) }, enabled = viewModel.canCreate()) {
-                    Text(stringResource(R.string.group_create_action), color = ZrpRed)
+                    Text(stringResource(R.string.group_create_action), color = DuskVornRed)
                 }
             }
         }
