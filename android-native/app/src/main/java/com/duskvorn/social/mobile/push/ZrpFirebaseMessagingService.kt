@@ -25,7 +25,7 @@ import com.duskvorn.social.mobile.network.ApiClient
  * no separate polling path (this is push, delivered by the OS itself
  * whenever the server side sends via its Firebase service-account
  * credential; see src/lib/fcm.ts on the web repo). The default
- * notification channel ("zrp_general") is created once in
+ * notification channel ("duskvorn_general") is created once in
  * ZrpApplication.onCreate() rather than lazily here, since Android
  * requires a channel to exist before any notification posted to it
  * will show.
@@ -65,10 +65,10 @@ class ZrpFirebaseMessagingService : FirebaseMessagingService() {
         // sendPushNotification callers pass per notification type - e.g.
         // /post/{postId} for a like or comment, /profile/{username} for a
         // follow. Routing the tap through that real URL as a
-        // https://zrp.one deep link (rather than the bare "open
+        // https://www.duskvorn.com deep link (rather than the bare "open
         // MainActivity to wherever it was" Intent this used to build)
         // reuses the same real, already-verified deep-link intent-filter
-        // AndroidManifest.xml declares for zrp.one links - the same
+        // AndroidManifest.xml declares for www.duskvorn.com links - the same
         // mechanism ZrpNavHost's own composables already register
         // per-route deepLinks for, not a new/invented navigation path.
         // setPackage keeps this resolving straight to this app instead of
@@ -77,7 +77,7 @@ class ZrpFirebaseMessagingService : FirebaseMessagingService() {
         // generic "just open the app" behavior rather than crashing on a
         // malformed Uri.
         val openIntent = if (!url.isNullOrBlank()) {
-            Intent(Intent.ACTION_VIEW, Uri.parse("https://zrp.one$url")).apply {
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://www.duskvorn.com$url")).apply {
                 setPackage(packageName)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
@@ -118,6 +118,6 @@ class ZrpFirebaseMessagingService : FirebaseMessagingService() {
     companion object {
         // Matches R.string.default_notification_channel_id and the
         // channel ZrpApplication creates at startup.
-        const val CHANNEL_ID = "zrp_general"
+        const val CHANNEL_ID = "duskvorn_general"
     }
 }
