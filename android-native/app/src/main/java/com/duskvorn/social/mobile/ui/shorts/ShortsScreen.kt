@@ -78,12 +78,12 @@ import com.duskvorn.social.mobile.data.PostsRepository
 import com.duskvorn.social.mobile.network.Post
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatCount
 
 /**
- * ZRP Shorts - ported from shorts/page.tsx: a full-screen vertical
+ * DuskVorn Shorts - ported from shorts/page.tsx: a full-screen vertical
  * video feed against the same real GET /api/videos (filtered video
  * posts, same Post shape and cursor pagination as every other feed)
  * and like/repost/comment interaction model PostCard already uses
@@ -130,7 +130,7 @@ fun ShortsScreen(
                     Text(text = stringResource(R.string.shorts_no_shorts_yet), color = Color.White, modifier = Modifier.padding(32.dp))
                     Button(
                         onClick = { showUpload = true },
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     ) {
                         Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Text(text = stringResource(R.string.shorts_post_a_short), modifier = Modifier.padding(start = 6.dp))
@@ -155,7 +155,7 @@ fun ShortsScreen(
         }
 
         // No statusBarsPadding() here: this screen is hosted inside
-        // ZrpNavHost's Scaffold, whose NavHost already applies
+        // DuskVornNavHost's Scaffold, whose NavHost already applies
         // Modifier.padding(innerPadding), and with no topBar that
         // innerPadding.top *is* the status-bar inset. Adding it again
         // pushed this row down by two status bars.
@@ -302,7 +302,7 @@ private fun ShortItem(
             Icon(
                 Icons.Filled.Favorite,
                 contentDescription = null,
-                tint = ZrpRed,
+                tint = DuskVornRed,
                 modifier = Modifier.size(96.dp),
             )
         }
@@ -328,7 +328,7 @@ private fun ShortItem(
         // "controls sit too high" real-device report), and on a narrow
         // screen a long caption ran underneath it.
         //
-        // No navigationBarsPadding() either: the Scaffold in ZrpNavHost
+        // No navigationBarsPadding() either: the Scaffold in DuskVornNavHost
         // already insets this content above both the bottom bar and the
         // system navigation bar via NavHost's padding(innerPadding), so
         // adding it here counted that inset a second time on top of the
@@ -386,7 +386,7 @@ private fun ShortItem(
             ) {
                 ShortActionButton(
                     icon = if (post.liked == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    tint = if (post.liked == true) ZrpRed else Color.White,
+                    tint = if (post.liked == true) DuskVornRed else Color.White,
                     count = post._count.likes,
                     contentDescription = stringResource(R.string.shorts_like),
                     onClick = onLike,
@@ -400,7 +400,7 @@ private fun ShortItem(
                 )
                 ShortActionButton(
                     icon = Icons.Filled.Repeat,
-                    tint = if (post.reposted == true) ZrpGreen else Color.White,
+                    tint = if (post.reposted == true) DuskVornGreen else Color.White,
                     count = post._count.reposts,
                     contentDescription = stringResource(R.string.shorts_repost),
                     onClick = onRepost,
@@ -417,7 +417,7 @@ private fun ShortItem(
                     onClick = {
                         val sendIntent = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, "https://zrp.one/post/${post.id}")
+                            putExtra(Intent.EXTRA_TEXT, "https://duskvorn.one/post/${post.id}")
                         }
                         context.startActivity(Intent.createChooser(sendIntent, shareTitle))
                     },
