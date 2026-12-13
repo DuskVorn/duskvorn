@@ -77,10 +77,10 @@ export default function ContactPage() {
             {t("contact.reportIssueDesc")}
           </p>
           <a
-            href="mailto:security@zrp.one"
+            href="mailto:legal@duskvorn.com"
             className="text-zrp-red hover:underline font-medium"
           >
-            security@zrp.one
+            legal@duskvorn.com
           </a>
         </div>
 
