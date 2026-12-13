@@ -42,7 +42,7 @@ function detectBrowserLanguage(): Language {
 // text consistently uses DuskVorn without rewriting technical identifiers,
 // route names, or user-supplied interpolation values.
 function normalizeBrand(str: string) {
-  return str.replace(/\bZRP\b/g, "DuskVorn").replace(/\bZrp\b/g, "DuskVorn");
+  return str.replace(/\bzrp\b/gi, "DuskVorn");
 }
 
 function interpolate(str: string, params?: Record<string, string | number>) {
