@@ -66,7 +66,7 @@ import com.duskvorn.social.mobile.ui.components.EmptyStateAction
 import com.duskvorn.social.mobile.ui.components.PostSkeletonList
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -187,7 +187,7 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Filled.Refresh,
                                 contentDescription = stringResource(R.string.home_refresh_feed_cd),
-                                tint = if (state.isRefreshing) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (state.isRefreshing) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier
                                     .size(18.dp)
                                     .rotate(rotation),
