@@ -14,9 +14,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
  *
  * The list is deliberately corporate/legal/support only (About, Help,
  * Contact, Charity, Transparency, and the legal pages) - the same kind
- * of thing X's own footer links to. Careers, Investors, Press Kit, ZRP
+ * of thing X's own footer links to. Careers, Investors, Press Kit, DuskVorn
  * News and Become a Journalist were cut on request to keep the row
- * shorter still. Product surfaces like Marketplace, Music, Play and ZRP
+ * shorter still. Product surfaces like Marketplace, Music, Play and DuskVorn
  * AI already have their own entry points in Header/Sidebar/BottomNav
  * and don't belong in a footer.
  *
@@ -109,7 +109,7 @@ export default function Footer() {
           stale.
         */}
         <p className="mt-2.5 text-center text-[11px] leading-4 text-gray-400 dark:text-gray-500 sm:mt-3">
-          © {new Date().getFullYear()} ZRP{" "}
+          © {new Date().getFullYear()} DuskVorn{" "}
           <span role="img" aria-label="Switzerland">
             🇨🇭
           </span>
