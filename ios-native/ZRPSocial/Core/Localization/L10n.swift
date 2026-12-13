@@ -5,12 +5,12 @@ import SwiftUI
 ///
 /// Every user-facing string resolves through here, never through a
 /// literal in a view. Keys are the compiler-checked `L10nKey` cases
-/// generated from ZRP's own web translation dictionary, so iOS copy and
+/// generated from DuskVorn's web translation dictionary, so iOS copy and
 /// web copy cannot drift and a renamed key breaks the build rather than
 /// rendering a raw key on screen.
 ///
 /// ### Placeholders
-/// ZRP's shared copy uses web-style `{name}` tokens (`"{n} saved"`,
+/// DuskVorn's shared copy uses web-style `{name}` tokens (`"{n} saved"`,
 /// `"{name} liked your post"`), not `printf` specifiers. Those are
 /// substituted here rather than converted at generation time: converting
 /// them to `%@`/`%d` would silently break any language whose grammar
@@ -22,7 +22,7 @@ enum L10n {
     ///
     /// `nil` (the default) means "follow the system language", which is
     /// what iOS does natively. Phase 17 adds the in-app language picker
-    /// ZRP has on web by pointing this at a specific `.lproj` bundle;
+    /// DuskVorn has on web by pointing this at a specific `.lproj` bundle;
     /// everything else in the app already goes through this type, so
     /// that change lands in one place.
     nonisolated(unsafe) private static var overrideBundle: Bundle?
