@@ -337,6 +337,3 @@ final class DuskVornSocket: ObservableObject {
     }
 }
 
-
-@available(*, deprecated, renamed: "DuskVornSocket")
-typealias ZrpSocket = DuskVornSocket
