@@ -170,7 +170,6 @@ export default function Sidebar() {
     { href: "/live-video", icon: Video, label: t("nav.liveVideo") },
     { href: "/play", icon: Gamepad2, label: t("nav.play") },
     { href: "/opportunity", icon: Briefcase, label: t("nav.opportunity") },
-    { href: "/launchpad", icon: Rocket, label: t("nav.launchpad") },
     { href: "/aid", icon: HeartHandshake, label: t("nav.help") },
     { href: "/search", icon: Search, label: t("nav.search") },
     {

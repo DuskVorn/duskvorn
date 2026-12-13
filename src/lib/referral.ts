@@ -1,5 +1,4 @@
-import { Prisma, ReferralCommissionSource } from "@prisma/client";
-import { prisma } from "@/lib/db";
+import { Prisma } from "@prisma/client";
 
 /*
  * ZRP Launchpad affiliate/referral program.
@@ -42,61 +41,13 @@ export async function attributeReferral(
 }
 
 /**
- * Credits REFERRAL_COMMISSION_RATE of `feeAmount` (USDC) to the ambassador
- * who referred `referredUserId`, if any, and if that ambassador is
- * currently in good standing (status APPROVED - re-checked here, not at
- * attribution time, so a since-suspended ambassador's existing referrals
- * simply stop earning without any retroactive cleanup). A no-op, not an
- * error, when there is no referral or the referrer isn't APPROVED.
- *
- * Idempotent per (sourceType, sourceId): the unique constraint on
- * ReferralCommission is the actual race-proof guard, so this is safe to
- * call more than once for the same fee event (e.g. a retried request) -
- * a duplicate call simply credits nothing the second time. Never throws:
- * commission crediting is best-effort bookkeeping layered on top of an
- * already-successful, already-paid fee event, so a failure here must
- * never fail the caller's own response.
+ * Launchpad fee commissions have been retired. Kept as a no-op compatibility
+ * export while any remaining call sites are removed; signup attribution
+ * remains available to the Ambassador programme.
  */
 export async function creditReferralCommission(
-  sourceType: ReferralCommissionSource,
-  sourceId: string,
-  referredUserId: string,
-  feeAmount: number
-): Promise<void> {
-  try {
-    const referral = await prisma.referral.findUnique({
-      where: { referredUserId },
-      include: { ambassadorProfile: { select: { userId: true, status: true } } },
-    });
-    if (!referral || referral.ambassadorProfile.status !== "APPROVED") return;
-
-    // Round to USDC's 6 decimals - feeAmount itself already came from an
-    // on-chain-verified transfer, so this only guards against binary
-    // float drift in the multiplication itself.
-    const commissionAmount = Math.round(feeAmount * REFERRAL_COMMISSION_RATE * 1e6) / 1e6;
-    if (commissionAmount <= 0) return;
-
-    await prisma.$transaction([
-      prisma.referralCommission.create({
-        data: { referralId: referral.id, sourceType, sourceId, feeAmount, commissionAmount },
-      }),
-      prisma.creatorProfile.upsert({
-        where: { userId: referral.ambassadorProfile.userId },
-        create: {
-          userId: referral.ambassadorProfile.userId,
-          totalEarnings: commissionAmount,
-          balance: commissionAmount,
-        },
-        update: {
-          totalEarnings: { increment: commissionAmount },
-          balance: { increment: commissionAmount },
-        },
-      }),
-    ]);
-  } catch (err: unknown) {
-    // P2002 here means this exact (sourceType, sourceId) was already
-    // credited - an expected, harmless race with a retry, not a bug.
-    if ((err as { code?: string } | null)?.code === "P2002") return;
-    console.error("Referral commission crediting failed:", err);
-  }
-}
+  _sourceType: string,
+  _sourceId: string,
+  _referredUserId: string,
+  _feeAmount: number
+): Promise<void> {}
