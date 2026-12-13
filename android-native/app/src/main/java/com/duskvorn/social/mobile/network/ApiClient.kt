@@ -9,7 +9,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 /**
- * Base HTTP client for the existing ZRP REST API (the web repo's
+ * Base HTTP client for the existing DuskVorn REST API (the web repo's
  * src/app/api routes) - no backend rewrite, this talks to the same
  * endpoints the website itself calls. Authenticated requests attach the
  * mobile session token (from POST /mobile/auth/login) as the exact same
@@ -19,7 +19,7 @@ import retrofit2.converter.gson.GsonConverterFactory
  * routes needs to change for a native client to use them.
  */
 object ApiClient {
-    private const val BASE_URL = "https://zrp.one/api/"
+    private const val BASE_URL = "https://www.duskvorn.com/api/"
 
     private lateinit var tokenStore: TokenStore
     private lateinit var composerDraftStore: ComposerDraftStore
@@ -51,14 +51,14 @@ object ApiClient {
     // members.
     fun getTokenStore(): TokenStore {
         check(::tokenStore.isInitialized) {
-            "ApiClient.init(context) must be called (see ZrpApplication) before use."
+            "ApiClient.init(context) must be called (see DuskVornApplication) before use."
         }
         return tokenStore
     }
 
     fun getComposerDraftStore(): ComposerDraftStore {
         check(::composerDraftStore.isInitialized) {
-            "ApiClient.init(context) must be called (see ZrpApplication) before use."
+            "ApiClient.init(context) must be called (see DuskVornApplication) before use."
         }
         return composerDraftStore
     }
@@ -124,7 +124,7 @@ object ApiClient {
 
     private val retrofit: Retrofit by lazy {
         check(::tokenStore.isInitialized) {
-            "ApiClient.init(context) must be called (see ZrpApplication) before any request."
+            "ApiClient.init(context) must be called (see DuskVornApplication) before any request."
         }
         Retrofit.Builder()
             .baseUrl(BASE_URL)
