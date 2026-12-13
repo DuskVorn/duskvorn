@@ -16,24 +16,29 @@ SKIP = {
 hits = 0
 path_hits = 0
 
-for path in sorted(ROOT.rglob("*")):
-    if not path.is_file() or any(part in SKIP for part in path.parts):
-        continue
-    rel = path.relative_to(ROOT).as_posix()
-    if NEEDLE in rel.casefold():
-        print(f"PATH: {rel}")
-        path_hits += 1
-    try:
-        raw = path.read_bytes()
-        if b"\x00" in raw:
+import os
+
+for current_root, directories, filenames in os.walk(ROOT, topdown=True):
+    # Prune excluded directories before os.walk descends into them.
+    directories[:] = sorted(name for name in directories if name not in SKIP)
+
+    for filename in sorted(filenames):
+        path = Path(current_root) / filename
+        rel = path.relative_to(ROOT).as_posix()
+        if NEEDLE in rel.casefold():
+            print(f"PATH: {rel}")
+            path_hits += 1
+        try:
+            raw = path.read_bytes()
+            if b"\\x00" in raw:
+                continue
+            content = raw.decode("utf-8")
+        except (OSError, UnicodeDecodeError):
             continue
-        content = raw.decode("utf-8")
-    except (OSError, UnicodeDecodeError):
-        continue
-    category = "HISTORICAL_MIGRATION" if rel.startswith("prisma/migrations/") else "SOURCE"
-    for number, line in enumerate(content.splitlines(), 1):
-        if NEEDLE in line.casefold():
-            print(f"{category}: {rel}:{number}: {line[:300]}")
-            hits += 1
+        category = "HISTORICAL_MIGRATION" if rel.startswith("prisma/migrations/") else "SOURCE"
+        for number, line in enumerate(content.splitlines(), 1):
+            if NEEDLE in line.casefold():
+                print(f"{category}: {rel}:{number}: {line[:300]}")
+                hits += 1
 
 print(f"SUMMARY: {hits} text-line hits; {path_hits} path-name hits.")
