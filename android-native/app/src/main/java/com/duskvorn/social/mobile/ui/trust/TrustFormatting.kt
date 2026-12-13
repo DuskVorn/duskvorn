@@ -113,7 +113,7 @@ fun trustCategoryLabel(category: String): String = when (category) {
     "PROFILE" -> stringResource(R.string.trust_category_profile)
     "HISTORY" -> stringResource(R.string.trust_category_history)
     "COMMUNITY" -> stringResource(R.string.trust_category_community)
-    else -> stringResource(R.string.trust_category_zrp)
+    else -> stringResource(R.string.trust_category_duskvorn)
 }
 
 @Composable
