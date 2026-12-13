@@ -52,7 +52,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MarketplaceRepository
 import com.duskvorn.social.mobile.network.ListingSummary
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * My Listings - ported from src/app/marketplace/my-listings/page.tsx:
@@ -217,7 +217,7 @@ private fun MyListingRow(
                     text = categoryLabel(listing.category),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
