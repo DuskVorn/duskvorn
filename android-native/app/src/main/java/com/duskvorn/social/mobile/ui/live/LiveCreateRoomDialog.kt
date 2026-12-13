@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.CommunitySummary
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 import java.util.Calendar
 
@@ -141,10 +141,10 @@ fun LiveCreateRoomDialog(
                                 .weight(1f)
                                 .border(
                                     width = 1.dp,
-                                    color = if (selected) ZrpRed else MaterialTheme.colorScheme.outline,
+                                    color = if (selected) DuskVornRed else MaterialTheme.colorScheme.outline,
                                     shape = RoundedCornerShape(12.dp),
                                 )
-                                .background(if (selected) ZrpRed else MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
+                                .background(if (selected) DuskVornRed else MaterialTheme.colorScheme.surface, RoundedCornerShape(12.dp))
                                 .clickable { visibility = value }
                                 .padding(vertical = Spacing.sm),
                             contentAlignment = Alignment.Center,
