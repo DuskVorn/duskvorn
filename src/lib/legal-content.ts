@@ -334,7 +334,7 @@ export const TERMS_CONFIG: PageConfig = {
         P("terms.disputes.p1Prefix", "terms.disputes.p1Bold", "terms.disputes.p1Suffix"),
         P("terms.disputes.p2"),
         BULLETS(["terms.disputes.item1"], ["terms.disputes.item2"], ["terms.disputes.item3"]),
-        P("terms.disputes.contactPrefix", "support@zrp.one", "terms.disputes.contactSuffix"),
+        P("terms.disputes.contactPrefix", "support@duskvorn.com", "terms.disputes.contactSuffix"),
       ],
     },
     {
@@ -413,8 +413,8 @@ export const TERMS_CONFIG: PageConfig = {
       body: [
         P("terms.contact.p1"),
         CARDS(
-          card(["terms.contact.generalSupport"], undefined, ["support@zrp.one"]),
-          card(["terms.contact.privacyInquiries"], undefined, ["privacy@zrp.one"])
+          card(["terms.contact.generalSupport"], undefined, ["support@duskvorn.com"]),
+          card(["terms.contact.privacyInquiries"], undefined, ["privacy@duskvorn.com"])
         ),
         P("terms.contact.p2"),
       ],
@@ -447,8 +447,8 @@ export const PRIVACY_CONFIG: PageConfig = {
       body: [
         P("privacy.controller.p1Bold", "privacy.controller.p1Suffix"),
         CARDS(
-          card(["privacy.controller.privacyInquiries"], undefined, ["privacy@zrp.one"]),
-          card(["privacy.controller.generalSupport"], undefined, ["support@zrp.one"])
+          card(["privacy.controller.privacyInquiries"], undefined, ["privacy@duskvorn.com"]),
+          card(["privacy.controller.generalSupport"], undefined, ["support@duskvorn.com"])
         ),
         CALLOUT("privacy.controller.calloutBold", "privacy.controller.calloutText"),
       ],
@@ -564,7 +564,7 @@ export const PRIVACY_CONFIG: PageConfig = {
           card(["privacy.rights.withdrawTitle"], ["privacy.rights.withdrawText"]),
           card(["privacy.rights.complaintTitle"], ["privacy.rights.complaintText"])
         ),
-        P("privacy.rights.contactPrefix", "privacy@zrp.one", "privacy.rights.contactSuffix"),
+        P("privacy.rights.contactPrefix", "privacy@duskvorn.com", "privacy.rights.contactSuffix"),
       ],
     },
     {
@@ -586,7 +586,7 @@ export const PRIVACY_CONFIG: PageConfig = {
       id: "children",
       number: "12",
       title: ["privacy.h.children"],
-      body: [P("privacy.children.p1"), P("privacy.children.p2Prefix", "privacy@zrp.one", ".")],
+      body: [P("privacy.children.p1"), P("privacy.children.p2Prefix", "privacy@duskvorn.com", ".")],
     },
     {
       id: "moderation",
@@ -629,7 +629,7 @@ export const PRIVACY_CONFIG: PageConfig = {
       body: [
         P("privacy.changes.p1"),
         P("privacy.changes.p2"),
-        CALLOUT("privacy.changes.calloutPrefix", "zrp.one/privacy", "."),
+        CALLOUT("privacy.changes.calloutPrefix", "duskvorn.com/privacy", "."),
       ],
     },
     {
@@ -639,8 +639,8 @@ export const PRIVACY_CONFIG: PageConfig = {
       body: [
         P("privacy.contact.p1"),
         CARDS(
-          card(["privacy.contact.privacyLabel"], undefined, ["privacy@zrp.one"]),
-          card(["privacy.contact.supportLabel"], undefined, ["support@zrp.one"])
+          card(["privacy.contact.privacyLabel"], undefined, ["privacy@duskvorn.com"]),
+          card(["privacy.contact.supportLabel"], undefined, ["support@duskvorn.com"])
         ),
         P("privacy.contact.p2"),
       ],
@@ -713,7 +713,7 @@ export const GUIDELINES_CONFIG: PageConfig = {
   ],
 };
 
-// ─── ZRP Community & Leadership Code (src/app/community-code/page.tsx) ───
+// ─── DuskVorn Community & Leadership Code (src/app/community-code/page.tsx) ───
 //
 // Section A deliberately reuses the exact same resolved blocks as
 // GUIDELINES_CONFIG's "user-conduct"/"content"/"moderation"/"reporting"
@@ -959,12 +959,12 @@ export const CONTACT_CONFIG: PageConfig = {
     {
       id: "general-support",
       title: ["contact.generalSupport"],
-      body: [P("contact.generalSupportDesc"), CARDS(card([], undefined, ["support@zrp.one"]))],
+      body: [P("contact.generalSupportDesc"), CARDS(card([], undefined, ["support@duskvorn.com"]))],
     },
     {
       id: "report-issue",
       title: ["contact.reportIssue"],
-      body: [P("contact.reportIssueDesc"), CARDS(card([], undefined, ["security@zrp.one"]))],
+      body: [P("contact.reportIssueDesc"), CARDS(card([], undefined, ["security@duskvorn.com"]))],
     },
     {
       id: "more-help",
@@ -996,7 +996,7 @@ export function resolveMoreHelpText(lang: Language): string {
 // ─── About (src/app/about/page.tsx) ───────────────────────────────────────
 // Mirrors the web page's 10-section structure exactly (see AboutPage in
 // src/app/about/page.tsx) so this native content feed and the web page
-// can never describe ZRP differently. The three "What ZRP Stands For"
+// can never describe ZRP differently. The three "What DuskVorn Stands For"
 // pillars go through CARDS with a two-paragraph text array joined per
 // card, the same joinParts natural-paragraph-concatenation pattern used
 // elsewhere in this file (e.g. the "story" section's old P(...) calls) -
@@ -1061,13 +1061,13 @@ export const ABOUT_CONFIG: PageConfig = {
 };
 
 // ─── Careers (src/app/careers/page.tsx) ───────────────────────────────────
-// The hero's own two CTAs (mailto:careers@zrp.one, a link back to
+// The hero's own two CTAs (mailto:careers@duskvorn.com, a link back to
 // /about) and the closing section's mailto button aren't reproduced as
 // tappable actions - matching CONTACT_CONFIG's own precedent, every
 // address here is plain informational text (LegalCardView's `meta`
 // lines render as plain Text, not a link) rather than a second,
 // divergent way to leave the app beyond LegalScreen's own "no link
-// back to zrp.one" design.
+// back to duskvorn.com" design.
 export const CAREERS_CONFIG: PageConfig = {
   title: ["careers.heroTitle1", "careers.heroTitle2"],
   subtitle: ["careers.heroSubtitle"],
@@ -1088,7 +1088,7 @@ export const CAREERS_CONFIG: PageConfig = {
       title: ["careers.openPositionsHeading"],
       body: [
         CARDS(
-          card(["careers.noOpenRolesTitle"], ["careers.noOpenRolesDesc"], ["careers@zrp.one"]),
+          card(["careers.noOpenRolesTitle"], ["careers.noOpenRolesDesc"], ["careers@duskvorn.com"]),
         ),
       ],
     },
@@ -1107,7 +1107,7 @@ export const CAREERS_CONFIG: PageConfig = {
     {
       id: "closing",
       title: ["careers.closingTitle"],
-      body: [P("careers.closingDesc"), CARDS(card([], undefined, ["careers@zrp.one"]))],
+      body: [P("careers.closingDesc"), CARDS(card([], undefined, ["careers@duskvorn.com"]))],
     },
   ],
 };
@@ -1392,7 +1392,7 @@ export const HELP_CONFIG: PageConfig = {
           card(["help.support.step2Title"], ["help.support.step2Text"]),
           card(["help.support.step3Title"], ["help.support.step3Text"])
         ),
-        CARDS(card(["help.support.openSupportBtn"], undefined, ["support@zrp.one"])),
+        CARDS(card(["help.support.openSupportBtn"], undefined, ["support@duskvorn.com"])),
       ],
     },
     {
@@ -1648,7 +1648,7 @@ export const PRESS_CONFIG: PageConfig = {
       id: "overview",
       title: ["press.overviewHeading"],
       body: [
-        P("ZRP Social", "press.overviewIntro"),
+        P("DuskVorn", "press.overviewIntro"),
         BULLETS(
           ["press.pillar1Title", ":", "press.pillar1Desc"],
           ["press.pillar2Title", ":", "press.pillar2Desc"],
@@ -1675,7 +1675,7 @@ export const PRESS_CONFIG: PageConfig = {
       id: "charity-commitment",
       title: ["press.charityCommitmentHeading"],
       body: [
-        P("ZRP Social", "press.notJustAnotherNetwork", "press.notJustAnotherNetworkBold", "press.notJustAnotherNetworkRest"),
+        P("DuskVorn", "press.notJustAnotherNetwork", "press.notJustAnotherNetworkBold", "press.notJustAnotherNetworkRest"),
         CARDS(
           card(["35%"], ["press.netProfitsLabel"]),
           card(["👶📚🏥🌍"], ["press.fourCausesLabel"])
@@ -1695,7 +1695,7 @@ export const PRESS_CONFIG: PageConfig = {
         P("press.brandAssetsDesc"),
         H("press.colorPaletteHeading"),
         CARDS(
-          card(["ZRP Red"], undefined, ["#FF2D2D"]),
+          card(["DuskVorn Red"], undefined, ["#FF2D2D"]),
           card(["Dark Red"], undefined, ["#B10000"]),
           card(["White"], undefined, ["#FFFFFF"]),
           card(["Silver"], undefined, ["#BDDBDB"]),
@@ -1711,8 +1711,8 @@ export const PRESS_CONFIG: PageConfig = {
       title: ["press.pressContactHeading"],
       body: [
         CARDS(
-          card(["press.emailLabel"], undefined, ["press@zrp.one"]),
-          card(["press.websiteLabel"], undefined, ["zrp.one"])
+          card(["press.emailLabel"], undefined, ["press@duskvorn.com"]),
+          card(["press.websiteLabel"], undefined, ["duskvorn.com"])
         ),
         P("press.mediaInquiriesNote"),
         CALLOUT("press.missionQuote"),
@@ -1723,7 +1723,7 @@ export const PRESS_CONFIG: PageConfig = {
 };
 
 // ─── Investors (src/app/investors/page.tsx) ───────────────────────────────
-// Mirrors the web page's own section order exactly (Hero -> What Is ZRP ->
+// Mirrors the web page's own section order exactly (Hero -> What Is DuskVorn ->
 // Problem -> Approach -> Platform Ecosystem -> Traction -> Business Model ->
 // Market Opportunity -> Technology -> Security -> Swiss positioning ->
 // Social Impact -> Roadmap -> Growth Opportunities -> Investor Types -> CTA
@@ -1732,7 +1732,7 @@ export const PRESS_CONFIG: PageConfig = {
 // src/app/investors/page.tsx and the "investors.*" block in
 // src/lib/translations.ts. The CTA email/links are informational text here
 // (same precedent as CAREERS_CONFIG/CONTACT_CONFIG), not a tappable action.
-// A URL fragment like "zrp.one/transparency" is a literal, not a
+// A URL fragment like "duskvorn.com/transparency" is a literal, not a
 // translation key, matching how "195K+" was already handled elsewhere in
 // this file - it reads identically in every language by definition.
 function investorFaqItems(): { question: string[]; answer: string[] }[] {
@@ -1793,9 +1793,9 @@ export const INVESTORS_CONFIG: PageConfig = {
         ),
         CALLOUT(
           "investors.traction.noteBefore",
-          "zrp.one/transparency",
+          "duskvorn.com/transparency",
           "investors.traction.noteAnd",
-          "zrp.one/charity",
+          "duskvorn.com/charity",
           "investors.traction.noteEnd"
         ),
       ],
@@ -1847,7 +1847,7 @@ export const INVESTORS_CONFIG: PageConfig = {
       title: ["investors.security.heading"],
       body: [
         P("investors.security.p1"),
-        P("investors.security.p2Before", "zrp.one/transparency", "investors.security.p2After"),
+        P("investors.security.p2Before", "duskvorn.com/transparency", "investors.security.p2After"),
         CALLOUT("investors.security.p3"),
       ],
     },
@@ -1860,7 +1860,7 @@ export const INVESTORS_CONFIG: PageConfig = {
       id: "social-impact",
       title: ["investors.impact.heading"],
       body: [
-        P("investors.impact.bodyBefore", "zrp.one/charity", "investors.impact.bodyAfter"),
+        P("investors.impact.bodyBefore", "duskvorn.com/charity", "investors.impact.bodyAfter"),
         CARDS(card(["35%"], ["investors.impact.statLabel"])),
       ],
     },
@@ -1910,7 +1910,7 @@ export const INVESTORS_CONFIG: PageConfig = {
       title: ["investors.cta.heading"],
       body: [
         P("investors.cta.body"),
-        CARDS(card([], undefined, ["investors@zrp.one"])),
+        CARDS(card([], undefined, ["investors@duskvorn.com"])),
       ],
     },
     {
@@ -2217,7 +2217,7 @@ export const FAQ_CONFIG: PageConfig = {
         P("faq.deleteAccountFaq.seeMorePrefix", "faq.deleteAccountFaq.seeMoreLink", "faq.deleteAccountFaq.seeMoreSuffix"),
       ],
     },
-    // ── ZRP Trust Passport ──
+    // ── DuskVorn Trust Passport ──
     {
       id: "what-is-trust-passport",
       title: ["faq.whatIsTrustPassport.q"],
@@ -2350,7 +2350,7 @@ export const FAQ_CONFIG: PageConfig = {
       title: ["faq.impactBadge.q"],
       body: [P("faq.impactBadge.p1"), P("faq.impactBadge.note")],
     },
-    // ── ZRP Market Plus ──
+    // ── DuskVorn Market Plus ──
     {
       id: "what-is-market-plus",
       title: ["faq.whatIsMarketPlus.q"],
