@@ -64,7 +64,7 @@ import com.duskvorn.social.mobile.ui.components.repostFailureMessage
 import com.duskvorn.social.mobile.ui.stories.StoriesRail
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
 import com.duskvorn.social.mobile.ui.components.PostSkeletonList
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.ZrpRed
 import com.duskvorn.social.mobile.util.localizedError
@@ -253,7 +253,7 @@ fun HomeScreen(
                 // experience for every brand-new account, so that blank
                 // screen was the first thing a new user saw.
                 if (state.error != null && state.posts.isEmpty()) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.CloudOff,
                         title = localizedError(state.error)!!,
                         primaryAction = EmptyStateAction(
@@ -269,7 +269,7 @@ fun HomeScreen(
                     PostSkeletonList(modifier = Modifier.fillMaxSize())
                 } else if (state.posts.isEmpty()) {
                     if (activeTab == FeedTab.FOLLOWING) {
-                        ZrpEmptyState(
+                        DuskVornEmptyState(
                             icon = Icons.Filled.Group,
                             title = stringResource(R.string.home_empty_following_title),
                             body = stringResource(R.string.home_empty_following_subtitle),
@@ -291,7 +291,7 @@ fun HomeScreen(
                             modifier = Modifier.align(Alignment.Center),
                         )
                     } else {
-                        ZrpEmptyState(
+                        DuskVornEmptyState(
                             icon = Icons.Filled.AutoAwesome,
                             title = stringResource(R.string.feed_no_posts),
                             body = stringResource(R.string.feed_check_back_later),
@@ -314,7 +314,7 @@ fun HomeScreen(
                     var editError by remember { mutableStateOf<String?>(null) }
 
                     // Bottom content padding beyond the Scaffold's own
-                    // bottomBar-height innerPadding (ZrpNavHost.kt's
+                    // bottomBar-height innerPadding (DuskVornNavHost.kt's
                     // NavHost already reserves that) - the same real gap
                     // fixed on ProfileScreen's own feed LazyColumn, for
                     // the same reason: without it the last post's text
