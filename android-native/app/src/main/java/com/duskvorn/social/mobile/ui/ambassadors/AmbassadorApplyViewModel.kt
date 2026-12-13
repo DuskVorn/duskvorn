@@ -55,7 +55,7 @@ data class AmbassadorApplyUiState(
 }
 
 /**
- * Become a ZRP Ambassador - ported from src/app/ambassadors/apply/page.tsx.
+ * Become a DuskVorn Ambassador - ported from src/app/ambassadors/apply/page.tsx.
  * Submits only ever creates a PENDING application (see
  * AmbassadorsRepository's own KDoc) - this screen never claims the
  * user is an ambassador on success, only that their application is
