@@ -57,7 +57,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private enum class StudioTab { TRACKS, ALBUMS, ARTIST }
@@ -117,7 +117,7 @@ fun StudioScreen(onBack: () -> Unit) {
                     text = stringResource(R.string.music_shell_studio_eyebrow),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
                 Text(
                     text = stringResource(R.string.music_shell_studio_label),
@@ -391,7 +391,7 @@ private fun ArtistProfileForm(
         if (state.saved) {
             Text(
                 text = stringResource(R.string.music_studio_artist_profile_saved),
-                color = ZrpRed,
+                color = DuskVornRed,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = Spacing.sm),
             )
