@@ -1,4 +1,4 @@
-# ZRP Live Audio: Architecture
+# DuskVorn Live Audio: Architecture
 
 Status: backend implemented (domain model, authorization, realtime
 signaling, moderation, notifications, discovery, cleanup, LiveKit
@@ -7,14 +7,14 @@ integration), plus a functional web client (`/live-audio`,
 when this document was first written, each built a full native Live
 Audio client in a later pass (`android-native/.../ui/liveaudio/`,
 `ios-native/.../Features/LiveAudio/`) against this same backend contract,
-unchanged. See `ios-native/PARITY.md`'s "ZRP Live Audio" table for the
+unchanged. See `ios-native/PARITY.md`'s "DuskVorn Live Audio" table for the
 current, row-by-row status on both native platforms, and section 12
 below for this document's own (now partially superseded) platform
 notes.
 
 ## 1. What already exists, and what this reuses
 
-ZRP already has one realtime voice/video primitive: 1:1 WebRTC calls
+DuskVorn already has one realtime voice/video primitive: 1:1 WebRTC calls
 (`server.js`'s `call-user`/`accept-call`/`reject-call`/`end-call` Socket.IO
 events, `socket-authz.js`'s `createCallRegistry`, `/api/turn-credentials`,
 `simple-peer` on web, native WebRTC on Android **and iOS**
@@ -97,7 +97,7 @@ handling is the SFU vendor's problem, not ours to re-invent per platform.
   is "change one environment variable."
 - **Ships real client SDKs for Web, Android (Kotlin), and iOS (Swift)**
   that wrap WebRTC internally. This is the concrete way iOS gains real
-  audio capability for the first time, without ZRP hand-building a
+  audio capability for the first time, without DuskVorn hand-building a
   WebRTC stack there: the SDK is the WebRTC stack.
 - **Server-side token minting is a pure local operation.** LiveKit access
   tokens are self-signed JWTs, generated with `livekit-server-sdk` from
@@ -357,7 +357,7 @@ client-supplied role.
   in later (`updateMany` guarded by `count(role=SPEAKER) < N`) without
   restructuring anything.
 - **Plan-gating who can host.** Not built. `src/lib/limits.ts`/
-  `permissions.ts` is the existing extension point if ZRP later wants
+  `permissions.ts` is the existing extension point if DuskVorn later wants
   e.g. "Business+ only" hosting; adding it is a `canHostLiveAudio(plan)`
   helper plus one check in the create-room route, not a new system.
 - **Android/iOS native UI.** Not built when this section was written;
@@ -420,7 +420,7 @@ integration" requirement.
   approve/reject, promote/demote/mute/remove, leave/end: all through
   the existing REST routes). Realtime updates come from this repo's
   Socket.IO `live-audio:*` broadcasts (`join-live-audio-room`), not
-  polling. ZRP has one web codebase for web and PWA/mobile-browser (see
+  polling. DuskVorn has one web codebase for web and PWA/mobile-browser (see
   CLAUDE.md), so this single implementation covers both. Reachable from
   the Sidebar's primary nav (new `nav.liveAudio` entry, `Radio` icon);
   all new user-facing strings are translated across all 49 supported
@@ -437,7 +437,7 @@ integration" requirement.
   using LiveKit's Android SDK (`livekit-android`) against this same REST/
   token contract. `CallViewModel.kt`'s existing native WebRTC stack
   (mesh, 1:1 calling) is unrelated and was not reused or touched - see
-  `ios-native/PARITY.md`'s "ZRP Live Audio" table for the row-by-row
+  `ios-native/PARITY.md`'s "DuskVorn Live Audio" table for the row-by-row
   feature list.
 - **iOS**: **implemented** in a later pass (`ios-native/.../Features/LiveAudio/`),
   using LiveKit's Swift SDK - this app's first third-party dependency
@@ -467,7 +467,7 @@ contract exists.
 
 Live Audio is gated behind an active paid subscription: `pro`,
 `business`, and `enterprise` (`liveAudio: true` in `PLANS`,
-`src/lib/limits.ts`); `free` never has it. This reuses ZRP's existing
+`src/lib/limits.ts`); `free` never has it. This reuses DuskVorn's existing
 subscription/payment architecture end to end (see `docs/subscriptions.md`):
 there is no second payment system, no second subscription table, and no
 Live-Audio-specific pricing.
@@ -519,7 +519,7 @@ needed for this reason: there is nothing here to invalidate.
 **Response shape**: every denial: free, expired, canceled, pending, or
 an unrecognized plan: returns the exact same
 `LiveAudioErrors.paidFeatureRequired()` (`code: "live_audio_paid_feature"`,
-403, `"Live Audio is available only to paid ZRP accounts. Upgrade your
+403, `"Live Audio is available only to paid DuskVorn accounts. Upgrade your
 plan to access Live Audio."`). Deliberately not run through the app's
 `localizeApiMessage` curated-translation list, matching how every other
 `LiveAudioError` in this file already behaves: this file's existing
