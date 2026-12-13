@@ -1,6 +1,6 @@
-# ZRP News Network
+# DuskVorn News Network
 
-An automated **editorial** system for ZRP: openly-labelled ZRP news desks
+An automated **editorial** system for DuskVorn: openly-labelled DuskVorn news desks
 that publish concise original summaries of real reporting, every summary
 attributed and linked back to its sources.
 
@@ -56,22 +56,22 @@ regional desks, travel desks and one desk per country in
 
 Every one of them:
 
-- is named `ZRP <desk>`, never a human name
-- says in its bio that it is an official automated ZRP editorial feed
+- is named `DuskVorn <desk>`, never a human name
+- says in its bio that it is an official automated DuskVorn editorial feed
 - carries `User.isEditorialFeed` and the `editorial` badge (`Rss` glyph,
   distinct from the human `journalist` badge)
 - has **no password**, and an email in the RFC 2606 `.invalid` TLD, so no
   sign-in flow can ever authenticate as one
-- uses the **existing** official ZRP assets (`/icon-512.png`,
-  `/og-image.png`) unmodified: no ZRP logo is created, recoloured or
+- uses the **existing** official DuskVorn assets (`/icon-512.png`,
+  `/og-image.png`) unmodified: no DuskVorn logo is created, recoloured or
   regenerated anywhere in this system
 - is created **disabled**
 
 ## Travel News in four languages
 
-Travel is a first-class category. `ZRP Travel`, `ZRP Travel Français`,
-`ZRP Travel Deutsch` and `ZRP Travel Italiano` are separate identities
-because ZRP posts carry no per-post language, so one multilingual account
+Travel is a first-class category. `DuskVorn Travel`, `DuskVorn Travel Français`,
+`DuskVorn Travel Deutsch` and `DuskVorn Travel Italiano` are separate identities
+because DuskVorn posts carry no per-post language, so one multilingual account
 would show every reader all four languages interleaved.
 
 Each language is **written from the source material**, not translated
@@ -158,9 +158,9 @@ Do this in order. Do not skip to step 7.
    build environment, so treat all of them as unverified until this step
    passes.
 4. **Provision pilot feeds**: Feeds tab → *Provision pilot feeds*. This
-   creates ZRP News World, ZRP News Switzerland / France / Germany /
-   Italy and ZRP Travel, all **disabled**.
-5. **Enable one feed only**: ZRP News World. Leave the rest off.
+   creates DuskVorn News World, DuskVorn News Switzerland / France / Germany /
+   Italy and DuskVorn Travel, all **disabled**.
+5. **Enable one feed only**: DuskVorn News World. Leave the rest off.
 6. **Run one cycle manually** and read the results: the editorial queue
    (does the summary match the sources?), the publication (is attribution
    present and correct?), the post itself in the real feed.
