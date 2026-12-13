@@ -23,7 +23,8 @@ struct DeepLinkTarget: Equatable {
 /// registers as App Links, so a link shared from any DuskVorn client opens the
 /// same place on both.
 ///
-/// Only DuskVorn hosts are accepted.\n/// Anything this app has no screen for returns `nil`, and the caller
+/// Only DuskVorn hosts are accepted.
+/// Anything this app has no screen for returns `nil`, and the caller
 /// falls back to opening the page on the web. That is deliberate: a link
 /// to a module iOS has not built yet should show the real page in a
 /// browser, not be swallowed by the app.
@@ -33,7 +34,8 @@ enum DeepLink {
     /// optional `www.`, because links are shared as typed.
     static func isDuskVornHost(_ url: URL) -> Bool {
         guard let host = url.host()?.lowercased() else { return false }
-        return host == "duskvorn.com" || host == "www.duskvorn.com"\n
+        return host == "duskvorn.com" || host == "www.duskvorn.com"
+
     }
 
     /// The target a URL names, or `nil` if the app has no screen for it.
