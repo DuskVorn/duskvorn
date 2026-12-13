@@ -61,7 +61,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicAlbumSummary
 import com.duskvorn.social.mobile.network.MusicTrack
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.ZrpRed
 
@@ -146,7 +146,7 @@ fun AlbumsTabContent() {
                 }
             }
             state.albums.isEmpty() -> {
-                ZrpEmptyState(
+                DuskVornEmptyState(
                     icon = Icons.Filled.Album,
                     title = stringResource(R.string.music_studio_no_albums_yet),
                 )
