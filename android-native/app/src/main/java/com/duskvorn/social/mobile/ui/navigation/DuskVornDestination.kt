@@ -62,3 +62,7 @@ enum class DuskVornDestination(
     Messages("messages", R.string.nav_messages, Icons.Filled.MailOutline, Icons.Outlined.MailOutline),
     Profile("profile", R.string.nav_profile, Icons.Filled.Person, Icons.Outlined.Person),
 }
+
+
+@Deprecated("Use DuskVornDestination")
+typealias ZrpDestination = DuskVornDestination
