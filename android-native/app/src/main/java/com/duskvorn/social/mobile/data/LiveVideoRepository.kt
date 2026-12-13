@@ -12,7 +12,7 @@ import com.duskvorn.social.mobile.network.LiveAudioUserIdRequest
 import com.duskvorn.social.mobile.network.LiveVideoCameraRequest
 import com.duskvorn.social.mobile.network.LiveVideoRoomDetail
 import com.duskvorn.social.mobile.network.LiveVideoRoomsPage
-import com.duskvorn.social.mobile.network.zrpErrorBody
+import com.duskvorn.social.mobile.network.duskvornErrorBody
 import retrofit2.HttpException
 
 /**
@@ -25,7 +25,7 @@ import retrofit2.HttpException
 class LiveRoomCallException(message: String, val code: String?) : Exception(message)
 
 /**
- * ZRP Live Video - the same thin wrapper over the real REST contract as
+ * DuskVorn Live Video - the same thin wrapper over the real REST contract as
  * [LiveAudioRepository] (see its KDoc), pointed at /live-video/rooms.
  */
 class LiveVideoRepository {
@@ -87,7 +87,7 @@ class LiveVideoRepository {
         return try {
             Result.success(block())
         } catch (e: HttpException) {
-            val body = e.zrpErrorBody()
+            val body = e.duskvornErrorBody()
             Result.failure(LiveRoomCallException(body?.error ?: "Something went wrong. Please try again.", body?.code))
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
