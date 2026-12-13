@@ -18,5 +18,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZRP Social"
+rootProject.name = "DuskVorn"
 include ':app'
