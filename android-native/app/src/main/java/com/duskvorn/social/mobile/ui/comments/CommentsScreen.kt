@@ -76,7 +76,7 @@ import com.duskvorn.social.mobile.ui.components.EditPostDialog
 import com.duskvorn.social.mobile.ui.components.LinkifiedText
 import com.duskvorn.social.mobile.ui.components.ReportDialog
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpComposerField
+import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
 import com.duskvorn.social.mobile.ui.components.copyTextWithFeedback
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
@@ -117,7 +117,7 @@ fun CommentsScreen(
 
     fun shareComment(comment: Comment) {
         // Matches the "post/{postId}?commentId={commentId}" deep link
-        // registered on ZrpNavHost - a link built with the old
+        // registered on DuskVornNavHost - a link built with the old
         // "?comment=" param name never matched that route at all and
         // silently opened the post with no comment target.
         val url = "https://zrp.one/post/$postId?commentId=${comment.id}"
@@ -268,10 +268,10 @@ fun CommentsScreen(
         }
 
         // Comment composer: the shared pill field (explicit onSurface text
-        // colour, red cursor - see ZrpComposerField) plus the one red Send
+        // colour, red cursor - see DuskVornComposerField) plus the one red Send
         // control, bottom-aligned so it stays level with the field's last
         // line as it grows. Sits above the keyboard via the root Column's
-        // imePadding(); no navigationBarsPadding() here because ZrpNavHost's
+        // imePadding(); no navigationBarsPadding() here because DuskVornNavHost's
         // Scaffold already applies that inset.
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Row(
@@ -281,7 +281,7 @@ fun CommentsScreen(
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            ZrpComposerField(
+            DuskVornComposerField(
                 value = state.draft,
                 onValueChange = { viewModel.onDraftChange(it) },
                 placeholder = if (replyingToUsername != null) {
