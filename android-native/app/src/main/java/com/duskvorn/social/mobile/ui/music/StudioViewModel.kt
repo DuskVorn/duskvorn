@@ -35,7 +35,7 @@ data class StudioUiState(
  * The Music Studio's Artist Profile tab - the first Studio slice
  * natively. Real GET /music/access (same gate MusicStudio.tsx's own
  * !access?.allowed branch uses), real POST /music/artists both to
- * apply (an unverified profile - access.allowed stays false until ZRP
+ * apply (an unverified profile - access.allowed stays false until DuskVorn
  * staff verifies it, same as web) and to save an already-allowed
  * artist's own profile (one real upsert route on the wire either way).
  * Avatar/banner uploads go through the same real UploadThing protocol
