@@ -105,7 +105,7 @@
     <string name="api_keys_col_actions">Действия</string>
     <string name="api_keys_never">Никогда</string>
     <string name="api_keys_how_to_use">Как использовать ваши API-ключи</string>
-    <string name="api_keys_how_to_use_desc">Используйте свой API-ключ для аутентификации запросов к API ZRP. Укажите его в заголовке Authorization как Bearer-токен.</string>
+    <string name="api_keys_how_to_use_desc">Используйте свой API-ключ для аутентификации запросов к API DuskVorn. Укажите его в заголовке Authorization как Bearer-токен.</string>
     <string name="api_keys_example_curl">Пример с curl</string>
     <string name="api_keys_copied">Скопировано!</string>
     <string name="api_keys_copy">Копировать</string>
@@ -199,7 +199,7 @@
     <string name="nav_opportunity">Возможности</string>
     <string name="nav_aid">Помощь</string>
     <string name="nav_ambassadors">Глобальные послы</string>
-    <string name="nav_ai">ИИ ZRP</string>
+    <string name="nav_ai">ИИ DuskVorn</string>
     <string name="nav_creator_studio">Студия для авторов</string>
     <string name="nav_admin">Админ</string>
     <string name="nav_shorts">Короткие видео</string>
@@ -465,7 +465,7 @@
     <string name="feed_for_you">Для вас</string>
     <string name="feed_following">Подписки</string>
     <string name="search_placeholder">поиск пользователей, публикаций, хэштегов...</string>
-    <string name="search_discover_section_title">Исследуйте ZRP</string>
+    <string name="search_discover_section_title">Исследуйте DuskVorn</string>
     <string name="search_discover_section_subtitle">Музыка, маркетплейс, вакансии, игры, новости, ИИ и многое другое</string>
     <string name="search_users_tab">пользователей (%1$d)</string>
     <string name="search_posts_tab">публикаций (%1$d)</string>
@@ -509,7 +509,7 @@
     <string name="search_date_from">С</string>
     <string name="search_date_to">По</string>
     <string name="search_no_results">Результаты не найдены.</string>
-    <string name="home_trending_on_zrp">В тренде на ZRP</string>
+    <string name="home_trending_on_duskvorn">В тренде на DuskVorn</string>
     <string name="home_see_all">Смотреть все</string>
     <string name="right_panel_who_to_follow">На кого подписаться</string>
     <string name="right_panel_trending">В тренде</string>
@@ -608,7 +608,7 @@
     <string name="moderation_muted_explanation">Пользователи, которых вы отключили, не смогут взаимодействовать с вами, а их публикации будут скрыты из вашей ленты.</string>
     <string name="moderation_muted_count">Отключено: %1$d</string>
     <string name="moderation_muted_on">Отключено %1$s</string>
-    <string name="music_title">ZRP Music</string>
+    <string name="music_title">DuskVorn Music</string>
     <string name="music_verified_artist">Подтвержденный артист</string>
     <string name="music_like">Нравится</string>
     <string name="music_pause">Пауза</string>
@@ -685,7 +685,7 @@
     <string name="profile_view_photo">Просмотреть фото %1$s</string>
     <string name="profile_upload_avatar_failed">Не удалось загрузить аватар</string>
     <string name="profile_upload_banner_failed">Не удалось загрузить баннер</string>
-    <string name="auth_welcome_title">ZRP социальная</string>
+    <string name="auth_welcome_title">DuskVorn социальная</string>
     <string name="auth_about_subtitle">Швейцарская европейская социальная платформа</string>
     <string name="auth_right_panel_footer_text">35% прибыли направляется на благотворительность 🧡</string>
     <string name="auth_join_community">Присоединиться к сообществу</string>
@@ -726,7 +726,7 @@
     <string name="onboarding_step_profile">Профиль</string>
     <string name="onboarding_step_follow">Подписаться</string>
     <string name="onboarding_step_done">Готово</string>
-    <string name="onboarding_welcome_title">Добро пожаловать в ZRP! 👋</string>
+    <string name="onboarding_welcome_title">Добро пожаловать в DuskVorn! 👋</string>
     <string name="onboarding_setup_subtitle">Настройте профиль, чтобы начать.</string>
     <string name="onboarding_profile_picture">Фото профиля</string>
     <string name="onboarding_upload">Загрузить</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Рекомендаций пока нет.</string>
     <string name="onboarding_users_selected">Выбрано пользователей: %1$d</string>
     <string name="onboarding_done_title">Всё готово!</string>
-    <string name="onboarding_done_subtitle">Ваш профиль готов. Давайте начнём знакомство с ZRP Social.</string>
+    <string name="onboarding_done_subtitle">Ваш профиль готов. Давайте начнём знакомство с DuskVorn Social.</string>
     <string name="onboarding_skip">Пропустить пока</string>
     <string name="onboarding_continue">Продолжить</string>
     <string name="onboarding_finish">Готово</string>
@@ -846,10 +846,10 @@
     <!-- Music Studio: Artist Profile -->
     <string name="music_shell_studio_label">Музыкальная студия</string>
     <string name="music_shell_studio_eyebrow">Инструменты для авторов</string>
-    <string name="music_shell_studio_description">Публикуйте свою музыку прямо в ZRP.</string>
+    <string name="music_shell_studio_description">Публикуйте свою музыку прямо в DuskVorn.</string>
     <string name="music_shell_gate_title">Музыкальная студия - требуется статус Артиста или Автора</string>
-    <string name="music_shell_gate_body">Слушать ZRP Music может любой пользователь. Для публикации музыки требуется одобренный статус Автора или подтвержденный профиль Музыкального артиста.</string>
-    <string name="music_shell_pending_verification">Ваш профиль артиста отправлен и ожидает проверки сотрудниками ZRP.</string>
+    <string name="music_shell_gate_body">Слушать DuskVorn Music может любой пользователь. Для публикации музыки требуется одобренный статус Автора или подтвержденный профиль Музыкального артиста.</string>
+    <string name="music_shell_pending_verification">Ваш профиль артиста отправлен и ожидает проверки сотрудниками DuskVorn.</string>
     <string name="music_shell_apply_intro_prefix">Создайте профиль артиста, чтобы подать заявку на подтверждение статуса Музыкального артиста, или</string>
     <string name="music_shell_apply_intro_link">подайте заявку на статус Автора</string>
     <string name="music_shell_apply_intro_suffix">в настройках.</string>
@@ -873,7 +873,7 @@
     <string name="music_shell_cover_artwork_label">Обложка</string>
     <string name="music_shell_publish_track">Опубликовать трек</string>
     <string name="music_shell_publishing">Публикация...</string>
-    <string name="music_shell_upload_hint">Аудио и обложка загружаются напрямую в ваше существующее хранилище ZRP.</string>
+    <string name="music_shell_upload_hint">Аудио и обложка загружаются напрямую в ваше существующее хранилище DuskVorn.</string>
     <string name="music_shell_publish_failed_default">Не удалось опубликовать. Попробуйте еще раз.</string>
     <string name="music_shell_empty_file_error">Не удалось прочитать «%1$s» - возможно, файл еще загружается из iCloud или вашего облачного хранилища. Дождитесь завершения загрузки и попробуйте снова.</string>
     <string name="music_studio_delete_track_title">Удалить трек</string>
@@ -917,8 +917,8 @@
     <string name="music_studio_track_deleted_msg">Трек удалён.</string>
     <string name="music_studio_track_updated_msg">Трек обновлён.</string>
     <string name="music_studio_tab_albums">Альбомы</string>
-    <!-- ZRP Market Plus: browse/detail/favorites (native phase 1) -->
-    <string name="marketplace_discover_entry">Открыть ZRP Market Plus</string>
+    <!-- DuskVorn Market Plus: browse/detail/favorites (native phase 1) -->
+    <string name="marketplace_discover_entry">Открыть DuskVorn Market Plus</string>
     <string name="marketplace_category_luxury_cars">Люксовые и экзотические автомобили</string>
     <string name="marketplace_category_yachts_boats">Яхты и лодки</string>
     <string name="marketplace_category_private_aircraft">Частные самолёты и вертолёты</string>
@@ -926,8 +926,8 @@
     <string name="marketplace_category_luxury_real_estate">Элитная недвижимость</string>
     <string name="marketplace_category_watches_jewelry">Часы и украшения</string>
     <string name="marketplace_category_other_luxury">Другие предметы роскоши</string>
-    <string name="marketplace_hero_title">ZRP Market Plus</string>
-    <string name="marketplace_hero_subtitle">Люксовый маркетплейс для проверенных участников ZRP - экзотические автомобили, яхты, частные самолёты, недвижимость и многое другое.</string>
+    <string name="marketplace_hero_title">DuskVorn Market Plus</string>
+    <string name="marketplace_hero_subtitle">Люксовый маркетплейс для проверенных участников DuskVorn - экзотические автомобили, яхты, частные самолёты, недвижимость и многое другое.</string>
     <string name="marketplace_search_placeholder">Поиск объявлений...</string>
     <string name="marketplace_search">Поиск</string>
     <string name="marketplace_browse_categories">Категории</string>
@@ -957,8 +957,8 @@
     <string name="marketplace_verified_seller">Проверенный продавец</string>
     <string name="marketplace_view_trust_passport">Посмотреть Trust Passport</string>
     <string name="marketplace_contact_seller">Связаться с продавцом</string>
-    <string name="marketplace_safety_tip">Для вашей безопасности общайтесь только через ZRP и никогда не отправляйте оплату до личной проверки товара.</string>
-    <!-- ZRP Market Plus: create/edit listing + My Listings (native phase 2) -->
+    <string name="marketplace_safety_tip">Для вашей безопасности общайтесь только через DuskVorn и никогда не отправляйте оплату до личной проверки товара.</string>
+    <!-- DuskVorn Market Plus: create/edit listing + My Listings (native phase 2) -->
     <string name="marketplace_my_listings">Мои объявления</string>
     <string name="marketplace_err_category_required">Пожалуйста, выберите категорию.</string>
     <string name="marketplace_err_photo_required">Требуется хотя бы одна фотография.</string>
@@ -973,7 +973,7 @@
     <string name="marketplace_video_optional">Видео (необязательно)</string>
     <string name="marketplace_add_video">Добавить видео</string>
     <string name="marketplace_moderation_note">Каждое объявление проверяется нашей командой перед публикацией, обычно в течение 24 часов.</string>
-    <string name="marketplace_create_listing_note">Разместите свой товар для проверенного сообщества покупателей и продавцов ZRP.</string>
+    <string name="marketplace_create_listing_note">Разместите свой товар для проверенного сообщества покупателей и продавцов DuskVorn.</string>
     <string name="marketplace_submit_listing">Отправить на рассмотрение</string>
     <string name="marketplace_submitting">Отправка...</string>
     <string name="marketplace_err_update_failed">Не удалось обновить объявление. Попробуйте ещё раз.</string>
@@ -997,8 +997,8 @@
     <string name="marketplace_status_sold">Продано</string>
     <string name="marketplace_status_expired">Истекло</string>
     <string name="marketplace_status_removed">Удалено</string>
-    <!-- ZRP OPPORTUNITY (native parity) -->
-    <string name="opportunity_discover_entry">Открыть ZRP OPPORTUNITY</string>
+    <!-- DuskVorn OPPORTUNITY (native parity) -->
+    <string name="opportunity_discover_entry">Открыть DuskVorn OPPORTUNITY</string>
     <string name="opportunity_add_skill">Добавить</string>
     <string name="opportunity_all_types">Все типы</string>
     <string name="opportunity_app_status_accepted">Принято</string>
@@ -1020,7 +1020,7 @@
     <string name="opportunity_compensation_placeholder">напр. $50-70 тыс/год, без оплаты - учебные кредиты</string>
     <string name="opportunity_cover_note_label">Сопроводительное письмо (необязательно)</string>
     <string name="opportunity_cover_note_placeholder">Расскажите, почему вы подходите...</string>
-    <string name="opportunity_create_subtitle">Разместите вакансию, стажировку, стипендию, наставничество или коллаборацию для сообщества ZRP.</string>
+    <string name="opportunity_create_subtitle">Разместите вакансию, стажировку, стипендию, наставничество или коллаборацию для сообщества DuskVorn.</string>
     <string name="opportunity_create_title">Разместить возможность</string>
     <string name="opportunity_deadline_label">Срок (необязательно)</string>
     <string name="opportunity_description_label">Описание</string>
@@ -1030,11 +1030,11 @@
     <string name="opportunity_err_load_failed">Не удалось загрузить это объявление.</string>
     <string name="opportunity_err_resume_upload_failed">Не удалось загрузить резюме.</string>
     <string name="opportunity_err_title_required">Требуется заголовок.</string>
-    <string name="opportunity_external_url_hint">Если указано, кандидаты будут перенаправлены по этой ссылке вместо отклика на ZRP.</string>
+    <string name="opportunity_external_url_hint">Если указано, кандидаты будут перенаправлены по этой ссылке вместо отклика на DuskVorn.</string>
     <string name="opportunity_external_url_label">Внешняя ссылка для отклика (необязательно)</string>
     <string name="opportunity_external_url_placeholder">https://...</string>
-    <string name="opportunity_hero_subtitle">Вакансии, удалённая работа, стажировки, стипендии, наставничество, фриланс-проекты и коллаборации - от сообщества ZRP.</string>
-    <string name="opportunity_hero_title">ZRP OPPORTUNITY</string>
+    <string name="opportunity_hero_subtitle">Вакансии, удалённая работа, стажировки, стипендии, наставничество, фриланс-проекты и коллаборации - от сообщества DuskVorn.</string>
+    <string name="opportunity_hero_title">DuskVorn OPPORTUNITY</string>
     <string name="opportunity_is_paid">Это оплачивается</string>
     <string name="opportunity_location_label">Местоположение (необязательно)</string>
     <string name="opportunity_login_to_apply">Войти, чтобы откликнуться</string>
@@ -1090,8 +1090,8 @@
     <string name="opportunity_uploading">Загрузка...</string>
     <string name="opportunity_view_applicants">Кандидаты (%1$d)</string>
     <string name="opportunity_view_resume">Посмотреть резюме</string>
-    <!-- ZRP Aid (native parity) -->
-    <string name="aid_discover_entry">Открыть ZRP HELP</string>
+    <!-- DuskVorn Aid (native parity) -->
+    <string name="aid_discover_entry">Открыть DuskVorn HELP</string>
     <string name="aid_add_images">Добавить изображения</string>
     <string name="aid_all_categories">Все категории</string>
     <string name="aid_amount_label">Сумма (USDC)</string>
@@ -1109,7 +1109,7 @@
     <string name="aid_confirm_withdrawal">Подтвердить</string>
     <string name="aid_contributions_count">%1$d взносов</string>
     <string name="aid_create_campaign">Создать кампанию</string>
-    <string name="aid_create_subtitle">Опубликуйте прозрачную гуманитарную кампанию для сообщества ZRP.</string>
+    <string name="aid_create_subtitle">Опубликуйте прозрачную гуманитарную кампанию для сообщества DuskVorn.</string>
     <string name="aid_create_title">Создать кампанию</string>
     <string name="aid_description_label">Описание</string>
     <string name="aid_err_create_failed">Не удалось создать кампанию. Попробуйте ещё раз.</string>
@@ -1127,7 +1127,7 @@
     <string name="aid_err_withdraw_failed">Не удалось запросить вывод средств.</string>
     <string name="aid_goal_amount_label">Целевая сумма (USDC)</string>
     <string name="aid_hero_subtitle">Проверенное гуманитарное пространство для людей и сообществ, пострадавших от войны, стихийных бедствий, бедности или чрезвычайных ситуаций.</string>
-    <string name="aid_hero_title">ZRP HELP</string>
+    <string name="aid_hero_title">DuskVorn HELP</string>
     <string name="aid_images_label">Изображения</string>
     <string name="aid_location_label">Местоположение (необязательно)</string>
     <string name="aid_moderation_note">Каждая кампания проверяется нашей командой перед публикацией, обычно в течение 24 часов.</string>
@@ -1149,7 +1149,7 @@
     <string name="aid_offer_status_pending">На рассмотрении</string>
     <string name="aid_offers_count">%1$d предложений</string>
     <string name="aid_offers_review_title">Предложения помощи</string>
-    <string name="aid_org_only_note">Только проверенные организации могут публиковать кампании ZRP HELP. Обратитесь в поддержку, чтобы пройти проверку.</string>
+    <string name="aid_org_only_note">Только проверенные организации могут публиковать кампании DuskVorn HELP. Обратитесь в поддержку, чтобы пройти проверку.</string>
     <string name="aid_proof_label">Подтверждающие документы</string>
     <string name="aid_publish">Опубликовать кампанию</string>
     <string name="aid_publishing">Публикация...</string>
@@ -1168,12 +1168,12 @@
     <string name="aid_status_removed">Удалена</string>
     <string name="aid_title_label">Заголовок</string>
     <string name="aid_withdrawal_requested">Вывод средств запрошен. Он будет обработан в течение 24-48 часов.</string>
-    <!-- ZRP PLAY (native parity) -->
-    <string name="play_discover_entry">Открыть ZRP PLAY</string>
+    <!-- DuskVorn PLAY (native parity) -->
+    <string name="play_discover_entry">Открыть DuskVorn PLAY</string>
     <string name="play_accept">Принять</string>
     <string name="play_accepted">Принято</string>
     <string name="play_achievements">Достижения</string>
-    <string name="play_achievements_subtitle">Открывайте значки, играя в ZRP PLAY.</string>
+    <string name="play_achievements_subtitle">Открывайте значки, играя в DuskVorn PLAY.</string>
     <string name="play_achievements_title">Достижения</string>
     <string name="play_active_duels">Активные дуэли</string>
     <string name="play_add_option">Добавить вариант</string>
@@ -1190,7 +1190,7 @@
     <string name="play_challenges_completed">Заданий выполнено</string>
     <string name="play_completed">Завершено</string>
     <string name="play_create_challenge">Создать задание</string>
-    <string name="play_create_subtitle">Создайте викторину, задание на память или логику для сообщества ZRP PLAY.</string>
+    <string name="play_create_subtitle">Создайте викторину, задание на память или логику для сообщества DuskVorn PLAY.</string>
     <string name="play_create_title">Создать задание</string>
     <string name="play_decline">Отклонить</string>
     <string name="play_declined">Отклонено</string>
@@ -1206,7 +1206,7 @@
     <string name="play_duel_result_win">Вы победили!</string>
     <string name="play_duel_sent">Вызов на дуэль отправлен!</string>
     <string name="play_duels_played">Сыграно дуэлей</string>
-    <string name="play_duels_subtitle">Бросайте вызов друзьям в дуэлях ZRP PLAY один на один.</string>
+    <string name="play_duels_subtitle">Бросайте вызов друзьям в дуэлях DuskVorn PLAY один на один.</string>
     <string name="play_duels_title">Дуэли</string>
     <string name="play_duels_won">Дуэлей выиграно</string>
     <string name="play_err_create_failed">Не удалось создать задание. Попробуйте ещё раз.</string>
@@ -1219,8 +1219,8 @@
     <string name="play_finish">Завершить</string>
     <string name="play_generate">Создать</string>
     <string name="play_generating">Создание...</string>
-    <string name="play_hero_subtitle">Быстрые игры, дуэли и ежедневные задания - от сообщества ZRP.</string>
-    <string name="play_hero_title">ZRP PLAY</string>
+    <string name="play_hero_subtitle">Быстрые игры, дуэли и ежедневные задания - от сообщества DuskVorn.</string>
+    <string name="play_hero_title">DuskVorn PLAY</string>
     <string name="play_incoming_duels">Входящие вызовы</string>
     <string name="play_leaderboard">Таблица лидеров</string>
     <string name="play_leaderboard_title">Таблица лидеров</string>
@@ -1293,7 +1293,7 @@
     <string name="play_sharing">Публикация...</string>
     <string name="play_share_success">Опубликовано в вашей ленте!</string>
     <string name="play_err_share_failed">Не удалось поделиться результатом. Попробуйте ещё раз.</string>
-    <!-- ZRP News (native parity) -->
+    <!-- DuskVorn News (native parity) -->
     <string name="news_filter_all">Все</string>
     <string name="news_subtitle">Независимые новости и истории из Швейцарии, Европы и всего мира.</string>
     <string name="news_retry">Повторить</string>
@@ -1305,9 +1305,9 @@
     <string name="news_load_more">Загрузить ещё</string>
     <string name="news_loading_more">Загрузка...</string>
     <string name="news_err_failed_load">Не удалось загрузить новости</string>
-    <string name="news_err_unable_to_load">Не удаётся загрузить Новости ZRP прямо сейчас.</string>
-    <string name="news_back_to_list">Назад к Новостям ZRP</string>
-    <string name="news_more_news">Больше новостей ZRP</string>
+    <string name="news_err_unable_to_load">Не удаётся загрузить Новости DuskVorn прямо сейчас.</string>
+    <string name="news_back_to_list">Назад к Новостям DuskVorn</string>
+    <string name="news_more_news">Больше новостей DuskVorn</string>
     <string name="news_source">Источник</string>
     <string name="news_category_world">Мир</string>
     <string name="news_category_europe">Европа</string>
@@ -1321,9 +1321,9 @@
     <string name="news_category_culture">Культура</string>
     <string name="news_category_community">Сообщество</string>
     <string name="news_category_gaming">Игры</string>
-    <string name="news_title">Новости ZRP</string>
-    <string name="news_discover_entry">Открыть ZRP News</string>
-    <!-- ZRP Shorts (native parity) -->
+    <string name="news_title">Новости DuskVorn</string>
+    <string name="news_discover_entry">Открыть DuskVorn News</string>
+    <!-- DuskVorn Shorts (native parity) -->
     <string name="shorts_back">Назад</string>
     <string name="shorts_post_a_short">Опубликовать Shorts</string>
     <string name="shorts_mute">Выключить звук</string>
@@ -1365,7 +1365,7 @@
     <string name="shorts_premium_locked_cta">Открыть публикацию</string>
     <string name="caption_view_more">Показать больше</string>
     <string name="caption_view_less">Показать меньше</string>
-    <!-- ZRP Creator Studio (native parity) -->
+    <!-- DuskVorn Creator Studio (native parity) -->
     <string name="creator_amount_usdc_label">Сумма (USDC)</string>
     <string name="creator_available_balance">Доступный баланс: %1$s</string>
     <string name="creator_enter_amount_placeholder">Введите сумму</string>
@@ -1420,7 +1420,7 @@
     <string name="creator_audience_new_followers_per_day_title">Новые подписчики по дням</string>
     <string name="creator_audience_new_last_30_days">Новые за 30 дней</string>
     <string name="creator_audience_total_followers">Всего подписчиков</string>
-    <!-- ZRP Trust Passport (native parity) -->
+    <!-- DuskVorn Trust Passport (native parity) -->
     <string name="trust_account_age_footnote">Возраст аккаунта рассчитывается автоматически на основе исходной даты создания.</string>
     <string name="trust_account_age_label">Возраст аккаунта:</string>
     <string name="trust_account_history_title">История аккаунта</string>
@@ -1432,19 +1432,19 @@
     <string name="trust_category_history">История</string>
     <string name="trust_category_profile">Профиль</string>
     <string name="trust_category_security">Безопасность</string>
-    <string name="trust_category_zrp">ZRP</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">В настоящее время с этим публичным аккаунтом связано %1$s публикаций и %2$s подписчиков.</string>
     <string name="trust_community_participation_title">Участие в сообществе</string>
     <string name="trust_days_suffix">%1$d дн.</string>
     <string name="trust_err_unable_to_load">Не удалось загрузить этот паспорт доверия.</string>
     <string name="trust_header_subtitle">Прозрачные сигналы доверия</string>
-    <string name="trust_header_title">Паспорт доверия ZRP</string>
-    <string name="trust_joined_in">Присоединился к ZRP в %1$s.</string>
-    <string name="trust_level_desc_excellent">У этого аккаунта отличный набор положительных сигналов доверия ZRP.</string>
+    <string name="trust_header_title">Паспорт доверия DuskVorn</string>
+    <string name="trust_joined_in">Присоединился к DuskVorn в %1$s.</string>
+    <string name="trust_level_desc_excellent">У этого аккаунта отличный набор положительных сигналов доверия DuskVorn.</string>
     <string name="trust_level_desc_good">Этот аккаунт установил несколько положительных сигналов доверия.</string>
-    <string name="trust_level_desc_high">У этого аккаунта солидная история положительных сигналов доверия ZRP.</string>
-    <string name="trust_level_desc_low">Этот аккаунт всё ещё формирует свою историю доверия ZRP.</string>
-    <string name="trust_level_desc_moderate">Этот аккаунт формирует историю на ZRP.</string>
+    <string name="trust_level_desc_high">У этого аккаунта солидная история положительных сигналов доверия DuskVorn.</string>
+    <string name="trust_level_desc_low">Этот аккаунт всё ещё формирует свою историю доверия DuskVorn.</string>
+    <string name="trust_level_desc_moderate">Этот аккаунт формирует историю на DuskVorn.</string>
     <string name="trust_level_excellent">Отличное доверие</string>
     <string name="trust_level_good">Хорошее доверие</string>
     <string name="trust_level_high">Высокое доверие</string>
@@ -1456,64 +1456,64 @@
     <string name="trust_out_of_100">/ 100</string>
     <string name="trust_private_account_desc">Часть активности профиля намеренно скрыта. Паспорт доверия не раскрывает приватную информацию аккаунта.</string>
     <string name="trust_private_account_title">Приватный аккаунт</string>
-    <string name="trust_score_footnote">Оценка рассчитывается автоматически на основе доступных сигналов доверия ZRP.</string>
-    <string name="trust_signal_account_age_desc_established">Этот аккаунт активен на ZRP не менее года.</string>
-    <string name="trust_signal_account_age_desc_history_plural">Этот аккаунт на ZRP уже %1$d месяцев.</string>
-    <string name="trust_signal_account_age_desc_history_singular">Этот аккаунт на ZRP уже %1$d месяц.</string>
+    <string name="trust_score_footnote">Оценка рассчитывается автоматически на основе доступных сигналов доверия DuskVorn.</string>
+    <string name="trust_signal_account_age_desc_established">Этот аккаунт активен на DuskVorn не менее года.</string>
+    <string name="trust_signal_account_age_desc_history_plural">Этот аккаунт на DuskVorn уже %1$d месяцев.</string>
+    <string name="trust_signal_account_age_desc_history_singular">Этот аккаунт на DuskVorn уже %1$d месяц.</string>
     <string name="trust_signal_account_age_title_established">Устоявшийся аккаунт</string>
     <string name="trust_signal_account_age_title_history">История аккаунта</string>
     <string name="trust_signal_avatar_desc">К аккаунту добавлена фотография профиля.</string>
     <string name="trust_signal_avatar_title">Добавлена фотография профиля</string>
     <string name="trust_signal_bio_desc">Аккаунт указал информацию профиля.</string>
     <string name="trust_signal_bio_title">Добавлена биография профиля</string>
-    <string name="trust_signal_community_desc">Аккаунт участвовал в сообществе ZRP.</string>
+    <string name="trust_signal_community_desc">Аккаунт участвовал в сообществе DuskVorn.</string>
     <string name="trust_signal_community_title">Активность в сообществе</string>
     <string name="trust_signal_cover_desc">Добавлен баннер профиля.</string>
     <string name="trust_signal_cover_title">Добавлен баннер профиля</string>
     <string name="trust_signal_email_desc">Аккаунт завершил подтверждение email.</string>
     <string name="trust_signal_email_title">Email подтверждён</string>
-    <string name="trust_signal_followers_desc">Аккаунт установил связи с другими пользователями ZRP.</string>
+    <string name="trust_signal_followers_desc">Аккаунт установил связи с другими пользователями DuskVorn.</string>
     <string name="trust_signal_followers_title">Связи с сообществом</string>
     <string name="trust_signal_location_desc">К публичному профилю добавлено местоположение.</string>
     <string name="trust_signal_location_title">Добавлено местоположение</string>
     <string name="trust_signal_name_desc">У аккаунта настроено отображаемое имя.</string>
     <string name="trust_signal_name_title">Добавлено отображаемое имя</string>
-    <string name="trust_signal_verified_desc">У этого аккаунта в настоящее время есть значок верификации ZRP.</string>
-    <string name="trust_signal_verified_title">Верификация ZRP</string>
+    <string name="trust_signal_verified_desc">У этого аккаунта в настоящее время есть значок верификации DuskVorn.</string>
+    <string name="trust_signal_verified_title">Верификация DuskVorn</string>
     <string name="trust_signal_wallet_verified_desc">К этому аккаунту привязан криптографически подтверждённый криптокошелёк.</string>
     <string name="trust_signal_wallet_verified_title">Кошелёк подтверждён</string>
     <string name="trust_signal_website_desc">К профилю добавлен веб-сайт.</string>
     <string name="trust_signal_website_title">Добавлен веб-сайт</string>
     <string name="trust_stat_followers">Подписчики</string>
-    <string name="trust_stat_on_zrp">На ZRP</string>
+    <string name="trust_stat_on_duskvorn">На DuskVorn</string>
     <string name="trust_stat_posts">Публикации</string>
-    <string name="trust_transparency_notice">Паспорт доверия ZRP основан на сигналах аккаунта и сообщества, доступных на ZRP. Оценки автоматически пересчитываются при изменении базовой информации об аккаунте или активности. Паспорт не раскрывает адреса электронной почты, IP-адреса, личные сообщения, жалобы модерации или другую приватную информацию аккаунта.</string>
+    <string name="trust_transparency_notice">Паспорт доверия DuskVorn основан на сигналах аккаунта и сообщества, доступных на DuskVorn. Оценки автоматически пересчитываются при изменении базовой информации об аккаунте или активности. Паспорт не раскрывает адреса электронной почты, IP-адреса, личные сообщения, жалобы модерации или другую приватную информацию аккаунта.</string>
     <string name="trust_trust_signals_subtitle">Публичные сигналы, используемые для расчёта этого паспорта.</string>
     <string name="trust_trust_signals_title">Сигналы доверия</string>
     <string name="trust_unavailable_title">Паспорт доверия недоступен</string>
-    <string name="trust_what_it_means_desc">Паспорт доверия даёт прозрачное представление о положительных сигналах аккаунта, доступных на ZRP. Это не система проверки личности, и он не гарантирует личность, намерения или будущее поведение человека.</string>
+    <string name="trust_what_it_means_desc">Паспорт доверия даёт прозрачное представление о положительных сигналах аккаунта, доступных на DuskVorn. Это не система проверки личности, и он не гарантирует личность, намерения или будущее поведение человека.</string>
     <string name="trust_what_it_means_title">Что означает паспорт доверия</string>
     <string name="trust_years_plural">%1$d лет</string>
     <string name="trust_years_singular">%1$d год</string>
     <string name="profile_trust_passport_badge">Доверие</string>
     <string name="profile_trust_passport_desc">Посмотреть признаки доверия этого аккаунта</string>
-    <string name="profile_trust_passport_title">ZRP Trust Passport</string>
+    <string name="profile_trust_passport_title">DuskVorn Trust Passport</string>
     <string name="profile_trust_passport_view">Смотреть</string>
-    <!-- ZRP Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
+    <!-- DuskVorn Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
     <string name="journalist_editor_article_not_found">Публикация не найдена</string>
-    <string name="journalist_dash_become_subtitle">Подайте заявку на редакционный доступ, чтобы публиковать статьи в ZRP News.</string>
-    <string name="journalist_dash_become_title">Стать журналистом ZRP</string>
+    <string name="journalist_dash_become_subtitle">Подайте заявку на редакционный доступ, чтобы публиковать статьи в DuskVorn News.</string>
+    <string name="journalist_dash_become_title">Стать журналистом DuskVorn</string>
     <string name="journalist_dash_create_article">Создать статью</string>
     <string name="journalist_dash_edit">Редактировать</string>
     <string name="journalist_dash_err_failed_load">Не удалось загрузить панель журналиста</string>
     <string name="journalist_dash_err_failed_submit">Не удалось отправить заявку</string>
-    <string name="journalist_dash_err_pitch_required">Расскажите, почему вы хотите стать журналистом ZRP.</string>
+    <string name="journalist_dash_err_pitch_required">Расскажите, почему вы хотите стать журналистом DuskVorn.</string>
     <string name="journalist_dash_no_articles_yet">Вы пока не написали ни одной статьи.</string>
     <string name="journalist_dash_outlet_label">Издание / принадлежность (необязательно)</string>
     <string name="journalist_dash_outlet_placeholder">напр. Независимый, Radio Zürich…</string>
-    <string name="journalist_dash_pending_desc">Ваша заявка на статус журналиста ZRP рассматривается. Вы получите значок журналиста и сможете отправлять статьи на проверку после одобрения администратором.</string>
+    <string name="journalist_dash_pending_desc">Ваша заявка на статус журналиста DuskVorn рассматривается. Вы получите значок журналиста и сможете отправлять статьи на проверку после одобрения администратором.</string>
     <string name="journalist_dash_pending_title">Заявка на рассмотрении</string>
-    <string name="journalist_dash_pitch_label">Почему вы хотите писать для ZRP News?</string>
+    <string name="journalist_dash_pitch_label">Почему вы хотите писать для DuskVorn News?</string>
     <string name="journalist_dash_pitch_placeholder">Расскажите о своём опыте и о том, что вы хотели бы освещать.</string>
     <string name="journalist_dash_portfolio_label">Ссылка на портфолио / публикации (необязательно)</string>
     <string name="journalist_dash_portfolio_placeholder">https://…</string>
@@ -1571,23 +1571,23 @@
     <string name="journalist_editor_upload_image">Загрузить изображение</string>
     <string name="journalist_editor_uploading">Загрузка…</string>
     <string name="nav_journalist">Журналист</string>
-    <!-- ZRP AI: chat page (ported from src/app/ai/, src/components/AI/) -->
-    <string name="ai_chat_ask_anything">Спросите ZRP AI о чём угодно</string>
-    <string name="ai_chat_charity_footer">🧡 35% дохода ZRP AI идёт на благотворительность.</string>
+    <!-- DuskVorn AI: chat page (ported from src/app/ai/, src/components/AI/) -->
+    <string name="ai_chat_ask_anything">Спросите DuskVorn AI о чём угодно</string>
+    <string name="ai_chat_charity_footer">🧡 35% дохода DuskVorn AI идёт на благотворительность.</string>
     <string name="ai_chat_err_could_not_generate">⚠️ Извините, не удалось сгенерировать ответ. Попробуйте снова.</string>
     <string name="ai_chat_err_failed_response">Не удалось получить ответ</string>
-    <string name="ai_chat_get_help_chat">Получите помощь с публикациями, узнайте о ZRP или просто пообщайтесь!</string>
-    <string name="ai_chat_input_placeholder">Спросите ZRP AI о чём угодно...</string>
+    <string name="ai_chat_get_help_chat">Получите помощь с публикациями, узнайте о DuskVorn или просто пообщайтесь!</string>
+    <string name="ai_chat_input_placeholder">Спросите DuskVorn AI о чём угодно...</string>
     <string name="ai_chat_new_chat">Новый чат</string>
     <string name="ai_chat_powered_by_deepseek">Работает на DeepSeek</string>
     <string name="ai_chat_remaining_today">осталось сегодня: %1$d</string>
     <string name="ai_chat_suggestion_35_charity">Объяснение 35% на благотворительность</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Что такое ZRP?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Что такое DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Написать о благотворительности</string>
     <string name="ai_page_powered_by">Работает на DeepSeek · С открытым исходным кодом · Прозрачно</string>
-    <string name="ai_page_subtitle">Спрашивайте что угодно. Получите помощь с публикациями, узнайте о ZRP или просто пообщайтесь.</string>
-    <string name="ai_discover_entry">Открыть ZRP AI</string>
-    <!-- ZRP Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
+    <string name="ai_page_subtitle">Спрашивайте что угодно. Получите помощь с публикациями, узнайте о DuskVorn или просто пообщайтесь.</string>
+    <string name="ai_discover_entry">Открыть DuskVorn AI</string>
+    <!-- DuskVorn Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
     <string name="settings_solana_wallet_title">Кошелёк Solana (для прямых чаевых)</string>
     <string name="settings_solana_wallet_desc">Добавьте адрес своего кошелька Solana, чтобы получать чаевые напрямую от пользователей. Пользователи будут отправлять USDC прямо на этот кошелёк: без комиссии платформы.</string>
     <string name="settings_wallet_address">Адрес кошелька</string>
@@ -1596,7 +1596,7 @@
     <string name="settings_save_wallet">Сохранить кошелёк</string>
     <string name="settings_success_wallet_updated">Кошелёк Solana успешно обновлён!</string>
     <string name="settings_err_wallet_update_failed">Не удалось обновить адрес кошелька.</string>
-    <!-- ZRP Support: ticket create/list/detail (ported from src/app/support/) -->
+    <!-- DuskVorn Support: ticket create/list/detail (ported from src/app/support/) -->
     <string name="support_category_account">Аккаунт</string>
     <string name="support_category_bug">Ошибка</string>
     <string name="support_category_content">Контент</string>
@@ -1834,7 +1834,7 @@
     <string name="admin_music_artists_delete">Удалить</string>
     <string name="admin_music_artists_delete_confirm">Удалить %1$s и весь каталог? Все треки, альбомы и подписчики будут потеряны. Отменить нельзя.</string>
     <string name="admin_music_artists_counts">%1$d треков · %2$d подписчиков</string>
-    <string name="admin_music_artists_verify_warning">Подтверждение отмечает артиста как официально признанного в ZRP Music.</string>
+    <string name="admin_music_artists_verify_warning">Подтверждение отмечает артиста как официально признанного в DuskVorn Music.</string>
     <string name="admin_access_denied">Доступ запрещён. Только для администраторов.</string>
     <string name="admin_support_title">Обращения в поддержку</string>
     <string name="admin_support_all_status">Все статусы</string>
@@ -1907,7 +1907,7 @@
     <string name="admin_upgrade_requests_status_denied">Отклонена</string>
     <string name="admin_users_change_plan">Изменить тариф</string>
     <string name="admin_users_plan_confirm">Перевести @%1$s на тариф %2$s? Это изменит доступные возможности и то, за что выставляется счёт.</string>
-    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real zrp.one pages -->
+    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real duskvorn.one pages -->
     <string name="legal_section_title">Правовая информация</string>
     <string name="legal_terms">Условия использования</string>
     <string name="legal_privacy">Политика конфиденциальности</string>
@@ -1915,7 +1915,7 @@
     <string name="legal_community_code">Кодекс сообщества и руководства</string>
     <string name="legal_help">Центр помощи</string>
     <string name="legal_contact">Контакты</string>
-    <string name="legal_about">О ZRP</string>
+    <string name="legal_about">О DuskVorn</string>
     <string name="legal_careers">Карьера</string>
     <string name="legal_charity">Благотворительность</string>
     <string name="legal_press">Пресс-кит</string>
@@ -1943,9 +1943,9 @@
     <string name="transparency_appeals_note">Когда пользователь не согласен с решением модерации, он может его обжаловать. Здесь показаны только агрегированные результаты - никогда кто подал апелляцию и что было сказано.</string>
     <string name="transparency_generated_note">Данные сформированы %1$s. Обновляются ежечасно.</string>
     <string name="charity_committed_label">Направлено на благотворительность</string>
-    <string name="charity_committed_note">Рассчитывается автоматически на основе завершённых чаевых и покупок премиум-контента: 35% от комиссии платформы ZRP с каждой.</string>
+    <string name="charity_committed_note">Рассчитывается автоматически на основе завершённых чаевых и покупок премиум-контента: 35% от комиссии платформы DuskVorn с каждой.</string>
     <string name="charity_disbursed_label">Выплачено на данный момент</string>
-    <string name="charity_disbursed_note">Реальные выплаты, которые ZRP произвела получателям, зафиксированные нашей командой по мере их совершения.</string>
+    <string name="charity_disbursed_note">Реальные выплаты, которые DuskVorn произвела получателям, зафиксированные нашей командой по мере их совершения.</string>
     <string name="charity_cause_orphanages">Детские дома</string>
     <string name="charity_cause_schools">Школы</string>
     <string name="charity_cause_hospitals">Больницы</string>
@@ -1969,8 +1969,8 @@
     <string name="profile_analytics_recent_posts">Недавние публикации</string>
     <string name="profile_analytics_no_posts">Пока нет публикаций для анализа.</string>
     <string name="profile_analytics_failed">Не удалось загрузить вашу аналитику. Проверьте подключение и попробуйте снова.</string>
-    <string name="profile_milestone_years">%1$d г. на ZRP</string>
-    <string name="profile_milestone_six_months">6 месяцев на ZRP</string>
+    <string name="profile_milestone_years">%1$d г. на DuskVorn</string>
+    <string name="profile_milestone_six_months">6 месяцев на DuskVorn</string>
     <string name="profile_milestone_new_member">Новый участник</string>
     <string name="profile_milestone_posts_500">500+ публикаций</string>
     <string name="profile_milestone_posts_100">100+ публикаций</string>
@@ -2045,11 +2045,11 @@
     <string name="admin_storage_showing_sample">Показано %1$s из %2$s: удаление уберёт все, а не только перечисленные здесь.</string>
     <!-- Charity disbursements (GET/POST /api/admin/charity-disbursements, requireAdmin). No web admin page exists for this route; the cause labels match the public /charity ledger's own wording. -->
     <string name="admin_charity_title">Благотворительные выплаты</string>
-    <string name="admin_charity_subtitle">Реальные благотворительные выплаты, сделанные ZRP. Каждая запись также появляется в публичном реестре.</string>
+    <string name="admin_charity_subtitle">Реальные благотворительные выплаты, сделанные DuskVorn. Каждая запись также появляется в публичном реестре.</string>
     <string name="admin_charity_saved">Выплата записана.</string>
     <string name="admin_charity_record">Записать выплату</string>
     <string name="admin_charity_no_disbursements">Выплат пока не записано.</string>
-    <string name="admin_charity_form_hint">Это создаёт настоящую финансовую запись. Вносите только платёж, который ZRP действительно совершил.</string>
+    <string name="admin_charity_form_hint">Это создаёт настоящую финансовую запись. Вносите только платёж, который DuskVorn действительно совершил.</string>
     <string name="admin_charity_beneficiary">Имя получателя</string>
     <string name="admin_charity_cause">Направление</string>
     <string name="admin_charity_amount">Сумма</string>
@@ -2073,7 +2073,7 @@
          /api/admin/news-network) - overview, feeds, sources, editorial queue
          and publications. Not the /admin/news article CMS. -->
     <string name="admin_dash_news_network">Новостная сеть</string>
-    <string name="admin_news_network_title">Новостная сеть ZRP</string>
+    <string name="admin_news_network_title">Новостная сеть DuskVorn</string>
     <string name="admin_news_network_load_error">Не удалось загрузить состояние новостной сети. Проверьте подключение и попробуйте ещё раз.</string>
     <string name="admin_news_network_retry">Повторить</string>
     <string name="admin_news_network_running">Работает</string>
@@ -2183,10 +2183,10 @@
     <string name="admin_news_network_cycle_skipped">Цикл не выполнялся: %1$s</string>
     <string name="admin_news_network_cycle_skipped_generic">Цикл не выполнялся.</string>
 
-    <!-- Admin: ZRP News editorial desk (AdminNewsScreen) - ported from
+    <!-- Admin: DuskVorn News editorial desk (AdminNewsScreen) - ported from
          src/app/admin/news/page.tsx, driving the real /api/admin/news
          routes. Wording taken from that page's own translation keys. -->
-    <string name="admin_news_subtitle">Создавайте, редактируйте и управляйте статьями ZRP News.</string>
+    <string name="admin_news_subtitle">Создавайте, редактируйте и управляйте статьями DuskVorn News.</string>
     <string name="admin_news_new_article">Новая статья</string>
     <string name="admin_news_stat_total_articles">Всего статей</string>
     <string name="admin_news_stat_published_on_page">Опубликовано на странице</string>
@@ -2195,7 +2195,7 @@
     <string name="admin_news_all_statuses">Все статусы</string>
     <string name="admin_news_all_categories">Все категории</string>
     <string name="admin_news_no_articles_found">Статьи не найдены</string>
-    <string name="admin_news_create_first_article">Создайте свою первую статью ZRP News.</string>
+    <string name="admin_news_create_first_article">Создайте свою первую статью DuskVorn News.</string>
     <string name="admin_news_create_article_button">Создать статью</string>
     <string name="admin_news_by_author">автор: %1$s</string>
     <string name="admin_news_approve_title">Одобрить и опубликовать</string>
@@ -2207,15 +2207,15 @@
     <string name="admin_news_edit_title">Редактировать статью</string>
     <string name="admin_news_create_title">Создать статью</string>
     <string name="admin_news_editing_slug">Редактирование %1$s</string>
-    <string name="admin_news_publish_new_desc">Опубликуйте новую статью в ZRP News.</string>
+    <string name="admin_news_publish_new_desc">Опубликуйте новую статью в DuskVorn News.</string>
     <string name="admin_news_cover_image_url_label">URL обложки</string>
     <string name="admin_news_url_placeholder">https://...</string>
     <string name="admin_news_author_id_label">ID автора</string>
     <string name="admin_news_author_id_placeholder">ID пользователя-автора статьи</string>
-    <string name="admin_news_author_id_hint">Используйте существующий ID пользователя ZRP для редакционного автора.</string>
+    <string name="admin_news_author_id_hint">Используйте существующий ID пользователя DuskVorn для редакционного автора.</string>
     <string name="admin_news_published_at_label">Опубликовано</string>
     <string name="admin_news_featured_title">Рекомендуемая статья</string>
-    <string name="admin_news_featured_desc">Показывать эту статью как рекомендуемую на ZRP News.</string>
+    <string name="admin_news_featured_desc">Показывать эту статью как рекомендуемую на DuskVorn News.</string>
     <string name="admin_news_saving">Сохранение...</string>
     <string name="admin_news_update_article">Обновить статью</string>
     <string name="admin_news_err_content_required">Содержание обязательно.</string>
@@ -2236,12 +2236,12 @@
     <string name="ambassadors_hero_title1">СТРОЙТЕ СВОЁ СООБЩЕСТВО.</string>
     <string name="ambassadors_hero_title2">ПРЕДСТАВЛЯЙТЕ СВОЮ СТРАНУ.</string>
     <string name="ambassadors_hero_title3">СОЕДИНЯЙТЕ МИР.</string>
-    <string name="ambassadors_hero_subtitle">Глобальные послы ZRP возглавляют сообщество в своей стране - реальные люди, реальные сообщества, растущее движение.</string>
-    <string name="ambassadors_hero_cta_primary">Стать послом ZRP</string>
+    <string name="ambassadors_hero_subtitle">Глобальные послы DuskVorn возглавляют сообщество в своей стране - реальные люди, реальные сообщества, растущее движение.</string>
+    <string name="ambassadors_hero_cta_primary">Стать послом DuskVorn</string>
     <string name="ambassadors_hero_cta_secondary">Исследовать мир</string>
     <string name="ambassadors_hero_stat_ambassadors">Послы</string>
     <string name="ambassadors_hero_stat_countries">Представленные страны</string>
-    <string name="ambassadors_explorer_title">Мир ZRP</string>
+    <string name="ambassadors_explorer_title">Мир DuskVorn</string>
     <string name="ambassadors_explorer_subtitle">Каждая страна. Одно растущее движение.</string>
     <string name="ambassadors_explorer_search_placeholder">Найти страну...</string>
     <string name="ambassadors_explorer_all_regions">Все регионы</string>
@@ -2253,27 +2253,27 @@
     <string name="ambassadors_region_south_america">Южная Америка</string>
     <string name="ambassadors_region_oceania">Океания</string>
     <string name="ambassadors_region_antarctica">Антарктида</string>
-    <string name="ambassadors_country_label_ambassadors">Послы ZRP</string>
+    <string name="ambassadors_country_label_ambassadors">Послы DuskVorn</string>
     <string name="ambassadors_country_label_communities">Активные сообщества</string>
     <string name="ambassadors_country_label_members">Активные участники</string>
-    <string name="ambassadors_country_has_ambassadors">Откройте для себя сообщество ZRP в %1$s.</string>
-    <string name="ambassadors_country_no_ambassadors_yet">Станьте первым послом ZRP в %1$s.</string>
+    <string name="ambassadors_country_has_ambassadors">Откройте для себя сообщество DuskVorn в %1$s.</string>
+    <string name="ambassadors_country_no_ambassadors_yet">Станьте первым послом DuskVorn в %1$s.</string>
     <string name="ambassadors_country_become_cta">Стать послом</string>
     <string name="ambassadors_country_close">Закрыть</string>
     <string name="ambassadors_levels_title">Ваш путь к глобальному влиянию</string>
     <string name="ambassadors_levels_subtitle">Продвижение достигается реальной активностью в сообществе, а не простой регистрацией.</string>
     <string name="ambassadors_level_explorer">Исследователь</string>
-    <string name="ambassadors_level_explorer_desc">Каждый посол начинает отсюда - с знакомства с ZRP и его сообществом.</string>
+    <string name="ambassadors_level_explorer_desc">Каждый посол начинает отсюда - с знакомства с DuskVorn и его сообществом.</string>
     <string name="ambassadors_level_ambassador">Посол</string>
-    <string name="ambassadors_level_ambassador_desc">Одобрен представлять свою страну и развивать присутствие ZRP там.</string>
+    <string name="ambassadors_level_ambassador_desc">Одобрен представлять свою страну и развивать присутствие DuskVorn там.</string>
     <string name="ambassadors_level_community_leader">Лидер сообщества</string>
-    <string name="ambassadors_level_community_leader_desc">Построил и поддерживает реальное, активное сообщество вокруг ZRP.</string>
+    <string name="ambassadors_level_community_leader_desc">Построил и поддерживает реальное, активное сообщество вокруг DuskVorn.</string>
     <string name="ambassadors_level_global_ambassador">Глобальный посол</string>
-    <string name="ambassadors_level_global_ambassador_desc">Признан за долгосрочное влияние на глобальное сообщество ZRP.</string>
+    <string name="ambassadors_level_global_ambassador_desc">Признан за долгосрочное влияние на глобальное сообщество DuskVorn.</string>
     <string name="ambassadors_apply_back">Назад к Глобальным послам</string>
-    <string name="ambassadors_apply_title">Стать послом ZRP</string>
+    <string name="ambassadors_apply_title">Стать послом DuskVorn</string>
     <string name="ambassadors_apply_subtitle">Расскажите нам о своей стране и сообществе. Каждую заявку рассматривает наша команда.</string>
-    <string name="ambassadors_apply_require_login">Войдите, чтобы подать заявку на роль посла ZRP.</string>
+    <string name="ambassadors_apply_require_login">Войдите, чтобы подать заявку на роль посла DuskVorn.</string>
     <string name="ambassadors_apply_field_country">Страна</string>
     <string name="ambassadors_apply_select_country">Выберите страну</string>
     <string name="ambassadors_apply_field_city_region">Город или регион (необязательно)</string>
@@ -2281,22 +2281,22 @@
     <string name="ambassadors_apply_add_language">Добавить язык</string>
     <string name="ambassadors_apply_field_links">Ссылки на сообщество или соцсети (необязательно)</string>
     <string name="ambassadors_apply_add_link">Добавить ссылку</string>
-    <string name="ambassadors_apply_field_motivation">Почему вы хотите стать послом ZRP?</string>
+    <string name="ambassadors_apply_field_motivation">Почему вы хотите стать послом DuskVorn?</string>
     <string name="ambassadors_apply_field_description">Опишите ваше сообщество (необязательно)</string>
     <string name="ambassadors_apply_field_audience">Приблизительный размер вашей аудитории или сообщества (необязательно)</string>
     <string name="ambassadors_apply_code_of_conduct_link_prefix">Подавая заявку, вы подтверждаете, что ознакомились с</string>
     <string name="ambassadors_apply_code_of_conduct_link_label">Кодексом поведения амбассадора</string>
-    <string name="ambassadors_apply_code_of_conduct_checkbox">Я прочитал(а) и обязуюсь соблюдать Правила сообщества ZRP и Кодекс поведения амбассадора.</string>
+    <string name="ambassadors_apply_code_of_conduct_checkbox">Я прочитал(а) и обязуюсь соблюдать Правила сообщества DuskVorn и Кодекс поведения амбассадора.</string>
     <string name="ambassadors_apply_err_code_required">Для подачи заявки необходимо принять Кодекс поведения амбассадора.</string>
     <string name="ambassadors_apply_submit">Отправить заявку</string>
     <string name="ambassadors_apply_submitting">Отправка...</string>
     <string name="ambassadors_apply_err_country_required">Выберите вашу страну.</string>
-    <string name="ambassadors_apply_err_motivation_required">Расскажите, почему вы хотите стать послом ZRP.</string>
+    <string name="ambassadors_apply_err_motivation_required">Расскажите, почему вы хотите стать послом DuskVorn.</string>
     <string name="ambassadors_apply_err_generic">Что-то пошло не так. Попробуйте ещё раз.</string>
     <string name="ambassadors_apply_success_title">Заявка отправлена</string>
     <string name="ambassadors_apply_success_body">Спасибо! Ваша заявка находится на рассмотрении. Мы сообщим вам, как только наша команда примет решение - вы пока не являетесь официальным послом.</string>
     <string name="ambassadors_dashboard_title">Панель посла</string>
-    <string name="ambassadors_dashboard_not_applied_title">Вы ещё не посол ZRP</string>
+    <string name="ambassadors_dashboard_not_applied_title">Вы ещё не посол DuskVorn</string>
     <string name="ambassadors_dashboard_err_load">Не удалось загрузить ваш статус посла</string>
     <string name="ambassadors_dashboard_not_applied_body">Подайте заявку сегодня, чтобы представлять свою страну и строить своё сообщество.</string>
     <string name="ambassadors_dashboard_not_applied_cta">Подать заявку</string>
@@ -2306,8 +2306,8 @@
     <string name="ambassadors_dashboard_rejected_body">На этот раз ваша заявка не была одобрена. Вы можете подать заявку снова.</string>
     <string name="ambassadors_dashboard_reapply_cta">Подать заявку снова</string>
     <string name="ambassadors_dashboard_suspended_title">Статус посла приостановлен</string>
-    <string name="ambassadors_dashboard_suspended_body">Ваш статус посла в настоящее время приостановлен. Свяжитесь со службой поддержки ZRP для получения дополнительной информации.</string>
-    <string name="ambassadors_apply_already_ambassador">Вы уже Амбассадор ZRP. Ваш статус, уровень и пригласительная ссылка находятся на вашей панели.</string>
+    <string name="ambassadors_dashboard_suspended_body">Ваш статус посла в настоящее время приостановлен. Свяжитесь со службой поддержки DuskVorn для получения дополнительной информации.</string>
+    <string name="ambassadors_apply_already_ambassador">Вы уже Амбассадор DuskVorn. Ваш статус, уровень и пригласительная ссылка находятся на вашей панели.</string>
     <string name="ambassadors_dashboard_my_country">Моя страна</string>
     <string name="ambassadors_dashboard_my_level">Мой уровень</string>
     <string name="ambassadors_dashboard_my_invitation_link">Моя пригласительная ссылка</string>
@@ -2367,7 +2367,7 @@
     <string name="pricing_support_standard">Стандартная</string>
     <string name="pricing_support_priority">Приоритетная</string>
     <string name="pricing_support_247">24/7</string>
-    <string name="pricing_upgrade_web_only">Обновление тарифного плана пока доступно только в веб-версии ZRP.</string>
+    <string name="pricing_upgrade_web_only">Обновление тарифного плана пока доступно только в веб-версии DuskVorn.</string>
     <string name="upgrade_request_link">Запросить ручное одобрение</string>
     <string name="upgrade_request_title">Перейти на %1$s</string>
     <string name="upgrade_request_price_label">Цена: CHF %1$s / месяц</string>
@@ -2473,7 +2473,7 @@
     <string name="lists_error_create">Не удалось создать список.</string>
     <string name="lists_error_add_member">Не удалось добавить участника.</string>
     <string name="lists_error_remove_member">Не удалось удалить участника.</string>
-    <string name="auth_err_network">Не удалось подключиться к ZRP. Проверьте подключение и попробуйте снова.</string>
+    <string name="auth_err_network">Не удалось подключиться к DuskVorn. Проверьте подключение и попробуйте снова.</string>
     <string name="auth_registration_failed">Регистрация не удалась. Попробуйте снова позже.</string>
     <string name="auth_enter_email_username_password">Введите email или имя пользователя и пароль.</string>
     <string name="settings_err_fill_all_fields">Пожалуйста, заполните все поля.</string>
@@ -2555,7 +2555,7 @@
     <string name="admin_badge_verified">Подтверждённый</string>
     <string name="admin_badge_organization">Организация</string>
     <string name="admin_badge_government">Государство</string>
-    <string name="admin_badge_team">Команда ZRP</string>
+    <string name="admin_badge_team">Команда DuskVorn</string>
     <string name="admin_badge_none">Нет</string>
     <string name="post_show_translation">Показать перевод</string>
     <string name="post_show_original">Показать оригинал</string>
@@ -2578,7 +2578,7 @@
     <string name="settings_theme_system">Как в настройках устройства</string>
     <string name="music_player_hidden">Плеер скрыт. Воспроизведение продолжается.</string>
     <string name="music_show_player">Показать плеер</string>
-    <!-- ZRP Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
+    <!-- DuskVorn Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
     <string name="nav_live_video">Видеоэфир</string>
     <string name="live_video_page_title">Видеоэфир</string>
     <string name="live_video_subtitle">Присоединяйтесь к видеокомнате в прямом эфире или начните свою.</string>
@@ -2596,11 +2596,11 @@
     <string name="live_video_camera_on_action">Включить камеру</string>
     <string name="live_video_camera_on_self">Включите свою камеру</string>
     <string name="live_video_camera_off_self">Выключите свою камеру</string>
-    <!-- ZRP Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
+    <!-- DuskVorn Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
     <string name="live_video_switch_camera">Сменить камеру</string>
     <string name="live_gift_open">Отправить подарок</string>
     <string name="live_gift_panel_title">Отправить подарок: %1$s</string>
-    <string name="live_gift_top_up_web_only">Сейчас пополнить монеты можно на ZRP Web.</string>
+    <string name="live_gift_top_up_web_only">Сейчас пополнить монеты можно на DuskVorn Web.</string>
     <string name="live_gift_catalog_error">Не удалось загрузить подарки.</string>
     <string name="live_gift_catalog_empty_title">Подарков пока нет</string>
     <string name="live_gift_catalog_empty_body">Подарки появятся здесь, как только их добавят.</string>
