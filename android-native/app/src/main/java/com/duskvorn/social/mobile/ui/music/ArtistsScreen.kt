@@ -40,7 +40,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicArtistListItem
 import com.duskvorn.social.mobile.ui.components.Avatar
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.ZrpRed
 
 /**
@@ -90,7 +90,7 @@ fun ArtistsScreen(onBack: () -> Unit, onArtistClick: (String) -> Unit) {
             }
             state.artists.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.Person,
                         title = stringResource(R.string.music_artists_none_found),
                     )
