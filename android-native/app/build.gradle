@@ -123,7 +123,7 @@ android {
         // for real testers rather than just diagnosing it. Play Console
         // also now carries a full admin parity pass built on this same
         // main history: Support Tickets, the moderation/verification
-        // queues, financial workflows, internal ops tooling, and the ZRP
+        // queues, financial workflows, internal ops tooling, and the DuskVorn
         // News CMS + News Network console - all server-authorized via
         // existing requireStaff/requireAdmin route checks, none of it
         // changing end-user-facing behavior. That combination is a real
@@ -136,7 +136,7 @@ android {
         // false and androidx.security:security-crypto moved off its
         // alpha build to the stable 1.1.0 release (same MasterKey API
         // TokenStore already used - see AndroidManifest.xml's own
-        // comment), and editorial feed accounts (ZRP News World, ZRP
+        // comment), and editorial feed accounts (DuskVorn News World, DuskVorn
         // Travel, ...) - which showed correctly on web but had no
         // avatar, banner, or "editorial" badge on Android - are fixed:
         // EDITORIAL_AVATAR_URL/EDITORIAL_COVER_URL are now fully-
@@ -224,7 +224,7 @@ android {
         // account picker opens, an account is selected, and the app
         // lands back on a blank, unauthenticated Login screen - even
         // when the attempt started from Signup. Fixes one concrete,
-        // confirmed bug (ZrpSocialApp's loggedOutScreen was plain
+        // confirmed bug (DuskVornSocialApp's loggedOutScreen was plain
         // `remember`, losing Signup/ForgotPassword across an Activity
         // recreation not covered by configChanges - most plausibly the
         // OS killing the backgrounded process during the external
@@ -288,7 +288,7 @@ android {
         // links.
         //
         // Bumps to versionCode 18 / versionName "4.0.13" for native
-        // Android parity with the web/PWA ZRP Global Ambassador Program
+        // Android parity with the web/PWA DuskVorn Global Ambassador Program
         // (PR #269), built by inspecting the Front Agent's real, already-
         // merged implementation (PR #267 - schema, all 6 API routes,
         // validation rules, all 4 page components, full translation
@@ -302,7 +302,7 @@ android {
         // AdminJournalistsScreen's own established pattern (status
         // filter chips, search, confirm/reason dialogs for destructive
         // actions). Wired into Settings' Company group, the Admin
-        // dashboard's staff quick actions, and ZrpNavHost. 96 new string
+        // dashboard's staff quick actions, and DuskVornNavHost. 96 new string
         // keys across all 11 locales, reusing existing admin_journalists_*/
         // admin_reports_* copy for shared verbs rather than duplicating
         // strings. Deliberately does not add a native interactive world-
@@ -406,7 +406,7 @@ android {
         // genuinely reporting a user-initiated cancellation (in which
         // case the bug is that a real failure looks identical to a
         // cancellation from the account picker itself - a platform/
-        // Play-Services-level condition, not a ZRP code defect) or
+        // Play-Services-level condition, not a DuskVorn code defect) or
         // something else entirely that this pass has not yet found.
         //
         // Bumps to versionCode 25 / versionName "4.0.19" for the frontend
@@ -462,7 +462,7 @@ android {
         // (ConversationScreen's own nav-back-stack-scoped viewModel()),
         // and its DisposableEffect actively disconnected the socket on
         // leaving that screen. Now created once at the Activity level
-        // (ZrpSocialApp in MainActivity.kt) and passed down, so an
+        // (DuskVornSocialApp in MainActivity.kt) and passed down, so an
         // incoming call is receivable app-wide for the whole logged-in
         // session - matching the equivalent fix on web (CallContext.tsx).
         // Bumps to versionCode 30 / versionName "4.0.24": rebuild to
@@ -533,7 +533,7 @@ android {
         // at ~1%. The edge-to-edge advisory Play showed alongside it
         // needed no code change: MainActivity already calls
         // enableEdgeToEdge(), targetSdk is already 36, and every screen
-        // that escapes ZrpNavHost's Scaffold (ImageLightbox's Dialog is
+        // that escapes DuskVornNavHost's Scaffold (ImageLightbox's Dialog is
         // the one example) already applies WindowInsets.safeDrawing
         // itself - confirmed by reading every statusBarsPadding/
         // navigationBarsPadding call site in app/src/main/java, not
@@ -697,7 +697,7 @@ dependencies {
     implementation 'androidx.compose.material:material'
     implementation 'androidx.navigation:navigation-compose:2.8.1'
 
-    // Networking foundation for Phase 3 (auth) onward - the ZRP REST
+    // Networking foundation for Phase 3 (auth) onward - the DuskVorn REST
     // API (src/app/api/**) is plain JSON, so a standard Retrofit/OkHttp
     // stack talks to it directly with no backend changes required for
     // the request/response shapes themselves.
@@ -710,7 +710,7 @@ dependencies {
     // src/lib/socket-client.ts talks to (server.js, "socket.io": "^4.7.0"),
     // reached over the exact same NextAuth session cookie ApiClient's own
     // sessionCookieInterceptor already attaches to every REST call (see
-    // ZrpSocket's own KDoc). org.json is excluded because engine.io-client
+    // DuskVornSocket's own KDoc). org.json is excluded because engine.io-client
     // pulls in a standalone org.json:json jar that duplicates classes
     // already provided by the Android platform, which fails the build at
     // dex-merge time otherwise.
@@ -740,7 +740,7 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer:1.4.1'
     implementation 'androidx.media3:media3-ui:1.4.1'
 
-    // Real background playback for ZRP Music (lock-screen/notification
+    // Real background playback for DuskVorn Music (lock-screen/notification
     // controls, foreground-service-backed playback that survives the
     // app being backgrounded) - MusicPlaybackService.kt. Same 1.4.1
     // version as the two media3 artifacts above to avoid a mixed-version
@@ -766,7 +766,7 @@ dependencies {
     // by every other production Android WebRTC app since.
     implementation 'io.github.webrtc-sdk:android:125.6422.06.1'
 
-    // ZRP Live Audio - LiveKit's own Android SDK (bundles and owns its
+    // DuskVorn Live Audio - LiveKit's own Android SDK (bundles and owns its
     // own libwebrtc build internally, entirely separate from the raw
     // io.github.webrtc-sdk dependency above used only by the 1:1 mesh
     // call feature - LiveKit's SFU-based Room/RemoteParticipant/
@@ -789,7 +789,7 @@ dependencies {
     // in a real Android Studio build before shipping.
     implementation 'io.livekit:livekit-android:2.28.1'
 
-    // ZRP Launchpad (Android) - non-custodial Solana wallet connection and
+    // DuskVorn Launchpad (Android) - non-custodial Solana wallet connection and
     // signing via Solana Mobile's own Mobile Wallet Adapter (MWA): this
     // app never holds a private key or seed phrase at any point - it
     // builds an unsigned transaction, hands it to MWA, a separate wallet
