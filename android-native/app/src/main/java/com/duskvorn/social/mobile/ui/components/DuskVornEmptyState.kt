@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * One empty/error state for the whole app.
@@ -68,14 +68,14 @@ fun DuskVornEmptyState(
     ) {
         Surface(
             shape = CircleShape,
-            color = ZrpRed.copy(alpha = 0.10f),
+            color = DuskVornRed.copy(alpha = 0.10f),
             modifier = Modifier.size(64.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier.size(IconSize.lg),
                 )
             }
@@ -113,7 +113,7 @@ fun DuskVornEmptyState(
                 if (primaryAction != null) {
                     Button(
                         onClick = primaryAction.onClick,
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     ) {
                         if (primaryAction.icon != null) {
                             Icon(
