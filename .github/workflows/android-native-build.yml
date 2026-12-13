@@ -173,14 +173,12 @@ jobs:
           sdkmanager "platform-tools" "platforms;android-36"
 
       # ── Release signing ────────────────────────────────────────────
-      # Reuses the exact same ANDROID_KEYSTORE_* secrets android-release.yml
-      # already uses to sign android/ (the Capacitor app) - not a second
-      # keystore. Both apps ship under the identical applicationId
-      # "one.zrp.social" (see app/build.gradle's own comment on that), and
-      # this native app is the eventual replacement for that same Play
-      # Store listing, so it has to be signed with the same upload key for
-      # Play to ever accept it as an update rather than a conflicting app.
-      # Never invent a separate keystore here.
+      # Reuses the existing ANDROID_KEYSTORE_* secrets android-release.yml
+      # uses for the legacy Capacitor app. DuskVorn has a separate Play
+      # Store application identity (com.duskvorn.social). Reusing this
+      # upload key is valid only if it is registered for the new DuskVorn
+      # Play Console app. Verify Play App Integrity before uploading;
+      # the new listing does not inherit the old app's signing setup.
       #
       # The keystore is decoded to a file under $RUNNER_TEMP - a per-run
       # temporary directory outside the git working tree, never included
@@ -288,8 +286,8 @@ jobs:
           echo "versionCode=$VERSION_CODE"
           echo "versionName=$VERSION_NAME"
 
-          if [ "$APP_ID" != "one.zrp.social" ]; then
-            echo "::error::Built .aab has applicationId '$APP_ID', expected 'one.zrp.social' - this would not update the existing Play Store listing."
+          if [ "$APP_ID" != "com.duskvorn.social" ]; then
+            echo "::error::Built .aab has applicationId '$APP_ID', expected 'com.duskvorn.social' - this does not match the DuskVorn Play Store application."
             exit 1
           fi
 
