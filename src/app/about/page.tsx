@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { MessageSquare, ShieldCheck, Users, Compass } from "lucide-react";
 
 /**
- * ZRP's institutional identity page. Every string here is read through
+ * DuskVorn's institutional identity page. Every string here is read through
  * useLanguage()/t() from the "about.*" namespace in
  * src/lib/translations.ts, translated into all SUPPORTED_LANGUAGES - no
  * hardcoded English, no invented facts or figures beyond what's already
@@ -40,7 +40,7 @@ export default function AboutPage() {
       {/* ─── Hero ─── */}
       <section className="text-center px-4 pt-12 pb-10 md:pt-20 md:pb-14 border-b border-gray-200 dark:border-gray-800">
         <div className="flex justify-center mb-6">
-          <Image src="/logo.png" alt="ZRP" width={80} height={80} className="w-16 h-16 md:w-20 md:h-20 object-contain" />
+          <Image src="/logo.png" alt="DuskVorn" width={80} height={80} className="w-16 h-16 md:w-20 md:h-20 object-contain" />
         </div>
         <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-zrp-red">{t("about.title")}</h1>
         <p className="mt-4 text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
@@ -57,7 +57,7 @@ export default function AboutPage() {
           <p className="text-base md:text-lg leading-relaxed">{t("about.whoWeAreP1")}</p>
         </section>
 
-        {/* ─── Why ZRP Exists ─── */}
+        {/* ─── Why DuskVorn Exists ─── */}
         <section aria-labelledby="about-why-heading">
           <h2 id="about-why-heading" className="font-orbitron text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
             {t("about.whyExistsTitle")}
@@ -79,7 +79,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ─── What ZRP Stands For ─── */}
+        {/* ─── What DuskVorn Stands For ─── */}
         <section aria-labelledby="about-pillars-heading">
           <h2
             id="about-pillars-heading"
@@ -108,7 +108,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ─── The ZRP Ecosystem ─── */}
+        {/* ─── The DuskVorn Ecosystem ─── */}
         <section aria-labelledby="about-ecosystem-heading">
           <h2
             id="about-ecosystem-heading"
@@ -165,7 +165,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ─── Join ZRP ─── */}
+        {/* ─── Join DuskVorn ─── */}
         <section aria-labelledby="about-join-heading" className="text-center pt-8 border-t border-gray-200 dark:border-gray-800">
           <h2 id="about-join-heading" className="font-orbitron text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
             {t("about.joinTitle")}

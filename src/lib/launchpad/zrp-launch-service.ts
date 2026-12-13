@@ -8,7 +8,7 @@
  * of curve state and never a client-reported amount taken on trust. The
  * database (`LaunchedToken`/`GraduationEvent`) is an index of this state,
  * never the other way around - see CLAUDE.md "Database" and
- * docs/zrp-launchpad-deployment.md.
+ * docs/duskvorn-launchpad-deployment.md.
  *
  * Unlike the Pump.fun integration this replaces, graduation here is fully
  * deterministic: `BondingCurve.complete`/`migrated` are read directly off

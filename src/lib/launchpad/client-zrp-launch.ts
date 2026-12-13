@@ -9,7 +9,7 @@
  * creations). Every instruction here targets
  * ZRP_LAUNCH_PROGRAM_ID (programs/zrp-launchpad/) exclusively; none of
  * them ever construct or send a Pump.fun instruction. See
- * docs/zrp-launchpad-deployment.md for the program's build/deploy story
+ * docs/duskvorn-launchpad-deployment.md for the program's build/deploy story
  * and zrp-launch-keys.ts's own module comment for why instructions are
  * hand-encoded here rather than through `@coral-xyz/anchor`'s IDL-driven
  * `Program` class (no committed IDL to load client-side yet).

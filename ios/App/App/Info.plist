@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>ZRP Social</string>
+        <string>DuskVorn</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -67,10 +67,10 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>ZRP needs camera access so you can take a photo or video to share in a post, story, or message, and for video calls.</string>
+	<string>DuskVorn needs camera access so you can take a photo or video to share in a post, story, or message, and for video calls.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>ZRP needs access to your photo library so you can choose a photo or video to share in a post, story, or message.</string>
+	<string>DuskVorn needs access to your photo library so you can choose a photo or video to share in a post, story, or message.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>ZRP needs microphone access for voice and video calls, and to record voice messages.</string>
+	<string>DuskVorn needs microphone access for voice and video calls, and to record voice messages.</string>
 </dict>
 </plist>

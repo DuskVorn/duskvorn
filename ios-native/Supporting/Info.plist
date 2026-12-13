@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>ZRP Social</string>
+	<string>DuskVorn</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,7 +32,7 @@
 	<false/>
 
 	<!--
-	  No ATS exceptions. Every request goes to https://zrp.one, and media
+	  No ATS exceptions. Every request goes to https://www.duskvorn.com, and media
 	  comes from HTTPS CDN URLs the API returns. Nothing here needs
 	  NSAllowsArbitraryLoads, and it must never be added to work around a
 	  TLS failure.
@@ -69,7 +69,7 @@
 	<false/>
 
 	<!--
-	  ZRP Music plays audio that must continue when the app is
+	  DuskVorn Music plays audio that must continue when the app is
 	  backgrounded or the screen locks - that is the whole point of a
 	  music player, and it is what MPNowPlayingInfoCenter and the lock
 	  screen transport controls attach to.
@@ -109,7 +109,7 @@
 	  purpose string that undersells what the permission is for.
 	-->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>ZRP uses the microphone so you can speak in calls and live rooms, and to record voice messages you send in chat.</string>
+	<string>DuskVorn uses the microphone so you can speak in calls and live rooms, and to record voice messages you send in chat.</string>
 
 	<!--
 	  The chat composer's Camera button (ConversationView/
@@ -128,7 +128,7 @@
 	  join - and video calls use it too, so the purpose string covers both.
 	-->
 	<key>NSCameraUsageDescription</key>
-	<string>ZRP uses the camera so you can appear on video in calls and live video rooms, and to take a photo to send in a message.</string>
+	<string>DuskVorn uses the camera so you can appear on video in calls and live video rooms, and to take a photo to send in a message.</string>
 
 	<!--
 	  Still deliberately absent. Apple rejects permissions an app does

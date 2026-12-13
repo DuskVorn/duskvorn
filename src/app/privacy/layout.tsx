@@ -4,12 +4,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Read the ZRP Social Privacy Policy to learn how we collect, use, and protect your data under Swiss data protection law.",
+    "Read the DuskVorn Privacy Policy to learn how we collect, use, and protect your data under Swiss data protection law.",
   alternates: { canonical: "/privacy" },
 
   ...buildSocialMetadata({
-    title: "Privacy Policy | ZRP Social",
-    description: "How ZRP Social collects, uses, and protects your data under Swiss data protection law.",
+    title: "Privacy Policy | DuskVorn",
+    description: "How DuskVorn collects, uses, and protects your data under Swiss data protection law.",
     path: "/privacy",
   }),
 };

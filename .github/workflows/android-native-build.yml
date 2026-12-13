@@ -101,8 +101,8 @@ jobs:
       # certificate on every CI runner. Google Sign-In (Credential
       # Manager) will not return a credential for a signing certificate
       # that isn't registered as an Android OAuth client in the
-      # "zrp-social" Firebase/Google Cloud project - confirmed by
-      # google-services.json's own empty "oauth_client": []. Printing
+      # "duskvorn-f5c70" Firebase/Google Cloud project - confirmed by
+      # google-services.json's registered Android and Web OAuth clients. Printing
       # this here gives whoever owns that Console the exact value to
       # register, once, for package "com.duskvorn.social".
       - name: Print debug certificate fingerprint (for Google Sign-In setup)

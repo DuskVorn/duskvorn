@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same 39 official ZRP languages as SupportedLanguages.kt's
-     SUPPORTED_LANGUAGES. Lets the OS's own Settings > Apps > ZRP Social >
+<!-- The same 49 supported DuskVorn languages as SupportedLanguages.kt's
+     SUPPORTED_LANGUAGES. Lets the OS's own Settings > Apps > DuskVorn >
      Language screen offer the same language list and stay in sync with
      whatever LanguageSettingsScreen sets via AppCompatDelegate, instead of
      the two ever disagreeing about what this app supports. -->

@@ -61,7 +61,7 @@ Other features read these when present (all fail soft/are optional at runtime):
   in development; in production (`NODE_ENV=production`) both this and
   `NEXT_PUBLIC_SOLANA_RPC_URL`/`SOLANA_RPC_URL` (`src/lib/solana-client.ts`,
   `src/lib/solana.ts`) fail closed instead of silently falling back to devnet -
-  required before any mainnet cutover, see `docs/zrp-launchpad-deployment.md`.
+  required before any mainnet cutover, see `docs/duskvorn-launchpad-deployment.md`.
 - `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY`: Web Push.
 - `RESEND_API_KEY`: transactional email via Resend (`src/lib/email.ts`).
 - `GIPHY_API_KEY`: GIF search/trending endpoints.
@@ -287,7 +287,7 @@ program's own on-chain accounts or decoded from a confirmed transaction's Anchor
 `GraduationEvent`/`AnalyticsSnapshot`) indexes that on-chain state, never the reverse.
 Devnet deploys automatically from `main` via `.github/workflows/solana-program-ci.yml`;
 mainnet deploy is a separate, manual-only, confirmation-gated job and has not been run -
-see `docs/zrp-launchpad-deployment.md` before touching anything mainnet-related.
+see `docs/duskvorn-launchpad-deployment.md` before touching anything mainnet-related.
 
 A separate Solana integration exists alongside it, for a different purpose - do not
 conflate it with the ZRP Launch Program above: `src/lib/launchpad/raydium-pool-service.ts`

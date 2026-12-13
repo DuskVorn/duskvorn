@@ -23,13 +23,13 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
-    <!-- Real background playback for ZRP Music (MusicPlaybackService) -
+    <!-- Real background playback for DuskVorn Music (MusicPlaybackService) -
          lets ExoPlayer keep playing, with real lock-screen/notification
          controls, once the app is backgrounded. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
-    <!-- The livekit-android SDK dependency (ZRP Live rooms) declares its
+    <!-- The livekit-android SDK dependency (DuskVorn Live rooms) declares its
          own screen-share service/permission in its manifest for a
          capability this app never wires up - no code anywhere calls into
          screen capture/projection. Play Console's foreground-service
@@ -42,7 +42,7 @@
         android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
         tools:node="remove" />
 
-    <!-- Required for ZRP Launchpad's Mobile Wallet Adapter (non-custodial
+    <!-- Required for DuskVorn Launchpad's Mobile Wallet Adapter (non-custodial
          Solana signing, see app/build.gradle's own comment on the
          mobile-wallet-adapter-clientlib-ktx dependency): Android 11+
          (API 30+) hides package visibility by default, so without this
@@ -71,7 +71,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@style/Theme.ZrpSocial"
+        android:theme="@style/Theme.DuskVorn"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true">
 
@@ -85,7 +85,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.ZrpSocial"
+            android:theme="@style/Theme.DuskVorn"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale">
             <!--
@@ -122,7 +122,7 @@
             </intent-filter>
 
             <!--
-                Deep links into zrp.one URLs (profile pages, and the
+                Deep links into www.duskvorn.com URLs (profile pages, and the
                 app's own core tabs) - handled by ZrpNavHost's deepLinks
                 entries. Verified via android:autoVerify="true" below:
                 release signing is now live (android-native-build.yml's
@@ -130,7 +130,7 @@
                 CONFIGURED" log line), and public/.well-known/assetlinks.json
                 publishes that release certificate's SHA-256 fingerprint
                 for Android to check this intent-filter against on
-                install. With verification, tapping a zrp.one link opens
+                install. With verification, tapping a www.duskvorn.com link opens
                 this app directly - no disambiguation dialog, and no
                 need for the user to have manually set it as default.
             -->
@@ -138,7 +138,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="zrp.one" />
+                <data android:scheme="https" android:host="www.duskvorn.com" />
             </intent-filter>
         </activity>
 

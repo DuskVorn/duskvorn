@@ -39,27 +39,27 @@ const orbitron = Orbitron({
   variable: "--font-orbitron",
 });
 
-const SITE_URL = "https://zrp.one";
-const SITE_NAME = "ZRP Social";
+const SITE_URL = "https://www.duskvorn.com";
+const SITE_NAME = "DuskVorn";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "ZRP Social - Swiss-European Social Media Platform",
-    template: "%s | ZRP Social",
+    default: "DuskVorn - Swiss-European Social Media Platform",
+    template: "%s | DuskVorn",
   },
 
   description:
-    "ZRP Social is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+    "DuskVorn is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
 
   alternates: { canonical: "/" },
 
   applicationName: SITE_NAME,
 
   keywords: [
-    "ZRP Social",
-    "ZRP",
+    "DuskVorn",
+    "DuskVorn",
     "Swiss social media",
     "Swiss social network",
     "Swiss social platform",
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
 
     title:
-      "ZRP Social: Swiss-European Social Media Platform",
+      "DuskVorn: Swiss-European Social Media Platform",
 
     description:
       "A Swiss-European social media platform built around privacy, freedom of expression, security, and people-first communities.",
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt:
-          "ZRP Social: Swiss-European Social Media Platform",
+          "DuskVorn: Swiss-European Social Media Platform",
       },
     ],
   },
@@ -123,14 +123,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
 
     title:
-      "ZRP Social: Swiss-European Social Media Platform",
+      "DuskVorn: Swiss-European Social Media Platform",
 
     description:
       "Swiss-built social media for Europe. Privacy, freedom of expression, security, and people-first communities.",
 
     images: [`${SITE_URL}/og-image.png`],
 
-    creator: "@zrp_social",
+    creator: "@duskvorn",
   },
 
   icons: {
@@ -198,14 +198,14 @@ const structuredData = {
         height: 512,
       },
       description:
-        "ZRP Social is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+        "DuskVorn is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
     },
 
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
-      alternateName: "ZRP",
+      alternateName: "DuskVorn",
       url: SITE_URL,
       description:
         "Swiss-European Social Media Platform.",
@@ -290,7 +290,7 @@ export default async function RootLayout({
 
         <meta
           name="apple-mobile-web-app-title"
-          content="ZRP Social"
+          content="DuskVorn"
         />
 
         <link

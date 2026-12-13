@@ -38,7 +38,7 @@ Every conclusion below is tagged with how it was established:
 - **The only documented migration step is a manual, human-run command** in
   `README.md:438` (`npx prisma migrate deploy`, part of the *local dev
   setup* instructions, not a production runbook) and
-  `README-ZRP-MUSIC.md:26`. `docs/zrp-news-network.md:128` documents a
+  `README-DUSKVORN-MUSIC.md:26`. `docs/duskvorn-news-network.md:128` documents a
   production requirement as **"`prisma migrate deploy` (or `db push`)"**:
   i.e. the two are treated as interchangeable in existing project
   documentation. Section 3 below shows why that is dangerous.
@@ -95,7 +95,7 @@ Database error: ERROR: relation "User" does not exist
 schema on a truly fresh database.** It only ever "worked" on top of a
 database that already had the ~73 tables the migrations don't create,
 which is only possible if those tables were created some other way (most
-likely `prisma db push`, which `docs/zrp-news-network.md` itself lists as
+likely `prisma db push`, which `docs/duskvorn-news-network.md` itself lists as
 an accepted alternative to `migrate deploy`).
 
 That fact produces two mutually exclusive possibilities for what
@@ -264,7 +264,7 @@ merely because its migration attempt failed after the fact. Instead:
 
 Nothing else was touched: `server.js`, `package.json` scripts, the
 existing migration files, and `prisma/schema.prisma` are all unmodified.
-`docs/zrp-news-network.md`'s "`prisma migrate deploy` (or `db push`)" line
+`docs/duskvorn-news-network.md`'s "`prisma migrate deploy` (or `db push`)" line
 is News Network documentation (out of this task's scope) but is flagged
 here because Section 3 shows those two are not interchangeable; that
 line should be corrected by whoever owns that surface.

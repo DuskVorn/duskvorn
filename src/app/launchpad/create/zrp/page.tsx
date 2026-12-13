@@ -28,7 +28,7 @@ function lamportsToSol(sol: string): bigint {
  * (programs/zrp-launchpad/) exclusively, via client-zrp-launch.ts. This is
  * the single bonding-curve creation path; it does not call, construct, or
  * depend on Pump.fun's program in any way - see
- * docs/zrp-launchpad-deployment.md for the on-chain architecture this
+ * docs/duskvorn-launchpad-deployment.md for the on-chain architecture this
  * mints against. Same shape as the ZRP direct-mint flow
  * (/launchpad/create), since this repo's established "connect wallet ->
  * sign -> broadcast -> record" UX pattern applies identically regardless
