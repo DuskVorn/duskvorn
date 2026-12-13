@@ -873,15 +873,7 @@ model AmbassadorProfile {
   @@index([reviewedById])
 }
 
-// Launchpad affiliate/referral program: credits an APPROVED ambassador a
-// commission when someone who signed up through their /signup?ref=<code>
-// link goes on to pay a real ZRP launchpad fee. Attribution (this row) is
-// permanent and first-touch, recorded once at signup regardless of the
-// ambassador's review status at the time; whether it currently EARNS
-// commission is re-checked at every fee event (see
-// src/lib/referral.ts:creditReferralCommission), so a since-suspended
-// ambassador's existing referrals stop paying out without needing any
-// retroactive cleanup here.
+// Ambassador signup attribution. This records first-touch referral links.
 model Referral {
   id String @id @default(cuid())
 
