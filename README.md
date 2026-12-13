@@ -624,7 +624,7 @@ all 48 non-English languages, with completeness enforced by the same
 `--check` step; see
 [`ios-native/PARITY.md`](ios-native/PARITY.md#ios-localization-roadmap-49-language-parity)
 for the verification detail. Romansh remains the one exception in the
-otherwise-unrelated `i18n-iso-countries` package used for ZRP Global
+otherwise-unrelated `i18n-iso-countries` package used for DuskVorn Global
 Ambassadors' country-name localization (`src/lib/ambassadors/countries.ts`):
 that third-party package has no Romansh locale data at all, so country
 names fall back to English there rather than being silently blank - see
@@ -1102,7 +1102,7 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ### Current Web release
 
-**Legacy web release v1.0.0**, originally published under the ZRP name on **2026-09-13**.
+**Initial web release v1.0.0**, published on **2026-09-13**.
 
 - Git tag: [`v1.0.0`](https://github.com/DuskVorn/duskvorn-core/releases/tag/v1.0.0)
 - GitHub Release: see the tag above for the published release notes
