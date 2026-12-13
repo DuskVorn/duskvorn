@@ -619,11 +619,11 @@ export default function HelpPage() {
             </Link>
 
             <a
-              href="mailto:support@zrp.one"
+              href="mailto:support@duskvorn.com"
               className="inline-flex items-center gap-2 rounded-full border border-zrp-silver/40 dark:border-zrp-charcoal px-5 py-2.5 text-sm font-semibold text-zrp-charcoal dark:text-white hover:border-zrp-red hover:text-zrp-red transition"
             >
               <Mail className="w-4 h-4" />
-              support@zrp.one
+              support@duskvorn.com
             </a>
           </div>
         </div>
@@ -1446,13 +1446,13 @@ export default function HelpPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white/85 mb-6">
                 <span className="w-2 h-2 rounded-full bg-zrp-red animate-pulse" />
-                ZRP SOCIAL · HELP CENTER
+                DuskVorn SOCIAL · HELP CENTER
               </div>
 
               <h1 className="font-orbitron text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
                 {t("help.hero.titleLine1")}
                 <span className="block text-zrp-red mt-2">
-                  ZRP Social.
+                  DuskVorn Social.
                 </span>
               </h1>
 
@@ -1506,7 +1506,7 @@ export default function HelpPage() {
 
                       <div>
                         <div className="text-white font-orbitron font-bold">
-                          ZRP
+                          DuskVorn
                         </div>
 
                         <div className="text-white/40 text-xs">
@@ -1752,7 +1752,7 @@ export default function HelpPage() {
               </Link>
 
               <a
-                href="mailto:support@zrp.one"
+                href="mailto:support@duskvorn.com"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition"
               >
                 <Mail className="w-4 h-4" />
@@ -1795,7 +1795,7 @@ export default function HelpPage() {
             href="/"
             className="hover:text-zrp-red transition"
           >
-            ZRP Social
+            DuskVorn Social
           </Link>
         </div>
       </div>
