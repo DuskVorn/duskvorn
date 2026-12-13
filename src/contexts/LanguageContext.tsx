@@ -11,7 +11,8 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const COOKIE_NAME = "zrp-lang";
+const COOKIE_NAME = "duskvorn-lang";
+const LEGACY_COOKIE_NAME = "zrp-lang";
 const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
 function getCookie(name: string): string | null {
@@ -58,7 +59,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const cookieLang = getCookie(COOKIE_NAME) as Language | null;
+    const cookieLang = (getCookie(COOKIE_NAME) ?? getCookie(LEGACY_COOKIE_NAME)) as Language | null;
     if (cookieLang && SUPPORTED_CODES.includes(cookieLang)) {
       setLanguageState(cookieLang);
     } else {
@@ -76,7 +77,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Keeps <html lang> and dir in sync with the active language, the same
   // way ThemeContext already toggles the "dark" class there. layout.tsx
-  // now renders the correct initial lang/dir from the zrp-lang cookie
+  // now renders the correct initial lang/dir from the duskVorn-lang cookie
   // server-side (see RootLayout), so this effect is mostly a no-op
   // confirmation on repeat visits; it still matters for a first-ever visit
   // (no cookie yet) and for an in-session language change - everything not
