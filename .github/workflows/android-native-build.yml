@@ -1,7 +1,7 @@
 name: Native Android App Build
 
-# Builds the ZRP Social native Android app (android-native/) - the
-# genuine Kotlin/Jetpack Compose app that is replacing the Capacitor
+# Builds the DuskVorn native Android app (android-native/) - the
+# native Kotlin/Jetpack Compose app that is replacing the Capacitor
 # WebView shell (android/), which its own separate workflow
 # (android-release.yml) continues to build unchanged.
 #
