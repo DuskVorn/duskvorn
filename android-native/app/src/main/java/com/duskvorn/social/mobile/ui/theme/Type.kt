@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.sp
 // of 13 were set, so anything else silently fell back to Material3's
 // own default sizes) and leans slightly larger than Material3 defaults
 // throughout, per the senior-friendly readability requirement.
-val ZrpTypography = Typography(
+val DuskVornTypography = Typography(
     displayLarge = TextStyle(fontWeight = FontWeight.Black, fontSize = 40.sp, lineHeight = 46.sp),
     displayMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 38.sp),
     displaySmall = TextStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 34.sp),
@@ -45,3 +45,7 @@ val ZrpTypography = Typography(
     labelMedium = TextStyle(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
     labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp),
 )
+
+/** Temporary compatibility alias retained until all Kotlin call sites are verified. */
+@Deprecated("Use DuskVornTypography")
+val ZrpTypography = DuskVornTypography
