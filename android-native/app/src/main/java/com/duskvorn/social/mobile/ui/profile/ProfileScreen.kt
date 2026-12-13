@@ -115,9 +115,9 @@ import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.home.PostCard
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpBlue
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornBlue
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 import com.duskvorn.social.mobile.util.formatCount
 import com.duskvorn.social.mobile.util.localizedError
 
@@ -262,7 +262,7 @@ fun ProfileScreen(
                 }
 
                 // Bottom content padding beyond the Scaffold's own
-                // bottomBar-height innerPadding (see ZrpNavHost.kt's
+                // bottomBar-height innerPadding (see DuskVornNavHost.kt's
                 // NavHost, which already reserves that) - without extra
                 // room here, the LAST post's own text can sit right at
                 // that boundary with no breathing space, reading as
@@ -298,7 +298,7 @@ fun ProfileScreen(
                                 val slug = profile.customUrl ?: profile.username
                                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, "https://zrp.one/$slug")
+                                    putExtra(Intent.EXTRA_TEXT, "https://duskvorn.one/$slug")
                                 }
                                 context.startActivity(Intent.createChooser(shareIntent, null))
                             },
@@ -369,13 +369,13 @@ fun ProfileScreen(
                                                 Icon(
                                                     imageVector = Icons.Filled.PushPin,
                                                     contentDescription = null,
-                                                    tint = ZrpRed,
+                                                    tint = DuskVornRed,
                                                     modifier = Modifier.size(14.dp),
                                                 )
                                                 Text(
                                                     text = stringResource(R.string.profile_pinned),
                                                     style = MaterialTheme.typography.labelMedium,
-                                                    color = ZrpRed,
+                                                    color = DuskVornRed,
                                                     modifier = Modifier.padding(start = Spacing.xs),
                                                 )
                                             }
@@ -427,7 +427,7 @@ fun ProfileScreen(
                                 // A LazyVerticalGrid nested inside this
                                 // LazyColumn would be the same double-
                                 // scrollable crash ADMIN's own stats grid
-                                // hit (see zrp-design-system's "Known
+                                // hit (see duskvorn-design-system's "Known
                                 // native debt"), so rows are chunked by
                                 // hand instead - three real Post items
                                 // per Row, one item per row of three.
@@ -796,7 +796,7 @@ private fun ProfileHeader(
                                 DropdownMenuItem(
                                     text = { Text(stringResource(if (profile.isBlocked) R.string.profile_unblock else R.string.profile_block)) },
                                     enabled = !isTogglingBlock,
-                                    leadingIcon = { Icon(Icons.Filled.Block, contentDescription = null, tint = ZrpRed) },
+                                    leadingIcon = { Icon(Icons.Filled.Block, contentDescription = null, tint = DuskVornRed) },
                                     onClick = {
                                         moreMenuOpen = false
                                         onBlockClick()
@@ -804,7 +804,7 @@ private fun ProfileHeader(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.profile_report_user)) },
-                                    leadingIcon = { Icon(Icons.Filled.Flag, contentDescription = null, tint = ZrpRed) },
+                                    leadingIcon = { Icon(Icons.Filled.Flag, contentDescription = null, tint = DuskVornRed) },
                                     onClick = {
                                         moreMenuOpen = false
                                         onReportClick()
@@ -869,12 +869,12 @@ private fun ProfileHeader(
                                     containerColor = if (profile.isFollowing || isFollowRequested) {
                                         MaterialTheme.colorScheme.surfaceContainerHigh
                                     } else {
-                                        ZrpRed
+                                        DuskVornRed
                                     },
                                     contentColor = if (profile.isFollowing || isFollowRequested) {
                                         MaterialTheme.colorScheme.onSurface
                                     } else {
-                                        ZrpWhite
+                                        DuskVornWhite
                                     },
                                 ),
                             ) {
@@ -1014,7 +1014,7 @@ private fun ProfileHeader(
                     text = profile.category,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(top = 1.dp),
                 )
             }
@@ -1055,7 +1055,7 @@ private fun ProfileHeader(
                     ProfileMetaRow(
                         icon = Icons.Filled.Link,
                         text = displayUrl,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         modifier = Modifier.clickable { uriHandler.openUri(profile.website) },
                     )
                 }
@@ -1065,7 +1065,7 @@ private fun ProfileHeader(
                 )
             }
 
-            // Charity note - a real, static fact about ZRP's business
+            // Charity note - a real, static fact about DuskVorn's business
             // model (the same 35% used site-wide: footer.charityBadge,
             // about.value3Desc, settings.platformFeeNote).
             Text(
@@ -1144,7 +1144,7 @@ private fun ProfileHeader(
             )
         }
 
-        // ZRP Trust Passport - a real, public trust score built from
+        // DuskVorn Trust Passport - a real, public trust score built from
         // this account's own signals (see TrustApi's own KDoc). Shown
         // on every profile, own and others' alike, matching the
         // website's own unconditional placement here.
@@ -1153,7 +1153,7 @@ private fun ProfileHeader(
                 .fillMaxWidth()
                 .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
                 .clip(MaterialTheme.shapes.large)
-                .background(ZrpBlue.copy(alpha = 0.08f))
+                .background(DuskVornBlue.copy(alpha = 0.08f))
                 .clickable(onClick = onTrustPassportClick)
                 .padding(Spacing.md),
             verticalAlignment = Alignment.CenterVertically,
@@ -1162,10 +1162,10 @@ private fun ProfileHeader(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(ZrpBlue.copy(alpha = 0.1f)),
+                    .background(DuskVornBlue.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.Shield, contentDescription = null, tint = ZrpBlue, modifier = Modifier.size(24.dp))
+                Icon(Icons.Filled.Shield, contentDescription = null, tint = DuskVornBlue, modifier = Modifier.size(24.dp))
             }
 
             Column(modifier = Modifier.weight(1f).padding(start = Spacing.sm)) {
@@ -1188,12 +1188,12 @@ private fun ProfileHeader(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    Surface(shape = MaterialTheme.shapes.extraLarge, color = ZrpRed.copy(alpha = 0.1f), modifier = Modifier.padding(start = Spacing.xs)) {
+                    Surface(shape = MaterialTheme.shapes.extraLarge, color = DuskVornRed.copy(alpha = 0.1f), modifier = Modifier.padding(start = Spacing.xs)) {
                         Text(
                             text = stringResource(R.string.profile_trust_passport_badge),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             maxLines = 1,
                             softWrap = false,
                             modifier = Modifier.padding(horizontal = Spacing.xs, vertical = 1.dp),
@@ -1212,7 +1212,7 @@ private fun ProfileHeader(
                 text = stringResource(R.string.profile_trust_passport_view) + " →",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = ZrpBlue,
+                color = DuskVornBlue,
             )
         }
 
@@ -1307,7 +1307,7 @@ private fun ProfileMetaRow(
 private fun milestoneLabel(fact: com.duskvorn.social.mobile.network.MilestoneFact): String {
     val n = fact.params?.get("n")
     return when (fact.key) {
-        "years_on_zrp" -> stringResource(R.string.profile_milestone_years, n ?: 0)
+        "years_on_duskvorn" -> stringResource(R.string.profile_milestone_years, n ?: 0)
         "six_months" -> stringResource(R.string.profile_milestone_six_months)
         "new_member" -> stringResource(R.string.profile_milestone_new_member)
         "posts_500" -> stringResource(R.string.profile_milestone_posts_500)
