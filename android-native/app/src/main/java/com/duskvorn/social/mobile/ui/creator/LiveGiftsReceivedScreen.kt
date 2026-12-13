@@ -48,7 +48,7 @@ import com.duskvorn.social.mobile.data.LiveInteractionsRepository
 import com.duskvorn.social.mobile.network.CreatorGiftTransaction
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.live.liveErrorText
 import com.duskvorn.social.mobile.ui.live.liveGiftDisplayName
 import com.duskvorn.social.mobile.ui.live.LiveGiftIcon
@@ -121,13 +121,13 @@ fun LiveGiftsReceivedScreen(onBack: () -> Unit, onOpenProfile: (String) -> Unit)
             state.isLoading && state.gifts.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-            state.error != null && state.gifts.isEmpty() -> ZrpEmptyState(
+            state.error != null && state.gifts.isEmpty() -> DuskVornEmptyState(
                 icon = Icons.Filled.CardGiftcard,
                 title = stringResource(R.string.creator_live_gifts_error),
                 body = liveErrorText(state.error),
                 primaryAction = EmptyStateAction(label = stringResource(R.string.action_retry), onClick = viewModel::refresh),
             )
-            state.gifts.isEmpty() -> ZrpEmptyState(
+            state.gifts.isEmpty() -> DuskVornEmptyState(
                 icon = Icons.Filled.CardGiftcard,
                 title = stringResource(R.string.creator_live_gifts_empty_title),
                 body = stringResource(R.string.creator_live_gifts_empty_body),
