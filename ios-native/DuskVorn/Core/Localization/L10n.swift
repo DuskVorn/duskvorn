@@ -83,7 +83,7 @@ enum L10n {
             // before ever falling back to the raw key - exactly the
             // "honest fallback" Tools/ios-extra-strings.json documents
             // for the ios.* keys that have no translation yet.
-            return Bundle.main.localizedString(forKey: key.rawValue, value: key.rawValue, table: nil)
+            return normalizeBrand(Bundle.main.localizedString(forKey: key.rawValue, value: key.rawValue, table: nil))
         }
 
         // An explicit override (the in-app language picker) points this
@@ -99,9 +99,13 @@ enum L10n {
         // free.
         let overridden = overrideBundle.localizedString(forKey: key.rawValue, value: nil, table: nil)
         if overridden != key.rawValue {
-            return overridden
+            return normalizeBrand(overridden)
         }
-        return Bundle.main.localizedString(forKey: key.rawValue, value: key.rawValue, table: nil)
+        return normalizeBrand(Bundle.main.localizedString(forKey: key.rawValue, value: key.rawValue, table: nil))
+    }
+
+    private static func normalizeBrand(_ value: String) -> String {
+        value.replacingOccurrences(of: "(?i)\\bZRP\\b", with: "DuskVorn", options: .regularExpression)
     }
 
     /// Look up `key` and substitute `{token}` placeholders.

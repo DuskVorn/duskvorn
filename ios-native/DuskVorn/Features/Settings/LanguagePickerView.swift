@@ -27,7 +27,7 @@ struct LanguagePickerView: View {
             }
 
             Section {
-                ForEach(ZrpLanguage.all) { option in
+                ForEach(DuskVornLanguage.all) { option in
                     row(
                         title: option.nativeName,
                         // The code, so a language you cannot read is
@@ -73,7 +73,7 @@ struct LanguagePickerView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        // The ZRP surface rather than the system grouped-row grey, so
+        // The DuskVorn surface rather than the system grouped-row grey, so
         // the list matches every other settings screen in dark mode.
         .listRowBackground(ZrpColor.surface)
         // Read as one control, and announced as chosen - a checkmark
