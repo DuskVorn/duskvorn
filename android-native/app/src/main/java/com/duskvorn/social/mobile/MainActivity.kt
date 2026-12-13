@@ -129,7 +129,7 @@ class MainActivity : AppCompatActivity() {
  * extracted host/path strings.
  */
 internal fun isWebOnlyDeepLinkPath(host: String?, path: String?): Boolean {
-    if (host !in setOf("www.duskvorn.com", "duskvorn.com", "zrp.one", "www.zrp.one") || path == null) return false
+    if (host !in setOf("www.duskvorn.com", "duskvorn.com") || path == null) return false
     return path == "/verify-email" ||
         (path.startsWith("/reset-password/") && path.length > "/reset-password/".length)
 }
