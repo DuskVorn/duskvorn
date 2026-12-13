@@ -42,8 +42,8 @@ import com.duskvorn.social.mobile.data.AppealsRepository
 import com.duskvorn.social.mobile.network.Appeal
 import com.duskvorn.social.mobile.network.EligibleReport
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
 
@@ -232,7 +232,7 @@ private fun EligibleReportCard(
                         Button(
                             onClick = onSubmitClick,
                             enabled = !isSubmitting && draftMessage.isNotBlank(),
-                            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                         ) {
                             if (isSubmitting) {
                                 CircularProgressIndicator(modifier = Modifier.padding(2.dp), color = MaterialTheme.colorScheme.onPrimary)
@@ -317,7 +317,7 @@ private fun ActionChip(label: String, modifier: Modifier = Modifier) {
 @Composable
 private fun StatusChip(status: String) {
     val (color, labelRes) = when (status) {
-        "overturned" -> ZrpGreen to R.string.appeals_status_overturned
+        "overturned" -> DuskVornGreen to R.string.appeals_status_overturned
         "upheld" -> MaterialTheme.colorScheme.onSurfaceVariant to R.string.appeals_status_upheld
         else -> Color(0xFFF59E0B) to R.string.appeals_status_pending
     }
