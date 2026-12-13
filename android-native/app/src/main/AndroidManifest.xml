@@ -23,13 +23,13 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
-    <!-- Real background playback for ZRP Music (MusicPlaybackService) -
+    <!-- Real background playback for DuskVorn Music (MusicPlaybackService) -
          lets ExoPlayer keep playing, with real lock-screen/notification
          controls, once the app is backgrounded. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
-    <!-- The livekit-android SDK dependency (ZRP Live rooms) declares its
+    <!-- The livekit-android SDK dependency (DuskVorn Live rooms) declares its
          own screen-share service/permission in its manifest for a
          capability this app never wires up - no code anywhere calls into
          screen capture/projection. Play Console's foreground-service
@@ -42,7 +42,7 @@
         android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"
         tools:node="remove" />
 
-    <!-- Required for ZRP Launchpad's Mobile Wallet Adapter (non-custodial
+    <!-- Required for DuskVorn Launchpad's Mobile Wallet Adapter (non-custodial
          Solana signing, see app/build.gradle's own comment on the
          mobile-wallet-adapter-clientlib-ktx dependency): Android 11+
          (API 30+) hides package visibility by default, so without this
