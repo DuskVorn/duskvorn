@@ -507,7 +507,7 @@
     <string name="search_date_from">ከ</string>
     <string name="search_date_to">እስከ</string>
     <string name="search_no_results">ምንም ውጤት አልተገኘም።</string>
-    <string name="home_trending_on_zrp">በDuskVorn ላይ አዝማሚያ</string>
+    <string name="home_trending_on_duskvorn">በDuskVorn ላይ አዝማሚያ</string>
     <string name="home_see_all">ሁሉንም ይዩ</string>
     <string name="right_panel_who_to_follow">ማንን መከተል</string>
     <string name="right_panel_trending">አዝማሚያ</string>
@@ -1396,7 +1396,7 @@
     <string name="trust_category_history">ታሪክ</string>
     <string name="trust_category_profile">መገለጫ</string>
     <string name="trust_category_security">ደህንነት</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">%1$s ልጥፎች እና %2$s ተከታዮች በአሁኑ ጊዜ ከዚህ ይፋዊ መለያ ጋር ተያይዘዋል።</string>
     <string name="trust_community_participation_title">የማህበረሰብ ተሳትፎ</string>
     <string name="trust_days_suffix">%1$d ቀናት።</string>
@@ -1449,7 +1449,7 @@
     <string name="trust_signal_website_desc">ለመገለጫው ድረ-ገጽ ተጨምሯል።</string>
     <string name="trust_signal_website_title">ድረ-ገጽ ተጨምሯል</string>
     <string name="trust_stat_followers">ተከታዮች</string>
-    <string name="trust_stat_on_zrp">በDuskVorn ላይ</string>
+    <string name="trust_stat_on_duskvorn">በDuskVorn ላይ</string>
     <string name="trust_stat_posts">ልጥፎች</string>
     <string name="trust_transparency_notice">የDuskVorn Trust Passport በDuskVorn ላይ ባሉ የመለያ እና ማህበረሰባዊ ምልክቶች ላይ የተመሰረተ ነው። መሰረታዊው የመለያ መረጃ ወይም እንቅስቃሴ ሲቀየር ነጥቦች በራስ-ሰር ይደገማሉ። ፓስፖርቱ ኢሜይል አድራሻዎችን፣ አይ.ፒ አድራሻዎችን፣ የግል መልእክቶችን፣ የክትትል ሪፖርቶችን ወይም ሌላ የግል የመለያ መረጃን አያሳይም።</string>
     <string name="trust_trust_signals_subtitle">ይህን ፓስፖርት ለማስላት የሚያገለግሉ ይፋዊ ምልክቶች።</string>
@@ -1544,7 +1544,7 @@
     <string name="ai_chat_powered_by_deepseek">በDeepSeek የተደገፈ</string>
     <string name="ai_chat_remaining_today">ለዛሬ %1$d ይቀራል</string>
     <string name="ai_chat_suggestion_35_charity">35% ለበጎ አድራጎት ተብራርቷል</string>
-    <string name="ai_chat_suggestion_what_is_zrp">DuskVorn ምንድን ነው?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">DuskVorn ምንድን ነው?</string>
     <string name="ai_chat_suggestion_write_charity">ስለ በጎ አድራጎት ጻፍ</string>
     <string name="ai_page_powered_by">በDeepSeek የተደገፈ · ክፍት ምንጭ · ግልጽ</string>
     <string name="ai_page_subtitle">ማንኛውንም ነገር ይጠይቁ። ከልጥፎች ጋር እርዳታ ያግኙ፣ ስለ DuskVorn ይወቁ ወይም ብቻ ይወያዩ።</string>
