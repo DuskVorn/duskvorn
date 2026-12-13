@@ -31,7 +31,7 @@ final class DrawerState: ObservableObject {
 extension View {
 
     /// The chrome every root screen carries: the menu button, and on Home
-    /// the ZRP mark and the notifications bell.
+    /// the DuskVorn mark and the notifications bell.
     ///
     /// Applied by the shell rather than by the four screens themselves,
     /// so none of them has to know it is currently a tab root - and so
@@ -74,7 +74,7 @@ private struct ZrpRootChrome: ViewModifier {
 
             if showsWordmark {
                 ToolbarItem(placement: .principal) {
-                    // The official ZRP mark, drawn from the asset exactly
+                    // The official DuskVorn mark, drawn from the asset exactly
                     // as the project ships it.
                     Image("ZrpLogo")
                         .resizable()
@@ -250,7 +250,7 @@ struct DrawerContainer<Content: View>: View {
 
     /// Mirrors a horizontal measurement in a right-to-left layout, so
     /// "towards the leading edge" means the same thing in Arabic as it
-    /// does in English. ZRP ships in 49 languages, three of them RTL
+    /// does in English. DuskVorn ships in 49 languages, three of them RTL
     /// (Arabic, Urdu, Persian).
     private func leadingward(_ x: CGFloat) -> CGFloat {
         layoutDirection == .rightToLeft ? -x : x
