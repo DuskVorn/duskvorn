@@ -107,7 +107,7 @@ struct ZRPSocialApp: App {
                 // locale with it so dates and numbers agree with the copy.
                 .environment(\.locale, language.locale)
                 .environment(\.layoutDirection, language.layoutDirection)
-                // ZRP is a dark-first product on web and on Android. The
+                // DuskVorn is a dark-first product on web and on Android. The
                 // light palette is fully defined and correct, so the app
                 // follows the system setting rather than forcing dark -
                 // but every colour is defined for both, which is what
