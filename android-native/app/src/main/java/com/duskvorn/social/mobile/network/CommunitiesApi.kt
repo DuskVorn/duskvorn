@@ -55,7 +55,7 @@ data class CommunityMembershipResponse(
  * Community/CommunityMember models. Replaces the earlier trending-
  * hashtag reskin (CommunitiesScreen's original KDoc explained why that
  * was the honest choice at the time: no membership feature existed
- * anywhere in ZRP). A community's feed is still hashtag-derived
+ * anywhere in DuskVorn). A community's feed is still hashtag-derived
  * (GET .../feed), reusing PostsPage/Post from PostsApi.kt rather than a
  * parallel post model, since the JSON shape the server returns is
  * identical field-for-field.
