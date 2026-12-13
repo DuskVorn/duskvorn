@@ -61,7 +61,7 @@ jobs:
                   continue
               if ".git" in path.parts:
                   continue
-              if path.as_posix() == ".github/workflows/rename-legacy-brand-paths.yml":
+              if ".github/workflows" in path.as_posix():
                   continue
               try:
                   text = path.read_text(encoding="utf-8")
