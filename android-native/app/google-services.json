@@ -1,60 +1,26 @@
 {
   "project_info": {
-    "project_number": "1039614279907",
-    "project_id": "zrp-social",
-    "storage_bucket": "zrp-social.firebasestorage.app"
+    "project_number": "849881391682",
+    "project_id": "duskvorn-f5c70",
+    "storage_bucket": "duskvorn-f5c70.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1039614279907:android:cba16c50ba62e98af885d6",
+        "mobilesdk_app_id": "1:849881391682:android:b39ddc2fbf2dae872c43db",
         "android_client_info": {
-          "package_name": "one.zrp.social"
+          "package_name": "com.duskvorn.social"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "1039614279907-59h3s681ga3b8vt482f1d4iv4vlsec7v.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "one.zrp.social",
-            "certificate_hash": "08ed5a156ba0411bf9ddda7b7d92a94ee37156ee"
-          }
-        },
-        {
-          "client_id": "1039614279907-ma6pu1r2tulfnqvikoie8sq0vn3uul63.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "one.zrp.social",
-            "certificate_hash": "d1ed39eda44b9f1cb983b99562349a7678d97250"
-          }
-        },
-        {
-          "client_id": "1039614279907-qjs9a23re3iolb7f73poinlo6inm0a96.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "one.zrp.social",
-            "certificate_hash": "e2a7949b2228dffc3ff15481520df3a8c3dbad6b"
-          }
-        },
-        {
-          "client_id": "1039614279907-8fplogvm75mimqmbcvqf8mkrud9om5n3.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCjyHeqoSVTiMabeuIHSBhnhDlgzZh7CbY"
+          "current_key": "AIzaSyBJkk6ii_RsOlHAe_p22Rbu5GGiHTHqCFA"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "1039614279907-8fplogvm75mimqmbcvqf8mkrud9om5n3.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }
