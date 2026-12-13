@@ -42,7 +42,7 @@ data class TeamUiState(
 
 /**
  * Backs the real Team Management screen (src/app/settings/team/page.tsx)
- * - Business/Enterprise account owners invite existing ZRP users by
+ * - Business/Enterprise account owners invite existing DuskVorn users by
  * email with a role, and manage the resulting roster. See TeamApi's own
  * KDoc for the real GET/POST/PATCH/DELETE contract this drives.
  *
