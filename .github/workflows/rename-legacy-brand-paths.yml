@@ -61,6 +61,8 @@ jobs:
                   continue
               if ".git" in path.parts:
                   continue
+              if path.as_posix() == ".github/workflows/rename-legacy-brand-paths.yml":
+                  continue
               try:
                   text = path.read_text(encoding="utf-8")
               except UnicodeDecodeError:
