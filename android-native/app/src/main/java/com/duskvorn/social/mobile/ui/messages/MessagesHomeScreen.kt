@@ -44,7 +44,7 @@ private sealed class SelectedThread {
  * on the right, in ONE screen - selecting a row updates local state here
  * instead of pushing a new nav-graph destination, so both panes stay on
  * screen together. Phones never reach this composable at all
- * (ZrpNavHost only renders it once windowSizeClass.isTwoPane() is true -
+ * (DuskVornNavHost only renders it once windowSizeClass.isTwoPane() is true -
  * see its own KDoc) - they keep the existing full-screen list-then-
  * thread push navigation, unchanged.
  *
