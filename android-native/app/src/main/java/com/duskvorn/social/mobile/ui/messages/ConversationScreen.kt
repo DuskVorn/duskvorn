@@ -115,7 +115,7 @@ import com.duskvorn.social.mobile.ui.components.LinkPreviewBlock
 import com.duskvorn.social.mobile.ui.components.LinkifiedText
 import com.duskvorn.social.mobile.ui.components.LocalInAppLinkHandler
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpComposerField
+import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
 import com.duskvorn.social.mobile.ui.components.copyTextWithFeedback
 import com.duskvorn.social.mobile.ui.components.extractFirstUrl
 import com.duskvorn.social.mobile.ui.components.openLink
@@ -775,7 +775,7 @@ fun ConversationScreen(
             // the red Send once there is text (ChatInterface.tsx's own
             // Send-or-Mic swap). Bottom-aligned so the 48dp controls stay
             // level with the field's last line as it grows. No
-            // navigationBarsPadding() here: ZrpNavHost's Scaffold already
+            // navigationBarsPadding() here: DuskVornNavHost's Scaffold already
             // applies that inset, and the root Column's imePadding() is
             // what lifts this row above the keyboard.
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -793,7 +793,7 @@ fun ConversationScreen(
                     enabled = !state.isUploadingAttachment,
                 )
 
-                ZrpComposerField(
+                DuskVornComposerField(
                     value = state.draft,
                     onValueChange = { viewModel.onDraftChange(it) },
                     placeholder = stringResource(R.string.chat_message_placeholder, partnerUsername),
