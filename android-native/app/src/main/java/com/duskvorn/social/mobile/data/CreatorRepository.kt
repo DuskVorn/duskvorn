@@ -8,11 +8,11 @@ import com.duskvorn.social.mobile.network.CreatorStudioResponse
 import com.duskvorn.social.mobile.network.CreatorWithdrawRequest
 import com.duskvorn.social.mobile.network.CreatorWithdrawal
 import com.duskvorn.social.mobile.network.UpdateCreatorProfileRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
- * ZRP Creator Studio - see CreatorApi's own KDoc for the full real
+ * DuskVorn Creator Studio - see CreatorApi's own KDoc for the full real
  * /api/creator/ contract and, importantly, exactly which actions are
  * deliberately NOT wrapped here (tip-sending, premium-post purchase)
  * and why.
@@ -38,9 +38,9 @@ class CreatorRepository {
             val request = UpdateCreatorProfileRequest(tipsEnabled, tipsMessage, premiumPostsEnabled)
             Result.success(ApiClient.creatorApi.updateProfile(request).profile)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't update your monetisation settings."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't update your monetisation settings."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -57,9 +57,9 @@ class CreatorRepository {
             val request = CreatorWithdrawRequest(amount, walletAddress)
             Result.success(ApiClient.creatorApi.withdraw(request).withdrawal)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit the withdrawal. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit the withdrawal. Please try again."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
