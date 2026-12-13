@@ -42,7 +42,7 @@ import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminPaymentRequest
 import com.duskvorn.social.mobile.ui.support.formatTicketDateTime
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -170,7 +170,7 @@ fun AdminPaymentsScreen(isAdmin: Boolean, onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmVerify() }) {
-                    Text(stringResource(R.string.admin_payments_verify), color = ZrpRed)
+                    Text(stringResource(R.string.admin_payments_verify), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -207,10 +207,10 @@ private fun PaymentRow(
                 text = adminPlanLabel(payment.plan),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -259,7 +259,7 @@ private fun PaymentRow(
         } else {
             Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 TextButton(onClick = onVerify) {
-                    Text(stringResource(R.string.admin_payments_verify), color = ZrpRed)
+                    Text(stringResource(R.string.admin_payments_verify), color = DuskVornRed)
                 }
             }
         }
