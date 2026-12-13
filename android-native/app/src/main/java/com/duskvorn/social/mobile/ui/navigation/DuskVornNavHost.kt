@@ -2163,3 +2163,14 @@ private fun DuskVornBottomBar(
         }
     }
 }
+
+
+/** Temporary source-compatibility bridge for callers not yet migrated. */
+@Deprecated("Use DuskVornNavHost")
+@Composable
+fun ZrpNavHost(
+    onLogout: () -> Unit,
+    currentUser: MobileUser?,
+    windowSizeClass: WindowSizeClass,
+    callViewModel: com.duskvorn.social.mobile.ui.call.CallViewModel,
+) = DuskVornNavHost(onLogout, currentUser, windowSizeClass, callViewModel)
