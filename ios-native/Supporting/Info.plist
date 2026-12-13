@@ -69,7 +69,7 @@
 	<false/>
 
 	<!--
-	  ZRP Music plays audio that must continue when the app is
+	  DuskVorn Music plays audio that must continue when the app is
 	  backgrounded or the screen locks - that is the whole point of a
 	  music player, and it is what MPNowPlayingInfoCenter and the lock
 	  screen transport controls attach to.
