@@ -18,7 +18,7 @@ data class ProfileCounts(
  * One earned milestone badge - `key` selects the real, already-translated
  * label (see ProfileScreen's own milestoneLabel(), mirroring the website's
  * MILESTONE_TRANSLATION_KEYS in page.tsx exactly, key for key) and
- * `params.n` is the only numeric a label ever needs (years_on_zrp's own
+ * `params.n` is the only numeric a label ever needs (years_on_duskvorn's own
  * "%1$dyr"). Which facts a profile has earned is computed once, server-
  * side, by computeMilestones() (src/lib/milestones.ts) - never
  * recomputed here, so native can't silently disagree with web on
