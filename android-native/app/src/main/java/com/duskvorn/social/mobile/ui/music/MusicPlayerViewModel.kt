@@ -47,7 +47,7 @@ data class MusicPlayerUiState(
 )
 
 /**
- * Hoisted once above ZrpNavHost (see its own unreadBadgeViewModel for
+ * Hoisted once above DuskVornNavHost (see its own unreadBadgeViewModel for
  * the same pattern) so playback and the play queue survive navigating
  * between Music screens - the native equivalent of the website's own
  * MusicPlayerProvider React context, which every page under /music
@@ -60,7 +60,7 @@ data class MusicPlayerUiState(
  * The actual playback engine is a MediaController bound to
  * MusicPlaybackService's ExoPlayer, not a player this ViewModel owns
  * directly - that's what makes playback survive the app being
- * backgrounded, and gets ZRP Music a real lock-screen/notification
+ * backgrounded, and gets DuskVorn Music a real lock-screen/notification
  * media session for free (see MusicPlaybackService's own KDoc). Every
  * public method below kept its exact prior signature so none of the
  * ~15 screens that already call into this ViewModel needed to change.
@@ -193,7 +193,7 @@ class MusicPlayerViewModel(
     }
 
     // The explicit way back from dismissPlayer() without having to pick
-    // a new track: the "Show player" action on the snackbar ZrpNavHost
+    // a new track: the "Show player" action on the snackbar DuskVornNavHost
     // shows at dismiss time, and MusicScreen's own now-playing restore
     // row. Nothing about playback or the queue changes.
     fun showPlayer() {
