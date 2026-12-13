@@ -132,7 +132,7 @@ struct LoginView: View {
 
             Group {
                 if isSecure {
-                    ZrpSecureField(prompt: placeholder, text: text, contentType: .password)
+                    DuskVornSecureField(prompt: placeholder, text: text, contentType: .password)
                         .submitLabel(.go)
                         .onSubmit { Task { await signIn() } }
                 } else {

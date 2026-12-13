@@ -15,7 +15,7 @@ struct MenuEntry: Identifiable, Hashable {
     let titleKey: L10nKey?
     /// A literal title, used instead of `titleKey` for the one row (Admin
     /// Console) that has no entry in DuskVorn's shared translation dictionary -
-    /// see `ZrpMenu`'s own doc comment for why that row is English-only.
+    /// see `DuskVornMenu`'s own doc comment for why that row is English-only.
     /// Exactly one of `titleKey`/`titleVerbatim` is non-nil.
     let titleVerbatim: String?
     let systemImage: String
@@ -82,7 +82,7 @@ struct MenuSection: Identifiable {
 ///   upgrade buttons and a crypto payment modal, which App Store policy
 ///   does not allow in an app that takes payment outside it. The same
 ///   rule already keeps tips and premium posts off iOS.
-enum ZrpMenu {
+enum DuskVornMenu {
 
     static let sections: [MenuSection] = {
         [
@@ -136,7 +136,7 @@ enum ZrpMenu {
                 MenuEntry(.navApiKeys, systemImage: "key", route: .apiKeys),
                 MenuEntry(.footerCharity, systemImage: "heart.circle", route: .charityTransparency),
                 MenuEntry(.footerTransparency, systemImage: "checkmark.shield", route: .moderationTransparency),
-                // Filtered out in `ZrpMenuView.visibleSections` for anyone
+                // Filtered out in `DuskVornMenuView.visibleSections` for anyone
                 // whose session role is not MODERATOR/ADMIN - a UI
                 // convenience only, see `CurrentUser.isStaff`.
                 MenuEntry(verbatim: "Admin Console", systemImage: "lock.shield", route: .adminHome),
@@ -155,7 +155,7 @@ enum ZrpMenu {
 /// Rendered as a sliding drawer on iPhone and as a permanent sidebar on
 /// iPad - see `DrawerContainer`. This view knows nothing about which:
 /// it draws rows and calls `onSelect`.
-struct ZrpMenuView: View {
+struct DuskVornMenuView: View {
 
     @EnvironmentObject private var session: SessionController
     @EnvironmentObject private var router: AppRouter
@@ -168,7 +168,7 @@ struct ZrpMenuView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             header
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
@@ -176,11 +176,11 @@ struct ZrpMenuView: View {
                         if let heading = section.headingKey {
                             Text(heading)
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .textCase(.uppercase)
-                                .padding(.horizontal, ZrpSpacing.lg)
-                                .padding(.top, ZrpSpacing.lg)
-                                .padding(.bottom, ZrpSpacing.xs)
+                                .padding(.horizontal, DuskVornSpacing.lg)
+                                .padding(.top, DuskVornSpacing.lg)
+                                .padding(.bottom, DuskVornSpacing.xs)
                                 .accessibilityAddTraits(.isHeader)
                         }
                         ForEach(section.entries) { entry in
@@ -188,17 +188,17 @@ struct ZrpMenuView: View {
                         }
                     }
                 }
-                .padding(.bottom, ZrpSpacing.lg)
+                .padding(.bottom, DuskVornSpacing.lg)
             }
 
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             footer
         }
-        .background(ZrpColor.surface)
-        .foregroundStyle(ZrpColor.onSurface)
+        .background(DuskVornColor.surface)
+        .foregroundStyle(DuskVornColor.onSurface)
     }
 
-    /// `ZrpMenu.sections` with the Admin Console row dropped for anyone
+    /// `DuskVornMenu.sections` with the Admin Console row dropped for anyone
     /// who is not signed in as MODERATOR/ADMIN, and any section left
     /// empty by that removed entirely rather than rendering a bare
     /// heading over nothing.
@@ -207,7 +207,7 @@ struct ZrpMenuView: View {
     /// boundary, see `CurrentUser.isStaff`.
     private var visibleSections: [MenuSection] {
         let isStaff = session.currentUser?.isStaff ?? false
-        return ZrpMenu.sections.compactMap { section in
+        return DuskVornMenu.sections.compactMap { section in
             let entries = section.entries.filter { $0.route != .adminHome || isStaff }
             return entries.isEmpty ? nil : MenuSection(headingKey: section.headingKey, entries: entries)
         }
@@ -218,25 +218,25 @@ struct ZrpMenuView: View {
     /// The account row: who is signed in, and a way to their own profile
     /// and to Settings without hunting through the list below.
     private var header: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button {
                 select(MenuEntry(.navProfile, systemImage: "person", tab: .profile))
             } label: {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     AvatarView(
                         url: session.currentUser?.avatarUrl,
                         displayName: session.currentUser?.displayName ?? "",
-                        size: ZrpMetrics.avatarMedium
+                        size: DuskVornMetrics.avatarMedium
                     )
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: session.currentUser?.displayName ?? "")
                             .font(.headline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         if let username = session.currentUser?.username {
                             Text(verbatim: "@" + username)
                                 .font(.subheadline)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .lineLimit(1)
                         }
                     }
@@ -251,15 +251,15 @@ struct ZrpMenuView: View {
             } label: {
                 Image(systemName: "gearshape")
                     .font(.title3)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text(.navSettings))
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
     }
 
     // MARK: - Rows
@@ -268,19 +268,19 @@ struct ZrpMenuView: View {
         Button {
             select(entry)
         } label: {
-            HStack(spacing: ZrpSpacing.lg) {
+            HStack(spacing: DuskVornSpacing.lg) {
                 Image(systemName: entry.systemImage)
                     .font(.system(size: 20))
                     .frame(width: 24)
-                    .foregroundStyle(isCurrent(entry) ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(isCurrent(entry) ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
 
                 Text(verbatim: entry.title)
                     .font(.body.weight(isCurrent(entry) ? .semibold : .regular))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 
-                Spacer(minLength: ZrpSpacing.sm)
+                Spacer(minLength: DuskVornSpacing.sm)
 
                 if let count = badge(for: entry), count > 0 {
                     Text(verbatim: CountFormatting.badge(count))
@@ -288,18 +288,18 @@ struct ZrpMenuView: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
-                        .background(Capsule().fill(ZrpColor.red))
+                        .background(Capsule().fill(DuskVornColor.red))
                         .accessibilityHidden(true)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
+            .padding(.horizontal, DuskVornSpacing.lg)
             // 52pt rather than the 44pt floor: these are the app's
             // primary navigation and are meant to be hit without aiming.
             .frame(minHeight: 52)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 isCurrent(entry)
-                    ? ZrpColor.surfaceElevated
+                    ? DuskVornColor.surfaceElevated
                     : Color.clear
             )
             .contentShape(Rectangle())
@@ -342,39 +342,39 @@ struct ZrpMenuView: View {
     // MARK: - Footer
 
     private var footer: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Button(role: .destructive) {
                 onClose?()
                 Task { await session.signOut() }
             } label: {
-                HStack(spacing: ZrpSpacing.lg) {
+                HStack(spacing: DuskVornSpacing.lg) {
                     Image(systemName: "rectangle.portrait.and.arrow.right")
                         .font(.system(size: 20))
                         .frame(width: 24)
                     Text(.navSignOut)
                         .font(.body)
                 }
-                .foregroundStyle(ZrpColor.red)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(DuskVornColor.red)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Image("DuskVornLogo")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 20, height: 20)
                 Text(verbatim: Self.versionLabel)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .accessibilityHidden(true)
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.top, ZrpSpacing.md)
-        .padding(.bottom, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.top, DuskVornSpacing.md)
+        .padding(.bottom, DuskVornSpacing.sm)
     }
 
     /// Read from the bundle rather than written here, so it cannot drift

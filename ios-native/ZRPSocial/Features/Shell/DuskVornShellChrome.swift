@@ -38,11 +38,11 @@ extension View {
     /// `ProfileView`, which is also pushed for other people, does not
     /// sprout a menu button when it is somebody else's profile.
     func zrpRootChrome(wordmark: Bool = false, bell: Bool = false) -> some View {
-        modifier(ZrpRootChrome(showsWordmark: wordmark, showsBell: bell))
+        modifier(DuskVornRootChrome(showsWordmark: wordmark, showsBell: bell))
     }
 }
 
-private struct ZrpRootChrome: ViewModifier {
+private struct DuskVornRootChrome: ViewModifier {
 
     let showsWordmark: Bool
     let showsBell: Bool
@@ -66,7 +66,7 @@ private struct ZrpRootChrome: ViewModifier {
                     } label: {
                         Image(systemName: "line.3.horizontal")
                             .font(.title3.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                     }
                     .accessibilityLabel(Text(.navOpenMenu))
                 }
@@ -91,11 +91,11 @@ private struct ZrpRootChrome: ViewModifier {
                     } label: {
                         Image(systemName: "bell")
                             .font(.title3)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .overlay(alignment: .topTrailing) {
                                 if unread.notificationCount > 0 {
                                     Circle()
-                                        .fill(ZrpColor.red)
+                                        .fill(DuskVornColor.red)
                                         .frame(width: 8, height: 8)
                                         .offset(x: 3, y: -2)
                                 }
@@ -156,12 +156,12 @@ struct DrawerContainer<Content: View>: View {
 
     private var permanentSidebar: some View {
         HStack(spacing: 0) {
-            ZrpMenuView()
+            DuskVornMenuView()
                 .frame(width: Self.sidebarWidth)
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             content()
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         // A drawer left open by a rotation from portrait-compact would
         // otherwise still be "open" behind a sidebar that is always
         // visible, and the next rotation back would show it already out.
@@ -194,12 +194,12 @@ struct DrawerContainer<Content: View>: View {
                         .accessibilityAction { drawer.close() }
                 }
 
-                ZrpMenuView(onClose: { drawer.close() })
+                DuskVornMenuView(onClose: { drawer.close() })
                     .frame(width: width)
                     .frame(maxHeight: .infinity)
-                    .background(ZrpColor.surface.ignoresSafeArea(edges: .vertical))
+                    .background(DuskVornColor.surface.ignoresSafeArea(edges: .vertical))
                     .overlay(alignment: .trailing) {
-                        Divider().overlay(ZrpColor.outline)
+                        Divider().overlay(DuskVornColor.outline)
                     }
                     .offset(x: drawer.isOpen ? 0 : -(width + 2))
                     .gesture(closeDrag(width: width))
@@ -265,7 +265,7 @@ struct DrawerContainer<Content: View>: View {
 /// control is not a tab: it is a button that opens the composer and hands
 /// the current screen straight back, and the reference design gives it a
 /// raised red circle that a `tabItem` cannot draw.
-struct ZrpTabBar: View {
+struct DuskVornTabBar: View {
 
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var unread: UnreadBadgeViewModel
@@ -288,12 +288,12 @@ struct ZrpTabBar: View {
         // VoiceOver reads the full label regardless of this cap.
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .frame(minHeight: 52)
-        .padding(.top, ZrpSpacing.xs)
+        .padding(.top, DuskVornSpacing.xs)
         .background(alignment: .top) {
-            ZrpColor.surface
+            DuskVornColor.surface
                 .ignoresSafeArea(edges: .bottom)
                 .overlay(alignment: .top) {
-                    Divider().overlay(ZrpColor.outline)
+                    Divider().overlay(DuskVornColor.outline)
                 }
         }
     }
@@ -310,7 +310,7 @@ struct ZrpTabBar: View {
                     .overlay(alignment: .topTrailing) {
                         if badge(for: tab) > 0 {
                             Circle()
-                                .fill(ZrpColor.red)
+                                .fill(DuskVornColor.red)
                                 .frame(width: 8, height: 8)
                                 .offset(x: 6, y: -2)
                         }
@@ -320,9 +320,9 @@ struct ZrpTabBar: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
-            .foregroundStyle(selected ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+            .foregroundStyle(selected ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -338,14 +338,14 @@ struct ZrpTabBar: View {
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 46, height: 46)
-                .background(Circle().fill(ZrpColor.red))
+                .background(Circle().fill(DuskVornColor.red))
                 // Lifted clear of the bar, the way the reference draws
                 // it. Only eight points: enough to read as raised,
                 // little enough that the circle stays inside the bar's
                 // own tap area rather than floating over content.
                 .offset(y: -8)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

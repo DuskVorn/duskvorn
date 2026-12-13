@@ -19,7 +19,7 @@ import UIKit
 /// `Color` adapts to the trait collection - including inside sheets and
 /// `UIKit`-hosted contexts where a SwiftUI `@Environment(\.colorScheme)`
 /// check would not reach.
-enum ZrpColor {
+enum DuskVornColor {
 
     // MARK: - Brand constants (identical in both appearances)
 

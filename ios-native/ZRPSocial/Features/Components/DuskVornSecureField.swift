@@ -16,7 +16,7 @@ import UIKit
 /// `SecureField` for a `TextField` bound to the same text, with
 /// autocorrection and capitalisation off so the keyboard does not
 /// "fix" a password while it is visible.
-struct ZrpSecureField: View {
+struct DuskVornSecureField: View {
 
     let prompt: String
     @Binding var text: String
@@ -32,7 +32,7 @@ struct ZrpSecureField: View {
     @State private var isRevealed = false
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             Group {
                 if isRevealed {
                     TextField(prompt, text: $text)
@@ -51,8 +51,8 @@ struct ZrpSecureField: View {
             } label: {
                 Image(systemName: isRevealed ? "eye.slash" : "eye")
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

@@ -4,7 +4,7 @@ import SwiftUI
 ///
 /// Centralised so spacing stays consistent across every screen and so a
 /// density change is one edit rather than a sweep through views.
-enum ZrpSpacing {
+enum DuskVornSpacing {
     static let xs: CGFloat = 4
     static let sm: CGFloat = 8
     static let md: CGFloat = 12
@@ -13,14 +13,14 @@ enum ZrpSpacing {
     static let xxl: CGFloat = 32
 }
 
-enum ZrpRadius {
+enum DuskVornRadius {
     static let sm: CGFloat = 8
     static let md: CGFloat = 12
     static let lg: CGFloat = 16
     static let pill: CGFloat = 999
 }
 
-enum ZrpMetrics {
+enum DuskVornMetrics {
     /// Apple's Human Interface Guidelines minimum hit target. Every tap
     /// target in the app is padded to at least this, even where the
     /// visible glyph is smaller.

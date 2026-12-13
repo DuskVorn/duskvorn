@@ -32,9 +32,9 @@ struct SocketEvent: Equatable {
 /// carries: `server.js` verifies it in the handshake and derives the
 /// user id from it, so a client cannot join anyone else's room.
 @MainActor
-final class ZrpSocket: ObservableObject {
+final class DuskVornSocket: ObservableObject {
 
-    static let shared = ZrpSocket()
+    static let shared = DuskVornSocket()
 
     @Published private(set) var isConnected = false
 
@@ -284,7 +284,7 @@ final class ZrpSocket: ObservableObject {
 
         default:
             // DISCONNECT (1), ACK (3), and the binary types (5, 6) - no
-            // ZRP event uses an ack or a binary attachment.
+            // DuskVorn event uses an ack or a binary attachment.
             break
         }
     }

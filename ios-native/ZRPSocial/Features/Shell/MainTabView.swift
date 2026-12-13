@@ -4,10 +4,10 @@ import SwiftUI
 ///
 /// Three pieces of chrome around four independent navigation stacks:
 /// the navigation menu on the leading edge, a menu button and (on Home)
-/// the ZRP mark and notifications bell along the top, and the five-item
+/// the DuskVorn mark and notifications bell along the top, and the five-item
 /// bar along the bottom.
 ///
-/// The bottom bar is drawn by `ZrpTabBar` rather than by `TabView`,
+/// The bottom bar is drawn by `DuskVornTabBar` rather than by `TabView`,
 /// because Create is a button and not a tab - it opens the composer and
 /// hands the current screen straight back - and the reference design
 /// raises it into a red circle that a `tabItem` cannot produce. The
@@ -26,7 +26,7 @@ struct MainTabView: View {
     /// bell, the menu, the bar - refreshed once for the whole shell.
     @StateObject private var unread = UnreadBadgeViewModel()
 
-    /// Owned at the app root now, not here - see `ZRPSocialApp.swift`'s
+    /// Owned at the app root now, not here - see `DuskVornSocialApp.swift`'s
     /// own comment on `calls`. `connectSignaling()`/`disconnectSignaling()`
     /// still track this shell's own lifetime below (`.task`/`.onDisappear`),
     /// matching `presence`'s identical pattern just below: the object
@@ -53,7 +53,7 @@ struct MainTabView: View {
                         // per tab, so the controls do not rebuild on
                         // every tab change.
                         MiniPlayerView()
-                        ZrpTabBar()
+                        DuskVornTabBar()
                     }
                 }
         }
@@ -116,7 +116,7 @@ struct MainTabView: View {
             ForEach(MainTab.allCases, id: \.self) { tab in
                 content(for: tab)
                     // The system bar is replaced, not decorated: hiding
-                    // it is what leaves room for `ZrpTabBar` and stops
+                    // it is what leaves room for `DuskVornTabBar` and stops
                     // the two of them stacking.
                     .toolbar(.hidden, for: .tabBar)
                     .tag(tab)
@@ -126,7 +126,7 @@ struct MainTabView: View {
 
     /// Opens whatever link is waiting.
     ///
-    /// A ZRP link the app has no screen for is handed to the system
+    /// A DuskVorn link the app has no screen for is handed to the system
     /// rather than swallowed: a page this app has not built yet should
     /// open on the web, not silently do nothing.
     private func consumePendingLink() {
@@ -143,20 +143,20 @@ struct MainTabView: View {
         switch tab {
         case .home:
             tabStack(tab) {
-                HomeView().zrpRootChrome(wordmark: true, bell: true)
+                HomeView().duskvornRootChrome(wordmark: true, bell: true)
             }
         case .search:
-            tabStack(tab) { SearchView().zrpRootChrome() }
+            tabStack(tab) { SearchView().duskvornRootChrome() }
         case .create:
-            // Never displayed: `ZrpTabBar` turns a tap on Create into a
+            // Never displayed: `DuskVornTabBar` turns a tap on Create into a
             // compose request and never selects this tag. Deliberately
             // empty rather than a second copy of Home, which would put
             // two navigation stacks on one path.
             Color.clear
         case .messages:
-            tabStack(tab) { MessagesListView().zrpRootChrome() }
+            tabStack(tab) { MessagesListView().duskvornRootChrome() }
         case .profile:
-            tabStack(tab) { CurrentUserProfileView().zrpRootChrome() }
+            tabStack(tab) { CurrentUserProfileView().duskvornRootChrome() }
         }
     }
 

@@ -12,7 +12,7 @@ import OSLog
 ///    default, but the reliable protection is simply never passing them in.
 /// 2. **Release builds stay quiet.** `debug` compiles to nothing outside
 ///    `DEBUG`, so a shipping build cannot leak URLs or timings.
-enum ZrpLog {
+enum DuskVornLog {
 
     private static let subsystem = Bundle.main.bundleIdentifier ?? "com.duskvorn.social"
 
