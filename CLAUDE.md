@@ -9,7 +9,7 @@ Node HTTP server that layers Socket.IO on top for realtime features (DMs, typing
 indicators, presence, WebRTC call signaling, and LiveKit-backed DuskVorn Live audio/video
 rooms). It has tiered paid plans (free/pro/business/enterprise), creator monetisation
 (tips, pay-per-view posts, DuskVorn Live gifts) settled in USDC over Solana, a Solana/Anchor
-program of its own (`programs/zrp-launchpad/`, the "DuskVorn Launch Program" - see "DuskVorn Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
+program of its own (`programs/duskvorn-launchpad/`, the "DuskVorn Launch Program" - see "DuskVorn Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
 backoffice for moderation and payment approval.
 
 ## Commands
@@ -54,9 +54,9 @@ Other features read these when present (all fail soft/are optional at runtime):
 - `SOLANA_RPC_URL` / `NEXT_PUBLIC_SOLANA_RPC_URL`, `SOLANA_PRIVATE_KEY`,
   `NEXT_PUBLIC_SOLANA_WALLET_ADDRESS` / `NEXT_PUBLIC_PLATFORM_WALLET`, `NEXT_PUBLIC_USDC_MINT`:
   Solana/USDC tipping, premium posts, withdrawals (`src/lib/solana.ts`, `src/contexts/SolanaContext.tsx`).
-- `ZRP_LAUNCH_PROGRAM_ID` / `NEXT_PUBLIC_ZRP_LAUNCH_PROGRAM_ID`: deployed program ID for
-  DuskVorn's own Launchpad bonding-curve program (`programs/zrp-launchpad/`,
-  `src/lib/launchpad/zrp-launch-keys.ts`). Defaults to the committed devnet program ID
+- `DUSKVORN_LAUNCH_PROGRAM_ID` / `NEXT_PUBLIC_DUSKVORN_LAUNCH_PROGRAM_ID`: deployed program ID for
+  DuskVorn's own Launchpad bonding-curve program (`programs/duskvorn-launchpad/`,
+  `src/lib/launchpad/duskvorn-launch-keys.ts`). Defaults to the committed devnet program ID
   in development; in production (`NODE_ENV=production`) both this and
   `NEXT_PUBLIC_SOLANA_RPC_URL`/`SOLANA_RPC_URL` (`src/lib/solana-client.ts`,
   `src/lib/solana.ts`) fail closed instead of silently falling back to devnet -
@@ -275,14 +275,14 @@ fails closed with `503 replay_not_configured` because no S3/GCS/Azure bucket is
 configured (`LIVEKIT_EGRESS_S3_*` env vars) - see README.md's Configuration section.
 
 ### DuskVorn Launchpad (`src/lib/launchpad/`, `src/app/launchpad/`, `src/app/api/launchpad/**`,
-`programs/zrp-launchpad/`)
+`programs/duskvorn-launchpad/`)
 
 DuskVorn's Solana token-creation/DeFi surface. **DuskVorn's own launch protocol is the DuskVorn Launch
-Program**, an Anchor/Rust program DuskVorn wrote (`programs/zrp-launchpad/`: `initialize`/
+Program**, an Anchor/Rust program DuskVorn wrote (`programs/duskvorn-launchpad/`: `initialize`/
 `update_config`, `create_and_buy`, `buy`/`sell`, `graduate`) - a fully independent,
 self-contained protocol. Every price/curve/graduation figure is read live from that
 program's own on-chain accounts or decoded from a confirmed transaction's Anchor events
-(`src/lib/launchpad/zrp-launch-service.ts`); the database (`LaunchedToken`/
+(`src/lib/launchpad/DuskVorn-launch-service.ts`); the database (`LaunchedToken`/
 `GraduationEvent`/`AnalyticsSnapshot`) indexes that on-chain state, never the reverse.
 Devnet deploys automatically from `main` via `.github/workflows/solana-program-ci.yml`;
 mainnet deploy is a separate, manual-only, confirmation-gated job and has not been run -
