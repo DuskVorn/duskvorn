@@ -4,6 +4,7 @@ import {
   isNativeStoreRestrictedPayment,
   nativePaymentHeaders,
   NATIVE_PAYMENT_HEADER,
+  LEGACY_NATIVE_PAYMENT_HEADER,
   NATIVE_PAYMENT_DISABLED_CODE,
 } from "../native-payment-policy";
 import { rejectNativePayment } from "../native-payment-policy.server";
@@ -38,12 +39,12 @@ describe("nativePaymentHeaders", () => {
 
 describe("rejectNativePayment (server-side enforcement used by tip/premium-purchase/crypto-payment/help-contribute routes)", () => {
   it("lets a normal web request through (no native header) - money-moving routes stay usable on web", () => {
-    const req = new NextRequest("https://zrp.one/api/creator/tip", { method: "POST" });
+    const req = new NextRequest("https://www.duskvorn.com/api/creator/tip", { method: "POST" });
     expect(rejectNativePayment(req)).toBeNull();
   });
 
   it("rejects a request carrying the native signal header with 403 and a machine-readable code, no implementation details", async () => {
-    const req = new NextRequest("https://zrp.one/api/creator/tip", {
+    const req = new NextRequest("https://www.duskvorn.com/api/creator/tip", {
       method: "POST",
       headers: { [NATIVE_PAYMENT_HEADER]: "1" },
     });
@@ -55,8 +56,20 @@ describe("rejectNativePayment (server-side enforcement used by tip/premium-purch
     expect(body.error).toBeTruthy();
   });
 
+  it("continues to reject legacy native clients during the compatibility window", async () => {
+    const req = new NextRequest("https://www.duskvorn.com/api/creator/tip", {
+      method: "POST",
+      headers: { [LEGACY_NATIVE_PAYMENT_HEADER]: "1" },
+    });
+    const res = rejectNativePayment(req);
+    expect(res).not.toBeNull();
+    expect(res!.status).toBe(403);
+    const body = await res!.json();
+    expect(body.code).toBe(NATIVE_PAYMENT_DISABLED_CODE);
+  });
+
   it("ignores the header unless it's exactly '1' - a stray/garbage value never blocks a real web request", () => {
-    const req = new NextRequest("https://zrp.one/api/creator/tip", {
+    const req = new NextRequest("https://www.duskvorn.com/api/creator/tip", {
       method: "POST",
       headers: { [NATIVE_PAYMENT_HEADER]: "true" },
     });
