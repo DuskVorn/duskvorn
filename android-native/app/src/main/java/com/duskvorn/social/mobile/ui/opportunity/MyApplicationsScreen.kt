@@ -37,7 +37,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.OpportunityRepository
 import com.duskvorn.social.mobile.network.OpportunityApplication
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * My Applications - ported from MyApplicationsPage.tsx: every listing
@@ -108,12 +108,12 @@ private fun MyApplicationRow(application: OpportunityApplication, onClick: (Stri
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(opportunityTypeIcon(listing.type), contentDescription = null, tint = ZrpRed, modifier = Modifier.size(16.dp))
+                Icon(opportunityTypeIcon(listing.type), contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(16.dp))
                 Text(
                     text = opportunityTypeLabel(listing.type),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             }
