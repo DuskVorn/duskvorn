@@ -10,7 +10,7 @@ data class FcmTokenResponse(val success: Boolean)
 
 /**
  * Registers/unregisters this device's Firebase Cloud Messaging token
- * against the signed-in ZRP account - the real POST/DELETE
+ * against the signed-in DuskVorn account - the real POST/DELETE
  * /push/fcm endpoints, not a mock. See PushRepository's KDoc for when
  * each is called.
  */
