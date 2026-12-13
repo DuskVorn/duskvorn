@@ -42,7 +42,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AidRepository
 import com.duskvorn.social.mobile.network.HelpMyCampaign
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
  * My Campaigns - ported from MyCampaignsPage.tsx: the organizer's own
@@ -98,7 +98,7 @@ fun MyAidCampaignsScreen(onBack: () -> Unit, onOpenCampaign: (String) -> Unit) {
             }
             state.campaigns.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.VolunteerActivism,
                         title = stringResource(R.string.aid_no_own_campaigns),
                     )
