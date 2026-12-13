@@ -60,7 +60,7 @@ import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 import com.duskvorn.social.mobile.util.queryFileNameAndSize
 
@@ -217,7 +217,7 @@ fun GroupParticipantsScreen(
                                 )
                             } else if (state.editableName.trim() != (conversation.name ?: "")) {
                                 TextButton(onClick = { viewModel.saveName() }) {
-                                    Text(stringResource(R.string.action_save), color = ZrpRed)
+                                    Text(stringResource(R.string.action_save), color = DuskVornRed)
                                 }
                             }
                         }
@@ -295,7 +295,7 @@ fun GroupParticipantsScreen(
                             if (state.isAddingMembers) {
                                 CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                             } else {
-                                Text(stringResource(R.string.group_add_members_action), color = ZrpRed)
+                                Text(stringResource(R.string.group_add_members_action), color = DuskVornRed)
                             }
                         }
                     }
