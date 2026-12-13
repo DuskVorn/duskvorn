@@ -14,7 +14,7 @@ struct MenuEntry: Identifiable, Hashable {
     let tab: MainTab?
     let titleKey: L10nKey?
     /// A literal title, used instead of `titleKey` for the one row (Admin
-    /// Console) that has no entry in ZRP's shared translation dictionary -
+    /// Console) that has no entry in DuskVorn's shared translation dictionary -
     /// see `ZrpMenu`'s own doc comment for why that row is English-only.
     /// Exactly one of `titleKey`/`titleVerbatim` is non-nil.
     let titleVerbatim: String?
