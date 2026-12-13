@@ -29,6 +29,3 @@ class DuskVornApplication : Application() {
     }
 }
 
-
-@Deprecated("Use DuskVornApplication")
-typealias ZrpApplication = DuskVornApplication
