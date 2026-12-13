@@ -7,7 +7,7 @@ import Foundation
 /// database on the server** (`requireStaff`/`requireAdmin` in
 /// `src/lib/admin.ts`, never trusting the session JWT's snapshot). Nothing
 /// here is a security boundary - hiding the admin entry point in
-/// `ZrpMenuView` when the signed-in user is not staff is a UI convenience
+/// `DuskVornMenuView` when the signed-in user is not staff is a UI convenience
 /// only. A non-staff account that somehow reached one of these screens
 /// would get the same 401/403 every route already answers with, which
 /// `ApiClient` already turns into `.unauthorized`/`.forbidden`.
