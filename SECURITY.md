@@ -1,6 +1,6 @@
 # Security Policy
 
-ZRP Social handles personal messages, media, account credentials and
+DuskVorn handles personal messages, media, account credentials and
 payment-adjacent data. Security reports are taken seriously, and this
 document describes how to report an issue responsibly.
 
@@ -8,9 +8,9 @@ document describes how to report an issue responsibly.
 
 Report suspected vulnerabilities by email to:
 
-**security@zrp.one**
+**security@duskvorn.com**
 
-This is the same address published on the ZRP contact page
+This is the same address published on the DuskVorn contact page
 (`src/app/contact/page.tsx`).
 
 **Do not open a public GitHub issue, pull request, discussion or comment
@@ -58,7 +58,7 @@ We ask that you:
   stress testing, no spam, and no automated scanning that generates
   significant traffic against production.
 - Do not use social engineering, phishing, or physical attacks against
-  ZRP users, contributors or infrastructure providers.
+  DuskVorn users, contributors or infrastructure providers.
 - Use only your own test accounts.
 
 In return, we will acknowledge reports we receive at the address above,
@@ -77,8 +77,8 @@ The following are generally not treated as vulnerabilities on their own:
   embeds, analytics, error reporting, Solana RPC, Socket.IO, OAuth, and
   WebRTC's TURN/STUN schemes) before enforcement was turned on.
 - Reports about third-party services or dependencies that are not
-  exploitable through ZRP. Please report those to the upstream project,
-  and tell us if ZRP is affected.
+  exploitable through DuskVorn. Please report those to the upstream project,
+  and tell us if DuskVorn is affected.
 - Rate limits, spam or abuse-handling opinions with no security impact;
   use the in-product reporting flows instead.
 - Vulnerabilities that require a rooted, jailbroken or otherwise
@@ -86,7 +86,7 @@ The following are generally not treated as vulnerabilities on their own:
 
 ## What we do not offer
 
-ZRP does not currently operate a paid bug bounty programme, and no
+DuskVorn does not currently operate a paid bug bounty programme, and no
 monetary reward is offered or implied for a report.
 
 No response, triage or remediation time is committed here. Nothing in
@@ -106,5 +106,5 @@ No credential, key, token or certificate belongs in this repository.
 configuration is supplied at runtime through environment variables.
 
 If you believe a secret has been committed, treat it as a security
-report: email **security@zrp.one** rather than filing it publicly, so it
+report: email **security@duskvorn.com** rather than filing it publicly, so it
 can be rotated before attention is drawn to it.
