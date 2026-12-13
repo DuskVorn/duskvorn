@@ -49,7 +49,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminReport
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val STATUS_FILTERS = listOf("pending", "reviewed", "dismissed", "actioned", "all")
@@ -193,10 +193,10 @@ private fun ReportRow(
                 text = statusFilterLabel(report.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -237,7 +237,7 @@ private fun ReportRow(
                 }
                 TextButton(onClick = onDismiss) { Text(stringResource(R.string.admin_reports_dismiss)) }
                 TextButton(onClick = onTakeAction) {
-                    Text(stringResource(R.string.admin_reports_action), color = ZrpRed)
+                    Text(stringResource(R.string.admin_reports_action), color = DuskVornRed)
                 }
             }
         }
@@ -311,7 +311,7 @@ private fun ActionModal(onDismiss: () -> Unit, onConfirm: (actionType: String, n
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(selectedType, note) }) {
-                Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
             }
         },
         dismissButton = {
