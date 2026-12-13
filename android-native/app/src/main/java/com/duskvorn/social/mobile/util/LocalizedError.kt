@@ -3,7 +3,7 @@ package com.duskvorn.social.mobile.util
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.duskvorn.social.mobile.R
-import com.duskvorn.social.mobile.data.ZrpErrors
+import com.duskvorn.social.mobile.data.DuskVornErrors
 
 /**
  * Repositories and ViewModels across the app have no Context to
@@ -29,7 +29,7 @@ import com.duskvorn.social.mobile.data.ZrpErrors
 @Composable
 fun localizedError(message: String?): String? = when (message) {
     null -> null
-    ZrpErrors.NETWORK -> stringResource(R.string.auth_err_network)
+    DuskVornErrors.NETWORK -> stringResource(R.string.auth_err_network)
     "Something went wrong. Please try again." -> stringResource(R.string.auth_err_try_again)
     "Registration failed. Please try again later." -> stringResource(R.string.auth_registration_failed)
     "Enter your email or username and password." -> stringResource(R.string.auth_enter_email_username_password)
