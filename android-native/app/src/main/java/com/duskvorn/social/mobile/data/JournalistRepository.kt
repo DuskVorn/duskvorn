@@ -7,11 +7,11 @@ import com.duskvorn.social.mobile.network.JournalistArticleDetail
 import com.duskvorn.social.mobile.network.JournalistProfile
 import com.duskvorn.social.mobile.network.JournalistProfileResponse
 import com.duskvorn.social.mobile.network.UpdateJournalistArticleRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
- * ZRP Journalist - see JournalistApi's own KDoc for the full real
+ * DuskVorn Journalist - see JournalistApi's own KDoc for the full real
  * contract and status state machine.
  */
 class JournalistRepository {
@@ -24,9 +24,9 @@ class JournalistRepository {
             val request = JournalistApplyRequest(outlet = outlet, pitch = pitch, portfolioUrl = portfolioUrl)
             Result.success(ApiClient.journalistApi.apply(request).profile)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit your application."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit your application."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -59,9 +59,9 @@ class JournalistRepository {
             )
             Result.success(ApiClient.journalistApi.createArticle(request).article)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to save article"))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to save article"))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -91,9 +91,9 @@ class JournalistRepository {
             )
             Result.success(ApiClient.journalistApi.updateArticle(id, request).article)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to save article"))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to save article"))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
