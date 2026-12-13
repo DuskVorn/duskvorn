@@ -28,3 +28,7 @@ class DuskVornApplication : Application() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 }
+
+
+@Deprecated("Use DuskVornApplication")
+typealias ZrpApplication = DuskVornApplication
