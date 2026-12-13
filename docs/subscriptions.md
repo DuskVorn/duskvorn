@@ -1,6 +1,6 @@
-# ZRP Subscriptions: Time-bounded entitlement lifecycle
+# DuskVorn Subscriptions: Time-bounded entitlement lifecycle
 
-Before this feature, ZRP knew WHICH plan a user was on (`User.plan`) but
+Before this feature, DuskVorn knew WHICH plan a user was on (`User.plan`) but
 had no time-bounded record of that entitlement at all: no purchased
 duration, no period start/end, no expiration, no renewal reminder, no
 downgrade-on-lapse. A payment being "verified" or an upgrade request
@@ -31,13 +31,13 @@ concern this feature does not touch.)
 
 ## Why manual renewal, not auto-charging
 
-ZRP has no payment method capable of charging a user without their
+DuskVorn has no payment method capable of charging a user without their
 active participation - Solana/USDC payments are always user-submitted
 and manually verified (`PaymentRequest`, `UpgradeRequest`,
 `src/lib/solana.ts`). So "renewal" here always means **the user paid
 again**, and the system extended their period - never a server-initiated
 charge. `nextBillingAt` is "the date you need to pay again by to avoid a
-gap in service", not a scheduled auto-charge job. If ZRP ever adds a
+gap in service", not a scheduled auto-charge job. If DuskVorn ever adds a
 payment provider capable of real recurring billing, that would plug into
 `applyVerifiedPayment` the same way a manual payment does today - the
 domain model doesn't need to change, only what triggers a call into it.
@@ -104,16 +104,16 @@ starts from `now`.
 starts a brand new period from today at the new plan's price, with
 whatever time remained on the old plan simply forfeited. This mirrors
 the rest of the codebase - there is no refund/credit/proration concept
-anywhere else in ZRP's monetisation code - and is called out explicitly
-rather than silently assumed. If ZRP wants prorated upgrades later, that
+anywhere else in DuskVorn's monetisation code - and is called out explicitly
+rather than silently assumed. If DuskVorn wants prorated upgrades later, that
 policy lives entirely inside `applyVerifiedPayment`'s branch logic; no
 caller or schema change is needed.
 
 **Amount and duration are always server-derived, never trusted from the
 client.** `getPlanPrice(plan, interval)` reads straight from
 `PLANS.priceMonthly` / `PLANS.priceYearly` in `src/lib/limits.ts` - the
-one existing table of ZRP's real prices. `POST /api/payment/crypto` lets
-a user pick a plan and an interval (monthly/yearly - the only two ZRP
+one existing table of DuskVorn's real prices. `POST /api/payment/crypto` lets
+a user pick a plan and an interval (monthly/yearly - the only two DuskVorn
 publishes) but the amount charged is always looked up server-side.
 
 ### A real concurrency bug this caught
@@ -180,7 +180,7 @@ column, reset to `null` whenever `applyVerifiedPayment` starts or
 extends a period, so a new period always gets its own fresh reminder
 window.
 
-Delivery uses ZRP's existing notification infra unchanged -
+Delivery uses DuskVorn's existing notification infra unchanged -
 `sendPushNotification` (`src/lib/push-notifications.ts`, both Web Push
 and FCM) and `sendEmail` (`src/lib/email.ts`, Resend) - no parallel
 notification system. Both are called independently and each wrapped in
@@ -201,7 +201,7 @@ regardless, so retrying would only reintroduce the duplicate-send risk
 this design eliminates. If guaranteed-eventually-delivered reminders
 become a real requirement, that needs a proper outbox/retry queue, which
 is out of scope here and called out as a known limitation rather than
-silently assumed away (matching how ZRP PLAY's `REACTION` timing
+silently assumed away (matching how DuskVorn PLAY's `REACTION` timing
 limitation is documented in the root `CLAUDE.md`).
 
 ## Renewal lifecycle, worked through
@@ -342,7 +342,7 @@ Policy for every existing paid user (`User.plan != "free"`) with no
    invented) - a conservative one-interval grant starting **today** is
    created instead, so the migration never removes access from a user who
    took no action. The interval used is the historical record's if one
-   was found, otherwise monthly (the only duration ZRP's crypto route has
+   was found, otherwise monthly (the only duration DuskVorn's crypto route has
    ever actually charged to date).
 
 Every row this script creates is flagged `isLegacyBackfill: true` and
@@ -362,7 +362,7 @@ afterward found zero remaining candidates.
 
 ## What this explicitly does NOT do
 
-- **No automatic recurring charging.** ZRP's payment rails don't support
+- **No automatic recurring charging.** DuskVorn's payment rails don't support
   it; building a lifecycle that pretended otherwise would be actively
   misleading. Renewal is always the user paying again.
 - **No proration on plan changes.**
