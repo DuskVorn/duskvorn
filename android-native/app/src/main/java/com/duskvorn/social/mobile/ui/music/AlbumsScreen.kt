@@ -42,7 +42,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicAlbumSummary
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
  * The same real GET /music/albums list src/app/music/albums/page.tsx
@@ -91,7 +91,7 @@ fun AlbumsScreen(onBack: () -> Unit, onAlbumClick: (String) -> Unit) {
             }
             state.albums.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.Album,
                         title = stringResource(R.string.music_albums_none_found),
                     )
