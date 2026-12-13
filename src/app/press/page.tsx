@@ -17,7 +17,7 @@ export default function PressKitPage() {
   const STATS = [{ label: t("press.statUsersLabel"), value: "195,000+" }];
 
   const COLORS = [
-    { name: "ZRP Red", hex: "#FF2D2D", class: "bg-zrp-red" },
+    { name: "DuskVorn Red", hex: "#FF2D2D", class: "bg-zrp-red" },
     { name: "Dark Red", hex: "#B10000", class: "bg-zrp-darkRed" },
     { name: "White", hex: "#FFFFFF", class: "bg-white border border-zrp-silver/50" },
     { name: "Silver", hex: "#BDDBDB", class: "bg-zrp-silver" },
@@ -35,7 +35,7 @@ export default function PressKitPage() {
 
             <img
               src="/logo.png"
-              alt="ZRP Social Logo"
+              alt="DuskVorn Logo"
               className="h-16 mx-auto mb-6"
             />
 
@@ -72,7 +72,7 @@ export default function PressKitPage() {
               </h2>
 
               <p className="text-zrp-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
-                <strong className="text-zrp-red">ZRP Social</strong> {t("press.overviewIntro")}
+                <strong className="text-zrp-red">DuskVorn</strong> {t("press.overviewIntro")}
               </p>
 
               <ul className="mt-4 space-y-3 font-inter">
@@ -191,7 +191,7 @@ export default function PressKitPage() {
           <div className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack rounded-xl p-8 text-white">
 
             <p className="text-xl font-inter mb-6">
-              ZRP Social {t("press.notJustAnotherNetwork")}{' '}
+              DuskVorn {t("press.notJustAnotherNetwork")}{' '}
               <strong>{t("press.notJustAnotherNetworkBold")}</strong>{t("press.notJustAnotherNetworkRest")}
             </p>
 
