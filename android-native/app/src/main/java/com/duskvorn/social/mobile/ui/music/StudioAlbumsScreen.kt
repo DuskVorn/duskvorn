@@ -63,7 +63,7 @@ import com.duskvorn.social.mobile.network.MusicAlbumSummary
 import com.duskvorn.social.mobile.network.MusicTrack
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * Music Studio's Albums tab content - embedded inside StudioScreen's own
@@ -132,7 +132,7 @@ fun AlbumsTabContent() {
         if (messageRes != null) {
             Text(
                 text = stringResource(messageRes),
-                color = ZrpRed,
+                color = DuskVornRed,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.xs),
@@ -352,7 +352,7 @@ private fun CreateAlbumDialog(
             TextButton(onClick = onCreate, enabled = !state.isSavingCreate) {
                 Text(
                     stringResource(if (state.isSavingCreate) R.string.music_studio_saving else R.string.music_studio_create_album),
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
             }
         },
