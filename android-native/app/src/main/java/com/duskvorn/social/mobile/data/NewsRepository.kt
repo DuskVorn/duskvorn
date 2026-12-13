@@ -5,7 +5,7 @@ import com.duskvorn.social.mobile.network.NewsArticleDetail
 import com.duskvorn.social.mobile.network.NewsListResponse
 
 /**
- * ZRP News - the same real GET /news and GET /news/{slug} routes the
+ * DuskVorn News - the same real GET /news and GET /news/{slug} routes the
  * website's /news pages use.
  */
 class NewsRepository {
