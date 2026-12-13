@@ -18,7 +18,7 @@ import UserNotifications
 /// `didReceive response` and this app would fall back to opening plain
 /// Home, exactly what section 6 of this task forbids. `attach(deepLinks:isSignedIn:)`
 /// wires in the two dependencies only SwiftUI's environment can provide,
-/// once the app's `@StateObject`s exist - see `ZRPSocialApp.swift`.
+/// once the app's `@StateObject`s exist - see `DuskVornApp.swift`.
 @MainActor
 final class PushCoordinator: NSObject, ObservableObject {
 
@@ -56,7 +56,7 @@ final class PushCoordinator: NSObject, ObservableObject {
         super.init()
     }
 
-    /// Called once from `ZRPSocialApp`'s launch-time `.task`, after its
+    /// Called once from `DuskVornApp`'s launch-time `.task`, after its
     /// `@StateObject`s exist. Flushes anything that arrived before this
     /// point (a device token, or - launched-from-Terminated - a tap that
     /// was already routed and is waiting for somewhere to deliver it).
