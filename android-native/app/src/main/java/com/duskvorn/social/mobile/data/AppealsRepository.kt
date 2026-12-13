@@ -4,7 +4,7 @@ import com.duskvorn.social.mobile.network.Appeal
 import com.duskvorn.social.mobile.network.AppealsResponse
 import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.CreateAppealRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -27,9 +27,9 @@ class AppealsRepository {
         return try {
             Result.success(block())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: genericError))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: genericError))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
