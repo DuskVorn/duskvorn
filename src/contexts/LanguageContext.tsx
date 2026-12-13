@@ -59,9 +59,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const cookieLang = (getCookie(COOKIE_NAME) ?? getCookie(LEGACY_COOKIE_NAME)) as Language | null;
+    const currentCookieLang = getCookie(COOKIE_NAME);
+    const cookieLang = (currentCookieLang ?? getCookie(LEGACY_COOKIE_NAME)) as Language | null;
     if (cookieLang && SUPPORTED_CODES.includes(cookieLang)) {
       setLanguageState(cookieLang);
+      if (!currentCookieLang) setCookie(COOKIE_NAME, cookieLang);
     } else {
       const detected = detectBrowserLanguage();
       setLanguageState(detected);
@@ -77,7 +79,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Keeps <html lang> and dir in sync with the active language, the same
   // way ThemeContext already toggles the "dark" class there. layout.tsx
-  // now renders the correct initial lang/dir from the duskVorn-lang cookie
+  // now renders the correct initial lang/dir from the DuskVorn language cookie cookie
   // server-side (see RootLayout), so this effect is mostly a no-op
   // confirmation on repeat visits; it still matters for a first-ever visit
   // (no cookie yet) and for an in-session language change - everything not
