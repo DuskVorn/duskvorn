@@ -340,7 +340,7 @@ export async function middleware(req: NextRequest) {
   // ─── REQUIRE AUTHENTICATION ──────────────────────────────────────
   //
   // A canonical post link (see src/app/post/[id]/page.tsx) is meant to
-  // be shareable with someone who may not have a ZRP account at all -
+  // be shareable with someone who may not have a DuskVorn account at all -
   // the whole point of the Share feature. It was previously redirected
   // to /login unconditionally by this blanket gate before the page ever
   // got a chance to decide visibility itself, which is the actual
@@ -378,9 +378,9 @@ export async function middleware(req: NextRequest) {
     }
     // The short /username alias (see isShortProfileUrlPath above) was
     // missed when /profile joined the list above, even though it's the
-    // literal URL ZRP's own Share button generates - so every profile
+    // literal URL DuskVorn's own Share button generates - so every profile
     // link actually shared from the app still unfurled as a generic
-    // "Log In | ZRP Social" card with no image, the same bug for the
+    // "Log In | DuskVorn" card with no image, the same bug for the
     // one path format that matters most.
     if (isShortProfileUrlPath(path)) {
       return NextResponse.next();
