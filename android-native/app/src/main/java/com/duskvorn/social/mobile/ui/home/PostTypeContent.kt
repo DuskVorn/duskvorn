@@ -35,7 +35,7 @@ import com.duskvorn.social.mobile.network.Post
 import com.duskvorn.social.mobile.ui.components.LocalInAppLinkHandler
 import com.duskvorn.social.mobile.ui.components.openLink
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The RECRUITMENT/ARTICLE type-specific block a post carries alongside
@@ -139,7 +139,7 @@ private fun RecruitmentCard(post: Post, modifier: Modifier = Modifier) {
                     horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
                     modifier = Modifier
                         .padding(top = Spacing.xs)
-                        .background(ZrpRed, MaterialTheme.shapes.extraLarge)
+                        .background(DuskVornRed, MaterialTheme.shapes.extraLarge)
                         .clickable(role = Role.Button) { openLink(context, inAppHandler, applyUrl) }
                         .padding(horizontal = Spacing.md, vertical = Spacing.sm),
                 ) {
@@ -215,7 +215,7 @@ private fun ArticleBody(post: Post, modifier: Modifier = Modifier) {
                 Text(
                     text = if (expanded) "Show less" else "Show more",
                     style = MaterialTheme.typography.bodySmall,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier
                         .padding(top = Spacing.xs)
                         .clickable(role = Role.Button) { expanded = !expanded },
