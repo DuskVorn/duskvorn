@@ -28,7 +28,7 @@ data class MarketplaceUiState(
 )
 
 /**
- * ZRP Market Plus browse - the same real GET /listings public browse
+ * DuskVorn Market Plus browse - the same real GET /listings public browse
  * endpoint MarketplaceHomePage/CategoryPage/SearchPage all share on
  * web, folded into one native screen with an in-place category filter
  * and search bar rather than three separate routes: a phone's own
