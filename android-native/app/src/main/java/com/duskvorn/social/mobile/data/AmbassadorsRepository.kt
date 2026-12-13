@@ -8,10 +8,10 @@ import com.duskvorn.social.mobile.network.AmbassadorCountriesResponse
 import com.duskvorn.social.mobile.network.AmbassadorProfile
 import com.duskvorn.social.mobile.network.AmbassadorStatsResponse
 import com.duskvorn.social.mobile.network.ApiClient
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
-/** ZRP Global Ambassadors - see AmbassadorsApi's own KDoc for the full real contract. */
+/** DuskVorn Global Ambassadors - see AmbassadorsApi's own KDoc for the full real contract. */
 class AmbassadorsRepository {
     // Same per-app language resolution LegalRepository already uses for
     // GET /api/legal/{page}?lang= - reused rather than duplicated here.
@@ -56,7 +56,7 @@ class AmbassadorsRepository {
                 Result.failure(Exception(response.error ?: "Couldn't submit your application."))
             }
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit your application."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit your application."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -82,7 +82,7 @@ class AmbassadorsRepository {
             val response = ApiClient.ambassadorsApi.updateAmbassadorStatus(userId, request)
             if (response.success) Result.success(response) else Result.failure(Exception(response.error ?: "Action failed."))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Action failed."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Action failed."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
