@@ -1,6 +1,6 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-// ZRP is a full-stack Next.js app (custom server.js for Socket.io, API
+// DuskVorn is a full-stack Next.js app (custom server.js for Socket.io, API
 // routes, server-side auth/data fetching) - none of that survives a
 // static export, so this points the native shell at the live,
 // already-deployed Railway URL instead of bundling a local build. This
