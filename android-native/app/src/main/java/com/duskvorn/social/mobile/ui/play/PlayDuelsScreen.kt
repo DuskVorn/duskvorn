@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.PlayRepository
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /** My Duels - ported from PlayDuelsPage.tsx. */
 @Composable
@@ -72,7 +72,7 @@ fun PlayDuelsScreen(onBack: () -> Unit, onOpenDuel: (String) -> Unit) {
             }
             state.duels.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.SportsMartialArts,
                         title = stringResource(R.string.play_no_duels_yet),
                     )
