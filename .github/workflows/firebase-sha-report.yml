@@ -1,0 +1,35 @@
+name: Firebase SHA Fingerprint Report
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/firebase-sha-report.yml"
+      - "android-native/debug.keystore"
+
+permissions:
+  contents: read
+
+jobs:
+  fingerprint:
+    name: Print Android debug certificate fingerprints
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Print SHA-1 and SHA-256
+        run: |
+          test -f android-native/debug.keystore
+          keytool -list -v \
+            -keystore android-native/debug.keystore \
+            -alias androiddebugkey \
+            -storepass android \
+            2>/dev/null | grep -E "Alias name:|SHA1:|SHA256:"
