@@ -18,7 +18,7 @@ export default function NativeAppBridge() {
     // The web app has many <a target="_blank"> links across post/link
     // previews, ads, footer, admin panels, etc. Left alone, an embedded
     // WebView either fails to open these or hijacks the whole app into
-    // showing a third-party site inside "ZRP" - a bad and confusing
+    // showing a third-party site inside "DuskVorn" - a bad and confusing
     // experience. This intercepts anchor clicks once, app-wide, instead
     // of touching every component that renders an external link.
     const handleClick = (e: MouseEvent) => {
@@ -32,7 +32,7 @@ export default function NativeAppBridge() {
         return;
       }
 
-      // Same-origin navigation (the actual ZRP app) stays in the WebView.
+      // Same-origin navigation (the actual DuskVorn app) stays in the WebView.
       if (url.origin === window.location.origin) return;
       // mailto:, tel:, sms:, etc. - let the OS handle these natively.
       if (url.protocol !== "http:" && url.protocol !== "https:") return;
@@ -55,7 +55,7 @@ export default function NativeAppBridge() {
     // ─── Deep links ───────────────────────────────────────────────────
     // Listens for the OS handing the app a URL (custom scheme or, once
     // Universal/App Links are verified - see release report - a real
-    // https://zrp.one link). Navigates the existing WebView there
+    // https://www.duskvorn.com link). Navigates the existing WebView there
     // instead of doing nothing. Private routes stay protected by the
     // same middleware that already guards them on the web.
     const appUrlOpenHandle = App.addListener("appUrlOpen", (data) => {
