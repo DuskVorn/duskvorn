@@ -165,7 +165,7 @@ export default function InvestorsPage() {
               {t("investors.hero.badge")}
             </span>
 
-            <img src="/logo.png" alt="ZRP Social Logo" className="h-16 mx-auto mb-6 object-contain" />
+            <img src="/logo.png" alt="DuskVorn Social Logo" className="h-16 mx-auto mb-6 object-contain" />
 
             <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
               {t("investors.hero.title")}
@@ -177,7 +177,7 @@ export default function InvestorsPage() {
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
-                href="mailto:investors@zrp.one"
+                href="mailto:investors@duskvorn.com"
                 className="px-6 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 {t("investors.hero.ctaContact")}
@@ -193,7 +193,7 @@ export default function InvestorsPage() {
         </section>
 
         {/* ─────────────────────────────────────────────────────── */}
-        {/* WHAT IS ZRP */}
+        {/* WHAT IS DuskVorn */}
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="py-16 px-4 max-w-4xl mx-auto">
@@ -220,7 +220,7 @@ export default function InvestorsPage() {
         </section>
 
         {/* ─────────────────────────────────────────────────────── */}
-        {/* THE ZRP APPROACH */}
+        {/* THE DuskVorn APPROACH */}
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="py-16 px-4 max-w-4xl mx-auto">
@@ -294,11 +294,11 @@ export default function InvestorsPage() {
           <p className="mt-6 text-center text-xs text-zrp-charcoal/50 dark:text-white/50 font-inter max-w-2xl mx-auto">
             {t("investors.traction.noteBefore")}{" "}
             <Link href="/transparency" className="text-zrp-red hover:underline">
-              zrp.one/transparency
+              duskvorn.com/transparency
             </Link>{" "}
             {t("investors.traction.noteAnd")}{" "}
             <Link href="/charity" className="text-zrp-red hover:underline">
-              zrp.one/charity
+              duskvorn.com/charity
             </Link>
             {t("investors.traction.noteEnd")}
           </p>
@@ -374,7 +374,7 @@ export default function InvestorsPage() {
               <p className="mt-4 text-xs text-zrp-charcoal/50 dark:text-white/50 font-inter text-center">
                 {t("investors.businessModel.pricingNoteBefore")}{" "}
                 <Link href="/pricing" className="text-zrp-red hover:underline">
-                  zrp.one/pricing
+                  duskvorn.com/pricing
                 </Link>
                 {t("investors.businessModel.pricingNoteEnd")}
               </p>
@@ -458,7 +458,7 @@ export default function InvestorsPage() {
             <p>
               {t("investors.security.p2Before")}{" "}
               <Link href="/transparency" className="text-zrp-red hover:underline">
-                zrp.one/transparency
+                duskvorn.com/transparency
               </Link>
               {t("investors.security.p2After")}
             </p>
@@ -491,7 +491,7 @@ export default function InvestorsPage() {
                 <p className="mt-4 text-white/90 font-inter leading-relaxed">
                   {t("investors.impact.bodyBefore")}{" "}
                   <Link href="/charity" className="underline hover:no-underline">
-                    zrp.one/charity
+                    duskvorn.com/charity
                   </Link>
                   {t("investors.impact.bodyAfter")}
                 </p>
@@ -606,11 +606,11 @@ export default function InvestorsPage() {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <a
-                href="mailto:investors@zrp.one"
+                href="mailto:investors@duskvorn.com"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
-                investors@zrp.one
+                investors@duskvorn.com
               </a>
               <Link
                 href="/about"
