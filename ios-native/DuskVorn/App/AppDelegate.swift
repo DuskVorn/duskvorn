@@ -9,7 +9,7 @@ import UserNotifications
 /// none of the actual work itself: every method here is a one-line
 /// forward into `PushCoordinator`/`VoipPushCoordinator`, which own the
 /// real state and are also reachable from SwiftUI via the environment
-/// (see `ZRPSocialApp.swift`).
+/// (see `DuskVornApp.swift`).
 @MainActor
 final class AppDelegate: NSObject, UIApplicationDelegate {
 
@@ -17,7 +17,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     /// `UNUserNotificationCenter.current().delegate` must be assigned
     /// before `application(_:didFinishLaunchingWithOptions:)` returns,
     /// and `@UIApplicationDelegateAdaptor` builds this object itself
-    /// with no constructor-injection point. `ZRPSocialApp`'s launch-time
+    /// with no constructor-injection point. `DuskVornApp`'s launch-time
     /// `.task` calls `attach(deepLinks:isSignedIn:)` on these once its
     /// own `@StateObject`s exist.
     let pushCoordinator = PushCoordinator()
