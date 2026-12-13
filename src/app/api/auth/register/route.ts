@@ -222,7 +222,8 @@ export async function POST(req: NextRequest) {
     }
 
     // ─── Language (mutable going forward, best-effort at signup) ────
-    // The `zrp-lang` cookie is set client-side by LanguageContext before
+    // The `duskvorn-lang` cookie is set client-side by LanguageContext before
+    // signup; `zrp-lang` remains a read-only fallback for older clients.
     // the signup form ever submits, so it's already present on this
     // request when the visitor changed language pre-signup. It's a
     // plain, non-httpOnly cookie a client could in principle tamper
