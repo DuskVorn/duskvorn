@@ -31,7 +31,7 @@ enum DeepLink {
 
     /// The one domain the app claims. Matched case-insensitively, with an
     /// optional `www.`, because links are shared as typed.
-    static func isZrpHost(_ url: URL) -> Bool {
+    static func isDuskVornHost(_ url: URL) -> Bool {
         guard let host = url.host()?.lowercased() else { return false }
         return host == "duskvorn.com" || host == "www.duskvorn.com"\n            || host == "zrp.one" || host == "www.zrp.one"
     }
@@ -41,7 +41,7 @@ enum DeepLink {
     /// Only `https` on a supported first-party domain is accepted. A link on any other
     /// host is somebody else's page and is never claimed.
     static func target(for url: URL) -> DeepLinkTarget? {
-        guard url.scheme?.lowercased() == "https", isZrpHost(url) else { return nil }
+        guard url.scheme?.lowercased() == "https", isDuskVornHost(url) else { return nil }
         return target(forPath: url.path, commentId: commentId(from: url))
     }
 
