@@ -112,7 +112,7 @@ struct DuskVornApp: App {
                 // follows the system setting rather than forcing dark -
                 // but every colour is defined for both, which is what
                 // makes that safe.
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
         }
     }
