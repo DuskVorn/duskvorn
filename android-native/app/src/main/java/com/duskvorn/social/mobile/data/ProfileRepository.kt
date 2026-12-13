@@ -24,7 +24,7 @@ import com.duskvorn.social.mobile.network.UpdatePostRequest
 import com.duskvorn.social.mobile.network.UserPostStats
 import com.duskvorn.social.mobile.network.UserProfile
 import com.duskvorn.social.mobile.network.buildFileMultipart
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -124,7 +124,7 @@ class ProfileRepository {
             ApiClient.reportsApi.createReport(CreateReportRequest(postId = postId, reason = reason, details = details))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -138,7 +138,7 @@ class ProfileRepository {
             ApiClient.reportsApi.createReport(CreateReportRequest(userId = userId, reason = reason, details = details))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -168,7 +168,7 @@ class ProfileRepository {
         return try {
             Result.success(ApiClient.postsApi.updatePost(postId, UpdatePostRequest(content)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't save this post. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't save this post. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
