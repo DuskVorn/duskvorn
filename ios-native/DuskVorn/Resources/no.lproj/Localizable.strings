@@ -1,7 +1,7 @@
-/* ZRP Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
-   single source of truth for ZRP copy. Language: no. */
+   single source of truth for DuskVorn copy. Language: no. */
 
 "nav.home" = "Hjem";
 "nav.search" = "Søk";
@@ -13,7 +13,7 @@
 "nav.shorts" = "Shorts";
 "nav.discover" = "Oppdag";
 "nav.news" = "Nyheter";
-"nav.aiAssistant" = "ZRP AI";
+"nav.aiAssistant" = "DuskVorn AI";
 "nav.help" = "Hjelp";
 "nav.opportunity" = "Opportunity";
 "nav.play" = "Play";
@@ -52,7 +52,7 @@
 "play.errLoadFailed" = "Kunne ikke laste utfordringen.";
 "play.createChallenge" = "Lag utfordring";
 "play.createTitle" = "Lag en utfordring";
-"play.createSubtitle" = "Lag en quiz-, hukommelses- eller logikkutfordring for ZRP PLAY-fellesskapet.";
+"play.createSubtitle" = "Lag en quiz-, hukommelses- eller logikkutfordring for DuskVorn PLAY-fellesskapet.";
 "play.manualTab" = "Bygg manuelt";
 "play.aiTab" = "Generer med AI";
 "play.challengeType" = "Utfordringstype";
@@ -86,7 +86,7 @@
 "play.errGenerateFailed" = "Kunne ikke generere utfordringen. Prøv igjen.";
 "play.errCreateFailed" = "Kunne ikke lage utfordringen. Prøv igjen.";
 "play.duelsTitle" = "Dueller";
-"play.duelsSubtitle" = "Utfordre vennene dine til 1v1-dueller i ZRP PLAY.";
+"play.duelsSubtitle" = "Utfordre vennene dine til 1v1-dueller i DuskVorn PLAY.";
 "play.incomingDuels" = "Innkommende utfordringer";
 "play.activeDuels" = "Aktive dueller";
 "play.duelHistory" = "Historikk";
@@ -156,20 +156,20 @@
 "help.raised" = "Samlet inn";
 "help.raisedOf" = "samlet inn av";
 "help.noCampaignsYet" = "Ingen kampanjer samsvarer med filtrene dine ennå.";
-"help.orgOnlyNote" = "Kun verifiserte organisasjoner kan publisere en ZRP HELP-kampanje. Kontakt kundestøtte for å bli verifisert.";
+"help.orgOnlyNote" = "Kun verifiserte organisasjoner kan publisere en DuskVorn HELP-kampanje. Kontakt kundestøtte for å bli verifisert.";
 "help.offerHelpTitle" = "Tilby hjelp";
 "help.offerMessagePlaceholder" = "Beskriv hva du kan tilby ...";
 "help.sendOffer" = "Send tilbud";
 "help.sendingOffer" = "Sender ...";
 "help.offerSent" = "Tilbudet ditt er sendt til arrangøren!";
 "help.errOfferFailed" = "Kunne ikke sende inn tilbudet ditt. Prøv igjen.";
-"ai.chat.askAnything" = "Spør ZRP AI om hva som helst";
-"ai.chat.getHelpChat" = "Få hjelp med innlegg, lær om ZRP, eller bare slå av en prat!";
+"ai.chat.askAnything" = "Spør DuskVorn AI om hva som helst";
+"ai.chat.getHelpChat" = "Få hjelp med innlegg, lær om DuskVorn, eller bare slå av en prat!";
 "ai.chat.newChat" = "Ny chat";
-"ai.chat.inputPlaceholder" = "Spør ZRP AI om hva som helst ...";
-"ai.chat.suggestionWhatIsZrp" = "Hva er ZRP?";
+"ai.chat.inputPlaceholder" = "Spør DuskVorn AI om hva som helst ...";
+"ai.chat.suggestionWhatIsZrp" = "Hva er DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Skriv om veldedighet";
-"ai.chat.charityFooter" = "🧡 35 % av inntektene fra ZRP AI går til veldedighet.";
+"ai.chat.charityFooter" = "🧡 35 % av inntektene fra DuskVorn AI går til veldedighet.";
 "ai.chat.poweredByDeepseek" = "Drevet av DeepSeek";
 "ai.chat.remainingToday" = "{n} igjen i dag";
 "ai.chat.errFailedResponse" = "Fikk ikke svar";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Lagre innlegg og kommentarer du vil komme tilbake til, ved å klikke på bokmerkeikonet.";
 "bookmarks.replyingTo" = "Svarer til";
 "nav.more" = "Mer";
-"nav.aboutZrp" = "Om ZRP";
+"nav.aboutZrp" = "Om DuskVorn";
 "footer.legalHeading" = "Juridisk";
 "footer.termsOfService" = "Vilkår for bruk";
 "footer.privacyPolicy" = "Personvernerklæring";
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Markedsplass";
 "nav.settings" = "Innstillinger";
 "nav.signOut" = "Logg ut";
-"auth.welcomeTitle" = "ZRP Social";
+"auth.welcomeTitle" = "DuskVorn Social";
 "auth.signInSubtitle" = "Logg inn for å bli med i fellesskapet";
 "auth.emailOrUsername" = "E-post eller brukernavn";
 "auth.emailOrUsernamePlaceholder" = "deg@eksempel.no eller brukernavn";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Fant ingen musikk.";
 "search.noOpportunities" = "Fant ingen muligheter.";
 "search.noMarketplace" = "Fant ingen annonser.";
-"home.trendingOnZrp" = "Populært på ZRP";
+"home.trendingOnZrp" = "Populært på DuskVorn";
 "explore.postCount" = "{n} innlegg";
 "explore.title" = "Utforsk";
 "footer.contactSupport" = "Kontakt kundestøtte";
@@ -509,13 +509,13 @@
 "music.shell.seeAll" = "Se alle";
 "music.shell.studioLabel" = "Music Studio";
 "music.shell.studioEyebrow" = "Verktøy for skapere";
-"music.shell.studioDescription" = "Publiser musikken din direkte på ZRP.";
+"music.shell.studioDescription" = "Publiser musikken din direkte på DuskVorn.";
 "music.shell.uploadMusic" = "Last opp musikk";
 "music.shell.signInTitle" = "Logg inn for å publisere musikk";
-"music.shell.signInBody" = "Alle kan lytte til ZRP Music. Du må logge inn for å søke om publiseringstilgang.";
+"music.shell.signInBody" = "Alle kan lytte til DuskVorn Music. Du må logge inn for å søke om publiseringstilgang.";
 "music.shell.gateTitle" = "Music Studio: krever artist- eller skaperstatus";
-"music.shell.gateBody" = "Alle kan lytte til ZRP Music. Å publisere musikk krever godkjent skaperstatus eller en verifisert musikkartistprofil.";
-"music.shell.pendingVerification" = "Artistprofilen din er sendt inn og venter på verifisering fra ZRP-ansatte.";
+"music.shell.gateBody" = "Alle kan lytte til DuskVorn Music. Å publisere musikk krever godkjent skaperstatus eller en verifisert musikkartistprofil.";
+"music.shell.pendingVerification" = "Artistprofilen din er sendt inn og venter på verifisering fra DuskVorn-ansatte.";
 "music.shell.applyIntroPrefix" = "Opprett en artistprofil for å søke om verifisering som musikkartist, eller";
 "music.shell.artistNamePlaceholder" = "Artistnavn";
 "music.shell.applySubmit" = "Søk som artist";
@@ -526,7 +526,7 @@
 "music.shell.coverArtworkLabel" = "Omslagsbilde";
 "music.shell.publishTrack" = "Publiser spor";
 "music.shell.publishing" = "Publiserer ...";
-"music.shell.uploadHint" = "Lyd og omslag lastes opp direkte til din eksisterende ZRP-lagring.";
+"music.shell.uploadHint" = "Lyd og omslag lastes opp direkte til din eksisterende DuskVorn-lagring.";
 "music.shell.publishFailedDefault" = "Publiseringen mislyktes. Prøv igjen.";
 "music.shell.uploadFailedDefault" = "Opplastingen mislyktes. Prøv igjen.";
 "music.shell.emptyFileError" = "«{name}» kunne ikke leses: den laster kanskje fortsatt ned fra iCloud eller skylagringsleverandøren din. Vent til nedlastingen er ferdig, og prøv igjen.";
@@ -598,8 +598,8 @@
 "marketplace.statusSold" = "Solgt";
 "marketplace.statusExpired" = "Utløpt";
 "marketplace.statusRemoved" = "Fjernet";
-"marketplace.heroTitle" = "ZRP Market Plus";
-"marketplace.heroSubtitle" = "Luksusmarkedsplassen for verifiserte ZRP-medlemmer: eksotiske biler, yachter, privatfly, eiendom og mer.";
+"marketplace.heroTitle" = "DuskVorn Market Plus";
+"marketplace.heroSubtitle" = "Luksusmarkedsplassen for verifiserte DuskVorn-medlemmer: eksotiske biler, yachter, privatfly, eiendom og mer.";
 "marketplace.searchPlaceholder" = "Søk i annonser ...";
 "marketplace.createListing" = "Opprett annonse";
 "marketplace.myListings" = "Mine annonser";
@@ -648,7 +648,7 @@
 "marketplace.nextImage" = "Neste bilde";
 "marketplace.verifiedSeller" = "Verifisert selger";
 "marketplace.contactSeller" = "Kontakt selger";
-"marketplace.safetyTip" = "For din egen sikkerhet bør du holde kommunikasjonen på ZRP og aldri sende betaling før du har sjekket varen personlig.";
+"marketplace.safetyTip" = "For din egen sikkerhet bør du holde kommunikasjonen på DuskVorn og aldri sende betaling før du har sjekket varen personlig.";
 "marketplace.confirmDelete" = "Vil du slette denne annonsen? Dette kan ikke angres.";
 "marketplace.errDeleteFailed" = "Kunne ikke slette annonsen.";
 "marketplace.noOwnListings" = "Du har ikke opprettet noen annonser ennå.";
@@ -767,7 +767,7 @@
 "auth.resendVerificationError" = "Kunne ikke sende bekreftelses-e-post. Prøv igjen.";
 "auth.resendVerificationAlreadyVerified" = "Denne e-postadressen er allerede bekreftet. Logg inn.";
 "auth.resendVerificationUserNotFound" = "Vi fant ingen konto som samsvarer med den e-postadressen eller det brukernavnet.";
-"onboarding.welcomeTitle" = "Velkommen til ZRP! 👋";
+"onboarding.welcomeTitle" = "Velkommen til DuskVorn! 👋";
 "onboarding.setupSubtitle" = "Sett opp profilen din for å komme i gang.";
 "onboarding.displayName" = "Visningsnavn";
 "onboarding.displayNamePlaceholder" = "Navnet ditt";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Ingen forslag tilgjengelig.";
 "onboarding.usersSelected" = "{n} bruker(e) valgt";
 "onboarding.doneTitle" = "Alt er klart!";
-"onboarding.doneSubtitle" = "Profilen din er klar. La oss utforske ZRP Social.";
+"onboarding.doneSubtitle" = "Profilen din er klar. La oss utforske DuskVorn Social.";
 "onboarding.goToHome" = "Gå til Hjem";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Følg";
@@ -871,15 +871,15 @@
 "appeals.statusUpheld" = "Opprettholdt";
 "appeals.statusOverturned" = "Omgjort";
 "adminReports.actionOther" = "Annet";
-"trust.headerTitle" = "ZRP Trust Passport";
+"trust.headerTitle" = "DuskVorn Trust Passport";
 "trust.headerSubtitle" = "Åpne tillitssignaler";
 "trust.outOf100" = "/ 100";
-"trust.scoreFootnote" = "Scoren beregnes automatisk ut fra tilgjengelige ZRP-tillitssignaler.";
+"trust.scoreFootnote" = "Scoren beregnes automatisk ut fra tilgjengelige DuskVorn-tillitssignaler.";
 "trust.statPosts" = "Innlegg";
 "trust.statFollowers" = "Følgere";
-"trust.statOnZrp" = "På ZRP";
+"trust.statOnZrp" = "På DuskVorn";
 "trust.accountHistoryTitle" = "Kontohistorikk";
-"trust.joinedIn" = "Ble med i ZRP i {date}.";
+"trust.joinedIn" = "Ble med i DuskVorn i {date}.";
 "trust.accountAgeLabel" = "Kontoens alder:";
 "trust.daysSuffix" = "{days} dager.";
 "trust.accountAgeFootnote" = "Kontoens alder beregnes automatisk ut fra datoen kontoen opprinnelig ble opprettet.";
@@ -888,8 +888,8 @@
 "trust.additionalSignalsHeading" = "Flere signaler";
 "trust.additionalSignalsNote" = "Disse påvirker ikke scoren over: de vises separat som ekstra kontekst.";
 "trust.whatItMeansTitle" = "Hva Trust Passport betyr";
-"trust.whatItMeansDesc" = "Trust Passport gir et åpent innblikk i positive kontosignaler som er tilgjengelige på ZRP. Det er ikke et system for identitetsverifisering og garanterer ikke en persons identitet, hensikter eller fremtidige atferd.";
-"trust.transparencyNotice" = "ZRP Trust Passport bygger på konto- og fellesskapssignaler som er tilgjengelige på ZRP. Scorene beregnes automatisk på nytt når den underliggende kontoinformasjonen eller aktiviteten endrer seg. Passet viser ikke e-postadresser, IP-adresser, private meldinger, modereringsrapporter eller annen privat kontoinformasjon.";
+"trust.whatItMeansDesc" = "Trust Passport gir et åpent innblikk i positive kontosignaler som er tilgjengelige på DuskVorn. Det er ikke et system for identitetsverifisering og garanterer ikke en persons identitet, hensikter eller fremtidige atferd.";
+"trust.transparencyNotice" = "DuskVorn Trust Passport bygger på konto- og fellesskapssignaler som er tilgjengelige på DuskVorn. Scorene beregnes automatisk på nytt når den underliggende kontoinformasjonen eller aktiviteten endrer seg. Passet viser ikke e-postadresser, IP-adresser, private meldinger, modereringsrapporter eller annen privat kontoinformasjon.";
 "trust.privateAccountTitle" = "Privat konto";
 "trust.privateAccountDesc" = "Noe av profilaktiviteten er bevisst privat. Trust Passport viser ikke privat kontoinformasjon.";
 "trust.unavailableTitle" = "Trust Passport er utilgjengelig";
@@ -914,7 +914,7 @@
 "audienceGrowth.newFollowersPerDayTitle" = "Nye følgere per dag";
 "opportunity.postOpportunity" = "Legg ut mulighet";
 "opportunity.createTitle" = "Legg ut en mulighet";
-"opportunity.createSubtitle" = "Legg ut en jobb, praksisplass, et stipend, en mentorordning eller et samarbeid for ZRP-fellesskapet.";
+"opportunity.createSubtitle" = "Legg ut en jobb, praksisplass, et stipend, en mentorordning eller et samarbeid for DuskVorn-fellesskapet.";
 "opportunity.editTitle" = "Rediger utlysning";
 "opportunity.editSubtitle" = "Oppdater detaljene i utlysningen din.";
 "opportunity.editListing" = "Rediger";
@@ -929,7 +929,7 @@
 "opportunity.compensationPlaceholder" = "f.eks. 500 000-700 000 kr/år, ulønnet: studiepoeng";
 "opportunity.externalUrlLabel" = "Ekstern søknadslenke (valgfritt)";
 "opportunity.externalUrlPlaceholder" = "https:// ...";
-"opportunity.externalUrlHint" = "Hvis dette er satt, sendes søkere til denne lenken i stedet for å søke på ZRP.";
+"opportunity.externalUrlHint" = "Hvis dette er satt, sendes søkere til denne lenken i stedet for å søke på DuskVorn.";
 "opportunity.publish" = "Publiser utlysning";
 "opportunity.publishing" = "Publiserer ...";
 "opportunity.saveChanges" = "Lagre endringer";
@@ -958,8 +958,8 @@
 "opportunity.errDescriptionRequired" = "Beskrivelse er påkrevd.";
 "profile.impact" = "Effekt: ${amount} gitt til veldedighet";
 "profile.charityNote" = "{pct} % av overskuddet går til veldedighet";
-"profile.milestoneYearsOnZRP" = "{n} år på ZRP";
-"profile.milestoneSixMonths" = "6 måneder på ZRP";
+"profile.milestoneYearsOnZRP" = "{n} år på DuskVorn";
+"profile.milestoneSixMonths" = "6 måneder på DuskVorn";
 "profile.milestoneNewMember" = "Nytt medlem";
 "profile.milestonePosts500" = "500+ innlegg";
 "profile.milestonePosts100" = "100+ innlegg";
@@ -969,7 +969,7 @@
 "charity.committedLabel" = "Forpliktet til veldedighet";
 "charity.committedNote" = "Beregnes automatisk fra fullførte tips og kjøp av premiuminnhold: 35 % av ZRPs plattformgebyr på hvert av dem.";
 "charity.disbursedLabel" = "Utbetalt så langt";
-"charity.disbursedNote" = "Faktiske utbetalinger ZRP har gjort til mottakere, registrert av teamet vårt fortløpende.";
+"charity.disbursedNote" = "Faktiske utbetalinger DuskVorn har gjort til mottakere, registrert av teamet vårt fortløpende.";
 "charity.ledgerHeading" = "Utbetalingsoversikt";
 "charity.noDisbursementsYet" = "Ingen utbetalinger er registrert ennå. Denne oversikten er ekte og oppdateres løpende: den første oppføringen dukker opp her så snart en utbetaling er gjort.";
 "charity.errLoad" = "Kan ikke laste veldedighetsdataene akkurat nå. Prøv igjen senere.";
@@ -1009,7 +1009,7 @@
 "chat.downloadImage" = "Last ned bilde";
 "shorts.upload.chooseVideo" = "Velg en video";
 "transparency.heroTitle" = "Åpenhet om moderering";
-"transparency.heroSubtitle" = "Reelle tall på hvordan ZRP modererer innhold: mottatte rapporter, tiltak som er iverksatt, og hvor lang tid det tar.";
+"transparency.heroSubtitle" = "Reelle tall på hvordan DuskVorn modererer innhold: mottatte rapporter, tiltak som er iverksatt, og hvor lang tid det tar.";
 "transparency.privacyNote" = "Denne siden viser kun aggregerte tall. Den inneholder aldri brukernavn, innholdet i meldinger eller innlegg, eller hvem som rapporterte hva: personvernet i modereringen er beskyttet slik det alltid har vært.";
 "transparency.errLoad" = "Kan ikke laste åpenhetsdataene akkurat nå. Prøv igjen senere.";
 "transparency.totalReportsLabel" = "Rapporter totalt (hele perioden)";
@@ -1044,25 +1044,25 @@
 "ambassadors.apply.errCodeRequired" = "Du må godta de etiske retningslinjene for ambassadører for å kunne søke.";
 "ambassadors.apply.errCountryRequired" = "Velg landet ditt.";
 "ambassadors.apply.errGeneric" = "Noe gikk galt. Prøv igjen.";
-"ambassadors.apply.errMotivationRequired" = "Fortell oss hvorfor du vil bli ZRP-ambassadør.";
+"ambassadors.apply.errMotivationRequired" = "Fortell oss hvorfor du vil bli DuskVorn-ambassadør.";
 "ambassadors.apply.fieldAudienceSize" = "Omtrentlig publikums- eller fellesskapsstørrelse (valgfritt)";
 "ambassadors.apply.fieldCityRegion" = "By eller region (valgfritt)";
 "ambassadors.apply.fieldCommunityDescription" = "Beskriv fellesskapet ditt (valgfritt)";
 "ambassadors.apply.fieldCommunityLinks" = "Fellesskaps- eller sosiale lenker (valgfritt)";
 "ambassadors.apply.fieldCountry" = "Land";
 "ambassadors.apply.fieldLanguages" = "Språk du snakker";
-"ambassadors.apply.fieldMotivation" = "Hvorfor vil du bli ZRP-ambassadør?";
+"ambassadors.apply.fieldMotivation" = "Hvorfor vil du bli DuskVorn-ambassadør?";
 "ambassadors.apply.selectCountry" = "Velg et land";
 "ambassadors.apply.submit" = "Send inn søknad";
 "ambassadors.apply.submitting" = "Sender inn ...";
 "ambassadors.apply.subtitle" = "Fortell oss om landet ditt og fellesskapet ditt. Alle søknader vurderes av teamet vårt.";
 "ambassadors.apply.successBody" = "Takk! Søknaden din venter på behandling. Vi gir deg beskjed så snart teamet vårt har tatt en avgjørelse: du er ennå ikke offisiell ambassadør.";
 "ambassadors.apply.successTitle" = "Søknaden er sendt inn";
-"ambassadors.apply.title" = "Bli ZRP-ambassadør";
+"ambassadors.apply.title" = "Bli DuskVorn-ambassadør";
 "ambassadors.dashboard.codeAcceptedOn" = "Etiske retningslinjer godtatt";
 "ambassadors.dashboard.codeAccepting" = "Godtar ...";
 "ambassadors.dashboard.codeReviewCta" = "Les og godta";
-"ambassadors.dashboard.codeUpdatedBody" = "Les gjennom og godta gjeldende versjon for å fortsette som ZRP-ambassadør.";
+"ambassadors.dashboard.codeUpdatedBody" = "Les gjennom og godta gjeldende versjon for å fortsette som DuskVorn-ambassadør.";
 "ambassadors.dashboard.codeUpdatedTitle" = "De etiske retningslinjene for ambassadører er oppdatert";
 "ambassadors.dashboard.copyLink" = "Kopier lenke";
 "ambassadors.dashboard.myCountry" = "Mitt land";
@@ -1070,7 +1070,7 @@
 "ambassadors.dashboard.myLevel" = "Mitt nivå";
 "ambassadors.dashboard.notAppliedBody" = "Søk i dag for å representere landet ditt og begynne å bygge fellesskapet ditt.";
 "ambassadors.dashboard.notAppliedCta" = "Søk nå";
-"ambassadors.dashboard.notAppliedTitle" = "Du er ikke ZRP-ambassadør ennå";
+"ambassadors.dashboard.notAppliedTitle" = "Du er ikke DuskVorn-ambassadør ennå";
 "ambassadors.dashboard.pendingBody" = "Teamet vårt vurderer søknaden din. Vi varsler deg så snart en avgjørelse er tatt.";
 "ambassadors.dashboard.pendingTitle" = "Søknaden venter på behandling";
 "ambassadors.dashboard.reapplyCta" = "Søk på nytt";
@@ -1080,7 +1080,7 @@
 "ambassadors.dashboard.suspendedTitle" = "Ambassadørstatusen er suspendert";
 "ambassadors.dashboard.title" = "Ambassadøroversikt";
 "ambassadors.hero.badge" = "En global bevegelse";
-"ambassadors.hero.ctaPrimary" = "Bli ZRP-ambassadør";
+"ambassadors.hero.ctaPrimary" = "Bli DuskVorn-ambassadør";
 "ambassadors.hero.statAmbassadors" = "Ambassadører";
 "ambassadors.hero.statCountries" = "Land representert";
 "ambassadors.hero.subtitle" = "ZRPs globale ambassadører leder fellesskapet i sitt eget land: ekte mennesker, ekte fellesskap, én voksende bevegelse.";
@@ -1090,20 +1090,20 @@
 "ambassadors.levels.ambassador" = "Ambassadør";
 "ambassadors.levels.ambassadorDesc" = "Godkjent til å representere landet ditt og bygge ZRPs tilstedeværelse der.";
 "ambassadors.levels.communityLeader" = "Fellesskapsleder";
-"ambassadors.levels.communityLeaderDesc" = "Har bygget og opprettholdt et ekte, aktivt fellesskap rundt ZRP.";
+"ambassadors.levels.communityLeaderDesc" = "Har bygget og opprettholdt et ekte, aktivt fellesskap rundt DuskVorn.";
 "ambassadors.levels.explorer" = "Utforsker";
-"ambassadors.levels.explorerDesc" = "Alle ambassadører starter her: med å oppdage ZRP og fellesskapet rundt.";
+"ambassadors.levels.explorerDesc" = "Alle ambassadører starter her: med å oppdage DuskVorn og fellesskapet rundt.";
 "ambassadors.levels.globalAmbassador" = "Global ambassadør";
 "ambassadors.levels.globalAmbassadorDesc" = "Anerkjent for varig innflytelse på tvers av ZRPs globale fellesskap.";
 "ambassadors.levels.sectionSubtitle" = "Du rykker opp gjennom reell aktivitet i fellesskapet, ikke bare ved å melde deg på.";
 "ambassadors.levels.sectionTitle" = "Din vei til global innflytelse";
 "ambassadors.map.allRegions" = "Alle regioner";
-"ambassadors.map.labelAmbassadors" = "ZRP-ambassadører";
-"ambassadors.map.noAmbassadorsYet" = "Bli den første ZRP-ambassadøren i {country}.";
+"ambassadors.map.labelAmbassadors" = "DuskVorn-ambassadører";
+"ambassadors.map.noAmbassadorsYet" = "Bli den første DuskVorn-ambassadøren i {country}.";
 "ambassadors.map.noResults" = "Ingen land samsvarer med søket ditt.";
 "ambassadors.map.searchPlaceholder" = "Søk etter et land ...";
 "ambassadors.map.sectionSubtitle" = "Hvert eneste land. Én voksende bevegelse.";
-"ambassadors.map.sectionTitle" = "ZRP-verdenen";
+"ambassadors.map.sectionTitle" = "DuskVorn-verdenen";
 "ambassadors.navLabel" = "Globale ambassadører";
 "ambassadors.region.africa" = "Afrika";
 "ambassadors.region.antarctica" = "Antarktis";
@@ -1142,16 +1142,16 @@
 "journalist.editor.untitledArticle" = "Artikkel uten tittel";
 "journalist.editor.uploadImage" = "Last opp bilde";
 "journalist.editor.uploading" = "Laster opp …";
-"journalistDash.becomeSubtitle" = "Søk om redaksjonell tilgang til å publisere artikler på ZRP News.";
-"journalistDash.becomeTitle" = "Bli ZRP-journalist";
+"journalistDash.becomeSubtitle" = "Søk om redaksjonell tilgang til å publisere artikler på DuskVorn News.";
+"journalistDash.becomeTitle" = "Bli DuskVorn-journalist";
 "journalistDash.createArticle" = "Lag nyhetsartikkel";
 "journalistDash.errFailedSubmit" = "Kunne ikke sende inn søknaden";
-"journalistDash.errPitchRequired" = "Fortell oss hvorfor du vil bli ZRP-journalist.";
+"journalistDash.errPitchRequired" = "Fortell oss hvorfor du vil bli DuskVorn-journalist.";
 "journalistDash.noArticlesYet" = "Du har ikke skrevet noen artikler ennå.";
 "journalistDash.outletLabel" = "Redaksjon / tilknytning (valgfritt)";
-"journalistDash.pendingDesc" = "Søknaden din om å bli ZRP-journalist er til vurdering. Du får journalistmerket og kan sende artikler til gjennomgang så snart en administrator godkjenner den.";
+"journalistDash.pendingDesc" = "Søknaden din om å bli DuskVorn-journalist er til vurdering. Du får journalistmerket og kan sende artikler til gjennomgang så snart en administrator godkjenner den.";
 "journalistDash.pendingTitle" = "Søknaden venter på behandling";
-"journalistDash.pitchLabel" = "Hvorfor vil du skrive for ZRP News?";
+"journalistDash.pitchLabel" = "Hvorfor vil du skrive for DuskVorn News?";
 "journalistDash.pitchPlaceholder" = "Fortell oss om bakgrunnen din og hva du vil dekke.";
 "journalistDash.portfolioLabel" = "Lenke til portefølje / arbeidsprøver (valgfritt)";
 "journalistDash.recentArticles" = "Nylige artikler";
@@ -1325,9 +1325,9 @@
 "lists.errorRemoveMember" = "Kunne ikke fjerne medlemmet.";
 "auth.showPassword" = "Vis passord";
 "auth.hidePassword" = "Skjul passord";
-"verifiedBadge.newsAutomated" = "Offisiell redaksjonell strøm fra ZRP (automatisert)";
+"verifiedBadge.newsAutomated" = "Offisiell redaksjonell strøm fra DuskVorn (automatisert)";
 "profile.errLoadPosts" = "Kunne ikke laste dette. Prøv igjen.";
-"ambassadors.apply.alreadyAmbassador" = "Du er allerede ZRP-ambassadør. Statusen, nivået og invitasjonslenken din finner du på dashbordet ditt.";
+"ambassadors.apply.alreadyAmbassador" = "Du er allerede DuskVorn-ambassadør. Statusen, nivået og invitasjonslenken din finner du på dashbordet ditt.";
 "communities.detail.leaveConfirmTitle" = "Forlate dette fellesskapet?";
 "communities.detail.leaveConfirmBody" = "Du forlater {name}. Du kan bli med igjen når som helst.";
 "communities.detail.ownerCannotLeave" = "Du eier dette fellesskapet og kan derfor ikke forlate det. Slett det for å stenge det for alle.";
@@ -1447,7 +1447,7 @@
 "ios.badge.verified" = "Verifisert konto";
 "ios.badge.organization" = "Verifisert organisasjon";
 "ios.badge.government" = "Offentlig tjenesteperson";
-"ios.badge.team" = "ZRP-teamet";
+"ios.badge.team" = "DuskVorn-teamet";
 "ios.badge.journalist" = "Verifisert journalist";
 "ios.a11y.playVideo" = "Spill av video";
 "ios.media.close" = "Lukk";
@@ -1512,9 +1512,9 @@
 "ios.a11y.unlikeTrack" = "Fjern likerklikk på sporet";
 "ios.music.explicit" = "Eksplisitt";
 "ios.music.playlistsEmpty" = "Ingen spillelister ennå";
-"ios.music.playlistsEmptyBody" = "Spillelister du lager på ZRP, dukker opp her.";
+"ios.music.playlistsEmptyBody" = "Spillelister du lager på DuskVorn, dukker opp her.";
 "ios.language.systemDefault" = "Systemspråk";
-"ios.language.systemDefaultNote" = "Følger språket som er valgt i iOS-innstillingene. Velg et språk nedenfor for å bruke det kun i ZRP.";
+"ios.language.systemDefaultNote" = "Følger språket som er valgt i iOS-innstillingene. Velg et språk nedenfor for å bruke det kun i DuskVorn.";
 "ios.auth.usernameAvailable" = "Brukernavnet er ledig";
 "ios.auth.usernameTaken" = "Det brukernavnet er opptatt";
 "ios.auth.usernameInvalid" = "3-20 tegn, kun bokstaver, tall og understreker";
@@ -1583,7 +1583,7 @@
 "ios.group.suggested" = "Foreslått";
 "ios.group.removePhoto" = "Fjern gruppebilde";
 "ios.action.done" = "Ferdig";
-"ios.chat.micDenied" = "ZRP trenger tilgang til mikrofonen for å spille inn en talemelding. Du kan slå det på i Innstillinger.";
+"ios.chat.micDenied" = "DuskVorn trenger tilgang til mikrofonen for å spille inn en talemelding. Du kan slå det på i Innstillinger.";
 "ios.post.applyNow" = "Søk nå";
 "ios.chat.cameraUnavailable" = "Kameraet er ikke tilgjengelig på denne enheten.";
 "ios.chat.addAttachment" = "Legg til vedlegg";
@@ -1606,12 +1606,12 @@
 "ios.play.challengeUnsupported" = "Denne speltypen støttes ikke ennå i denne appversjonen.";
 "ios.notifications.pushSettingsTitle" = "Push-varsler";
 "ios.notifications.statusEnabledTitle" = "Varsler er på";
-"ios.notifications.statusEnabledDesc" = "Du blir varslet om meldinger, likerklikk, kommentarer, følgere og innkommende anrop, selv når ZRP ikke er åpen.";
+"ios.notifications.statusEnabledDesc" = "Du blir varslet om meldinger, likerklikk, kommentarer, følgere og innkommende anrop, selv når DuskVorn ikke er åpen.";
 "ios.notifications.statusNotDeterminedTitle" = "Slå på varsler";
-"ios.notifications.statusNotDeterminedDesc" = "Få varsler om meldinger, likerklikk, kommentarer, følgere og innkommende anrop, selv når ZRP ikke er åpen.";
+"ios.notifications.statusNotDeterminedDesc" = "Få varsler om meldinger, likerklikk, kommentarer, følgere og innkommende anrop, selv når DuskVorn ikke er åpen.";
 "ios.notifications.enableButton" = "Slå på varsler";
 "ios.notifications.statusDeniedTitle" = "Varsler er av";
-"ios.notifications.statusDeniedDesc" = "Slå på varsler i iOS-innstillinger for å få meldinger, likerklikk, kommentarer, følgere og anrop når ZRP ikke er åpen.";
+"ios.notifications.statusDeniedDesc" = "Slå på varsler i iOS-innstillinger for å få meldinger, likerklikk, kommentarer, følgere og anrop når DuskVorn ikke er åpen.";
 "ios.notifications.openSettingsButton" = "Åpne innstillinger";
 "ios.live.cancelScheduled" = "Avlys rommet";
 "ios.live.cancelScheduledConfirm" = "Vil du avlyse dette planlagte rommet?";
@@ -1649,7 +1649,7 @@
 "ios.live.err.roomNotLive" = "Dette rommet er ikke direkte akkurat nå.";
 "ios.live.gift.banner" = "{name} sendte {gift}";
 "ios.live.gift.coins" = "{n} mynter";
-"ios.live.gift.coinsUnavailable" = "Det er for øyeblikket ikke mulig å legge til mynter i ZRP-appen.";
+"ios.live.gift.coinsUnavailable" = "Det er for øyeblikket ikke mulig å legge til mynter i DuskVorn-appen.";
 "ios.live.gift.confirmTitle" = "Sende {qty} × {gift} til {name}?";
 "ios.live.gift.empty" = "Ingen gaver er tilgjengelige akkurat nå.";
 "ios.live.gift.quantity" = "Antall";
@@ -1690,4 +1690,4 @@
 "ios.a11y.dismiss" = "Lukk";
 "ios.auth.dateOfBirth" = "Fødselsdato";
 "ios.auth.ageTermsAgree" = "Jeg er minst 16 år og godtar bruksvilkårene";
-"ios.auth.ageTooYoung" = "Du må være minst 16 år for å opprette en ZRP-konto.";
+"ios.auth.ageTooYoung" = "Du må være minst 16 år for å opprette en DuskVorn-konto.";
