@@ -58,9 +58,9 @@ import com.duskvorn.social.mobile.data.TeamRepository
 import com.duskvorn.social.mobile.network.TeamMember
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpBlue
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornBlue
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 
 private val TeamOwnerColor = Color(0xFFF59E0B)
@@ -126,8 +126,8 @@ fun TeamScreen(onBack: () -> Unit, onOpenProfile: (String) -> Unit) {
 @Composable
 private fun ToastBanner(toast: TeamToast, onDismiss: () -> Unit) {
     val (title, description) = teamToastText(toast)
-    val bg = if (toast.type == ToastType.SUCCESS) ZrpGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.errorContainer
-    val fg = if (toast.type == ToastType.SUCCESS) ZrpGreen else MaterialTheme.colorScheme.onErrorContainer
+    val bg = if (toast.type == ToastType.SUCCESS) DuskVornGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.errorContainer
+    val fg = if (toast.type == ToastType.SUCCESS) DuskVornGreen else MaterialTheme.colorScheme.onErrorContainer
 
     Row(
         modifier = Modifier
@@ -329,8 +329,8 @@ private fun MemberRow(
 @Composable
 private fun roleIcon(role: String): Pair<ImageVector, Color> = when (role) {
     "OWNER" -> Icons.Filled.Star to TeamOwnerColor
-    "ADMIN" -> Icons.Filled.Shield to ZrpRed
-    "EDITOR" -> Icons.Filled.Edit to ZrpBlue
+    "ADMIN" -> Icons.Filled.Shield to DuskVornRed
+    "EDITOR" -> Icons.Filled.Edit to DuskVornBlue
     else -> Icons.Filled.Visibility to MaterialTheme.colorScheme.onSurfaceVariant
 }
 
@@ -383,7 +383,7 @@ private fun PlanInfoCard(state: TeamUiState) {
             }
             Text(
                 text = stringResource(R.string.team_team_enabled),
-                color = ZrpGreen,
+                color = DuskVornGreen,
                 style = MaterialTheme.typography.labelMedium,
             )
         }
