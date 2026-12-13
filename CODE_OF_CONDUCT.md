@@ -1,6 +1,6 @@
 # Code of Conduct
 
-ZRP is built around the idea that a social platform can be safer and more
+DuskVorn is built around the idea that a social platform can be safer and more
 human. That standard applies to the people building it, not only to the
 product.
 
@@ -14,7 +14,7 @@ It covers project spaces: issues, pull requests, code review, commit
 messages, code comments, and any other communication about this project.
 It also applies when someone is representing the project elsewhere.
 
-Conduct inside the ZRP product itself is governed by the ZRP Terms of
+Conduct inside the DuskVorn product itself is governed by the DuskVorn Terms of
 Service and Community Guidelines, not by this document.
 
 ## Expected behaviour
@@ -46,10 +46,10 @@ Service and Community Guidelines, not by this document.
 
 ## Reporting
 
-Report a concern to the repository owner, or through the ZRP contact
-page at https://zrp.one.
+Report a concern to the repository owner, or through the DuskVorn contact
+page at https://www.duskvorn.com.
 
-Reports about a **security vulnerability** go to **security@zrp.one** as
+Reports about a **security vulnerability** go to **security@duskvorn.com** as
 described in [SECURITY.md](SECURITY.md), not to a public issue.
 
 Reports are handled discreetly. Do not raise a conduct complaint about a
@@ -68,7 +68,7 @@ project.
 
 ## Attribution
 
-This Code of Conduct is written for the ZRP project. It is informed by
+This Code of Conduct is written for the DuskVorn project. It is informed by
 common practice in the wider software community, including the
 [Contributor Covenant](https://www.contributor-covenant.org), but it is
 not a copy of it and imposes no obligations beyond those stated above.
