@@ -666,7 +666,7 @@ Redis-backed rate limiting · SSRF guard · Sentry
 
 LiveKit (`livekit-server-sdk`, `livekit-client`, plus LiveKit's native
 Android and iOS SDKs): the SFU media transport and recording (Egress)
-backend behind DuskVorn Live (see [DuskVorn Live](#zrp-live)).
+backend behind DuskVorn Live (see [DuskVorn Live](#duskvorn-live)).
 
 ### Media
 
@@ -896,7 +896,7 @@ only when its credentials are present.
 ## Project structure
 
 ```text
-zrp-social-platform/
+duskvorn-core/
 ├── src/
 │   ├── app/               Next.js App Router
 │   │   ├── api/           Shared REST API consumed by every client
@@ -950,7 +950,7 @@ The DuskVorn Launch Program (`programs/zrp-launchpad/`) has its own pipeline,
 local validator on every PR and push to `main`, then an automatic devnet
 deploy and a real on-chain smoke test (create → buy → sell → graduation).
 Mainnet deploy is a separate, manual-only job - see
-[ZRP Launchpad](#zrp-launchpad).
+[DuskVorn Launchpad](#duskvorn-launchpad).
 
 ---
 
@@ -972,10 +972,10 @@ Manager, and EncryptedSharedPreferences for session storage.
 It ships full Live Audio and Live Video client screens (rooms, roles,
 moderation, and the gifts/chat/reactions/reminders/replay engagement
 layer) against the backend contract described in
-[DuskVorn Live](#zrp-live). It also has a non-custodial Solana **foundation**
+[DuskVorn Live](#duskvorn-live). It also has a non-custodial Solana **foundation**
 (`.../solana/`, `.../launchpad/`: Base58, Ed25519/PDA derivation, the ZRP
 Launch Program's own PDA derivation, curve math, a transaction compiler
-and a wallet connector) with its own unit tests, but **no ZRP Launchpad
+and a wallet connector) with its own unit tests, but **no DuskVorn Launchpad
 screens built on top of it yet** - see
 [Platform capability matrix](#platform-capability-matrix).
 
@@ -1104,7 +1104,7 @@ Direction, not a delivery commitment. Dates are not promised.
 
 **Legacy web release v1.0.0**, originally published under the ZRP name on **2026-09-13**.
 
-- Git tag: [`v1.0.0`](https://github.com/LeonidasSpart/zrp-social-platform/releases/tag/v1.0.0)
+- Git tag: [`v1.0.0`](https://github.com/DuskVorn/duskvorn-core/releases/tag/v1.0.0)
 - GitHub Release: see the tag above for the published release notes
 - `package.json`'s `"version"` field matches: `1.0.0`
 - Full contents: [CHANGELOG.md](CHANGELOG.md#100-2026-09-13)
@@ -1182,7 +1182,7 @@ Full terms: [LICENSE](LICENSE).
 - [CONTRIBUTING.md](CONTRIBUTING.md): development workflow
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): participation standards
 - [CHANGELOG.md](CHANGELOG.md): notable changes over time
-- [`docs/zrp-news-network.md`](docs/zrp-news-network.md): ZRP News
+- [`docs/zrp-news-network.md`](docs/zrp-news-network.md): DuskVorn News
   Network architecture and operations
 - [`docs/database-migration-deployment.md`](docs/database-migration-deployment.md):
   database migration/deployment procedure
@@ -1192,7 +1192,7 @@ Full terms: [LICENSE](LICENSE).
   DuskVorn Live Audio architecture and platform status
 - [`docs/live-video-architecture.md`](docs/live-video-architecture.md):
   DuskVorn Live Video architecture and platform status
-- [`docs/discover-backend.md`](docs/discover-backend.md): ZRP Discover
+- [`docs/discover-backend.md`](docs/discover-backend.md): DuskVorn Discover
   ranking backend
 - [`docs/advanced-search-architecture.md`](docs/advanced-search-architecture.md):
   Advanced Search categories and per-platform status
