@@ -21,7 +21,7 @@ final class PresenceStore: ObservableObject {
     /// hidden rather than grey for someone never asked about.
     @Published private(set) var online: [String: Bool] = [:]
 
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var token: UUID?
     private var connectToken: UUID?
 
@@ -30,9 +30,9 @@ final class PresenceStore: ObservableObject {
     /// every previous answer is stale.
     private var watched: Set<String> = []
 
-    init(socket: ZrpSocket? = nil) {
+    init(socket: DuskVornSocket? = nil) {
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated.
+        // actor, and `DuskVornSocket.shared` is main-actor isolated.
         self.socket = socket ?? .shared
     }
 
