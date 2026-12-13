@@ -37,7 +37,7 @@ export default function CareersPage() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
-                href="mailto:careers@zrp.one"
+                href="mailto:careers@duskvorn.com"
                 className="px-6 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 {t("careers.getInTouch")}
@@ -90,7 +90,7 @@ export default function CareersPage() {
                 {t("careers.noOpenRolesDesc")}
               </p>
               <a
-                href="mailto:careers@zrp.one"
+                href="mailto:careers@duskvorn.com"
                 className="inline-block mt-6 px-6 py-3 bg-zrp-red text-white font-semibold rounded-full shadow-lg hover:bg-zrp-darkRed transition font-inter"
               >
                 {t("careers.reachOut")}
@@ -127,10 +127,10 @@ export default function CareersPage() {
               {t("careers.closingDesc")}
             </p>
             <a
-              href="mailto:careers@zrp.one"
+              href="mailto:careers@duskvorn.com"
               className="inline-block mt-6 px-6 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
             >
-              careers@zrp.one
+              careers@duskvorn.com
             </a>
           </div>
         </section>
