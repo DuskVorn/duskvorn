@@ -29,7 +29,7 @@ import com.duskvorn.social.mobile.network.LiveAudioRoom
 import com.duskvorn.social.mobile.network.LiveAudioSpeakerRequestPayload
 import com.duskvorn.social.mobile.network.LiveVideoCameraChangedPayload
 import com.duskvorn.social.mobile.network.LiveVideoParticipant
-import com.duskvorn.social.mobile.network.ZrpSocket
+import com.duskvorn.social.mobile.network.DuskVornSocket
 import com.duskvorn.social.mobile.ui.live.LiveInteractionsController
 import com.duskvorn.social.mobile.ui.liveaudio.addPendingSpeakerRequest
 import com.duskvorn.social.mobile.ui.liveaudio.canPublishLiveAudio
@@ -257,7 +257,7 @@ class LiveVideoRoomViewModel(
 
     private fun connectSocket(ownUserId: String?) {
         if (socket != null) return
-        val liveSocket = ZrpSocket.connect(ApiClient.getTokenStore())
+        val liveSocket = DuskVornSocket.connect(ApiClient.getTokenStore())
         socket = liveSocket
 
         liveSocket.on("live-video:participant-joined", Emitter.Listener { loadDetail() })
