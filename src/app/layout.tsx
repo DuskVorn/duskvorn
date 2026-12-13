@@ -136,7 +136,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon.png",
+        url: "/icon-192.png",
         type: "image/png",
       },
       {
@@ -335,19 +335,19 @@ export default async function RootLayout({
           rel="icon"
           type="image/png"
           sizes="32x32"
-          href="/favicon.png"
+          href="/icon-192.png"
         />
 
         <link
           rel="icon"
           type="image/png"
           sizes="16x16"
-          href="/favicon.png"
+          href="/icon-192.png"
         />
 
         <link
           rel="shortcut icon"
-          href="/favicon.png"
+          href="/icon-192.png"
         />
       </head>
 
