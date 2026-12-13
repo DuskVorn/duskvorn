@@ -9,9 +9,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.duskvorn.social.mobile.data.MarketplaceRepository
-import com.duskvorn.social.mobile.data.ZrpErrors
+import com.duskvorn.social.mobile.data.DuskVornErrors
 import com.duskvorn.social.mobile.network.ListingDetail
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 data class ListingDetailUiState(
@@ -172,4 +172,4 @@ internal fun isListingNotFound(failure: Throwable): Boolean = (failure as? HttpE
 
 /** The message shown for a non-404 load failure - the server's own error text when there is one, else a generic network message. */
 internal fun listingLoadErrorMessage(failure: Throwable): String =
-    (failure as? HttpException)?.zrpErrorMessage() ?: ZrpErrors.NETWORK
+    (failure as? HttpException)?.duskvornErrorMessage() ?: DuskVornErrors.NETWORK
