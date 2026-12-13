@@ -3,7 +3,7 @@ package com.duskvorn.social.mobile.ui.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.duskvorn.social.mobile.R
-import com.duskvorn.social.mobile.network.zrpErrorBody
+import com.duskvorn.social.mobile.network.duskvornErrorBody
 import retrofit2.HttpException
 
 /**
@@ -41,10 +41,10 @@ data class RepostFailureInfo(val kind: RepostFailure, val limit: Int? = null)
 
 fun Throwable.toRepostFailure(): RepostFailureInfo {
     val http = this as? HttpException ?: return RepostFailureInfo(RepostFailure.GENERIC)
-    // Single parse of the error body - see zrpErrorBody()'s own KDoc on
-    // why this must not call zrpErrorMessage()/zrpErrorLimit()
+    // Single parse of the error body - see duskvornErrorBody()'s own KDoc on
+    // why this must not call duskvornErrorMessage()/duskvornErrorLimit()
     // separately (each would re-read the same already-consumed stream).
-    val body = try { http.zrpErrorBody() } catch (_: Exception) { null }
+    val body = try { http.duskvornErrorBody() } catch (_: Exception) { null }
     return when (http.code()) {
         429 -> RepostFailureInfo(RepostFailure.RATE_LIMITED, limit = body?.limit)
         403 -> {
