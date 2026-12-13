@@ -12,7 +12,20 @@
           "package_name": "com.duskvorn.social"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "849881391682-015v0j0u0h8o34kc3nce4de0mo0u6dae.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.duskvorn.social",
+            "certificate_hash": "e2a7949b2228dffc3ff15481520df3a8c3dbad6b"
+          }
+        },
+        {
+          "client_id": "849881391682-uav26k7ei4k883b92sl25hjhmrll1grd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBJkk6ii_RsOlHAe_p22Rbu5GGiHTHqCFA"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "849881391682-uav26k7ei4k883b92sl25hjhmrll1grd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
