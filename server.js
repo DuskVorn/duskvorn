@@ -232,7 +232,7 @@ app.prepare().then(async () => {
   // through that helper carries a server-verified recipient and a small
   // "go re-fetch your state" payload, the same pattern already used for
   // "receive-message".
-  globalThis.__zrpIO = io;
+  globalThis.__duskvornIO = io;
 
   // ─── Socket.IO cross-instance adapter ──────────────────────────────
   // Without this, io.to()/socket.to()/io.emit() only ever reach sockets
