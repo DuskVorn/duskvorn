@@ -3,8 +3,8 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ZRP Social',
-    short_name: 'ZRP',
+    name: 'DuskVorn',
+    short_name: 'DuskVorn',
     description: 'Freedom of speech. Swiss European platform. 35% of profits to charity.',
     start_url: '/',
     display: 'standalone',
