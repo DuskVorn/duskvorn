@@ -29,7 +29,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        // Same applicationId the existing Capacitor app ships under -
+        // DuskVorn uses its own separately registered Android application ID -
         // this native app is the eventual replacement for that Play
         // Store listing (see the migration plan), not a second app.
         // The debug suffix below is what actually differs day-to-day.
@@ -40,7 +40,7 @@ android {
         // Google Sign-In (Credential Manager) - this must be a Web-type
         // OAuth client ID from the SAME Google Cloud project as this
         // app's own registered Android OAuth clients (package
-        // "one.zrp.social" + each signing certificate's SHA-1, see
+        // "com.duskvorn.social" + each signing certificate's SHA-1, see
         // google-services.json's own committed oauth_client entries and
         // GoogleAuth.kt's own KDoc). This is NOT the website's own
         // GOOGLE_CLIENT_ID (src/lib/auth.ts's GoogleProvider) - that
@@ -585,11 +585,11 @@ android {
             // APK's applicationId to exactly match a package_name
             // registered in google-services.json, and this Firebase
             // project has exactly one Android app registered, for
-            // "one.zrp.social" - the same id defaultConfig already
-            // declares. A suffixed debug build would fail
+            // "com.duskvorn.social" - the same id defaultConfig declares
+            // and the sole Android client in this DuskVorn Firebase
+            // configuration. A suffixed debug build would fail
             // processDebugGoogleServices with "No matching client
-            // found". Side-by-side installs during development now mean
-            // uninstalling the Capacitor build first.
+            // found". The legacy app has a different package identity.
             versionNameSuffix "-debug"
         }
         release {
