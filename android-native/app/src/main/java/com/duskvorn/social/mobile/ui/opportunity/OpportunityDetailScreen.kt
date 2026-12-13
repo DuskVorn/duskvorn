@@ -61,7 +61,7 @@ import com.duskvorn.social.mobile.data.OpportunityRepository
 import com.duskvorn.social.mobile.ui.components.ReportDialog
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * A single opportunity listing - ported from OpportunityListingPage.tsx:
@@ -140,12 +140,12 @@ fun OpportunityDetailScreen(
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(opportunityTypeIcon(listing.type), contentDescription = null, tint = ZrpRed, modifier = Modifier.size(16.dp))
+                                Icon(opportunityTypeIcon(listing.type), contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(16.dp))
                                 Text(
                                     text = opportunityTypeLabel(listing.type),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = ZrpRed,
+                                    color = DuskVornRed,
                                     modifier = Modifier.padding(start = 4.dp),
                                 )
                             }
@@ -168,7 +168,7 @@ fun OpportunityDetailScreen(
                                 Icon(
                                     if (state.saved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                                     contentDescription = stringResource(R.string.opportunity_save),
-                                    tint = if (state.saved) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    tint = if (state.saved) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             if (!state.reportSent) {
