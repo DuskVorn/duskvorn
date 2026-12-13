@@ -51,6 +51,12 @@ DEV_LANGUAGE = "en"
 PAIR_RE = re.compile(r'^\s*"([^"]+)":\s*"((?:[^"\\]|\\.)*)"', re.M)
 
 
+def normalize_brand(value: str) -> str:
+    """Keep legacy catalogue copy from surfacing the retired public brand."""
+    value = re.sub(r"(?i)https?://(?:www\\.)?zrp\\.one", "https://www.duskvorn.com", value)
+    return re.sub(r"(?i)\\bZRP\\b", "DuskVorn", value)
+
+
 def parse_translations() -> tuple[list[str], dict[str, dict[str, str]]]:
     """Return (ordered language codes, {lang: {key: value}})."""
     with open(TRANSLATIONS_TS, encoding="utf-8") as handle:
@@ -81,7 +87,7 @@ def parse_translations() -> tuple[list[str], dict[str, dict[str, str]]]:
             # only correct way to resolve \n, \", \\ and \uXXXX - doing
             # it with str.replace() gets nested escapes wrong.
             try:
-                entries[key] = json.loads(f'"{raw_value}"')
+                entries[key] = normalize_brand(json.loads(f'"{raw_value}"'))
             except json.JSONDecodeError as exc:
                 sys.exit(f"error: could not decode {code}.{key}: {exc}")
         languages.append(code)
@@ -140,7 +146,7 @@ def load_extra_strings() -> tuple[dict[str, str], dict[str, dict[str, str]]]:
     """
     with open(EXTRA_FILE, encoding="utf-8") as handle:
         doc = json.load(handle)
-    return doc["strings"], doc.get("translations", {})
+    return (\n        {key: normalize_brand(value) for key, value in doc["strings"].items()},\n        {lang: {key: normalize_brand(value) for key, value in values.items()} for lang, values in doc.get("translations", {}).items()},\n    )
 
 
 PLACEHOLDER_RE = re.compile(r"\{[a-zA-Z]+\}")
