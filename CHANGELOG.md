@@ -82,7 +82,7 @@ the full picture and the exact capability boundary per platform.
 
 Real-time audio and video rooms plus a shared gifts/chat/reactions/
 reminders/replay engagement layer, implemented end-to-end on Web,
-Android and iOS. See [README.md](README.md#zrp-live) for the full
+Android and iOS. See [README.md](README.md#duskvorn-live) for the full
 feature list and current platform status.
 
 - **Live Audio backend**: rooms, Host/Moderator/Speaker/Listener roles,
@@ -352,8 +352,7 @@ merged GitHub history at the time of this release.
   report (harassment, impersonation, fake account) with no post/comment
   attached, using a new `reportedUserId` target on `Report` distinct from
   the action-only `targetUserId` (#318). See
-  [docs/zrp-front-agent-mission-audit.md](docs/zrp-front-agent-mission-audit.md)
-  for the full audit behind this change.
+  The earlier pre-rebrand audit report was retired during the DuskVorn cleanup.
 - **Localization expanded from 11 to 15 languages**: Portuguese,
   Japanese, Korean and Hindi added with full key parity across Web,
   Android and iOS, plus a permanent CI completeness gate on both Web
