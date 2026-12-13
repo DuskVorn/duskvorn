@@ -69,7 +69,7 @@ final class ApiClient: @unchecked Sendable {
             // A decode failure on a 2xx means the contract moved. Log the
             // route and the Swift type, never the payload - responses
             // carry other users' content.
-            ZrpLog.error("Decode failed for \(endpoint.path) as \(Response.self)")
+            DuskVornLog.error("Decode failed for \(endpoint.path) as \(Response.self)")
             throw ApiError.decoding(underlying: String(describing: error))
         }
     }
@@ -91,7 +91,7 @@ final class ApiClient: @unchecked Sendable {
         do {
             return try decoder.decode(Response.self, from: data)
         } catch {
-            ZrpLog.error("Decode failed for \(endpoint.path) as \(Response.self)")
+            DuskVornLog.error("Decode failed for \(endpoint.path) as \(Response.self)")
             throw ApiError.decoding(underlying: String(describing: error))
         }
     }
@@ -124,7 +124,7 @@ final class ApiClient: @unchecked Sendable {
         do {
             (data, response) = try await session.data(for: request)
         } catch let error as URLError {
-            ZrpLog.request(method: endpoint.method.rawValue, path: endpoint.path, status: nil)
+            DuskVornLog.request(method: endpoint.method.rawValue, path: endpoint.path, status: nil)
             switch error.code {
             case .cancelled:
                 throw ApiError.cancelled
@@ -142,7 +142,7 @@ final class ApiClient: @unchecked Sendable {
             throw ApiError.transport(underlying: "Non-HTTP response")
         }
 
-        ZrpLog.request(
+        DuskVornLog.request(
             method: endpoint.method.rawValue,
             path: endpoint.path,
             status: http.statusCode
