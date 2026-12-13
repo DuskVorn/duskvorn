@@ -9,8 +9,7 @@ Node HTTP server that layers Socket.IO on top for realtime features (DMs, typing
 indicators, presence, WebRTC call signaling, and LiveKit-backed DuskVorn Live audio/video
 rooms). It has tiered paid plans (free/pro/business/enterprise), creator monetisation
 (tips, pay-per-view posts, DuskVorn Live gifts) settled in USDC over Solana, a Solana/Anchor
-program of its own (`programs/zrp-launchpad/`, the "DuskVorn Launch Program" - see "ZRP
-Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
+program of its own (`programs/zrp-launchpad/`, the "DuskVorn Launch Program" - see "DuskVorn Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
 backoffice for moderation and payment approval.
 
 ## Commands
