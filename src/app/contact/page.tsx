@@ -38,7 +38,7 @@ export default function ContactPage() {
         <div className="flex justify-center mb-6">
           <Image
             src="/logo.png"
-            alt="ZRP"
+            alt="DuskVorn"
             width={80}
             height={80}
             className="w-20 h-20 object-contain"
@@ -62,10 +62,10 @@ export default function ContactPage() {
             {t("contact.generalSupportDesc")}
           </p>
           <a
-            href="mailto:support@zrp.one"
+            href="mailto:legal@duskvorn.com"
             className="text-zrp-red hover:underline font-medium"
           >
-            support@zrp.one
+            legal@duskvorn.com
           </a>
         </div>
 
