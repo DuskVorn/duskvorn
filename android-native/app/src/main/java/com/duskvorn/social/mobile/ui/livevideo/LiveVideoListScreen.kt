@@ -50,7 +50,7 @@ import com.duskvorn.social.mobile.data.LiveVideoRepository
 import com.duskvorn.social.mobile.network.LiveVideoRoomSummary
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.live.LiveCreateRoomDialog
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
@@ -58,7 +58,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Live Video discovery / "Go Live" - ported from
+ * DuskVorn Live Video discovery / "Go Live" - ported from
  * src/app/live-video/page.tsx. Real ranked list from GET
  * /live-video/rooms; creating a room is paid-gated server-side and the
  * server's own rejection surfaces in the dialog.
@@ -130,13 +130,13 @@ fun LiveVideoListScreen(
             state.isLoading -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-            state.error != null && state.rooms.isEmpty() -> ZrpEmptyState(
+            state.error != null && state.rooms.isEmpty() -> DuskVornEmptyState(
                 icon = Icons.Filled.Videocam,
                 title = stringResource(R.string.live_audio_error_loading_rooms),
                 body = localizedError(state.error),
                 primaryAction = EmptyStateAction(label = stringResource(R.string.action_retry), onClick = viewModel::refresh),
             )
-            state.rooms.isEmpty() -> ZrpEmptyState(
+            state.rooms.isEmpty() -> DuskVornEmptyState(
                 icon = Icons.Filled.Videocam,
                 title = stringResource(R.string.live_audio_no_rooms_title),
                 body = stringResource(R.string.live_video_no_rooms_desc),
