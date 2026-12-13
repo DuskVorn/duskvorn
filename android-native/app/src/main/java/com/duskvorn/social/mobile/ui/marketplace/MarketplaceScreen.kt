@@ -51,11 +51,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MarketplaceRepository
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Market Plus browse - MarketplaceHomePage/CategoryPage/SearchPage
+ * DuskVorn Market Plus browse - MarketplaceHomePage/CategoryPage/SearchPage
  * folded into one screen: search bar, category chips (tap to filter
  * in place), a sort menu, and an infinite-scroll grid of the same real
  * GET /listings results those three web pages all render with
@@ -179,7 +179,7 @@ fun MarketplaceScreen(
             // marketplace with no way to tell the two apart or retry.
             state.error != null && state.listings.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.CloudOff,
                         title = localizedError(state.error) ?: stringResource(R.string.marketplace_no_listings_found),
                         primaryAction = EmptyStateAction(
@@ -192,7 +192,7 @@ fun MarketplaceScreen(
             }
             state.listings.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.ListAlt,
                         title = stringResource(
                             if (state.selectedCategory != null || state.searchQuery.isNotBlank()) {
