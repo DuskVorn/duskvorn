@@ -9,7 +9,7 @@ Node HTTP server that layers Socket.IO on top for realtime features (DMs, typing
 indicators, presence, WebRTC call signaling, and LiveKit-backed DuskVorn Live audio/video
 rooms). It has tiered paid plans (free/pro/business/enterprise), creator monetisation
 (tips, pay-per-view posts, DuskVorn Live gifts) settled in USDC over Solana, a Solana/Anchor
-program of its own (`programs/zrp-launchpad/`, the "ZRP Launch Program" - see "ZRP
+program of its own (`programs/zrp-launchpad/`, the "DuskVorn Launch Program" - see "ZRP
 Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
 backoffice for moderation and payment approval.
 
@@ -278,7 +278,7 @@ configured (`LIVEKIT_EGRESS_S3_*` env vars) - see README.md's Configuration sect
 ### DuskVorn Launchpad (`src/lib/launchpad/`, `src/app/launchpad/`, `src/app/api/launchpad/**`,
 `programs/zrp-launchpad/`)
 
-DuskVorn's Solana token-creation/DeFi surface. **DuskVorn's own launch protocol is the ZRP Launch
+DuskVorn's Solana token-creation/DeFi surface. **DuskVorn's own launch protocol is the DuskVorn Launch
 Program**, an Anchor/Rust program DuskVorn wrote (`programs/zrp-launchpad/`: `initialize`/
 `update_config`, `create_and_buy`, `buy`/`sell`, `graduate`) - a fully independent,
 self-contained protocol. Every price/curve/graduation figure is read live from that
@@ -290,7 +290,7 @@ mainnet deploy is a separate, manual-only, confirmation-gated job and has not be
 see `docs/duskvorn-launchpad-deployment.md` before touching anything mainnet-related.
 
 A separate Solana integration exists alongside it, for a different purpose - do not
-conflate it with the ZRP Launch Program above: `src/lib/launchpad/raydium-pool-service.ts`
+conflate it with the DuskVorn Launch Program above: `src/lib/launchpad/raydium-pool-service.ts`
 et al. integrate Raydium's existing CPMM program purely as a **liquidity venue** (pool
 create/add/remove/LP-burn).
 The broader module set (DAO governance, NFT + NFT staking, token staking/vesting/farming,
