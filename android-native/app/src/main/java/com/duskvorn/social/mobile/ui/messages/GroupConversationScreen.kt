@@ -92,10 +92,10 @@ import com.duskvorn.social.mobile.ui.components.LinkifiedText
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.extractFirstUrl
-import com.duskvorn.social.mobile.ui.components.ZrpComposerField
+import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
 import com.duskvorn.social.mobile.ui.components.copyTextWithFeedback
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.TypingIndicator
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.formatTypingIndicator
@@ -237,7 +237,7 @@ fun GroupConversationScreen(
                         formatTypingIndicator(typingDisplayNames(state.typingUserIds, conversation, currentUserId)),
                     )
                     if (typingText != null) {
-                        Text(text = typingText, style = MaterialTheme.typography.labelSmall, color = ZrpRed)
+                        Text(text = typingText, style = MaterialTheme.typography.labelSmall, color = DuskVornRed)
                     } else if (conversation != null) {
                         Text(
                             text = stringResource(R.string.messages_group_member_count, conversation.participants.size),
@@ -379,7 +379,7 @@ fun GroupConversationScreen(
             LinearProgressIndicator(
                 progress = { state.attachmentUploadProgress },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                color = ZrpRed,
+                color = DuskVornRed,
             )
         }
 
@@ -405,7 +405,7 @@ fun GroupConversationScreen(
         // Same composer as the 1:1 ConversationScreen: one neutral "+"
         // opening the attachment sheet, a pill field growing to five
         // lines, and the red Send as the only primary action. No
-        // navigationBarsPadding() here - ZrpNavHost's Scaffold already
+        // navigationBarsPadding() here - DuskVornNavHost's Scaffold already
         // applies that inset; the root Column's imePadding() lifts this
         // row above the keyboard.
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -423,7 +423,7 @@ fun GroupConversationScreen(
                 enabled = !state.isUploadingAttachment,
             )
 
-            ZrpComposerField(
+            DuskVornComposerField(
                 value = state.draft,
                 onValueChange = { viewModel.onDraftChange(it) },
                 placeholder = stringResource(R.string.group_message_placeholder, groupName),
@@ -646,7 +646,7 @@ private fun GroupMessageBubble(
             Box {
                 Surface(
                     shape = if (isOwnMessage) OwnMessageShape else OtherMessageShape,
-                    color = if (isOwnMessage) ZrpRed else MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = if (isOwnMessage) DuskVornRed else MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier
                         .widthIn(max = 260.dp)
                         .combinedClickable(onClick = {}, onLongClick = { menuOpen = true })
@@ -687,7 +687,7 @@ private fun GroupMessageBubble(
                                 onMentionClick = onMentionClick,
                                 onHashtagClick = onHashtagClick,
                                 onLongClick = { menuOpen = true },
-                                linkColor = if (isOwnMessage) Color.White else ZrpRed,
+                                linkColor = if (isOwnMessage) Color.White else DuskVornRed,
                                 suppressUrl = if (linkPreviewFound) previewUrl else null,
                             )
                         }
