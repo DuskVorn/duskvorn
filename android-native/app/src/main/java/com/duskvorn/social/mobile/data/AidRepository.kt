@@ -14,7 +14,7 @@ import com.duskvorn.social.mobile.network.HelpWithdrawal
 import com.duskvorn.social.mobile.network.UpdateOfferStatusRequest
 
 /**
- * ZRP Aid - the same real /help routes the website's /aid pages use:
+ * DuskVorn Aid - the same real /help routes the website's /aid pages use:
  * browse/search a humanitarian campaign, offer non-monetary help
  * (supplies/skills/volunteers), an organizer creating a campaign and
  * managing offers/withdrawals.
