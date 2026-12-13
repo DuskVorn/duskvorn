@@ -192,7 +192,7 @@ private fun ZoomableImage(
         AsyncImage(
             model = ImageRequest.Builder(context)
                 .data(url)
-                .apply { if (attempt > 0) setParameter("zrp_retry", attempt) }
+                .apply { if (attempt > 0) setParameter("duskvorn_retry", attempt) }
                 .build(),
             contentDescription = null,
             contentScale = ContentScale.Fit,
