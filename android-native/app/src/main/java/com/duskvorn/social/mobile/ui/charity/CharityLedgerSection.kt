@@ -32,7 +32,7 @@ import com.duskvorn.social.mobile.data.CharityRepository
 import com.duskvorn.social.mobile.network.CharityDisbursementRecord
 import com.duskvorn.social.mobile.network.CharityTransparencyResponse
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.parseIsoMillis
 import java.text.DateFormat
 import java.util.Locale
@@ -160,7 +160,7 @@ private fun CharityStatCard(amount: String, label: String, note: String, modifie
             modifier = Modifier.padding(Spacing.md),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(text = amount, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = ZrpRed)
+            Text(text = amount, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = DuskVornRed)
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodyMedium,
@@ -226,7 +226,7 @@ private fun CharityDisbursementRow(record: CharityDisbursementRecord) {
                     text = formatMoney(record.amount, record.currency),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
                 val proofUrl = record.proofUrl
                 if (!proofUrl.isNullOrBlank()) {
@@ -239,12 +239,12 @@ private fun CharityDisbursementRow(record: CharityDisbursementRecord) {
                         Text(
                             text = stringResource(R.string.charity_view_proof),
                             style = MaterialTheme.typography.labelSmall,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                         )
                         Icon(
                             Icons.Filled.OpenInNew,
                             contentDescription = null,
-                            tint = ZrpRed,
+                            tint = DuskVornRed,
                             modifier = Modifier.padding(start = 2.dp).size(12.dp),
                         )
                     }
