@@ -80,7 +80,7 @@ import com.duskvorn.social.mobile.data.StoriesRepository
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 // Matches the website's own StoryViewer duration constant for
 // text/image stories exactly. Video stories are the one deliberate
@@ -336,7 +336,7 @@ fun StoryViewerScreen(
                 //
                 // No statusBarsPadding()/navigationBarsPadding() anywhere on
                 // this screen (design system §6): it is hosted inside
-                // ZrpNavHost's Scaffold, whose NavHost already applies
+                // DuskVornNavHost's Scaffold, whose NavHost already applies
                 // Modifier.padding(innerPadding) - with no topBar on this
                 // route, innerPadding.top *is* the status-bar inset, and
                 // innerPadding.bottom is the bottom bar plus the system
@@ -385,7 +385,7 @@ fun StoryViewerScreen(
                         // Tapping the author here must go to their real
                         // profile the same way every other author-click
                         // surface in the app does (goToProfile in
-                        // ZrpNavHost, keyed by username) - not just look
+                        // DuskVornNavHost, keyed by username) - not just look
                         // clickable. Guarded on author being loaded since
                         // this row can render for one frame before
                         // state.author arrives.
@@ -507,7 +507,7 @@ fun StoryViewerScreen(
                         if (state.replyError != null) {
                             Text(
                                 text = state.replyError.orEmpty(),
-                                color = ZrpRed,
+                                color = DuskVornRed,
                                 style = MaterialTheme.typography.labelSmall,
                                 modifier = Modifier.padding(bottom = 8.dp),
                             )
@@ -544,7 +544,7 @@ fun StoryViewerScreen(
                                 Icon(
                                     imageVector = if (story.liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                                     contentDescription = stringResource(if (story.liked) R.string.story_unlike_cd else R.string.story_like_cd),
-                                    tint = if (story.liked) ZrpRed else Color.White,
+                                    tint = if (story.liked) DuskVornRed else Color.White,
                                     modifier = Modifier.size(28.dp),
                                 )
                             }
