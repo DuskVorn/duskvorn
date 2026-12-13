@@ -47,7 +47,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicPlaylistListItem
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The same real GET/POST /music/playlists src/app/music/playlists/
@@ -83,7 +83,7 @@ fun PlaylistsScreen(onBack: () -> Unit, onPlaylistClick: (String) -> Unit) {
             if (!state.isCreating) {
                 Button(
                     onClick = viewModel::onStartCreating,
-                    colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                    colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(stringResource(R.string.music_playlists_new_playlist), modifier = Modifier.padding(start = 4.dp))
@@ -108,7 +108,7 @@ fun PlaylistsScreen(onBack: () -> Unit, onPlaylistClick: (String) -> Unit) {
                 Button(
                     onClick = viewModel::createPlaylist,
                     enabled = !state.isSavingNewPlaylist && state.newPlaylistName.isNotBlank(),
-                    colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                    colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     modifier = Modifier.padding(start = 8.dp),
                 ) {
                     if (state.isSavingNewPlaylist) {
