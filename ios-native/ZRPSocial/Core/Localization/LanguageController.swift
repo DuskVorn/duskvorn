@@ -2,10 +2,10 @@ import SwiftUI
 
 /// The in-app language selection.
 ///
-/// ZRP lets people choose a language on the web independently of their
+/// DuskVorn lets people choose a language on the web independently of their
 /// browser, and this is the same control. It matters more on iOS than it
 /// sounds: iOS otherwise offers only a per-app language in Settings, and
-/// someone whose phone is in one language but who reads ZRP in another
+/// someone whose phone is in one language but who reads DuskVorn in another
 /// has no way to say so from inside the app.
 ///
 /// Changing the language has to rebuild the whole interface. Every string
