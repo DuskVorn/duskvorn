@@ -12,7 +12,7 @@
  * environment - treated conservatively as a result). Premium-post purchase
  * has no reachable frontend trigger anywhere today (web included), but is
  * blocked here too as defense-in-depth on the API route itself. Help/charity
- * contributions are 0%-fee, 100%-passthrough, but ZRP's HelpCampaign is
+ * contributions are 0%-fee, 100%-passthrough, but DuskVorn's HelpCampaign is
  * organizer/cause-based rather than strictly one-individual-to-another as
  * Apple's 3.2.1(vii) gift exemption is worded - genuinely ambiguous, so
  * disabled natively too, conservatively, pending clearer guidance.
@@ -42,7 +42,8 @@ const NATIVE_RESTRICTED_FEATURES: ReadonlySet<NativeRestrictedPaymentFeature> = 
 // as defense-in-depth alongside hiding the triggering UI, never as the
 // sole security boundary. Real payment safety still comes entirely from
 // server-side auth + independent on-chain verification, both unchanged.
-export const NATIVE_PAYMENT_HEADER = "x-zrp-native-app";
+export const NATIVE_PAYMENT_HEADER = "x-duskvorn-native-app";
+export const LEGACY_NATIVE_PAYMENT_HEADER = "x-zrp-native-app";
 
 export const NATIVE_PAYMENT_DISABLED_CODE = "NATIVE_PAYMENT_DISABLED";
 

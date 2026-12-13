@@ -91,7 +91,8 @@ object ApiClient {
     // the same way the existing session-cookie header is always present.
     private val platformHeaderInterceptor = okhttp3.Interceptor { chain ->
         val request = chain.request().newBuilder()
-            .addHeader("X-Zrp-Platform", "android")
+            .addHeader("X-DuskVorn-Platform", "android")
+            .addHeader("x-duskvorn-native-app", "1")
             .build()
         chain.proceed(request)
     }

@@ -18,11 +18,11 @@ import { attributeReferral } from "@/lib/referral";
 //
 // DIRECT is not a guess: it specifically means "no ref/utm parameter
 // was present on this registration request" - a real, measurable fact,
-// not an assumption about how the person actually found ZRP (that
+// not an assumption about how the person actually found DuskVorn (that
 // would require session-referrer tracking this app doesn't have, and
 // this function never invents it). "Organic" (arrived via a search
 // engine) and "direct" (typed the URL) are collapsed into this one
-// DIRECT bucket for exactly that reason - ZRP cannot honestly tell them
+// DIRECT bucket for exactly that reason - DuskVorn cannot honestly tell them
 // apart today.
 type SignupAttribution = {
   source: "DIRECT" | "REFERRAL" | "CAMPAIGN";
@@ -35,7 +35,7 @@ type SignupAttribution = {
   ambassadorProfileId: string | null;
 };
 
-// ─── Minimum-age / Terms acceptance (ZRP platform policy: 16+) ───────
+// ─── Minimum-age / Terms acceptance (DuskVorn platform policy: 16+) ───────
 //
 // Neither field existed on this route before this change, so neither
 // can be made outright required for every caller without breaking
@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
     // this header on every request (see ApiClient.kt / ApiClient.swift);
     // its absence means the call came through the web app, the only
     // other caller of this route.
-    const platformHeader = req.headers.get("x-zrp-platform");
+    const platformHeader = req.headers.get("x-duskvorn-platform") ?? req.headers.get("x-zrp-platform");
     const signupPlatform =
       platformHeader === "android" || platformHeader === "ios" ? platformHeader : "web";
 
@@ -206,7 +206,7 @@ export async function POST(req: NextRequest) {
       if (ageInYearsAsOf(parsedBirthdate, new Date()) < MINIMUM_AGE) {
         return NextResponse.json(
           {
-            error: `You must be at least ${MINIMUM_AGE} years old to create a ZRP account.`,
+            error: `You must be at least ${MINIMUM_AGE} years old to create a DuskVorn account.`,
             field: "birthdate",
           },
           { status: 400 }
@@ -228,7 +228,7 @@ export async function POST(req: NextRequest) {
     // plain, non-httpOnly cookie a client could in principle tamper
     // with, so it's validated against the real supported-language list
     // rather than trusted as-is.
-    const rawLangCookie = req.cookies.get("zrp-lang")?.value;
+    const rawLangCookie = req.cookies.get("duskvorn-lang")?.value ?? req.cookies.get("zrp-lang")?.value;
     const langCookie = SUPPORTED_LANGUAGES.some((l) => l.code === rawLangCookie)
       ? rawLangCookie
       : null;

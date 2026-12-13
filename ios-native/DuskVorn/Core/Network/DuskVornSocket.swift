@@ -129,7 +129,7 @@ final class DuskVornSocket: ObservableObject {
             "\(credentials.cookieName)=\(credentials.token)",
             forHTTPHeaderField: "Cookie"
         )
-        request.setValue("1", forHTTPHeaderField: "x-zrp-native-app")
+        request.setValue("1", forHTTPHeaderField: "x-duskvorn-native-app")
 
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpCookieAcceptPolicy = .never
