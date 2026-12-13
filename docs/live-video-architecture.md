@@ -1,4 +1,4 @@
-# ZRP Live Video: Architecture
+# DuskVorn Live Video: Architecture
 
 Status: backend implemented (domain model, authorization, realtime
 signaling, moderation, notifications, discovery, cleanup, LiveKit
@@ -9,7 +9,7 @@ to build or verify native UI in that environment), each built a full
 native Live Video client in a later pass
 (`android-native/.../ui/livevideo/`, `ios-native/.../Features/LiveVideo/`)
 against this same backend contract, unchanged. See
-`ios-native/PARITY.md`'s "ZRP Live Video" and "ZRP Live engagement"
+`ios-native/PARITY.md`'s "DuskVorn Live Video" and "DuskVorn Live engagement"
 tables for the current, row-by-row status on both native platforms; §4
 below is this document's own (now partially superseded) gap list.
 
@@ -111,7 +111,7 @@ surface with zero behavioral upside.
 "liveAudio")` check, same subscription-lifecycle rules), and only
 overrides the thrown error's copy. This is a product decision made in
 this pass, not a constraint of the code: Live Audio and Live Video are
-treated as one "real-time ZRP rooms" perk a paid plan unlocks, rather
+treated as one "real-time DuskVorn rooms" perk a paid plan unlocks, rather
 than two separately metered features. If product direction wants Live
 Video gated independently (its own plan flag, a different tier), that
 means: a new `liveVideo` key in `PlanLimits` (`src/lib/limits.ts`), a
@@ -158,7 +158,7 @@ track off goes through the API.
   follow-up - out of scope at the time because that environment had no
   Android SDK/emulator and no macOS/Xcode to build or verify it. That
   follow-up has since shipped: see the status line at the top of this
-  document and `ios-native/PARITY.md`'s "ZRP Live Video" table.
+  document and `ios-native/PARITY.md`'s "DuskVorn Live Video" table.
 - **No scheduled cleanup invocation**: see §1's note on
   `live-video-cleanup` inheriting `live-audio-cleanup`'s own
   missing-cron-schedule gap.
