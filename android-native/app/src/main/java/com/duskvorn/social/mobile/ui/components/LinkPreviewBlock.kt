@@ -38,7 +38,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.data.LinkPreviewRepository
 import com.duskvorn.social.mobile.network.LinkPreview
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import java.util.Locale
 
 // Ported field-for-field from src/lib/link-preview-parse.ts's own
@@ -150,7 +150,7 @@ fun LinkPreviewBlock(
                 onLongClick = onLongClick,
                 onClick = {
                     // Same in-app-first routing as LinkifiedText: a shared
-                    // ZRP post's preview card opens that post here, not in
+                    // DuskVorn post's preview card opens that post here, not in
                     // a second app task or the browser.
                     openLink(context, inAppLinkHandler, data.url)
                 },
@@ -175,7 +175,7 @@ fun LinkPreviewBlock(
                         Box(
                             modifier = Modifier
                                 .clip(CircleShape)
-                                .background(ZrpRed.copy(alpha = 0.9f))
+                                .background(DuskVornRed.copy(alpha = 0.9f))
                                 .padding(Spacing.sm),
                         ) {
                             Icon(
