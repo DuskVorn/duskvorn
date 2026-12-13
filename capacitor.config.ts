@@ -8,12 +8,12 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // stores: a real native app (not just a browser shortcut), but the
 // content it displays is the same live site everyone already uses.
 const config: CapacitorConfig = {
-  appId: "one.zrp.social",
+  appId: "com.duskvorn.social",
   appName: "DuskVorn",
   webDir: "public",
   server: {
     // Change this to your actual production domain if different.
-    url: "https://zrp.one",
+    url: "https://www.duskvorn.com",
     // Required when loading a remote URL rather than bundled local
     // files - without this, links/navigation inside the WebView can
     // behave inconsistently across iOS/Android.
