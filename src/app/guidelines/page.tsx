@@ -41,7 +41,7 @@ export default function GuidelinesPage() {
               <div className="flex-shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="ZRP Social"
+                  alt="DuskVorn"
                   width={72}
                   height={72}
                   className="w-[72px] h-[72px] object-contain"
