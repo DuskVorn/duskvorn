@@ -8,7 +8,7 @@ import Foundation
 /// code, and it makes every route the app depends on greppable in one
 /// layer.
 ///
-/// Paths are relative to `https://zrp.one/api/` and must not start with
+/// Paths are relative to `https://www.duskvorn.com/api/` and must not start with
 /// "/" - `Endpoint.path` is resolved against that base, and a leading
 /// slash would escape to the domain root.
 struct Endpoint {
