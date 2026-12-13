@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.duskvorn.social.mobile.R
 
 /**
- * The named top-level destinations of the ZRP mobile app.
+ * The named top-level destinations of the DuskVorn mobile app.
  *
  * Redesign note: this enum is the canonical route holder for every
  * top-level screen (its `.route` is referenced directly by the NavHost's
