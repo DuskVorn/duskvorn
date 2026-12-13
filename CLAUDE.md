@@ -8,8 +8,7 @@ DuskVorn is a Twitter/X-style social platform built on Next.js 15 (App Router) w
 Node HTTP server that layers Socket.IO on top for realtime features (DMs, typing
 indicators, presence, WebRTC call signaling, and LiveKit-backed DuskVorn Live audio/video
 rooms). It has tiered paid plans (free/pro/business/enterprise), creator monetisation
-(tips, pay-per-view posts, DuskVorn Live gifts) settled in USDC over Solana, a Solana/Anchor
-program of its own (`programs/duskvorn-launchpad/`, the "DuskVorn Launch Program" - see "DuskVorn Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
+(tips, pay-per-view posts, DuskVorn Live gifts) settled in USDC over Solana and an admin
 backoffice for moderation and payment approval.
 
 ## Commands
@@ -54,13 +53,6 @@ Other features read these when present (all fail soft/are optional at runtime):
 - `SOLANA_RPC_URL` / `NEXT_PUBLIC_SOLANA_RPC_URL`, `SOLANA_PRIVATE_KEY`,
   `NEXT_PUBLIC_SOLANA_WALLET_ADDRESS` / `NEXT_PUBLIC_PLATFORM_WALLET`, `NEXT_PUBLIC_USDC_MINT`:
   Solana/USDC tipping, premium posts, withdrawals (`src/lib/solana.ts`, `src/contexts/SolanaContext.tsx`).
-- `DUSKVORN_LAUNCH_PROGRAM_ID` / `NEXT_PUBLIC_DUSKVORN_LAUNCH_PROGRAM_ID`: deployed program ID for
-  DuskVorn's own Launchpad bonding-curve program (`programs/duskvorn-launchpad/`,
-  `src/lib/launchpad/duskvorn-launch-keys.ts`). Defaults to the committed devnet program ID
-  in development; in production (`NODE_ENV=production`) both this and
-  `NEXT_PUBLIC_SOLANA_RPC_URL`/`SOLANA_RPC_URL` (`src/lib/solana-client.ts`,
-  `src/lib/solana.ts`) fail closed instead of silently falling back to devnet -
-  required before any mainnet cutover, see `docs/duskvorn-launchpad-deployment.md`.
 - `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `NEXT_PUBLIC_VAPID_PUBLIC_KEY`: Web Push.
 - `RESEND_API_KEY`: transactional email via Resend (`src/lib/email.ts`).
 - `GIPHY_API_KEY`: GIF search/trending endpoints.
@@ -273,36 +265,6 @@ server-authoritative pricing, idempotent sends, never a client-reported amount. 
 recording (`src/lib/live-replay/`) is a real LiveKit Egress integration, not a mock; it
 fails closed with `503 replay_not_configured` because no S3/GCS/Azure bucket is
 configured (`LIVEKIT_EGRESS_S3_*` env vars) - see README.md's Configuration section.
-
-### DuskVorn Launchpad (`src/lib/launchpad/`, `src/app/launchpad/`, `src/app/api/launchpad/**`,
-`programs/duskvorn-launchpad/`)
-
-DuskVorn's Solana token-creation/DeFi surface. **DuskVorn's own launch protocol is the DuskVorn Launch
-Program**, an Anchor/Rust program DuskVorn wrote (`programs/duskvorn-launchpad/`: `initialize`/
-`update_config`, `create_and_buy`, `buy`/`sell`, `graduate`) - a fully independent,
-self-contained protocol. Every price/curve/graduation figure is read live from that
-program's own on-chain accounts or decoded from a confirmed transaction's Anchor events
-(`src/lib/launchpad/DuskVorn-launch-service.ts`); the database (`LaunchedToken`/
-`GraduationEvent`/`AnalyticsSnapshot`) indexes that on-chain state, never the reverse.
-Devnet deploys automatically from `main` via `.github/workflows/solana-program-ci.yml`;
-mainnet deploy is a separate, manual-only, confirmation-gated job and has not been run -
-see `docs/duskvorn-launchpad-deployment.md` before touching anything mainnet-related.
-
-A separate Solana integration exists alongside it, for a different purpose - do not
-conflate it with the DuskVorn Launch Program above: `src/lib/launchpad/raydium-pool-service.ts`
-et al. integrate Raydium's existing CPMM program purely as a **liquidity venue** (pool
-create/add/remove/LP-burn).
-The broader module set (DAO governance, NFT + NFT staking, token staking/vesting/farming,
-Jupiter DEX swap, airdrops, a token scanner) follows the same rule: independently verify
-on-chain state after any signed transaction, never trust the client's report of it.
-
-Native support is asymmetric and tracked in `src/lib/launchpad/capability-matrix.ts`:
-Android has a non-custodial Solana **foundation** only (Base58, Ed25519/PDA derivation,
-curve math, tx compiler, wallet connector under `android-native/.../solana/`,
-`.../launchpad/`) with no Launchpad screens wired to it yet; iOS has no Solana/Launchpad
-code at all. Don't describe either as "Launchpad supported" without checking that file
-first - store policy (Apple 3.1.1/3.1.5, Google's wallet policy) further constrains what
-each platform may ship a transaction-signing flow for.
 
 ### App Router layout (`src/app`)
 
