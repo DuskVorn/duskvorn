@@ -122,7 +122,7 @@ data class LiveAudioYouWereRemovedPayload(val roomId: String)
 data class LiveAudioSpeakerRequestPayload(val roomId: String, val userId: String)
 
 /**
- * ZRP Live Audio - a LiveKit-backed audio room feature (Twitter Spaces/
+ * DuskVorn Live Audio - a LiveKit-backed audio room feature (Twitter Spaces/
  * Clubhouse-style), paid-gated to pro/business/enterprise plans server-
  * side (src/lib/live-audio/entitlement.ts - liveAudio in limits.ts).
  * Every route requires a signed-in session (withLiveAudioAuth wraps
@@ -131,7 +131,7 @@ data class LiveAudioSpeakerRequestPayload(val roomId: String, val userId: String
  *
  * Real-time room state (participants joining/leaving, role/mute
  * changes, the room ending, a speak request) arrives over the existing
- * app-wide Socket.IO connection (ZrpSocket) as `live-audio:*` events -
+ * app-wide Socket.IO connection (DuskVornSocket) as `live-audio:*` events -
  * see LiveAudioRoomViewModel's own KDoc for the exact event contract,
  * which mirrors src/lib/live-audio/room-service.ts's own
  * emitToLiveAudioRoom/emitToUser calls verbatim. These REST routes
