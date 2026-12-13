@@ -1,6 +1,6 @@
-# ZRP Social: Native iOS Functional Parity Matrix
+# DuskVorn: Native iOS Functional Parity Matrix
 
-Living audit of what ZRP actually does today across the **backend**, the
+Living audit of what DuskVorn actually does today across the **backend**, the
 **web app**, the **native Android app** (read-only reference), and this
 **native iOS app**.
 
@@ -78,7 +78,7 @@ section is the single place to see the whole pass at a glance.
   its server-truncated preview as if it were the whole post on the main
   feed/profile/post-detail (a pre-existing gap shared with web - not
   fixed, since web has the same gap on those exact surfaces) - but on
-  **ZRP Shorts** specifically (`GET /api/videos`), the missing field
+  **DuskVorn Shorts** specifically (`GET /api/videos`), the missing field
   meant `imageUrl` (server-redacted for a locked item) was the only
   signal read, so the video pane showed a permanent blank/generic play
   icon with no lock, price, or explanation at all - the same class of
@@ -243,7 +243,7 @@ from Safari/Messages.
 | Post type badge | `type` on every post | ✅ outlined pill beside the timestamp | ⬜ | ✅ the same pill, same two labels, nothing at all on an ordinary post | IMPLEMENTED |
 | Create recruitment / article post | `POST /api/posts` + `type`, plan-gated (`canPostRecruitment`, `canPublishArticle`) | ✅ | ✅ | ✅ a type-selector pill row above the composer field, shown only on a Business/Enterprise plan and never while quoting; RECRUITMENT adds company (required)/location/apply-link fields, ARTICLE splits into its own title and body fields. Client-side gating mirrors the route's own checks (company required, article body required); `applyUrl` itself is validated server-side (`isSafeApplyUrl`), not re-implemented here | IMPLEMENTED |
 | Inline translation | `POST /api/translate` (session required, 30/min, 2000-char cap; MyMemory with `autodetect` as the source, and it reports no detected language) | ✅ | ✅ | ✅ posts and comments, target = the app's current language; offered from the post/comment menu rather than as a permanent line under every card as on the web, and not offered at all when signed out since the route answers 401 | IMPLEMENTED |
-| Link previews | `GET /api/link-preview?url=…` → a fully-null shape with a **200** for a link it could not read, not an error | ✅ | ⬜ | ✅ shown only when the post carries no image of its own and the route returned a title or an image, matching the web; the URL is `linkUrl` first then the first URL in the text, using a port of the website's own extractor so both platforms unfurl the same link. A greyed placeholder of the card's own shape is drawn while the route answers (web's own skeleton); a zrp.one link in the card opens the app's own screen for it rather than Safari. In chat (1:1 and group), a `zrp.one/post/{id}` link - what "Send in Message" sends - is drawn as a native post card from `GET /api/posts/{id}` and a `/profile/{username}` link as a profile card from `GET /api/users/{username}`, each opening in-app; other zrp.one links get no unfurl, because this route cannot read ZRP's own pages (the website's `classifyInternalLink` rule) | IMPLEMENTED |
+| Link previews | `GET /api/link-preview?url=…` → a fully-null shape with a **200** for a link it could not read, not an error | ✅ | ⬜ | ✅ shown only when the post carries no image of its own and the route returned a title or an image, matching the web; the URL is `linkUrl` first then the first URL in the text, using a port of the website's own extractor so both platforms unfurl the same link. A greyed placeholder of the card's own shape is drawn while the route answers (web's own skeleton); a zrp.one link in the card opens the app's own screen for it rather than Safari. In chat (1:1 and group), a `zrp.one/post/{id}` link - what "Send in Message" sends - is drawn as a native post card from `GET /api/posts/{id}` and a `/profile/{username}` link as a profile card from `GET /api/users/{username}`, each opening in-app; other zrp.one links get no unfurl, because this route cannot read DuskVorn's pages (the website's `classifyInternalLink` rule) | IMPLEMENTED |
 
 ### Media
 
@@ -254,7 +254,7 @@ from Safari/Messages.
 | GIF rendering | N/A | ✅ | ✅ | ✅ animated, with the file's own per-frame timing; a single-frame GIF falls back to the still path, which is what it is | IMPLEMENTED |
 | Inline video playback | N/A | ✅ | ✅ (ExoPlayer) | ✅ muted, looping, autoplaying at the website's own 0.6 visibility threshold, through **one** shared player rather than one per card; tapping opens the full-screen viewer, where the controls are | IMPLEMENTED |
 | Full-screen media viewer | N/A | ✅ | ✅ | ✅ (paged, pinch zoom, AVKit video) | IMPLEMENTED |
-| ZRP Shorts (vertical video feed) | `GET /api/videos` (`cursor`, `limit`, `startId`) | ✅ `/shorts` | ✅ `ShortsScreen` | ✅ one video per screen, paged vertically, looping and muted until asked; reached from Home's More menu, from a video post's menu (opening on that video via `startId`), and from a `/shorts` link | IMPLEMENTED |
+| DuskVorn Shorts (vertical video feed) | `GET /api/videos` (`cursor`, `limit`, `startId`) | ✅ `/shorts` | ✅ `ShortsScreen` | ✅ one video per screen, paged vertically, looping and muted until asked; reached from Home's More menu, from a video post's menu (opening on that video via `startId`), and from a `/shorts` link | IMPLEMENTED |
 | Image/video/GIF upload | UploadThing `postMedia` router (`/api/uploadthing`) | ✅ | ✅ | ✅ (streamed from disk, real progress, cancel, resume-aware retry) | IMPLEMENTED |
 | GIF picker (Giphy, proxied) | `GET /api/gifs/search`, `/api/gifs/trending` | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Avatar / cover upload | `POST /api/user/update-avatar`, `POST /api/user/update-cover`: both reject any URL not on UploadThing's hosts, so the file must be uploaded first and its URL handed over | ✅ | ✅ | ✅ from Edit profile and from onboarding | IMPLEMENTED |
@@ -749,7 +749,7 @@ what is, to them, the same slot. The website fetches once on mount too.
 | Leave a group | `DELETE /api/conversations/{id}/participants/{userId}` | ✅ | ✅ | ✅ removing yourself. The same route removes **someone else**, but only for an OWNER (see below) | IMPLEMENTED |
 | Create a group | `POST /api/conversations` | ✅ | ✅ | ✅ name + member picker, reusing `GET /api/users/suggested` for the starting list and `GET /api/search` (debounced, 2-char minimum, matching the route's own rule) for typing. The route's limits are mirrored (a name ≤100 and **at least 2 other members**), so the button says what is still needed instead of just being disabled | IMPLEMENTED |
 | Rename a group | `PATCH /api/conversations/{id}`: OWNER only (403 otherwise) | ✅ | ✅ | ✅ offered only to an owner, so the 403 is not how anyone learns the rule. The route's empty-name and 100-character limits are mirrored | IMPLEMENTED |
-| Set / clear a group photo | `PATCH /api/conversations/{id}`: OWNER only | ✅ | ✅ | ✅ uploads through the `chatImage` router, the same entry the website's group panel uses; the route runs `isAllowedMediaUrl` on whatever it is given, so a group picture must come from ZRP's own storage. Setting and clearing are distinguishable because the request encodes an **explicit JSON null** for "clear" rather than omitting the field | IMPLEMENTED |
+| Set / clear a group photo | `PATCH /api/conversations/{id}`: OWNER only | ✅ | ✅ | ✅ uploads through the `chatImage` router, the same entry the website's group panel uses; the route runs `isAllowedMediaUrl` on whatever it is given, so a group picture must come from DuskVorn's storage. Setting and clearing are distinguishable because the request encodes an **explicit JSON null** for "clear" rather than omitting the field | IMPLEMENTED |
 | Add members | `POST .../participants`: **any member**, not owner-only | ✅ | ✅ | ✅ reuses the same picker as group creation, with current members excluded and the remaining capacity as its cap. Corrects this file's own earlier claim that adding was OWNER-only: the route's comment says any current member may add, and matching that keeps iOS from being stricter than web and Android for no reason | IMPLEMENTED |
 | Remove another member | `DELETE .../participants/{userId}`: OWNER only | ✅ | ✅ | ✅ swipe action, offered only to an owner and never for an owner or for yourself; leaving is its own action with its own confirmation | IMPLEMENTED |
 | Reactions / replies / edit in a group | N/A | ⬜ | ⬜ | ⬜ **no backend for it**: `GROUP_MESSAGE_INCLUDE` attaches only `sender`, and no route acts on a group message beyond deleting your own. Absent on every platform, not an iOS gap | n/a |
