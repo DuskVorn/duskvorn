@@ -19,6 +19,6 @@ object DuskVornErrors {
 
 /** Temporary source-compatibility bridge for repositories not yet migrated. */
 @Deprecated("Use DuskVornErrors")
-object ZrpErrors {
+object DuskVornErrors {
     const val NETWORK = DuskVornErrors.NETWORK
 }
