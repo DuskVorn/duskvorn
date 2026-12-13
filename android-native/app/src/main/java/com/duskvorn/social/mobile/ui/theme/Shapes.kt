@@ -18,3 +18,6 @@ val DuskVornShapes = Shapes(
     extraLarge = RoundedCornerShape(Radius.lg),
 )
 
+/** Temporary compatibility alias retained until all Kotlin call sites are verified. */
+@Deprecated("Use DuskVornShapes")
+val ZrpShapes = DuskVornShapes
