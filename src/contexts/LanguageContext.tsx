@@ -48,7 +48,7 @@ function normalizeBrand(str: string) {
 function interpolate(str: string, params?: Record<string, string | number>) {
   if (!params) return str;
   return Object.entries(params).reduce(
-    (acc, [key, value]) => acc.replace(new RegExp(\`\\{ \${key} \\}\`.replace(/ /g, ""), "g"), String(value)),
+    (acc, [key, value]) => acc.replace(new RegExp("\\{" + key + "\\}", "g"), String(value)),
     str
   );
 }
