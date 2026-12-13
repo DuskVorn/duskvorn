@@ -1,12 +1,12 @@
 name: Native Android App Build
 
-# Builds the ZRP Social native Android app (android-native/) - the
+# Builds the DuskVorn native Android app (android-native/) - the
 # genuine Kotlin/Jetpack Compose app that is replacing the Capacitor
 # WebView shell (android/), which its own separate workflow
 # (android-release.yml) continues to build unchanged.
 #
 # Two jobs: a debug APK on every change (this module has no Play Store
-# listing of its own yet - internal testing only until feature parity),
+# new independent Play listing, with internal testing as the first release),
 # and a release .aab using the exact same real upload keystore already
 # validated as this repo's ANDROID_KEYSTORE_* secrets for android/ - see
 # the release job's own comments for why reusing it (rather than a
@@ -106,7 +106,7 @@ jobs:
       # "zrp-social" Firebase/Google Cloud project - confirmed by
       # google-services.json's own empty "oauth_client": []. Printing
       # this here gives whoever owns that Console the exact value to
-      # register, once, for package "one.zrp.social".
+      # register, once, for package "com.duskvorn.social".
       - name: Print debug certificate fingerprint (for Google Sign-In setup)
         run: |
           keytool -list -v -keystore android-native/debug.keystore -alias androiddebugkey -storepass android 2>/dev/null | grep -E "SHA1:|SHA256:"
@@ -114,7 +114,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zrp-social-native-debug-apk
+          name: duskvorn-native-debug-apk
           path: android-native/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -173,7 +173,7 @@ jobs:
           sdkmanager "platform-tools" "platforms;android-36"
 
       # ── Release signing ────────────────────────────────────────────
-      # Reuses the exact same ANDROID_KEYSTORE_* secrets android-release.yml
+      # DuskVorn is a NEW Play application with applicationId
       # already uses to sign android/ (the Capacitor app) - not a second
       # keystore. Both apps ship under the identical applicationId
       # "one.zrp.social" (see app/build.gradle's own comment on that), and
@@ -201,7 +201,7 @@ jobs:
             exit 0
           fi
 
-          KEYSTORE_PATH="$RUNNER_TEMP/zrp-native-release.keystore"
+          KEYSTORE_PATH="$RUNNER_TEMP/duskvorn-native-release.keystore"
 
           # See android-release.yml's identical step for why whitespace is
           # stripped defensively and why `|| true` matters here (bash -e
@@ -264,9 +264,8 @@ jobs:
       # `aapt2 dump badging` - which only understands APKs - can't read it
       # directly). Pinned to a fixed release so this step's behavior
       # doesn't shift under an unrelated build. applicationId is asserted
-      # against the one Play Store listing both android/ and android-native/
-      # ship under (see app/build.gradle's own comment) - it must never
-      # silently change; versionCode/versionName are printed, not
+      # against DuskVorn's new Play Store listing - it must never silently
+      # change; versionCode/versionName are printed, not
       # asserted, since the correct value is different on every release.
       - name: Verify release AAB contents (versionCode/versionName/applicationId)
         run: |
@@ -288,15 +287,15 @@ jobs:
           echo "versionCode=$VERSION_CODE"
           echo "versionName=$VERSION_NAME"
 
-          if [ "$APP_ID" != "one.zrp.social" ]; then
-            echo "::error::Built .aab has applicationId '$APP_ID', expected 'one.zrp.social' - this would not update the existing Play Store listing."
+          if [ "$APP_ID" != "com.duskvorn.social" ]; then
+            echo "::error::Built .aab has applicationId '$APP_ID', expected 'com.duskvorn.social' for the DuskVorn Play listing."
             exit 1
           fi
 
       # A certificate's SHA-256 fingerprint is the public half of the
       # signing key pair - the same value Play Console itself displays
       # under App Integrity, and exactly what a
-      # https://zrp.one/.well-known/assetlinks.json needs to turn on
+      # https://duskvorn.com/.well-known/assetlinks.json needs to turn on
       # verified Android App Links (see AndroidManifest.xml's intent-filter
       # comment on android:autoVerify). Safe to print: unlike the keystore
       # passwords or the .jks file itself, this is meant to be published.
@@ -316,7 +315,7 @@ jobs:
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zrp-social-native-release-aab
+          name: duskvorn-native-release-aab
           path: android-native/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30
