@@ -26,7 +26,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpRed
 /**
  * The shared top bar for the four bottom-bar "home" screens (Home,
  * Explore, Messages, Profile) - hamburger menu on the left (opens the
- * left drawer), the ZRP wordmark centered, and a bell on the right that
+ * left drawer), the DuskVorn wordmark centered, and a bell on the right that
  * carries the notifications unread badge (Notifications moved off the
  * bottom bar in the redesign; the bell plus the drawer's own
  * Notifications row are the two ways to reach it now).
