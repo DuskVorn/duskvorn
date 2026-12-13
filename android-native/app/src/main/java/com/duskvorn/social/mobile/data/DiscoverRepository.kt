@@ -18,7 +18,7 @@ import com.duskvorn.social.mobile.network.zrpErrorMessage
 import retrofit2.HttpException
 
 /**
- * ZRP Discover - ported from src/app/discover/page.tsx: the server-
+ * DuskVorn Discover - ported from src/app/discover/page.tsx: the server-
  * ranked vertical video feed (GET /api/discover) plus its own watch-
  * event/"not interested" endpoints. Like/repost/save/follow/report/
  * mute/block all reuse the exact same real endpoints every other
@@ -88,7 +88,7 @@ class DiscoverRepository {
         } catch (e: HttpException) {
             Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
