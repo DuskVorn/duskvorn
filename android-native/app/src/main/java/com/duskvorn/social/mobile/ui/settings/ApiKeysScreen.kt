@@ -53,11 +53,11 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.ApiKeysRepository
 import com.duskvorn.social.mobile.network.ApiKeyItem
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 
-private const val CURL_TARGET = "https://zrp.one/api/external/me"
+private const val CURL_TARGET = "https://duskvorn.one/api/external/me"
 
 /**
  * API Keys (src/app/settings/api-keys/page.tsx) - see ApiKeysViewModel's
@@ -122,8 +122,8 @@ fun ApiKeysScreen(onBack: () -> Unit) {
 @Composable
 private fun ApiKeysToastBanner(toast: ApiKeysToast, onDismiss: () -> Unit) {
     val (title, description) = apiKeysToastText(toast)
-    val bg = if (toast.type == ToastType.SUCCESS) ZrpGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.errorContainer
-    val fg = if (toast.type == ToastType.SUCCESS) ZrpGreen else MaterialTheme.colorScheme.onErrorContainer
+    val bg = if (toast.type == ToastType.SUCCESS) DuskVornGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.errorContainer
+    val fg = if (toast.type == ToastType.SUCCESS) DuskVornGreen else MaterialTheme.colorScheme.onErrorContainer
 
     Row(
         modifier = Modifier.fillMaxWidth().background(bg).padding(Spacing.md),
@@ -257,7 +257,7 @@ private fun ApiKeyRow(key: ApiKeyItem, onRevoke: () -> Unit) {
             )
         }
         IconButton(onClick = onRevoke) {
-            Icon(Icons.Filled.DeleteOutline, contentDescription = stringResource(R.string.team_remove), tint = ZrpRed)
+            Icon(Icons.Filled.DeleteOutline, contentDescription = stringResource(R.string.team_remove), tint = DuskVornRed)
         }
     }
 }
@@ -302,14 +302,14 @@ private fun HowToUseCard(clipboard: (String) -> Unit) {
             }
             Text(
                 text = exampleCurl,
-                color = ZrpGreen,
+                color = DuskVornGreen,
                 style = MaterialTheme.typography.bodySmall,
                 fontFamily = FontFamily.Monospace,
             )
         }
 
         Spacer(modifier = Modifier.height(Spacing.sm))
-        Text(text = stringResource(R.string.api_keys_available_endpoints), style = MaterialTheme.typography.labelLarge, color = ZrpRed)
+        Text(text = stringResource(R.string.api_keys_available_endpoints), style = MaterialTheme.typography.labelLarge, color = DuskVornRed)
         Text(
             text = "GET /api/external/me: " + stringResource(R.string.api_keys_endpoint_me),
             style = MaterialTheme.typography.bodySmall,
@@ -361,7 +361,7 @@ private fun ApiKeysPlanInfoCard(state: ApiKeysUiState) {
                 Text(text = stringResource(R.string.api_keys_current_plan), style = MaterialTheme.typography.bodyMedium)
                 Text(text = state.plan.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.bodySmall)
             }
-            Text(text = stringResource(R.string.api_keys_access_enabled), color = ZrpGreen, style = MaterialTheme.typography.labelMedium)
+            Text(text = stringResource(R.string.api_keys_access_enabled), color = DuskVornGreen, style = MaterialTheme.typography.labelMedium)
         }
     }
 }
@@ -427,7 +427,7 @@ private fun NewKeyDialog(plainKey: String, onDone: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDone,
-        title = { Text(stringResource(R.string.api_keys_key_generated), color = ZrpGreen) },
+        title = { Text(stringResource(R.string.api_keys_key_generated), color = DuskVornGreen) },
         text = {
             Column {
                 Text(text = stringResource(R.string.api_keys_copy_now_warning), style = MaterialTheme.typography.bodySmall)
@@ -450,7 +450,7 @@ private fun NewKeyDialog(plainKey: String, onDone: () -> Unit) {
                 Text(text = stringResource(R.string.api_keys_try_it_now), style = MaterialTheme.typography.labelSmall)
                 Text(
                     text = "curl -H \"Authorization: Bearer $plainKey\" \\\n  $CURL_TARGET",
-                    color = ZrpGreen,
+                    color = DuskVornGreen,
                     style = MaterialTheme.typography.bodySmall,
                     fontFamily = FontFamily.Monospace,
                 )
