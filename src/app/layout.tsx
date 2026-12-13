@@ -235,7 +235,8 @@ export default async function RootLayout({
   // LanguageContext mounts (unchanged, pre-existing tradeoff) - only the
   // attributes controlling reading direction and assistive-tech language
   // are corrected up front.
-  const cookieLang = (await cookies()).get("zrp-lang")?.value as Language | undefined;
+  const cookieStore = await cookies();
+  const cookieLang = (cookieStore.get("duskvorn-lang")?.value ?? cookieStore.get("zrp-lang")?.value) as Language | undefined;
   const initialLang: Language =
     cookieLang && SUPPORTED_LANG_CODES.includes(cookieLang) ? cookieLang : "en";
   const initialDir = RTL_LANGUAGES.includes(initialLang) ? "rtl" : "ltr";
