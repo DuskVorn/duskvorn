@@ -36,7 +36,7 @@ import com.duskvorn.social.mobile.data.TokenStore
  * its own instead of leaking a handshake for a screen that's gone.
  */
 object ZrpSocket {
-    private const val SOCKET_URL = "https://zrp.one"
+    private const val SOCKET_URL = "https://www.duskvorn.com"
     private const val SOCKET_PATH = "/api/socket.io"
 
     fun connect(tokenStore: TokenStore): Socket {
