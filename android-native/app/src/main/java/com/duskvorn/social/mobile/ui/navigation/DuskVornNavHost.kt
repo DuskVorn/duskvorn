@@ -219,7 +219,7 @@ fun DuskVornNavHost(
     onLogout: () -> Unit,
     currentUser: MobileUser?,
     windowSizeClass: WindowSizeClass,
-    // Hoisted from ZrpSocialApp (MainActivity.kt) - one Activity-scoped
+    // Hoisted from DuskVornApplication (MainActivity.kt) - one Activity-scoped
     // CallViewModel for the whole logged-in session, not created inside
     // ConversationScreen itself. See ConversationScreen.kt's own
     // callViewModel parameter comment for why.
@@ -389,7 +389,7 @@ fun DuskVornNavHost(
     // one the website's own parseContent uses) - no spaces or reserved
     // path characters, so this never needs URL-encoding.
     val goToHashtag: (String) -> Unit = { tag -> navController.navigate("hashtag/$tag") }
-    // Deliberately no saveState/restoreState here (see ZrpBottomBar's own
+    // Deliberately no saveState/restoreState here (see DuskVornBottomBar's own
     // onClick, which has the identical fix and KDoc explaining why) -
     // this app's NavHost is one flat graph of ~86 sibling destinations,
     // not per-tab nested graphs, so that Google-sample pattern's
@@ -525,7 +525,7 @@ fun DuskVornNavHost(
     // MusicScreen and MusicQueueScreen, so leaving either of those - to
     // an artist page, the feed, anywhere - hid the only on-screen
     // playback control while the track kept playing. Living in the
-    // Scaffold's bottomBar slot (above ZrpBottomBar) also means the
+    // Scaffold's bottomBar slot (above DuskVornBottomBar) also means the
     // NavHost's innerPadding grows to include it, so no screen's content
     // is ever covered by it.
     val musicPlayerState by musicPlayerViewModel.state.collectAsState()
@@ -577,7 +577,7 @@ fun DuskVornNavHost(
                         )
                     }
                 }
-                ZrpBottomBar(
+                DuskVornBottomBar(
                     navController = navController,
                     unreadMessageCount = unreadMessageCount,
                     onOtherTabSelected = {
@@ -1933,7 +1933,7 @@ fun DuskVornNavHost(
                 // callers already send as the FCM `url` data field for
                 // EVERY notification type that references a post (like,
                 // repost, comment, reply, mention alike - see
-                // ZrpFirebaseMessagingService's own deep-link tap intent)
+                // DuskVornFirebaseMessagingService's own deep-link tap intent)
                 // - the payload carries no type, only this URL, so
                 // there is no way to route a push tap by type the way
                 // NotificationsScreen's in-app onOpenPost/onOpenComments
@@ -2031,7 +2031,7 @@ fun DuskVornNavHost(
 }
 
 @Composable
-private fun ZrpBottomBar(
+private fun DuskVornBottomBar(
     navController: androidx.navigation.NavHostController,
     unreadMessageCount: Int,
     onOtherTabSelected: () -> Unit,
