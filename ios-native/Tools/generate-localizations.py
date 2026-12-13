@@ -146,7 +146,13 @@ def load_extra_strings() -> tuple[dict[str, str], dict[str, dict[str, str]]]:
     """
     with open(EXTRA_FILE, encoding="utf-8") as handle:
         doc = json.load(handle)
-    return (\n        {key: normalize_brand(value) for key, value in doc["strings"].items()},\n        {lang: {key: normalize_brand(value) for key, value in values.items()} for lang, values in doc.get("translations", {}).items()},\n    )
+    return (
+        {key: normalize_brand(value) for key, value in doc["strings"].items()},
+        {
+            lang: {key: normalize_brand(value) for key, value in values.items()}
+            for lang, values in doc.get("translations", {}).items()
+        },
+    )
 
 
 PLACEHOLDER_RE = re.compile(r"\{[a-zA-Z]+\}")
