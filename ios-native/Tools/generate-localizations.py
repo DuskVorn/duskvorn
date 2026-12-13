@@ -53,8 +53,8 @@ PAIR_RE = re.compile(r'^\s*"([^"]+)":\s*"((?:[^"\\]|\\.)*)"', re.M)
 
 def normalize_brand(value: str) -> str:
     """Keep legacy catalogue copy from surfacing the retired public brand."""
-    value = re.sub(r"(?i)https?://(?:www\\.)?zrp\\.one", "https://www.duskvorn.com", value)
-    return re.sub(r"(?i)\\bZRP\\b", "DuskVorn", value)
+    value = re.sub(r"(?i)https?://(?:www\.)?zrp\.one", "https://www.duskvorn.com", value)
+    return re.sub(r"(?i)\bZRP\b", "DuskVorn", value)
 
 
 def parse_translations() -> tuple[list[str], dict[str, dict[str, str]]]:
