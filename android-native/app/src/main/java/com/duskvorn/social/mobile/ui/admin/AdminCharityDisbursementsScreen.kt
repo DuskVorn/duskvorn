@@ -60,7 +60,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminCharityDisbursement
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val disbursedAtFormat = ThreadLocal.withInitial {
@@ -341,7 +341,7 @@ private fun RecordDisbursementCard(
                 CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             } else {
                 TextButton(onClick = onSubmit) {
-                    Text(stringResource(R.string.admin_charity_submit), color = ZrpRed)
+                    Text(stringResource(R.string.admin_charity_submit), color = DuskVornRed)
                 }
                 TextButton(onClick = onCancel) { Text(stringResource(R.string.admin_reports_cancel)) }
             }
@@ -364,7 +364,7 @@ private fun DisbursementRow(disbursement: AdminCharityDisbursement) {
             Text(
                 text = formatDisbursementAmount(disbursement.amount, disbursement.currency),
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
             )
         }
 
@@ -403,7 +403,7 @@ private fun DisbursementRow(disbursement: AdminCharityDisbursement) {
                 onClick = { runCatching { uriHandler.openUri(url) } },
                 modifier = Modifier.padding(top = Spacing.xs),
             ) {
-                Text(stringResource(R.string.admin_charity_view_proof), color = ZrpRed)
+                Text(stringResource(R.string.admin_charity_view_proof), color = DuskVornRed)
             }
         }
     }
