@@ -12,7 +12,6 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 const COOKIE_NAME = "duskvorn-lang";
-const LEGACY_COOKIE_NAME = "zrp-lang";
 const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
 function getCookie(name: string): string | null {
@@ -60,10 +59,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const currentCookieLang = getCookie(COOKIE_NAME);
-    const cookieLang = (currentCookieLang ?? getCookie(LEGACY_COOKIE_NAME)) as Language | null;
+    const cookieLang = currentCookieLang as Language | null;
     if (cookieLang && SUPPORTED_CODES.includes(cookieLang)) {
       setLanguageState(cookieLang);
-      if (!currentCookieLang) setCookie(COOKIE_NAME, cookieLang);
     } else {
       const detected = detectBrowserLanguage();
       setLanguageState(detected);
