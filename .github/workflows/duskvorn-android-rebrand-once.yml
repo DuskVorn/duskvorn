@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
 
           # Preserve the API header verbatim until the backend contract is verified.
-          find android-native android -type f \\( -name '*.kt' -o -name '*.java' -o -name '*.xml' -o -name '*.gradle' -o -name '*.kts' -o -name '*.properties' -o -name '*.md' \\) -print0 |
+          find android-native android -type f \( -name '*.kt' -o -name '*.java' -o -name '*.xml' -o -name '*.gradle' -o -name '*.kts' -o -name '*.properties' -o -name '*.md' \) -print0 |
             xargs -0 -r perl -0pi -e 's/X-Zrp-Platform/__DUSKVORN_LEGACY_PLATFORM_HEADER__/g; s/Zrp/DuskVorn/g; s/ZRP/DuskVorn/g; s/__DUSKVORN_LEGACY_PLATFORM_HEADER__/X-Zrp-Platform/g'
 
           # Rename Kotlin source files to match their new public type names.
@@ -34,7 +34,7 @@ jobs:
             mkdir -p android/app/src/main/java/com/duskvorn/social
             git mv android/app/src/main/java/one/zrp/social/MainActivity.java android/app/src/main/java/com/duskvorn/social/MainActivity.java
             rmdir -p android/app/src/main/java/one/zrp/social 2>/dev/null || true
-            sed -i 's/package one\\.zrp\\.social;/package com.duskvorn.social;/' android/app/src/main/java/com/duskvorn/social/MainActivity.java
+            sed -i 's/package one\.zrp\.social;/package com.duskvorn.social;/' android/app/src/main/java/com/duskvorn/social/MainActivity.java
           fi
 
           # Remove this one-shot workflow from the resulting source tree.
