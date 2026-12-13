@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /*
- * The ZRP Community & Leadership Code: one hub page distinguishing four
+ * The DuskVorn Community & Leadership Code: one hub page distinguishing four
  * levels of responsibility (Community Guidelines, Ambassador Code,
  * Country Manager Code, Leadership/Staff Standards) plus the shared
  * Reporting/Moderation/Appeals machinery that already exists.
