@@ -37,4 +37,4 @@ jobs:
         run: |
           curl --fail-with-body --silent --show-error \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            "https://zrp.one/api/cron/expire-ad-campaigns"
+            "https://www.duskvorn.com/api/cron/expire-ad-campaigns"
