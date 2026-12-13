@@ -11,7 +11,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // LiveKit's Android SDK (legacy ZRP Live Audio feature) pulls in
+        // LiveKit's Android SDK (legacy DuskVorn Live Audio feature) pulls in
         // com.github.davidliu:audioswitch as a transitive dependency, which is
         // only published on JitPack, not Maven Central/Google.
         maven { url 'https://jitpack.io' }
