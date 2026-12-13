@@ -47,7 +47,7 @@ enum VoipPushPayloadParser {
 /// convention: minimal identifiers in a push payload, real content
 /// fetched/received afterward - see this task's payload-minimality
 /// requirement). The actual SDP arrives the normal way, over
-/// `ZrpSocket`'s "incoming-call" event, once this coordinator connects
+/// `DuskVornSocket`'s "incoming-call" event, once this coordinator connects
 /// the socket - server.js/socket-authz.js's `pendingFor()` redelivers
 /// that event to a reconnecting client if the call is still ringing,
 /// which is what makes answering an app-was-terminated call possible at
@@ -98,7 +98,7 @@ final class VoipPushCoordinator: NSObject, ObservableObject {
         pushRegistry = registry
     }
 
-    /// Called from `ZRPSocialApp`'s launch-time `.task`, once its own
+    /// Called from `DuskVornApp`'s launch-time `.task`, once its own
     /// `@StateObject`s exist - see `PushCoordinator.attach` for the
     /// identical two-phase-init reasoning.
     func attach(
