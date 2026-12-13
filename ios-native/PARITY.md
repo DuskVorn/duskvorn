@@ -7,7 +7,7 @@ Living audit of what DuskVorn actually does today across the **backend**, the
 > **Scope note.** Everything in this document was verified by reading the
 > real source in this repository: `src/app/api/**/route.ts`,
 > `prisma/schema.prisma`, `src/app/**/page.tsx`, and
-> `android-native/app/src/main/java/one/zrp/social/mobile/**`. Nothing here
+> `android-native/app/src/main/java/com/duskvorn/social/mobile/**`. Nothing here
 > is carried over from documentation, prior conversations, or assumption. A
 > feature that only appears in a README is not recorded as existing.
 
@@ -542,7 +542,7 @@ what those platforms ship today.
 | Category filter | same route, the five `HELP_CATEGORIES` | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Campaign detail | `GET /api/help/{id}`: reading it counts a view for anyone but the organiser | ✅ | ✅ | ✅ gallery, organiser, needs, description, and progress when money is one of the needs | IMPLEMENTED |
 | Offer supplies / skills / time | `POST /api/help/{id}/offer`: accepts exactly those three, refuses `MONEY` | ✅ | ✅ | ✅ one button per need the campaign actually asks for; a money-only campaign gets none rather than a control that cannot work | IMPLEMENTED |
-| **Contribute money** | `POST /api/help/{id}/contribute`: calls `rejectNativePayment()` | ✅ | ⬜ | ❌ **deliberately absent.** Every request from this app carries `x-zrp-native-app`, so that route can only refuse it (Apple 3.1.1). A button could produce nothing but that refusal | OUT OF SCOPE (store policy) |
+| **Contribute money** | `POST /api/help/{id}/contribute`: calls `rejectNativePayment()` | ✅ | ⬜ | ❌ **deliberately absent.** Every request from this app carries `x-duskvorn-native-app`, so that route can only refuse it (Apple 3.1.1). A button could produce nothing but that refusal | OUT OF SCOPE (store policy) |
 | Report a campaign | `POST /api/reports` (`campaignId`) | ✅ | ✅ | ✅ toolbar flag button on the campaign screen, hidden for the organizer's own campaign (`ReportRequest.Target.campaign`, Task #5 fix) | IMPLEMENTED |
 | Create a campaign | `POST /api/help`: `organization` badge only | ✅ | ✅ | ⬜ the badge is granted by manual verification off the app, so a composer would refuse almost everyone who opened it. The website's own `help.orgOnlyNote` is shown instead | MISSING (by design) |
 | Raised / goal figures | serialised as decimal strings by `jsonWithDecimals` | ✅ | ✅ | ✅ shown exactly as the server formatted them; a float is derived only for the progress bar's width, never for a figure on screen | IMPLEMENTED |
@@ -857,7 +857,7 @@ to the DuskVorn design reference:
 | Surface | What it carries |
 | --- | --- |
 | **Bottom bar** (`DuskVornTabBar`) | Home, Search, **Create** (raised red circle), Messages, Profile. Hand-drawn rather than a `TabView` bar, because Create is a button that opens the composer and hands the current screen back, not a tab with a stack of its own. |
-| **Top bar** (`zrpRootChrome`) | The menu button on all four roots; on Home also the DuskVorn mark and the notifications bell with its unread pip. |
+| **Top bar** (`duskvornRootChrome`) | The menu button on all four roots; on Home also the DuskVorn mark and the notifications bell with its unread pip. |
 | **Navigation menu** (`DuskVornMenuView`) | Every remaining destination, in four groups. A sliding drawer on iPhone, a permanent column on a regular-width iPad. |
 
 **This corrects the previous shell.** Notifications was a sixth tab, and
@@ -1024,7 +1024,7 @@ two rows above.
 | --- | --- |
 | **Admin console: News Network's Feeds/Sources/editorial-queue/Publications sub-areas** | Not built in this pass - see the **Admin Console (phase 2c)** section above. The overview/control-panel (status, pause/resume, manual run) is built; these four management surfaces are not. |
 | **Admin console: Support ticket assignment** (`PUT .../tickets/{id}` `{assignedTo}`) | Would need a staff-member picker this pass didn't build. The field is read (an already-assigned admin shows) but not writable from iOS. |
-| Tips, plan upgrade, premium-post purchase, help/charity contribution, creator withdrawals | Blocked in native apps by `rejectNativePayment()` (Apple 3.1.1). iOS **must** send `x-zrp-native-app: 1` and must not surface this UI. See [Store policy](#store-policy-constraint). |
+| Tips, plan upgrade, premium-post purchase, help/charity contribution, creator withdrawals | Blocked in native apps by `rejectNativePayment()` (Apple 3.1.1). iOS **must** send `x-duskvorn-native-app: 1` and must not surface this UI. See [Store policy](#store-policy-constraint). |
 | **Ads**: advertiser side (`/api/ads/campaigns`, `src/app/ads`, `src/app/ads/new`) | Campaign creation is ad *spend*: money leaving an advertiser's account for placement. That is a commerce surface with the same store-policy exposure as the payment routes above, and it is a desk task besides. **The viewing side is a different question and is now built** (see the Ads section below). |
 | **Creator Studio**: earnings half (`/api/creator/dashboard`, `/withdraw`) | Balance, tips, premium revenue and withdrawals are the monetisation surface the row above already excludes. |
 
@@ -1033,18 +1033,17 @@ two rows above.
 ## Store policy constraint
 
 `src/lib/native-payment-policy.ts` + `.server.ts` reject requests carrying
-`x-zrp-native-app: 1` on `/api/creator/tip`, `/api/creator/premium-purchase`,
+`x-duskvorn-native-app: 1` on `/api/creator/tip`, `/api/creator/premium-purchase`,
 `/api/payment/crypto`, and `/api/help/{id}/contribute` with HTTP 403 and code
 `NATIVE_PAYMENT_DISABLED`. The iOS `ApiClient` sends that header on **every**
 request, and the iOS app surfaces none of those four flows. Server-side
 enforcement remains the real boundary; the header is defense in depth.
 
-> **Android observation (reported, not fixed):** `android-native`'s
-> `ApiClient` does not send `x-zrp-native-app`. It is not currently a defect
-> (the Android app surfaces none of the four restricted flows, so it never
-> reaches those routes), but it means the server-side guard would not fire if
-> one were ever added. Raising it here for the Android owner; **no Android
-> file was changed.**
+> **Android parity:** `ApiClient` now sends `x-duskvorn-native-app: 1` on
+> native API requests. The server accepts both this DuskVorn header and the
+> legacy header during the installed-client transition, so older releases
+> remain protected. Android also sends `X-DuskVorn-Platform` for signup
+> attribution; the server accepts the legacy platform header as a fallback.
 
 ---
 
@@ -1579,7 +1578,7 @@ at upload with a misleading error.
 
 To finish this, someone with the account must supply, as repository
 secrets: the Apple Distribution certificate and its password, the App
-Store provisioning profile for `one.zrp.social` (or whichever identifier
+Store provisioning profile for `com.duskvorn.social` (or whichever identifier
 is chosen - see S2), and an App Store Connect API key. None of that can
 be produced from inside this repo.
 
@@ -1587,7 +1586,7 @@ be produced from inside this repo.
 
 `ios-native` and the existing Capacitor shell (`ios/App`, and
 `capacitor.config.ts`) both declare `PRODUCT_BUNDLE_IDENTIFIER =
-one.zrp.social`. **Two apps cannot share one identifier on the App
+com.duskvorn.social`. **Two apps cannot share one identifier on the App
 Store.**
 
 If the native app is intended to *replace* the shell - which is what this
@@ -1644,7 +1643,7 @@ It then reuses `findOrCreateOAuthUser`, the exact function NextAuth's own
 `{sessionToken, cookieName, expiresInSeconds, user}` envelope as the
 password and Google routes.
 
-Both audiences are accepted: the bundle ID `one.zrp.social` for the
+Both audiences are accepted: the bundle ID `com.duskvorn.social` for the
 native flow and `APPLE_CLIENT_ID` (the Services ID) for the web one.
 `APPLE_NATIVE_CLIENT_ID` overrides the former if the bundle ID ever
 changes.
@@ -1663,7 +1662,7 @@ which is exactly that one time. Username generation is
 was invented.
 
 **What remains is outside this repository:** "Sign In with Apple" must be
-enabled for the `one.zrp.social` App ID in the Apple Developer portal.
+enabled for the `com.duskvorn.social` App ID in the Apple Developer portal.
 The entitlement is declared in `Supporting/DuskVorn.entitlements`; until
 the portal capability exists a *signed* build cannot provision. Unsigned
 CI builds are unaffected.
@@ -1681,7 +1680,7 @@ Two concrete gaps:
    and return the same `{sessionToken, cookieName, expiresInSeconds, user}`
    envelope.
 2. **Audience mismatch.** `APPLE_CLIENT_ID` is a **Services ID** (web flow).
-   Native Sign in with Apple presents the **bundle ID** (`one.zrp.social`)
+   Native Sign in with Apple presents the **bundle ID** (`com.duskvorn.social`)
    as `aud`. The verifier must accept both.
 
 Also unresolved server-side: Apple's name/email are returned **only on the
@@ -1937,7 +1936,7 @@ Info.plist`'s `UIBackgroundModes` gained `remote-notification` and
 `voip` (alongside the pre-existing `audio` for Music) - `voip` in
 particular is not optional paperwork: `PKPushRegistry` cannot receive
 VoIP pushes without it. Neither capability is yet enabled for the
-`one.zrp.social` App ID in the Apple Developer portal (there is no
+`com.duskvorn.social` App ID in the Apple Developer portal (there is no
 Apple Developer account for this app at all - the same real-world gap
 Sign In with Apple's own entitlement note already documents), so a
 *signed* build will fail to provision until then; the unsigned CI build
