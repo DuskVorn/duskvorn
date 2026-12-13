@@ -88,7 +88,7 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.GifPickerDialog
 import com.duskvorn.social.mobile.ui.components.MentionSuggestionsRow
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpComposerField
+import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
 import com.duskvorn.social.mobile.ui.components.applyMentionSelection
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
@@ -144,7 +144,7 @@ fun CreatePostScreen(
     // The ViewModel's own `content` is the source of truth (submit(),
     // the draft store, and the poll-question content fallback all read
     // it), but @mention detection needs the cursor position too, which
-    // a bare String can't carry - see ZrpComposerField's TextFieldValue
+    // a bare String can't carry - see DuskVornComposerField's TextFieldValue
     // overload and findMentionQuery's own KDoc. This mirrors
     // PostComposer.tsx's own text/cursorPosition pair, just carried in
     // one TextFieldValue instead of two separate pieces of state.
@@ -210,7 +210,7 @@ fun CreatePostScreen(
     // it collapsed and nothing the user typed could be seen. The field
     // now has a real minimum height and the whole column scrolls; the
     // focused field brings its cursor into view on its own. No
-    // navigationBarsPadding here: ZrpNavHost's Scaffold already applies
+    // navigationBarsPadding here: DuskVornNavHost's Scaffold already applies
     // that inset and counting it twice is its own bug.
     Column(
         modifier = Modifier
@@ -351,7 +351,7 @@ fun CreatePostScreen(
         // recruitment-specific copy only when relevant; ARTICLE splits
         // into its own title field below instead.
         if (state.postType != PostCreationType.ARTICLE) {
-            ZrpComposerField(
+            DuskVornComposerField(
                 value = composerField,
                 onValueChange = { newValue ->
                     composerField = newValue
@@ -379,7 +379,7 @@ fun CreatePostScreen(
             // The article's own title/teaser - still the same `content`
             // field underneath (mentions still work here, same as web),
             // just single-line-ish and visually distinct from the body.
-            ZrpComposerField(
+            DuskVornComposerField(
                 value = composerField,
                 onValueChange = { newValue ->
                     composerField = newValue
