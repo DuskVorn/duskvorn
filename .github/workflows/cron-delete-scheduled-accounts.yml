@@ -43,4 +43,4 @@ jobs:
         run: |
           curl --fail-with-body --silent --show-error \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            "https://zrp.one/api/cron/delete-scheduled-accounts"
+            "https://www.duskvorn.com/api/cron/delete-scheduled-accounts"
