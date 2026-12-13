@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 // SITE_URL, which could silently drift from the root layout's if the
 // domain ever changed. Every file in src/app that builds an absolute
 // URL for openGraph.url/canonical should import these instead.
-export const SITE_URL = "https://zrp.one";
-export const SITE_NAME = "ZRP Social";
-export const TWITTER_HANDLE = "@zrp_social";
+export const SITE_URL = "https://www.duskvorn.com";
+export const SITE_NAME = "DuskVorn";
+export const TWITTER_HANDLE = "@duskvorn";
 
 /**
  * URL for this page's branded default social-preview image
@@ -77,7 +77,7 @@ interface SocialMetadataOptions {
  *     title: "About Us",
  *     description: "...",
  *     alternates: { canonical: "/about" },
- *     ...buildSocialMetadata({ title: "About ZRP Social", description: "...", path: "/about" }),
+ *     ...buildSocialMetadata({ title: "About DuskVorn", description: "...", path: "/about" }),
  *   };
  *
  * Dynamic, DB-backed routes (profile, post, news article, ...) that
