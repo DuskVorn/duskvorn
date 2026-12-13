@@ -24,6 +24,7 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "scripts/**"
       - "android-native/**"
       - "ios-native/**"
       - "public/**"
