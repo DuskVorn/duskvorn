@@ -15,3 +15,10 @@ package com.duskvorn.social.mobile.data
 object DuskVornErrors {
     const val NETWORK = "Couldn't reach DuskVorn. Check your connection and try again."
 }
+
+
+/** Temporary source-compatibility bridge for repositories not yet migrated. */
+@Deprecated("Use DuskVornErrors")
+object ZrpErrors {
+    const val NETWORK = DuskVornErrors.NETWORK
+}
