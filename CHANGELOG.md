@@ -60,7 +60,7 @@ the full picture and the exact capability boundary per platform.
   server-side verification/schema and a devnet-automatic/mainnet-manual
   deployment pipeline (`.github/workflows/solana-program-ci.yml`). Fully
   documented in
-  [`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md).
+  [`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md).
   **Mainnet has not been deployed**; there is no mainnet program ID in
   this repository.
 - A policy-grounded cross-platform capability matrix
@@ -403,7 +403,7 @@ merged GitHub history at the time of this release.
   Actions cron schedule, which this repository's own run history showed
   delivering only ~43% of its scheduled runs. The GitHub Actions workflow
   remains as a backup trigger (now firing twice hourly). See
-  [docs/zrp-news-network.md](docs/zrp-news-network.md#schedule) (#239,
+  [docs/duskvorn-news-network.md](docs/duskvorn-news-network.md#schedule) (#239,
   #244).
 
 ### Fixed

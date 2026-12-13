@@ -48,7 +48,7 @@ function isValidPublicKey(value: string): boolean {
  * feeTransactionId for these rows - only feeAmount, in SOL. This replaces
  * the old pump.fun-backed creation path (venue PUMP_CURVE), which has
  * been removed from ZRP's own creation UI entirely - see
- * docs/zrp-launchpad-deployment.md.
+ * docs/duskvorn-launchpad-deployment.md.
  */
 export async function POST(req: NextRequest) {
   try {

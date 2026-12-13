@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- allowBackup="false": this WebView loads the live, authenticated
-         zrp.one session (see capacitor.config.ts - server.url), so its
+         www.duskvorn.com session (see capacitor.config.ts - server.url), so its
          cookie jar/local storage IS the session. android-native's own
          manifest already made this exact fix (see its identical
          comment) for the token it stores locally; this Capacitor shell

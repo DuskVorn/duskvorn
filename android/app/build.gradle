@@ -21,10 +21,10 @@ if (hasReleaseSigning) {
 }
 
 android {
-    namespace = "one.zrp.social"
+    namespace = "com.duskvorn.social"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "one.zrp.social"
+        applicationId "com.duskvorn.social"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

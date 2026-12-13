@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where a zrp.one link leads inside the app.
+/// Where a DuskVorn or legacy zrp.one link leads inside the app.
 ///
 /// A tab and, when the link names something deeper than that tab's root,
 /// a route to push into it.
@@ -14,16 +14,16 @@ struct DeepLinkTarget: Equatable {
     }
 }
 
-/// Translates a ZRP web URL into the screen that shows the same thing.
+/// Translates a DuskVorn web URL into the screen that shows the same thing.
 ///
 /// One parser for every source of an incoming link: universal links, a
-/// notification's payload, and a zrp.one URL tapped inside a post. The
+/// notification's payload, and a DuskVorn URL tapped inside a post. The
 /// paths are the website's own - `/post/{id}`, `/profile/{username}`,
 /// `/hashtag/{tag}` and the rest - and are the same ones Android
-/// registers as App Links, so a link shared from any ZRP client opens the
+/// registers as App Links, so a link shared from any DuskVorn client opens the
 /// same place on both.
 ///
-/// Anything this app has no screen for returns `nil`, and the caller
+/// Legacy zrp.one links remain accepted during the domain transition.\n/// Anything this app has no screen for returns `nil`, and the caller
 /// falls back to opening the page on the web. That is deliberate: a link
 /// to a module iOS has not built yet should show the real page in a
 /// browser, not be swallowed by the app.
@@ -33,12 +33,12 @@ enum DeepLink {
     /// optional `www.`, because links are shared as typed.
     static func isZrpHost(_ url: URL) -> Bool {
         guard let host = url.host()?.lowercased() else { return false }
-        return host == "zrp.one" || host == "www.zrp.one"
+        return host == "duskvorn.com" || host == "www.duskvorn.com"\n            || host == "zrp.one" || host == "www.zrp.one"
     }
 
     /// The target a URL names, or `nil` if the app has no screen for it.
     ///
-    /// Only `https` on the ZRP domain is accepted. A link on any other
+    /// Only `https` on a supported first-party domain is accepted. A link on any other
     /// host is somebody else's page and is never claimed.
     static func target(for url: URL) -> DeepLinkTarget? {
         guard url.scheme?.lowercased() == "https", isZrpHost(url) else { return nil }
@@ -69,7 +69,7 @@ enum DeepLink {
             .map { String($0).removingPercentEncoding ?? String($0) }
 
         guard let first = segments.first else {
-            // "https://zrp.one" and "https://zrp.one/" are the timeline.
+            // The root of either supported domain is the timeline.
             return DeepLinkTarget(.home)
         }
 
@@ -301,7 +301,7 @@ enum DeepLink {
     }
 
     /// A single unmatched segment is only treated as a username when it
-    /// looks like one. ZRP usernames are letters, digits and underscores;
+    /// looks like one. Usernames are letters, digits and underscores;
     /// anything with a dot, a dash or a space is far more likely to be a
     /// page this app does not know about.
     private static func isPlausibleUsername(_ value: String) -> Bool {

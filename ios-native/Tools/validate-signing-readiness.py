@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pre-flight check for a REAL signed archive/export of ZRP Social iOS.
+Pre-flight check for a REAL signed archive/export of DuskVorn iOS.
 
 This exists because `xcodebuild archive` without a team produces a wall of
 Xcode's own signing diagnostics ("No profiles found", "Signing for
@@ -115,7 +115,7 @@ def main() -> int:
     print(f"OK: CODE_SIGN_STYLE is Automatic in all {len(sign_styles)} build configuration(s) that declare it.")
 
     bundle_ids = sorted(set(re.findall(r"PRODUCT_BUNDLE_IDENTIFIER\s*=\s*([\w.]+);", pbxproj_text)))
-    app_bundle_id = "one.zrp.social"
+    app_bundle_id = "com.duskvorn.social"
     if app_bundle_id not in bundle_ids:
         fail(
             f"Expected app bundle identifier '{app_bundle_id}' not found in project.pbxproj "

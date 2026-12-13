@@ -1,16 +1,16 @@
-# ZRP Social
+# DuskVorn
 
 > A safer, more private and human-centered social platform.
 
-[![Website](https://img.shields.io/badge/Website-zrp.one-red?style=flat-square)](https://zrp.one)
-[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-black?style=flat-square)](https://zrp.one)
+[![Website](https://img.shields.io/badge/Website-duskvorn.com-red?style=flat-square)](https://www.duskvorn.com)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-black?style=flat-square)](https://www.duskvorn.com)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
 
-**ZRP Social** is an independent Swiss/European social platform designed
+**DuskVorn** is an independent Swiss/European social platform designed
 around privacy, safety, freedom of expression, meaningful connections and a
 more human digital experience.
 
-ZRP brings social networking, messaging, short-form video, music, creator
+DuskVorn brings social networking, messaging, short-form video, music, creator
 tools, discovery, AI-assisted features and community support into one
 connected platform, served to a web client and to native Android and iOS
 clients from a single backend.
@@ -22,17 +22,17 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 
 ## Contents
 
-- [Why ZRP](#why-zrp)
+- [Why DuskVorn](#why-duskvorn)
 - [Platforms](#platforms)
 - [Core features](#core-features)
 - [Messaging](#messaging)
-- [ZRP Live](#zrp-live)
-- [ZRP Launchpad](#zrp-launchpad)
-- [ZRP Music](#zrp-music)
+- [DuskVorn Live](#duskvorn-live)
+- [DuskVorn Launchpad](#duskvorn-launchpad)
+- [DuskVorn Music](#duskvorn-music)
 - [Creator Studio](#creator-studio)
-- [ZRP AI](#zrp-ai)
-- [ZRP News Network](#zrp-news-network)
-- [ZRP Help](#zrp-help)
+- [DuskVorn AI](#duskvorn-ai)
+- [DuskVorn News Network](#duskvorn-news-network)
+- [DuskVorn Help](#duskvorn-help)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
 - [Geography, discovery and analytics](#geography-discovery-and-analytics)
@@ -55,11 +55,11 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 
 ---
 
-## Why ZRP
+## Why DuskVorn
 
 Social media has become increasingly complex, invasive and fragmented.
 
-ZRP is built around a different philosophy:
+DuskVorn is built around a different philosophy:
 
 - Privacy is treated as a core product principle, not a settings page.
 - Communities need meaningful safety tools, not just a report button.
@@ -70,14 +70,14 @@ ZRP is built around a different philosophy:
 - One platform should bring people, creators, communities and content
   together.
 
-ZRP is designed as a connected social ecosystem rather than another
+DuskVorn is designed as a connected social ecosystem rather than another
 single-purpose social application.
 
 ---
 
 ## Platforms
 
-ZRP is developed as a multi-platform ecosystem sharing one backend:
+DuskVorn is developed as a multi-platform ecosystem sharing one backend:
 
 - **Web application**: Next.js, the primary and most complete client.
 - **Native Android application**: Kotlin / Jetpack Compose
@@ -141,7 +141,7 @@ same contract. See
 for the category list, trigram-index approach and exact per-platform
 status.
 
-**ZRP Discover** (`/discover`, Web) is a separate, vertical swipeable
+**DuskVorn Discover** (`/discover`, Web) is a separate, vertical swipeable
 video feed in the style of a ranked short-form feed. It reuses the same
 video `Post` rows Shorts already serves rather than a parallel content
 type, and ranks them server-side (`GET /api/discover`,
@@ -172,7 +172,7 @@ Both are available on Web, Android and iOS.
 
 ## Messaging
 
-ZRP includes real-time communication built around privacy and user control:
+DuskVorn includes real-time communication built around privacy and user control:
 
 - Direct messaging with persistent server-side history
 - Real-time delivery over Socket.IO, with online and unread state
@@ -188,7 +188,7 @@ client-supplied user id.
 
 ---
 
-## ZRP Live
+## DuskVorn Live
 
 Real-time audio and video rooms, gated to an active paid plan
 (pro/business/enterprise), implemented end-to-end on **Web, Android and
@@ -262,17 +262,16 @@ implemented on Web, Android and iOS:
 
 ---
 
-## ZRP Launchpad
+## DuskVorn Launchpad
 
-**ZRP Launchpad** (`/launchpad`, `src/lib/launchpad/`,
-`src/app/api/launchpad/**`) is ZRP's own token-creation and DeFi
-surface on Solana. It is **ZRP-native**: the protocol ZRP uses to create
-and trade its own tokens is the **ZRP Launch Program**, a program ZRP
-wrote and controls. Raydium is a separate, third-party protocol ZRP's
-client code also integrates with for a specific, narrower purpose
-described below (liquidity only, never ZRP's launch protocol).
+**DuskVorn Launchpad** (`/launchpad`, `src/lib/launchpad/`,
+`src/app/api/launchpad/**`) is DuskVorn's token-creation and DeFi
+surface on Solana. It uses the **DuskVorn Launch Program**, DuskVorn's
+own token-creation protocol. Raydium is a separate, third-party protocol
+that DuskVorn's client code also integrates with for a specific, narrower purpose
+described below (liquidity only, never DuskVorn's launch protocol).
 
-### ZRP Launch Program (the ZRP-native bonding curve)
+### DuskVorn Launch Program (native bonding curve)
 
 `programs/zrp-launchpad/` is an [Anchor](https://www.anchor-lang.com/)
 (Rust) program with six instructions: `initialize`/`update_config`
@@ -301,15 +300,15 @@ protocol.
 
 **Known limitation**: post-graduation Raydium liquidity is **not yet
 automatic**. `graduate()` sweeps real SOL/tokens to the migration
-authority, but ZRP does not yet auto-seed a Raydium pool from them;
+authority, but DuskVorn does not yet auto-seed a Raydium pool from them;
 creating that pool today requires the existing manual pool-creation
 routes below. See
-[`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md#known-limitation-post-graduation-raydium-liquidity-is-not-yet-automatic).
+[`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md#known-limitation-post-graduation-raydium-liquidity-is-not-yet-automatic).
 
 ### Token creation
 
 Two paths exist. **`/launchpad/create/zrp`** creates a token through the
-ZRP Launch Program above (bonding-curve pricing from the first buy).
+DuskVorn Launch Program above (bonding-curve pricing from the first buy).
 **`/launchpad/create`** mints a plain SPL token (fixed supply, Metaplex
 metadata, no bonding curve) for a flat USDC fee, charged and minted in
 one atomic, wallet-signed transaction; a token-template selector
@@ -320,8 +319,8 @@ bonding-curve graduation.
 
 ### Liquidity: Raydium CPMM
 
-ZRP integrates with [Raydium's](https://raydium.io) existing, audited
-CPMM program as the **liquidity venue** - not as ZRP's launch protocol.
+DuskVorn integrates with [Raydium's](https://raydium.io) existing, audited
+CPMM program as the **liquidity venue** - not as DuskVorn's launch protocol.
 `src/lib/launchpad/raydium-pool-service.ts`/`cpmm-keys.ts`/
 `client-liquidity.ts`/`pool-liquidity-reader.ts` cover real, wallet-
 signed pool creation, add/remove liquidity and LP-token burn, each
@@ -350,7 +349,7 @@ per platform, grounded in Apple/Google's actual current policy text
 - **Web/PWA**: full implementation - every feature above.
 - **Android**: a non-custodial Solana **foundation** is implemented and
   unit-tested (`android-native/.../solana/`, `.../launchpad/`): Base58,
-  Ed25519/PDA derivation, ZRP Launch Program PDA derivation, curve math,
+  Ed25519/PDA derivation, DuskVorn Launch Program PDA derivation, curve math,
   a transaction compiler and a wallet connector, cross-checked against
   this repository's own web (`@solana/web3.js`) implementation's output.
   **No Launchpad screens are wired up to it yet** - trading would also
@@ -375,13 +374,13 @@ and the application fails closed in production (refuses to start)
 rather than silently falling back to the devnet program ID or devnet
 RPC if `ZRP_LAUNCH_PROGRAM_ID`/`NEXT_PUBLIC_SOLANA_RPC_URL` are left
 unset. Full procedure, required secrets and the exact mainnet checklist:
-[`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md).
+[`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md).
 
 ---
 
-## ZRP Music
+## DuskVorn Music
 
-**ZRP Music** is a music experience integrated directly into ZRP Social,
+**DuskVorn Music** is a music experience integrated directly into DuskVorn,
 backed by the same database and media infrastructure as the rest of the
 platform.
 
@@ -394,7 +393,7 @@ It covers:
 - A Music Studio for publishing and managing tracks and albums
 - Cloud audio and artwork storage through a dedicated UploadThing route
 
-Music data is stored through the ZRP backend using Prisma/PostgreSQL.
+Music data is stored through the DuskVorn backend using Prisma/PostgreSQL.
 There is no seeded or mock catalogue; the catalogue is whatever artists
 have actually published.
 
@@ -416,10 +415,10 @@ apps: see [Payments in the native apps](#payments-in-the-native-apps).
 
 ---
 
-## ZRP AI
+## DuskVorn AI
 
-ZRP includes an in-platform AI assistant with persistent conversations and
-message history stored in the ZRP database.
+DuskVorn includes an in-platform AI assistant with persistent conversations and
+message history stored in the DuskVorn database.
 
 The assistant is served through an OpenAI-compatible client pointed at the
 DeepSeek API, configured at runtime. Usage is metered per account: daily
@@ -428,16 +427,16 @@ server-side.
 
 ---
 
-## ZRP News Network
+## DuskVorn News Network
 
 An automated editorial system that publishes concise original news
-summaries through openly-labelled ZRP news desks: ZRP News World, ZRP
-News Switzerland, ZRP Travel and so on.
+summaries through openly labelled DuskVorn news desks, such as DuskVorn
+News World, DuskVorn News Switzerland and DuskVorn Travel.
 
-Each desk is a normal ZRP account flagged as an editorial feed, so news
+Each desk is a normal DuskVorn account flagged as an editorial feed, so news
 posts can be followed, liked, commented on, reposted, reported and
 moderated exactly like any other post. None of them impersonates a
-person: they are named as ZRP desks, they say in their own bios that they
+person: they are named as DuskVorn desks, they say in their own bios that they
 are automated, they carry a distinct editorial badge, and they have no
 password, so no sign-in flow can authenticate as one.
 
@@ -458,13 +457,13 @@ resume, enable feeds and sources one at a time, inspect the source
 material behind every summary, publish corrections, and take posts down.
 
 Full documentation, including pilot activation steps, is in
-[`docs/zrp-news-network.md`](docs/zrp-news-network.md).
+[`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md).
 
 ---
 
-## ZRP Help
+## DuskVorn Help
 
-ZRP Help is a community support layer inside the platform. It allows users
+DuskVorn Help is a community support layer inside the platform. It allows users
 and communities to discover assistance campaigns, contribute to them, offer
 help, report inappropriate campaign content, and request withdrawals for a
 campaign.
@@ -486,7 +485,7 @@ A marketplace for discovering listings and connecting users directly:
 listings and listing details, discovery, favourites, seller listing
 management, and direct messaging between buyer and seller.
 
-**ZRP does not process marketplace payments.** Prices on a listing are
+**DuskVorn does not process marketplace payments.** Prices on a listing are
 informational; transactions are completed directly between users,
 off-platform.
 
@@ -667,7 +666,7 @@ Redis-backed rate limiting · SSRF guard · Sentry
 
 LiveKit (`livekit-server-sdk`, `livekit-client`, plus LiveKit's native
 Android and iOS SDKs): the SFU media transport and recording (Egress)
-backend behind ZRP Live (see [ZRP Live](#zrp-live)).
+backend behind DuskVorn Live (see [DuskVorn Live](#duskvorn-live)).
 
 ### Media
 
@@ -681,14 +680,14 @@ DeepSeek, accessed through the OpenAI-compatible SDK
 
 Solana (`@solana/web3.js`, `@solana/spl-token`) with USDC support, used for
 tips, premium-post purchases, Help contributions, plan upgrade requests,
-creator/campaign withdrawal approvals, and ZRP Live coin purchases. On-chain
+creator/campaign withdrawal approvals, and DuskVorn Live coin purchases. On-chain
 transactions are verified independently server-side. This functionality is
 maintained separately from the core social experience and can evolve
 independently.
 
-**ZRP Launchpad** (see [ZRP Launchpad](#zrp-launchpad)) adds: an
+**DuskVorn Launchpad** adds: an
 [Anchor](https://www.anchor-lang.com/)/Rust program
-(`programs/zrp-launchpad/`, the ZRP Launch Program) for ZRP-native token
+(`programs/zrp-launchpad/`, the DuskVorn Launch Program) for native token
 creation and bonding-curve trading; `@raydium-io/raydium-sdk-v2` for CPMM
 liquidity pools; and Jupiter's aggregator API for non-custodial DEX
 swaps.
@@ -702,11 +701,11 @@ WebRTC · Capacitor
 
 ## Architecture
 
-At a high level, ZRP is one backend serving several clients:
+At a high level, DuskVorn is one backend serving several clients:
 
 ```text
                          ┌─────────────────────┐
-                         │      ZRP Social     │
+                         │      DuskVorn       │
                          │       Clients       │
                          └──────────┬──────────┘
                                     │
@@ -722,7 +721,7 @@ At a high level, ZRP is one backend serving several clients:
                                     │
                                     ▼
                          ┌─────────────────────┐
-                         │     ZRP Backend     │
+                         │    DuskVorn API     │
                          │  REST API + Socket  │
                          └──────────┬──────────┘
                                     │
@@ -805,8 +804,8 @@ npm run dev          # starts server.js (Next.js + Socket.IO)
 | `npm start` | Production server |
 | `npm run lint` | ESLint via `next lint` |
 | `npm test` | Vitest suite |
-| `npm run anchor:test` | ZRP Launch Program's Anchor test suite (`tests/zrp-launchpad.ts`), against a local validator |
-| `npm run launchpad:verify` | Real on-chain verification of a deployed ZRP Launch Program (`scripts/verify-zrp-launchpad.ts`) |
+| `npm run anchor:test` | DuskVorn Launch Program's Anchor test suite (`tests/zrp-launchpad.ts`), against a local validator |
+| `npm run launchpad:verify` | Real on-chain verification of a deployed DuskVorn Launch Program (`scripts/verify-zrp-launchpad.ts`) |
 
 ### Configuration
 
@@ -849,14 +848,14 @@ include:
   the call itself is unaffected)
 - **Blockchain**: `SOLANA_RPC_URL`, `NEXT_PUBLIC_SOLANA_RPC_URL`,
   `SOLANA_WALLET_ADDRESS`, `SOLANA_PRIVATE_KEY`, `NEXT_PUBLIC_USDC_MINT`
-- **ZRP Launchpad (ZRP-native bonding-curve program)**: `ZRP_LAUNCH_PROGRAM_ID` /
+- **DuskVorn Launchpad (legacy protocol identity; program identifiers unchanged)**: `ZRP_LAUNCH_PROGRAM_ID` /
   `NEXT_PUBLIC_ZRP_LAUNCH_PROGRAM_ID` - the deployed program ID for
   `programs/zrp-launchpad/`. **Required in production** once a non-devnet
   deploy exists: both `src/lib/launchpad/zrp-launch-keys.ts` and
   `src/lib/solana-client.ts`'s RPC resolution fail closed (throw rather than
   silently defaulting to the devnet program ID / devnet RPC) when
   `NODE_ENV=production` and the corresponding var is unset. See
-  `docs/zrp-launchpad-deployment.md` for the full devnet→mainnet cutover
+  `docs/duskvorn-launchpad-deployment.md` for the full devnet→mainnet cutover
   procedure.
 - **Live Audio (SFU)**: `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` (paired
   credential for `livekit-server-sdk`; mints room access tokens and
@@ -897,7 +896,7 @@ only when its credentials are present.
 ## Project structure
 
 ```text
-zrp-social-platform/
+duskvorn-core/
 ├── src/
 │   ├── app/               Next.js App Router
 │   │   ├── api/           Shared REST API consumed by every client
@@ -945,13 +944,13 @@ validates generated localizations and source conventions before
 `xcodebuild` compiles Debug and Release on macOS, and the Android modules
 build through Gradle on GitHub-hosted runners.
 
-The ZRP Launch Program (`programs/zrp-launchpad/`) has its own pipeline,
+The DuskVorn Launch Program (`programs/zrp-launchpad/`) has its own pipeline,
 `.github/workflows/solana-program-ci.yml`: `anchor build` plus the full
 `npm run anchor:test` suite (`tests/zrp-launchpad.ts`) against a fresh
 local validator on every PR and push to `main`, then an automatic devnet
 deploy and a real on-chain smoke test (create → buy → sell → graduation).
 Mainnet deploy is a separate, manual-only job - see
-[ZRP Launchpad](#zrp-launchpad).
+[DuskVorn Launchpad](#duskvorn-launchpad).
 
 ---
 
@@ -964,7 +963,7 @@ represents an approved App Store or Google Play listing.
 ### Android
 
 `android-native/` is a Kotlin / Jetpack Compose application
-(`one.zrp.social`, minSdk 24, targetSdk 36) that is replacing the
+(`com.duskvorn.social`, minSdk 24, targetSdk 36) that is replacing the
 Capacitor WebView shell in `android/`. It uses AndroidX and Material 3,
 Navigation Compose, Media3, Coil, WebRTC, LiveKit's Android SDK (Live
 Audio and Live Video), Firebase Cloud Messaging, Google Credential
@@ -973,10 +972,10 @@ Manager, and EncryptedSharedPreferences for session storage.
 It ships full Live Audio and Live Video client screens (rooms, roles,
 moderation, and the gifts/chat/reactions/reminders/replay engagement
 layer) against the backend contract described in
-[ZRP Live](#zrp-live). It also has a non-custodial Solana **foundation**
-(`.../solana/`, `.../launchpad/`: Base58, Ed25519/PDA derivation, the ZRP
+[DuskVorn Live](#duskvorn-live). It also has a non-custodial Solana **foundation**
+(`.../solana/`, `.../launchpad/`: Base58, Ed25519/PDA derivation, the DuskVorn
 Launch Program's own PDA derivation, curve math, a transaction compiler
-and a wallet connector) with its own unit tests, but **no ZRP Launchpad
+and a wallet connector) with its own unit tests, but **no DuskVorn Launchpad
 screens built on top of it yet** - see
 [Platform capability matrix](#platform-capability-matrix).
 
@@ -1000,7 +999,7 @@ frameworks.
 
 It ships full Live Audio and Live Video client screens, including the
 gifts/chat/reactions/reminders/replay engagement layer - see
-[ZRP Live](#zrp-live). It has **no ZRP Launchpad implementation at
+[DuskVorn Live](#duskvorn-live). It has **no DuskVorn Launchpad implementation at
 all**: no Solana code exists in `ios-native/` today, and native
 bonding-curve trading is additionally blocked by Apple's crypto/exchange
 policy regardless - see
@@ -1065,7 +1064,7 @@ Direction, not a delivery commitment. Dates are not promised.
   them.
 - Complete the blocked backend capabilities the native clients need.
 - Extend Trust & Safety tooling and the public transparency reporting.
-- Broaden ZRP Music, Creator Studio and Opportunities.
+- Broaden DuskVorn Music, Creator Studio and Opportunities.
 - Continue expanding localization coverage beyond the current 49
   languages as new markets are prioritized.
 - Wire the Android Launchpad Solana foundation up to real Launchpad
@@ -1073,11 +1072,11 @@ Direction, not a delivery commitment. Dates are not promised.
   Play Console financial-features declaration that requires), and start
   the iOS Launchpad implementation from scratch where store policy
   allows it.
-- Configure a LiveKit Egress storage bucket (S3/GCS/Azure) so ZRP Live
+- Configure a LiveKit Egress storage bucket (S3/GCS/Azure) so DuskVorn Live
   replay/recording can complete instead of answering `503`.
 - Automatically seed a Raydium pool from a bonding curve's swept
   reserves on graduation, closing the one manual step in that flow.
-- Deploy the ZRP Launch Program to Solana mainnet, through the existing
+- Deploy the DuskVorn Launch Program to Solana mainnet, through the existing
   manual, confirmation-gated workflow, once that decision is made.
 - Keep tagging Web releases and publishing GitHub Releases going
   forward: see [Versioning and releases](#versioning-and-releases).
@@ -1090,7 +1089,7 @@ Direction, not a delivery commitment. Dates are not promised.
 - The native Android and iOS applications are under active development and
   are not released.
 - The API in `src/app/api/**` is the shared contract for every client. It
-  is internal to ZRP and is not offered as a public API.
+  is internal to DuskVorn and is not offered as a public API.
 - `main` is the source of truth. Development happens on branches and is
   merged through pull requests after review.
 - This repository is publicly readable for transparency. It does not
@@ -1103,15 +1102,15 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ### Current Web release
 
-**ZRP Web v1.0.0**, released **2026-09-13**.
+**Legacy web release v1.0.0**, originally published under the ZRP name on **2026-09-13**.
 
-- Git tag: [`v1.0.0`](https://github.com/LeonidasSpart/zrp-social-platform/releases/tag/v1.0.0)
+- Git tag: [`v1.0.0`](https://github.com/DuskVorn/duskvorn-core/releases/tag/v1.0.0)
 - GitHub Release: see the tag above for the published release notes
 - `package.json`'s `"version"` field matches: `1.0.0`
 - Full contents: [CHANGELOG.md](CHANGELOG.md#100-2026-09-13)
 
 This is the **first** tagged, released version of the Web application;
-it marks the point ZRP adopted SemVer + GitHub Releases, not a claim
+it marks the point the project adopted SemVer + GitHub Releases, not a claim
 that the platform went live on this date. The web application was
 already in continuous production deployment from `main` before this
 release existed; see **Prior state**, below, for that history.
@@ -1161,12 +1160,12 @@ commit this tag actually points to.
 
 ## Licence and intellectual property
 
-**ZRP is not open source.**
+**DuskVorn is not open source.**
 
-The source in this repository is proprietary and © 2026 ZRP, all rights
+The source in this repository is proprietary and © 2026 DuskVorn, all rights
 reserved. Public visibility does not grant any licence to copy, modify,
 redistribute, sublicense, sell, deploy, rebrand or build derivative works
-from it. The ZRP name, logo, product names, brand assets and visual
+from it. The DuskVorn name, logo, product names, brand assets and visual
 identity are protected.
 
 Third-party dependencies remain subject to their own licences, which this
@@ -1183,22 +1182,22 @@ Full terms: [LICENSE](LICENSE).
 - [CONTRIBUTING.md](CONTRIBUTING.md): development workflow
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): participation standards
 - [CHANGELOG.md](CHANGELOG.md): notable changes over time
-- [`docs/zrp-news-network.md`](docs/zrp-news-network.md): ZRP News
+- [`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md): DuskVorn News
   Network architecture and operations
 - [`docs/database-migration-deployment.md`](docs/database-migration-deployment.md):
   database migration/deployment procedure
 - [`docs/user-geography-and-acquisition.md`](docs/user-geography-and-acquisition.md):
   geography, acquisition and professional-profile data model
 - [`docs/live-audio-architecture.md`](docs/live-audio-architecture.md):
-  ZRP Live Audio architecture and platform status
+  DuskVorn Live Audio architecture and platform status
 - [`docs/live-video-architecture.md`](docs/live-video-architecture.md):
-  ZRP Live Video architecture and platform status
-- [`docs/discover-backend.md`](docs/discover-backend.md): ZRP Discover
+  DuskVorn Live Video architecture and platform status
+- [`docs/discover-backend.md`](docs/discover-backend.md): DuskVorn Discover
   ranking backend
 - [`docs/advanced-search-architecture.md`](docs/advanced-search-architecture.md):
   Advanced Search categories and per-platform status
-- [`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md):
-  ZRP Launch Program build/test/devnet/mainnet deployment procedure
+- [`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md):
+  DuskVorn Launch Program build/test/devnet/mainnet deployment procedure
 - [`ios-native/README.md`](ios-native/README.md): native iOS module
 - [`ios-native/PARITY.md`](ios-native/PARITY.md): cross-platform parity
   matrix

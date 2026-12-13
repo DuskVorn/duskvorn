@@ -61,7 +61,7 @@ export default function PrivacyPage() {
               <div className="flex-shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="ZRP Social"
+                  alt="DuskVorn"
                   width={72}
                   height={72}
                   className="w-[72px] h-[72px] object-contain"
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
               <div>
 
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-full text-xs text-white/90 font-medium mb-4">
-                  🇨🇭 ZRP Social · {t("privacy.badgeSuffix")}
+                  🇨🇭 DuskVorn · {t("privacy.badgeSuffix")}
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
@@ -244,12 +244,12 @@ export default function PrivacyPage() {
 
                     <ContactCard
                       title={t("privacy.controller.privacyInquiries")}
-                      email="privacy@zrp.one"
+                      email="legal@duskvorn.com"
                     />
 
                     <ContactCard
                       title={t("privacy.controller.generalSupport")}
-                      email="support@zrp.one"
+                      email="legal@duskvorn.com"
                     />
 
                   </div>
@@ -581,10 +581,10 @@ export default function PrivacyPage() {
                   <Text>
                     {t("privacy.rights.contactPrefix")}{" "}
                     <a
-                      href="mailto:privacy@zrp.one"
+                      href="mailto:legal@duskvorn.com"
                       className="legal-link"
                     >
-                      privacy@zrp.one
+                      legal@duskvorn.com
                     </a>
                     {t("privacy.rights.contactSuffix")}
                   </Text>
@@ -654,10 +654,10 @@ export default function PrivacyPage() {
                   <Text>
                     {t("privacy.children.p2Prefix")}{" "}
                     <a
-                      href="mailto:privacy@zrp.one"
+                      href="mailto:legal@duskvorn.com"
                       className="legal-link"
                     >
-                      privacy@zrp.one
+                      legal@duskvorn.com
                     </a>
                     .
                   </Text>
@@ -801,7 +801,7 @@ export default function PrivacyPage() {
                       href="/privacy"
                       className="legal-link"
                     >
-                      zrp.one/privacy
+                      www.duskvorn.com/privacy
                     </Link>
                     .
                   </Callout>
@@ -825,12 +825,12 @@ export default function PrivacyPage() {
 
                     <ContactCard
                       title={t("privacy.contact.privacyLabel")}
-                      email="privacy@zrp.one"
+                      email="legal@duskvorn.com"
                     />
 
                     <ContactCard
                       title={t("privacy.contact.supportLabel")}
-                      email="support@zrp.one"
+                      email="legal@duskvorn.com"
                     />
 
                   </div>
@@ -916,7 +916,7 @@ export default function PrivacyPage() {
 
             <Image
               src="/logo.png"
-              alt="ZRP Social"
+              alt="DuskVorn"
               width={56}
               height={56}
               className="w-14 h-14 object-contain mx-auto mb-5"
@@ -931,7 +931,7 @@ export default function PrivacyPage() {
             </p>
 
             <a
-              href="mailto:privacy@zrp.one"
+              href="mailto:legal@duskvorn.com"
               className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
             >
               {t("privacy.cta.button")}

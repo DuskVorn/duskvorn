@@ -1,6 +1,6 @@
-# ZRP Social: Native iOS
+# DuskVorn: Native iOS
 
-The genuine Swift / SwiftUI ZRP Social app.
+The native Swift / SwiftUI DuskVorn application.
 
 Sibling to `android-native/` (the native Android app) and independent of
 `ios/` (the Capacitor WebView shell that the web release tooling
@@ -9,7 +9,7 @@ of those; CI asserts that.
 
 ## What it talks to
 
-The same REST API the ZRP website itself calls, `src/app/api/**` in this
+The same REST API the DuskVorn website itself calls, `src/app/api/**` in this
 repository. There is no mobile backend, no gateway, and no parallel
 contract, and no endpoint here was invented. Authenticated requests
 replay the token from `POST /api/mobile/auth/login` as the exact cookie
@@ -36,13 +36,13 @@ ios-native/
     Data/                    Repositories - the only layer that builds Endpoints
     Features/                SwiftUI views + their ViewModels
     Resources/               49 generated .lproj bundles
-    Assets.xcassets/         Official ZRP brand assets, copied byte-for-byte
+    Assets.xcassets/         Official DuskVorn brand assets
 ```
 
 Architecture is one direction only:
 
 ```
-View  ->  ViewModel  ->  Repository  ->  ApiClient  ->  ZRP backend
+View  ->  ViewModel  ->  Repository  ->  ApiClient  ->  DuskVorn backend
 ```
 
 A view never builds a request; a repository never knows about SwiftUI.
@@ -53,7 +53,7 @@ A view never builds a request; a repository never knows about SwiftUI.
   file-system groups)
 - iOS 17.0 deployment target
 - Two third-party dependencies, both added for real-time media: LiveKit's
-  Swift SDK (`livekit-client-sdk-swift`, ZRP Live Audio/Video) and
+  Swift SDK (`livekit-client-sdk-swift`, DuskVorn Live Audio/Video) and
   `stasel/WebRTC` (1:1 voice/video calling). Everything else is Apple
   frameworks.
 
@@ -69,7 +69,7 @@ no merge conflict to resolve when two people add files at once.
 
 ### User-facing strings
 
-Never write a literal in a view. ZRP already ships human translations for
+Never write a literal in a view. DuskVorn ships human translations for
 49 languages in `src/lib/translations.ts`; the iOS `.strings` files and
 the `L10nKey` enum are generated from that exact file:
 
@@ -105,5 +105,5 @@ real `xcodebuild` of both Debug and Release on macOS.
 `Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png` and
 `Assets.xcassets/ZrpLogo.imageset/ZrpLogo.png` are byte-for-byte copies of
 the project's existing official assets (`ios/App/App/Assets.xcassets/…`
-and `assets/logo.png`). The ZRP mark is never redrawn, recoloured,
+and `assets/logo.png`). The DuskVorn mark is never redrawn, recoloured,
 regenerated, or reinterpreted here.
