@@ -4,7 +4,7 @@ This document is the source of truth referenced by code comments across the
 geo/acquisition/discovery system (`src/app/api/auth/register/route.ts`,
 `src/app/api/admin/analytics/geography/route.ts`, `src/lib/feed/geo-boost.ts`,
 `prisma/schema.prisma`, and others). It exists to answer, honestly and
-without fabrication: **where do ZRP users come from, and what do we do with
+without fabrication: **where do DuskVorn users come from, and what do we do with
 that fact?**
 
 It does not duplicate `CLAUDE.md`'s architecture overview; it only covers the
@@ -19,7 +19,7 @@ system built for this mission.
 | `signupCountryCode` | **No, immutable** | IP-derived at registration (`src/lib/geo/ip-lookup.ts`) | Historical "where did this signup come from" fact for acquisition analytics. Never rewritten by a later profile edit. |
 | `signupSource` | **No, immutable** | Computed once at registration from `ref`/`utm_source`/`utm_campaign` | Honest acquisition bucket: `DIRECT`, `REFERRAL`, `CAMPAIGN`, or `UNKNOWN` (pre-migration rows only - see below). |
 | `signupCampaign` | **No, immutable** | Raw `utm_campaign`/`utm_source`/ambassador invitation code | Drill-down detail behind `signupSource`. |
-| `signupPlatform` | **No, immutable** | `X-Zrp-Platform` request header (`web`/`android`/`ios`), defaults to `web` when absent | Which client the account was created from. |
+| `signupPlatform` | **No, immutable** | `X-DuskVorn-Platform` request header (legacy clients may still send `X-Zrp-Platform`) (`web`/`android`/`ios`), defaults to `web` when absent | Which client the account was created from. |
 | `languageCode` | Yes, current preference | `zrp-lang` cookie at signup, then profile updates | Current language preference, for analytics and (future) language-aware ranking. |
 | `headline`, `company`, `position`, `skills` | Yes, user-edited | Profile form | Professional-profile fields (see Section 6). `category` (pre-existing) remains the industry taxonomy; these are not a duplicate of it. |
 
@@ -62,7 +62,7 @@ registration request itself:
   all.
 
 There is no fourth bucket for "organic search" or "typed the URL directly" -
-ZRP has no referrer-tracking infrastructure that could honestly distinguish
+DuskVorn has no referrer-tracking infrastructure that could honestly distinguish
 those, so both collapse into `DIRECT` rather than inventing a distinction
 the data doesn't support.
 
@@ -77,10 +77,10 @@ default.
 
 `src/lib/geo/country.ts`'s `normalizeCountryInput()` is the single place
 free-text country input (a raw code, an official name in any of the 32
-languages in that file's `REGISTERED_LOCALES` - a subset of ZRP's 49
+languages in that file's `REGISTERED_LOCALES` - a subset of DuskVorn's 49
 supported languages - or a common alias like "USA"/"UK") is resolved to a
 canonical ISO 3166-1 alpha-2 code. It reuses the exact dataset and locale
-registrations the ZRP Global Ambassadors feature already established
+registrations the DuskVorn Global Ambassadors feature already established
 (`src/lib/ambassadors/countries.ts`) rather than maintaining a second
 country list.
 
@@ -92,7 +92,7 @@ normalization (e.g. conflating two differently-named "Guinea" countries)
 would silently corrupt analytics, ad targeting and feed ranking - worse
 than leaving the country unclassified.
 
-The UI is free to translate a country's *display name* into any of ZRP's
+The UI is free to translate a country's *display name* into any of DuskVorn's
 languages; the stored `countryCode` is always the stable ISO code
 underneath, so a translation choice on the frontend never changes what's
 persisted or compared.
@@ -120,11 +120,11 @@ Four new free-text fields on `User` - `headline`, `company`, `position`,
 equivalent native screens (Android/iOS), returned by
 `GET /api/users/{username}` alongside the existing profile fields. The
 pre-existing `category` field (and `professionalCategories.ts`) remains
-ZRP's industry taxonomy and is deliberately not duplicated by these four
+DuskVorn's industry taxonomy and is deliberately not duplicated by these four
 fields.
 
 This is a profile-data addition only - it does not implement a
-LinkedIn-style connections graph, endorsements, or a jobs board (ZRP
+LinkedIn-style connections graph, endorsements, or a jobs board (DuskVorn
 already has `Opportunities` for job/recruitment posts, which is unrelated
 and untouched by this work).
 
