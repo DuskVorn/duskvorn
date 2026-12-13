@@ -58,7 +58,7 @@ class AmbassadorsRepository {
         } catch (e: HttpException) {
             Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit your application."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -84,7 +84,7 @@ class AmbassadorsRepository {
         } catch (e: HttpException) {
             Result.failure(Exception(e.zrpErrorMessage() ?: "Action failed."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
