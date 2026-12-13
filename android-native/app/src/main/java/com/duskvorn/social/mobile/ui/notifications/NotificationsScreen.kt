@@ -59,7 +59,7 @@ import com.duskvorn.social.mobile.network.PostAuthor
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.ZrpBlue
 import com.duskvorn.social.mobile.ui.theme.ZrpGreen
@@ -89,7 +89,7 @@ fun NotificationsScreen(
     // than the comments-only screen below: PostDetailScreen is where the
     // new scroll-to-comment support lives, and it's already the one
     // destination a push-notification tap resolves to for every type
-    // (see ZrpNavHost.kt's own comment on the post/{postId} route), so
+    // (see DuskVornNavHost.kt's own comment on the post/{postId} route), so
     // this makes the in-app tap and the push tap land on the same
     // screen/behavior instead of two separate, now-diverging ones.
     // "mention" (and anything else this screen doesn't special-case)
@@ -160,10 +160,10 @@ fun NotificationsScreen(
                         } else {
                             // The website's same two-line empty state
                             // (notifications.empty + notifications.emptyDesc),
-                            // now through the shared ZrpEmptyState so it is
+                            // now through the shared DuskVornEmptyState so it is
                             // composed like every other empty screen in the
                             // app rather than as its own bare column.
-                            ZrpEmptyState(
+                            DuskVornEmptyState(
                                 icon = Icons.Filled.NotificationsNone,
                                 title = stringResource(R.string.notifications_empty),
                                 body = stringResource(R.string.notifications_empty_desc),
@@ -456,7 +456,7 @@ private fun describeNotificationSuffix(type: String, others: Int): String {
         "listing_rejected" -> stringResource(R.string.notifications_listing_rejected_suffix)
         "listing_removed" -> stringResource(R.string.notifications_listing_removed_suffix)
         // Other real notification types exist server-side (support
-        // tickets, ZRP PLAY duels) for features this native app hasn't
+        // tickets, DuskVorn PLAY duels) for features this native app hasn't
         // built screens for yet - a humanized fallback keeps them
         // visible and honest rather than hidden or misrepresented as
         // one of the types above.
