@@ -52,7 +52,7 @@ data class EmptyStateAction(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ZrpEmptyState(
+fun DuskVornEmptyState(
     icon: ImageVector,
     title: String,
     body: String? = null,
