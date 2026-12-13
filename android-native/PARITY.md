@@ -1,7 +1,7 @@
-# ZRP Social: Native Android Full Parity Matrix (Task #4)
+# DuskVorn: Native Android Full Parity Matrix (Task #4)
 
 Evidence-based audit of what the native Android app (Kotlin/Jetpack Compose,
-`android-native/app/src/main/java/one/zrp/social/mobile/`) actually does
+`android-native/app/src/main/java/com/duskvorn/social/mobile/`) actually does
 today, against the real backend contract (`src/app/api/**/route.ts`,
 `prisma/schema.prisma`) and the web app (`src/**`). Produced by a ten-cluster
 parallel audit (Task #4, "Android: Full Production Parity Audit &
@@ -40,7 +40,7 @@ Ten parallel research agents each audited one functional cluster read-only
 | G | Discover/Search (Task #2/#3 regression check), Communities, Lists |
 | H | Creator ecosystem, Music |
 | I | News, Opportunities, Marketplace |
-| J | ZRP PLAY, general UI/UX, offline/network resilience, performance |
+| J | DuskVorn PLAY, general UI/UX, offline/network resilience, performance |
 
 Their combined findings are summarized per-cluster below. Where a cluster
 found a real, Android-specific, well-scoped gap, this pass (same session)
@@ -155,7 +155,7 @@ Full sub-feature detail in the original cluster report; summary:
 | Opportunities (jobs/internships/scholarships/freelance/etc., CV attach) | COMPLETE | |
 | Marketplace browse/search/filter/favorite/seller-profile/messaging/moderation | COMPLETE | Error-vs-empty state conflation on the browse list and the listing-detail screen were the two real gaps: **both fixed this pass** (real network failures now show a distinct message with a Retry action instead of looking identical to "nothing here"). |
 
-## Cluster J: ZRP PLAY, UI/UX, offline/network resilience, performance
+## Cluster J: DuskVorn PLAY, UI/UX, offline/network resilience, performance
 
 | Feature | Status | Notes |
 | --- | --- | --- |
