@@ -77,7 +77,6 @@ jobs:
       - name: Commit and remove one-time workflow
         shell: bash
         run: |
-          rm .github/workflows/rename-legacy-brand-paths.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
