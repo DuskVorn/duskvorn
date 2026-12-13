@@ -9,7 +9,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // content it displays is the same live site everyone already uses.
 const config: CapacitorConfig = {
   appId: "one.zrp.social",
-  appName: "ZRP Social",
+  appName: "DuskVorn",
   webDir: "public",
   server: {
     // Change this to your actual production domain if different.
