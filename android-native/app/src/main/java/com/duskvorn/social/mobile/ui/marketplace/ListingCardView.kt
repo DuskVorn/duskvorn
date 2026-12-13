@@ -37,7 +37,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.ListingSummary
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * Ported from src/components/ListingCard.tsx - same cover image, video
@@ -106,7 +106,7 @@ fun ListingCardView(
                     Icon(
                         if (favorited == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         contentDescription = stringResource(R.string.marketplace_favorite),
-                        tint = if (favorited == true) ZrpRed else Color.DarkGray,
+                        tint = if (favorited == true) DuskVornRed else Color.DarkGray,
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -118,7 +118,7 @@ fun ListingCardView(
                 text = categoryLabel(listing.category),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
             )
             Text(
                 text = listing.title,
