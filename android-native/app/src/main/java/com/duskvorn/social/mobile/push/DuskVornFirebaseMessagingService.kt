@@ -121,3 +121,7 @@ class DuskVornFirebaseMessagingService : FirebaseMessagingService() {
         const val CHANNEL_ID = "duskvorn_general"
     }
 }
+
+
+@Deprecated("Use DuskVornFirebaseMessagingService")
+typealias ZrpFirebaseMessagingService = DuskVornFirebaseMessagingService
