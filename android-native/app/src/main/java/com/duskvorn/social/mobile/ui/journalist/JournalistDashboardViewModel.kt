@@ -28,7 +28,7 @@ data class JournalistDashboardUiState(
 )
 
 /**
- * ZRP Journalist - ported from journalist/page.tsx exactly, including
+ * DuskVorn Journalist - ported from journalist/page.tsx exactly, including
  * its own branching precedence: loading -> apply form (with a
  * REJECTED-specific notice nested inside it, since rejection reverts
  * role away from "JOURNALIST" - see JournalistApi's own KDoc) ->
