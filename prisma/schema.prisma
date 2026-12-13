@@ -511,7 +511,7 @@ model User {
 
   // ─── Language (mutable) ─────────────────────────────────────────
   // Synced from the client's chosen UI language (the same value already
-  // held client-side in the `DuskVorn-lang` cookie / LanguageContext) via
+  // held client-side in the `duskvorn-lang` cookie / LanguageContext) via
   // PUT /api/user and captured once at registration from that cookie
   // when present. Unlike signup* above this is NOT immutable - it
   // reflects the user's current language preference, for admin
