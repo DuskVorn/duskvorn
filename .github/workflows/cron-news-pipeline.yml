@@ -1,11 +1,11 @@
-name: Cron - ZRP News Network pipeline
+name: Cron - DuskVorn News Network pipeline
 
 # Calls GET /api/cron/news-pipeline on a schedule. One call runs one
 # editorial cycle: it publishes whatever the previous cycle scheduled
 # and is now due, polls the sources that are due, writes and validates
 # summaries, and plans the next window's publications.
 #
-# Hourly, continuously, 24/7: every ZRP News category should have fresh
+# Hourly, continuously, 24/7: every DuskVorn News category should have fresh
 # content each hour, so a cycle has to run each hour to collect it.
 #
 # Two entries, not one. GitHub's scheduled workflows are best-effort and
@@ -36,17 +36,17 @@ permissions:
 # A cycle takes its own distributed lock, but there is no reason to have
 # two runs queued against each other in the first place.
 concurrency:
-  group: zrp-news-pipeline
+  group: duskvorn-news-pipeline
   cancel-in-progress: false
 
 jobs:
   cycle:
     runs-on: ubuntu-latest
     steps:
-      - name: Run one ZRP News Network editorial cycle
+      - name: Run one DuskVorn News Network editorial cycle
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           curl --fail-with-body --silent --show-error --max-time 900 \
             -H "Authorization: Bearer ${CRON_SECRET}" \
-            "https://zrp.one/api/cron/news-pipeline"
+            "https://www.duskvorn.com/api/cron/news-pipeline"
