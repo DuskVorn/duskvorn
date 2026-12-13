@@ -212,7 +212,7 @@ enum ListingStatus {
   REMOVED
 }
 
-// ─── ZRP PLAY ──────────────────────────────────────────────────────
+// ─── DuskVorn PLAY ──────────────────────────────────────────────────────
 
 enum PlayChallengeType {
   TRIVIA
@@ -239,7 +239,7 @@ enum PlayDuelStatus {
   EXPIRED
 }
 
-// ─── ZRP OPPORTUNITY ────────────────────────────────────────────────
+// ─── DuskVorn OPPORTUNITY ────────────────────────────────────────────────
 enum OpportunityType {
   JOB
   REMOTE
@@ -275,7 +275,7 @@ enum OpportunityApplicationStatus {
   WITHDRAWN
 }
 
-// ─── ZRP HELP ───────────────────────────────────────────────────────
+// ─── DuskVorn HELP ───────────────────────────────────────────────────────
 enum HelpCategory {
   WAR
   DISASTER
@@ -307,7 +307,7 @@ enum HelpOfferStatus {
   DECLINED
 }
 
-// ─── ZRP NEWS NETWORK ────────────────────────────────────────────────
+// ─── DuskVorn NEWS NETWORK ────────────────────────────────────────────────
 // Enums for the automated editorial system. Deliberately separate from
 // NewsArticleCategory: that enum is the vocabulary of the *human*
 // journalist workflow and is hard-wired into the /news page filters and
@@ -439,8 +439,8 @@ model User {
   isAdmin   Boolean @default(false)
   badgeType String?
 
-  // ⚠️ Marks an account as an official ZRP editorial/automated feed
-  // (ZRP News World, ZRP Travel, ...) rather than a person. Set only by
+  // ⚠️ Marks an account as an official DuskVorn editorial/automated feed
+  // (DuskVorn News World, DuskVorn Travel, ...) rather than a person. Set only by
   // the admin-gated provisioning endpoint; never by signup. The UI uses
   // it to label these accounts as automated editorial feeds so they can
   // never be mistaken for a human user - see src/lib/news/feeds.ts.
@@ -503,7 +503,7 @@ model User {
   signupCampaign String?
 
   // "web" | "android" | "ios" | "UNKNOWN", read from the new
-  // X-Zrp-Platform header native clients send (absent => "web").
+  // X-DuskVorn-Platform header native clients send (absent => "web").
   // Immutable once set. Same reasoning as signupSource above: the
   // column default is "UNKNOWN" so pre-migration rows aren't
   // fabricated as "web"; every new registration sets this explicitly.
@@ -511,14 +511,14 @@ model User {
 
   // ─── Language (mutable) ─────────────────────────────────────────
   // Synced from the client's chosen UI language (the same value already
-  // held client-side in the `zrp-lang` cookie / LanguageContext) via
+  // held client-side in the `DuskVorn-lang` cookie / LanguageContext) via
   // PUT /api/user and captured once at registration from that cookie
   // when present. Unlike signup* above this is NOT immutable - it
   // reflects the user's current language preference, for admin
   // analytics and (future) language-aware ranking.
   languageCode String?
 
-  // ─── Minimum-age / Terms acceptance (ZRP platform policy: 16+) ──
+  // ─── Minimum-age / Terms acceptance (DuskVorn platform policy: 16+) ──
   // Both are set only by a client built to collect them at registration
   // - iOS, as of this change (see RegisterView.swift). Null for every
   // pre-existing account and for a registration from a platform that
@@ -638,7 +638,7 @@ model User {
   listings         Listing[]         @relation("ListingSeller")
   listingFavorites ListingFavorite[]
 
-  // ─── ZRP PLAY ──────────────────────────────────────────────
+  // ─── DuskVorn PLAY ──────────────────────────────────────────────
   playProfile          PlayProfile?
   playChallenges       PlayChallenge[]       @relation("PlayChallengeCreator")
   playAttempts         PlayAttempt[]
@@ -680,7 +680,7 @@ model User {
 
   // ─── Journalist program ─────────────────────────────────────
   // A user's own journalist application/profile (present only if
-  // they have ever applied to become a ZRP Journalist).
+  // they have ever applied to become a DuskVorn Journalist).
   journalistProfile JournalistProfile?
 
   // Journalist applications this user (an admin/moderator) has reviewed.
@@ -690,7 +690,7 @@ model User {
   // (approved/rejected) as part of the journalist submission workflow.
   newsReviewsGiven NewsArticle[] @relation("NewsReviewedBy")
 
-  // ─── ZRP Global Ambassadors ─────────────────────────────────
+  // ─── DuskVorn Global Ambassadors ─────────────────────────────────
   // A user's own ambassador application/profile (present only if
   // they have ever applied), same one-model-covers-application-and-
   // profile shape as journalistProfile above.
@@ -703,40 +703,40 @@ model User {
   // link - see the Referral model.
   referredBy Referral? @relation("ReferralReferredUser")
 
-  // ─── ZRP OPPORTUNITY ─────────────────────────────────────────
+  // ─── DuskVorn OPPORTUNITY ─────────────────────────────────────────
   opportunityListings     OpportunityListing[]      @relation("OpportunityPoster")
   opportunityApplications OpportunityApplication[]  @relation("OpportunityApplicant")
   opportunitySaved        OpportunitySavedListing[] @relation("OpportunitySaver")
 
-  // ─── ZRP HELP ────────────────────────────────────────────────
+  // ─── DuskVorn HELP ────────────────────────────────────────────────
   helpCampaigns          HelpCampaign[]          @relation("HelpOrganizer")
   helpContributions      HelpContribution[]      @relation("HelpContributor")
   helpOffers             HelpOffer[]             @relation("HelpOfferer")
   helpWithdrawalRequests HelpWithdrawalRequest[] @relation("HelpWithdrawalOrganizer")
 
-  // ─── ZRP MUSIC ─────────────────────────────────────────────
+  // ─── DuskVorn MUSIC ─────────────────────────────────────────────
   musicArtist    MusicArtist?
   musicPlaylists MusicPlaylist[]
   musicLikes     MusicLike[]
   musicFollows   MusicFollow[]
   musicHistory   MusicHistory[]
 
-  // ─── ZRP NEWS NETWORK ──────────────────────────────────────
+  // ─── DuskVorn NEWS NETWORK ──────────────────────────────────────
   newsFeed NewsFeed? @relation("EditorialFeedUser")
 
-  // ─── ZRP Communities ─────────────────────────────────────────
+  // ─── DuskVorn Communities ─────────────────────────────────────────
   communitiesCreated   Community[]       @relation("CommunityCreator")
   communityMemberships CommunityMember[] @relation("CommunityMemberUser")
 
-  // ─── ZRP Lists ───────────────────────────────────────────────
+  // ─── DuskVorn Lists ───────────────────────────────────────────────
   ownedLists      List[]       @relation("ListOwner")
   listMemberships ListMember[] @relation("ListMemberUser")
 
-  // ─── ZRP Discover ────────────────────────────────────────────
+  // ─── DuskVorn Discover ────────────────────────────────────────────
   discoverEvents     DiscoverEvent[]     @relation("DiscoverEventUser")
   discoverDismissals DiscoverDismissal[]
 
-  // ─── ZRP Live Audio ──────────────────────────────────────────
+  // ─── DuskVorn Live Audio ──────────────────────────────────────────
   liveAudioRoomsHosted                LiveAudioRoom[]             @relation("LiveAudioHost")
   liveAudioParticipations             LiveAudioParticipant[]      @relation("LiveAudioParticipantUser")
   liveAudioParticipantsRemoved        LiveAudioParticipant[]      @relation("LiveAudioParticipantRemovedBy")
@@ -745,7 +745,7 @@ model User {
   liveAudioModerationActionsPerformed LiveAudioModerationAction[] @relation("LiveAudioModerationActor")
   liveAudioModerationActionsReceived  LiveAudioModerationAction[] @relation("LiveAudioModerationTarget")
 
-  // ─── ZRP Live Video ──────────────────────────────────────────
+  // ─── DuskVorn Live Video ──────────────────────────────────────────
   liveVideoRoomsHosted                LiveVideoRoom[]             @relation("LiveVideoHost")
   liveVideoParticipations             LiveVideoParticipant[]      @relation("LiveVideoParticipantUser")
   liveVideoParticipantsRemoved        LiveVideoParticipant[]      @relation("LiveVideoParticipantRemovedBy")
@@ -754,7 +754,7 @@ model User {
   liveVideoModerationActionsPerformed LiveVideoModerationAction[] @relation("LiveVideoModerationActor")
   liveVideoModerationActionsReceived  LiveVideoModerationAction[] @relation("LiveVideoModerationTarget")
 
-  // ─── ZRP Live Gifts ──────────────────────────────────────────
+  // ─── DuskVorn Live Gifts ──────────────────────────────────────────
   coinWallet      CoinWallet?
   coinPurchases   CoinPurchase[]
   liveGiftsSent     LiveGiftTransaction[] @relation("LiveGiftSender")
@@ -763,7 +763,7 @@ model User {
   coinAdjustmentsReceived CoinAdjustment[] @relation("CoinAdjustmentUser")
   coinAdjustmentsMade     CoinAdjustment[] @relation("CoinAdjustmentAdmin")
 
-  // ─── ZRP Live chat / reminders ───────────────────────────────
+  // ─── DuskVorn Live chat / reminders ───────────────────────────────
   liveChatMessages        LiveChatMessage[] @relation("LiveChatAuthor")
   liveChatMessagesDeleted LiveChatMessage[] @relation("LiveChatMessageDeletedBy")
   liveReminders           LiveReminder[]
@@ -810,7 +810,7 @@ model JournalistProfile {
   @@index([reviewedById])
 }
 
-// ZRP Global Ambassadors. One model covers both the application and
+// DuskVorn Global Ambassadors. One model covers both the application and
 // the ongoing profile, same shape as JournalistProfile above - a
 // PENDING application becomes the profile itself once APPROVED,
 // rather than living in a separate table that would need to be kept
@@ -840,7 +840,7 @@ model AmbassadorProfile {
   // Stable per-profile referral identifier for "My Invitation Link" on
   // the dashboard. Points signups at /signup?ref=<code> today; nothing
   // downstream credits a signup back to the referring ambassador yet -
-  // there is no referral/invite system elsewhere in ZRP to hook into,
+  // there is no referral/invite system elsewhere in DuskVorn to hook into,
   // and building one is outside this feature's scope (see the PR).
   invitationCode String @unique @default(cuid())
 
@@ -854,7 +854,7 @@ model AmbassadorProfile {
   suspensionReason String? @db.Text
 
   // Server-authoritative acceptance of the Ambassador Code of Conduct
-  // (ZRP Community & Leadership Code, section B) - set once at
+  // (DuskVorn Community & Leadership Code, section B) - set once at
   // application time and re-set whenever the applicant/ambassador
   // accepts a newer version after CURRENT_CODE_OF_CONDUCT_VERSION
   // (src/lib/ambassadors/codeOfConduct.ts) changes. Never trust a
@@ -949,11 +949,11 @@ model Post {
   premiumPost PremiumPost?
   adCampaign  AdCampaign?
 
-  // Set when this post was published by the ZRP News Network
+  // Set when this post was published by the DuskVorn News Network
   // automation, linking it back to its story, sources and rendition.
   newsPublication NewsPublication?
 
-  // ─── ZRP Discover ────────────────────────────────────────────
+  // ─── DuskVorn Discover ────────────────────────────────────────────
   discoverEvents     DiscoverEvent[]
   discoverDismissals DiscoverDismissal[]
 
@@ -1222,7 +1222,7 @@ model Notification {
   @@index([commentId])
 }
 
-// A single admin-authored message broadcast to all eligible ZRP
+// A single admin-authored message broadcast to all eligible DuskVorn
 // members (today's only supported target - see dispatch.ts/eligibility.ts
 // for what "eligible" excludes). Sits ON TOP of the existing
 // Notification + push (FCM/APNs/Web Push) infrastructure rather than
@@ -1561,15 +1561,15 @@ model Report {
   listing   Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
 
   // Fourth polymorphic target, same pattern again - reuses the same
-  // reporting/moderation system for ZRP PLAY user-created challenges.
+  // reporting/moderation system for DuskVorn PLAY user-created challenges.
   challengeId String?
   challenge   PlayChallenge? @relation(fields: [challengeId], references: [id], onDelete: SetNull)
 
-  // Fifth polymorphic target - ZRP OPPORTUNITY listings.
+  // Fifth polymorphic target - DuskVorn OPPORTUNITY listings.
   opportunityId String?
   opportunity   OpportunityListing? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
 
-  // Sixth polymorphic target - ZRP HELP campaigns.
+  // Sixth polymorphic target - DuskVorn HELP campaigns.
   campaignId String?
   campaign   HelpCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
 
@@ -1741,7 +1741,7 @@ model PaymentRequest {
 // accompanied by a Subscription write in the same transaction, and the
 // expiration engine is what forces it back down when a period lapses.
 //
-// ZRP has no auto-charging payment method today (Solana/USDC payments are
+// DuskVorn has no auto-charging payment method today (Solana/USDC payments are
 // user-initiated, manually verified - see PaymentRequest/UpgradeRequest
 // and src/lib/solana.ts). So this models a MANUAL renewal lifecycle: a
 // user pays again before/after their period ends and the period is
@@ -2137,7 +2137,7 @@ model PremiumPurchase {
 }
 
 // ⚠️ SECURITY: cross-payment-type transaction-signature reuse guard. A
-// single verified on-chain transaction may fund exactly ONE ZRP payment
+// single verified on-chain transaction may fund exactly ONE DuskVorn payment
 // record - a Tip, a PremiumPurchase, or a HelpContribution - never more
 // than one, and never more than once. Each of those tables already has
 // its own @unique transactionId, which stops reuse *within* that one
@@ -2504,7 +2504,7 @@ model RepostDailyUsage {
   @@index([date])
 }
 
-// ─── ZRP NEWS ────────────────────────────────────────────────────────
+// ─── DuskVorn NEWS ────────────────────────────────────────────────────────
 // Dedicated editorial news system.
 // Completely separate from Post, Shorts and Video systems.
 
@@ -2585,12 +2585,12 @@ model AuditLog {
   @@index([createdAt])
 }
 
-// A real, admin-recorded record of a charity disbursement ZRP actually
+// A real, admin-recorded record of a charity disbursement DuskVorn actually
 // made - never auto-generated, never estimated. This is deliberately
 // separate from the automatically-computed "committed" figure (the sum
 // of Tip.charityAmount / PremiumPurchase.charityAmount on completed
 // transactions): committed is what the 35% policy owes so far, disbursed
-// is proof money actually left ZRP and reached a real beneficiary.
+// is proof money actually left DuskVorn and reached a real beneficiary.
 model CharityDisbursement {
   id String @id @default(cuid())
 
@@ -2613,7 +2613,7 @@ model CharityDisbursement {
   @@index([cause])
 }
 
-// ─── ZRP PLAY ────────────────────────────────────────────────────────
+// ─── DuskVorn PLAY ────────────────────────────────────────────────────────
 // Social entertainment/gaming hub: quick challenges (trivia, memory,
 // logic), 1v1 duels, XP/levels/streaks, achievements and leaderboards.
 // Reuses User, Follow, Notification, Report/Appeal, Message and Post
@@ -2768,7 +2768,7 @@ model PlayUserAchievement {
   @@index([userId])
 }
 
-// ─── ZRP OPPORTUNITY ──────────────────────────────────────────────
+// ─── DuskVorn OPPORTUNITY ──────────────────────────────────────────────
 // Connects creators, developers, students, employees, businesses,
 // universities, hotels, hospitals and organizations with real
 // opportunities: jobs, remote work, internships, scholarships,
@@ -2795,7 +2795,7 @@ model OpportunityListing {
   remote   Boolean  @default(false)
 
   // Compensation is informational only, same reasoning as
-  // Listing.price/priceOnRequest - ZRP never verifies or escrows pay.
+  // Listing.price/priceOnRequest - DuskVorn never verifies or escrows pay.
   isPaid           Boolean @default(true)
   compensationInfo String?
 
@@ -2866,7 +2866,7 @@ model OpportunitySavedListing {
   @@index([userId])
 }
 
-// ─── ZRP HELP ─────────────────────────────────────────────────────
+// ─── DuskVorn HELP ─────────────────────────────────────────────────────
 // A verified humanitarian space: only accounts with badgeType
 // "organization" (the same verification signal already surfaced on
 // Trust Passport, granted by a full admin via PUT /api/admin/users/[id]
@@ -3140,11 +3140,11 @@ model MusicHistory {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// ZRP NEWS NETWORK
+// DuskVorn NEWS NETWORK
 // ════════════════════════════════════════════════════════════════════
 //
 // An automated *editorial* system, not a bot farm. Every identity it
-// publishes through is an openly-labelled ZRP editorial feed backed by
+// publishes through is an openly-labelled DuskVorn editorial feed backed by
 // a normal User row, so following, liking, commenting, reporting,
 // blocking and moderation all work exactly as they do for any other
 // account - there is no parallel social system here, and no fabricated
@@ -3154,12 +3154,12 @@ model MusicHistory {
 // deduplicated real-world event) -> NewsRendition (one per language)
 // -> NewsPublication -> Post.
 
-// An official ZRP editorial identity (e.g. "ZRP News World"). One-to-one
+// An official DuskVorn editorial identity (e.g. "DuskVorn News World"). One-to-one
 // with a User so it reuses the whole existing profile/social stack
 // rather than introducing a second account architecture.
 model NewsFeed {
   id  String @id @default(cuid())
-  key String @unique // stable slug, e.g. "zrp-news-switzerland"
+  key String @unique // stable slug, e.g. "DuskVorn-news-switzerland"
 
   displayName String
   description String? @db.Text
@@ -3491,7 +3491,7 @@ model NewsAutomationSetting {
   updatedAt DateTime @updatedAt
 }
 
-// ─── ZRP Communities ───────────────────────────────────────────
+// ─── DuskVorn Communities ───────────────────────────────────────────
 // A real, database-backed community: membership, category and a
 // creator - not the trending-hashtag reskin the native apps shipped
 // before this. A community's "feed" is derived from its `hashtag`
@@ -3556,10 +3556,10 @@ model CommunityMember {
   @@index([userId])
 }
 
-// ─── ZRP Live Audio ──────────────────────────────────────────────
+// ─── DuskVorn Live Audio ──────────────────────────────────────────────
 // Twitter-Spaces-style multi-party live audio rooms. Media itself flows
 // through an external SFU (LiveKit - see docs/live-audio-architecture.md
-// for why a P2P mesh, which is what ZRP's existing 1:1 calls use,
+// for why a P2P mesh, which is what DuskVorn's existing 1:1 calls use,
 // cannot scale to this); everything here is the durable, authoritative
 // side of that: who is allowed to be in the room, at what role, and
 // what happened. Optionally scoped to a Community via communityId -
@@ -3759,7 +3759,7 @@ model LiveAudioModerationAction {
   @@index([targetUserId])
 }
 
-// ─── ZRP Live Video ────────────────────────────────────────────
+// ─── DuskVorn Live Video ────────────────────────────────────────────
 // A separate section parallel to Live Audio (not a "video mode" bolted
 // onto LiveAudioRoom) - same real-time-room architecture, camera feeds
 // instead of audio-only. Deliberately reuses LiveAudioRoomStatus,
@@ -3905,7 +3905,7 @@ model LiveVideoModerationAction {
   @@index([targetUserId])
 }
 
-// ─── ZRP Lists ─────────────────────────────────────────────────
+// ─── DuskVorn Lists ─────────────────────────────────────────────────
 // Twitter/X-style curated lists of users, owned by one account.
 // A list's "feed" is the existing post feed filtered to the member
 // users' authorId - no new post-tagging system needed here either.
@@ -3942,10 +3942,10 @@ model ListMember {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// ZRP DISCOVER
+// DuskVorn DISCOVER
 // ════════════════════════════════════════════════════════════════════
 //
-// Backend foundation for ZRP's vertical-video discovery feed (V1). The
+// Backend foundation for DuskVorn's vertical-video discovery feed (V1). The
 // content itself is NOT a new type - a "Discover item" is exactly the
 // same Post row the existing Shorts feed (GET /api/videos) already
 // serves (`type: POST`, `mediaType: "video"`), reused as-is rather than
@@ -4009,7 +4009,7 @@ model DiscoverEvent {
   // in milliseconds. Never trusted as authoritative on its own (a
   // client can lie), only ever used in aggregate - see the "Known
   // limitations" note in docs/discover-backend.md, the same
-  // bounded-plausibility caveat ZRP PLAY's REACTION game documents for
+  // bounded-plausibility caveat DuskVorn PLAY's REACTION game documents for
   // client-reported timing it can't independently verify.
   watchedMs Int?
 
@@ -4050,7 +4050,7 @@ model DiscoverDismissal {
 }
 
 // ============================================================
-// ZRP LIVE - Gifts
+// DuskVorn LIVE - Gifts
 //
 // Gifts are a specialized extension of the existing USDC/Solana
 // monetisation rail (CreatorProfile/Tip/ConsumedPaymentTransaction in
@@ -4085,7 +4085,7 @@ model GiftDefinition {
 
   // Display name/description are resolved client-side from `key` via
   // the existing i18n dictionary (src/lib/translations.ts) - the same
-  // pattern ZRP PLAY's GAME_REGISTRY uses for display metadata - never
+  // pattern DuskVorn PLAY's GAME_REGISTRY uses for display metadata - never
   // stored per-language here.
   priceCoins Int
 
@@ -4326,7 +4326,7 @@ model CoinAdjustment {
 }
 
 // ============================================================
-// ZRP LIVE - Chat, Reminders, Recordings
+// DuskVorn LIVE - Chat, Reminders, Recordings
 // ============================================================
 
 // Persisted, moderated chat for a Live Audio/Video room. Reactions are
