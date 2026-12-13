@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zrp-v7'; // Bumped: Next.js App Router client-side (RSC) navigation/prefetch requests are no longer treated as cacheable static assets - see the fetch handler's own comment below
+const CACHE_NAME = 'duskvorn-v8'; // Bumped: Next.js App Router client-side (RSC) navigation/prefetch requests are no longer treated as cacheable static assets - see the fetch handler's own comment below
 const STATIC_ASSETS = [
   '/favicon.ico',
   '/logo.png',
@@ -195,7 +195,7 @@ self.addEventListener('push', (event) => {
           url: data.url || '/',
         },
       };
-      await self.registration.showNotification(data.title || 'ZRP Social', options);
+      await self.registration.showNotification(data.title || 'DuskVorn', options);
     })()
   );
 });
