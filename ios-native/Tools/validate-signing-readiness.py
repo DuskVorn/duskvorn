@@ -4,7 +4,7 @@ Pre-flight check for a REAL signed archive/export of DuskVorn iOS.
 
 This exists because `xcodebuild archive` without a team produces a wall of
 Xcode's own signing diagnostics ("No profiles found", "Signing for
-\"ZRPSocial\" requires a development team", sometimes a dozen lines deep in
+\"DuskVorn\" requires a development team", sometimes a dozen lines deep in
 a build log) that someone unfamiliar with this project would have to
 decode from scratch. CI's own build/archive job never hits this - it
 explicitly passes CODE_SIGNING_ALLOWED=NO (see .github/workflows/
@@ -40,9 +40,9 @@ import re
 import sys
 
 IOS_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-PBXPROJ = os.path.join(IOS_ROOT, "ZRPSocial.xcodeproj", "project.pbxproj")
+PBXPROJ = os.path.join(IOS_ROOT, "DuskVorn.xcodeproj", "project.pbxproj")
 EXPORT_OPTIONS = os.path.join(IOS_ROOT, "Signing", "ExportOptions.plist")
-ENTITLEMENTS = os.path.join(IOS_ROOT, "Supporting", "ZRPSocial.entitlements")
+ENTITLEMENTS = os.path.join(IOS_ROOT, "Supporting", "DuskVorn.entitlements")
 
 TEAM_ID_RE = re.compile(r"^[A-Z0-9]{10}$")
 
@@ -172,30 +172,30 @@ def main() -> int:
         aps_env = entitlements.get("aps-environment")
         if aps_env not in (None, "development"):
             print(
-                f"::warning::Supporting/ZRPSocial.entitlements has aps-environment='{aps_env}', "
+                f"::warning::Supporting/DuskVorn.entitlements has aps-environment='{aps_env}', "
                 "not the expected 'development' template value. Xcode normally substitutes "
                 "'production' automatically from the distribution provisioning profile at "
                 "archive time - a hand-edited value here may be overridden or may indicate "
                 "an unintended manual change. Verify before archiving.",
             )
         else:
-            print("OK: Supporting/ZRPSocial.entitlements aps-environment is the expected template value.")
+            print("OK: Supporting/DuskVorn.entitlements aps-environment is the expected template value.")
 
     print()
     print("All repository-side signing prerequisites are satisfied.")
     print("Next step (run on a macOS machine with Xcode 26+ and this Team ID signed in):")
     print()
     print("  xcodebuild archive \\")
-    print("    -project ZRPSocial.xcodeproj \\")
-    print("    -scheme ZRPSocial \\")
+    print("    -project DuskVorn.xcodeproj \\")
+    print("    -scheme DuskVorn \\")
     print("    -configuration Release \\")
     print("    -destination 'generic/platform=iOS' \\")
-    print("    -archivePath build/ZRPSocial.xcarchive \\")
+    print("    -archivePath build/DuskVorn.xcarchive \\")
     print(f"    DEVELOPMENT_TEAM={team} \\")
     print("    -allowProvisioningUpdates")
     print()
     print("  xcodebuild -exportArchive \\")
-    print("    -archivePath build/ZRPSocial.xcarchive \\")
+    print("    -archivePath build/DuskVorn.xcarchive \\")
     print("    -exportOptionsPlist Signing/ExportOptions.plist \\")
     print("    -exportPath build/export \\")
     print("    -allowProvisioningUpdates")

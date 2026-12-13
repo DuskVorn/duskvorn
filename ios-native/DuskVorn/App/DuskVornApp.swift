@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ZRPSocialApp: App {
+struct DuskVornApp: App {
 
     /// Bridges the Apple callbacks pure SwiftUI has no hook for (APNs,
     /// notification taps, PushKit/CallKit - see `AppDelegate`'s own doc

@@ -32,7 +32,7 @@ IOS_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPO_ROOT = os.path.abspath(os.path.join(IOS_ROOT, ".."))
 PARITY = os.path.join(IOS_ROOT, "PARITY.md")
 API_ROOT = os.path.join(REPO_ROOT, "src", "app", "api")
-SWIFT_ROOT = os.path.join(IOS_ROOT, "ZRPSocial")
+SWIFT_ROOT = os.path.join(IOS_ROOT, "DuskVorn")
 
 # Routes named in prose that are deliberately not app routes, or are
 # wildcards standing for a family.

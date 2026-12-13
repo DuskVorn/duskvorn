@@ -5,7 +5,7 @@
 
   Used as:
       xcodebuild -exportArchive \
-        -archivePath build/ZRPSocial.xcarchive \
+        -archivePath build/DuskVorn.xcarchive \
         -exportOptionsPlist Signing/ExportOptions.plist \
         -exportPath build/export
 

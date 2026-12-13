@@ -27,7 +27,7 @@ import re
 import sys
 
 IOS_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SOURCE_ROOT = os.path.join(IOS_ROOT, "ZRPSocial")
+SOURCE_ROOT = os.path.join(IOS_ROOT, "DuskVorn")
 GENERATED_KEYS = os.path.join(SOURCE_ROOT, "Core", "Localization", "L10nKeys.swift")
 
 failures: list[str] = []
@@ -87,7 +87,7 @@ def check_localization_keys(paths: list[str]) -> None:
 ALLOWED_LITERAL = re.compile(
     r"^(?:"
     r"[a-z0-9]+(?:\.[a-z0-9]+)+"          # sf symbols / reverse-dns
-    r"|[A-Za-z]+[A-Za-z0-9_]*"            # single identifiers e.g. "ZrpLogo"
+    r"|[A-Za-z]+[A-Za-z0-9_]*"            # single identifiers e.g. "DuskVornLogo"
     r"|https?://\S*"
     r"|[\s%@{}()\[\]/:,.\-_=#&?+*!|<>0-9]*"
     r")$"
@@ -100,7 +100,7 @@ def check_hardcoded_strings(paths: list[str]) -> None:
             continue
         # Features/Admin (the staff admin console - Users/Reports/Appeals/
         # Posts) is deliberately English-only, not skipped by accident.
-        # Every other screen's copy is borrowed from ZRP's own shared web
+        # Every other screen's copy is borrowed from DuskVorn's own shared web
         # translation dictionary (`src/lib/translations.ts` via
         # Tools/generate-localizations.py) or, for the handful of iOS-only
         # strings, hand-translated into all 24 non-English languages and
@@ -218,8 +218,8 @@ def check_balanced(paths: list[str]) -> None:
 def check_plists() -> None:
     for relative in (
         os.path.join("Supporting", "Info.plist"),
-        os.path.join("Supporting", "ZRPSocial.entitlements"),
-        os.path.join("ZRPSocial", "PrivacyInfo.xcprivacy"),
+        os.path.join("Supporting", "DuskVorn.entitlements"),
+        os.path.join("DuskVorn", "PrivacyInfo.xcprivacy"),
     ):
         path = os.path.join(IOS_ROOT, relative)
         if not os.path.exists(path):
@@ -286,7 +286,7 @@ def check_privacy_manifest(paths: list[str]) -> None:
     """
     manifest_path = os.path.join(SOURCE_ROOT, "PrivacyInfo.xcprivacy")
     if not os.path.isfile(manifest_path):
-        fail("ZRPSocial/PrivacyInfo.xcprivacy is missing")
+        fail("DuskVorn/PrivacyInfo.xcprivacy is missing")
         return
 
     try:
@@ -381,7 +381,7 @@ def check_localizations_complete() -> None:
     resources = os.path.join(SOURCE_ROOT, "Resources")
     expected = {"en", "fr", "de", "it", "sq", "es", "ru", "ar", "zh", "tr", "id"}
     if not os.path.isdir(resources):
-        fail("ZRPSocial/Resources is missing - run the localization generator")
+        fail("DuskVorn/Resources is missing - run the localization generator")
         return
     present = {
         name[: -len(".lproj")]
@@ -391,7 +391,7 @@ def check_localizations_complete() -> None:
     missing = expected - present
     if missing:
         fail(
-            "missing .lproj bundles for ZRP's supported languages: "
+            "missing .lproj bundles for DuskVorn's supported languages: "
             + ", ".join(sorted(missing))
         )
 

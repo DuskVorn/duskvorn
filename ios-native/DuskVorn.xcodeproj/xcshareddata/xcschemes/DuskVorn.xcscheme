@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1A0000000000000000000002"
-               BuildableName = "ZRPSocial.app"
-               BlueprintName = "ZRPSocial"
-               ReferencedContainer = "container:ZRPSocial.xcodeproj">
+               BuildableName = "DuskVorn.app"
+               BlueprintName = "DuskVorn"
+               ReferencedContainer = "container:DuskVorn.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1A0000000000000000000015"
-               BuildableName = "ZRPSocialTests.xctest"
-               BlueprintName = "ZRPSocialTests"
-               ReferencedContainer = "container:ZRPSocial.xcodeproj">
+               BuildableName = "DuskVornTests.xctest"
+               BlueprintName = "DuskVornTests"
+               ReferencedContainer = "container:DuskVorn.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1A0000000000000000000002"
-            BuildableName = "ZRPSocial.app"
-            BlueprintName = "ZRPSocial"
-            ReferencedContainer = "container:ZRPSocial.xcodeproj">
+            BuildableName = "DuskVorn.app"
+            BlueprintName = "DuskVorn"
+            ReferencedContainer = "container:DuskVorn.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1A0000000000000000000002"
-            BuildableName = "ZRPSocial.app"
-            BlueprintName = "ZRPSocial"
-            ReferencedContainer = "container:ZRPSocial.xcodeproj">
+            BuildableName = "DuskVorn.app"
+            BlueprintName = "DuskVorn"
+            ReferencedContainer = "container:DuskVorn.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -3,7 +3,7 @@
 Generate the iOS app's Localizable.strings files and its L10n key enum
 from the web app's own translation dictionary.
 
-ZRP already ships 25 officially supported languages, with real human
+DuskVorn already ships 25 officially supported languages, with real human
 translations, in src/lib/translations.ts. Retyping any of that into iOS
 resources by hand would guarantee drift and risk quietly dropping a
 language. Instead this reads that exact file and emits, for every one of
@@ -37,9 +37,9 @@ TRANSLATIONS_TS = os.path.join(REPO_ROOT, "src", "lib", "translations.ts")
 IOS_ROOT = os.path.join(REPO_ROOT, "ios-native")
 KEYS_FILE = os.path.join(IOS_ROOT, "Tools", "ios-string-keys.txt")
 EXTRA_FILE = os.path.join(IOS_ROOT, "Tools", "ios-extra-strings.json")
-RESOURCES_DIR = os.path.join(IOS_ROOT, "ZRPSocial", "Resources")
+RESOURCES_DIR = os.path.join(IOS_ROOT, "DuskVorn", "Resources")
 SWIFT_OUT = os.path.join(
-    IOS_ROOT, "ZRPSocial", "Core", "Localization", "L10nKeys.swift"
+    IOS_ROOT, "DuskVorn", "Core", "Localization", "L10nKeys.swift"
 )
 
 DEV_LANGUAGE = "en"
@@ -132,7 +132,7 @@ def load_wanted_keys() -> list[str]:
 def load_extra_strings() -> tuple[dict[str, str], dict[str, dict[str, str]]]:
     """Return (English source strings, {lang: {key: translated value}}).
 
-    ``translations`` covers every non-English ZRP language. A language
+    ``translations`` covers every non-English DuskVorn language. A language
     missing from it entirely (or a key missing within one) is not a
     fatal error here - validate_extra_translations() is what enforces
     completeness, so the reason a gap exists is reported clearly rather
@@ -205,10 +205,10 @@ def render_strings_file(
     language: str, keys: list[str], values: dict[str, str], extras: dict[str, str]
 ) -> str:
     lines = [
-        "/* ZRP Social - GENERATED FILE, DO NOT EDIT BY HAND.",
+        "/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.",
         "   Produced by ios-native/Tools/generate-localizations.py from the",
         "   web app's own dictionary (src/lib/translations.ts), which is the",
-        f"   single source of truth for ZRP copy. Language: {language}. */",
+        f"   single source of truth for DuskVorn copy. Language: {language}. */",
         "",
     ]
     for key in keys:
@@ -240,7 +240,7 @@ def render_strings_file(
 
 def render_swift(keys: list[str], extras: dict[str, str], en: dict[str, str]) -> str:
     lines = [
-        "// ZRP Social - GENERATED FILE, DO NOT EDIT BY HAND.",
+        "// DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.",
         "//",
         "// Produced by ios-native/Tools/generate-localizations.py. Every",
         "// constant below is a key present in the web app's own translation",
@@ -268,13 +268,13 @@ def render_swift(keys: list[str], extras: dict[str, str], en: dict[str, str]) ->
     lines.append("}")
     lines.append("")
     lines.append("extension L10nKey {")
-    lines.append("    /// The languages ZRP officially supports, in the same order as")
+    lines.append("    /// The languages DuskVorn officially supports, in the same order as")
     lines.append("    /// the web app's SUPPORTED_LANGUAGES.")
     lines.append("    static let supportedLanguageCodes: [String] = [")
     lines.append("        " + ", ".join(f'"{code}"' for code in SUPPORTED_ORDER))
     lines.append("    ]")
     lines.append("")
-    lines.append("    /// ZRP's right-to-left languages, read from the web app's own")
+    lines.append("    /// DuskVorn's right-to-left languages, read from the web app's own")
     lines.append("    /// RTL_LANGUAGES rather than restated here.")
     lines.append("    static let rightToLeftLanguageCodes: Set<String> = [")
     lines.append("        " + ", ".join(f'"{code}"' for code in RTL_ORDER))
@@ -288,17 +288,17 @@ def render_swift(keys: list[str], extras: dict[str, str], en: dict[str, str]) ->
     lines.append("/// the names are the web app's own - each written in its own")
     lines.append("/// language, which is how a person finds theirs in a list they")
     lines.append("/// cannot otherwise read.")
-    lines.append("struct ZrpLanguage: Identifiable, Equatable {")
+    lines.append("struct DuskVornLanguage: Identifiable, Equatable {")
     lines.append("    let code: String")
     lines.append("    let nativeName: String")
     lines.append("")
     lines.append("    var id: String { code }")
     lines.append("    var isRightToLeft: Bool { L10nKey.rightToLeftLanguageCodes.contains(code) }")
     lines.append("")
-    lines.append("    static let all: [ZrpLanguage] = [")
+    lines.append("    static let all: [DuskVornLanguage] = [")
     for code, label in SUPPORTED_LABELS:
         lines.append(
-            f'        ZrpLanguage(code: "{code}", nativeName: {json.dumps(label, ensure_ascii=False)}),'
+            f'        DuskVornLanguage(code: "{code}", nativeName: {json.dumps(label, ensure_ascii=False)}),'
         )
     lines.append("    ]")
     lines.append("}")

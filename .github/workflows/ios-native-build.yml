@@ -109,7 +109,7 @@ jobs:
       # module must never contain a path into the Android project.
       - name: Assert no Android coupling
         run: |
-          if grep -rn --exclude-dir=.git -e 'android-native' -e '\.\./android' ios-native/ZRPSocial ios-native/Supporting 2>/dev/null; then
+          if grep -rn --exclude-dir=.git -e 'android-native' -e '\.\./android' ios-native/DuskVorn ios-native/Supporting 2>/dev/null; then
             echo "::error::ios-native must not reference the Android module."
             exit 1
           fi
@@ -281,8 +281,8 @@ jobs:
         working-directory: ios-native
         run: |
           xcodebuild build \
-            -project ZRPSocial.xcodeproj \
-            -scheme ZRPSocial \
+            -project DuskVorn.xcodeproj \
+            -scheme DuskVorn \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO \
@@ -294,8 +294,8 @@ jobs:
         working-directory: ios-native
         run: |
           xcodebuild build \
-            -project ZRPSocial.xcodeproj \
-            -scheme ZRPSocial \
+            -project DuskVorn.xcodeproj \
+            -scheme DuskVorn \
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
@@ -309,8 +309,8 @@ jobs:
         working-directory: ios-native
         run: |
           xcodebuild build \
-            -project ZRPSocial.xcodeproj \
-            -scheme ZRPSocial \
+            -project DuskVorn.xcodeproj \
+            -scheme DuskVorn \
             -configuration Release \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
@@ -333,11 +333,11 @@ jobs:
         working-directory: ios-native
         run: |
           xcodebuild archive \
-            -project ZRPSocial.xcodeproj \
-            -scheme ZRPSocial \
+            -project DuskVorn.xcodeproj \
+            -scheme DuskVorn \
             -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/ZRPSocial.xcarchive" \
+            -archivePath "$RUNNER_TEMP/DuskVorn.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -349,7 +349,7 @@ jobs:
       - name: Inspect the archived product
         run: |
           set -euo pipefail
-          app="$RUNNER_TEMP/ZRPSocial.xcarchive/Products/Applications/ZRPSocial.app"
+          app="$RUNNER_TEMP/DuskVorn.xcarchive/Products/Applications/DuskVorn.app"
           test -d "$app" || { echo "::error::No app bundle in the archive."; exit 1; }
 
           plist="$app/Info.plist"

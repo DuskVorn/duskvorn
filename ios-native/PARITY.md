@@ -54,7 +54,7 @@ section is the single place to see the whole pass at a glance.
 - `PresenceStore.resync()` existed but nothing ever called it - a socket
   reconnect (background/foreground, a network drop, a server restart)
   left every previously-known online/offline dot stale until that person
-  happened to transition again. Now wired via `ZrpSocket`'s new
+  happened to transition again. Now wired via `DuskVornSocket`'s new
   `subscribeToConnect(_:)`, mirroring web's `PresenceContext.tsx` fix.
 - Group conversation rooms (`join-conversation`) were joined once at
   screen-open and never re-joined after a reconnect, silently degrading
@@ -131,7 +131,7 @@ section is the single place to see the whole pass at a glance.
 
 **Corrections to this file itself** (claims that were stale or wrong,
 not just incomplete): Communities and Lists were marked `NOT APPLICABLE`
-("no communities feature anywhere in ZRP") five days *after* PR #299
+("no communities feature anywhere in DuskVorn") five days *after* PR #299
 shipped both features for real, across all three clients - replaced with
 a real matrix (see "Communities & Lists" below). The News category count
 said "eleven" in three places (this file, `NewsArticle.swift`,
@@ -234,7 +234,7 @@ from Safari/Messages.
 | Quote post | `POST /api/posts` + `quotePostId` | ✅ | ✅ | ✅ (Quote action on every post, with a preview in the composer) | IMPLEMENTED |
 | Reposts list | `GET /api/posts/{id}/reposts` → `{items,nextCursor}` of users | ✅ | ✅ | ✅ reached from the post's repost count; shares one screen with followers/following, which answer the same shape | IMPLEMENTED |
 | Quotes list | `GET /api/posts/{id}/quotes` → `{items,nextCursor}` of posts | ✅ | ✅ | ✅ reached from the post's quote count, rendered with the standard post card | IMPLEMENTED |
-| Share sheet | N/A (client-side, `zrp.one/post/{id}`) | ✅ | ✅ | ✅ | IMPLEMENTED |
+| Share sheet | N/A (client-side, `www.duskvorn.com/post/{id}`) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Post views | `POST /api/posts/{id}/view` → `{views}`; increments unconditionally, no server-side dedupe | ✅ | ⬜ | ✅ counted once per post per app run (the process-lifetime equivalent of the website's `sessionStorage` guard) and shown on the card | IMPLEMENTED |
 | Polls: vote | `POST /api/polls/{id}/vote` → `{success}` only; one vote per person, permanent (400 "Already voted"), refused after `expiresAt` (400 "Poll has ended") | ✅ | ⬜ | ✅ results revealed only after voting or after the poll closes, matching the web; the +1 the route just made is applied locally since it reports no tally | IMPLEMENTED |
 | Polls: create | `POST /api/posts` + `poll: {question, options, expiresAt?}` and `isPoll`; the route creates one whenever `options.length > 1` and does **no** plan check | ✅ | ⬜ | ✅ 2-6 options, question ≤200 and option ≤60 characters (the website's own defaults; its `canCreatePoll` gate reads feature keys that `getFeatureStatus` never sets, so it is on for everyone); a poll post with no text of its own carries the question as its content, as on the web | IMPLEMENTED |
@@ -243,7 +243,7 @@ from Safari/Messages.
 | Post type badge | `type` on every post | ✅ outlined pill beside the timestamp | ⬜ | ✅ the same pill, same two labels, nothing at all on an ordinary post | IMPLEMENTED |
 | Create recruitment / article post | `POST /api/posts` + `type`, plan-gated (`canPostRecruitment`, `canPublishArticle`) | ✅ | ✅ | ✅ a type-selector pill row above the composer field, shown only on a Business/Enterprise plan and never while quoting; RECRUITMENT adds company (required)/location/apply-link fields, ARTICLE splits into its own title and body fields. Client-side gating mirrors the route's own checks (company required, article body required); `applyUrl` itself is validated server-side (`isSafeApplyUrl`), not re-implemented here | IMPLEMENTED |
 | Inline translation | `POST /api/translate` (session required, 30/min, 2000-char cap; MyMemory with `autodetect` as the source, and it reports no detected language) | ✅ | ✅ | ✅ posts and comments, target = the app's current language; offered from the post/comment menu rather than as a permanent line under every card as on the web, and not offered at all when signed out since the route answers 401 | IMPLEMENTED |
-| Link previews | `GET /api/link-preview?url=…` → a fully-null shape with a **200** for a link it could not read, not an error | ✅ | ⬜ | ✅ shown only when the post carries no image of its own and the route returned a title or an image, matching the web; the URL is `linkUrl` first then the first URL in the text, using a port of the website's own extractor so both platforms unfurl the same link. A greyed placeholder of the card's own shape is drawn while the route answers (web's own skeleton); a zrp.one link in the card opens the app's own screen for it rather than Safari. In chat (1:1 and group), a `zrp.one/post/{id}` link - what "Send in Message" sends - is drawn as a native post card from `GET /api/posts/{id}` and a `/profile/{username}` link as a profile card from `GET /api/users/{username}`, each opening in-app; other zrp.one links get no unfurl, because this route cannot read DuskVorn's pages (the website's `classifyInternalLink` rule) | IMPLEMENTED |
+| Link previews | `GET /api/link-preview?url=…` → a fully-null shape with a **200** for a link it could not read, not an error | ✅ | ⬜ | ✅ shown only when the post carries no image of its own and the route returned a title or an image, matching the web; the URL is `linkUrl` first then the first URL in the text, using a port of the website's own extractor so both platforms unfurl the same link. A greyed placeholder of the card's own shape is drawn while the route answers (web's own skeleton); a www.duskvorn.com link in the card opens the app's own screen for it rather than Safari. In chat (1:1 and group), a `www.duskvorn.com/post/{id}` link - what "Send in Message" sends - is drawn as a native post card from `GET /api/posts/{id}` and a `/profile/{username}` link as a profile card from `GET /api/users/{username}`, each opening in-app; other www.duskvorn.com links get no unfurl, because this route cannot read DuskVorn's pages (the website's `classifyInternalLink` rule) | IMPLEMENTED |
 
 ### Media
 
@@ -267,7 +267,7 @@ from Safari/Messages.
 | Professional category (read) | same route, `category`/`showCategory` (already selected server-side) | ✅ | ✅ (`UsersApi.kt` already decodes it) | ✅ (`UserProfile.swift` already decodes it) | IMPLEMENTED |
 | Professional category (write: set/change + visibility toggle) | `PUT /api/user` (a **different** route from the one above - `category`/`showCategory` are write-only here, not on `PUT /api/user/profile`) | ✅ (Settings has a picker + toggle) | ⬜ | ⬜ no picker or toggle anywhere - iOS only ever reads this field, never writes it (Task #5 audit finding; the row above's "IMPLEMENTED" previously and incorrectly implied both directions) | MISSING |
 | Charity impact | same route, new `charityContributionUsdc` - the real sum of this profile's own completed tips'/purchases' `charityAmount` (`src/lib/charity.ts`), computed the same way `api/transparency/charity` computes it platform-wide. Web's own display of this was previously `Math.floor(Math.random() * 50) + 5` "meals" - fabricated, regenerated every page load, with no established $-to-"meals" conversion anywhere in this codebase to make real. Now a real USD figure on web; not yet consumed by Android or iOS | ✅ (fixed - was fake) | ⬜ | ✅ the real USDC figure, shown only when the route reports one; absent is not zero, since "$0.00 contributed" would be a claim the server never made. The 35% share matches the website's own constant | IMPLEMENTED |
-| Milestone badges | same route, new `milestones: [{key, icon, params?}]` (`src/lib/milestones.ts`) - years-on-ZRP / post-count / follower-count tiers, previously computed only in web's own client code so Android/iOS had no way to show the same badges a profile earned. Stable `key` + numeric `params`, same as Trust Passport - each client owns its own localized label | ✅ (now server-computed, was client-only) | ⬜ | ✅ key → this app's own translation, nothing recomputed. An unrecognised key is skipped rather than rendered raw, so a newer backend's badge never puts "posts_500" in front of an Arabic or Chinese reader | IMPLEMENTED |
+| Milestone badges | same route, new `milestones: [{key, icon, params?}]` (`src/lib/milestones.ts`) - years-on-DuskVorn / post-count / follower-count tiers, previously computed only in web's own client code so Android/iOS had no way to show the same badges a profile earned. Stable `key` + numeric `params`, same as Trust Passport - each client owns its own localized label | ✅ (now server-computed, was client-only) | ⬜ | ✅ key → this app's own translation, nothing recomputed. An unrecognised key is skipped rather than rendered raw, so a newer backend's badge never puts "posts_500" in front of an Arabic or Chinese reader | IMPLEMENTED |
 | User posts tab | `GET /api/users/{username}/posts` (**`{items,nextCursor}`**) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Replies / media / likes / reposts tabs | `GET /api/users/{username}/replies`, `/media`, `/likes`, `/reposts` | ✅ | 🔶 | ✅ all four, each paging on its own cursor (likes and reposts page on the join row, not the post); Likes is hidden unless it is your own profile or the account keeps likes public, matching the web | IMPLEMENTED |
 | Profile analytics tab | `GET /api/user/posts/stats`: keyed by the SESSION, so there is no route for anyone else's numbers; returns the 20 newest posts and totals summed over exactly those | ✅ | ⬜ | ✅ own-profile only, for that reason; the scope is stated on screen rather than letting the totals read as lifetime figures | IMPLEMENTED |
@@ -315,7 +315,7 @@ with the real matrix.
 | Hashtag / mention tap-through in post text | N/A | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Explore / trending pages | `GET /api/posts/explore` | ✅ | 🔶 (For You tab) | 🔶 For You tab + a discover surface (trending tags, suggested people) | PARTIAL |
 
-### ZRP Discover (video feed)
+### DuskVorn Discover (video feed)
 
 A server-ranked, TikTok-style vertical video feed - `GET /api/discover` -
 entirely distinct from the "Discovery" table above (Search's own
@@ -347,7 +347,7 @@ pattern, since iOS's protocol-based repository DI makes that feasible).
 | Locked premium item | `premiumPost: {price, currency, previewContent, locked}`, `media.url` withheld while locked | ✅ real preview + a "View post" link (not a purchase action) | ✅ preview text only, no button at all (a stricter, also-honest choice) | ✅ matches web: preview, price/currency shown as plain text, and a "View post" link to the post's own detail screen - never a purchase button, since this app has no purchase flow for any feature (store policy) | IMPLEMENTED |
 | Comments | tapping the comment action | ✅ in-place sheet | 🔶 opens the standalone comments screen instead of an in-place sheet (this app has never had one) | 🔶 opens `postDetail`, same reasoning | PARTIAL (by design) |
 
-### ZRP Live Audio (LiveKit-backed audio rooms)
+### DuskVorn Live Audio (LiveKit-backed audio rooms)
 
 Twitter Spaces/Clubhouse-style live audio rooms under `live-audio/rooms/...`
 (15 REST routes) plus 8 `live-audio:*` Socket.IO events
@@ -377,13 +377,13 @@ own view of "who is in this room").
 | Promote/demote speaker | `POST /live-audio/rooms/{id}/promote`, `/demote` | ✅ | ✅ | ✅ per-participant menu, host/moderator only, never offered against the caller's own tile | IMPLEMENTED |
 | Mute/unmute another participant | `POST /live-audio/rooms/{id}/mute` | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Remove participant | `POST /live-audio/rooms/{id}/remove` | ✅ | ✅ | ✅ confirmation dialog | IMPLEMENTED |
-| Realtime room/participant state | 8 `live-audio:*` Socket.IO events (`participant-joined/left/removed`, `room-ended`, `role-changed`, `mute-changed`, `you-were-removed`, `speaker-request`) over the app's existing `ZrpSocket` | ✅ | ✅ | ✅ every event re-fetches `GET /live-audio/rooms/{id}` rather than trusting the payload as the full state, matching the web page's own approach | IMPLEMENTED |
+| Realtime room/participant state | 8 `live-audio:*` Socket.IO events (`participant-joined/left/removed`, `room-ended`, `role-changed`, `mute-changed`, `you-were-removed`, `speaker-request`) over the app's existing `DuskVornSocket` | ✅ | ✅ | ✅ every event re-fetches `GET /live-audio/rooms/{id}` rather than trusting the payload as the full state, matching the web page's own approach | IMPLEMENTED |
 | Active-speaker highlight | LiveKit `RoomEvent.ActiveSpeakersChanged` | ✅ | ✅ | ✅ `RoomDelegate.room(_:didUpdateSpeakingParticipants:)`, a red ring on the speaking participant's avatar | IMPLEMENTED |
-| Socket channel join survives reconnects | `join-live-audio-room` (`server.js`) | ✅ | ✅ | ✅ fixed: the join was emitted once, right after `ZrpSocket.connect()` - but `emit` is a no-op until the handshake completes and a reconnect starts a socket in no room, so a room opened on a cold socket (or one that reconnected) silently received no `live-audio:*` events. Now (re)sent from `subscribeToConnect` on every connect, followed by a detail re-read | IMPLEMENTED |
+| Socket channel join survives reconnects | `join-live-audio-room` (`server.js`) | ✅ | ✅ | ✅ fixed: the join was emitted once, right after `DuskVornSocket.connect()` - but `emit` is a no-op until the handshake completes and a reconnect starts a socket in no room, so a room opened on a cold socket (or one that reconnected) silently received no `live-audio:*` events. Now (re)sent from `subscribeToConnect` on every connect, followed by a detail re-read | IMPLEMENTED |
 | Scheduled room: start / cancel (host) | `GET /api/live-audio/rooms/{id}` (status), `POST /api/live-audio/rooms/{id}/start`, `POST /api/live-audio/rooms/{id}/cancel` | ⬜ (web joins blindly and shows `room_not_live`) | ⬜ | ✅ the room is read before joining; a SCHEDULED room shows its scheduled state (start now / cancel for the host) instead of a failed join, ENDED/CANCELLED rooms go straight to their end state. Create sheet gained "Schedule" (future-only date picker) - the route always accepted `scheduledAt`, no client exposed it | IMPLEMENTED |
 | Ghost participant on failed media connect | `POST /api/live-audio/rooms/{id}/leave` | n/a | n/a | ✅ fixed: `/leave` was only sent when the LiveKit connect also succeeded, so a join whose media connection failed left an active participant row behind until the cleanup cron. Now sent whenever `/join` succeeded | IMPLEMENTED |
 
-### ZRP Live Video (LiveKit-backed camera rooms)
+### DuskVorn Live Video (LiveKit-backed camera rooms)
 
 The camera-tile sibling of Live Audio: `src/lib/live-video/room-service.ts`
 is a structural mirror of the Live Audio state machine (same roles, same
@@ -419,7 +419,7 @@ dependency.
 | Remove participant | `POST /api/live-video/rooms/{id}/remove` | ✅ | ⬜ | ✅ confirmation; never offered for the host (the route rejects it) | IMPLEMENTED |
 | Realtime room state | 9 `live-video:*` events incl. `camera-changed`, channel joined via `join-live-video-room` on every socket (re)connect | ✅ | ⬜ | ✅ every event re-reads the detail; camera tracks rebuilt from LiveKit on every subscribe/unsubscribe/publish/mute event | IMPLEMENTED |
 
-### ZRP Live engagement (both room kinds)
+### DuskVorn Live engagement (both room kinds)
 
 Gifts, chat, reactions, scheduled-live reminders and replay - every route
 exists under both `live-audio/rooms/{id}/...` and
@@ -492,7 +492,7 @@ what those platforms ship today.
 | Realtime | Socket.IO (`server.js`, path `/api/socket.io`, websocket transport, session-cookie handshake) | ✅ | ✅ (Socket.IO Java client) | ✅ Engine.IO v4 + Socket.IO framing written directly on `URLSessionWebSocketTask` (no dependency added). Live `receive-message`, `message-edited`, `message-deleted`, `reaction-updated`, `message-read`; polling stays as the fallback while the socket is down (30 s connected, 6 s not) | IMPLEMENTED |
 | Typing indicator | `typing` → `user-typing` relay | ✅ | ✅ | ✅ throttled to one event every 2 s; the indicator clears itself after 5 s in case the "stopped" event is lost with the connection | IMPLEMENTED |
 | Contact drawer (avatar, name, badge, handle, profile, block/mute, shared media) | `POST /api/users/{username}/block`, `POST /api/users/mute` | ✅ `ChatContactDrawer` | 🔶 | ✅ (**without Call and Video**) | PARTIAL |
-| Voice / video calling: placing/answering/being called | WebRTC signalling over the same socket (`call-user`/`incoming-call`/`accept-call`/`call-accepted`/`reject-call`/`call-rejected`/`end-call`/`call-ended`, non-trickle - one full SDP per side) | ✅ simple-peer | ✅ (`org.webrtc.*`) | ✅ `CallViewModel`/`CallView`, `stasel/WebRTC` (a SwiftPM distribution of Google's own prebuilt libwebrtc binaries - this app's *second* third-party dependency, after LiveKit for Live Audio); mic/camera, mute, speaker toggle, front/back camera switch, the same non-trickle-ICE signal/answer timeouts as the Android sibling. Placed from `ConversationView`'s toolbar (matching where the Android sibling puts the buttons); the incoming-call overlay is shown app-wide (`MainTabView`), superseding the earlier decline-only `IncomingCallResponder`. Hardening pass: the overlay used to unmount (and take its own error text with it) in the same render pass a failure set `phase = .idle` - a person could never actually read why a call ended; it now stays up for that case until `dismissError()` is tapped. An ICE `.failed` state used to only set an error flag while leaving the "connected" UI running over a peer connection that could no longer carry media (the Android sibling still does); it now calls `endCall()`, matching the website. `accept-call`/`reject-call`/`end-call` now carry the `callId` `incoming-call` supplied (`socket-authz.js`'s own GENERATION RACE protection) when this side is the callee; the caller side still cannot learn its own outgoing call's id, since that requires a socket.io ACK `ZrpSocket` does not implement. Audio session interruptions (Siri, another app) and route changes (AirPods connecting/disconnecting) are now handled, mirroring `MusicPlayer`'s own observers. **Task #6**: PushKit VoIP push + CallKit are now wired - see [B3](#b3-ios-device-push--pushkitcallkit) for the full architecture, security model, and what remains unverified (no real APNs credentials exist in this environment). `CallViewModel` itself is unchanged by this - `VoipPushCoordinator` calls its existing `acceptCall()`/`rejectCall()`/`endCall()` exactly as the in-app UI does, never a second call-handling path. `ZRPSocialTests/CallViewModelTests.swift`, `VoipPushPayloadParserTests.swift`, `VoipPushCoordinatorTests.swift` cover the pure logic; no CI job runs `xcodebuild test` for this or any other iOS test target today - `ios-native-build.yml` only builds and archives, so these suites are automated but not CI-verified, a pre-existing gap wider than calling | IMPLEMENTED (client + server wiring); PushKit/CallKit unverified on a real device (no Apple Developer account/APNs credentials exist for this project) |
+| Voice / video calling: placing/answering/being called | WebRTC signalling over the same socket (`call-user`/`incoming-call`/`accept-call`/`call-accepted`/`reject-call`/`call-rejected`/`end-call`/`call-ended`, non-trickle - one full SDP per side) | ✅ simple-peer | ✅ (`org.webrtc.*`) | ✅ `CallViewModel`/`CallView`, `stasel/WebRTC` (a SwiftPM distribution of Google's own prebuilt libwebrtc binaries - this app's *second* third-party dependency, after LiveKit for Live Audio); mic/camera, mute, speaker toggle, front/back camera switch, the same non-trickle-ICE signal/answer timeouts as the Android sibling. Placed from `ConversationView`'s toolbar (matching where the Android sibling puts the buttons); the incoming-call overlay is shown app-wide (`MainTabView`), superseding the earlier decline-only `IncomingCallResponder`. Hardening pass: the overlay used to unmount (and take its own error text with it) in the same render pass a failure set `phase = .idle` - a person could never actually read why a call ended; it now stays up for that case until `dismissError()` is tapped. An ICE `.failed` state used to only set an error flag while leaving the "connected" UI running over a peer connection that could no longer carry media (the Android sibling still does); it now calls `endCall()`, matching the website. `accept-call`/`reject-call`/`end-call` now carry the `callId` `incoming-call` supplied (`socket-authz.js`'s own GENERATION RACE protection) when this side is the callee; the caller side still cannot learn its own outgoing call's id, since that requires a socket.io ACK `DuskVornSocket` does not implement. Audio session interruptions (Siri, another app) and route changes (AirPods connecting/disconnecting) are now handled, mirroring `MusicPlayer`'s own observers. **Task #6**: PushKit VoIP push + CallKit are now wired - see [B3](#b3-ios-device-push--pushkitcallkit) for the full architecture, security model, and what remains unverified (no real APNs credentials exist in this environment). `CallViewModel` itself is unchanged by this - `VoipPushCoordinator` calls its existing `acceptCall()`/`rejectCall()`/`endCall()` exactly as the in-app UI does, never a second call-handling path. `DuskVornTests/CallViewModelTests.swift`, `VoipPushPayloadParserTests.swift`, `VoipPushCoordinatorTests.swift` cover the pure logic; no CI job runs `xcodebuild test` for this or any other iOS test target today - `ios-native-build.yml` only builds and archives, so these suites are automated but not CI-verified, a pre-existing gap wider than calling | IMPLEMENTED (client + server wiring); PushKit/CallKit unverified on a real device (no Apple Developer account/APNs credentials exist for this project) |
 | Read receipts | side effect of `GET /api/messages/{userId}`, live push via socket `mark-read` → `message-read` | ✅ | ✅ | ✅ display was always correct; the live `mark-read` emit on receiving a message while the thread is open was missing (Task #5 fix) - the sender's checkmark previously only caught up on their next ≤30s poll instead of flipping instantly | IMPLEMENTED |
 | Reply to a message | `POST /api/messages` + `replyToId` | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Delete a conversation | `DELETE /api/messages/conversation/{userId}` | ✅ | ✅ | ✅ | IMPLEMENTED |
@@ -502,7 +502,7 @@ what those platforms ship today.
 | Document attachments | UploadThing `chatFile` (8 MB, `pdf`/`text`/`blob`) | ✅ | ✅ | ✅ picked from Files, sent as `📎 {filename}`, rendered as a file card that opens in whatever the device has. The picker allows any file type because the router's `blob` category does; narrowing it would hide files the server would accept | IMPLEMENTED |
 | Reading attachments sent from web/Android | the same four markers | ✅ | ✅ | ✅ `ChatAttachment.swift` decodes `🎬`/`🎤`/`📎`/none into video, voice, document and image. Both halves matter: sending without the marker renders as a broken image everywhere, and reading a `🎤` as an image does the same here. VoiceOver announces the real kind rather than "Photo" for all four | IMPLEMENTED |
 
-### ZRP PLAY
+### DuskVorn PLAY
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
@@ -512,9 +512,9 @@ what those platforms ship today.
 | XP, level, streak, achievements | computed by the submit route and `xpProgress` | ✅ | ✅ | ✅ every figure is the server's; the level curve is never recomputed here | IMPLEMENTED |
 | Leaderboard | `GET /api/play/leaderboard` | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Duels | `GET`/`POST /api/play/duels`, `/duels/{id}` | ✅ | ✅ | ✅ My Duels (incoming/active/history from `GET /api/play/duels`, accept/decline inline), a detail screen (participants, scores, Play/waiting/outcome), and a "Challenge a Friend" panel on the play screen itself (opponent search reuses `GET /api/search?type=all`, `POST /api/play/duels`); playing a duel's shared challenge sends `duelId` on submit and the result screen shows the server-determined won/lost/tied outcome, never a client guess | IMPLEMENTED |
-| Create a challenge | `POST /api/play/challenges`, `/challenges/generate` | ✅ | ✅ | ✅ a manual builder for the three content shapes this app can also play (TRIVIA/MEMORY/LOGIC - REACTION/SEQUENCE are excluded here for the same reason `PlayChallengeType` decodes them to `.unknown`, see its own KDoc), plus an AI-generate tab sharing the ZRP AI chat quota; reached from a "+" on the PLAY home screen, signed-in only | IMPLEMENTED |
+| Create a challenge | `POST /api/play/challenges`, `/challenges/generate` | ✅ | ✅ | ✅ a manual builder for the three content shapes this app can also play (TRIVIA/MEMORY/LOGIC - REACTION/SEQUENCE are excluded here for the same reason `PlayChallengeType` decodes them to `.unknown`, see its own KDoc), plus an AI-generate tab sharing the DuskVorn AI chat quota; reached from a "+" on the PLAY home screen, signed-in only | IMPLEMENTED |
 
-### ZRP OPPORTUNITY
+### DuskVorn OPPORTUNITY
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
@@ -522,7 +522,7 @@ what those platforms ship today.
 | Type and remote filters | same route, the eleven `OpportunityType` values | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Listing detail | `GET /api/opportunity/{id}`: attaches `alreadyApplied` for a signed-in viewer | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Apply | `POST /api/opportunity/{id}/apply` | ✅ | ✅ | ✅ cover note; the route's own refusals ("already applied", "your own listing", "note too long") are shown as written | IMPLEMENTED |
-| Apply externally | `externalUrl` on the listing | ✅ | ✅ | ✅ opens the link instead of posting an application; the field exists precisely so ZRP does not collect it | IMPLEMENTED |
+| Apply externally | `externalUrl` on the listing | ✅ | ✅ | ✅ opens the link instead of posting an application; the field exists precisely so DuskVorn does not collect it | IMPLEMENTED |
 | Attach a CV | `resumeUrl` on the apply body | ✅ | ✅ | ✅ the apply sheet's own file picker (no MIME filter, matching the website's own unrestricted `<input type="file">`), uploaded through the existing `chatFile` UploadThing router before the application is submitted | IMPLEMENTED |
 | Save a listing | `POST`/`DELETE /api/opportunity/{id}/save`; the detail route now reports `alreadySaved` (PR #150) | ✅ (web now hydrates from `alreadySaved`, was always `false` on load) | ✅ | ✅ the bookmark reflects real saved state on load. It stays indeterminate rather than showing "not saved" only when the route genuinely reports nothing: a signed-out viewer, who has nothing saved and no way to save it | IMPLEMENTED |
 | Post a listing | `POST /api/opportunity`: created as `PENDING_REVIEW` | ✅ | ✅ | ✅ full composer: all eleven types, skills editor, deadline picker, paid/remote toggles, external URL. The route's own limits are mirrored so a refusal is not how anyone learns them, and the note says the listing is not live yet | IMPLEMENTED |
@@ -534,7 +534,7 @@ what those platforms ship today.
 | Decide on an application | `PUT /api/opportunity/applications/{id}` | ✅ | ✅ | ✅ the route splits by role: an applicant may set only `WITHDRAWN` on their own application, an owner only `REVIEWED`/`ACCEPTED`/`REJECTED`. Each side is offered only its own statuses, so the 403 explaining the rule is never how anyone finds out | IMPLEMENTED |
 | Report a listing | `POST /api/reports` (`opportunityId` - the fifth polymorphic target) | ✅ | ✅ | ✅ toolbar flag button on the detail screen, hidden for the poster's own listing (`ReportRequest.Target.opportunity`, Task #5 fix - the route and the field had existed since the type shipped, but no client-side case or UI ever called it) | IMPLEMENTED |
 
-### ZRP HELP (Aid)
+### DuskVorn HELP (Aid)
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
@@ -547,7 +547,7 @@ what those platforms ship today.
 | Create a campaign | `POST /api/help`: `organization` badge only | ✅ | ✅ | ⬜ the badge is granted by manual verification off the app, so a composer would refuse almost everyone who opened it. The website's own `help.orgOnlyNote` is shown instead | MISSING (by design) |
 | Raised / goal figures | serialised as decimal strings by `jsonWithDecimals` | ✅ | ✅ | ✅ shown exactly as the server formatted them; a float is derived only for the progress bar's width, never for a figure on screen | IMPLEMENTED |
 
-### ZRP AI
+### DuskVorn AI
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
@@ -576,11 +576,11 @@ what those platforms ship today.
 | People near you (country-based) | `GET /api/discover/people` - a real, tested backend endpoint that had **no frontend consumer on any platform** before Task #3 | ⬜ no web UI built for this endpoint yet | ✅ a "People near you" section inside `ExplorePeopleScreen`, added in Task #3 | ✅ a "People near you" section inside `ExploreView`'s people tab, added in Task #3 | IMPLEMENTED (Android/iOS only) |
 | Follow from a list | `POST /api/users/{username}/follow` | ✅ | ✅ | ✅ the route is a toggle and its own answer is what is recorded, never an assumption about what the tap did | IMPLEMENTED |
 
-### ZRP News
+### DuskVorn News
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
-| News feed | `GET /api/news` (`category`, `cursor`, `limit`; the cursor is a `publishedAt` timestamp, not an opaque token, and an unparseable one is a 400) | ✅ | ✅ | ✅ cursor-paginated, public; the route serves it without a session, exactly as zrp.one/news does | IMPLEMENTED |
+| News feed | `GET /api/news` (`category`, `cursor`, `limit`; the cursor is a `publishedAt` timestamp, not an opaque token, and an unparseable one is a 400) | ✅ | ✅ | ✅ cursor-paginated, public; the route serves it without a session, exactly as www.duskvorn.com/news does | IMPLEMENTED |
 | Category filter | same route, `?category=` against the schema's twelve `NewsArticleCategory` values (GAMING was added after this row was first written; iOS already covers it - `1835d72f` - corrected the stale "eleven" count here, Task #5) | ✅ | ✅ | ✅ same twelve chips and the same "All" default; an unknown category decodes to a value that is never sent back as a filter, so a category added server-side cannot break an older build | IMPLEMENTED |
 | Article | `GET /api/news/{slug}`: reading it is what increments the view tally, server-side | ✅ | ✅ | ✅ cover, category, byline (linking to the author's profile), excerpt, body, and the original source opened in the browser | IMPLEMENTED |
 | Article body formatting | N/A | rich | ✅ | 🔶 rendered as stored plain text. The route defines no markup, and interpreting one would be inventing a format the backend does not have | PARTIAL (by design) |
@@ -655,7 +655,7 @@ what those platforms ship today.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
-| Report post / comment / listing / opportunity / campaign / bare profile | `POST /api/reports` (six of the route's eight polymorphic targets) | ✅ | ✅ | ✅ `ReportRequest.Target` covers `.post`/`.comment`/`.listing`/`.user`/`.opportunity`/`.campaign` (the last two added Task #5 - previously only four of six were wired, despite web and Android already having Opportunity/HELP-campaign reporting); the site's exact stored reason strings. The remaining two targets (a PLAY challenge, a Live Audio room) have no report UI on **any** platform - see the ZRP PLAY and Admin Console tables | IMPLEMENTED |
+| Report post / comment / listing / opportunity / campaign / bare profile | `POST /api/reports` (six of the route's eight polymorphic targets) | ✅ | ✅ | ✅ `ReportRequest.Target` covers `.post`/`.comment`/`.listing`/`.user`/`.opportunity`/`.campaign` (the last two added Task #5 - previously only four of six were wired, despite web and Android already having Opportunity/HELP-campaign reporting); the site's exact stored reason strings. The remaining two targets (a PLAY challenge, a Live Audio room) have no report UI on **any** platform - see the DuskVorn PLAY and Admin Console tables | IMPLEMENTED |
 | Report a comment | `POST /api/reports` (`commentId`) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Report a profile (bare account report - harassment, impersonation, fake account) | `POST /api/reports` (`userId` → `reportedUserId`, a seventh polymorphic target distinct from the action-only `targetUserId`) | ✅ | ✅ | ✅ from the profile menu, not offered on your own profile (same guard as Block/Mute) | IMPLEMENTED |
 | Block / unblock | `POST /api/users/{username}/block` | ✅ | ✅ | ✅ toggle from the blocked list | IMPLEMENTED |
@@ -743,7 +743,7 @@ what is, to them, the same slot. The website fetches once on mount too.
 | --- | --- | --- | --- | --- | --- |
 | Group inbox | `GET /api/conversations` → `{id,name,avatarUrl,participantCount,lastMessage,unreadCount}[]` | ✅ | ✅ | ✅ merged with 1:1 into one list sorted by last activity; `GET /api/messages` filters on `conversationId IS NULL` and returns direct threads only, so an inbox that shows both must ask both routes | IMPLEMENTED |
 | Group thread | `GET /api/conversations/{id}/messages` (`{items,nextCursor}`, born paginated) | ✅ | ✅ | ✅ with "Load more", the same merge-not-assign refresh as the 1:1 thread | IMPLEMENTED |
-| Send to a group | `POST /api/conversations/{id}/messages` | ✅ | ✅ | ✅ the route's own refusals (empty, too long, media not from ZRP storage) shown as written | IMPLEMENTED |
+| Send to a group | `POST /api/conversations/{id}/messages` | ✅ | ✅ | ✅ the route's own refusals (empty, too long, media not from DuskVorn storage) shown as written | IMPLEMENTED |
 | Realtime group delivery | `join-conversation` → room `group:{id}` → `receive-group-message` | ✅ | ✅ (fixed - now re-joins on reconnect too) | ✅ joins the room on open, leaves on close, **and now re-joins on every socket reconnect** (Task #5 fix - room membership is per-connection server-side; a reconnect silently dropped this socket out of the room, degrading live delivery to a ≤30s poll while the polling fallback's own logic assumed a connected socket meant live delivery was working). **Joining is required**: group relays go to a room, not to a user's own room, so without it the thread would silently degrade to polling | IMPLEMENTED |
 | Group members | `GET /api/conversations/{id}` | ✅ | ✅ | ✅ member list with the OWNER marked | IMPLEMENTED |
 | Leave a group | `DELETE /api/conversations/{id}/participants/{userId}` | ✅ | ✅ | ✅ removing yourself. The same route removes **someone else**, but only for an OWNER (see below) | IMPLEMENTED |
@@ -777,7 +777,7 @@ thread does not change tabs.
 the first from completed tips and premium purchases (what the commitment
 *owes*) and the second from real payment records staff entered (what has
 actually moved), and says so in its own `note`. Collapsing them into one
-total would claim ZRP had paid out money it may only have promised, on
+total would claim DuskVorn had paid out money it may only have promised, on
 the one page whose whole purpose is being checkable.
 
 A disbursement whose `cause` this app does not recognise renders its raw
@@ -786,21 +786,21 @@ rule, deliberately: a badge is decoration, a disbursement is a financial
 record, and dropping one from a public ledger because of an unknown
 category would be worse than an untranslated word.
 
-### ZRP Global Ambassadors
+### DuskVorn Global Ambassadors
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
-| Movement page + stats | `GET /api/ambassadors/stats`: **public** | ✅ | ⬜ | ✅ the two figures the route actually publishes and no third. Its own comment says neither is estimated and that ZRP has no baseline for an honest growth number, so none is invented to fill the row | IMPLEMENTED |
+| Movement page + stats | `GET /api/ambassadors/stats`: **public** | ✅ | ⬜ | ✅ the two figures the route actually publishes and no third. Its own comment says neither is estimated and that DuskVorn has no baseline for an honest growth number, so none is invented to fill the row | IMPLEMENTED |
 | Country explorer | `GET /api/ambassadors/countries?lang=`: **public**, all 250 territories | ✅ interactive world map | ⬜ | ✅ searchable, region-filterable list of the same dataset. **Not a map**: a pannable vector map needs either a dependency or a hand-rolled projection, and neither tells anyone something the list does not; it is never labelled "map" in the UI. Countries with **zero** ambassadors stay in the list, as the route returns them, so "be the first in Chad" is reachable instead of Chad being absent. `communities`/`activeMembers` are real zeros with no data behind them yet and are **not** displayed: a row of zeros labelled "Active Members" reads as a measurement, not an absence | IMPLEMENTED |
 | Apply | `POST /api/ambassadors/apply` | ✅ | ⬜ | ✅ country, city, languages, https-only community links, motivation, community description, audience size. Creates a **PENDING** row and nothing else: no badge, no level, no privilege; approval is an admin action on a separate route, and this screen never congratulates anyone on becoming something they have not become | IMPLEMENTED |
 | Code of Conduct gate | same route, server-stamped version + timestamp | ✅ | ⬜ | ✅ the toggle mirrors a rule `validateApplication` enforces server-side; the version and acceptance time are the server's own and are never sent by the client, so there is nothing here to forge. The Code itself opens on the web rather than being paraphrased in-app | IMPLEMENTED |
 | Dashboard | `GET /api/ambassadors/me` | ✅ | ⬜ | ✅ one screen, five server-decided states: never applied, pending, rejected (with the admin's reason, so a re-application can change something), suspended, approved. A null profile is the route's real answer and renders as an honest empty state, not a fabricated profile | IMPLEMENTED |
-| Invitation link | `invitationCode` on the profile | ✅ | ⬜ | ✅ `https://zrp.one/signup?ref=<code>`, copyable. **Nothing downstream credits a signup back to the referring ambassador yet**: there is no referral system in ZRP to hook into, and the web dashboard has the same gap. Shown because the code is real, not because it is wired | IMPLEMENTED |
+| Invitation link | `invitationCode` on the profile | ✅ | ⬜ | ✅ `https://www.duskvorn.com/signup?ref=<code>`, copyable. **Nothing downstream credits a signup back to the referring ambassador yet**: there is no referral system in DuskVorn to hook into, and the web dashboard has the same gap. Shown because the code is real, not because it is wired | IMPLEMENTED |
 | Re-accept an updated Code | `POST /api/ambassadors/accept-code` | ✅ | ⬜ | ✅ prompts when the stored version differs from the current one. The route takes **no body at all** (version and timestamp are written server-side), so a stale constant in this app can prompt unnecessarily but can never record a false acceptance | IMPLEMENTED |
 
 Android has no ambassador surface at all; iOS is now ahead of it here.
 
-### ZRP Journalist
+### DuskVorn Journalist
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
@@ -820,7 +820,7 @@ Android has no journalist surface; iOS is ahead of it here too.
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
 | Team roster | `GET /api/team` | ✅ | ⬜ | ✅ members plus the account owner. The owner is **not** a `TeamMember` row (the route synthesises them as `OWNER`), so they are their own type here and cannot be given a role or removed through a membership that does not exist | IMPLEMENTED |
-| Add a member | `POST /api/team` | ✅ | ⬜ | ✅ by email, with a role. The route can only add an **existing** ZRP account, not invite a stranger, so its own wording ("They need to sign up first") is shown rather than a generic failure, as are "already a member" and "you are the owner" | IMPLEMENTED |
+| Add a member | `POST /api/team` | ✅ | ⬜ | ✅ by email, with a role. The route can only add an **existing** DuskVorn account, not invite a stranger, so its own wording ("They need to sign up first") is shown rather than a generic failure, as are "already a member" and "you are the owner" | IMPLEMENTED |
 | Change a role | `PATCH /api/team/{memberId}` | ✅ | ⬜ | ✅ inline, offering only ADMIN / EDITOR / VIEWER: the three the route accepts. `OWNER` is synthesised, never stored, so it is not assignable | IMPLEMENTED |
 | Remove a member | `DELETE /api/team/{memberId}` | ✅ | ⬜ | ✅ swipe action with confirmation, and a VoiceOver rotor action since a swipe is invisible to it | IMPLEMENTED |
 | List API keys | `GET /api/api-keys` | ✅ | ⬜ | ✅ name, created, expires and last used. "Never" used is stated rather than left blank; a key nobody has ever called is a candidate for revoking | IMPLEMENTED |
@@ -845,20 +845,20 @@ Android has neither surface.
 | Investors | ✅ sidebar | ⬜ | ✅ **added** | IMPLEMENTED |
 | Press Kit | ✅ sidebar | ⬜ | ✅ **added**: labelled "Press Kit" as the website labels it, though the route is `/press` | IMPLEMENTED |
 
-All eleven are the same shape: public, static, long-form, already written and already translated into all 39 languages on zrp.one. They open in `SFSafariViewController` rather than being reimplemented natively, because a second copy of a Terms or Privacy page is a compliance risk the moment Legal edits a paragraph. Android reached the same conclusion for the six it has.
+All eleven are the same shape: public, static, long-form, already written and already translated into all 39 languages on www.duskvorn.com. They open in `SFSafariViewController` rather than being reimplemented natively, because a second copy of a Terms or Privacy page is a compliance risk the moment Legal edits a paragraph. Android reached the same conclusion for the six it has.
 
 **This corrects an earlier row in this file** that listed Careers, Investors and Press as deliberately web-only. They are in the website's own sidebar, so users genuinely had them and iOS did not; "no JSON route to read" was never the right test for a page that is read, not queried.
 
 ### Navigation and information architecture
 
 The shell is three pieces of chrome around four navigation stacks, built
-to the ZRP design reference:
+to the DuskVorn design reference:
 
 | Surface | What it carries |
 | --- | --- |
-| **Bottom bar** (`ZrpTabBar`) | Home, Search, **Create** (raised red circle), Messages, Profile. Hand-drawn rather than a `TabView` bar, because Create is a button that opens the composer and hands the current screen back, not a tab with a stack of its own. |
-| **Top bar** (`zrpRootChrome`) | The menu button on all four roots; on Home also the ZRP mark and the notifications bell with its unread pip. |
-| **Navigation menu** (`ZrpMenuView`) | Every remaining destination, in four groups. A sliding drawer on iPhone, a permanent column on a regular-width iPad. |
+| **Bottom bar** (`DuskVornTabBar`) | Home, Search, **Create** (raised red circle), Messages, Profile. Hand-drawn rather than a `TabView` bar, because Create is a button that opens the composer and hands the current screen back, not a tab with a stack of its own. |
+| **Top bar** (`zrpRootChrome`) | The menu button on all four roots; on Home also the DuskVorn mark and the notifications bell with its unread pip. |
+| **Navigation menu** (`DuskVornMenuView`) | Every remaining destination, in four groups. A sliding drawer on iPhone, a permanent column on a regular-width iPad. |
 
 **This corrects the previous shell.** Notifications was a sixth tab, and
 ten whole feature areas (Music, Marketplace, Play, Opportunity, Aid,
@@ -875,11 +875,11 @@ unchanged (`/notifications` now pushes onto Home's stack rather than
 selecting a tab).
 
 Three destinations in the design reference are **not** built, and will
-not be until they exist in ZRP:
+not be until they exist in DuskVorn:
 
 | Reference item | Status |
 | --- | --- |
-| **Messages filters** (All / Unread / Groups / Requests) | `NOT APPLICABLE`: the web inbox has no filters at all, and there is no message-request feature anywhere in ZRP: no `MessageRequest` model, no route, no page. Unread and group state do exist in the data, but a filter web does not have is new product design rather than parity, and this branch is a parity branch. |
+| **Messages filters** (All / Unread / Groups / Requests) | `NOT APPLICABLE`: the web inbox has no filters at all, and there is no message-request feature anywhere in DuskVorn: no `MessageRequest` model, no route, no page. Unread and group state do exist in the data, but a filter web does not have is new product design rather than parity, and this branch is a parity branch. |
 | **Explore chips** (For You / Trending / People / Communities) | `NOT APPLICABLE` as drawn: `/explore` on the web has no tabs of its own. `/search` now has 8 Advanced Search category tabs (People/Posts/Hashtags/Communities/News/Music/Opportunities/Marketplace, see the Discovery table above) and iOS `SearchView` mirrors that set exactly - so Communities as a *search category* does exist now; this row is specifically about `/explore`'s own (nonexistent) chip row, not `/search`'s tabs. |
 | **Composer: Location** | `NOT APPLICABLE`: a plain post cannot carry one. `POST /api/posts` writes `location: type === "RECRUITMENT" ? location : null`, so the web composer's location field belongs to the recruitment form, not to posting generally. There is no check-in feature to be missing. |
 | **Premium** | Excluded by store policy, not by absence: `/pricing` is a purchase surface (`PricingCards.tsx` renders upgrade buttons and `CryptoPaymentModal`). Same rule as tips and premium posts. |
@@ -893,7 +893,7 @@ what `requireStaff` (ADMIN or MODERATOR) already gates on web.** The
 entry point (`Admin Console`, `lock.shield`) sits in the navigation
 menu's `More` section, hidden for anyone whose session `role` is not
 `MODERATOR`/`ADMIN` (`CurrentUser.isStaff`, checked in
-`ZrpMenuView.visibleSections`). That check is a UI convenience only: every
+`DuskVornMenuView.visibleSections`). That check is a UI convenience only: every
 one of the four routes below independently re-asks `requireStaff`/
 `requireAdmin` from the database on every request, exactly as the web
 admin console does, and a 401/403 here is handled the same way as
@@ -1234,7 +1234,7 @@ one.
 `poll.votes_user` (the same raw shape the following feed already returns -
 an array of the viewer's vote row(s) - which iOS's own `Poll` model already
 falls back to reading when the folded `userVote` field isn't present, see
-`ios-native/ZRPSocial/Models/Poll.swift`). The one deliberate difference
+`ios-native/DuskVorn/Models/Poll.swift`). The one deliberate difference
 from a literal copy of the following feed's `include` block: `explore`
 caches its whole ranked list for 5 minutes, and the viewer's own vote is
 fetched fresh on every request rather than baked into that cache - the
@@ -1664,7 +1664,7 @@ was invented.
 
 **What remains is outside this repository:** "Sign In with Apple" must be
 enabled for the `one.zrp.social` App ID in the Apple Developer portal.
-The entitlement is declared in `Supporting/ZRPSocial.entitlements`; until
+The entitlement is declared in `Supporting/DuskVorn.entitlements`; until
 the portal capability exists a *signed* build cannot provision. Unsigned
 CI builds are unaffected.
 
@@ -1692,7 +1692,7 @@ username; Apple gives none).
 
 **Until that route exists, no Apple button ships.** A button that cannot
 complete a sign-in is a dead button. The entitlement and capability are
-prepared in `Supporting/ZRPSocial.entitlements` so the flow is one route
+prepared in `Supporting/DuskVorn.entitlements` so the flow is one route
 away, and the audit above is the specification for it.
 
 ### B3. iOS device push + PushKit/CallKit
@@ -1740,7 +1740,7 @@ conflict.
   one).
 - **iOS client**: `AppDelegate.swift` (the one non-SwiftUI entry point
   this app needed - `@UIApplicationDelegateAdaptor` in
-  `ZRPSocialApp.swift`), `PushCoordinator.swift` (ordinary push:
+  `DuskVornApp.swift`), `PushCoordinator.swift` (ordinary push:
   permission state, device-token lifecycle, foreground presentation,
   notification-tap routing), `VoipPushCoordinator.swift` (PushKit
   registration, incoming-VoIP-push → CXProvider reporting, CallKit
@@ -1759,11 +1759,11 @@ again is a cheap refresh, not a re-prompt) → `AppDelegate.
 didRegisterForRemoteNotificationsWithDeviceToken` → hex-encoded and sent
 to `/api/push/fcm` (upsert keyed on the token itself, exactly like
 Android). Refresh: iOS calls the same delegate method again; handled
-identically. Login: `ZRPSocialApp`'s `.onChange(of: session.currentUser?.id)`
+identically. Login: `DuskVornApp`'s `.onChange(of: session.currentUser?.id)`
 calls `registerPendingTokenIfNeeded()` on both coordinators, covering a
 token that arrived before sign-in. Logout:
 `SessionController.signOut()`/`handleSessionExpired()` call
-`unregisterPushTokens` (wired from `ZRPSocialApp`) **before**
+`unregisterPushTokens` (wired from `DuskVornApp`) **before**
 `repository.logout()` clears the session - the authenticated `DELETE`
 calls would themselves 401 afterward, matching Android's own
 unregister-before-clear ordering in `PushRepository.kt`. Account switch:
@@ -1772,7 +1772,7 @@ re-registered token to the new owner. Reinstall: a fresh token,
 registered the same way. Multiple devices: naturally supported - each
 device's token is its own row. Registration failures are never silently
 swallowed: `PushCoordinator.didFailToRegister`/each repository call logs
-via `ZrpLog.error` and surfaces on `@Published lastRegistrationError`.
+via `DuskVornLog.error` and surfaces on `@Published lastRegistrationError`.
 
 #### Notification permissions
 
@@ -1810,7 +1810,7 @@ open (this task's own explicit prohibition). All three states funnel
 through the same `PushCoordinator.route(userInfo:)`: `userInfo["url"]`
 (the same relative path every push already carries -
 `sendPushNotification`'s `url` parameter, identical contract across
-Android/Web/iOS) is turned into a `https://zrp.one`-prefixed `URL` and
+Android/Web/iOS) is turned into a `https://www.duskvorn.com`-prefixed `URL` and
 handed to the **existing** `DeepLinkInbox`/`DeepLink.target(for:)`
 universal-link queue - not a second router. A payload arriving before
 `DeepLinkInbox` exists yet (a terminated-launch race) is buffered and
@@ -1821,7 +1821,7 @@ nothing rather than crashing or forcing Home.
 #### Notification types
 
 The backend has never sent a `type` field in a push payload at all -
-Android's own `ZrpFirebaseMessagingService.onMessageReceived` reads only
+Android's own `DuskVornFirebaseMessagingService.onMessageReceived` reads only
 `title`/`body`/`url`, confirmed by this task's own audit of both the
 Android app and `src/lib/fcm.ts`/`push-notifications.ts`. iOS follows the
 exact same contract; no notification-type taxonomy is invented here that
@@ -1865,7 +1865,7 @@ protocol**:
 2. `VoipPushCoordinator.pushRegistry(_:didReceiveIncomingPushWith:for:
    completion:)` decodes the payload (`VoipPushPayloadParser`, pure and
    unit-tested), and - the one hard real-time requirement in this whole
-   task, an Apple contract, not a ZRP design choice - reports the call to
+   task, an Apple contract, not a DuskVorn design choice - reports the call to
    `CXProvider` before/very close to when it returns, using **only**
    data already in the push payload. A malformed/unusable payload still
    gets a call reported and immediately ended (`reportCall(...,
@@ -1930,7 +1930,7 @@ protocol**:
 
 #### Entitlements / background modes
 
-`Supporting/ZRPSocial.entitlements`: `aps-environment` (`development` -
+`Supporting/DuskVorn.entitlements`: `aps-environment` (`development` -
 Xcode substitutes `production` automatically when archiving for
 distribution; the file's own value is never what ships). `Supporting/
 Info.plist`'s `UIBackgroundModes` gained `remote-notification` and
@@ -1945,7 +1945,7 @@ this repo runs today is unaffected either way.
 
 #### Tests
 
-`ZRPSocialTests/VoipPushPayloadParserTests.swift` (pure payload decoding:
+`DuskVornTests/VoipPushPayloadParserTests.swift` (pure payload decoding:
 valid, missing/empty `callerId`/`callId`, wrong-type fields, missing
 `callerName`/`isVideo` defaults), `PushCoordinatorTests.swift` (device
 token hex-encoding, register/unregister via a fake
@@ -2081,7 +2081,7 @@ B3 above) independent of device availability.
 
 ## iOS localization roadmap: 49-language parity
 
-**Shared ZRP language target: 49 languages** (`src/lib/translations.ts`
+**Shared DuskVorn language target: 49 languages** (`src/lib/translations.ts`
 `SUPPORTED_LANGUAGES`): en, fr, de, it, sq, es, ru, ar, zh, tr, id, pt,
 ja, ko, hi, nl, pl, ro, cs, hu, sv, da, hr, bg, el, no, sr, bs, mk, uk,
 fi, sk, sl, lt, et, ga, lv, mt, rm, bn, ur, vi, mr, te, fa, sw, th, tl,
@@ -2093,11 +2093,11 @@ bar applied below.
 **iOS implementation: 49/49, including the iOS-only string set.**
 Verified directly from source:
 
-- `ios-native/ZRPSocial/Core/Localization/L10nKeys.swift`'s
-  `ZrpLanguage.all` lists all 49 codes, in the same order as web's
+- `ios-native/DuskVorn/Core/Localization/L10nKeys.swift`'s
+  `DuskVornLanguage.all` lists all 49 codes, in the same order as web's
   `SUPPORTED_LANGUAGES`, and `LanguagePickerView.swift` renders that
   list directly; nothing is hardcoded to a smaller set.
-- All 49 `*.lproj` directories exist under `ios-native/ZRPSocial/Resources/`,
+- All 49 `*.lproj` directories exist under `ios-native/DuskVorn/Resources/`,
   each with **1,684** keys: the 1,421 shared with web plus the 263
   iOS-only strings below. Every language's `.strings` file has the
   identical key count, verified by direct count, not estimated.
@@ -2220,7 +2220,7 @@ is the real compile check for this change.
 CI-enforced: the 1,421 keys shared with web across all 49 languages, and
 the 263 iOS-only accessibility/UX strings across all 48 non-English
 languages. No language and no key is missing a translation on any
-supported ZRP language. This milestone was first reached at 39 languages
+supported DuskVorn language. This milestone was first reached at 39 languages
 (through Romansh) and re-verified at 49 once Bengali, Urdu, Vietnamese,
 Marathi, Telugu, Persian, Swahili, Thai, Tagalog and Amharic were added.
 Remaining work is QA-only (device/simulator verification above), not

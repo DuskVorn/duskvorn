@@ -23,11 +23,11 @@ on one that does not exist, is recorded in **[PARITY.md](PARITY.md)**.
 
 ```
 ios-native/
-  ZRPSocial.xcodeproj/       Xcode 16 project (synchronized folder group -
+  DuskVorn.xcodeproj/       Xcode 16 project (synchronized folder group -
                              new files are picked up without editing it)
   Supporting/                Info.plist, entitlements (build inputs, not bundled)
   Tools/                     Localization generator + static validators
-  ZRPSocial/
+  DuskVorn/
     App/                     Entry point
     Core/Network/            ApiClient, Endpoint, ApiError, Keychain, SessionStore
     Core/Localization/       L10n + generated L10nKeys.swift
@@ -60,10 +60,10 @@ A view never builds a request; a repository never knows about SwiftUI.
 ## Working on it
 
 ```bash
-open ios-native/ZRPSocial.xcodeproj
+open ios-native/DuskVorn.xcodeproj
 ```
 
-Adding a Swift file anywhere under `ZRPSocial/` is enough: the project
+Adding a Swift file anywhere under `DuskVorn/` is enough: the project
 uses a synchronized root group, so there is no project file to edit and
 no merge conflict to resolve when two people add files at once.
 
@@ -103,7 +103,7 @@ real `xcodebuild` of both Debug and Release on macOS.
 ## Brand
 
 `Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png` and
-`Assets.xcassets/ZrpLogo.imageset/ZrpLogo.png` are byte-for-byte copies of
+`Assets.xcassets/DuskVornLogo.imageset/DuskVornLogo.png` are byte-for-byte copies of
 the project's existing official assets (`ios/App/App/Assets.xcassets/…`
 and `assets/logo.png`). The DuskVorn mark is never redrawn, recoloured,
 regenerated, or reinterpreted here.
