@@ -136,26 +136,15 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/icon-192.png",
-        type: "image/png",
-      },
-      {
-        url: "/icon-192.png",
-        type: "image/png",
-        sizes: "192x192",
-      },
-      {
-        url: "/icon-512.png",
-        type: "image/png",
-        sizes: "512x512",
+        url: "/icon.jpg",
+        type: "image/jpeg",
+        sizes: "any",
       },
     ],
-
     apple: [
       {
-        url: "/icon-192.png",
-        sizes: "192x192",
-        type: "image/png",
+        url: "/icon.jpg",
+        type: "image/jpeg",
       },
     ],
   },
@@ -294,61 +283,9 @@ export default async function RootLayout({
           content="DuskVorn"
         />
 
-        <link
-          rel="apple-touch-icon"
-          href="/icon-192.png"
-        />
+        <link rel="apple-touch-icon" href="/icon.jpg" />
 
-        <link
-          rel="apple-touch-icon"
-          sizes="152x152"
-          href="/icon-192.png"
-        />
-
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/icon-192.png"
-        />
-
-        <link
-          rel="apple-touch-icon"
-          sizes="167x167"
-          href="/icon-192.png"
-        />
-
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="512x512"
-          href="/icon-512.png"
-        />
-
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="192x192"
-          href="/icon-192.png"
-        />
-
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/icon-192.png"
-        />
-
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/icon-192.png"
-        />
-
-        <link
-          rel="shortcut icon"
-          href="/icon-192.png"
-        />
+        <link rel="icon" type="image/jpeg" href="/icon.jpg" />
       </head>
 
       <body
