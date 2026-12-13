@@ -8,7 +8,7 @@ import retrofit2.http.Query
 import retrofit2.http.POST
 
 /**
- * ZRP Global Ambassadors - the real /api/ambassadors/ and
+ * DuskVorn Global Ambassadors - the real /api/ambassadors/ and
  * /api/admin/ambassadors routes the website's own /ambassadors,
  * /ambassadors/apply, /ambassadors/dashboard and /admin/ambassadors
  * pages use (see src/app/api/ambassadors/**/route.ts and
