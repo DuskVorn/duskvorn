@@ -121,7 +121,7 @@ import com.duskvorn.social.mobile.ui.components.extractFirstUrl
 import com.duskvorn.social.mobile.ui.components.openLink
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
 import com.duskvorn.social.mobile.util.queryFileNameAndSize
@@ -455,7 +455,7 @@ fun ConversationScreen(
                         Text(
                             text = stringResource(R.string.chat_typing),
                             style = MaterialTheme.typography.labelSmall,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                         )
                     } else if (state.partnerStatusKnown) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -681,7 +681,7 @@ fun ConversationScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp),
-                color = ZrpRed,
+                color = DuskVornRed,
             )
         }
 
@@ -764,7 +764,7 @@ fun ConversationScreen(
                     Icon(
                         imageVector = Icons.Filled.Send,
                         contentDescription = stringResource(R.string.chat_send_voice_message_cd),
-                        tint = ZrpRed,
+                        tint = DuskVornRed,
                     )
                 }
             }
@@ -1224,7 +1224,7 @@ private fun MessageBubble(
         Box {
             Surface(
                 shape = if (isOwnMessage) OwnMessageShape else OtherMessageShape,
-                color = if (isOwnMessage) ZrpRed else MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = if (isOwnMessage) DuskVornRed else MaterialTheme.colorScheme.surfaceContainerHigh,
                 modifier = Modifier
                     .widthIn(max = 280.dp)
                     .combinedClickable(onClick = {}, onLongClick = { menuOpen = true })
@@ -1346,13 +1346,13 @@ private fun MessageBubble(
                             // LinkifiedText's own KDoc on why a plain
                             // ClickableText swallowed that press.
                             onLongClick = { menuOpen = true },
-                            // Own-message bubbles are ZrpRed - the
+                            // Own-message bubbles are DuskVornRed - the
                             // default link color would be invisible on
                             // that background, so link text stays white
                             // with its underline as the only cue,
                             // matching the composer's own attachment
                             // icons on this same bubble.
-                            linkColor = if (isOwnMessage) Color.White else ZrpRed,
+                            linkColor = if (isOwnMessage) Color.White else DuskVornRed,
                             suppressUrl = if (linkPreviewFound) previewUrl else null,
                         )
                     }
@@ -1416,7 +1416,7 @@ private fun MessageBubble(
                                 val isOwn = emoji == ownReaction
                                 Surface(
                                     shape = MaterialTheme.shapes.extraLarge,
-                                    color = if (isOwn) ZrpRed.copy(alpha = 0.15f) else MaterialTheme.colorScheme.background,
+                                    color = if (isOwn) DuskVornRed.copy(alpha = 0.15f) else MaterialTheme.colorScheme.background,
                                     modifier = Modifier
                                         .padding(end = 4.dp)
                                         .clickable { onReactClick(emoji) },
