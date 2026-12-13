@@ -48,7 +48,7 @@ export default function Footer() {
   if (isImmersive) return null;
 
   const links: { href: string; label: string }[] = [
-    { href: "/about", label: t("nav.aboutDuskVorn") },
+    { href: "/about", label: t("nav.aboutZrp") },
     { href: "/help", label: t("footer.helpCenter") },
     { href: "/contact", label: t("footer.contact") },
     { href: "/charity", label: t("footer.charity") },
