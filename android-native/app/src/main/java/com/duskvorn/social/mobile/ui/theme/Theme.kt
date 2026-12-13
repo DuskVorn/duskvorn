@@ -97,7 +97,7 @@ fun DuskVornSocialTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = ZrpTypography,
+        typography = DuskVornTypography,
         shapes = DuskVornShapes,
         content = content,
     )
