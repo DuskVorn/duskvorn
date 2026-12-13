@@ -14,7 +14,7 @@ import com.duskvorn.social.mobile.network.MessagesPage
 import com.duskvorn.social.mobile.network.SendGroupMessageRequest
 import com.duskvorn.social.mobile.network.SendMessageRequest
 import com.duskvorn.social.mobile.network.UpdateGroupRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 class MessagesRepository {
@@ -48,7 +48,7 @@ class MessagesRepository {
                 ),
             )
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't send this message. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't send this message. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -71,7 +71,7 @@ class MessagesRepository {
             ApiClient.messagesApi.deleteConversation(partnerId)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't delete this conversation. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't delete this conversation. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -81,7 +81,7 @@ class MessagesRepository {
         return try {
             Result.success(ApiClient.messagesApi.editMessage(messageId, EditMessageRequest(content)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't save this message. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't save this message. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -104,7 +104,7 @@ class MessagesRepository {
         return try {
             Result.success(ApiClient.messagesApi.createGroupConversation(CreateGroupRequest(name, participantIds)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't create this group. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't create this group. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -114,7 +114,7 @@ class MessagesRepository {
         return try {
             Result.success(ApiClient.messagesApi.getConversationDetail(conversationId))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load this group."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load this group."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -124,7 +124,7 @@ class MessagesRepository {
         return try {
             Result.success(ApiClient.messagesApi.updateConversation(conversationId, UpdateGroupRequest(name, avatarUrl)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't save this group. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't save this group. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -145,7 +145,7 @@ class MessagesRepository {
                 ApiClient.messagesApi.sendGroupMessage(conversationId, SendGroupMessageRequest(content, imageUrl, replyToId)),
             )
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't send this message. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't send this message. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -155,7 +155,7 @@ class MessagesRepository {
         return try {
             Result.success(ApiClient.messagesApi.addParticipants(conversationId, AddParticipantsRequest(participantIds)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't add those members. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't add those members. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -166,7 +166,7 @@ class MessagesRepository {
             ApiClient.messagesApi.removeParticipant(conversationId, targetUserId)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't remove this member. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't remove this member. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
