@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>DuskVorn — Swiss European Social Platform</title>
+  <defs>
+    <radialGradient id="glow" cx="72%" cy="49%" r="53%"><stop offset="0" stop-color="#3b0810"/><stop offset="1" stop-color="#05070b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3548"/><stop offset="1" stop-color="#c81025"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#05070b"/><rect width="1200" height="630" fill="url(#glow)"/>
+  <g fill="none" stroke="#8d1a29" stroke-opacity=".48" stroke-width="2"><circle cx="850" cy="310" r="180"/><circle cx="850" cy="310" r="240"/><circle cx="850" cy="310" r="300"/></g>
+  <g fill="#f13b4d" opacity=".7"><circle cx="732" cy="67" r="2"/><circle cx="1018" cy="113" r="2"/><circle cx="1165" cy="292" r="2"/><circle cx="797" cy="492" r="2"/><circle cx="1094" cy="74" r="2"/><circle cx="947" cy="129" r="2"/></g>
+  <rect x="74" y="74" width="12" height="40" rx="6" fill="url(#red)"/>
+  <text x="108" y="103" fill="#f0f2f6" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" letter-spacing="1.5">DUSKVORN</text>
+  <text x="70" y="256" fill="#fafafc" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700">DuskVorn</text>
+  <rect x="74" y="292" width="416" height="7" rx="4" fill="url(#red)"/>
+  <text x="74" y="367" fill="#f6f7fa" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" letter-spacing=".5">SWISS EUROPEAN</text>
+  <text x="74" y="412" fill="#f6f7fa" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" letter-spacing=".5">SOCIAL PLATFORM</text>
+  <text x="76" y="478" fill="#b9bfc9" font-family="Arial,Helvetica,sans-serif" font-size="23">Privacy. Community. Freedom.</text>
+  <path d="M74 526H1126" stroke="#551e26" stroke-width="2"/>
+  <text x="76" y="568" fill="#ef313e" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="1">DUSKVORN.COM</text>
+  <text x="1124" y="568" text-anchor="end" fill="#969eaa" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="1">BUILT FOR PEOPLE</text>
+  <image x="770" y="110" width="475" height="420" preserveAspectRatio="xMidYMid meet" href="/logo.png"/>
+</svg>
