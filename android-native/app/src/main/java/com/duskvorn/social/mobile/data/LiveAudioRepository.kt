@@ -11,11 +11,11 @@ import com.duskvorn.social.mobile.network.LiveAudioRoomsPage
 import com.duskvorn.social.mobile.network.LiveAudioSuccessResponse
 import com.duskvorn.social.mobile.network.LiveAudioTokenResponse
 import com.duskvorn.social.mobile.network.LiveAudioUserIdRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
- * ZRP Live Audio - wraps the real REST contract every route enforces
+ * DuskVorn Live Audio - wraps the real REST contract every route enforces
  * server-side (plan gate, role authority, room-state validity - see
  * LiveAudioApi's own KDoc). Every method surfaces the server's own
  * specific error message (a plan-gate rejection, "room has ended",
@@ -96,7 +96,7 @@ class LiveAudioRepository {
         return try {
             Result.success(block())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Something went wrong. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Something went wrong. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
