@@ -44,3 +44,6 @@ enum DuskVornLog {
         #endif
     }
 }
+
+@available(*, deprecated, renamed: "DuskVornLog")
+typealias ZrpLog = DuskVornLog
