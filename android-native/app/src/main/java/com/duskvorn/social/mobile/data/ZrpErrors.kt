@@ -13,5 +13,5 @@ package com.duskvorn.social.mobile.data
  * every non-English user on any network hiccup.
  */
 object ZrpErrors {
-    const val NETWORK = "Couldn't reach ZRP. Check your connection and try again."
+    const val NETWORK = "Couldn't reach DuskVorn. Check your connection and try again."
 }
