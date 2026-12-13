@@ -7,6 +7,35 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:1039614279907:android:69242854a04e80fdf885d6",
+        "android_client_info": {
+          "package_name": "com.duskvorn.social"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1039614279907-8fplogvm75mimqmbcvqf8mkrud9om5n3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjyHeqoSVTiMabeuIHSBhnhDlgzZh7CbY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1039614279907-8fplogvm75mimqmbcvqf8mkrud9om5n3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:1039614279907:android:cba16c50ba62e98af885d6",
         "android_client_info": {
           "package_name": "one.zrp.social"
@@ -27,6 +56,14 @@
           "android_info": {
             "package_name": "one.zrp.social",
             "certificate_hash": "d1ed39eda44b9f1cb983b99562349a7678d97250"
+          }
+        },
+        {
+          "client_id": "1039614279907-q0d1jj9cm4f762cs94ru3j3o0gir3kgu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "one.zrp.social",
+            "certificate_hash": "e61b1f61df8fe6f34fe4b57bf7245fe0d4a51a38"
           }
         },
         {
