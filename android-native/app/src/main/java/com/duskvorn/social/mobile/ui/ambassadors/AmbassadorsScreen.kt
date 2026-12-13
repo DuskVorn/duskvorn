@@ -70,7 +70,7 @@ import kotlinx.coroutines.launch
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AmbassadorsRepository
 import com.duskvorn.social.mobile.network.AmbassadorCountry
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
@@ -112,7 +112,7 @@ internal fun flagEmoji(code: String): String {
 }
 
 /**
- * ZRP Global Ambassadors - the public overview, ported from
+ * DuskVorn Global Ambassadors - the public overview, ported from
  * src/components/ambassadors/AmbassadorsExperience.tsx: a real hero
  * with live totals, a Country Explorer over the complete, unfiltered
  * 250-country dataset (search + region filter, no country ever
@@ -366,7 +366,7 @@ private fun ExplorerSection(state: AmbassadorsUiState, viewModel: AmbassadorsVie
 
         val filtered = state.filteredCountries
         if (filtered.isEmpty()) {
-            ZrpEmptyState(
+            DuskVornEmptyState(
                 icon = Icons.Filled.Public,
                 title = stringResource(R.string.ambassadors_explorer_no_results),
                 modifier = Modifier.padding(top = Spacing.lg),
