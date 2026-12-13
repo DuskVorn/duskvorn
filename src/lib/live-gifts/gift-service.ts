@@ -210,7 +210,7 @@ export interface SendGiftResult {
 
 /**
  * Spends coins on a gift inside a live room - the real-time,
- * server-authoritative core of ZRP Live Gifts.
+ * server-authoritative core of DuskVorn Live Gifts.
  *
  * ⚠️ SECURITY: every value that ends up in the ledger is read from the
  * database or computed here, never trusted from the caller - price
