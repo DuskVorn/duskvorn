@@ -18,6 +18,3 @@ val DuskVornShapes = Shapes(
     extraLarge = RoundedCornerShape(Radius.lg),
 )
 
-
-@Deprecated("Use DuskVornShapes")
-val ZrpShapes = DuskVornShapes
