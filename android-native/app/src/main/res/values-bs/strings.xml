@@ -507,7 +507,7 @@
     <string name="search_date_from">Od</string>
     <string name="search_date_to">Do</string>
     <string name="search_no_results">Nema pronađenih rezultata.</string>
-    <string name="home_trending_on_zrp">U trendu na DuskVorn-u</string>
+    <string name="home_trending_on_duskvorn">U trendu na DuskVorn-u</string>
     <string name="home_see_all">Vidi sve</string>
     <string name="right_panel_who_to_follow">Koga pratiti</string>
     <string name="right_panel_trending">U trendu</string>
@@ -1412,7 +1412,7 @@
     <string name="trust_category_history">Historija</string>
     <string name="trust_category_profile">Profil</string>
     <string name="trust_category_security">Sigurnost</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">Uz ovaj javni nalog trenutno je povezano %1$s objava i %2$s pratilaca.</string>
     <string name="trust_community_participation_title">Učešće u zajednici</string>
     <string name="trust_days_suffix">%1$d dana.</string>
@@ -1465,7 +1465,7 @@
     <string name="trust_signal_website_desc">Na profil je dodana web stranica.</string>
     <string name="trust_signal_website_title">Dodana web stranica</string>
     <string name="trust_stat_followers">Pratioci</string>
-    <string name="trust_stat_on_zrp">Na DuskVorn-u</string>
+    <string name="trust_stat_on_duskvorn">Na DuskVorn-u</string>
     <string name="trust_stat_posts">Objave</string>
     <string name="trust_transparency_notice">DuskVorn pasoš povjerenja zasniva se na signalima naloga i zajednice dostupnim na DuskVorn-u. Ocjene se automatski ponovo izračunavaju kada se promijene podaci o nalogu ili aktivnost. Pasoš ne otkriva e-mail adrese, IP adrese, privatne poruke, prijave moderaciji niti druge privatne podatke o nalogu.</string>
     <string name="trust_trust_signals_subtitle">Javni signali korišteni za izračun ovog pasoša.</string>
@@ -1560,7 +1560,7 @@
     <string name="ai_chat_powered_by_deepseek">Pokreće DeepSeek</string>
     <string name="ai_chat_remaining_today">Preostalo danas: %1$d</string>
     <string name="ai_chat_suggestion_35_charity">Objašnjenje 35% za dobrotvorne svrhe</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Šta je DuskVorn?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Šta je DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Napiši o dobrotvornom radu</string>
     <string name="ai_page_powered_by">Pokreće DeepSeek · Otvorenog koda · Transparentno</string>
     <string name="ai_page_subtitle">Pitajte bilo šta. Zatražite pomoć oko objava, saznajte više o DuskVorn-u ili jednostavno razgovarajte.</string>
