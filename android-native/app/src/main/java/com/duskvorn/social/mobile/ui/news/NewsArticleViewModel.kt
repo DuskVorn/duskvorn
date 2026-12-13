@@ -17,7 +17,7 @@ data class NewsArticleUiState(
     val article: NewsArticleDetail? = null,
 )
 
-/** ZRP News article - ported from news/[slug]/page.tsx. */
+/** DuskVorn News article - ported from news/[slug]/page.tsx. */
 class NewsArticleViewModel(private val slug: String, private val repository: NewsRepository) : ViewModel() {
     private val _state = MutableStateFlow(NewsArticleUiState())
     val state: StateFlow<NewsArticleUiState> = _state.asStateFlow()
