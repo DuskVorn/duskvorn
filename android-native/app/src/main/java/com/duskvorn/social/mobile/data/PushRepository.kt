@@ -9,10 +9,10 @@ import kotlin.coroutines.resumeWithException
 
 /**
  * Bridges the device's real Firebase Cloud Messaging registration
- * token to the signed-in ZRP account via the real POST/DELETE
+ * token to the signed-in DuskVorn account via the real POST/DELETE
  * /push/fcm endpoints. Registration happens once right after a
  * successful login (see AuthViewModel.login) and again whenever
- * ZrpFirebaseMessagingService.onNewToken fires - FCM can rotate a
+ * DuskVornFirebaseMessagingService.onNewToken fires - FCM can rotate a
  * device's token at any time, independent of the app's own auth
  * state. Unregistration happens on logout (see AuthViewModel.logout)
  * so a signed-out device stops receiving pushes meant for the account
