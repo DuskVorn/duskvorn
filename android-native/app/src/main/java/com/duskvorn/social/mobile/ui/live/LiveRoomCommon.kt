@@ -68,14 +68,14 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.parseIsoMillis
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-/** The public zrp.one URL for a room - registered as a deep link in DuskVornNavHost, so a shared link opens natively. */
+/** The public duskvorn.one URL for a room - registered as a deep link in DuskVornNavHost, so a shared link opens natively. */
 fun liveRoomUrl(kind: LiveRoomKind, roomId: String): String = "https://www.duskvorn.com/${kind.pathSegment}/$roomId"
 
 fun shareLiveRoom(context: Context, kind: LiveRoomKind, roomId: String, title: String?, chooserTitle: String) {
@@ -124,7 +124,7 @@ fun LiveRecordingPill(onMedia: Boolean, modifier: Modifier = Modifier) {
             .padding(horizontal = Spacing.sm, vertical = 2.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
-        Icon(Icons.Filled.Circle, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(10.dp))
+        Icon(Icons.Filled.Circle, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(10.dp))
         Text(
             text = stringResource(R.string.live_recording_indicator),
             style = MaterialTheme.typography.labelSmall,
@@ -146,7 +146,7 @@ fun LiveRecordingMenuItems(state: LiveRecordingState, onStart: () -> Unit, onSto
     if (state.isRecording) {
         DropdownMenuItem(
             text = { Text(stringResource(R.string.live_recording_stop)) },
-            leadingIcon = { Icon(Icons.Filled.Circle, contentDescription = null, tint = ZrpRed) },
+            leadingIcon = { Icon(Icons.Filled.Circle, contentDescription = null, tint = DuskVornRed) },
             enabled = !state.busy,
             onClick = {
                 onDismissMenu()
@@ -264,7 +264,7 @@ fun LiveReplaysSection(
                 TextButton(onClick = {
                     confirmDeleteId = null
                     onDelete(deleteId)
-                }) { Text(stringResource(R.string.live_replay_delete), color = ZrpRed) }
+                }) { Text(stringResource(R.string.live_replay_delete), color = DuskVornRed) }
             },
             dismissButton = { TextButton(onClick = { confirmDeleteId = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -332,7 +332,7 @@ fun LiveEndedContent(
         Text(text = title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Button(
             onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed, contentColor = Color.White),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed, contentColor = Color.White),
             modifier = Modifier.padding(top = Spacing.lg),
         ) {
             Text(backLabel)
@@ -406,10 +406,10 @@ fun LiveScheduledRoomContent(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
-                modifier = Modifier.size(64.dp).background(ZrpRed.copy(alpha = 0.10f), CircleShape),
+                modifier = Modifier.size(64.dp).background(DuskVornRed.copy(alpha = 0.10f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.CalendarMonth, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(IconSize.lg))
+                Icon(Icons.Filled.CalendarMonth, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(IconSize.lg))
             }
             Text(
                 text = title,
@@ -422,7 +422,7 @@ fun LiveScheduledRoomContent(
                 Text(
                     text = stringResource(R.string.live_scheduled_starts_at, whenText),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(top = Spacing.xs),
                 )
@@ -461,7 +461,7 @@ fun LiveScheduledRoomContent(
                 Button(
                     onClick = onStartNow,
                     enabled = !hostActionBusy,
-                    colors = ButtonDefaults.buttonColors(containerColor = ZrpRed, contentColor = Color.White),
+                    colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed, contentColor = Color.White),
                     modifier = Modifier.padding(top = Spacing.md).fillMaxWidth().widthIn(max = 360.dp).heightIn(min = 48.dp),
                 ) {
                     if (hostActionBusy) {
@@ -471,7 +471,7 @@ fun LiveScheduledRoomContent(
                     }
                 }
                 TextButton(onClick = { confirmCancel = true }, enabled = !hostActionBusy, modifier = Modifier.padding(top = Spacing.xs)) {
-                    Text(stringResource(R.string.live_scheduled_cancel_room), color = ZrpRed)
+                    Text(stringResource(R.string.live_scheduled_cancel_room), color = DuskVornRed)
                 }
                 if (hostActionError != null) {
                     Text(text = hostActionError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
@@ -497,7 +497,7 @@ fun LiveScheduledRoomContent(
                     Button(
                         onClick = { onSetReminder(true) },
                         enabled = !reminder.busy,
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed, contentColor = Color.White),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed, contentColor = Color.White),
                         modifier = Modifier.padding(top = Spacing.md).heightIn(min = 48.dp),
                     ) {
                         if (reminder.busy) {
@@ -533,7 +533,7 @@ fun LiveScheduledRoomContent(
                 TextButton(onClick = {
                     confirmCancel = false
                     onCancelRoom()
-                }) { Text(stringResource(R.string.live_scheduled_cancel_room), color = ZrpRed) }
+                }) { Text(stringResource(R.string.live_scheduled_cancel_room), color = DuskVornRed) }
             },
             dismissButton = { TextButton(onClick = { confirmCancel = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
