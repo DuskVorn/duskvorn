@@ -74,7 +74,7 @@ data class SupportReplyRequest(val message: String)
 data class DeleteTicketResponse(val success: Boolean)
 
 /**
- * ZRP Support - the same real /api/support/tickets routes the
+ * DuskVorn Support - the same real /api/support/tickets routes the
  * website's own /support, /support/tickets and /support/tickets/{id}
  * pages use: submit a ticket, list/view the caller's own tickets, and
  * reply to one (ownership enforced server-side; admin ticket
