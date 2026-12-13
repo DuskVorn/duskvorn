@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AidRepository
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
  * ZRP Aid browse - ported from AidHomePage.tsx: a category filter row
@@ -129,7 +129,7 @@ fun AidScreen(
             }
             state.campaigns.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.ListAlt,
                         title = stringResource(R.string.aid_no_campaigns_yet),
                     )
