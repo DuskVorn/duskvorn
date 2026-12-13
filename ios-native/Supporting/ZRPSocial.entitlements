@@ -19,7 +19,7 @@
 	  declared.
 
 	  Still required OUTSIDE this repository, and it cannot be done from
-	  here: "Sign In with Apple" must be enabled for the one.zrp.social
+	  here: "Sign In with Apple" must be enabled for the com.duskvorn.social
 	  App ID in the Apple Developer portal. Until it is, a *signed* build
 	  will fail to provision - an unsigned CI build is unaffected.
 	-->
