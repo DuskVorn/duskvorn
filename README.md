@@ -27,7 +27,6 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [Core features](#core-features)
 - [Messaging](#messaging)
 - [DuskVorn Live](#duskvorn-live)
-- [DuskVorn Launchpad](#duskvorn-launchpad)
 - [DuskVorn Music](#duskvorn-music)
 - [Creator Studio](#creator-studio)
 - [DuskVorn AI](#duskvorn-ai)
@@ -259,122 +258,6 @@ implemented on Web, Android and iOS:
   every client; recordings will work as soon as
   `LIVEKIT_EGRESS_S3_BUCKET`/`_REGION`/`_ACCESS_KEY`/`_SECRET` (and
   optionally `_ENDPOINT`) are configured, with no further code changes.
-
----
-
-## DuskVorn Launchpad
-
-**DuskVorn Launchpad** (`/launchpad`, `src/lib/launchpad/`,
-`src/app/api/launchpad/**`) is DuskVorn's token-creation and DeFi
-surface on Solana. It uses the **DuskVorn Launch Program**, DuskVorn's
-own token-creation protocol. Raydium is a separate, third-party protocol
-that DuskVorn's client code also integrates with for a specific, narrower purpose
-described below (liquidity only, never DuskVorn's launch protocol).
-
-### DuskVorn Launch Program (native bonding curve)
-
-`programs/zrp-launchpad/` is an [Anchor](https://www.anchor-lang.com/)
-(Rust) program with six instructions: `initialize`/`update_config`
-(admin `GlobalConfig`: fee rates, migration authority, graduation
-target), `create_and_buy` (creates a new mint plus its `BondingCurve`
-account and an initial buy, one signature), `buy`/`sell` (virtual-
-reserve bonding-curve trades with a caller-supplied minimum-out
-slippage bound), and `graduate` (once the curve's real SOL reserves
-cross its configured graduation target, sweeps the curve's reserves to
-the migration authority). Program ID (devnet):
-`3vr1SHa9LvEvELb23NBG1J6oFRCSDs8cj8wS55zuoRxK` (from
-[`Anchor.toml`](Anchor.toml); never treat any other ID as real). There
-is **no mainnet deployment yet** - see **Deployment status** below.
-
-The server never trusts a client-reported trade or balance: every price,
-curve-progress and graduation figure is read live from the program's own
-on-chain `GlobalConfig`/`BondingCurve` accounts or decoded from a
-confirmed transaction's own Anchor events
-(`src/lib/launchpad/zrp-launch-service.ts`), the same "client interfaces
-are never the authority for financial state" rule applied everywhere
-else money moves in this codebase. An acceptance test
-(`tests/zrp-launchpad.ts`, `scripts/verify-zrp-launchpad.ts`) asserts
-that every transaction this program produces only ever invokes this
-program's own instructions - a fully independent, self-contained
-protocol.
-
-**Known limitation**: post-graduation Raydium liquidity is **not yet
-automatic**. `graduate()` sweeps real SOL/tokens to the migration
-authority, but DuskVorn does not yet auto-seed a Raydium pool from them;
-creating that pool today requires the existing manual pool-creation
-routes below. See
-[`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md#known-limitation-post-graduation-raydium-liquidity-is-not-yet-automatic).
-
-### Token creation
-
-Two paths exist. **`/launchpad/create/zrp`** creates a token through the
-DuskVorn Launch Program above (bonding-curve pricing from the first buy).
-**`/launchpad/create`** mints a plain SPL token (fixed supply, Metaplex
-metadata, no bonding curve) for a flat USDC fee, charged and minted in
-one atomic, wallet-signed transaction; a token-template selector
-(`src/lib/launchpad/token-templates.ts`) pre-fills common configurations.
-A token created either way can then get real, immediately tradable
-liquidity via the Raydium integration below without waiting on
-bonding-curve graduation.
-
-### Liquidity: Raydium CPMM
-
-DuskVorn integrates with [Raydium's](https://raydium.io) existing, audited
-CPMM program as the **liquidity venue** - not as DuskVorn's launch protocol.
-`src/lib/launchpad/raydium-pool-service.ts`/`cpmm-keys.ts`/
-`client-liquidity.ts`/`pool-liquidity-reader.ts` cover real, wallet-
-signed pool creation, add/remove liquidity and LP-token burn, each
-independently verified on-chain after signing rather than trusted from
-the client's own report.
-
-### Broader Launchpad modules
-
-Also implemented, server-authoritative and independently chain-verified
-where they touch real funds: a DAO governance module (proposals and
-voting), NFT creation and NFT staking, token staking pools, vesting
-schedules, liquidity farming pools, a non-custodial Jupiter DEX-
-aggregator swap, wallet-native on-chain-verified token airdrops, a
-token scanner, and discovery/analytics surfaces (price, volume,
-holders, liquidity, trending) backed by a periodic `AnalyticsSnapshot`
-indexer. An admin dashboard (`/admin/launchpad`) surfaces the same data
-for operators.
-
-### Platform capability matrix
-
-`src/lib/launchpad/capability-matrix.ts` is the single source of truth
-for what is implemented, technically feasible and store-distributable
-per platform, grounded in Apple/Google's actual current policy text
-(cited inline in that file):
-
-- **Web/PWA**: full implementation - every feature above.
-- **Android**: a non-custodial Solana **foundation** is implemented and
-  unit-tested (`android-native/.../solana/`, `.../launchpad/`): Base58,
-  Ed25519/PDA derivation, DuskVorn Launch Program PDA derivation, curve math,
-  a transaction compiler and a wallet connector, cross-checked against
-  this repository's own web (`@solana/web3.js`) implementation's output.
-  **No Launchpad screens are wired up to it yet** - trading would also
-  require a non-custodial Solana Mobile Wallet Adapter flow and a Play
-  Console financial-features declaration before shipping, independent
-  of code.
-- **iOS/iPadOS**: **not started** - no Solana or Launchpad code exists
-  in `ios-native/` today. Native bonding-curve trading is additionally
-  blocked outright by Apple's crypto-unlock (3.1.1) and exchange-
-  licensing (3.1.5(iii)) guidelines; a native build would deep-link
-  trading/creation out to Web/PWA rather than build in-app signing for
-  it.
-
-### Deployment status
-
-Devnet deploys automatically on every push to `main` that touches
-`programs/**`, with a real on-chain smoke test after
-(create → buy → sell → graduation). **Mainnet deployment is manual-only**
-(`workflow_dispatch` with a typed confirmation phrase) and **has not
-been run** - there is no mainnet program ID anywhere in this repository,
-and the application fails closed in production (refuses to start)
-rather than silently falling back to the devnet program ID or devnet
-RPC if `ZRP_LAUNCH_PROGRAM_ID`/`NEXT_PUBLIC_SOLANA_RPC_URL` are left
-unset. Full procedure, required secrets and the exact mainnet checklist:
-[`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md).
 
 ---
 
@@ -685,13 +568,6 @@ transactions are verified independently server-side. This functionality is
 maintained separately from the core social experience and can evolve
 independently.
 
-**DuskVorn Launchpad** adds: an
-[Anchor](https://www.anchor-lang.com/)/Rust program
-(`programs/zrp-launchpad/`, the DuskVorn Launch Program) for native token
-creation and bonding-curve trading; `@raydium-io/raydium-sdk-v2` for CPMM
-liquidity pools; and Jupiter's aggregator API for non-custodial DEX
-swaps.
-
 ### Native
 
 Kotlin · Jetpack Compose · Android SDK · Media3 · Swift · SwiftUI ·
@@ -804,8 +680,6 @@ npm run dev          # starts server.js (Next.js + Socket.IO)
 | `npm start` | Production server |
 | `npm run lint` | ESLint via `next lint` |
 | `npm test` | Vitest suite |
-| `npm run anchor:test` | DuskVorn Launch Program's Anchor test suite (`tests/zrp-launchpad.ts`), against a local validator |
-| `npm run launchpad:verify` | Real on-chain verification of a deployed DuskVorn Launch Program (`scripts/verify-zrp-launchpad.ts`) |
 
 ### Configuration
 
@@ -848,15 +722,6 @@ include:
   the call itself is unaffected)
 - **Blockchain**: `SOLANA_RPC_URL`, `NEXT_PUBLIC_SOLANA_RPC_URL`,
   `SOLANA_WALLET_ADDRESS`, `SOLANA_PRIVATE_KEY`, `NEXT_PUBLIC_USDC_MINT`
-- **DuskVorn Launchpad (legacy protocol identity; program identifiers unchanged)**: `ZRP_LAUNCH_PROGRAM_ID` /
-  `NEXT_PUBLIC_ZRP_LAUNCH_PROGRAM_ID` - the deployed program ID for
-  `programs/zrp-launchpad/`. **Required in production** once a non-devnet
-  deploy exists: both `src/lib/launchpad/zrp-launch-keys.ts` and
-  `src/lib/solana-client.ts`'s RPC resolution fail closed (throw rather than
-  silently defaulting to the devnet program ID / devnet RPC) when
-  `NODE_ENV=production` and the corresponding var is unset. See
-  `docs/duskvorn-launchpad-deployment.md` for the full devnet→mainnet cutover
-  procedure.
 - **Live Audio (SFU)**: `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` (paired
   credential for `livekit-server-sdk`; mints room access tokens and
   verifies webhooks locally, no network call required; never sent to any
@@ -944,14 +809,6 @@ validates generated localizations and source conventions before
 `xcodebuild` compiles Debug and Release on macOS, and the Android modules
 build through Gradle on GitHub-hosted runners.
 
-The DuskVorn Launch Program (`programs/zrp-launchpad/`) has its own pipeline,
-`.github/workflows/solana-program-ci.yml`: `anchor build` plus the full
-`npm run anchor:test` suite (`tests/zrp-launchpad.ts`) against a fresh
-local validator on every PR and push to `main`, then an automatic devnet
-deploy and a real on-chain smoke test (create → buy → sell → graduation).
-Mainnet deploy is a separate, manual-only job - see
-[DuskVorn Launchpad](#duskvorn-launchpad).
-
 ---
 
 ## Native applications
@@ -972,14 +829,7 @@ Manager, and EncryptedSharedPreferences for session storage.
 It ships full Live Audio and Live Video client screens (rooms, roles,
 moderation, and the gifts/chat/reactions/reminders/replay engagement
 layer) against the backend contract described in
-[DuskVorn Live](#duskvorn-live). It also has a non-custodial Solana **foundation**
-(`.../solana/`, `.../launchpad/`: Base58, Ed25519/PDA derivation, the DuskVorn
-Launch Program's own PDA derivation, curve math, a transaction compiler
-and a wallet connector) with its own unit tests, but **no DuskVorn Launchpad
-screens built on top of it yet** - see
-[Platform capability matrix](#platform-capability-matrix).
-
-Its CI workflow builds a debug APK on every change and a release App
+[DuskVorn Live](#duskvorn-live). Its CI workflow builds a debug APK on every change and a release App
 Bundle on demand. The native module has no Play Store listing of its own
 yet and is for internal testing until feature parity is reached. The
 Capacitor shell continues to build through its own separate workflow, and
@@ -999,13 +849,7 @@ frameworks.
 
 It ships full Live Audio and Live Video client screens, including the
 gifts/chat/reactions/reminders/replay engagement layer - see
-[DuskVorn Live](#duskvorn-live). It has **no DuskVorn Launchpad implementation at
-all**: no Solana code exists in `ios-native/` today, and native
-bonding-curve trading is additionally blocked by Apple's crypto/exchange
-policy regardless - see
-[Platform capability matrix](#platform-capability-matrix).
-
-Feature-by-feature status against the backend, the web app and the Android
+[DuskVorn Live](#duskvorn-live). Feature-by-feature status against the backend, the web app and the Android
 app is tracked in [`ios-native/PARITY.md`](ios-native/PARITY.md), which
 records what is implemented, what is partial, what is missing and what is
 blocked on a backend capability that does not exist yet. A screen existing
@@ -1067,17 +911,8 @@ Direction, not a delivery commitment. Dates are not promised.
 - Broaden DuskVorn Music, Creator Studio and Opportunities.
 - Continue expanding localization coverage beyond the current 49
   languages as new markets are prioritized.
-- Wire the Android Launchpad Solana foundation up to real Launchpad
-  screens (a non-custodial Mobile Wallet Adapter signing flow, plus the
-  Play Console financial-features declaration that requires), and start
-  the iOS Launchpad implementation from scratch where store policy
-  allows it.
 - Configure a LiveKit Egress storage bucket (S3/GCS/Azure) so DuskVorn Live
   replay/recording can complete instead of answering `503`.
-- Automatically seed a Raydium pool from a bonding curve's swept
-  reserves on graduation, closing the one manual step in that flow.
-- Deploy the DuskVorn Launch Program to Solana mainnet, through the existing
-  manual, confirmation-gated workflow, once that decision is made.
 - Keep tagging Web releases and publishing GitHub Releases going
   forward: see [Versioning and releases](#versioning-and-releases).
 
@@ -1196,8 +1031,6 @@ Full terms: [LICENSE](LICENSE).
   ranking backend
 - [`docs/advanced-search-architecture.md`](docs/advanced-search-architecture.md):
   Advanced Search categories and per-platform status
-- [`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md):
-  DuskVorn Launch Program build/test/devnet/mainnet deployment procedure
 - [`ios-native/README.md`](ios-native/README.md): native iOS module
 - [`ios-native/PARITY.md`](ios-native/PARITY.md): cross-platform parity
   matrix
