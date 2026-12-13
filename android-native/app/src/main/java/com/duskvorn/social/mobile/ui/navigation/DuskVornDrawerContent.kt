@@ -63,7 +63,7 @@ import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The left drawer's navigation targets, grouped exactly like the bottom
@@ -272,7 +272,7 @@ private fun DrawerSection(
     Text(
         text = stringResource(titleRes),
         style = MaterialTheme.typography.labelMedium,
-        color = ZrpRed,
+        color = DuskVornRed,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(start = Spacing.lg, top = Spacing.lg, bottom = Spacing.xs),
     )
@@ -311,7 +311,7 @@ private fun DrawerItemRow(
         if (row.badgeCount > 0) {
             Box(
                 modifier = Modifier
-                    .background(ZrpRed, CircleShape)
+                    .background(DuskVornRed, CircleShape)
                     .padding(horizontal = Spacing.sm, vertical = 2.dp),
             ) {
                 Text(
