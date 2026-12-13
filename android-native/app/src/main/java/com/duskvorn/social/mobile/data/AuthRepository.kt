@@ -24,7 +24,7 @@ enum class ResendVerificationResult { SENT, ALREADY_VERIFIED, FAILED }
  * until a real request fails, which real screens from Phase 4 onward
  * will do naturally by calling authenticated endpoints. Reads the same
  * TokenStore instance ApiClient's cookie interceptor uses (via
- * ApiClient.init(context), called once from ZrpApplication) rather
+ * ApiClient.init(context), called once from DuskVornApplication) rather
  * than opening a second EncryptedSharedPreferences handle.
  */
 class AuthRepository {
