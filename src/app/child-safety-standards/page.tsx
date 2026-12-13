@@ -29,7 +29,7 @@ export default function ChildSafetyStandardsPage() {
             <div className="flex-shrink-0">
               <Image
                 src="/logo.png"
-                alt="ZRP Social"
+                alt="DuskVorn"
                 width={72}
                 height={72}
                 className="w-[72px] h-[72px] object-contain"
@@ -97,10 +97,10 @@ export default function ChildSafetyStandardsPage() {
           <p className="leading-7 text-[15px]">
             {t("childSafety.section5.emailPrefix")}{" "}
             <a
-              href="mailto:contact@zrp.one"
+              href="mailto:contact@duskvorn.com"
               className="text-zrp-red underline"
             >
-              contact@zrp.one
+              contact@duskvorn.com
             </a>
             {t("childSafety.section5.emailSuffix")}
           </p>
