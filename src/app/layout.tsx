@@ -232,7 +232,7 @@ export default async function RootLayout({
   // attributes controlling reading direction and assistive-tech language
   // are corrected up front.
   const cookieStore = await cookies();
-  const cookieLang = (cookieStore.get("duskvorn-lang")?.value ?? cookieStore.get("zrp-lang")?.value) as Language | undefined;
+  const cookieLang = (cookieStore.get("duskvorn-lang")?.value) as Language | undefined;
   const initialLang: Language =
     cookieLang && SUPPORTED_LANG_CODES.includes(cookieLang) ? cookieLang : "en";
   const initialDir = RTL_LANGUAGES.includes(initialLang) ? "rtl" : "ltr";
@@ -297,7 +297,7 @@ export default async function RootLayout({
       </head>
 
       <body
-        className={`${inter.variable} ${orbitron.variable} font-inter min-h-screen flex flex-col bg-white dark:bg-zrp-deepBlack`}
+        className={`${inter.variable} ${orbitron.variable} font-inter min-h-screen flex flex-col bg-white dark:bg-duskvorn-deepBlack`}
       >
         <div className="app-shell-clip w-full flex flex-col min-h-screen pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
 
