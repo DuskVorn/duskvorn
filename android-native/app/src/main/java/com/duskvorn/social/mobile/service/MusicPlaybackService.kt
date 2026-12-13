@@ -8,7 +8,7 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 
 /**
- * Backs real background playback for ZRP Music - a lock-screen/
+ * Backs real background playback for DuskVorn Music - a lock-screen/
  * notification-controllable, foreground-service-backed player, matching
  * what a modern music app (and the website's own MusicPlayerProvider,
  * which keeps playing across page navigation) already implies but the
@@ -27,7 +27,7 @@ import androidx.media3.session.MediaSessionService
  * Bluetooth/Wear controls for free - none of that is hand-built in this
  * file.
  *
- * MusicPlayerViewModel (hoisted once above ZrpNavHost, same lifetime as
+ * MusicPlayerViewModel (hoisted once above DuskVornNavHost, same lifetime as
  * before) no longer owns a player directly - it binds a MediaController
  * to whichever ExoPlayer instance lives here, so every existing queue/
  * shuffle/play-next call site is unaffected; only the playback engine
@@ -45,7 +45,7 @@ class MusicPlaybackService : MediaSessionService() {
                     .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
                     .setUsage(C.USAGE_MEDIA)
                     .build(),
-                // Real audio-focus handling - pauses ZRP Music when
+                // Real audio-focus handling - pauses DuskVorn Music when
                 // another app (a call, another player) needs the audio
                 // stream, matching what any real music app does; the
                 // previous raw-MediaPlayer implementation never
