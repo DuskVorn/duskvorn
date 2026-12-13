@@ -54,7 +54,7 @@ import com.duskvorn.social.mobile.ui.theme.TouchTarget
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Support - ported from src/app/support/tickets/page.tsx: the
+ * DuskVorn Support - ported from src/app/support/tickets/page.tsx: the
  * caller's own tickets, with a New Ticket entry point matching the
  * real page's own link to /support.
  */
