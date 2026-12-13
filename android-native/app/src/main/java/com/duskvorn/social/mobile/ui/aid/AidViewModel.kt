@@ -24,7 +24,7 @@ data class AidUiState(
 )
 
 /**
- * ZRP Aid browse - the same real GET /help public browse endpoint
+ * DuskVorn Aid browse - the same real GET /help public browse endpoint
  * AidHomePage uses, with an in-place category filter matching the web
  * page's own filter row.
  */
