@@ -26,7 +26,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.OpportunitySummary
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import androidx.compose.ui.res.stringResource
 
 /**
@@ -53,14 +53,14 @@ fun OpportunityCardView(listing: OpportunitySummary, onClick: () -> Unit) {
                 Icon(
                     opportunityTypeIcon(listing.type),
                     contentDescription = null,
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier.padding(end = 4.dp),
                 )
                 Text(
                     text = opportunityTypeLabel(listing.type),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
             }
             if (listing.remote) {
