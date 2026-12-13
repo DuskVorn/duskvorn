@@ -56,3 +56,10 @@ object DuskVornSocket {
         return socket
     }
 }
+
+
+/** Temporary source-compatibility bridge for existing socket callers. */
+@Deprecated("Use DuskVornSocket")
+object ZrpSocket {
+    fun connect(tokenStore: TokenStore): Socket = DuskVornSocket.connect(tokenStore)
+}
