@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.LogicContent
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /** Ported from LogicPlayer.tsx: multiple-choice when options exist, free text otherwise. */
 @Composable
@@ -63,16 +63,16 @@ fun LogicPlayerView(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
-                            .background(if (isSelected) ZrpRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerLow)
+                            .background(if (isSelected) DuskVornRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerLow)
                             .clickable(role = Role.Button) { selected = optIndex }
                             .padding(horizontal = 16.dp, vertical = 14.dp),
                     ) {
                         Text(
                             text = option,
-                            color = if (isSelected) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                            color = if (isSelected) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                         )
-                        if (isSelected) Icon(Icons.Filled.Check, contentDescription = null, tint = ZrpRed)
+                        if (isSelected) Icon(Icons.Filled.Check, contentDescription = null, tint = DuskVornRed)
                     }
                 }
             }
