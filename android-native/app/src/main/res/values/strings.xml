@@ -519,7 +519,7 @@
     <string name="search_date_from">From</string>
     <string name="search_date_to">To</string>
     <string name="search_no_results">No results found.</string>
-    <string name="home_trending_on_zrp">Trending on DuskVorn</string>
+    <string name="home_trending_on_duskvorn">Trending on DuskVorn</string>
     <string name="home_see_all">See all</string>
     <string name="right_panel_who_to_follow">Who to follow</string>
     <string name="right_panel_trending">Trending</string>
@@ -1443,7 +1443,7 @@
     <string name="trust_category_history">History</string>
     <string name="trust_category_profile">Profile</string>
     <string name="trust_category_security">Security</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">%1$s posts and %2$s followers are currently associated with this public account.</string>
     <string name="trust_community_participation_title">Community participation</string>
     <string name="trust_days_suffix">%1$d days.</string>
@@ -1496,7 +1496,7 @@
     <string name="trust_signal_website_desc">A website has been added to the profile.</string>
     <string name="trust_signal_website_title">Website added</string>
     <string name="trust_stat_followers">Followers</string>
-    <string name="trust_stat_on_zrp">On DuskVorn</string>
+    <string name="trust_stat_on_duskvorn">On DuskVorn</string>
     <string name="trust_stat_posts">Posts</string>
     <string name="trust_transparency_notice">The DuskVorn Trust Passport is based on account and community signals available on DuskVorn. Scores are automatically recalculated when the underlying account information or activity changes. The passport does not expose email addresses, IP addresses, private messages, moderation reports, or other private account information.</string>
     <string name="trust_trust_signals_subtitle">Public signals used to calculate this passport.</string>
@@ -1593,7 +1593,7 @@
     <string name="ai_chat_powered_by_deepseek">Powered by DeepSeek</string>
     <string name="ai_chat_remaining_today">%1$d remaining today</string>
     <string name="ai_chat_suggestion_35_charity">35% charity explained</string>
-    <string name="ai_chat_suggestion_what_is_zrp">What is DuskVorn?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">What is DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Write about charity</string>
     <string name="ai_page_powered_by">Powered by DeepSeek · Open-source · Transparent</string>
     <string name="ai_page_subtitle">Ask anything. Get help with posts, learn about DuskVorn, or just chat.</string>
