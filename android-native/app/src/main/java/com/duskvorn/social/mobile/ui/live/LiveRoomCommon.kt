@@ -65,7 +65,7 @@ import com.duskvorn.social.mobile.data.LiveRoomKind
 import com.duskvorn.social.mobile.network.LiveAudioHost
 import com.duskvorn.social.mobile.network.LiveRecording
 import com.duskvorn.social.mobile.ui.components.Avatar
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.ZrpRed
@@ -75,8 +75,8 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-/** The public zrp.one URL for a room - registered as a deep link in ZrpNavHost, so a shared link opens natively. */
-fun liveRoomUrl(kind: LiveRoomKind, roomId: String): String = "https://zrp.one/${kind.pathSegment}/$roomId"
+/** The public zrp.one URL for a room - registered as a deep link in DuskVornNavHost, so a shared link opens natively. */
+fun liveRoomUrl(kind: LiveRoomKind, roomId: String): String = "https://www.duskvorn.com/${kind.pathSegment}/$roomId"
 
 fun shareLiveRoom(context: Context, kind: LiveRoomKind, roomId: String, title: String?, chooserTitle: String) {
     val url = liveRoomUrl(kind, roomId)
@@ -231,7 +231,7 @@ fun LiveReplaysSection(
                 Text(text = stringResource(R.string.live_replays_error), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 TextButton(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
             }
-            state.replays.isEmpty() -> ZrpEmptyState(
+            state.replays.isEmpty() -> DuskVornEmptyState(
                 icon = Icons.Filled.VideoLibrary,
                 title = stringResource(R.string.live_replays_empty_title),
                 body = stringResource(R.string.live_replays_empty_body),
