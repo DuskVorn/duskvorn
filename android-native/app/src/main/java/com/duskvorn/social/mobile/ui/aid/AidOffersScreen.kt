@@ -43,7 +43,7 @@ import com.duskvorn.social.mobile.data.AidRepository
 import com.duskvorn.social.mobile.network.HelpOffer
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
  * Review Offers - ported from CampaignOffersPage.tsx: the organizer's
@@ -83,7 +83,7 @@ fun AidOffersScreen(campaignId: String, onBack: () -> Unit, onOpenOfferer: (Stri
             }
             state.offers.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(
+                    DuskVornEmptyState(
                         icon = Icons.Filled.Handshake,
                         title = stringResource(R.string.aid_no_offers_yet),
                     )
