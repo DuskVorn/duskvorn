@@ -34,7 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.StoriesRepository
 import com.duskvorn.social.mobile.ui.components.Avatar
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The Home feed's stories rail - real 24-hour stories (own + everyone
@@ -119,7 +119,7 @@ private fun StoryTile(
                     .fillMaxSize()
                     .border(
                         width = if (hasUnviewed) 3.dp else 1.dp,
-                        color = if (hasUnviewed) ZrpRed else MaterialTheme.colorScheme.outline,
+                        color = if (hasUnviewed) DuskVornRed else MaterialTheme.colorScheme.outline,
                         shape = CircleShape,
                     )
                     .padding(3.dp)
@@ -140,7 +140,7 @@ private fun StoryTile(
                     Icon(
                         imageVector = Icons.Filled.AddCircle,
                         contentDescription = stringResource(R.string.stories_add_story),
-                        tint = ZrpRed,
+                        tint = DuskVornRed,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
