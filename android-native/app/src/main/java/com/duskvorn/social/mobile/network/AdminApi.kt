@@ -637,7 +637,7 @@ data class AdminStorageCleanupResult(
 )
 
 // ─── Charity disbursements (GET/POST /admin/charity-disbursements) ───
-// requireAdmin - real-world charity payouts ZRP has made, entered by an
+// requireAdmin - real-world charity payouts DuskVorn has made, entered by an
 // admin who is vouching for them. Like the audit log this route has no
 // web admin page; the records it holds are the same ones the public
 // /charity ledger renders through GET /api/transparency/charity.
@@ -801,8 +801,8 @@ data class AdminUpgradeRequest(
 // on a request that isn't still "pending".
 data class UpgradeRequestActionRequest(val action: String)
 
-// ─── ZRP News CMS (/admin/news) ──────────────────────────────────────
-// The editorial back office behind ZRP News: the full NewsArticle CRUD
+// ─── DuskVorn News CMS (/admin/news) ──────────────────────────────────────
+// The editorial back office behind DuskVorn News: the full NewsArticle CRUD
 // the website's own /admin/news page drives, plus the approve/reject
 // half of the journalist submission workflow (a journalist's article
 // arrives here as PENDING_REVIEW and an editor moves it to PUBLISHED or
@@ -1484,7 +1484,7 @@ data class AdminNewsCycleResult(
 data class AdminNewsCycleResponse(val result: AdminNewsCycleResult = AdminNewsCycleResult())
 
 /**
- * The same real ZRP admin backend the website's own /admin pages call -
+ * The same real DuskVorn admin backend the website's own /admin pages call -
  * this is a native surface onto the exact same routes, not a parallel
  * moderation system. Every route here is server-side gated by
  * requireStaff (ADMIN or MODERATOR - stats/reports/users-list/posts) or
@@ -1854,7 +1854,7 @@ interface AdminApi {
         @Body request: RemoveNewsPublicationRequest,
     )
 
-    // ─── ZRP News CMS ────────────────────────────────────────────────
+    // ─── DuskVorn News CMS ────────────────────────────────────────────────
     // An empty status/category/search is sent as an empty query value:
     // the route only applies status/category when the value is a real
     // NewsArticleStatus/NewsArticleCategory and reads search through
