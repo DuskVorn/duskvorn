@@ -1,16 +1,16 @@
-# ZRP Social
+# DuskVorn
 
 > A safer, more private and human-centered social platform.
 
-[![Website](https://img.shields.io/badge/Website-zrp.one-red?style=flat-square)](https://zrp.one)
-[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-black?style=flat-square)](https://zrp.one)
+[![Website](https://img.shields.io/badge/Website-duskvorn.com-red?style=flat-square)](https://www.duskvorn.com)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-black?style=flat-square)](https://www.duskvorn.com)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
 
-**ZRP Social** is an independent Swiss/European social platform designed
+**DuskVorn** is an independent Swiss/European social platform designed
 around privacy, safety, freedom of expression, meaningful connections and a
 more human digital experience.
 
-ZRP brings social networking, messaging, short-form video, music, creator
+DuskVorn brings social networking, messaging, short-form video, music, creator
 tools, discovery, AI-assisted features and community support into one
 connected platform, served to a web client and to native Android and iOS
 clients from a single backend.
@@ -22,7 +22,7 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 
 ## Contents
 
-- [Why ZRP](#why-zrp)
+- [Why DuskVorn](#why-zrp)
 - [Platforms](#platforms)
 - [Core features](#core-features)
 - [Messaging](#messaging)
@@ -55,11 +55,11 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 
 ---
 
-## Why ZRP
+## Why DuskVorn
 
 Social media has become increasingly complex, invasive and fragmented.
 
-ZRP is built around a different philosophy:
+DuskVorn is built around a different philosophy:
 
 - Privacy is treated as a core product principle, not a settings page.
 - Communities need meaningful safety tools, not just a report button.
@@ -70,14 +70,14 @@ ZRP is built around a different philosophy:
 - One platform should bring people, creators, communities and content
   together.
 
-ZRP is designed as a connected social ecosystem rather than another
+DuskVorn is designed as a connected social ecosystem rather than another
 single-purpose social application.
 
 ---
 
 ## Platforms
 
-ZRP is developed as a multi-platform ecosystem sharing one backend:
+DuskVorn is developed as a multi-platform ecosystem sharing one backend:
 
 - **Web application**: Next.js, the primary and most complete client.
 - **Native Android application**: Kotlin / Jetpack Compose
@@ -172,7 +172,7 @@ Both are available on Web, Android and iOS.
 
 ## Messaging
 
-ZRP includes real-time communication built around privacy and user control:
+DuskVorn includes real-time communication built around privacy and user control:
 
 - Direct messaging with persistent server-side history
 - Real-time delivery over Socket.IO, with online and unread state
@@ -188,7 +188,7 @@ client-supplied user id.
 
 ---
 
-## ZRP Live
+## DuskVorn Live
 
 Real-time audio and video rooms, gated to an active paid plan
 (pro/business/enterprise), implemented end-to-end on **Web, Android and
@@ -379,7 +379,7 @@ unset. Full procedure, required secrets and the exact mainnet checklist:
 
 ---
 
-## ZRP Music
+## DuskVorn Music
 
 **ZRP Music** is a music experience integrated directly into ZRP Social,
 backed by the same database and media infrastructure as the rest of the
@@ -416,7 +416,7 @@ apps: see [Payments in the native apps](#payments-in-the-native-apps).
 
 ---
 
-## ZRP AI
+## DuskVorn AI
 
 ZRP includes an in-platform AI assistant with persistent conversations and
 message history stored in the ZRP database.
@@ -428,7 +428,7 @@ server-side.
 
 ---
 
-## ZRP News Network
+## DuskVorn News Network
 
 An automated editorial system that publishes concise original news
 summaries through openly-labelled ZRP news desks: ZRP News World, ZRP

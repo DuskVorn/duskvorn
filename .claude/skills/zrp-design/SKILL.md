@@ -1,11 +1,11 @@
 ---
 name: zrp-design
-description: The design authority for the ZRP Social web frontend. Load before any web UI, UX, layout, styling, component, responsive, motion or accessibility work in this repository - including "just make it look better", a new page or component, a redesign of an existing surface, or a visual bug. Encodes ZRP's design language, brand protection rules, token system, responsive contract, accessibility floor, motion rules and the parallel-agent safety boundaries that web changes must respect.
+description: The design authority for the DuskVorn web frontend. Load before any web UI, UX, layout, styling, component, responsive, motion or accessibility work in this repository - including "just make it look better", a new page or component, a redesign of an existing surface, or a visual bug. Encodes DuskVorn's design language, brand protection rules, token system, responsive contract, accessibility floor, motion rules and the parallel-agent safety boundaries that web changes must respect.
 ---
 
-# ZRP Design Excellence
+# DuskVorn Design Excellence
 
-The standard is not "prettier". The standard is: a visitor opens ZRP and
+The standard is not "prettier". The standard is: a visitor opens DuskVorn and
 thinks *"this is a real product, and it is not like the others."*
 
 Everything below is derived from the actual codebase. When this document
@@ -75,9 +75,9 @@ response shape breaks Android and iOS silently.
 
 ---
 
-## 2. What ZRP is not
+## 2. What DuskVorn is not
 
-ZRP must never read as a clone of X, Facebook, Instagram, TikTok,
+DuskVorn must never read as a clone of X, Facebook, Instagram, TikTok,
 Threads, LinkedIn, Reddit, YouTube, Pinterest or Snapchat.
 
 Study them for *usability*: information hierarchy, interaction patterns,
@@ -93,15 +93,15 @@ Also avoid the generic-AI-landing-page tell:
 - "Trusted by thousands" with no thousands
 
 If a section could appear unchanged in any other product's landing page,
-it is not ZRP design.
+it is not DuskVorn design.
 
 ---
 
-## 3. The ZRP design language
+## 3. The DuskVorn design language
 
 ### Voice
 
-Confident, plain, human. ZRP's real positioning already exists in
+Confident, plain, human. DuskVorn's real positioning already exists in
 `src/lib/translations.ts` and is professionally translated into all 11
 languages; **use those keys** rather than writing new marketing copy:
 

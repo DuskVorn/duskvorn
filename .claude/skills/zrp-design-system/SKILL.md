@@ -1,11 +1,11 @@
 ---
-name: zrp-design-system
-description: The project design authority for ZRP Social - the single source of truth for visual language, tokens, components, states, responsive behaviour, accessibility and brand protection across BOTH frontends (the Next.js web app in src/ and the native Android app in android-native/). Load before any UI, UX, layout, styling, component, responsive, motion, theming or accessibility work in this repository, including "just make it look better", a new screen or component, a redesign of an existing surface, or a visual bug. Supersedes and extends the older zrp-design skill.
+name: duskvorn-design-system
+description: The project design authority for DuskVorn Social - the single source of truth for visual language, tokens, components, states, responsive behaviour, accessibility and brand protection across BOTH frontends (the Next.js web app in src/ and the native Android app in android-native/). Load before any UI, UX, layout, styling, component, responsive, motion, theming or accessibility work in this repository, including "just make it look better", a new screen or component, a redesign of an existing surface, or a visual bug. Supersedes and extends the older duskvorn-design skill.
 ---
 
-# ZRP Design System
+# DuskVorn Design System
 
-The standard is not "prettier". A person opens ZRP and thinks *"this is a
+The standard is not "prettier". A person opens DuskVorn and thinks *"this is a
 real product, and it is not like the others."*
 
 Everything here is derived from the actual code in this repository. **When
@@ -13,11 +13,11 @@ this document and the source disagree, the source wins**: fix this
 document.
 
 **Relationship to other skills in this repo**
-- `zrp-design`: the earlier, web-only version of this document. This file
+- `duskvorn-design`: the earlier, web-only version of this document. This file
   supersedes it. If both load, this one governs.
 - `frontend-design` (official Anthropic): general aesthetic judgement.
-  Read it for *how to make a distinctive choice*; read this for *what ZRP
-  has already decided*. Where they conflict, ZRP's fixed brand and tokens
+  Read it for *how to make a distinctive choice*; read this for *what DuskVorn
+  has already decided*. Where they conflict, DuskVorn's fixed brand and tokens
   win, because they are already shipped.
 - `webapp-testing` (official Anthropic): Playwright harness. Use it to
   actually look at the web app instead of guessing.
@@ -47,16 +47,16 @@ palette, and they already agree:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `zrp-red` / `ZrpRed` | `#FF2D2D` | Brand + primary action |
-| `zrp-darkRed` / `ZrpDarkRed` | `#B10000` | Primary action at rest |
-| `zrp-deepBlack` / `ZrpDeepBlack` | `#050505` | Dark ground |
-| `zrp-charcoal` / `ZrpCharcoal` | `#0D0D0D` | Dark raised surface |
-| `zrp-silver` / `ZrpSilver` | `#BDBDBD` | Muted metadata |
-| `zrp-blue.*` / `ZrpBlue` | `#3B82F6` | **Secondary only**: trust/info, admin data viz. Never a primary action, and never a brand surface: the profile activity graph, pinned-post frame, poll selection, bookmark and pin states are all red |
+| `duskvorn-red` / `ZrpRed` | `#FF2D2D` | Brand + primary action |
+| `duskvorn-darkRed` / `ZrpDarkRed` | `#B10000` | Primary action at rest |
+| `duskvorn-deepBlack` / `ZrpDeepBlack` | `#050505` | Dark ground |
+| `duskvorn-charcoal` / `ZrpCharcoal` | `#0D0D0D` | Dark raised surface |
+| `duskvorn-silver` / `ZrpSilver` | `#BDBDBD` | Muted metadata |
+| `duskvorn-blue.*` / `ZrpBlue` | `#3B82F6` | **Secondary only**: trust/info, admin data viz. Never a primary action, and never a brand surface: the profile activity graph, pinned-post frame, poll selection, bookmark and pin states are all red |
 | `ZrpGreen` | `#22C55E` | Repost / success only |
 
 `yellow`, `amber` and `orange` are deliberately remapped to neutral greys
-in `tailwind.config.js`. ZRP has no warm accent. Do not reintroduce one,
+in `tailwind.config.js`. DuskVorn has no warm accent. Do not reintroduce one,
 and do not use a raw hex to route around it.
 
 Red is the only primary action colour. Three red buttons on one screen
@@ -83,7 +83,7 @@ is a feature; a fake feed is a lie that ships.
 
 ---
 
-## 2. What ZRP is not
+## 2. What DuskVorn is not
 
 Never a clone of X, Facebook, Instagram, TikTok, Threads, LinkedIn,
 Reddit, YouTube, Pinterest or Snapchat. Study them for *usability*:
@@ -104,7 +104,7 @@ these are the ones that keep appearing here):
   for them.
 
 If a section could appear unchanged in another product's marketing page,
-it is not ZRP design.
+it is not DuskVorn design.
 
 ---
 
@@ -157,7 +157,7 @@ is the single most common drift in the web codebase.
 
 ## 5. Copy is a design material
 
-ZRP ships **49 languages**: `en, fr, de, it, sq, es, ru, ar, zh, tr, id,
+DuskVorn ships **49 languages**: `en, fr, de, it, sq, es, ru, ar, zh, tr, id,
 pt, ja, ko, hi, nl, pl, ro, cs, hu, sv, da, hr, bg, el, no, sr, bs, mk,
 uk, fi, sk, sl, lt, et, ga, lv, mt, rm, bn, ur, vi, mr, te, fa, sw, th,
 tl, am`.
@@ -242,7 +242,7 @@ Not a later pass.
   announces nothing is a broken form.
 - Async controls: `aria-busy`, a stable accessible name, a spinner.
 - Visible `:focus-visible` on everything keyboard-reachable. The global
-  ring is `zrp-red`; never remove an outline without replacing it.
+  ring is `duskvorn-red`; never remove an outline without replacing it.
 - Native: a tappable thing gets `Role.Button` and a click label, not a
   bare `clickable()`: a bare one announces as plain text.
 - Contrast 4.5:1 body, 3:1 large text and UI boundaries. `text-gray-400`
