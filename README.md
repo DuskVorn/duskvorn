@@ -266,13 +266,12 @@ implemented on Web, Android and iOS:
 
 **DuskVorn Launchpad** (`/launchpad`, `src/lib/launchpad/`,
 `src/app/api/launchpad/**`) is DuskVorn's token-creation and DeFi
-surface on Solana. It is **ZRP-native**: the protocol ZRP uses to create
-and trade its own tokens is the **DuskVorn Launch Program**, a program ZRP
-wrote and controls. Raydium is a separate, third-party protocol ZRP's
-client code also integrates with for a specific, narrower purpose
+surface on Solana. It uses the **DuskVorn Launch Program**, DuskVorn's
+own token-creation protocol. Raydium is a separate, third-party protocol
+that DuskVorn's client code also integrates with for a specific, narrower purpose
 described below (liquidity only, never DuskVorn's launch protocol).
 
-### DuskVorn Launch Program (the ZRP-native bonding curve)
+### DuskVorn Launch Program (native bonding curve)
 
 `programs/zrp-launchpad/` is an [Anchor](https://www.anchor-lang.com/)
 (Rust) program with six instructions: `initialize`/`update_config`
@@ -431,13 +430,13 @@ server-side.
 ## DuskVorn News Network
 
 An automated editorial system that publishes concise original news
-summaries through openly-labelled DuskVorn news desks: ZRP News World, ZRP
-News Switzerland, ZRP Travel and so on.
+summaries through openly labelled DuskVorn news desks, such as DuskVorn
+News World, DuskVorn News Switzerland and DuskVorn Travel.
 
 Each desk is a normal DuskVorn account flagged as an editorial feed, so news
 posts can be followed, liked, commented on, reposted, reported and
 moderated exactly like any other post. None of them impersonates a
-person: they are named as ZRP desks, they say in their own bios that they
+person: they are named as DuskVorn desks, they say in their own bios that they
 are automated, they carry a distinct editorial badge, and they have no
 password, so no sign-in flow can authenticate as one.
 
@@ -486,7 +485,7 @@ A marketplace for discovering listings and connecting users directly:
 listings and listing details, discovery, favourites, seller listing
 management, and direct messaging between buyer and seller.
 
-**ZRP does not process marketplace payments.** Prices on a listing are
+**DuskVorn does not process marketplace payments.** Prices on a listing are
 informational; transactions are completed directly between users,
 off-platform.
 
@@ -686,9 +685,9 @@ transactions are verified independently server-side. This functionality is
 maintained separately from the core social experience and can evolve
 independently.
 
-**DuskVorn Launchpad** (see [ZRP Launchpad](#zrp-launchpad)) adds: an
+**DuskVorn Launchpad** adds: an
 [Anchor](https://www.anchor-lang.com/)/Rust program
-(`programs/zrp-launchpad/`, the DuskVorn Launch Program) for ZRP-native token
+(`programs/zrp-launchpad/`, the DuskVorn Launch Program) for native token
 creation and bonding-curve trading; `@raydium-io/raydium-sdk-v2` for CPMM
 liquidity pools; and Jupiter's aggregator API for non-custodial DEX
 swaps.
@@ -1090,7 +1089,7 @@ Direction, not a delivery commitment. Dates are not promised.
 - The native Android and iOS applications are under active development and
   are not released.
 - The API in `src/app/api/**` is the shared contract for every client. It
-  is internal to ZRP and is not offered as a public API.
+  is internal to DuskVorn and is not offered as a public API.
 - `main` is the source of truth. Development happens on branches and is
   merged through pull requests after review.
 - This repository is publicly readable for transparency. It does not
@@ -1103,7 +1102,7 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ### Current Web release
 
-**ZRP Web v1.0.0**, released **2026-09-13**.
+**Legacy web release v1.0.0**, originally published under the ZRP name on **2026-09-13**.
 
 - Git tag: [`v1.0.0`](https://github.com/LeonidasSpart/zrp-social-platform/releases/tag/v1.0.0)
 - GitHub Release: see the tag above for the published release notes
@@ -1111,7 +1110,7 @@ Direction, not a delivery commitment. Dates are not promised.
 - Full contents: [CHANGELOG.md](CHANGELOG.md#100-2026-09-13)
 
 This is the **first** tagged, released version of the Web application;
-it marks the point ZRP adopted SemVer + GitHub Releases, not a claim
+it marks the point the project adopted SemVer + GitHub Releases, not a claim
 that the platform went live on this date. The web application was
 already in continuous production deployment from `main` before this
 release existed; see **Prior state**, below, for that history.
