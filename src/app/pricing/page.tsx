@@ -5,12 +5,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Compare ZRP Social plans, from Free to Business, and find the right fit for your account.",
+    "Compare DuskVorn plans, from Free to Business, and find the right fit for your account.",
   alternates: { canonical: "/pricing" },
 
   ...buildSocialMetadata({
-    title: "Pricing | ZRP Social",
-    description: "Compare ZRP Social plans, from Free to Business, and find the right fit for your account.",
+    title: "Pricing | DuskVorn",
+    description: "Compare DuskVorn plans, from Free to Business, and find the right fit for your account.",
     path: "/pricing",
   }),
 };
