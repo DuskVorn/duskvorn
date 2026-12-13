@@ -56,7 +56,7 @@ final class ConversationViewModel: ObservableObject {
     private let repository: MessagesRepositoryProtocol
     private let uploads: UploadThingClient
     private var pollTask: Task<Void, Never>?
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
     private var typingResetTask: Task<Void, Never>?
     private var lastTypingSentAt: Date?
@@ -84,9 +84,9 @@ final class ConversationViewModel: ObservableObject {
         repository: MessagesRepositoryProtocol = MessagesRepository(),
         uploads: UploadThingClient = UploadThingClient(),
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated. Resolved
+        // actor, and `DuskVornSocket.shared` is main-actor isolated. Resolved
         // in the body instead, where this init already is.
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.partner = partner
         self.viewerId = viewerId
