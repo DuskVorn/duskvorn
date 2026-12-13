@@ -18,7 +18,7 @@ import com.duskvorn.social.mobile.network.SocketConversationDeletedPayload
 import com.duskvorn.social.mobile.network.SocketGroupMessagePreview
 import com.duskvorn.social.mobile.network.SocketMessagePreview
 import com.duskvorn.social.mobile.network.SocketUserStatusPayload
-import com.duskvorn.social.mobile.network.ZrpSocket
+import com.duskvorn.social.mobile.network.DuskVornSocket
 import org.json.JSONObject
 
 /**
@@ -147,7 +147,7 @@ data class MessagesUiState(
  * Backs the Messages tab's conversation list - the same real GET
  * /messages (1:1) merged with real GET /conversations (GROUP), plus a
  * real (not simulated) Socket.IO connection scoped to this screen's own
- * lifecycle purely for 1:1 presence - matching ZrpSocket's own
+ * lifecycle purely for 1:1 presence - matching DuskVornSocket's own
  * documented one-socket-per-screen convention (see its KDoc) rather
  * than a shared app-wide connection this app doesn't otherwise have.
  */
@@ -166,7 +166,7 @@ class MessagesViewModel(private val repository: MessagesRepository) : ViewModel(
 
     private fun connectSocket() {
         val tokenStore = ApiClient.getTokenStore()
-        val liveSocket = ZrpSocket.connect(tokenStore)
+        val liveSocket = DuskVornSocket.connect(tokenStore)
         socket = liveSocket
 
         // Same fix as ConversationViewModel's/GroupConversationViewModel's
