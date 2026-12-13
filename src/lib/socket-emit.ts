@@ -24,8 +24,8 @@
  * error must never fail the business mutation that triggered it.
  */
 
-interface ZrpGlobal {
-  __zrpIO?: {
+interface DuskVornGlobal {
+  __duskvornIO?: {
     to(room: string): { emit(event: string, payload?: unknown): void };
     in(room: string): {
       socketsLeave(room: string | string[]): void;
@@ -35,7 +35,7 @@ interface ZrpGlobal {
 }
 
 export function emitToUser(userId: string, event: string, payload?: unknown): void {
-  const io = (globalThis as ZrpGlobal).__zrpIO;
+  const io = (globalThis as DuskVornGlobal).__duskvornIO;
   if (!io) return;
   try {
     io.to(userId).emit(event, payload);
@@ -55,7 +55,7 @@ export function emitToUser(userId: string, event: string, payload?: unknown): vo
  * many listeners are in it.
  */
 export function emitToLiveAudioRoom(roomId: string, event: string, payload?: unknown): void {
-  const io = (globalThis as ZrpGlobal).__zrpIO;
+  const io = (globalThis as DuskVornGlobal).__duskvornIO;
   if (!io) return;
   try {
     io.to(`live-audio:${roomId}`).emit(event, payload);
@@ -80,7 +80,7 @@ export function emitToLiveAudioRoom(roomId: string, event: string, payload?: unk
  * rather than relying on client cooperation.
  */
 export function evictUserFromLiveAudioRoom(userId: string, roomId: string): void {
-  const io = (globalThis as ZrpGlobal).__zrpIO;
+  const io = (globalThis as DuskVornGlobal).__duskvornIO;
   if (!io) return;
   try {
     io.in(userId).socketsLeave(`live-audio:${roomId}`);
@@ -91,7 +91,7 @@ export function evictUserFromLiveAudioRoom(userId: string, roomId: string): void
 
 /** Live Video rooms - same shape/rationale as emitToLiveAudioRoom() above. */
 export function emitToLiveVideoRoom(roomId: string, event: string, payload?: unknown): void {
-  const io = (globalThis as ZrpGlobal).__zrpIO;
+  const io = (globalThis as DuskVornGlobal).__duskvornIO;
   if (!io) return;
   try {
     io.to(`live-video:${roomId}`).emit(event, payload);
@@ -102,7 +102,7 @@ export function emitToLiveVideoRoom(roomId: string, event: string, payload?: unk
 
 /** Live Video rooms - same shape/rationale as evictUserFromLiveAudioRoom() above. */
 export function evictUserFromLiveVideoRoom(userId: string, roomId: string): void {
-  const io = (globalThis as ZrpGlobal).__zrpIO;
+  const io = (globalThis as DuskVornGlobal).__duskvornIO;
   if (!io) return;
   try {
     io.in(userId).socketsLeave(`live-video:${roomId}`);
@@ -125,7 +125,7 @@ export function evictUserFromLiveVideoRoom(userId: string, roomId: string): void
  * to "end this user's realtime session entirely" rather than one room.
  */
 export function disconnectAllSocketsForUser(userId: string): void {
-  const io = (globalThis as ZrpGlobal).__zrpIO;
+  const io = (globalThis as DuskVornGlobal).__duskvornIO;
   if (!io) return;
   try {
     io.in(userId).disconnectSockets(true);
