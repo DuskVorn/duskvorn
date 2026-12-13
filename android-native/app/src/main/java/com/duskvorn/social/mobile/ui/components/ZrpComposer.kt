@@ -55,7 +55,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpRed
 import com.duskvorn.social.mobile.ui.theme.ZrpWhite
 
 /**
- * ZRP's shared free-text composer field - the one input used by the DM
+ * DuskVorn's shared free-text composer field - the one input used by the DM
  * composer (1:1 and group), the comment composer (comments screen and
  * post detail), the post composer and the Shorts caption.
  *
@@ -73,7 +73,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpWhite
  * it lines up with the 48dp icon buttons beside it.
  */
 @Composable
-fun ZrpComposerField(
+fun DuskVornComposerField(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,
@@ -121,7 +121,7 @@ fun ZrpComposerField(
  * above - this is additive, not a replacement.
  */
 @Composable
-fun ZrpComposerField(
+fun DuskVornComposerField(
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
     placeholder: String,
