@@ -40,7 +40,7 @@ import com.duskvorn.social.mobile.data.OpportunityRepository
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
- * ZRP OPPORTUNITY browse - ported from OpportunityHomePage.tsx: Post
+ * DuskVorn OPPORTUNITY browse - ported from OpportunityHomePage.tsx: Post
  * Opportunity/My Listings/My Applications entry points, a type filter
  * row + remote-only toggle, and an infinite-scroll list of the same real
  * GET /opportunity results ListingCard renders.
