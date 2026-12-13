@@ -199,8 +199,8 @@ import com.duskvorn.social.mobile.ui.stories.StoryViewerScreen
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 
 /**
  * Real www.duskvorn.com URLs (see the deepLinks on the routes below and
@@ -2116,7 +2116,7 @@ private fun DuskVornBottomBar(
                             // design's prominent center button.
                             Surface(
                                 shape = CircleShape,
-                                color = ZrpRed,
+                                color = DuskVornRed,
                                 shadowElevation = 4.dp,
                                 modifier = Modifier
                                     .size(TouchTarget.comfortable)
@@ -2126,7 +2126,7 @@ private fun DuskVornBottomBar(
                                     Icon(
                                         imageVector = destination.selectedIcon,
                                         contentDescription = stringResource(destination.labelRes),
-                                        tint = ZrpWhite,
+                                        tint = DuskVornWhite,
                                         modifier = Modifier.size(IconSize.lg),
                                     )
                                 }
@@ -2155,8 +2155,8 @@ private fun DuskVornBottomBar(
                 label = null,
                 alwaysShowLabel = false,
                 colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = ZrpRed,
-                    indicatorColor = if (isCreate) Color.Transparent else ZrpRed.copy(alpha = 0.14f),
+                    selectedIconColor = DuskVornRed,
+                    indicatorColor = if (isCreate) Color.Transparent else DuskVornRed.copy(alpha = 0.14f),
                     unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             )
