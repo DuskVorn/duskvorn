@@ -47,15 +47,15 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AiRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.util.localizedError
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
- * ZRP AI - ported from AIChat.tsx/AIPageSubtitle.tsx. See
+ * DuskVorn AI - ported from AIChat.tsx/AIPageSubtitle.tsx. See
  * AiChatViewModel's own KDoc for the non-streaming-mode decision (and
  * for why the website's own dead `plan`/`planLabels` computation isn't
  * ported). The website stacks two separate headers - the /ai page's
  * own H1 + AIPageSubtitle (ai.page.subtitle, ai.page.poweredBy) above
- * a bordered chat card with its own compact header (an "ZRP AI" H2 +
+ * a bordered chat card with its own compact header (an "DuskVorn AI" H2 +
  * ai.chat.poweredByDeepseek + ai.chat.remainingToday) - this screen
  * collapses both into one compact top bar (title + ai.page.subtitle)
  * plus one caption row (remainingToday only), matching the established
@@ -96,16 +96,16 @@ fun AiChatScreen(onBack: () -> Unit) {
             IconButton(onClick = onBack) {
                 Icon(Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.nav_back))
             }
-            Surface(shape = CircleShape, color = ZrpRed.copy(alpha = 0.1f)) {
+            Surface(shape = CircleShape, color = DuskVornRed.copy(alpha = 0.1f)) {
                 Icon(
                     imageVector = Icons.Filled.AutoAwesome,
                     contentDescription = null,
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier.padding(8.dp).size(20.dp),
                 )
             }
             Column(modifier = Modifier.padding(start = Spacing.sm)) {
-                Text(text = "ZRP AI", style = MaterialTheme.typography.titleMedium)
+                Text(text = "DuskVorn AI", style = MaterialTheme.typography.titleMedium)
                 Text(
                     text = stringResource(R.string.ai_page_subtitle),
                     style = MaterialTheme.typography.bodySmall,
@@ -194,7 +194,7 @@ fun AiChatScreen(onBack: () -> Unit) {
                 if (state.isSending) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                 } else {
-                    Icon(Icons.Filled.Send, contentDescription = stringResource(R.string.message_send_cd), tint = ZrpRed)
+                    Icon(Icons.Filled.Send, contentDescription = stringResource(R.string.message_send_cd), tint = DuskVornRed)
                 }
             }
         }
@@ -237,7 +237,7 @@ private fun EmptyState(onSuggestionClick: (String) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             modifier = Modifier.padding(top = Spacing.md),
         ) {
-            SuggestionChip(stringResource(R.string.ai_chat_suggestion_what_is_zrp), "What is ZRP Social?", onSuggestionClick)
+            SuggestionChip(stringResource(R.string.ai_chat_suggestion_what_is_duskvorn), "What is DuskVorn Social?", onSuggestionClick)
             SuggestionChip(stringResource(R.string.ai_chat_suggestion_write_charity), "Write a post about charity", onSuggestionClick)
         }
         Row(modifier = Modifier.padding(top = Spacing.sm)) {
@@ -274,7 +274,7 @@ private fun MessageBubble(message: AiChatMessageUi) {
         }
         Surface(
             shape = RoundedCornerShape(12.dp),
-            color = if (isUser) ZrpRed else MaterialTheme.colorScheme.surfaceVariant,
+            color = if (isUser) DuskVornRed else MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier.widthIn(max = 280.dp),
         ) {
             Text(
@@ -306,7 +306,7 @@ private fun LoadingBubble() {
 private fun AvatarIcon(isUser: Boolean) {
     Surface(
         shape = CircleShape,
-        color = if (isUser) ZrpRed else MaterialTheme.colorScheme.surfaceVariant,
+        color = if (isUser) DuskVornRed else MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Icon(
             imageVector = if (isUser) Icons.Filled.Person else Icons.Filled.AutoAwesome,
