@@ -26,7 +26,7 @@ data class AiChatUiState(
 )
 
 /**
- * ZRP AI - ported from AIChat.tsx. See AiApi's own KDoc for why this
+ * DuskVorn AI - ported from AIChat.tsx. See AiApi's own KDoc for why this
  * always sends `stream: false` rather than reproducing web's own SSE
  * token-by-token rendering - the conversation, the per-plan daily
  * counter, and every real constraint are identical either way.
