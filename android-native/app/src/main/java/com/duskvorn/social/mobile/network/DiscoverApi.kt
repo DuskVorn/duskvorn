@@ -134,7 +134,7 @@ data class NearbyPeoplePage(
 )
 
 /**
- * ZRP Discover - a server-ranked, TikTok-style vertical video feed
+ * DuskVorn Discover - a server-ranked, TikTok-style vertical video feed
  * (src/app/discover/page.tsx), distinct from the Search screen's own
  * "Discover" pre-search state (suggested users/trending hashtags via
  * SearchApi) - a different backend concern entirely, despite the
