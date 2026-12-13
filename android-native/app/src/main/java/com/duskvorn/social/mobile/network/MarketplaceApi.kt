@@ -123,7 +123,7 @@ data class ListingRow(
 data class ListingWriteResponse(val listing: ListingRow)
 
 /**
- * ZRP Market Plus - the same real GET/POST /listings, GET/PUT/DELETE
+ * DuskVorn Market Plus - the same real GET/POST /listings, GET/PUT/DELETE
  * /listings/{id}, POST /listings/{id}/favorite, GET /listings/mine and
  * GET /listings/favorites routes the website's marketplace pages use.
  */
