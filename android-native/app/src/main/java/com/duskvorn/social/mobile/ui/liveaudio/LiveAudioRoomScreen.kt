@@ -83,11 +83,11 @@ import com.duskvorn.social.mobile.ui.live.liveErrorText
 import com.duskvorn.social.mobile.ui.live.shareLiveRoom
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Live Audio's room screen - ported from src/app/live-audio/[id]/
+ * DuskVorn Live Audio's room screen - ported from src/app/live-audio/[id]/
  * page.tsx. See LiveAudioRoomViewModel's own KDoc for why participant
  * state comes entirely from Socket.IO events (not the LiveKit Room
  * itself), and why leave() rather than onCleared() makes the real
@@ -287,7 +287,7 @@ private fun LiveAudioConnectedContent(
             }
             if (state.myRole == "HOST") {
                 TextButton(onClick = { confirmEnd = true }) {
-                    Text(stringResource(R.string.live_audio_end_room), color = ZrpRed)
+                    Text(stringResource(R.string.live_audio_end_room), color = DuskVornRed)
                 }
             } else {
                 TextButton(onClick = onLeave) {
@@ -469,7 +469,7 @@ private fun LiveAudioConnectedContent(
             title = { Text(stringResource(R.string.live_audio_end_room_confirm_title)) },
             confirmButton = {
                 TextButton(onClick = { confirmEnd = false; viewModel.endRoom() }) {
-                    Text(stringResource(R.string.live_audio_end_room), color = ZrpRed)
+                    Text(stringResource(R.string.live_audio_end_room), color = DuskVornRed)
                 }
             },
             dismissButton = { TextButton(onClick = { confirmEnd = false }) { Text(stringResource(R.string.action_cancel)) } },
@@ -483,7 +483,7 @@ private fun LiveAudioConnectedContent(
             title = { Text(stringResource(R.string.live_audio_remove_confirm_title)) },
             confirmButton = {
                 TextButton(onClick = { confirmRemoveUserId = null; viewModel.remove(removeId) }) {
-                    Text(stringResource(R.string.live_audio_remove_action), color = ZrpRed)
+                    Text(stringResource(R.string.live_audio_remove_action), color = DuskVornRed)
                 }
             },
             dismissButton = { TextButton(onClick = { confirmRemoveUserId = null }) { Text(stringResource(R.string.action_cancel)) } },
@@ -594,7 +594,7 @@ private fun ParticipantTile(
                 url = participant.user.avatarUrl,
                 name = name,
                 size = 56.dp,
-                ringColor = if (isSpeaking) ZrpRed else null,
+                ringColor = if (isSpeaking) DuskVornRed else null,
             )
             if (participant.isMuted) {
                 Box(
@@ -616,9 +616,9 @@ private fun ParticipantTile(
             modifier = Modifier.padding(top = Spacing.xs),
         )
         if (participant.role == "HOST") {
-            Text(text = stringResource(R.string.live_audio_host_badge), style = MaterialTheme.typography.labelSmall, color = ZrpRed)
+            Text(text = stringResource(R.string.live_audio_host_badge), style = MaterialTheme.typography.labelSmall, color = DuskVornRed)
         } else if (participant.role == "MODERATOR") {
-            Text(text = stringResource(R.string.live_audio_moderator_badge), style = MaterialTheme.typography.labelSmall, color = ZrpRed)
+            Text(text = stringResource(R.string.live_audio_moderator_badge), style = MaterialTheme.typography.labelSmall, color = DuskVornRed)
         }
 
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -632,7 +632,7 @@ private fun ParticipantTile(
                 onClick = { menuOpen = false; if (participant.isMuted) onUnmute() else onMute() },
             )
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.live_audio_remove_action), color = ZrpRed) },
+                text = { Text(stringResource(R.string.live_audio_remove_action), color = DuskVornRed) },
                 onClick = { menuOpen = false; onRequestRemove() },
             )
         }
@@ -660,7 +660,7 @@ private fun LiveAudioControlBar(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(CircleShape)
-                    .background(if (isMicOn) MaterialTheme.colorScheme.surfaceVariant else ZrpRed),
+                    .background(if (isMicOn) MaterialTheme.colorScheme.surfaceVariant else DuskVornRed),
             ) {
                 if (isMicBusy) {
                     CircularProgressIndicator(modifier = Modifier.size(20.dp))
@@ -707,7 +707,7 @@ private fun LiveAudioInteractionBar(
             Icon(
                 Icons.Filled.ChatBubbleOutline,
                 contentDescription = stringResource(if (chatOpen) R.string.live_chat_hide else R.string.live_chat_show),
-                tint = if (chatOpen) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (chatOpen) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         if (canGift) {
@@ -728,7 +728,7 @@ private fun LiveAudioInteractionBar(
             )
         }
         IconButton(onClick = onTapReaction) {
-            Icon(Icons.Filled.Favorite, contentDescription = stringResource(R.string.live_reaction_send), tint = ZrpRed)
+            Icon(Icons.Filled.Favorite, contentDescription = stringResource(R.string.live_reaction_send), tint = DuskVornRed)
         }
     }
 }
