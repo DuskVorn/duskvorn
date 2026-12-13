@@ -497,7 +497,7 @@ final class CallViewModel: NSObject, ObservableObject {
         // Matches `trickle:false` on web / the Android sibling's
         // un-overridden default: one full SDP, sent only once ICE
         // gathering reaches `.complete` - see this type's own doc
-        // comment for why that's the wire contract every ZRP client
+        // comment for why that's the wire contract every DuskVorn client
         // already speaks.
         config.continualGatheringPolicy = .gatherOnce
         let constraints = RTCMediaConstraints(
@@ -515,17 +515,17 @@ final class CallViewModel: NSObject, ObservableObject {
 
         let audioConstraints = RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)
         let audioSource = Self.factory.audioSource(with: audioConstraints)
-        let audioTrack = Self.factory.audioTrack(with: audioSource, trackId: "zrp-audio")
+        let audioTrack = Self.factory.audioTrack(with: audioSource, trackId: "duskvorn-audio")
         localAudioTrack = audioTrack
-        _ = peerConnection.add(audioTrack, streamIds: ["zrp-stream"])
+        _ = peerConnection.add(audioTrack, streamIds: ["duskvorn-stream"])
 
         guard isVideo else { return }
         let videoSource = Self.factory.videoSource()
         let capturer = RTCCameraVideoCapturer(delegate: videoSource)
         videoCapturer = capturer
-        let videoTrack = Self.factory.videoTrack(with: videoSource, trackId: "zrp-video")
+        let videoTrack = Self.factory.videoTrack(with: videoSource, trackId: "duskvorn-video")
         localVideoTrack = videoTrack
-        _ = peerConnection.add(videoTrack, streamIds: ["zrp-stream"])
+        _ = peerConnection.add(videoTrack, streamIds: ["duskvorn-stream"])
 
         guard
             let frontCamera = RTCCameraVideoCapturer.captureDevices().first(where: { $0.position == .front }),
