@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to ZRP Social are documented in this file.
+All notable changes to DuskVorn Social are documented in this file.
 
 This is the **first** version of this changelog. It starts from this
 commit forward; it does not retroactively transcribe every commit in
@@ -32,16 +32,16 @@ production; Android is versioned independently (see
 [README.md](README.md#android-and-ios-versioning-independent-of-web)) and
 iOS has no build shipped yet.
 
-### ZRP Launchpad
+### DuskVorn Launchpad
 
-ZRP's Solana token-creation and DeFi surface, built up over a long
-sequence of merges. **ZRP's own launch protocol is the ZRP Launch
+DuskVorn's Solana token-creation and DeFi surface, built up over a long
+sequence of merges. **DuskVorn's own launch protocol is the DuskVorn Launch
 Program**, a native, fully independent Anchor/Rust program
-(`programs/zrp-launchpad/`); see [README.md](README.md#zrp-launchpad) for
+(`programs/duskvorn-launchpad/`); see [README.md](README.md#duskvorn-launchpad) for
 the full picture and the exact capability boundary per platform.
 
 - Server-signed SPL token creation, later replaced by an atomic,
-  wallet-signed fee+mint transaction matching "zrppad"'s own one-click
+  wallet-signed fee+mint transaction matching "duskvorn-pad"'s own one-click
   UX (#422, #435).
 - Token vesting and staking pools (#425); an affiliate/referral program
   (#427); an admin dashboard (#428); NFT creation and NFT staking
@@ -53,10 +53,10 @@ the full picture and the exact capability boundary per platform.
   Token-2022) plus a real price/analytics engine (#443).
 - Real Raydium CPMM liquidity: pool creation, add/remove liquidity, LP
   burn, holder/volume indexing - Raydium as the **liquidity venue**, not
-  as ZRP's launch protocol (#444).
-- The **ZRP Launch Program**: a from-scratch Anchor program
+  as DuskVorn's launch protocol (#444).
+- The **DuskVorn Launch Program**: a from-scratch Anchor program
   (`initialize`/`update_config`/`create_and_buy`/`buy`/`sell`/`graduate`)
-  built as ZRP's own token-creation/bonding-curve protocol, with
+  built as DuskVorn's own token-creation/bonding-curve protocol, with
   server-side verification/schema and a devnet-automatic/mainnet-manual
   deployment pipeline (`.github/workflows/solana-program-ci.yml`). Fully
   documented in
@@ -69,7 +69,7 @@ the full picture and the exact capability boundary per platform.
 - Localized all Launchpad UI into the then-current 38 supported
   languages (#441).
 - **Android**: a non-custodial Solana foundation (Base58, Ed25519/PDA
-  derivation, ZRP Launch Program PDA derivation, curve math, a
+  derivation, DuskVorn Launch Program PDA derivation, curve math, a
   transaction compiler, a wallet connector), cross-checked against this
   repository's own web (`@solana/web3.js`) implementation. No Launchpad
   screens are wired up to it yet - foundation only.
@@ -78,7 +78,7 @@ the full picture and the exact capability boundary per platform.
   automatic - a graduated bonding curve's swept reserves still need a
   manually created Raydium pool.
 
-### ZRP Live
+### DuskVorn Live
 
 Real-time audio and video rooms plus a shared gifts/chat/reactions/
 reminders/replay engagement layer, implemented end-to-end on Web,
@@ -163,9 +163,9 @@ feature list and current platform status.
   European-coverage milestone, with full key parity across Web, Android
   and iOS (#413). Romansh's `<plurals>` use CLDR's simple one/other
   shape (same as Estonian and English). The one known limitation: the
-  third-party `i18n-iso-countries` package used for ZRP Global
+  third-party `i18n-iso-countries` package used for DuskVorn Global
   Ambassadors' country-name localization has no Romansh locale data at
-  all (a gap in that package, not something ZRP could translate itself);
+  all (a gap in that package, not something DuskVorn could translate itself);
   `getAllCountries()`/`getCountryName()` now fall back to English
   country names for `rm` rather than silently returning an empty list
   (`src/lib/ambassadors/countries.ts`).
@@ -223,7 +223,7 @@ feature list and current platform status.
   didn't have these same two timeouts or a way to tell "the other
   person is unavailable" apart from "they declined" - both ported over
   to match (#394).
-- **Broken link previews when sharing ZRP on social media**: sharing
+- **Broken link previews when sharing DuskVorn on social media**: sharing
   `/ambassadors` (and, it turned out, about 30 other pages) on
   X/Twitter, Facebook, WhatsApp, etc. showed a title but no image,
   because a page that customized its own preview text accidentally lost
@@ -233,7 +233,7 @@ feature list and current platform status.
   posts, profiles, articles and hashtags with no photo of their own -
   gets a real, on-brand preview image instead of a blank one (#394).
 - **Quoted posts on iOS opened the wrong thing**: tapping a quoted post
-  (e.g. someone quote-posting an official ZRP announcement) didn't open
+  (e.g. someone quote-posting an official DuskVorn announcement) didn't open
   the original post at all - only its author's name/photo (which opened
   their profile) and its own image (which opened a full-screen photo
   viewer) did anything. Web and Android already opened the right post
@@ -281,7 +281,7 @@ feature list and current platform status.
 - **Manage your own Stories**: you can now delete a Story you posted,
   or edit its caption, from the Story viewer - previously there was no
   way to fix or remove one once it was up (Web) (#396).
-- **ZRP Discover**: a new vertical, swipeable, ranked video feed
+- **DuskVorn Discover**: a new vertical, swipeable, ranked video feed
   (`/discover`, Web), reusing Shorts' existing video posts with
   server-side ranking, a creator-diversity pass, viewer-state gating and
   its own watch-signal analytics (#347, #351). Followed by a sound-
@@ -334,8 +334,8 @@ feature list and current platform status.
 
 ## [1.0.0] (2026-09-13)
 
-First tagged, released version of the ZRP Web application. This marks
-the point where ZRP adopted SemVer + GitHub Releases going forward; it
+First tagged, released version of the DuskVorn Web application. This marks
+the point where DuskVorn adopted SemVer + GitHub Releases going forward; it
 is not a claim that the platform went live on this date; the web
 application has been in continuous production deployment from `main`
 before this changelog or any release process existed (see
@@ -359,7 +359,7 @@ merged GitHub history at the time of this release.
   Android and iOS, plus a permanent CI completeness gate on both Web
   (`translations-completeness.test.ts`) and Android
   (`LocalizationCompletenessTest.kt`) (#308, #310).
-- **ZRP Global Ambassadors**: a complete world-map program feature
+- **DuskVorn Global Ambassadors**: a complete world-map program feature
   (#267).
 - Native (Android and/or iOS) feature build-out reaching parity with
   several web surfaces this period, including: group chat (schema,
@@ -378,7 +378,7 @@ merged GitHub history at the time of this release.
   presence indicators on Web and Android, consuming `server.js`'s
   existing socket events (#195, #196); a "Delete conversation" action for
   1:1 DMs (#280).
-- A live crypto market data section on ZRP News's Crypto tab, and a
+- A live crypto market data section on DuskVorn News's Crypto tab, and a
   GAMING news category (#276, #221).
 - A quiet, X-style footer on Web/PWA (#254, later trimmed to
   About/Help/Contact/Charity/Transparency/Legal in #259).
@@ -392,12 +392,12 @@ merged GitHub history at the time of this release.
   from `xl`, closing a second gap where the 1024-1280px range had a
   right-hand column of dead whitespace next to the feed (#315, #318).
 - Native Android and iOS shell redesigns: a 5-item bottom nav + left
-  drawer on Android matching the ZRP reference design (#283), and an iOS
+  drawer on Android matching the DuskVorn reference design (#283), and an iOS
   navigation menu with a five-item bar and iPad sidebar (#298).
 - A broad frontend "surgical polish" pass across Web/Android/iOS: RTL and
   SSR-safe internationalization, consistent error states, accessibility
   fixes and motion polish (#306).
-- ZRP News now runs primarily from an in-process hourly timer inside the
+- DuskVorn News now runs primarily from an in-process hourly timer inside the
   running application (`src/lib/news/hourly-runner.ts`, started from
   `src/instrumentation.ts`) rather than relying solely on the GitHub
   Actions cron schedule, which this repository's own run history showed
@@ -427,7 +427,7 @@ merged GitHub history at the time of this release.
   automatically, double-paying if the transfer had actually landed. It
   is no longer auto-refunded, and an unfinalized transfer is never
   reported as a success (#317).
-- The ZRP News pipeline's distributed lock used an unconditional `DEL`
+- The DuskVorn News pipeline's distributed lock used an unconditional `DEL`
   on release, which could let two cycles run concurrently if a lock
   expired mid-cycle; the release is now atomic and token-scoped (#303).
 - `socket-off` listener clobbering, missing disconnect diagnostics, and a
@@ -480,6 +480,6 @@ merged GitHub history at the time of this release.
 Everything before the [1.0.0](#100-2026-09-13) entry above is fully
 preserved in this repository's Git history (`git log`) and in the merged
 pull requests on GitHub, including the initial build-out of every native
-(Android and iOS) product module, the original ZRP News Network
+(Android and iOS) product module, the original DuskVorn News Network
 architecture, the initial 11-language localization pass, and the core
 web platform itself. It is not reproduced here.
