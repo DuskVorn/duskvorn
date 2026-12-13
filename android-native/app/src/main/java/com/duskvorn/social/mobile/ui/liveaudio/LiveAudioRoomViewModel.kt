@@ -75,7 +75,7 @@ data class LiveAudioRoomUiState(
 )
 
 /**
- * ZRP Live Audio's room screen - ported from src/app/live-audio/[id]/
+ * DuskVorn Live Audio's room screen - ported from src/app/live-audio/[id]/
  * page.tsx. Room/participant state (who's in the room, roles, mutes) is
  * carried entirely by the existing Socket.IO `live-audio:*` events
  * (server.js / src/lib/live-audio/room-service.ts) layered on top of a
