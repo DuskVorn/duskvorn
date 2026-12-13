@@ -43,7 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.PlayChallengeContent
 import com.duskvorn.social.mobile.data.PlayRepository
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -119,7 +119,7 @@ fun PlayChallengeScreen(
                             text = challengeTypeLabel(challenge.type),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                         )
                         Text(
                             text = challenge.title,
@@ -135,10 +135,10 @@ fun PlayChallengeScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         modifier = Modifier.clickable(onClick = viewModel::onOpenDuelPanel, role = Role.Button),
                                     ) {
-                                        Icon(Icons.Filled.SportsMartialArts, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(18.dp))
+                                        Icon(Icons.Filled.SportsMartialArts, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(18.dp))
                                         Text(
                                             text = stringResource(R.string.play_challenge_friend),
-                                            color = ZrpRed,
+                                            color = DuskVornRed,
                                             fontWeight = FontWeight.Bold,
                                             style = MaterialTheme.typography.labelLarge,
                                             modifier = Modifier.padding(start = 6.dp),
@@ -247,7 +247,7 @@ fun PlayChallengeScreen(
                             )
                             Text(
                                 text = stringResource(R.string.play_view_duels),
-                                color = ZrpRed,
+                                color = DuskVornRed,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier
                                     .padding(top = 16.dp)
@@ -256,7 +256,7 @@ fun PlayChallengeScreen(
                         }
                     } else {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
-                            Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = ZrpRed, modifier = Modifier.padding(bottom = 8.dp))
+                            Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = DuskVornRed, modifier = Modifier.padding(bottom = 8.dp))
                             Text(
                                 text = "${result.score}/${result.maxScore}",
                                 style = MaterialTheme.typography.headlineMedium,
