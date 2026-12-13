@@ -49,7 +49,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.OpportunityRepository
 import com.duskvorn.social.mobile.network.OpportunitySummary
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * My Listings - ported from MyOpportunityListingsPage.tsx: a poster's
@@ -171,12 +171,12 @@ private fun MyOpportunityListingRow(
         Row(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(opportunityTypeIcon(listing.type), contentDescription = null, tint = ZrpRed, modifier = Modifier.size(16.dp))
+                    Icon(opportunityTypeIcon(listing.type), contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(16.dp))
                     Text(
                         text = opportunityTypeLabel(listing.type),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         modifier = Modifier.padding(start = 4.dp),
                     )
                 }
@@ -223,12 +223,12 @@ private fun MyOpportunityListingRow(
             modifier = Modifier.padding(top = 8.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable(onClick = onOpenApplicants, role = Role.Button)) {
-                Icon(Icons.Filled.People, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(16.dp))
+                Icon(Icons.Filled.People, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(16.dp))
                 Text(
                     text = stringResource(R.string.opportunity_view_applicants, listing._count.applications),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             }
