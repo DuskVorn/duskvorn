@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-ZRP is a Twitter/X-style social platform built on Next.js 15 (App Router) with a custom
+DuskVorn is a Twitter/X-style social platform built on Next.js 15 (App Router) with a custom
 Node HTTP server that layers Socket.IO on top for realtime features (DMs, typing
-indicators, presence, WebRTC call signaling, and LiveKit-backed ZRP Live audio/video
+indicators, presence, WebRTC call signaling, and LiveKit-backed DuskVorn Live audio/video
 rooms). It has tiered paid plans (free/pro/business/enterprise), creator monetisation
-(tips, pay-per-view posts, ZRP Live gifts) settled in USDC over Solana, a Solana/Anchor
+(tips, pay-per-view posts, DuskVorn Live gifts) settled in USDC over Solana, a Solana/Anchor
 program of its own (`programs/zrp-launchpad/`, the "ZRP Launch Program" - see "ZRP
-Launchpad" below) for ZRP-native token creation and bonding-curve trading, and an admin
+Launchpad" below) for DuskVorn-native token creation and bonding-curve trading, and an admin
 backoffice for moderation and payment approval.
 
 ## Commands
@@ -56,7 +56,7 @@ Other features read these when present (all fail soft/are optional at runtime):
   `NEXT_PUBLIC_SOLANA_WALLET_ADDRESS` / `NEXT_PUBLIC_PLATFORM_WALLET`, `NEXT_PUBLIC_USDC_MINT`:
   Solana/USDC tipping, premium posts, withdrawals (`src/lib/solana.ts`, `src/contexts/SolanaContext.tsx`).
 - `ZRP_LAUNCH_PROGRAM_ID` / `NEXT_PUBLIC_ZRP_LAUNCH_PROGRAM_ID`: deployed program ID for
-  ZRP's own Launchpad bonding-curve program (`programs/zrp-launchpad/`,
+  DuskVorn's own Launchpad bonding-curve program (`programs/zrp-launchpad/`,
   `src/lib/launchpad/zrp-launch-keys.ts`). Defaults to the committed devnet program ID
   in development; in production (`NODE_ENV=production`) both this and
   `NEXT_PUBLIC_SOLANA_RPC_URL`/`SOLANA_RPC_URL` (`src/lib/solana-client.ts`,
@@ -142,7 +142,7 @@ the `src/app/api/external/*` routes.
   `src/lib/rate-limit.ts` (trusted-proxy semantics). Rate limit with `rateLimit(req, …)`;
   the Redis path is atomic (INCR/EXPIRE).
 - Media URLs on write (`/api/posts`, `/api/messages`): validate with `src/lib/media-url.ts`
-  (UploadThing + GIPHY, https only). Only ZRP's own upload storage may be labelled `video`.
+  (UploadThing + GIPHY, https only). Only DuskVorn's own upload storage may be labelled `video`.
 - Quotas that gate paid work (e.g. `/api/ai/chat`): reserve atomically before doing the
   work (`src/lib/ai-quota.ts` pattern: conditional `updateMany` with `< limit`), refund on
   provider failure. Never check-then-increment.
@@ -208,14 +208,14 @@ Single Postgres schema via Prisma. Broad shape:
   path alongside the newer direct Solana flow in `src/lib/solana.ts` and
   `src/app/api/payment/crypto`.
 
-### ZRP PLAY (`src/lib/play/`, `src/app/play/`, `src/app/api/play/`)
+### DuskVorn PLAY (`src/lib/play/`, `src/app/play/`, `src/app/api/play/`)
 
 A mini-games layer with its own XP/level system, daily challenge, leaderboard
 (global/country/friends, the latter reusing `Follow` rather than a separate friends
 table), and 1v1 duels, all server-authoritative. Five game types exist today:
 `TRIVIA`/`MEMORY`/`LOGIC` (knowledge/memory/logic) plus `REACTION` (bounded-plausibility
 reaction-time) and `SEQUENCE` (Simon-says memory, fully server-verifiable). This is phase 1
-of a larger planned catalogue (see the ZRP PLAY session's final report for the full
+of a larger planned catalogue (see the DuskVorn PLAY session's final report for the full
 30-game vision and roadmap); the point of the registry below is that games #6+ slot in
 without a rewrite.
 
@@ -250,7 +250,7 @@ without a rewrite.
   server-determined winner). Add both a scoring unit test and, for anything touching the
   submit route's trust boundary, an integration test for any new game type.
 
-### ZRP Live (`src/lib/live-audio/`, `src/lib/live-video/`, `src/lib/live-chat/`,
+### DuskVorn Live (`src/lib/live-audio/`, `src/lib/live-video/`, `src/lib/live-chat/`,
 `src/lib/live-reactions/`, `src/lib/live-reminders/`, `src/lib/live-gifts/`,
 `src/lib/live-replay/`)
 
@@ -275,11 +275,11 @@ recording (`src/lib/live-replay/`) is a real LiveKit Egress integration, not a m
 fails closed with `503 replay_not_configured` because no S3/GCS/Azure bucket is
 configured (`LIVEKIT_EGRESS_S3_*` env vars) - see README.md's Configuration section.
 
-### ZRP Launchpad (`src/lib/launchpad/`, `src/app/launchpad/`, `src/app/api/launchpad/**`,
+### DuskVorn Launchpad (`src/lib/launchpad/`, `src/app/launchpad/`, `src/app/api/launchpad/**`,
 `programs/zrp-launchpad/`)
 
-ZRP's Solana token-creation/DeFi surface. **ZRP's own launch protocol is the ZRP Launch
-Program**, an Anchor/Rust program ZRP wrote (`programs/zrp-launchpad/`: `initialize`/
+DuskVorn's Solana token-creation/DeFi surface. **DuskVorn's own launch protocol is the ZRP Launch
+Program**, an Anchor/Rust program DuskVorn wrote (`programs/zrp-launchpad/`: `initialize`/
 `update_config`, `create_and_buy`, `buy`/`sell`, `graduate`) - a fully independent,
 self-contained protocol. Every price/curve/graduation figure is read live from that
 program's own on-chain accounts or decoded from a confirmed transaction's Anchor events
