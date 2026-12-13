@@ -434,12 +434,12 @@ export default function Header() {
             <Link
               href="/"
               className="flex-shrink-0 flex items-center"
-              aria-label="ZRP Social"
+              aria-label="DuskVorn"
               onClick={closeMobileMenu}
             >
               <Image
                 src="/logo.png"
-                alt="ZRP"
+                alt="DuskVorn"
                 width={90}
                 height={90}
                 priority
@@ -1250,11 +1250,11 @@ export default function Header() {
               )}
 
               {/* =================================================
-                  ABOUT ZRP / SUPPORT / LEGAL
+                  ABOUT DUSKVORN / SUPPORT / LEGAL
               ================================================= */}
 
               <div className="mt-5 pt-5 border-t border-gray-200 dark:border-gray-800 space-y-1">
-                {/* About ZRP */}
+                {/* About DuskVorn */}
                 <div className="rounded-xl overflow-hidden">
                   <button
                     type="button"
