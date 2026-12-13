@@ -3,7 +3,7 @@
 This is a real backend integration, not mock data.
 
 ## Storage
-Music audio and artwork use the existing ZRP UploadThing endpoint:
+Music audio and artwork use the existing DuskVorn UploadThing endpoint:
 `/api/uploadthing`
 
 The integration adds a dedicated `musicTrack` UploadThing route. It does not reuse `chatAudio`.
@@ -20,9 +20,9 @@ Prisma/PostgreSQL models:
 - MusicHistory
 
 ## Install
-Copy this package into the root of the ZRP repository, then:
+Copy this package into the root of the DuskVorn repository, then:
 
-node integrate-zrp-music.mjs
+node integrate-duskvorn-music.mjs
 npx prisma migrate deploy
 npx prisma generate
 npm run build
