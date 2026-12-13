@@ -63,7 +63,7 @@ import com.duskvorn.social.mobile.data.MessagesRepository
 import com.duskvorn.social.mobile.network.ConversationSummary
 import com.duskvorn.social.mobile.network.GroupConversationSummary
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
 
@@ -480,7 +480,7 @@ private fun UnreadBadge(count: Int) {
                 .padding(top = 4.dp)
                 .size(20.dp)
                 .clip(CircleShape)
-                .background(color = ZrpRed),
+                .background(color = DuskVornRed),
             contentAlignment = Alignment.Center,
         ) {
             Text(
