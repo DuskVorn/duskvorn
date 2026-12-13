@@ -92,7 +92,7 @@ class LiveVideoRepository {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            Result.failure(LiveRoomCallException(ZrpErrors.NETWORK, null))
+            Result.failure(LiveRoomCallException(DuskVornErrors.NETWORK, null))
         }
     }
 }
