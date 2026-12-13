@@ -6,7 +6,7 @@
     "",
     "'strings' is the English source of truth (development language).",
     "'translations' holds the professionally-translated value for each",
-    "of the other 33 ZRP languages, keyed by language code then by the",
+    "of the other 33 DuskVorn languages, keyed by language code then by the",
     "same key. generate-localizations.py emits each language's own",
     "entries into that language's .lproj; a key genuinely absent for a",
     "language falls back to the development language exactly as any",
