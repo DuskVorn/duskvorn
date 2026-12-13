@@ -203,7 +203,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpRed
 import com.duskvorn.social.mobile.ui.theme.ZrpWhite
 
 /**
- * Real zrp.one URLs (see the deepLinks on the routes below and
+ * Real www.duskvorn.com URLs (see the deepLinks on the routes below and
  * AndroidManifest.xml's matching intent-filter) open directly into the
  * matching native screen when this NavHost is already in composition -
  * i.e. the app is already signed in and running. A link arriving
@@ -473,7 +473,7 @@ fun ZrpNavHost(
 
     val topLevelBackStackEntry by navController.currentBackStackEntryAsState()
     val topLevelRoute = topLevelBackStackEntry?.destination?.route
-    val showZrpTopBar = topLevelRoute in setOf(
+    val showDuskVornTopBar = topLevelRoute in setOf(
         ZrpDestination.Home.route,
         ZrpDestination.Search.route,
         ZrpDestination.Messages.route,
@@ -535,7 +535,7 @@ fun ZrpNavHost(
 
     Scaffold(
         topBar = {
-            if (showZrpTopBar) {
+            if (showDuskVornTopBar) {
                 ZrpTopBar(
                     unreadNotifications = unreadCount,
                     onMenuClick = openDrawer,
@@ -589,7 +589,7 @@ fun ZrpNavHost(
             }
         },
     ) { innerPadding ->
-        // In-app routing for zrp.one URLs tapped inside content (a post
+        // In-app routing for DuskVorn URLs tapped inside content (a post
         // shared into a DM, a profile link in a bio) - see
         // LocalInAppLinkHandler's own KDoc. Resolved against the very
         // same deepLinks the routes below register, so /post/{id},
@@ -598,8 +598,8 @@ fun ZrpNavHost(
         // caller falls back to the browser.
         val inAppLinkHandler: (Uri) -> Boolean = remember(navController) {
             { uri ->
-                val isZrpHost = uri.scheme == "https" && uri.host.equals("zrp.one", ignoreCase = true)
-                if (isZrpHost && runCatching { navController.graph.hasDeepLink(uri) }.getOrDefault(false)) {
+                val isDuskVornHost = uri.scheme == "https" && uri.host.equals("www.duskvorn.com", ignoreCase = true)
+                if (isDuskVornHost && runCatching { navController.graph.hasDeepLink(uri) }.getOrDefault(false)) {
                     navController.navigate(uri)
                     true
                 } else {
@@ -615,7 +615,7 @@ fun ZrpNavHost(
         ) {
             composable(
                 route = ZrpDestination.Home.route,
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/" }),
             ) {
                 HomeScreen(
                     onAuthorClick = goToProfile,
@@ -636,7 +636,7 @@ fun ZrpNavHost(
             }
             composable(
                 route = ZrpDestination.Search.route,
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/search" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/search" }),
             ) {
                 SearchScreen(
                     onAuthorClick = goToProfile,
@@ -729,7 +729,7 @@ fun ZrpNavHost(
             composable(ZrpDestination.Create.route) { CreatePostScreen(onPosted = goHome) }
             composable(
                 route = ZrpDestination.Notifications.route,
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/notifications" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/notifications" }),
             ) {
                 NotificationsScreen(
                     onAuthorClick = goToProfile,
@@ -742,7 +742,7 @@ fun ZrpNavHost(
             }
             composable(
                 route = ZrpDestination.Messages.route,
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/messages" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/messages" }),
             ) {
                 // Real WindowSizeClass-driven split (see WindowSize.kt's
                 // own isTwoPane KDoc) - a tablet/large-screen window gets
@@ -777,7 +777,7 @@ fun ZrpNavHost(
                 // sendPushNotification call) - tapping that push lands
                 // directly on the real thread, the group equivalent of
                 // "messages/deeplink/{username}" for 1:1.
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/messages/group/{conversationId}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/messages/group/{conversationId}" }),
             ) { backStackEntry ->
                 val conversationId = backStackEntry.arguments?.getString("conversationId")
                 if (conversationId != null && currentUserId != null) {
@@ -848,7 +848,7 @@ fun ZrpNavHost(
             composable(
                 route = "profile/{username}",
                 arguments = listOf(navArgument("username") { type = NavType.StringType }),
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/profile/{username}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/profile/{username}" }),
             ) { backStackEntry ->
                 val username = backStackEntry.arguments?.getString("username")
                 ProfileScreen(
@@ -872,7 +872,7 @@ fun ZrpNavHost(
             composable(
                 route = "trust/{username}",
                 arguments = listOf(navArgument("username") { type = NavType.StringType }),
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/trust/{username}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/trust/{username}" }),
             ) { backStackEntry ->
                 val username = backStackEntry.arguments?.getString("username")
                 if (username != null) {
@@ -943,7 +943,7 @@ fun ZrpNavHost(
                 // username, never the partner's real id.
                 route = "messages/deeplink/{username}",
                 arguments = listOf(navArgument("username") { type = NavType.StringType }),
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/messages/{username}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/messages/{username}" }),
             ) { backStackEntry ->
                 val username = backStackEntry.arguments?.getString("username")
                 if (username != null) {
@@ -1337,7 +1337,7 @@ fun ZrpNavHost(
             }
             composable(
                 route = "live-audio",
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/live-audio" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/live-audio" }),
             ) {
                 LiveAudioListScreen(
                     onBack = { navController.popBackStack() },
@@ -1350,7 +1350,7 @@ fun ZrpNavHost(
             composable(
                 route = "live-audio/{roomId}",
                 arguments = listOf(navArgument("roomId") { type = NavType.StringType }),
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/live-audio/{roomId}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/live-audio/{roomId}" }),
             ) { backStackEntry ->
                 val roomId = backStackEntry.arguments?.getString("roomId")
                 if (roomId != null) {
@@ -1362,7 +1362,7 @@ fun ZrpNavHost(
             }
             composable(
                 route = "live-video",
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/live-video" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/live-video" }),
             ) {
                 LiveVideoListScreen(
                     onBack = { navController.popBackStack() },
@@ -1372,7 +1372,7 @@ fun ZrpNavHost(
             composable(
                 route = "live-video/{roomId}",
                 arguments = listOf(navArgument("roomId") { type = NavType.StringType }),
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/live-video/{roomId}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/live-video/{roomId}" }),
             ) { backStackEntry ->
                 val roomId = backStackEntry.arguments?.getString("roomId")
                 if (roomId != null) {
@@ -1709,7 +1709,7 @@ fun ZrpNavHost(
             composable("admin/charity-disbursements") {
                 AdminCharityDisbursementsScreen(onBack = { navController.popBackStack() })
             }
-            // The ZRP News editorial desk - requireStaff server-side, so
+            // The DuskVorn News editorial desk - requireStaff server-side, so
             // no isAdmin flag, same as the review queues above. Viewing
             // an article opens the real native article screen.
             composable("admin/news") {
@@ -1946,7 +1946,7 @@ fun ZrpNavHost(
                 // route above. A URL with no ?commentId= (every type but
                 // comment/reply) still matches this same pattern, with
                 // the arg resolving to its null default.
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/post/{postId}?commentId={commentId}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/post/{postId}?commentId={commentId}" }),
             ) { backStackEntry ->
                 val postId = backStackEntry.arguments?.getString("postId")
                 val commentId = backStackEntry.arguments?.getString("commentId")
@@ -2006,7 +2006,7 @@ fun ZrpNavHost(
             composable(
                 route = "hashtag/{tag}",
                 arguments = listOf(navArgument("tag") { type = NavType.StringType }),
-                deepLinks = listOf(navDeepLink { uriPattern = "https://zrp.one/hashtag/{tag}" }),
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/hashtag/{tag}" }),
             ) { backStackEntry ->
                 val tag = backStackEntry.arguments?.getString("tag")
                 if (tag != null) {
