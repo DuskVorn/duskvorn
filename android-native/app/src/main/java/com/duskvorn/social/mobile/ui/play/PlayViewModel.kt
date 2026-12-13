@@ -29,7 +29,7 @@ data class PlayUiState(
 )
 
 /**
- * ZRP PLAY home - ported from PlayHomePage.tsx: the daily challenge
+ * DuskVorn PLAY home - ported from PlayHomePage.tsx: the daily challenge
  * slot, the trending-challenges grid, the leaderboard snippet, and
  * incoming/active duel sections, all against the real GET /play/home
  * round trip. Create Challenge is still deferred to the later
