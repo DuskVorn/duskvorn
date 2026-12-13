@@ -73,7 +73,7 @@ import com.duskvorn.social.mobile.network.UpgradeRequestActionRequest
 import com.duskvorn.social.mobile.network.VerifyArtistRequest
 import com.duskvorn.social.mobile.network.VerifyPaymentRequest
 import com.duskvorn.social.mobile.network.buildNamedFileMultipart
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import org.json.JSONObject
 import retrofit2.HttpException
 
@@ -102,9 +102,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.updateReport(id, UpdateReportRequest(status, actionType, actionNote)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update the report."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update the report."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -116,9 +116,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.toggleBan(userId))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this user's status."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this user's status."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -126,9 +126,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.updateUserRole(userId, UpdateUserRoleRequest(role)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this user's role."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this user's role."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -145,9 +145,9 @@ class AdminRepository {
             val body = json.toString().toRequestBody("application/json; charset=utf-8".toMediaTypeOrNull())
             Result.success(ApiClient.adminApi.updateUserBadge(userId, body))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this user's badge."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this user's badge."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -156,9 +156,9 @@ class AdminRepository {
             ApiClient.adminApi.deleteUser(userId)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to delete this user."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete this user."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -171,9 +171,9 @@ class AdminRepository {
             ApiClient.adminApi.deletePost(postId)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to delete this post."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete this post."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -183,16 +183,16 @@ class AdminRepository {
 
     // The route 409s on an appeal someone else already resolved, and
     // that specific message is worth surfacing verbatim - hence
-    // zrpErrorMessage() ahead of the generic fallback, same as every
+    // duskvornErrorMessage() ahead of the generic fallback, same as every
     // other write here.
     suspend fun resolveAppeal(appealId: String, status: String, resolutionNote: String?): Result<Unit> {
         return try {
             ApiClient.adminApi.resolveAppeal(appealId, ResolveAppealRequest(status, resolutionNote))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to resolve this appeal."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to resolve this appeal."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -210,9 +210,9 @@ class AdminRepository {
             ApiClient.adminApi.reviewAdCampaign(campaignId, ReviewAdRequest(action, rejectionReason, adminNote))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to review this campaign."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this campaign."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -225,9 +225,9 @@ class AdminRepository {
             ApiClient.adminApi.reviewListing(listingId, ReviewSubmissionRequest(action, rejectionReason))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to review this listing."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this listing."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -240,9 +240,9 @@ class AdminRepository {
             ApiClient.adminApi.reviewOpportunityListing(listingId, ReviewSubmissionRequest(action, rejectionReason))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to review this listing."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this listing."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -255,9 +255,9 @@ class AdminRepository {
             ApiClient.adminApi.reviewHelpCampaign(campaignId, ReviewSubmissionRequest(action, rejectionReason))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to review this campaign."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this campaign."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -271,9 +271,9 @@ class AdminRepository {
             ApiClient.adminApi.updateJournalistStatus(userId, JournalistActionRequest(action, reason))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this journalist."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this journalist."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -282,9 +282,9 @@ class AdminRepository {
             ApiClient.adminApi.grantJournalistStatus(GrantJournalistRequest(username))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to grant journalist status."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to grant journalist status."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -296,9 +296,9 @@ class AdminRepository {
             ApiClient.adminApi.setMusicArtistVerified(artistId, VerifyArtistRequest(verified))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this artist."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this artist."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -307,9 +307,9 @@ class AdminRepository {
             ApiClient.adminApi.deleteMusicArtist(artistId)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to delete this artist."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete this artist."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -344,9 +344,9 @@ class AdminRepository {
             ApiClient.adminApi.updateSupportTicket(id, UpdateSupportTicketRequest(status, priority, assignedTo))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this ticket."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this ticket."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -355,9 +355,9 @@ class AdminRepository {
             ApiClient.adminApi.deleteSupportTicket(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to delete this ticket."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete this ticket."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -365,9 +365,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.replyToSupportTicket(id, AdminTicketReplyRequest(message, isInternal)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to send your reply."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to send your reply."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -376,9 +376,9 @@ class AdminRepository {
             ApiClient.adminApi.resolveSupportTicket(id, ResolveTicketRequest(resolution))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to resolve this ticket."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to resolve this ticket."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -403,16 +403,16 @@ class AdminRepository {
     }
 
     // Both storage calls answer a failure as {success:false, error} with
-    // a 500, so zrpErrorMessage() surfaces the route's own wording
+    // a 500, so duskvornErrorMessage() surfaces the route's own wording
     // ("Failed to scan UploadThing storage") rather than a bare status -
     // the same thing the website's own storage page displays.
     suspend fun scanStorage(): Result<AdminStorageScan> {
         return try {
             Result.success(ApiClient.adminApi.scanStorage())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to scan UploadThing storage."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to scan UploadThing storage."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -423,9 +423,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.cleanUpStorage())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to clean up UploadThing storage."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to clean up UploadThing storage."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -460,9 +460,9 @@ class AdminRepository {
             )
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to record this disbursement."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to record this disbursement."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -472,16 +472,16 @@ class AdminRepository {
     }
 
     // 400s on a payment another admin already verified ("Payment
-    // already processed") - worth surfacing verbatim, so zrpErrorMessage
+    // already processed") - worth surfacing verbatim, so duskvornErrorMessage
     // leads here the same way it does for every other write.
     suspend fun verifyPayment(paymentId: String): Result<Unit> {
         return try {
             ApiClient.adminApi.verifyPayment(VerifyPaymentRequest(paymentId))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to verify this payment."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to verify this payment."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -500,9 +500,9 @@ class AdminRepository {
             ApiClient.adminApi.approveWithdrawal(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to approve this withdrawal."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to approve this withdrawal."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -511,9 +511,9 @@ class AdminRepository {
             ApiClient.adminApi.rejectWithdrawal(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to reject this withdrawal."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to reject this withdrawal."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -527,9 +527,9 @@ class AdminRepository {
             ApiClient.adminApi.approveHelpWithdrawal(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to approve this withdrawal."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to approve this withdrawal."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -538,9 +538,9 @@ class AdminRepository {
             ApiClient.adminApi.rejectHelpWithdrawal(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to reject this withdrawal."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to reject this withdrawal."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -555,13 +555,13 @@ class AdminRepository {
             ApiClient.adminApi.reviewUpgradeRequest(id, UpgradeRequestActionRequest(action))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to process this request."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to process this request."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
-    // ─── ZRP News CMS (STAFF, server-side) ───────────────────────────
+    // ─── DuskVorn News CMS (STAFF, server-side) ───────────────────────────
     // requireStaff, not requireAdmin - a MODERATOR really can run the
     // News desk, same as reports/posts/appeals (see AdminApi's own
     // note), so nothing here is gated client-side either.
@@ -578,15 +578,15 @@ class AdminRepository {
     // The route 409s on a slug another article already owns and 400s on
     // an authorId that isn't a real user - both messages name the exact
     // problem and have to reach the editor verbatim, which is why
-    // zrpErrorMessage() leads here as it does for every other write.
+    // duskvornErrorMessage() leads here as it does for every other write.
     suspend fun createNewsArticle(request: SaveNewsArticleRequest): Result<Unit> {
         return try {
             ApiClient.adminApi.createNewsArticle(request)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to create this article."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to create this article."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -595,9 +595,9 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsArticle(id, request)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this article."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this article."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -609,9 +609,9 @@ class AdminRepository {
             ApiClient.adminApi.reviewNewsArticle(id, ReviewNewsArticleRequest(status, reviewNote))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to review this article."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this article."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -620,9 +620,9 @@ class AdminRepository {
             ApiClient.adminApi.deleteNewsArticle(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to delete this article."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete this article."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -631,9 +631,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.updateUserPlan(userId, UpdateUserPlanRequest(plan)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this user's plan."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this user's plan."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -655,22 +655,22 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.grantSubscription(userId, GrantSubscriptionRequest(plan, billingInterval)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to grant this subscription."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to grant this subscription."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
     // 409s with "No active subscription to cancel" if another admin (or
     // the user's own lapse) already claimed it - worth surfacing
-    // verbatim, hence zrpErrorMessage ahead of the fallback.
+    // verbatim, hence duskvornErrorMessage ahead of the fallback.
     suspend fun cancelSubscription(userId: String, reason: String?): Result<SubscriptionActionResponse> {
         return try {
             Result.success(ApiClient.adminApi.cancelSubscription(userId, CancelSubscriptionRequest(reason)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to cancel this subscription."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to cancel this subscription."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -680,9 +680,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.restoreSubscription(userId))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to restore this subscription."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to restore this subscription."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -716,15 +716,15 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsAutomation(UpdateNewsAutomationRequest(paused))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update the automation setting."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update the automation setting."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
     // 429s once four manual cycles have been run in an hour, and that
     // message ("Too many requests...") is exactly what the admin needs
-    // to see - hence zrpErrorMessage ahead of the fallback, as
+    // to see - hence duskvornErrorMessage ahead of the fallback, as
     // everywhere else. A 200 can still carry ran=false with a reason
     // (paused, or another cycle holds the lock), which is a real result
     // the caller reports rather than an error.
@@ -732,9 +732,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.runNewsNetworkCycle().result)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "The cycle failed to run."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "The cycle failed to run."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -745,9 +745,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.provisionNewsFeeds(ProvisionNewsFeedsRequest(scope)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to provision the editorial feeds."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to provision the editorial feeds."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -756,9 +756,9 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsFeed(feedId, UpdateNewsFeedRequest(enabled))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this feed."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this feed."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -777,9 +777,9 @@ class AdminRepository {
         } catch (e: HttpException) {
             // The route's own validation messages (wrong type, over 5MB)
             // are the useful ones here.
-            Result.failure(Exception(e.zrpErrorMessage() ?: "That upload failed."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "That upload failed."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -787,9 +787,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.seedNewsSources())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to install the starter sources."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to install the starter sources."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -798,9 +798,9 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsSource(sourceId, UpdateNewsSourceRequest(enabled = enabled))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to update this source."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this source."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -809,9 +809,9 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsSource(sourceId, UpdateNewsSourceRequest(clearBackoff = true))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to clear the backoff."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to clear the backoff."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -822,9 +822,9 @@ class AdminRepository {
         return try {
             Result.success(ApiClient.adminApi.verifyNewsSource(sourceId))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Verification failed."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Verification failed."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -833,9 +833,9 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsStory(storyId, NewsStoryActionRequest(action = "reject", reason = reason))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to reject this story."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to reject this story."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -847,9 +847,9 @@ class AdminRepository {
             ApiClient.adminApi.updateNewsStory(storyId, NewsStoryActionRequest(action = "correct", note = note))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to publish the correction."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to publish the correction."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -858,9 +858,9 @@ class AdminRepository {
             ApiClient.adminApi.removeNewsPublication(publicationId, RemoveNewsPublicationRequest(reason))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to remove this post."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to remove this post."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }
