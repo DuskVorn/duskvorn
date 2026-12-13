@@ -1,0 +1,74 @@
+name: One-time Android DuskVorn namespace migration
+
+on:
+  push:
+    branches:
+      - rebrand/duskvorn-branding
+    paths:
+      - .github/workflows/migrate-android-namespace.yml
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/rebrand/duskvorn-branding'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the rebrand branch
+        uses: actions/checkout@v4
+        with:
+          ref: rebrand/duskvorn-branding
+          fetch-depth: 0
+
+      - name: Move Kotlin packages and update declarations
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path("android-native/app/src")
+          old_parts = ("one", "zrp", "social", "mobile")
+          new_parts = ("com", "duskvorn", "social", "mobile")
+          old_token = "one.zrp.social.mobile"
+          new_token = "com.duskvorn.social.mobile"
+          moved = 0
+
+          for source in sorted(root.rglob("*.kt")):
+              parts = source.parts
+              for index in range(len(parts) - 3):
+                  if tuple(parts[index:index + 4]) == old_parts:
+                      destination_parts = parts[:index] + new_parts + parts[index + 4:]
+                      destination = Path(*destination_parts)
+                      text = source.read_text(encoding="utf-8")
+                      if old_token not in text:
+                          raise SystemExit(f"Expected package/import token missing: {source}")
+                      updated = text.replace(old_token, new_token)
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_text(updated, encoding="utf-8")
+                      source.unlink()
+                      moved += 1
+                      break
+
+          if moved != 513:
+              raise SystemExit(f"Expected to migrate 513 Kotlin files, migrated {moved}")
+
+          remaining = []
+          for source in root.rglob("*.kt"):
+              if old_token in source.read_text(encoding="utf-8"):
+                  remaining.append(str(source))
+          if remaining:
+              raise SystemExit("Old namespace remains in Kotlin files: " + ", ".join(remaining[:20]))
+
+          print(f"Successfully migrated {moved} Kotlin files to {new_token}")
+          PY
+
+      - name: Commit migration and remove one-time workflow
+        shell: bash
+        run: |
+          rm .github/workflows/migrate-android-namespace.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A android-native/app/src .github/workflows/migrate-android-namespace.yml
+          git commit -m "Migrate all native Android Kotlin packages to DuskVorn"
+          git push origin HEAD:refs/heads/rebrand/duskvorn-branding
