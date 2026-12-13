@@ -1,6 +1,6 @@
 import Foundation
 
-/// One event delivered by the ZRP realtime server.
+/// One event delivered by the DuskVorn realtime server.
 ///
 /// The name is the server's own event name (`receive-message`,
 /// `user-typing`, …) and `data` is that event's single JSON argument,
@@ -13,7 +13,7 @@ struct SocketEvent: Equatable {
 
 /// Live delivery for messages, typing, presence and read receipts.
 ///
-/// ZRP's realtime server is Socket.IO (`server.js`, path `/api/socket.io`,
+/// DuskVorn's realtime server is Socket.IO (`server.js`, path `/api/socket.io`,
 /// websocket transport only). The web app uses socket.io-client and
 /// Android uses the Socket.IO Java client. This app speaks the same two
 /// protocols directly over `URLSessionWebSocketTask` rather than adding a
@@ -52,7 +52,7 @@ final class ZrpSocket: ObservableObject {
     private var isStopped = true
 
     private static let url = URL(
-        string: "wss://zrp.one/api/socket.io/?EIO=4&transport=websocket"
+        string: "wss://www.duskvorn.com/api/socket.io/?EIO=4&transport=websocket"
     )!
 
     private init() {}
@@ -184,7 +184,7 @@ final class ZrpSocket: ObservableObject {
                     incoming = .frame(text)
                 case .data(let data):
                     // The server sends text frames; a binary one would be
-                    // a Socket.IO binary attachment, which no ZRP event
+                    // a Socket.IO binary attachment, which no DuskVorn event
                     // uses.
                     incoming = String(data: data, encoding: .utf8)
                         .map(Incoming.frame) ?? .ignored
