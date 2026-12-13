@@ -1,14 +1,14 @@
 package com.duskvorn.social.mobile.ui.settings
 
 /**
- * The same 39 official ZRP languages as src/lib/translations.ts's
+ * The same 39 official DuskVorn languages as src/lib/translations.ts's
  * SUPPORTED_LANGUAGES - same codes, same native-script labels (a
  * language's own name is never itself translated, on web or here).
  * "pt" is European/International Portuguese (the same variant web/iOS
  * ship) - Android has no separate pt-PT vs pt-BR resource split here
  * since DuskVorn only ships the one Portuguese translation. "sr"
  * (Serbian) ships in Latin script only, matching its "Srpski" label -
- * ZRP does not ship a separate Cyrillic Serbian variant.
+ * DuskVorn does not ship a separate Cyrillic Serbian variant.
  */
 data class SupportedLanguage(val code: String, val label: String)
 
