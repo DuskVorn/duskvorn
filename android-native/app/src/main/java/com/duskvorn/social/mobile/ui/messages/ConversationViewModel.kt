@@ -28,12 +28,12 @@ import com.duskvorn.social.mobile.network.SocketMessageReadPayload
 import com.duskvorn.social.mobile.network.SocketReactionUpdatedPayload
 import com.duskvorn.social.mobile.network.SocketTypingPayload
 import com.duskvorn.social.mobile.network.SocketUserStatusPayload
-import com.duskvorn.social.mobile.network.ZrpSocket
+import com.duskvorn.social.mobile.network.DuskVornSocket
 import org.json.JSONArray
 import org.json.JSONObject
 
 // The website receives new messages over a live socket push (see
-// ZrpSocket's own KDoc for why this app now opens the same real
+// DuskVornSocket's own KDoc for why this app now opens the same real
 // connection). It also keeps its own 5-second poll of the same REST
 // endpoint running the whole time regardless (ChatInterface.tsx's own
 // `setInterval(fetchMessages, 5000)`, alongside its socket listeners) -
@@ -153,7 +153,7 @@ class ConversationViewModel(
 
     private fun connectSocket() {
         val tokenStore = ApiClient.getTokenStore()
-        val liveSocket = ZrpSocket.connect(tokenStore)
+        val liveSocket = DuskVornSocket.connect(tokenStore)
         socket = liveSocket
 
         // Mirrors GroupConversationViewModel's own EVENT_CONNECT re-join:
