@@ -41,11 +41,11 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.SupportRepository
 import com.duskvorn.social.mobile.network.SUPPORT_CATEGORIES
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Support - ported from src/app/support/page.tsx: the create-
+ * DuskVorn Support - ported from src/app/support/page.tsx: the create-
  * ticket form. See NewTicketViewModel's own KDoc for why there's no
  * separate client-side validation message.
  */
@@ -176,7 +176,7 @@ fun NewTicketScreen(onBack: () -> Unit, onSubmitted: () -> Unit, onOpenMyTickets
                     textAlign = TextAlign.Center,
                 )
                 TextButton(onClick = onOpenMyTickets) {
-                    Text(stringResource(R.string.support_footer_note_link), color = ZrpRed, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.support_footer_note_link), color = DuskVornRed, style = MaterialTheme.typography.bodySmall)
                 }
                 Text(
                     text = stringResource(R.string.support_footer_note_p2),
