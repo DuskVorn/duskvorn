@@ -6,7 +6,7 @@
 	  Sign in with Apple.
 
 	  App Store rule 4.8 requires it wherever an app offers another
-	  third-party sign-in, and ZRP offers Google. It was held back while
+	  third-party sign-in, and DuskVorn offers Google. It was held back while
 	  the backend had no way to take a native credential: the server
 	  registered Apple only as a NextAuth *web* provider using a Services
 	  ID, and no route accepted an ASAuthorizationAppleIDCredential.
@@ -46,7 +46,7 @@
 
 	  Same real-world gap as Sign In with Apple above: "aps-environment"
 	  and the "Push Notifications"/"Background Modes: Voice over IP"
-	  capabilities must be enabled for the one.zrp.social App ID in the
+	  capabilities must be enabled for the com.duskvorn.social App ID in the
 	  Apple Developer portal, and real APNS_KEY_ID/APNS_TEAM_ID/
 	  APNS_BUNDLE_ID/APNS_PRIVATE_KEY values (a real .p8 key) configured
 	  server-side, before this is live end to end - neither exists yet
@@ -62,15 +62,15 @@
 
 	  com.apple.developer.associated-domains (universal links) needs
 	  public/.well-known/apple-app-site-association to name
-	  "TEAMID.one.zrp.social". The Team ID does not exist yet - there is
+	  "TEAMID.com.duskvorn.social". The Team ID does not exist yet - there is
 	  no Apple Developer account for this app - and an invented one
 	  produces a file Apple silently refuses to honour, which is worse
 	  than no file at all. The app's own half is done: DeepLink.swift maps
-	  every ZRP web path this app has a screen for, and the tab shell
+	  every DuskVorn web path this app has a screen for, and the tab shell
 	  opens them. When the Team ID exists, add:
 
 	      <key>com.apple.developer.associated-domains</key>
-	      <array><string>applinks:zrp.one</string></array>
+	      <array><string>applinks:www.duskvorn.com</string></array>
 
 	  Android's equivalent (public/.well-known/assetlinks.json) is real
 	  because its signing certificate exists.
