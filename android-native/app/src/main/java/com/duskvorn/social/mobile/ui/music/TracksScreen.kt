@@ -70,7 +70,7 @@ import com.duskvorn.social.mobile.network.MusicAlbumSummary
 import com.duskvorn.social.mobile.network.MusicTrack
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 // A suggestion list, not a closed vocabulary - matches src/lib/music/
 // genres.ts exactly (also deliberately untranslated there: genre is a
@@ -146,7 +146,7 @@ fun TracksTabContent() {
             item {
                 Text(
                     text = stringResource(messageRes),
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(bottom = Spacing.sm),
@@ -578,7 +578,7 @@ private fun EditTrackModal(
             TextButton(onClick = onSave, enabled = !state.isSavingEdit) {
                 Text(
                     stringResource(if (state.isSavingEdit) R.string.music_studio_saving else R.string.music_studio_save),
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
             }
         },
