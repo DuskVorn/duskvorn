@@ -53,7 +53,7 @@ data class CreatorUiState(
 )
 
 /**
- * ZRP Creator Studio - ported from dashboard/page.tsx (earnings
+ * DuskVorn Creator Studio - ported from dashboard/page.tsx (earnings
  * overview + monetisation settings + withdraw) and
  * ContentPerformanceTab.tsx/AudienceGrowthTab.tsx (the "content"/
  * "audience" tabs, backed by GET /api/creator/studio).
