@@ -83,7 +83,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * A handful of zrp.one paths deliberately have no native screen -
+     * A handful of DuskVorn paths deliberately have no native screen -
      * password reset (`/reset-password/{token}`) and email verification
      * (`/verify-email`) are completed by the exact same web pages every
      * other client uses (`src/app/reset-password/[token]`,
@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity() {
      * keep in sync natively.
      *
      * Because the release App Link intent-filter (see
-     * AndroidManifest.xml's own comment) verifies the WHOLE zrp.one host
+     * AndroidManifest.xml's own comment) verifies the www.duskvorn.com host
      * with no path restriction, tapping either link now opens this app
      * directly instead of a browser. ZrpNavHost's `deepLinks` entries
      * have no route registered for these two paths, so without this
@@ -120,7 +120,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 /**
- * The pure "does this host/path pair belong to a web-only zrp.one flow"
+ * The pure "does this host/path pair belong to a web-only DuskVorn flow"
  * decision, factored out of [MainActivity.redirectToBrowserIfWebOnlyDeepLink]
  * so it's testable with a plain JVM unit test - `android.net.Uri` itself
  * is a framework stub outside instrumentation/Robolectric (neither of
@@ -129,7 +129,7 @@ class MainActivity : AppCompatActivity() {
  * extracted host/path strings.
  */
 internal fun isWebOnlyDeepLinkPath(host: String?, path: String?): Boolean {
-    if (host != "zrp.one" || path == null) return false
+    if (host !in setOf("www.duskvorn.com", "duskvorn.com", "zrp.one", "www.zrp.one") || path == null) return false
     return path == "/verify-email" ||
         (path.startsWith("/reset-password/") && path.length > "/reset-password/".length)
 }
