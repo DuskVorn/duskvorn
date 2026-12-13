@@ -2206,7 +2206,7 @@ a translator or QA pass flags it.
   (`.github/workflows/ios-native-build.yml`) alongside a real
   `xcodebuild` of Debug and Release.
 
-**Honesty note (per this repo's own zrp-design-system skill):** everything
+**Honesty note (per this repo's own DuskVorn design-system skill):** everything
 above was verified by running the repository's own scripts against the
 real generated output in this sandbox: not by launching the app, not
 in a simulator, and not on a physical device. `xcodebuild` itself did

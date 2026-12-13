@@ -303,7 +303,7 @@ automatic**. `graduate()` sweeps real SOL/tokens to the migration
 authority, but DuskVorn does not yet auto-seed a Raydium pool from them;
 creating that pool today requires the existing manual pool-creation
 routes below. See
-[`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md#known-limitation-post-graduation-raydium-liquidity-is-not-yet-automatic).
+[`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md#known-limitation-post-graduation-raydium-liquidity-is-not-yet-automatic).
 
 ### Token creation
 
@@ -374,7 +374,7 @@ and the application fails closed in production (refuses to start)
 rather than silently falling back to the devnet program ID or devnet
 RPC if `ZRP_LAUNCH_PROGRAM_ID`/`NEXT_PUBLIC_SOLANA_RPC_URL` are left
 unset. Full procedure, required secrets and the exact mainnet checklist:
-[`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md).
+[`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md).
 
 ---
 
@@ -457,7 +457,7 @@ resume, enable feeds and sources one at a time, inspect the source
 material behind every summary, publish corrections, and take posts down.
 
 Full documentation, including pilot activation steps, is in
-[`docs/zrp-news-network.md`](docs/zrp-news-network.md).
+[`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md).
 
 ---
 
@@ -855,7 +855,7 @@ include:
   `src/lib/solana-client.ts`'s RPC resolution fail closed (throw rather than
   silently defaulting to the devnet program ID / devnet RPC) when
   `NODE_ENV=production` and the corresponding var is unset. See
-  `docs/zrp-launchpad-deployment.md` for the full devnet→mainnet cutover
+  `docs/duskvorn-launchpad-deployment.md` for the full devnet→mainnet cutover
   procedure.
 - **Live Audio (SFU)**: `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` (paired
   credential for `livekit-server-sdk`; mints room access tokens and
@@ -1182,7 +1182,7 @@ Full terms: [LICENSE](LICENSE).
 - [CONTRIBUTING.md](CONTRIBUTING.md): development workflow
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): participation standards
 - [CHANGELOG.md](CHANGELOG.md): notable changes over time
-- [`docs/zrp-news-network.md`](docs/zrp-news-network.md): DuskVorn News
+- [`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md): DuskVorn News
   Network architecture and operations
 - [`docs/database-migration-deployment.md`](docs/database-migration-deployment.md):
   database migration/deployment procedure
@@ -1196,7 +1196,7 @@ Full terms: [LICENSE](LICENSE).
   ranking backend
 - [`docs/advanced-search-architecture.md`](docs/advanced-search-architecture.md):
   Advanced Search categories and per-platform status
-- [`docs/zrp-launchpad-deployment.md`](docs/zrp-launchpad-deployment.md):
+- [`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md):
   DuskVorn Launch Program build/test/devnet/mainnet deployment procedure
 - [`ios-native/README.md`](ios-native/README.md): native iOS module
 - [`ios-native/PARITY.md`](ios-native/PARITY.md): cross-platform parity

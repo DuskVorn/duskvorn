@@ -10,7 +10,7 @@
  * from the committed devnet keypair at programs/zrp-launchpad/keys/ -
  * never invented) and must be overridden via NEXT_PUBLIC_ZRP_LAUNCH_PROGRAM_ID
  * for any other cluster, in particular mainnet - see
- * docs/zrp-launchpad-deployment.md. There is no mainnet default on
+ * docs/duskvorn-launchpad-deployment.md. There is no mainnet default on
  * purpose: shipping a real mainnet feature pointed at an unset/placeholder
  * program ID must fail loudly, not silently default to devnet's address.
  */
