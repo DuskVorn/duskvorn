@@ -1162,10 +1162,10 @@ commit this tag actually points to.
 
 **DuskVorn is not open source.**
 
-The source in this repository is proprietary and © 2026 ZRP, all rights
+The source in this repository is proprietary and © 2026 DuskVorn, all rights
 reserved. Public visibility does not grant any licence to copy, modify,
 redistribute, sublicense, sell, deploy, rebrand or build derivative works
-from it. The ZRP name, logo, product names, brand assets and visual
+from it. The DuskVorn name, logo, product names, brand assets and visual
 identity are protected.
 
 Third-party dependencies remain subject to their own licences, which this
