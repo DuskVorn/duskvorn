@@ -45,7 +45,7 @@ export async function buildProfileMetadata(
   if (user.isPrivate) {
     return {
       title: `${displayName} (@${user.username})`,
-      description: "This account is private on ZRP Social.",
+      description: "This account is private on DuskVorn.",
       alternates: { canonical: canonicalPath },
       robots: { index: false, follow: false },
     };
@@ -53,7 +53,7 @@ export async function buildProfileMetadata(
 
   const description = user.bio
     ? user.bio.slice(0, 200)
-    : `View @${user.username}'s profile on ZRP Social.`;
+    : `View @${user.username}'s profile on DuskVorn.`;
 
   const url = `${SITE_URL}${canonicalPath}`;
 
