@@ -4,7 +4,7 @@ import SwiftUI
 ///
 /// A chooser, not a form. `LoginView` and `RegisterView` are unchanged
 /// and still do all the real work of signing in and signing up - this
-/// puts ZRP in front of them and offers the three ways in rather than
+/// puts DuskVorn in front of them and offers the three ways in rather than
 /// opening on a password field, which is what the design reference asks
 /// for and what every social app a new person has used already does.
 ///
@@ -92,9 +92,9 @@ struct WelcomeView: View {
 
     private var hero: some View {
         VStack(spacing: ZrpSpacing.lg) {
-            // The official ZRP mark, used exactly as the project ships
+            // The official DuskVorn mark, used exactly as the project ships
             // it - not recoloured, cropped or redrawn.
-            Image("ZrpLogo")
+            Image("DuskVornLogo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 120, height: 120)

@@ -14,7 +14,7 @@ import OSLog
 ///    `DEBUG`, so a shipping build cannot leak URLs or timings.
 enum ZrpLog {
 
-    private static let subsystem = Bundle.main.bundleIdentifier ?? "one.zrp.social"
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "com.duskvorn.social"
 
     private static let network = Logger(subsystem: subsystem, category: "network")
     private static let app = Logger(subsystem: subsystem, category: "app")

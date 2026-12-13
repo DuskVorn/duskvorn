@@ -362,7 +362,7 @@ struct ZrpMenuView: View {
             .buttonStyle(.plain)
 
             HStack(spacing: ZrpSpacing.sm) {
-                Image("ZrpLogo")
+                Image("DuskVornLogo")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 20, height: 20)

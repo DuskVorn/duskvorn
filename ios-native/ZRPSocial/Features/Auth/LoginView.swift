@@ -53,8 +53,8 @@ struct LoginView: View {
 
     private var header: some View {
         VStack(spacing: ZrpSpacing.md) {
-            // The official ZRP mark, used exactly as the project ships it.
-            Image("ZrpLogo")
+            // The official DuskVorn mark, used exactly as the project ships it.
+            Image("DuskVornLogo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 96, height: 96)

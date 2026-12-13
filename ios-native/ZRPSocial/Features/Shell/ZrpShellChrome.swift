@@ -76,7 +76,7 @@ private struct ZrpRootChrome: ViewModifier {
                 ToolbarItem(placement: .principal) {
                     // The official DuskVorn mark, drawn from the asset exactly
                     // as the project ships it.
-                    Image("ZrpLogo")
+                    Image("DuskVornLogo")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 28, height: 28)
