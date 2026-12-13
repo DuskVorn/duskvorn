@@ -159,6 +159,37 @@ fun DuskVornComposerField(
     )
 }
 
+/** Temporary source-compatibility bridges for screens not yet migrated. */
+@Deprecated("Use DuskVornComposerField")
+@Composable
+fun ZrpComposerField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    minLines: Int = 1,
+    maxLines: Int = 5,
+    shape: Shape = RoundedCornerShape(Radius.lg),
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    contentAlignment: Alignment = Alignment.CenterStart,
+) = DuskVornComposerField(value, onValueChange, placeholder, modifier, enabled, minLines, maxLines, shape, textStyle, contentAlignment)
+
+@Deprecated("Use DuskVornComposerField")
+@Composable
+fun ZrpComposerField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    minLines: Int = 1,
+    maxLines: Int = 5,
+    shape: Shape = RoundedCornerShape(Radius.lg),
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    contentAlignment: Alignment = Alignment.CenterStart,
+) = DuskVornComposerField(value, onValueChange, placeholder, modifier, enabled, minLines, maxLines, shape, textStyle, contentAlignment)
+
 @Composable
 private fun ComposerFieldDecoration(
     isEmpty: Boolean,
