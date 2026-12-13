@@ -30,7 +30,7 @@ data class LiveVideoListUiState(
 )
 
 /**
- * ZRP Live Video discovery + "Go Live" - ported from
+ * DuskVorn Live Video discovery + "Go Live" - ported from
  * src/app/live-video/page.tsx, the same shape as LiveAudioListViewModel.
  * GET /live-video/rooms is ranked server-side (log-dampened viewer count
  * + freshness - see discovery-ranking.ts) and lists LIVE rooms only;
