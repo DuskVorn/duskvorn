@@ -59,7 +59,7 @@ import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.LiveApiException
 import com.duskvorn.social.mobile.network.LiveGift
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
@@ -142,7 +142,7 @@ fun LiveGiftPanel(
                         )
                         TextButton(onClick = onRetryCatalog) { Text(stringResource(R.string.action_retry)) }
                     }
-                    state.catalog.isEmpty() -> ZrpEmptyState(
+                    state.catalog.isEmpty() -> DuskVornEmptyState(
                         icon = Icons.Filled.CardGiftcard,
                         title = stringResource(R.string.live_gift_catalog_empty_title),
                         body = stringResource(R.string.live_gift_catalog_empty_body),
