@@ -6,8 +6,8 @@ import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.OnboardingProfileRequest
 import com.duskvorn.social.mobile.network.SuggestedUser
 import com.duskvorn.social.mobile.network.buildFileMultipart
-import com.duskvorn.social.mobile.network.zrpErrorCode
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorCode
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -74,10 +74,10 @@ class OnboardingRepository {
             block()
             OnboardingSaveResult.Success
         } catch (e: HttpException) {
-            if (e.zrpErrorCode() == "ACCOUNT_NOT_FOUND") {
+            if (e.duskvornErrorCode() == "ACCOUNT_NOT_FOUND") {
                 OnboardingSaveResult.AccountMissing
             } else {
-                OnboardingSaveResult.Failure(e.zrpErrorMessage())
+                OnboardingSaveResult.Failure(e.duskvornErrorMessage())
             }
         } catch (e: Exception) {
             OnboardingSaveResult.Failure(serverMessage = null)
