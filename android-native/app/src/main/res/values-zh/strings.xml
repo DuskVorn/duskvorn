@@ -105,7 +105,7 @@
     <string name="api_keys_col_actions">操作</string>
     <string name="api_keys_never">永不</string>
     <string name="api_keys_how_to_use">如何使用你的 API 密钥</string>
-    <string name="api_keys_how_to_use_desc">使用你的 API 密钥来验证对 ZRP API 的请求。请将其作为 Bearer 令牌放入 Authorization 请求头中。</string>
+    <string name="api_keys_how_to_use_desc">使用你的 API 密钥来验证对 DuskVorn API 的请求。请将其作为 Bearer 令牌放入 Authorization 请求头中。</string>
     <string name="api_keys_example_curl">curl 使用示例</string>
     <string name="api_keys_copied">已复制！</string>
     <string name="api_keys_copy">复制</string>
@@ -199,7 +199,7 @@
     <string name="nav_opportunity">机会</string>
     <string name="nav_aid">援助</string>
     <string name="nav_ambassadors">全球大使</string>
-    <string name="nav_ai">ZRP AI</string>
+    <string name="nav_ai">DuskVorn AI</string>
     <string name="nav_creator_studio">创作者工作室</string>
     <string name="nav_admin">管理员</string>
     <string name="nav_shorts">短视频</string>
@@ -465,7 +465,7 @@
     <string name="feed_for_you">为你推荐</string>
     <string name="feed_following">正在关注</string>
     <string name="search_placeholder">搜索 用户, 帖子, 话题标签...</string>
-    <string name="search_discover_section_title">探索 ZRP</string>
+    <string name="search_discover_section_title">探索 DuskVorn</string>
     <string name="search_discover_section_subtitle">音乐、市场、招聘、游戏、新闻、AI 等更多内容</string>
     <string name="search_users_tab">用户 (%1$d)</string>
     <string name="search_posts_tab">帖子 (%1$d)</string>
@@ -509,7 +509,7 @@
     <string name="search_date_from">从</string>
     <string name="search_date_to">到</string>
     <string name="search_no_results">未找到结果。</string>
-    <string name="home_trending_on_zrp">ZRP 热门话题</string>
+    <string name="home_trending_on_duskvorn">DuskVorn 热门话题</string>
     <string name="home_see_all">查看全部</string>
     <string name="right_panel_who_to_follow">推荐关注</string>
     <string name="right_panel_trending">热门</string>
@@ -608,7 +608,7 @@
     <string name="moderation_muted_explanation">你静音的用户将无法与你互动，他们的帖子也不会出现在你的动态中。</string>
     <string name="moderation_muted_count">已静音 %1$d 个</string>
     <string name="moderation_muted_on">于 %1$s 静音</string>
-    <string name="music_title">ZRP Music</string>
+    <string name="music_title">DuskVorn Music</string>
     <string name="music_verified_artist">已认证艺人</string>
     <string name="music_like">喜欢</string>
     <string name="music_pause">暂停</string>
@@ -685,7 +685,7 @@
     <string name="profile_view_photo">查看%1$s的照片</string>
     <string name="profile_upload_avatar_failed">头像上传失败</string>
     <string name="profile_upload_banner_failed">横幅上传失败</string>
-    <string name="auth_welcome_title">ZRP 社交</string>
+    <string name="auth_welcome_title">DuskVorn 社交</string>
     <string name="auth_about_subtitle">瑞士欧洲社交媒体平台</string>
     <string name="auth_right_panel_footer_text">35% 的利润用于慈善事业 🧡</string>
     <string name="auth_join_community">加入社区</string>
@@ -726,7 +726,7 @@
     <string name="onboarding_step_profile">个人资料</string>
     <string name="onboarding_step_follow">关注</string>
     <string name="onboarding_step_done">完成</string>
-    <string name="onboarding_welcome_title">欢迎来到 ZRP！👋</string>
+    <string name="onboarding_welcome_title">欢迎来到 DuskVorn！👋</string>
     <string name="onboarding_setup_subtitle">设置你的个人资料即可开始。</string>
     <string name="onboarding_profile_picture">头像</string>
     <string name="onboarding_upload">上传</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">暂无推荐。</string>
     <string name="onboarding_users_selected">已选择 %1$d 位用户</string>
     <string name="onboarding_done_title">一切准备就绪！</string>
-    <string name="onboarding_done_subtitle">你的个人资料已准备就绪。让我们开始探索 ZRP Social。</string>
+    <string name="onboarding_done_subtitle">你的个人资料已准备就绪。让我们开始探索 DuskVorn Social。</string>
     <string name="onboarding_skip">暂时跳过</string>
     <string name="onboarding_continue">继续</string>
     <string name="onboarding_finish">完成</string>
@@ -846,10 +846,10 @@
     <!-- Music Studio: Artist Profile -->
     <string name="music_shell_studio_label">音乐工作室</string>
     <string name="music_shell_studio_eyebrow">创作者工具</string>
-    <string name="music_shell_studio_description">直接在 ZRP 上发布你的音乐。</string>
+    <string name="music_shell_studio_description">直接在 DuskVorn 上发布你的音乐。</string>
     <string name="music_shell_gate_title">音乐工作室 - 需要艺人或创作者身份</string>
-    <string name="music_shell_gate_body">收听 ZRP Music 对所有人开放。发布音乐需要获批的创作者身份或已认证的音乐艺人资料。</string>
-    <string name="music_shell_pending_verification">你的艺人资料已提交，正在等待 ZRP 工作人员审核。</string>
+    <string name="music_shell_gate_body">收听 DuskVorn Music 对所有人开放。发布音乐需要获批的创作者身份或已认证的音乐艺人资料。</string>
+    <string name="music_shell_pending_verification">你的艺人资料已提交，正在等待 DuskVorn 工作人员审核。</string>
     <string name="music_shell_apply_intro_prefix">创建艺人资料以申请音乐艺人认证，或</string>
     <string name="music_shell_apply_intro_link">申请创作者身份</string>
     <string name="music_shell_apply_intro_suffix">（在设置中操作）。</string>
@@ -873,7 +873,7 @@
     <string name="music_shell_cover_artwork_label">封面图片</string>
     <string name="music_shell_publish_track">发布歌曲</string>
     <string name="music_shell_publishing">正在发布...</string>
-    <string name="music_shell_upload_hint">音频和封面将直接上传到你现有的 ZRP 存储空间。</string>
+    <string name="music_shell_upload_hint">音频和封面将直接上传到你现有的 DuskVorn 存储空间。</string>
     <string name="music_shell_publish_failed_default">发布失败，请重试。</string>
     <string name="music_shell_empty_file_error">无法读取“%1$s” - 该文件可能仍在从 iCloud 或你的云存储服务下载中。请等待下载完成后再试。</string>
     <string name="music_studio_delete_track_title">删除歌曲</string>
@@ -917,8 +917,8 @@
     <string name="music_studio_track_deleted_msg">歌曲已删除。</string>
     <string name="music_studio_track_updated_msg">歌曲已更新。</string>
     <string name="music_studio_tab_albums">专辑</string>
-    <!-- ZRP Market Plus: browse/detail/favorites (native phase 1) -->
-    <string name="marketplace_discover_entry">发现 ZRP Market Plus</string>
+    <!-- DuskVorn Market Plus: browse/detail/favorites (native phase 1) -->
+    <string name="marketplace_discover_entry">发现 DuskVorn Market Plus</string>
     <string name="marketplace_category_luxury_cars">豪华与稀有跑车</string>
     <string name="marketplace_category_yachts_boats">游艇与船只</string>
     <string name="marketplace_category_private_aircraft">私人飞机与直升机</string>
@@ -926,8 +926,8 @@
     <string name="marketplace_category_luxury_real_estate">豪华房地产</string>
     <string name="marketplace_category_watches_jewelry">腕表与珠宝</string>
     <string name="marketplace_category_other_luxury">其他奢侈资产</string>
-    <string name="marketplace_hero_title">ZRP Market Plus</string>
-    <string name="marketplace_hero_subtitle">面向 ZRP 认证会员的奢华市场，稀有跑车、游艇、私人飞机、房地产等。</string>
+    <string name="marketplace_hero_title">DuskVorn Market Plus</string>
+    <string name="marketplace_hero_subtitle">面向 DuskVorn 认证会员的奢华市场，稀有跑车、游艇、私人飞机、房地产等。</string>
     <string name="marketplace_search_placeholder">搜索房源/商品...</string>
     <string name="marketplace_search">搜索</string>
     <string name="marketplace_browse_categories">浏览分类</string>
@@ -957,8 +957,8 @@
     <string name="marketplace_verified_seller">认证卖家</string>
     <string name="marketplace_view_trust_passport">查看 Trust Passport</string>
     <string name="marketplace_contact_seller">联系卖家</string>
-    <string name="marketplace_safety_tip">为了您的安全,请始终在 ZRP 内沟通,并在亲自核实商品之前切勿付款。</string>
-    <!-- ZRP Market Plus: create/edit listing + My Listings (native phase 2) -->
+    <string name="marketplace_safety_tip">为了您的安全,请始终在 DuskVorn 内沟通,并在亲自核实商品之前切勿付款。</string>
+    <!-- DuskVorn Market Plus: create/edit listing + My Listings (native phase 2) -->
     <string name="marketplace_my_listings">我的商品</string>
     <string name="marketplace_err_category_required">请选择一个分类。</string>
     <string name="marketplace_err_photo_required">至少需要一张照片。</string>
@@ -973,7 +973,7 @@
     <string name="marketplace_video_optional">视频(可选)</string>
     <string name="marketplace_add_video">添加视频</string>
     <string name="marketplace_moderation_note">每个商品在上线前都会由我们的团队审核,通常在 24 小时内完成。</string>
-    <string name="marketplace_create_listing_note">向 ZRP 经过认证的买卖社区发布您的商品。</string>
+    <string name="marketplace_create_listing_note">向 DuskVorn 经过认证的买卖社区发布您的商品。</string>
     <string name="marketplace_submit_listing">提交审核</string>
     <string name="marketplace_submitting">提交中...</string>
     <string name="marketplace_err_update_failed">更新商品失败,请重试。</string>
@@ -997,8 +997,8 @@
     <string name="marketplace_status_sold">已售出</string>
     <string name="marketplace_status_expired">已过期</string>
     <string name="marketplace_status_removed">已下架</string>
-    <!-- ZRP OPPORTUNITY (native parity) -->
-    <string name="opportunity_discover_entry">发现 ZRP OPPORTUNITY</string>
+    <!-- DuskVorn OPPORTUNITY (native parity) -->
+    <string name="opportunity_discover_entry">发现 DuskVorn OPPORTUNITY</string>
     <string name="opportunity_add_skill">添加</string>
     <string name="opportunity_all_types">所有类型</string>
     <string name="opportunity_app_status_accepted">已录用</string>
@@ -1020,7 +1020,7 @@
     <string name="opportunity_compensation_placeholder">例如：5-7万美元/年，无薪 - 学分制</string>
     <string name="opportunity_cover_note_label">求职信（可选）</string>
     <string name="opportunity_cover_note_placeholder">告诉我们你为什么适合这个职位...</string>
-    <string name="opportunity_create_subtitle">为 ZRP 社区发布工作、实习、奖学金、指导或合作机会。</string>
+    <string name="opportunity_create_subtitle">为 DuskVorn 社区发布工作、实习、奖学金、指导或合作机会。</string>
     <string name="opportunity_create_title">发布机会</string>
     <string name="opportunity_deadline_label">截止日期（可选）</string>
     <string name="opportunity_description_label">描述</string>
@@ -1030,11 +1030,11 @@
     <string name="opportunity_err_load_failed">加载该列表失败。</string>
     <string name="opportunity_err_resume_upload_failed">简历上传失败。</string>
     <string name="opportunity_err_title_required">标题为必填项。</string>
-    <string name="opportunity_external_url_hint">如设置，申请人将被引导至此链接，而非在 ZRP 上申请。</string>
+    <string name="opportunity_external_url_hint">如设置，申请人将被引导至此链接，而非在 DuskVorn 上申请。</string>
     <string name="opportunity_external_url_label">外部申请链接（可选）</string>
     <string name="opportunity_external_url_placeholder">https://...</string>
-    <string name="opportunity_hero_subtitle">工作、远程工作、实习、奖学金、指导、自由职业项目和合作机会 - 由 ZRP 社区提供支持。</string>
-    <string name="opportunity_hero_title">ZRP OPPORTUNITY</string>
+    <string name="opportunity_hero_subtitle">工作、远程工作、实习、奖学金、指导、自由职业项目和合作机会 - 由 DuskVorn 社区提供支持。</string>
+    <string name="opportunity_hero_title">DuskVorn OPPORTUNITY</string>
     <string name="opportunity_is_paid">这是有偿的</string>
     <string name="opportunity_location_label">地点（可选）</string>
     <string name="opportunity_login_to_apply">登录以申请</string>
@@ -1090,8 +1090,8 @@
     <string name="opportunity_uploading">正在上传...</string>
     <string name="opportunity_view_applicants">申请人（%1$d）</string>
     <string name="opportunity_view_resume">查看简历</string>
-    <!-- ZRP Aid (native parity) -->
-    <string name="aid_discover_entry">发现 ZRP HELP</string>
+    <!-- DuskVorn Aid (native parity) -->
+    <string name="aid_discover_entry">发现 DuskVorn HELP</string>
     <string name="aid_add_images">添加图片</string>
     <string name="aid_all_categories">所有类别</string>
     <string name="aid_amount_label">金额（USDC）</string>
@@ -1109,7 +1109,7 @@
     <string name="aid_confirm_withdrawal">确认</string>
     <string name="aid_contributions_count">%1$d 笔捐助</string>
     <string name="aid_create_campaign">创建活动</string>
-    <string name="aid_create_subtitle">为 ZRP 社区发布一个透明的人道主义活动。</string>
+    <string name="aid_create_subtitle">为 DuskVorn 社区发布一个透明的人道主义活动。</string>
     <string name="aid_create_title">创建活动</string>
     <string name="aid_description_label">描述</string>
     <string name="aid_err_create_failed">创建活动失败，请重试。</string>
@@ -1127,7 +1127,7 @@
     <string name="aid_err_withdraw_failed">提现请求失败。</string>
     <string name="aid_goal_amount_label">目标金额（USDC）</string>
     <string name="aid_hero_subtitle">为受战争、灾难、贫困或紧急情况影响的人们和社区提供的经过验证的人道主义空间。</string>
-    <string name="aid_hero_title">ZRP HELP</string>
+    <string name="aid_hero_title">DuskVorn HELP</string>
     <string name="aid_images_label">图片</string>
     <string name="aid_location_label">地点（可选）</string>
     <string name="aid_moderation_note">每个活动在上线前都会由我们的团队审核，通常在24小时内完成。</string>
@@ -1149,7 +1149,7 @@
     <string name="aid_offer_status_pending">待处理</string>
     <string name="aid_offers_count">%1$d 项援助</string>
     <string name="aid_offers_review_title">援助申请</string>
-    <string name="aid_org_only_note">只有经过验证的组织才能发布 ZRP HELP 活动。请联系支持团队进行认证。</string>
+    <string name="aid_org_only_note">只有经过验证的组织才能发布 DuskVorn HELP 活动。请联系支持团队进行认证。</string>
     <string name="aid_proof_label">证明文件</string>
     <string name="aid_publish">发布活动</string>
     <string name="aid_publishing">正在发布...</string>
@@ -1168,12 +1168,12 @@
     <string name="aid_status_removed">已移除</string>
     <string name="aid_title_label">标题</string>
     <string name="aid_withdrawal_requested">提现请求已提交，将在24-48小时内处理。</string>
-    <!-- ZRP PLAY (native parity) -->
-    <string name="play_discover_entry">发现 ZRP PLAY</string>
+    <!-- DuskVorn PLAY (native parity) -->
+    <string name="play_discover_entry">发现 DuskVorn PLAY</string>
     <string name="play_accept">接受</string>
     <string name="play_accepted">已接受</string>
     <string name="play_achievements">成就</string>
-    <string name="play_achievements_subtitle">在畅玩 ZRP PLAY 的过程中解锁徽章。</string>
+    <string name="play_achievements_subtitle">在畅玩 DuskVorn PLAY 的过程中解锁徽章。</string>
     <string name="play_achievements_title">成就</string>
     <string name="play_active_duels">进行中的对决</string>
     <string name="play_add_option">添加选项</string>
@@ -1190,7 +1190,7 @@
     <string name="play_challenges_completed">已完成挑战</string>
     <string name="play_completed">已完成</string>
     <string name="play_create_challenge">创建挑战</string>
-    <string name="play_create_subtitle">为 ZRP PLAY 社区创建一个知识问答、记忆或逻辑挑战。</string>
+    <string name="play_create_subtitle">为 DuskVorn PLAY 社区创建一个知识问答、记忆或逻辑挑战。</string>
     <string name="play_create_title">创建挑战</string>
     <string name="play_decline">拒绝</string>
     <string name="play_declined">已拒绝</string>
@@ -1206,7 +1206,7 @@
     <string name="play_duel_result_win">你赢了！</string>
     <string name="play_duel_sent">对决挑战已发送！</string>
     <string name="play_duels_played">已玩对决</string>
-    <string name="play_duels_subtitle">邀请好友进行 ZRP PLAY 一对一对决。</string>
+    <string name="play_duels_subtitle">邀请好友进行 DuskVorn PLAY 一对一对决。</string>
     <string name="play_duels_title">对决</string>
     <string name="play_duels_won">已赢对决</string>
     <string name="play_err_create_failed">创建挑战失败，请重试。</string>
@@ -1219,8 +1219,8 @@
     <string name="play_finish">完成</string>
     <string name="play_generate">生成</string>
     <string name="play_generating">正在生成...</string>
-    <string name="play_hero_subtitle">快速小游戏、对决和每日挑战 - 由 ZRP 社区驱动。</string>
-    <string name="play_hero_title">ZRP PLAY</string>
+    <string name="play_hero_subtitle">快速小游戏、对决和每日挑战 - 由 DuskVorn 社区驱动。</string>
+    <string name="play_hero_title">DuskVorn PLAY</string>
     <string name="play_incoming_duels">收到的挑战</string>
     <string name="play_leaderboard">排行榜</string>
     <string name="play_leaderboard_title">排行榜</string>
@@ -1293,7 +1293,7 @@
     <string name="play_sharing">正在分享...</string>
     <string name="play_share_success">已分享到你的动态！</string>
     <string name="play_err_share_failed">分享结果失败，请重试。</string>
-    <!-- ZRP News (native parity) -->
+    <!-- DuskVorn News (native parity) -->
     <string name="news_filter_all">全部</string>
     <string name="news_subtitle">来自瑞士、欧洲和世界各地的独立新闻和报道。</string>
     <string name="news_retry">重试</string>
@@ -1305,9 +1305,9 @@
     <string name="news_load_more">加载更多</string>
     <string name="news_loading_more">加载中...</string>
     <string name="news_err_failed_load">新闻加载失败</string>
-    <string name="news_err_unable_to_load">目前无法加载 ZRP 新闻。</string>
-    <string name="news_back_to_list">返回 ZRP 新闻</string>
-    <string name="news_more_news">更多 ZRP 新闻</string>
+    <string name="news_err_unable_to_load">目前无法加载 DuskVorn 新闻。</string>
+    <string name="news_back_to_list">返回 DuskVorn 新闻</string>
+    <string name="news_more_news">更多 DuskVorn 新闻</string>
     <string name="news_source">来源</string>
     <string name="news_category_world">世界</string>
     <string name="news_category_europe">欧洲</string>
@@ -1321,9 +1321,9 @@
     <string name="news_category_culture">文化</string>
     <string name="news_category_community">社区</string>
     <string name="news_category_gaming">游戏</string>
-    <string name="news_title">ZRP 新闻</string>
-    <string name="news_discover_entry">发现 ZRP News</string>
-    <!-- ZRP Shorts (native parity) -->
+    <string name="news_title">DuskVorn 新闻</string>
+    <string name="news_discover_entry">发现 DuskVorn News</string>
+    <!-- DuskVorn Shorts (native parity) -->
     <string name="shorts_back">返回</string>
     <string name="shorts_post_a_short">发布短视频</string>
     <string name="shorts_mute">静音</string>
@@ -1365,7 +1365,7 @@
     <string name="shorts_premium_locked_cta">查看帖子</string>
     <string name="caption_view_more">查看更多</string>
     <string name="caption_view_less">收起</string>
-    <!-- ZRP Creator Studio (native parity) -->
+    <!-- DuskVorn Creator Studio (native parity) -->
     <string name="creator_amount_usdc_label">金额（USDC）</string>
     <string name="creator_available_balance">可用余额：%1$s</string>
     <string name="creator_enter_amount_placeholder">输入金额</string>
@@ -1420,7 +1420,7 @@
     <string name="creator_audience_new_followers_per_day_title">每日新增关注者</string>
     <string name="creator_audience_new_last_30_days">过去 30 天新增</string>
     <string name="creator_audience_total_followers">关注者总数</string>
-    <!-- ZRP Trust Passport (native parity) -->
+    <!-- DuskVorn Trust Passport (native parity) -->
     <string name="trust_account_age_footnote">账户年龄根据原始账户创建日期自动计算。</string>
     <string name="trust_account_age_label">账户年龄：</string>
     <string name="trust_account_history_title">账户历史</string>
@@ -1432,19 +1432,19 @@
     <string name="trust_category_history">历史</string>
     <string name="trust_category_profile">个人资料</string>
     <string name="trust_category_security">安全</string>
-    <string name="trust_category_zrp">ZRP</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">目前与此公开账户相关联的有 %1$s 条帖子和 %2$s 位关注者。</string>
     <string name="trust_community_participation_title">社区参与</string>
     <string name="trust_days_suffix">%1$d 天。</string>
     <string name="trust_err_unable_to_load">无法加载此信任护照。</string>
     <string name="trust_header_subtitle">透明的信任信号</string>
-    <string name="trust_header_title">ZRP 信任护照</string>
-    <string name="trust_joined_in">于 %1$s 加入 ZRP。</string>
-    <string name="trust_level_desc_excellent">该账户拥有大量积极的 ZRP 信任信号。</string>
+    <string name="trust_header_title">DuskVorn 信任护照</string>
+    <string name="trust_joined_in">于 %1$s 加入 DuskVorn。</string>
+    <string name="trust_level_desc_excellent">该账户拥有大量积极的 DuskVorn 信任信号。</string>
     <string name="trust_level_desc_good">该账户已建立多个积极的信任信号。</string>
-    <string name="trust_level_desc_high">该账户拥有良好的积极 ZRP 信任信号历史。</string>
-    <string name="trust_level_desc_low">该账户仍在建立其 ZRP 信任历史。</string>
-    <string name="trust_level_desc_moderate">该账户正在 ZRP 上建立历史记录。</string>
+    <string name="trust_level_desc_high">该账户拥有良好的积极 DuskVorn 信任信号历史。</string>
+    <string name="trust_level_desc_low">该账户仍在建立其 DuskVorn 信任历史。</string>
+    <string name="trust_level_desc_moderate">该账户正在 DuskVorn 上建立历史记录。</string>
     <string name="trust_level_excellent">极高信任度</string>
     <string name="trust_level_good">良好信任度</string>
     <string name="trust_level_high">高信任度</string>
@@ -1456,64 +1456,64 @@
     <string name="trust_out_of_100">/ 100</string>
     <string name="trust_private_account_desc">部分个人资料活动被有意设为私密。信任护照不会公开私密账户信息。</string>
     <string name="trust_private_account_title">私密账户</string>
-    <string name="trust_score_footnote">分数根据可用的 ZRP 信任信号自动计算。</string>
-    <string name="trust_signal_account_age_desc_established">该账户在 ZRP 上活跃至少已有一年。</string>
-    <string name="trust_signal_account_age_desc_history_plural">该账户已在 ZRP 上使用 %1$d 个月。</string>
-    <string name="trust_signal_account_age_desc_history_singular">该账户已在 ZRP 上使用 %1$d 个月。</string>
+    <string name="trust_score_footnote">分数根据可用的 DuskVorn 信任信号自动计算。</string>
+    <string name="trust_signal_account_age_desc_established">该账户在 DuskVorn 上活跃至少已有一年。</string>
+    <string name="trust_signal_account_age_desc_history_plural">该账户已在 DuskVorn 上使用 %1$d 个月。</string>
+    <string name="trust_signal_account_age_desc_history_singular">该账户已在 DuskVorn 上使用 %1$d 个月。</string>
     <string name="trust_signal_account_age_title_established">成熟账户</string>
     <string name="trust_signal_account_age_title_history">账户历史</string>
     <string name="trust_signal_avatar_desc">该账户已添加头像。</string>
     <string name="trust_signal_avatar_title">已添加头像</string>
     <string name="trust_signal_bio_desc">该账户已提供个人资料信息。</string>
     <string name="trust_signal_bio_title">已添加个人简介</string>
-    <string name="trust_signal_community_desc">该账户已参与 ZRP 社区活动。</string>
+    <string name="trust_signal_community_desc">该账户已参与 DuskVorn 社区活动。</string>
     <string name="trust_signal_community_title">社区活跃度</string>
     <string name="trust_signal_cover_desc">已添加个人资料横幅。</string>
     <string name="trust_signal_cover_title">已添加个人资料横幅</string>
     <string name="trust_signal_email_desc">该账户已完成邮箱验证。</string>
     <string name="trust_signal_email_title">邮箱已验证</string>
-    <string name="trust_signal_followers_desc">该账户已与其他 ZRP 用户建立联系。</string>
+    <string name="trust_signal_followers_desc">该账户已与其他 DuskVorn 用户建立联系。</string>
     <string name="trust_signal_followers_title">社区联系</string>
     <string name="trust_signal_location_desc">已在公开个人资料中添加所在地。</string>
     <string name="trust_signal_location_title">已添加所在地</string>
     <string name="trust_signal_name_desc">该账户已设置显示名称。</string>
     <string name="trust_signal_name_title">已添加显示名称</string>
-    <string name="trust_signal_verified_desc">该账户目前拥有 ZRP 认证标志。</string>
-    <string name="trust_signal_verified_title">ZRP 认证</string>
+    <string name="trust_signal_verified_desc">该账户目前拥有 DuskVorn 认证标志。</string>
+    <string name="trust_signal_verified_title">DuskVorn 认证</string>
     <string name="trust_signal_wallet_verified_desc">此账户已关联一个经过加密验证的加密货币钱包。</string>
     <string name="trust_signal_wallet_verified_title">钱包已验证</string>
     <string name="trust_signal_website_desc">已在个人资料中添加网站。</string>
     <string name="trust_signal_website_title">已添加网站</string>
     <string name="trust_stat_followers">关注者</string>
-    <string name="trust_stat_on_zrp">在 ZRP 上</string>
+    <string name="trust_stat_on_duskvorn">在 DuskVorn 上</string>
     <string name="trust_stat_posts">帖子</string>
-    <string name="trust_transparency_notice">ZRP 信任护照基于 ZRP 上可用的账户和社区信号。当账户信息或活动发生变化时，分数会自动重新计算。护照不会公开电子邮件地址、IP 地址、私信、审核举报或其他私密账户信息。</string>
+    <string name="trust_transparency_notice">DuskVorn 信任护照基于 DuskVorn 上可用的账户和社区信号。当账户信息或活动发生变化时，分数会自动重新计算。护照不会公开电子邮件地址、IP 地址、私信、审核举报或其他私密账户信息。</string>
     <string name="trust_trust_signals_subtitle">用于计算此护照的公开信号。</string>
     <string name="trust_trust_signals_title">信任信号</string>
     <string name="trust_unavailable_title">信任护照不可用</string>
-    <string name="trust_what_it_means_desc">信任护照透明地展示了该账户在 ZRP 上可用的积极信号。它不是身份验证系统，也不能保证某人的身份、意图或未来行为。</string>
+    <string name="trust_what_it_means_desc">信任护照透明地展示了该账户在 DuskVorn 上可用的积极信号。它不是身份验证系统，也不能保证某人的身份、意图或未来行为。</string>
     <string name="trust_what_it_means_title">信任护照的含义</string>
     <string name="trust_years_plural">%1$d 年</string>
     <string name="trust_years_singular">%1$d 年</string>
     <string name="profile_trust_passport_badge">信任</string>
-    <string name="profile_trust_passport_desc">查看该账户的 ZRP 信任信号</string>
-    <string name="profile_trust_passport_title">ZRP Trust Passport</string>
+    <string name="profile_trust_passport_desc">查看该账户的 DuskVorn 信任信号</string>
+    <string name="profile_trust_passport_title">DuskVorn Trust Passport</string>
     <string name="profile_trust_passport_view">查看</string>
-    <!-- ZRP Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
+    <!-- DuskVorn Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
     <string name="journalist_editor_article_not_found">未找到帖子</string>
-    <string name="journalist_dash_become_subtitle">申请编辑权限，以便在 ZRP 新闻上发布文章。</string>
-    <string name="journalist_dash_become_title">成为 ZRP 记者</string>
+    <string name="journalist_dash_become_subtitle">申请编辑权限，以便在 DuskVorn 新闻上发布文章。</string>
+    <string name="journalist_dash_become_title">成为 DuskVorn 记者</string>
     <string name="journalist_dash_create_article">创建新闻文章</string>
     <string name="journalist_dash_edit">编辑</string>
     <string name="journalist_dash_err_failed_load">加载记者面板失败</string>
     <string name="journalist_dash_err_failed_submit">提交申请失败</string>
-    <string name="journalist_dash_err_pitch_required">请告诉我们您为什么想成为 ZRP 记者。</string>
+    <string name="journalist_dash_err_pitch_required">请告诉我们您为什么想成为 DuskVorn 记者。</string>
     <string name="journalist_dash_no_articles_yet">您还没有撰写任何文章。</string>
     <string name="journalist_dash_outlet_label">所属媒体 / 隶属机构（可选）</string>
     <string name="journalist_dash_outlet_placeholder">例如：独立记者、苏黎世广播电台…</string>
-    <string name="journalist_dash_pending_desc">您的 ZRP 记者申请正在审核中。管理员批准后，您将获得记者徽章，并可以提交文章供审核。</string>
+    <string name="journalist_dash_pending_desc">您的 DuskVorn 记者申请正在审核中。管理员批准后，您将获得记者徽章，并可以提交文章供审核。</string>
     <string name="journalist_dash_pending_title">申请审核中</string>
-    <string name="journalist_dash_pitch_label">您为什么想为 ZRP 新闻写作？</string>
+    <string name="journalist_dash_pitch_label">您为什么想为 DuskVorn 新闻写作？</string>
     <string name="journalist_dash_pitch_placeholder">请告诉我们您的背景以及您想报道的内容。</string>
     <string name="journalist_dash_portfolio_label">作品集 / 文章链接（可选）</string>
     <string name="journalist_dash_portfolio_placeholder">https://…</string>
@@ -1571,23 +1571,23 @@
     <string name="journalist_editor_upload_image">上传图片</string>
     <string name="journalist_editor_uploading">上传中…</string>
     <string name="nav_journalist">记者</string>
-    <!-- ZRP AI: chat page (ported from src/app/ai/, src/components/AI/) -->
-    <string name="ai_chat_ask_anything">向 ZRP AI 提问任何问题</string>
-    <string name="ai_chat_charity_footer">🧡 ZRP AI 收入的 35% 将捐赠给慈善机构。</string>
+    <!-- DuskVorn AI: chat page (ported from src/app/ai/, src/components/AI/) -->
+    <string name="ai_chat_ask_anything">向 DuskVorn AI 提问任何问题</string>
+    <string name="ai_chat_charity_footer">🧡 DuskVorn AI 收入的 35% 将捐赠给慈善机构。</string>
     <string name="ai_chat_err_could_not_generate">⚠️ 抱歉，无法生成回复，请重试。</string>
     <string name="ai_chat_err_failed_response">获取回复失败</string>
-    <string name="ai_chat_get_help_chat">获取帖子帮助、了解 ZRP，或随便聊聊！</string>
-    <string name="ai_chat_input_placeholder">向 ZRP AI 提问任何问题...</string>
+    <string name="ai_chat_get_help_chat">获取帖子帮助、了解 DuskVorn，或随便聊聊！</string>
+    <string name="ai_chat_input_placeholder">向 DuskVorn AI 提问任何问题...</string>
     <string name="ai_chat_new_chat">新建对话</string>
     <string name="ai_chat_powered_by_deepseek">由 DeepSeek 提供支持</string>
     <string name="ai_chat_remaining_today">今日剩余 %1$d 次</string>
     <string name="ai_chat_suggestion_35_charity">35% 慈善捐赠说明</string>
-    <string name="ai_chat_suggestion_what_is_zrp">什么是 ZRP？</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">什么是 DuskVorn？</string>
     <string name="ai_chat_suggestion_write_charity">撰写关于慈善的内容</string>
     <string name="ai_page_powered_by">由 DeepSeek 提供支持 · 开源 · 透明</string>
-    <string name="ai_page_subtitle">问任何问题。获取帖子帮助、了解 ZRP，或随便聊聊。</string>
-    <string name="ai_discover_entry">发现 ZRP AI</string>
-    <!-- ZRP Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
+    <string name="ai_page_subtitle">问任何问题。获取帖子帮助、了解 DuskVorn，或随便聊聊。</string>
+    <string name="ai_discover_entry">发现 DuskVorn AI</string>
+    <!-- DuskVorn Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
     <string name="settings_solana_wallet_title">Solana 钱包（用于直接打赏）</string>
     <string name="settings_solana_wallet_desc">添加你的 Solana 钱包地址，直接接收用户的打赏。用户将直接把 USDC 发送到此钱包，不收取任何平台费用。</string>
     <string name="settings_wallet_address">钱包地址</string>
@@ -1596,7 +1596,7 @@
     <string name="settings_save_wallet">保存钱包</string>
     <string name="settings_success_wallet_updated">Solana 钱包更新成功！</string>
     <string name="settings_err_wallet_update_failed">更新钱包地址失败。</string>
-    <!-- ZRP Support: ticket create/list/detail (ported from src/app/support/) -->
+    <!-- DuskVorn Support: ticket create/list/detail (ported from src/app/support/) -->
     <string name="support_category_account">账户</string>
     <string name="support_category_bug">错误</string>
     <string name="support_category_content">内容</string>
@@ -1834,7 +1834,7 @@
     <string name="admin_music_artists_delete">删除</string>
     <string name="admin_music_artists_delete_confirm">删除 %1$s 及其全部作品？所有单曲、专辑和粉丝都将一并删除，且无法撤销。</string>
     <string name="admin_music_artists_counts">%1$d 首单曲 · %2$d 位粉丝</string>
-    <string name="admin_music_artists_verify_warning">认证会将该艺人标记为 ZRP Music 官方认可。</string>
+    <string name="admin_music_artists_verify_warning">认证会将该艺人标记为 DuskVorn Music 官方认可。</string>
     <string name="admin_access_denied">访问被拒绝。仅限管理员。</string>
     <string name="admin_support_title">支持工单</string>
     <string name="admin_support_all_status">所有状态</string>
@@ -1907,7 +1907,7 @@
     <string name="admin_upgrade_requests_status_denied">已拒绝</string>
     <string name="admin_users_change_plan">更改套餐</string>
     <string name="admin_users_plan_confirm">将 @%1$s 更改为 %2$s 套餐？这会改变其可用功能和计费内容。</string>
-    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real zrp.one pages -->
+    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real duskvorn.one pages -->
     <string name="legal_section_title">法律信息</string>
     <string name="legal_terms">服务条款</string>
     <string name="legal_privacy">隐私政策</string>
@@ -1915,7 +1915,7 @@
     <string name="legal_community_code">社区与领导行为准则</string>
     <string name="legal_help">帮助中心</string>
     <string name="legal_contact">联系我们</string>
-    <string name="legal_about">关于 ZRP</string>
+    <string name="legal_about">关于 DuskVorn</string>
     <string name="legal_careers">招聘</string>
     <string name="legal_charity">慈善</string>
     <string name="legal_press">新闻资料包</string>
@@ -1943,9 +1943,9 @@
     <string name="transparency_appeals_note">当用户不认同某项审核决定时,可以提出申诉。此处仅显示汇总结果，绝不显示是谁提出申诉或申诉内容。</string>
     <string name="transparency_generated_note">数据生成于 %1$s，每小时更新一次。</string>
     <string name="charity_committed_label">承诺用于慈善</string>
-    <string name="charity_committed_note">根据已完成的打赏和高级内容购买自动计算：ZRP 平台费用的 35%。</string>
+    <string name="charity_committed_note">根据已完成的打赏和高级内容购买自动计算：DuskVorn 平台费用的 35%。</string>
     <string name="charity_disbursed_label">已发放金额</string>
-    <string name="charity_disbursed_note">ZRP 已向受益人支付的实际款项，由我们的团队在发生时记录。</string>
+    <string name="charity_disbursed_note">DuskVorn 已向受益人支付的实际款项，由我们的团队在发生时记录。</string>
     <string name="charity_cause_orphanages">孤儿院</string>
     <string name="charity_cause_schools">学校</string>
     <string name="charity_cause_hospitals">医院</string>
@@ -1969,8 +1969,8 @@
     <string name="profile_analytics_recent_posts">最近的帖子</string>
     <string name="profile_analytics_no_posts">暂无可分析的帖子。</string>
     <string name="profile_analytics_failed">无法加载你的数据分析。请检查网络连接后重试。</string>
-    <string name="profile_milestone_years">在 ZRP %1$d 年</string>
-    <string name="profile_milestone_six_months">在 ZRP 6 个月</string>
+    <string name="profile_milestone_years">在 DuskVorn %1$d 年</string>
+    <string name="profile_milestone_six_months">在 DuskVorn 6 个月</string>
     <string name="profile_milestone_new_member">新成员</string>
     <string name="profile_milestone_posts_500">500+ 帖子</string>
     <string name="profile_milestone_posts_100">100+ 帖子</string>
@@ -2045,11 +2045,11 @@
     <string name="admin_storage_showing_sample">显示 %2$s 个中的 %1$s 个，删除会移除全部，而不仅仅是此处列出的。</string>
     <!-- Charity disbursements (GET/POST /api/admin/charity-disbursements, requireAdmin). No web admin page exists for this route; the cause labels match the public /charity ledger's own wording. -->
     <string name="admin_charity_title">慈善拨款</string>
-    <string name="admin_charity_subtitle">ZRP 实际完成的慈善拨款。此处的每条记录也会出现在公开的慈善记录中。</string>
+    <string name="admin_charity_subtitle">DuskVorn 实际完成的慈善拨款。此处的每条记录也会出现在公开的慈善记录中。</string>
     <string name="admin_charity_saved">拨款已记录。</string>
     <string name="admin_charity_record">记录拨款</string>
     <string name="admin_charity_no_disbursements">尚无拨款记录。</string>
-    <string name="admin_charity_form_hint">这会创建一条真实的财务记录。请只填写 ZRP 确实已完成的付款。</string>
+    <string name="admin_charity_form_hint">这会创建一条真实的财务记录。请只填写 DuskVorn 确实已完成的付款。</string>
     <string name="admin_charity_beneficiary">受益方名称</string>
     <string name="admin_charity_cause">用途</string>
     <string name="admin_charity_amount">金额</string>
@@ -2073,7 +2073,7 @@
          /api/admin/news-network) - overview, feeds, sources, editorial queue
          and publications. Not the /admin/news article CMS. -->
     <string name="admin_dash_news_network">新闻网络</string>
-    <string name="admin_news_network_title">ZRP 新闻网络</string>
+    <string name="admin_news_network_title">DuskVorn 新闻网络</string>
     <string name="admin_news_network_load_error">无法加载新闻网络状态。请检查网络连接后重试。</string>
     <string name="admin_news_network_retry">重试</string>
     <string name="admin_news_network_running">运行中</string>
@@ -2183,10 +2183,10 @@
     <string name="admin_news_network_cycle_skipped">周期未运行：%1$s</string>
     <string name="admin_news_network_cycle_skipped_generic">周期未运行。</string>
 
-    <!-- Admin: ZRP News editorial desk (AdminNewsScreen) - ported from
+    <!-- Admin: DuskVorn News editorial desk (AdminNewsScreen) - ported from
          src/app/admin/news/page.tsx, driving the real /api/admin/news
          routes. Wording taken from that page's own translation keys. -->
-    <string name="admin_news_subtitle">创建、编辑和管理 ZRP 新闻文章。</string>
+    <string name="admin_news_subtitle">创建、编辑和管理 DuskVorn 新闻文章。</string>
     <string name="admin_news_new_article">新建文章</string>
     <string name="admin_news_stat_total_articles">文章总数</string>
     <string name="admin_news_stat_published_on_page">本页已发布</string>
@@ -2195,7 +2195,7 @@
     <string name="admin_news_all_statuses">所有状态</string>
     <string name="admin_news_all_categories">所有分类</string>
     <string name="admin_news_no_articles_found">未找到文章</string>
-    <string name="admin_news_create_first_article">创建您的第一篇 ZRP 新闻文章。</string>
+    <string name="admin_news_create_first_article">创建您的第一篇 DuskVorn 新闻文章。</string>
     <string name="admin_news_create_article_button">创建文章</string>
     <string name="admin_news_by_author">作者：%1$s</string>
     <string name="admin_news_approve_title">批准并发布</string>
@@ -2207,15 +2207,15 @@
     <string name="admin_news_edit_title">编辑新闻文章</string>
     <string name="admin_news_create_title">创建新闻文章</string>
     <string name="admin_news_editing_slug">正在编辑 %1$s</string>
-    <string name="admin_news_publish_new_desc">在 ZRP 新闻上发布新文章。</string>
+    <string name="admin_news_publish_new_desc">在 DuskVorn 新闻上发布新文章。</string>
     <string name="admin_news_cover_image_url_label">封面图片链接</string>
     <string name="admin_news_url_placeholder">https://...</string>
     <string name="admin_news_author_id_label">作者 ID</string>
     <string name="admin_news_author_id_placeholder">文章作者的用户 ID</string>
-    <string name="admin_news_author_id_hint">使用现有 ZRP 用户 ID 作为编辑作者。</string>
+    <string name="admin_news_author_id_hint">使用现有 DuskVorn 用户 ID 作为编辑作者。</string>
     <string name="admin_news_published_at_label">发布时间</string>
     <string name="admin_news_featured_title">精选文章</string>
-    <string name="admin_news_featured_desc">将此文章显示为 ZRP 新闻的精选故事。</string>
+    <string name="admin_news_featured_desc">将此文章显示为 DuskVorn 新闻的精选故事。</string>
     <string name="admin_news_saving">保存中...</string>
     <string name="admin_news_update_article">更新文章</string>
     <string name="admin_news_err_content_required">内容为必填项。</string>
@@ -2236,12 +2236,12 @@
     <string name="ambassadors_hero_title1">建立你的社区。</string>
     <string name="ambassadors_hero_title2">代表你的国家。</string>
     <string name="ambassadors_hero_title3">连接全世界。</string>
-    <string name="ambassadors_hero_subtitle">ZRP 全球大使在自己的国家引领社区 - 真实的人，真实的社区，一场不断壮大的运动。</string>
-    <string name="ambassadors_hero_cta_primary">成为 ZRP 大使</string>
+    <string name="ambassadors_hero_subtitle">DuskVorn 全球大使在自己的国家引领社区 - 真实的人，真实的社区，一场不断壮大的运动。</string>
+    <string name="ambassadors_hero_cta_primary">成为 DuskVorn 大使</string>
     <string name="ambassadors_hero_cta_secondary">探索世界</string>
     <string name="ambassadors_hero_stat_ambassadors">大使</string>
     <string name="ambassadors_hero_stat_countries">已覆盖国家</string>
-    <string name="ambassadors_explorer_title">ZRP 世界</string>
+    <string name="ambassadors_explorer_title">DuskVorn 世界</string>
     <string name="ambassadors_explorer_subtitle">每一个国家。一场不断壮大的运动。</string>
     <string name="ambassadors_explorer_search_placeholder">搜索国家...</string>
     <string name="ambassadors_explorer_all_regions">所有地区</string>
@@ -2253,27 +2253,27 @@
     <string name="ambassadors_region_south_america">南美洲</string>
     <string name="ambassadors_region_oceania">大洋洲</string>
     <string name="ambassadors_region_antarctica">南极洲</string>
-    <string name="ambassadors_country_label_ambassadors">ZRP 大使</string>
+    <string name="ambassadors_country_label_ambassadors">DuskVorn 大使</string>
     <string name="ambassadors_country_label_communities">活跃社区</string>
     <string name="ambassadors_country_label_members">活跃成员</string>
-    <string name="ambassadors_country_has_ambassadors">探索 %1$s 的 ZRP 社区。</string>
-    <string name="ambassadors_country_no_ambassadors_yet">成为 %1$s 第一位 ZRP 大使。</string>
+    <string name="ambassadors_country_has_ambassadors">探索 %1$s 的 DuskVorn 社区。</string>
+    <string name="ambassadors_country_no_ambassadors_yet">成为 %1$s 第一位 DuskVorn 大使。</string>
     <string name="ambassadors_country_become_cta">成为大使</string>
     <string name="ambassadors_country_close">关闭</string>
     <string name="ambassadors_levels_title">通往全球影响力的道路</string>
     <string name="ambassadors_levels_subtitle">晋升靠的是真实的社区活跃度，而不仅仅是注册。</string>
     <string name="ambassadors_level_explorer">探索者</string>
-    <string name="ambassadors_level_explorer_desc">每位大使都从这里开始 - 了解 ZRP 及其社区。</string>
+    <string name="ambassadors_level_explorer_desc">每位大使都从这里开始 - 了解 DuskVorn 及其社区。</string>
     <string name="ambassadors_level_ambassador">大使</string>
-    <string name="ambassadors_level_ambassador_desc">获批代表你的国家，并在当地扩大 ZRP 的影响力。</string>
+    <string name="ambassadors_level_ambassador_desc">获批代表你的国家，并在当地扩大 DuskVorn 的影响力。</string>
     <string name="ambassadors_level_community_leader">社区领袖</string>
-    <string name="ambassadors_level_community_leader_desc">围绕 ZRP 建立并维持了一个真实、活跃的社区。</string>
+    <string name="ambassadors_level_community_leader_desc">围绕 DuskVorn 建立并维持了一个真实、活跃的社区。</string>
     <string name="ambassadors_level_global_ambassador">全球大使</string>
-    <string name="ambassadors_level_global_ambassador_desc">因对 ZRP 全球社区的持久影响力而获得认可。</string>
+    <string name="ambassadors_level_global_ambassador_desc">因对 DuskVorn 全球社区的持久影响力而获得认可。</string>
     <string name="ambassadors_apply_back">返回全球大使</string>
-    <string name="ambassadors_apply_title">成为 ZRP 大使</string>
+    <string name="ambassadors_apply_title">成为 DuskVorn 大使</string>
     <string name="ambassadors_apply_subtitle">告诉我们你的国家和社区。每份申请都会由我们的团队审核。</string>
-    <string name="ambassadors_apply_require_login">登录后即可申请成为 ZRP 大使。</string>
+    <string name="ambassadors_apply_require_login">登录后即可申请成为 DuskVorn 大使。</string>
     <string name="ambassadors_apply_field_country">国家</string>
     <string name="ambassadors_apply_select_country">选择一个国家</string>
     <string name="ambassadors_apply_field_city_region">城市或地区（选填）</string>
@@ -2281,22 +2281,22 @@
     <string name="ambassadors_apply_add_language">添加语言</string>
     <string name="ambassadors_apply_field_links">社区或社交媒体链接（选填）</string>
     <string name="ambassadors_apply_add_link">添加链接</string>
-    <string name="ambassadors_apply_field_motivation">你为什么想成为 ZRP 大使？</string>
+    <string name="ambassadors_apply_field_motivation">你为什么想成为 DuskVorn 大使？</string>
     <string name="ambassadors_apply_field_description">描述你的社区（选填）</string>
     <string name="ambassadors_apply_field_audience">你的受众或社区大致规模（选填）</string>
     <string name="ambassadors_apply_code_of_conduct_link_prefix">提交申请即表示您确认已阅读</string>
     <string name="ambassadors_apply_code_of_conduct_link_label">《大使行为准则》</string>
-    <string name="ambassadors_apply_code_of_conduct_checkbox">我已阅读并同意遵守 ZRP《社区准则》和《大使行为准则》。</string>
+    <string name="ambassadors_apply_code_of_conduct_checkbox">我已阅读并同意遵守 DuskVorn《社区准则》和《大使行为准则》。</string>
     <string name="ambassadors_apply_err_code_required">您必须接受《大使行为准则》才能提交申请。</string>
     <string name="ambassadors_apply_submit">提交申请</string>
     <string name="ambassadors_apply_submitting">提交中...</string>
     <string name="ambassadors_apply_err_country_required">请选择你的国家。</string>
-    <string name="ambassadors_apply_err_motivation_required">请告诉我们你为什么想成为 ZRP 大使。</string>
+    <string name="ambassadors_apply_err_motivation_required">请告诉我们你为什么想成为 DuskVorn 大使。</string>
     <string name="ambassadors_apply_err_generic">出了点问题，请重试。</string>
     <string name="ambassadors_apply_success_title">申请已提交</string>
     <string name="ambassadors_apply_success_body">谢谢！你的申请正在审核中。一旦团队做出决定，我们会立即通知你 - 你目前还不是正式大使。</string>
     <string name="ambassadors_dashboard_title">大使控制台</string>
-    <string name="ambassadors_dashboard_not_applied_title">你还不是 ZRP 大使</string>
+    <string name="ambassadors_dashboard_not_applied_title">你还不是 DuskVorn 大使</string>
     <string name="ambassadors_dashboard_err_load">无法加载您的大使状态</string>
     <string name="ambassadors_dashboard_not_applied_body">立即申请，代表你的国家并开始建立你的社区。</string>
     <string name="ambassadors_dashboard_not_applied_cta">立即申请</string>
@@ -2306,8 +2306,8 @@
     <string name="ambassadors_dashboard_rejected_body">你的申请此次未获批准，欢迎再次申请。</string>
     <string name="ambassadors_dashboard_reapply_cta">重新申请</string>
     <string name="ambassadors_dashboard_suspended_title">大使身份已暂停</string>
-    <string name="ambassadors_dashboard_suspended_body">你的大使身份目前已被暂停，请联系 ZRP 支持团队了解更多信息。</string>
-    <string name="ambassadors_apply_already_ambassador">你已经是 ZRP 大使。你的状态、等级和邀请链接都在你的控制面板中。</string>
+    <string name="ambassadors_dashboard_suspended_body">你的大使身份目前已被暂停，请联系 DuskVorn 支持团队了解更多信息。</string>
+    <string name="ambassadors_apply_already_ambassador">你已经是 DuskVorn 大使。你的状态、等级和邀请链接都在你的控制面板中。</string>
     <string name="ambassadors_dashboard_my_country">我的国家</string>
     <string name="ambassadors_dashboard_my_level">我的等级</string>
     <string name="ambassadors_dashboard_my_invitation_link">我的邀请链接</string>
@@ -2367,7 +2367,7 @@
     <string name="pricing_support_standard">标准</string>
     <string name="pricing_support_priority">优先</string>
     <string name="pricing_support_247">全天候</string>
-    <string name="pricing_upgrade_web_only">套餐升级目前仅通过 ZRP 网页版管理。</string>
+    <string name="pricing_upgrade_web_only">套餐升级目前仅通过 DuskVorn 网页版管理。</string>
     <string name="upgrade_request_link">改为申请人工审核</string>
     <string name="upgrade_request_title">升级到 %1$s</string>
     <string name="upgrade_request_price_label">价格：CHF %1$s / 月</string>
@@ -2473,7 +2473,7 @@
     <string name="lists_error_create">创建列表失败。</string>
     <string name="lists_error_add_member">添加成员失败。</string>
     <string name="lists_error_remove_member">移除成员失败。</string>
-    <string name="auth_err_network">无法连接到 ZRP，请检查网络连接后重试。</string>
+    <string name="auth_err_network">无法连接到 DuskVorn，请检查网络连接后重试。</string>
     <string name="auth_registration_failed">注册失败，请稍后重试。</string>
     <string name="auth_enter_email_username_password">请输入你的邮箱或用户名及密码。</string>
     <string name="settings_err_fill_all_fields">请填写所有字段。</string>
@@ -2555,7 +2555,7 @@
     <string name="admin_badge_verified">已验证</string>
     <string name="admin_badge_organization">组织</string>
     <string name="admin_badge_government">政府</string>
-    <string name="admin_badge_team">ZRP 团队</string>
+    <string name="admin_badge_team">DuskVorn 团队</string>
     <string name="admin_badge_none">无</string>
     <string name="post_show_translation">显示翻译</string>
     <string name="post_show_original">显示原文</string>
@@ -2578,7 +2578,7 @@
     <string name="settings_theme_system">跟随设备设置</string>
     <string name="music_player_hidden">播放器已隐藏，播放继续。</string>
     <string name="music_show_player">显示播放器</string>
-    <!-- ZRP Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
+    <!-- DuskVorn Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
     <string name="nav_live_video">视频直播</string>
     <string name="live_video_page_title">视频直播</string>
     <string name="live_video_subtitle">加入一个视频直播间，或开启你自己的直播。</string>
@@ -2596,11 +2596,11 @@
     <string name="live_video_camera_on_action">开启摄像头</string>
     <string name="live_video_camera_on_self">开启你的摄像头</string>
     <string name="live_video_camera_off_self">关闭你的摄像头</string>
-    <!-- ZRP Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
+    <!-- DuskVorn Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
     <string name="live_video_switch_camera">切换摄像头</string>
     <string name="live_gift_open">送礼物</string>
     <string name="live_gift_panel_title">给 %1$s 送礼物</string>
-    <string name="live_gift_top_up_web_only">目前可在 ZRP Web 上充值金币。</string>
+    <string name="live_gift_top_up_web_only">目前可在 DuskVorn Web 上充值金币。</string>
     <string name="live_gift_catalog_error">无法加载礼物。</string>
     <string name="live_gift_catalog_empty_title">暂无可用礼物</string>
     <string name="live_gift_catalog_empty_body">礼物添加后会显示在这里。</string>
