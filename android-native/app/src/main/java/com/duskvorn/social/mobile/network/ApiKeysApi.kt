@@ -19,7 +19,7 @@ data class ApiKeysResponse(val keys: List<ApiKeyItem>)
 
 data class CreateApiKeyRequest(val name: String, val expiresInDays: Int)
 
-// plainKey is the real, only-ever-shown-once secret (zrp_<hex>) - see
+// plainKey is the real, only-ever-shown-once secret (duskvorn_<hex>) - see
 // ApiKeysRepository's own KDoc for why this never gets persisted
 // anywhere client-side beyond the in-memory UI state that shows it.
 data class CreateApiKeyResponse(val key: ApiKeyItem, val plainKey: String, val warning: String)
