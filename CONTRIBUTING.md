@@ -1,6 +1,6 @@
-# Contributing to ZRP Social
+# Contributing to DuskVorn
 
-ZRP Social is proprietary software. This repository is publicly visible,
+DuskVorn is proprietary software. This repository is publicly visible,
 but it is **not an open-source contribution project**: see [LICENSE](LICENSE).
 
 This document describes the development workflow expected of people who
@@ -20,8 +20,8 @@ If you are not an authorised contributor:
   Do not file it publicly.
 - To report a bug or ask a product question, use the in-product support
   flow (`/support`) or the contact page (`/contact`).
-- To discuss licensing or a collaboration, contact ZRP through
-  https://zrp.one.
+- To discuss licensing or a collaboration, contact DuskVorn through
+  https://www.duskvorn.com.
 
 ## Branch-based development
 
@@ -133,7 +133,7 @@ rotate it, then follow [SECURITY.md](SECURITY.md).
 
 ## Branding and design assets
 
-The ZRP name, logo, colour system and visual identity are proprietary
+The DuskVorn name, logo, colour system and visual identity are proprietary
 (see [LICENSE](LICENSE) §5). Do not add, replace, recolour, redraw,
 regenerate or reinterpret brand assets, and do not introduce a competing
 visual identity. Brand changes are made only by the owner of the design
