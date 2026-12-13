@@ -1269,7 +1269,7 @@ export default function Header() {
                     <Info className="w-5 h-5 text-gray-500" />
 
                     <span className="flex-1 text-start font-medium">
-                      {t("nav.aboutDuskVorn")}
+                      {t("nav.aboutZrp")}
                     </span>
 
                     <ChevronDown
@@ -1287,7 +1287,7 @@ export default function Header() {
                         { href: "/charity", label: t("footer.charity") },
                         { href: "/transparency", label: t("footer.transparency") },
                         { href: "/press", label: t("footer.pressKit") },
-                        { href: "/news", label: t("footer.duskvornNews") },
+                        { href: "/news", label: t("footer.zrpNews") },
                         { href: "/journalist", label: t("footer.becomeJournalist") },
                         { href: "/ambassadors", label: t("ambassadors.navLabel") },
                         { href: "/community-code", label: t("communityCode.navLabel") },
