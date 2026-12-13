@@ -47,8 +47,8 @@ import com.duskvorn.social.mobile.network.TransparencyActionCount
 import com.duskvorn.social.mobile.network.TransparencyReasonCount
 import com.duskvorn.social.mobile.network.TransparencySeriesPoint
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpSilver
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornSilver
 import com.duskvorn.social.mobile.util.parseIsoMillis
 import java.text.DateFormat
 import java.util.Date
@@ -142,7 +142,7 @@ fun TransparencyScreen(onBack: () -> Unit) {
                 Icon(
                     Icons.Filled.Info,
                     contentDescription = null,
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier.padding(top = 2.dp).size(18.dp),
                 )
                 Text(
@@ -282,7 +282,7 @@ private fun StatTile(value: String, label: String, modifier: Modifier = Modifier
             modifier = Modifier.padding(Spacing.md),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(text = value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = ZrpRed)
+            Text(text = value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = DuskVornRed)
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodySmall,
@@ -326,7 +326,7 @@ private fun LabeledBar(label: String, count: Long, maxCount: Long) {
                     .fillMaxWidth(fraction)
                     .height(10.dp)
                     .clip(RoundedCornerShape(5.dp))
-                    .background(ZrpRed),
+                    .background(DuskVornRed),
             )
         }
         Text(
@@ -355,12 +355,12 @@ private fun TrendChart(series: List<TransparencySeriesPoint>) {
                     val actionedHeight = (point.actioned / maxValue) * size.height
                     val baseX = index * slot + slot * 0.18f
                     drawRect(
-                        color = ZrpSilver,
+                        color = DuskVornSilver,
                         topLeft = Offset(x = baseX, y = size.height - receivedHeight),
                         size = Size(width = barWidth, height = receivedHeight),
                     )
                     drawRect(
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         topLeft = Offset(x = baseX + barWidth, y = size.height - actionedHeight),
                         size = Size(width = barWidth, height = actionedHeight),
                     )
@@ -373,8 +373,8 @@ private fun TrendChart(series: List<TransparencySeriesPoint>) {
                 modifier = Modifier.padding(top = Spacing.sm),
             )
             Row(modifier = Modifier.padding(top = Spacing.xs)) {
-                LegendDot(color = ZrpSilver, label = stringResource(R.string.transparency_legend_received))
-                LegendDot(color = ZrpRed, label = stringResource(R.string.transparency_legend_actioned), modifier = Modifier.padding(start = Spacing.md))
+                LegendDot(color = DuskVornSilver, label = stringResource(R.string.transparency_legend_received))
+                LegendDot(color = DuskVornRed, label = stringResource(R.string.transparency_legend_actioned), modifier = Modifier.padding(start = Spacing.md))
             }
         }
     }
