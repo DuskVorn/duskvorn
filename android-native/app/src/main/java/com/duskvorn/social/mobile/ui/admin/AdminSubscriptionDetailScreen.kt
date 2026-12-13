@@ -49,7 +49,7 @@ import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminSubscriptionPayment
 import com.duskvorn.social.mobile.ui.support.formatTicketDateTime
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val GRANT_PLANS = listOf("pro", "business", "enterprise")
@@ -246,7 +246,7 @@ fun AdminSubscriptionDetailScreen(userId: String, onBack: () -> Unit) {
             title = { Text(stringResource(R.string.admin_subscription_detail_restore)) },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmRestore() }) {
-                    Text(stringResource(R.string.admin_subscription_detail_restore), color = ZrpRed)
+                    Text(stringResource(R.string.admin_subscription_detail_restore), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -308,7 +308,7 @@ private fun GrantDialog(
         },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(stringResource(R.string.admin_subscription_detail_grant_extend), color = ZrpRed)
+                Text(stringResource(R.string.admin_subscription_detail_grant_extend), color = DuskVornRed)
             }
         },
         dismissButton = {
