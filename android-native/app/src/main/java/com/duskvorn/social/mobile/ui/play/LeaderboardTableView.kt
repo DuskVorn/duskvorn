@@ -28,7 +28,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.PlayLeaderboardEntry
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /** Ported from LeaderboardTable.tsx. */
 @Composable
@@ -44,7 +44,7 @@ fun LeaderboardTableView(entries: List<PlayLeaderboardEntry>, ownUserId: String?
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(if (entry.userId == ownUserId) ZrpRed.copy(alpha = 0.05f) else Color.Transparent)
+                    .background(if (entry.userId == ownUserId) DuskVornRed.copy(alpha = 0.05f) else Color.Transparent)
                     .clickable(role = Role.Button) { onEntryClick(entry.user.username) }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
@@ -72,7 +72,7 @@ fun LeaderboardTableView(entries: List<PlayLeaderboardEntry>, ownUserId: String?
                     text = stringResource(R.string.play_xp, entry.totalXp),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
             }
         }
