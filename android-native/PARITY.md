@@ -112,7 +112,7 @@ Full sub-feature detail in the original cluster report; summary:
 | Presence reconnect-restale (group, conversation list) | **Fixed this pass** | `GroupConversationViewModel`/`MessagesViewModel` didn't re-request `get-status` on every `EVENT_CONNECT` (only once ever, via a dedup set): both now mirror the 1:1 fix. |
 | Conversation list live-update on new messages | **Fixed this pass** | `MessagesViewModel` never listened for `receive-message`/`message-sent`/`receive-group-message`; now does, with a full-refresh fallback for a brand-new partner the preview payload can't describe. |
 | Nav badges (messages + notifications) live-update | **Fixed this pass** | No socket listener and no poll at all; added the same 30s poll fallback web's `UnreadCountContext.tsx` uses (a full app-wide socket for this is a larger architectural change, out of scope this pass: see Known limitations). |
-| `connect_error`/`disconnect` handling, explicit reconnection-retry logic | **MISSING** | Android relies solely on the socket.io-client library's default reconnection; none of web's explicit handshake-refusal-retry or server-disconnect-retry logic. Not fixed this pass (touches `ZrpSocket.kt` globally: real risk without local compile validation). |
+| `connect_error`/`disconnect` handling, explicit reconnection-retry logic | **MISSING** | Android relies solely on the socket.io-client library's default reconnection; none of web's explicit handshake-refusal-retry or server-disconnect-retry logic. Not fixed this pass (touches `DuskVornSocket.kt` globally: real risk without local compile validation). |
 | Message notifications while backgrounded | COMPLETE | Real FCM/push, independent of the socket layer. |
 
 ## Cluster F: Calling, Push notifications/FCM
@@ -256,7 +256,7 @@ in CI):
 - **PLAY REACTION/SEQUENCE player components**: two full new game-player
   UIs.
 - **`connect_error`/`disconnect` explicit reconnection handling**: touches
-  `ZrpSocket.kt`'s shared connection logic app-wide.
+  `DuskVornSocket.kt`'s shared connection logic app-wide.
 - **Article rendering strips HTML formatting**: needs a real
   Markdown/HTML-to-AnnotatedString renderer, not a WebView.
 - Whole-product gaps with no backend endpoint at all (documented, not an
