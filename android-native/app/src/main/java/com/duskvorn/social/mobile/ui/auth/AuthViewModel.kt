@@ -220,7 +220,7 @@ class AuthViewModel(
         // any of them can run. markStarted() persists to disk before the
         // request launches; clear() below only runs if this coroutine
         // gets to finish, so a mark still set on the next cold start
-        // (checked in ZrpSocialApp) means exactly that happened.
+        // (checked in DuskVornApplication) means exactly that happened.
         val attemptMarker = GoogleSignInAttemptMarker(context)
         attemptMarker.markStarted()
         Log.d("GoogleAuthFlow", "loginWithGoogle: started, attempt marker persisted")
@@ -266,7 +266,7 @@ class AuthViewModel(
         }
     }
 
-    // Called once, from ZrpSocialApp's own startup check, when
+    // Called once, from DuskVornApplication's own startup check, when
     // GoogleSignInAttemptMarker finds a mark that was never cleared -
     // see loginWithGoogle's own comment on why that specifically means
     // the process died mid-flow rather than any ordinary failure this
