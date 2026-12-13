@@ -7,7 +7,7 @@ migration history can make Prisma re-run or lose track of migrations.
 """
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 NEEDLE = "".join(("z", "r", "p"))
 SKIP = {
     ".git", "node_modules", ".next", "dist", "build", "target",
