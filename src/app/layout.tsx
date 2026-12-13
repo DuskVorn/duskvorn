@@ -111,6 +111,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/og-image.svg`,
+        type: "image/svg+xml",
         width: 1200,
         height: 630,
         alt:
