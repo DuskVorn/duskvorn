@@ -1029,13 +1029,13 @@ export default function HomePage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://zrp.one/#webpage",
-            url: "https://zrp.one",
-            name: "ZRP Social: Swiss-European Social Media Platform",
+            "@id": "https://www.duskvorn.com/#webpage",
+            url: "https://www.duskvorn.com",
+            name: "DuskVorn: Swiss-European Social Media Platform",
             description:
-              "ZRP Social is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
-            isPartOf: { "@id": "https://zrp.one/#website" },
-            about: { "@id": "https://zrp.one/#organization" },
+              "DuskVorn is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+            isPartOf: { "@id": "https://www.duskvorn.com/#website" },
+            about: { "@id": "https://www.duskvorn.com/#organization" },
             inLanguage: "en",
           }).replace(/</g, "\\u003c"),
         }}
