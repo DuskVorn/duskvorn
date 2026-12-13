@@ -45,7 +45,7 @@ import com.duskvorn.social.mobile.network.LegalContentResponse
 import com.duskvorn.social.mobile.network.LegalSection
 import com.duskvorn.social.mobile.network.LegalTableRow
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -55,7 +55,7 @@ import com.duskvorn.social.mobile.util.localizedError
  * rendered here as ordered sections of headings/paragraphs/bullet
  * lists/cards/tables/FAQ - the same real, translated copy the website's
  * own /terms, /privacy, /guidelines, /help, /contact and /about pages
- * render, in the app's own current language. No link back to zrp.one
+ * render, in the app's own current language. No link back to duskvorn.one
  * anywhere: navigation stays entirely inside this screen (top bar back
  * + system back), the same as every other native screen in this app.
  *
@@ -174,7 +174,7 @@ private fun LegalSectionView(section: LegalSection, modifier: Modifier = Modifie
                     text = number,
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(end = Spacing.sm),
                 )
             }
@@ -205,8 +205,8 @@ private fun LegalBlockView(block: LegalBlock, modifier: Modifier = Modifier) {
             if (block.style == "callout") {
                 Surface(
                     shape = MaterialTheme.shapes.medium,
-                    color = ZrpRed.copy(alpha = 0.06f),
-                    border = BorderStroke(1.dp, ZrpRed.copy(alpha = 0.25f)),
+                    color = DuskVornRed.copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, DuskVornRed.copy(alpha = 0.25f)),
                     modifier = modifier.fillMaxWidth(),
                 ) {
                     Text(
@@ -261,7 +261,7 @@ private fun BulletRow(text: String, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .padding(top = 8.dp, end = Spacing.sm)
                 .size(6.dp)
-                .background(ZrpRed, CircleShape),
+                .background(DuskVornRed, CircleShape),
         )
         Text(text = text, style = MaterialTheme.typography.bodyMedium)
     }
