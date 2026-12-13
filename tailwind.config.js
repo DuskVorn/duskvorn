@@ -17,13 +17,13 @@ module.exports = {
           charcoal: "#0D0D0D",
           deepBlack: "#050505",
           // ─── SECONDARY PREMIUM ACCENT ──────────────────────────
-          // ZRP red stays the one primary brand/action color. This is
+          // DuskVorn red stays the one primary brand/action color. This is
           // a restrained cool-blue accent for secondary UI only:
           // informational/trust surfaces, admin data visualization, links
           // and subtle separators - never used to replace red as the
           // primary action color, and never for brand surfaces such as the
           // profile activity graph, the pinned-post frame, or selected /
-          // active states, which all carry zrp-red.
+          // active states, which all carry the primary red utility.
           blue: {
             DEFAULT: "#3B82F6",
             dark: "#1D4ED8",
