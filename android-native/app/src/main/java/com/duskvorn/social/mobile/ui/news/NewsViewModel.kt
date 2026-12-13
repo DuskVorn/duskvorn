@@ -27,7 +27,7 @@ data class NewsUiState(
     }
 }
 
-/** ZRP News browse - ported from NewsPage.tsx: category filter, featured hero, article grid, cursor pagination. */
+/** DuskVorn News browse - ported from NewsPage.tsx: category filter, featured hero, article grid, cursor pagination. */
 class NewsViewModel(private val repository: NewsRepository) : ViewModel() {
     private val _state = MutableStateFlow(NewsUiState())
     val state: StateFlow<NewsUiState> = _state.asStateFlow()
