@@ -37,10 +37,18 @@ function detectBrowserLanguage(): Language {
   return "en";
 }
 
+// The translation catalog contains legacy ZRP brand wording in all
+// supported locales. Normalize only catalog copy here so user-visible
+// text consistently uses DuskVorn without rewriting technical identifiers,
+// route names, or user-supplied interpolation values.
+function normalizeBrand(str: string) {
+  return str.replace(/\bZRP\b/g, "DuskVorn").replace(/\bZrp\b/g, "DuskVorn");
+}
+
 function interpolate(str: string, params?: Record<string, string | number>) {
   if (!params) return str;
   return Object.entries(params).reduce(
-    (acc, [key, value]) => acc.replace(new RegExp(`\\{${key}\\}`, "g"), String(value)),
+    (acc, [key, value]) => acc.replace(new RegExp(\`\\{ \${key} \\}\`.replace(/ /g, ""), "g"), String(value)),
     str
   );
 }
@@ -80,7 +88,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language, mounted]);
 
   const t = (key: TranslationKey, params?: Record<string, string | number>) => {
-    const raw = translations[language]?.[key] ?? translations.en[key] ?? key;
+    const raw = normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
     return interpolate(raw, params);
   };
 
@@ -91,7 +99,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         value={{
           language: "en",
           setLanguage,
-          t: (k, p) => interpolate(translations.en[k] ?? k, p),
+          t: (k, p) => interpolate(normalizeBrand(translations.en[k] ?? k), p),
         }}
       >
         {children}
