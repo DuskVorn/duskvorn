@@ -103,7 +103,7 @@ fun MusicQueueScreen(player: MusicPlayerViewModel, onBack: () -> Unit) {
                             )
                         }
                         // A plain row, not a second MiniPlayerBar: the real
-                        // player bar is now persistent in ZrpNavHost's
+                        // player bar is now persistent in DuskVornNavHost's
                         // Scaffold on every route including this one, so
                         // rendering it again here showed two copies of the
                         // same controls. If the bar was hidden with its X,
