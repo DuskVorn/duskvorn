@@ -10,10 +10,14 @@ import androidx.compose.material3.Shapes
  * of a bespoke RoundedCornerShape(N.dp) so corner radii stay coherent
  * app-wide instead of drifting screen by screen.
  */
-val ZrpShapes = Shapes(
+val DuskVornShapes = Shapes(
     extraSmall = RoundedCornerShape(Radius.sm),
     small = RoundedCornerShape(Radius.sm),
     medium = RoundedCornerShape(Radius.md),
     large = RoundedCornerShape(Radius.lg),
     extraLarge = RoundedCornerShape(Radius.lg),
 )
+
+
+@Deprecated("Use DuskVornShapes")
+val ZrpShapes = DuskVornShapes
