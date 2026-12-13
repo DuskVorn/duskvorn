@@ -1,6 +1,6 @@
-# ZRP Discover: Backend V1
+# DuskVorn Discover: Backend V1
 
-Backend foundation for ZRP's vertical-video discovery feed. This is the
+Backend foundation for DuskVorn's vertical-video discovery feed. This is the
 server side only: no Android/iOS/web UI changes ship with it. See
 `src/lib/discover/` for the implementation and the "Non-negotiable
 rules"/"Mandatory audit" sections of the implementation directive this
@@ -210,7 +210,7 @@ All applied as real database `WHERE` conditions in
 
 | Rule | Mechanism |
 | --- | --- |
-| Deleted / removed posts | Moderation removal in ZRP is a hard `prisma.post.delete` (see `DELETE /api/admin/posts/[id]`): a deleted/removed post simply no longer exists to be queried. No extra "removed" flag needed. |
+| Deleted / removed posts | Moderation removal in DuskVorn is a hard `prisma.post.delete` (see `DELETE /api/admin/posts/[id]`): a deleted/removed post simply no longer exists to be queried. No extra "removed" flag needed. |
 | Unpublished / scheduled posts | `status: "published"`, `scheduledAt: null` |
 | Non-video content | `mediaType: "video"`, `imageUrl: { not: null }`, plus a second in-process pass with `isRealVideoPost()` (the same classifier `/api/videos` uses) as defense-in-depth against a mislabeled row |
 | Banned authors | `author.banned: false` |
@@ -288,7 +288,7 @@ endpoint (`AdImpression`/`AdClick`'s dedup in
     trusted-proxy-resolved IP every rate-limited route in this codebase
     already uses (`getRequestIp()`, `src/lib/rate-limit.ts`), so this
     adds no new authentication requirement and no new way to resolve a
-    client's identity beyond what already exists elsewhere in ZRP.
+    client's identity beyond what already exists elsewhere in DuskVorn.
     **This anonymous half did not exist in an earlier version of this
     file**: the code only deduped by `userId`, so a signed-out caller
     (`userId` always `null`) was never deduped at all, silently
@@ -309,7 +309,7 @@ endpoint (`AdImpression`/`AdClick`'s dedup in
     overall per-IP rate limit.
 - `watchedMs` is clamped to 30 minutes and never trusted as an
   authoritative signal on its own: the same "bounded plausibility, not
-  full verification" stance ZRP PLAY's `REACTION` game already
+  full verification" stance DuskVorn PLAY's `REACTION` game already
   documents for client-reported timing it can't independently verify
   server-side either.
 - `userId` on every row is read from `RecordDiscoverEventInput.viewerId`
@@ -326,7 +326,7 @@ in V1 (see "What V1 does not attempt").
 
 ## Audio / music
 
-ZRP already has a full music subsystem (`MusicArtist`/`MusicAlbum`/
+DuskVorn already has a full music subsystem (`MusicArtist`/`MusicAlbum`/
 `MusicTrack`/`MusicPlaylist`, `src/app/music/`, `src/app/api/music/`)
 but there is **no existing attachment between a `Post` and a
 `MusicTrack`**: a Short today carries no "sound used" reference at
@@ -611,11 +611,11 @@ needs to change to layer in, without touching the API contract:
   `DiscoverEvent` has enough volume to aggregate meaningfully per post.
 - Personalization from the viewer's own like/follow/watch history.
 - Negative feedback (an explicit "not interested" signal doesn't exist
-  yet anywhere in ZRP).
+  yet anywhere in DuskVorn).
 - Interest/topic and language-aware ranking, once a real content-
   language signal exists (see "Multilingual discovery").
 - Creator-quality signals (e.g. folding in `CreatorProfile`/Trust
-  Passport-style signals that already exist elsewhere in ZRP).
+  Passport-style signals that already exist elsewhere in DuskVorn).
 - Session-level re-ranking (what the viewer already scrolled past this
   session), would need session state, which Discover's stateless
   per-request model doesn't carry today.
