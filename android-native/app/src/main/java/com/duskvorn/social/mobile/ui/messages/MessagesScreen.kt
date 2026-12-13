@@ -57,7 +57,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
 import com.duskvorn.social.mobile.data.MessagesRepository
 import com.duskvorn.social.mobile.network.ConversationSummary
@@ -139,7 +139,7 @@ fun MessagesScreen(
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         val loadError = state.error
                         if (loadError != null) {
-                            ZrpEmptyState(
+                            DuskVornEmptyState(
                                 icon = Icons.Filled.CloudOff,
                                 title = localizedError(loadError)!!,
                                 primaryAction = EmptyStateAction(
@@ -149,7 +149,7 @@ fun MessagesScreen(
                                 ),
                             )
                         } else {
-                            ZrpEmptyState(
+                            DuskVornEmptyState(
                                 icon = Icons.Filled.ChatBubbleOutline,
                                 title = stringResource(R.string.messages_no_messages_yet),
                             )
