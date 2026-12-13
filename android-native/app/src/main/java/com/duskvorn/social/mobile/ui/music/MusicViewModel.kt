@@ -30,7 +30,7 @@ data class MusicUiState(
 /**
  * Backs the native Music home screen's own data (the real GET
  * /music/home sections) - playback itself now lives in the shared
- * MusicPlayerViewModel (hoisted above ZrpNavHost) rather than here, so
+ * MusicPlayerViewModel (hoisted above DuskVornNavHost) rather than here, so
  * it survives navigating to other Music screens instead of stopping
  * when this one is left. Each section here mirrors MusicShell.tsx's
  * own real per-track click behavior exactly: clicking any track row
@@ -65,7 +65,7 @@ class MusicViewModel(private val repository: MusicRepository, private val player
                     }
                 }
                 .onFailure { error ->
-                    _state.update { it.copy(isLoading = false, error = error.message ?: "Couldn't load ZRP Music.") }
+                    _state.update { it.copy(isLoading = false, error = error.message ?: "Couldn't load DuskVorn Music.") }
                 }
         }
     }
