@@ -19,7 +19,7 @@ data class NewTicketUiState(
 )
 
 /**
- * ZRP Support - ported from src/app/support/page.tsx: submit a new
+ * DuskVorn Support - ported from src/app/support/page.tsx: submit a new
  * ticket. Subject/message are HTML `required` inputs on web (no
  * client-side error copy of their own), so this mirrors that with a
  * plain non-empty check rather than inventing a validation message.
