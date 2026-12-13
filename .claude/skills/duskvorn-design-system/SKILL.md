@@ -47,13 +47,13 @@ palette, and they already agree:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `duskvorn-red` / `ZrpRed` | `#FF2D2D` | Brand + primary action |
-| `duskvorn-darkRed` / `ZrpDarkRed` | `#B10000` | Primary action at rest |
-| `duskvorn-deepBlack` / `ZrpDeepBlack` | `#050505` | Dark ground |
-| `duskvorn-charcoal` / `ZrpCharcoal` | `#0D0D0D` | Dark raised surface |
-| `duskvorn-silver` / `ZrpSilver` | `#BDBDBD` | Muted metadata |
-| `duskvorn-blue.*` / `ZrpBlue` | `#3B82F6` | **Secondary only**: trust/info, admin data viz. Never a primary action, and never a brand surface: the profile activity graph, pinned-post frame, poll selection, bookmark and pin states are all red |
-| `ZrpGreen` | `#22C55E` | Repost / success only |
+| `duskvorn-red` / `DuskVornRed` | `#FF2D2D` | Brand + primary action |
+| `duskvorn-darkRed` / `DuskVornDarkRed` | `#B10000` | Primary action at rest |
+| `duskvorn-deepBlack` / `DuskVornDeepBlack` | `#050505` | Dark ground |
+| `duskvorn-charcoal` / `DuskVornCharcoal` | `#0D0D0D` | Dark raised surface |
+| `duskvorn-silver` / `DuskVornSilver` | `#BDBDBD` | Muted metadata |
+| `duskvorn-blue.*` / `DuskVornBlue` | `#3B82F6` | **Secondary only**: trust/info, admin data viz. Never a primary action, and never a brand surface: the profile activity graph, pinned-post frame, poll selection, bookmark and pin states are all red |
+| `DuskVornGreen` | `#22C55E` | Repost / success only |
 
 `yellow`, `amber` and `orange` are deliberately remapped to neutral greys
 in `tailwind.config.js`. DuskVorn has no warm accent. Do not reintroduce one,
@@ -204,7 +204,7 @@ in **nine** places. Any name rendered before a badge needs
 `weight(1f, fill = false)` + `maxLines = 1` + ellipsis (native), or
 `min-w-0 truncate` on the name and `shrink-0` on the badge (web).
 
-**2. Double-counted insets.** `ZrpNavHost`'s `Scaffold` already applies
+**2. Double-counted insets.** `DuskVornNavHost`'s `Scaffold` already applies
 `padding(innerPadding)`, which under `enableEdgeToEdge()` **is** the
 status-bar inset on top and the bottom-bar-plus-navigation-bar inset
 underneath. A screen inside it that also calls `statusBarsPadding()` or
@@ -225,7 +225,7 @@ Respect `env(safe-area-inset-*)` on web the way `layout.tsx`,
   the app shell pads for it **unconditionally**, so public/auth pages
   carry dead bottom space on mobile. Don't stack `min-h-screen` on top
   of that.
-- Native `ZrpBottomBar` has no route gating: it renders on every route,
+- Native `DuskVornBottomBar` has no route gating: it renders on every route,
   Shorts included.
 
 ---
@@ -261,7 +261,7 @@ Design all four. Missing states are where a product feels cheap.
    Web: `ui/Skeleton.tsx`. Native: `ui/components/PostSkeleton.kt`. A
    centred spinner on a blank page is a last resort.
 2. **Empty**: say what this is, why it is empty, and give the one action
-   that fills it. Native: `ui/components/ZrpEmptyState.kt`. Never a bare
+   that fills it. Native: `ui/components/DuskVornEmptyState.kt`. Never a bare
    "No results".
 3. **Error**: human language plus a retry. Never a raw exception string.
    "Nothing here yet" and "loading failed" must not be the same sentence
@@ -283,7 +283,7 @@ Existing primitives worth knowing:
 
 | Web | Native |
 | --- | --- |
-| `ui/Skeleton.tsx`, `ui/avatar.tsx` | `ZrpEmptyState.kt`, `PostSkeleton.kt` |
+| `ui/Skeleton.tsx`, `ui/avatar.tsx` | `DuskVornEmptyState.kt`, `PostSkeleton.kt` |
 | `PasswordInput.tsx`, `icons/` | `Avatar.kt`, `VerifiedBadge.kt` |
 | `cn()` in `lib/utils.ts` | `Spacing`/`Radius`/`IconSize`/`TouchTarget` |
 | `Loader2` from lucide | `CircularProgressIndicator` |
@@ -300,7 +300,7 @@ none. It is now a `leadingGap` parameter with one default.
 Highest-risk shared surfaces; treat changes as their own PR: web
 `Header`, `Sidebar`, `RightPanel`, `BottomNav`, `PageTransition`,
 `PostCard`, `PostComposer`, `layout.tsx`, `globals.css`; native
-`ZrpNavHost`, `PostCard.kt`, `Avatar.kt`, `VerifiedBadge.kt`, theme files.
+`DuskVornNavHost`, `PostCard.kt`, `Avatar.kt`, `VerifiedBadge.kt`, theme files.
 
 Do not add a dependency for a visual effect. Web has `framer-motion`,
 `tailwind-merge`, `clsx`, `lucide-react`; native has Compose, Coil,
