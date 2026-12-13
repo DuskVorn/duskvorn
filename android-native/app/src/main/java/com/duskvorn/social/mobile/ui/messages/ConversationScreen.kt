@@ -147,7 +147,7 @@ fun ConversationScreen(
     // onAuthorClick/onHashtagClick pair.
     onOpenUserProfile: (String) -> Unit,
     onOpenHashtag: (String) -> Unit,
-    // Hoisted from ZrpSocialApp (MainActivity.kt), not created here - a
+    // Hoisted from DuskVornSocialApp (MainActivity.kt), not created here - a
     // CallViewModel created per-screen (and torn down/disconnected on
     // leaving this screen, as this used to do via DisposableEffect) means
     // a call can only ever be RECEIVED while this exact conversation is
@@ -1133,7 +1133,7 @@ private fun ChatFileRow(url: String, fileName: String, isOwnMessage: Boolean, on
                 if (isOwnMessage) Color.White.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceContainerHighest,
             )
             .combinedClickable(
-                // A file attachment is never a zrp.one in-app route, but
+                // A file attachment is never a duskvorn.one in-app route, but
                 // routing it through the same openLink() as every other
                 // link keeps this one consistent rather than a second,
                 // bespoke ACTION_VIEW call.
