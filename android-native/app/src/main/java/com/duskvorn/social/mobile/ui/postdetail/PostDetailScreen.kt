@@ -46,7 +46,7 @@ import com.duskvorn.social.mobile.ui.comments.CommentsViewModelFactory
 import com.duskvorn.social.mobile.ui.components.ComposerSendButton
 import com.duskvorn.social.mobile.ui.components.EditPostDialog
 import com.duskvorn.social.mobile.ui.components.ReportDialog
-import com.duskvorn.social.mobile.ui.components.ZrpComposerField
+import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
 import com.duskvorn.social.mobile.ui.home.PostCard
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
@@ -60,7 +60,7 @@ import com.duskvorn.social.mobile.util.localizedError
  * thread below, one continuous scroll - matching the website's own
  * /post/[id] page and the iOS app's PostDetailView. Reached only from
  * a "like"/"repost" notification tap and the equivalent push deep link
- * (see ZrpNavHost's "post/{postId}" route) - every other place in the
+ * (see DuskVornNavHost's "post/{postId}" route) - every other place in the
  * app that opens a post (Home, Profile, Search, Bookmarks, etc.) still
  * goes straight to the comments-only screen exactly as before; that is
  * unrelated, pre-existing behavior this screen does not change.
@@ -112,10 +112,10 @@ fun PostDetailScreen(
 
     fun shareComment(comment: Comment) {
         // Matches the "post/{postId}?commentId={commentId}" deep link
-        // registered on ZrpNavHost - a link built with the old
+        // registered on DuskVornNavHost - a link built with the old
         // "?comment=" param name never matched that route at all and
         // silently opened the post with no comment target.
-        val url = "https://zrp.one/post/$postId?commentId=${comment.id}"
+        val url = "https://duskvorn.one/post/$postId?commentId=${comment.id}"
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, url)
@@ -269,10 +269,10 @@ fun PostDetailScreen(
         }
 
         // Comment composer: the shared pill field (explicit onSurface text
-        // colour, red cursor - see ZrpComposerField) plus the one red Send
+        // colour, red cursor - see DuskVornComposerField) plus the one red Send
         // control, bottom-aligned so it stays level with the field's last
         // line as it grows. Sits above the keyboard via the root Column's
-        // imePadding(); no navigationBarsPadding() here because ZrpNavHost's
+        // imePadding(); no navigationBarsPadding() here because DuskVornNavHost's
         // Scaffold already applies that inset.
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Row(
@@ -282,7 +282,7 @@ fun PostDetailScreen(
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            ZrpComposerField(
+            DuskVornComposerField(
                 value = commentsState.draft,
                 onValueChange = { commentsViewModel.onDraftChange(it) },
                 placeholder = if (replyingToUsername != null) {
