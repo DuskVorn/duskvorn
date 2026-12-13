@@ -507,7 +507,7 @@
     <string name="search_date_from">Fra</string>
     <string name="search_date_to">Til</string>
     <string name="search_no_results">Ingen resultater fundet.</string>
-    <string name="home_trending_on_zrp">Populært på DuskVorn</string>
+    <string name="home_trending_on_duskvorn">Populært på DuskVorn</string>
     <string name="home_see_all">Se alle</string>
     <string name="right_panel_who_to_follow">Hvem skal du følge</string>
     <string name="right_panel_trending">Populært</string>
@@ -1412,7 +1412,7 @@
     <string name="trust_category_history">Historik</string>
     <string name="trust_category_profile">Profil</string>
     <string name="trust_category_security">Sikkerhed</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">%1$s opslag og %2$s følgere er i øjeblikket tilknyttet denne offentlige konto.</string>
     <string name="trust_community_participation_title">Deltagelse i fællesskabet</string>
     <string name="trust_days_suffix">%1$d dage.</string>
@@ -1465,7 +1465,7 @@
     <string name="trust_signal_website_desc">Der er tilføjet et websted til profilen.</string>
     <string name="trust_signal_website_title">Websted tilføjet</string>
     <string name="trust_stat_followers">Følgere</string>
-    <string name="trust_stat_on_zrp">På DuskVorn</string>
+    <string name="trust_stat_on_duskvorn">På DuskVorn</string>
     <string name="trust_stat_posts">Opslag</string>
     <string name="trust_transparency_notice">DuskVorn Trust Passport er baseret på konto- og fællesskabssignaler tilgængelige på DuskVorn. Scorer genberegnes automatisk, når de underliggende kontooplysninger eller aktivitet ændrer sig. Passportet afslører ikke e-mailadresser, IP-adresser, private beskeder, moderationsanmeldelser eller andre private kontooplysninger.</string>
     <string name="trust_trust_signals_subtitle">Offentlige signaler brugt til at beregne dette passport.</string>
@@ -1560,7 +1560,7 @@
     <string name="ai_chat_powered_by_deepseek">Drevet af DeepSeek</string>
     <string name="ai_chat_remaining_today">%1$d tilbage i dag</string>
     <string name="ai_chat_suggestion_35_charity">35 %-velgørenhed forklaret</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Hvad er DuskVorn?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Hvad er DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Skriv om velgørenhed</string>
     <string name="ai_page_powered_by">Drevet af DeepSeek · Open source · Gennemsigtig</string>
     <string name="ai_page_subtitle">Spørg om alt. Få hjælp med opslag, lær om DuskVorn, eller chat bare løs.</string>
