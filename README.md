@@ -963,7 +963,7 @@ represents an approved App Store or Google Play listing.
 ### Android
 
 `android-native/` is a Kotlin / Jetpack Compose application
-(`one.zrp.social`, minSdk 24, targetSdk 36) that is replacing the
+(`com.duskvorn.social`, minSdk 24, targetSdk 36) that is replacing the
 Capacitor WebView shell in `android/`. It uses AndroidX and Material 3,
 Navigation Compose, Media3, Coil, WebRTC, LiveKit's Android SDK (Live
 Audio and Live Video), Firebase Cloud Messaging, Google Credential
@@ -973,7 +973,7 @@ It ships full Live Audio and Live Video client screens (rooms, roles,
 moderation, and the gifts/chat/reactions/reminders/replay engagement
 layer) against the backend contract described in
 [DuskVorn Live](#duskvorn-live). It also has a non-custodial Solana **foundation**
-(`.../solana/`, `.../launchpad/`: Base58, Ed25519/PDA derivation, the ZRP
+(`.../solana/`, `.../launchpad/`: Base58, Ed25519/PDA derivation, the DuskVorn
 Launch Program's own PDA derivation, curve math, a transaction compiler
 and a wallet connector) with its own unit tests, but **no DuskVorn Launchpad
 screens built on top of it yet** - see
@@ -999,7 +999,7 @@ frameworks.
 
 It ships full Live Audio and Live Video client screens, including the
 gifts/chat/reactions/reminders/replay engagement layer - see
-[DuskVorn Live](#zrp-live). It has **no ZRP Launchpad implementation at
+[DuskVorn Live](#duskvorn-live). It has **no DuskVorn Launchpad implementation at
 all**: no Solana code exists in `ios-native/` today, and native
 bonding-curve trading is additionally blocked by Apple's crypto/exchange
 policy regardless - see
