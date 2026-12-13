@@ -22,7 +22,7 @@ import androidx.lifecycle.viewModelScope
 import com.duskvorn.social.mobile.data.CallRepository
 import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.IceServerConfig
-import com.duskvorn.social.mobile.network.ZrpSocket
+import com.duskvorn.social.mobile.network.DuskVornSocket
 import org.json.JSONObject as OrgJsonObject
 import org.webrtc.AudioTrack
 import org.webrtc.Camera2Enumerator
@@ -194,7 +194,7 @@ class CallViewModel(
     /** Connects the signaling socket - a call is only reachable while this is alive, matching page.tsx's own page-scoped setupSocket(). */
     fun connectSignaling() {
         if (socket != null) return
-        val liveSocket = ZrpSocket.connect(ApiClient.getTokenStore())
+        val liveSocket = DuskVornSocket.connect(ApiClient.getTokenStore())
         socket = liveSocket
 
         liveSocket.on("incoming-call", Emitter.Listener { args ->
@@ -540,7 +540,7 @@ class CallViewModel(
             if (frontCamera != null) {
                 val capturer = enumerator.createCapturer(frontCamera, null)
                 videoCapturer = capturer
-                val helper = SurfaceTextureHelper.create("ZrpCallCapture", base.eglBaseContext)
+                val helper = SurfaceTextureHelper.create("DuskVornCallCapture", base.eglBaseContext)
                 surfaceTextureHelper = helper
                 val videoSource = factory.createVideoSource(capturer.isScreencast)
                 capturer.initialize(helper, context.applicationContext, videoSource.capturerObserver)
