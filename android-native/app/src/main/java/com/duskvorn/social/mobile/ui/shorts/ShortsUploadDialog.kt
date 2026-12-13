@@ -62,13 +62,13 @@ import androidx.media3.ui.PlayerView
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.PostsRepository
 import com.duskvorn.social.mobile.network.Post
-import com.duskvorn.social.mobile.ui.components.ZrpComposerField
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.getPlanLimits
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Shorts' "Post a Short" - ported from ShortUploadModal.tsx: a
+ * DuskVorn Shorts' "Post a Short" - ported from ShortUploadModal.tsx: a
  * centered modal card over the feed (not a full-screen route, matching
  * the website's own overlay presentation), a 9:16 video picker/preview,
  * a caption field capped at the real per-plan post length, and the
@@ -241,7 +241,7 @@ fun ShortsUploadDialog(onDismiss: () -> Unit, onPosted: (Post) -> Unit) {
                         }
                     }
 
-                    ZrpComposerField(
+                    DuskVornComposerField(
                         value = state.caption,
                         onValueChange = { if (it.length <= limits.postLength) viewModel.onCaptionChange(it) },
                         placeholder = stringResource(R.string.shorts_upload_caption_placeholder),
@@ -271,7 +271,7 @@ fun ShortsUploadDialog(onDismiss: () -> Unit, onPosted: (Post) -> Unit) {
                     Button(
                         onClick = { viewModel.submit(contentResolver) },
                         enabled = state.fileUri != null && !state.uploading,
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 12.dp, bottom = 16.dp),
