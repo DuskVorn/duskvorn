@@ -1,6 +1,6 @@
 name: CI
 
-# The JavaScript side of ZRP had no test gate at all. 1545 tests existed
+# The JavaScript side of DuskVorn had no test gate at all. 1545 tests existed
 # across 126 files and no workflow ran a single one of them - the only
 # automated JS checks were `tsc --noEmit` and `next build`, and those ran
 # incidentally, inside android-release.yml, because the Capacitor wrapper
