@@ -48,7 +48,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminAppeal
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val STATUS_FILTERS = listOf("pending", "upheld", "overturned", "all")
@@ -187,10 +187,10 @@ private fun AppealRow(appeal: AdminAppeal, isUpdating: Boolean, onResolve: () ->
                 text = appealStatusLabel(appeal.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -235,7 +235,7 @@ private fun AppealRow(appeal: AdminAppeal, isUpdating: Boolean, onResolve: () ->
         } else if (appeal.status == "pending") {
             Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 TextButton(onClick = onResolve) {
-                    Text(stringResource(R.string.admin_appeals_resolve), color = ZrpRed)
+                    Text(stringResource(R.string.admin_appeals_resolve), color = DuskVornRed)
                 }
             }
         }
@@ -286,7 +286,7 @@ private fun DecisionModal(onDismiss: () -> Unit, onConfirm: (status: String, not
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(selectedDecision, note) }) {
-                Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
             }
         },
         dismissButton = {
