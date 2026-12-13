@@ -15,7 +15,7 @@ import com.duskvorn.social.mobile.util.aggregateUnreadCount
 // Same 30s interval web's UnreadCountContext.tsx polls both unread
 // counts at, in addition to its live socket listeners - this app has no
 // app-wide socket these nav-level ViewModels could listen on the way
-// web does (see ZrpSocket's own one-socket-per-screen convention; the
+// web does (see DuskVornSocket's own one-socket-per-screen convention; the
 // only session-long socket is CallViewModel's own signaling connection,
 // which carries no unread-count events), so without this poll a new DM
 // or notification never bumped either badge until the user switched
