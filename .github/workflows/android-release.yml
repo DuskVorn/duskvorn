@@ -1,6 +1,6 @@
 name: Android Release Build
 
-# Builds the ZRP Social Android App Bundle (.aab) for Google Play.
+# Builds the legacy DuskVorn Capacitor Android App Bundle (.aab) for Google Play.
 #
 # This runs on GitHub's own infrastructure specifically because the
 # Android SDK (dl.google.com) isn't reachable from every development
@@ -146,7 +146,7 @@ jobs:
             exit 0
           fi
 
-          KEYSTORE_PATH="$RUNNER_TEMP/zrp-release.keystore"
+          KEYSTORE_PATH="$RUNNER_TEMP/duskvorn-release.keystore"
 
           # A base64 secret pasted through different tools/clipboards/
           # OSes can pick up stray whitespace, CRLF line endings, or a
@@ -164,7 +164,7 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$KEYSTORE_PATH" 2>/dev/null || true
 
           if [ ! -s "$KEYSTORE_PATH" ]; then
-            echo "::error::ANDROID_KEYSTORE_BASE64 did not decode to a non-empty file - its stored value is not valid base64 even after stripping whitespace. This usually means the secret was set from the wrong source (e.g. a filename or an error message pasted in by mistake, not the actual base64 output) rather than just formatting noise. Regenerate it directly from the real keystore and reset the repository secret, e.g.: base64 -w0 zrp-upload-key.jks | gh secret set ANDROID_KEYSTORE_BASE64 - piped straight in, without going through an intermediate text file."
+            echo "::error::ANDROID_KEYSTORE_BASE64 did not decode to a non-empty file - its stored value is not valid base64 even after stripping whitespace. This usually means the secret was set from the wrong source (e.g. a filename or an error message pasted in by mistake, not the actual base64 output) rather than just formatting noise. Regenerate it directly from the real keystore and reset the repository secret, e.g.: base64 -w0 duskvorn-upload-key.jks | gh secret set ANDROID_KEYSTORE_BASE64 - piped straight in, without going through an intermediate text file."
             rm -f "$KEYSTORE_PATH"
             exit 1
           fi
@@ -202,7 +202,7 @@ jobs:
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zrp-social-release-aab
+          name: duskvorn-capacitor-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30
@@ -213,4 +213,4 @@ jobs:
       # remainder of the job (e.g. in later steps' working directory).
       - name: Clean up temporary signing material
         if: always()
-        run: rm -f "$RUNNER_TEMP/zrp-release.keystore" android/keystore.properties
+        run: rm -f "$RUNNER_TEMP/duskvorn-release.keystore" android/keystore.properties
