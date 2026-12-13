@@ -12,6 +12,6 @@ package com.duskvorn.social.mobile.data
  * substitute the real, translated string instead of showing English to
  * every non-English user on any network hiccup.
  */
-object ZrpErrors {
+object DuskVornErrors {
     const val NETWORK = "Couldn't reach DuskVorn. Check your connection and try again."
 }
