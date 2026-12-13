@@ -92,7 +92,7 @@ import com.duskvorn.social.mobile.ui.components.DuskVornComposerField
 import com.duskvorn.social.mobile.ui.components.applyMentionSelection
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.PollLimits
 import com.duskvorn.social.mobile.util.getPlanLimits
 import com.duskvorn.social.mobile.util.localizedError
@@ -433,7 +433,7 @@ fun CreatePostScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = Spacing.sm),
-                color = ZrpRed,
+                color = DuskVornRed,
             )
         }
 
@@ -476,7 +476,7 @@ fun CreatePostScreen(
             ) {
                 val isScheduling = state.isScheduling
                 val scheduleColors = if (isScheduling) {
-                    ButtonDefaults.outlinedButtonColors(contentColor = ZrpRed)
+                    ButtonDefaults.outlinedButtonColors(contentColor = DuskVornRed)
                 } else {
                     ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -611,7 +611,7 @@ fun CreatePostScreen(
                             Icon(
                                 Icons.Filled.Poll,
                                 contentDescription = stringResource(R.string.createpost_poll_toggle_cd),
-                                tint = if (state.showPollBuilder) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (state.showPollBuilder) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
@@ -641,7 +641,7 @@ fun CreatePostScreen(
                     isPosting = state.isPosting,
                     isUploading = state.isUploading,
                 ),
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             ) {
                 if (state.isPosting) {
                     CircularProgressIndicator(
@@ -791,8 +791,8 @@ private fun mediaErrorMessage(error: MediaValidationError): String = when (error
 
 /**
  * One pill in the "Post as:" type selector - the selected type filled
- * solid [ZrpRed], the others outlined, matching PostComposer.tsx's own
- * `postType === X ? "bg-zrp-red text-white ..." : "border-gray-300 ..."`
+ * solid [DuskVornRed], the others outlined, matching PostComposer.tsx's own
+ * `postType === X ? "bg-duskvorn-red text-white ..." : "border-gray-300 ..."`
  * pill styling exactly.
  */
 @Composable
@@ -801,7 +801,7 @@ private fun PostTypePill(label: String, selected: Boolean, onClick: () -> Unit) 
         Button(
             onClick = onClick,
             contentPadding = PaddingValues(horizontal = Spacing.md, vertical = Spacing.xs),
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
         ) {
             Text(label, style = MaterialTheme.typography.labelMedium)
         }

@@ -105,7 +105,7 @@
     <string name="api_keys_col_actions">Veprimet</string>
     <string name="api_keys_never">Kurrë</string>
     <string name="api_keys_how_to_use">Si të përdorni çelësat tuaj API</string>
-    <string name="api_keys_how_to_use_desc">Përdorni çelësin tuaj API për të autentifikuar kërkesat në API e ZRP. Përfshijeni atë në kokën e Autorizimit si një token Bearer.</string>
+    <string name="api_keys_how_to_use_desc">Përdorni çelësin tuaj API për të autentifikuar kërkesat në API e DuskVorn. Përfshijeni atë në kokën e Autorizimit si një token Bearer.</string>
     <string name="api_keys_example_curl">Shembull me curl</string>
     <string name="api_keys_copied">U kopjua!</string>
     <string name="api_keys_copy">Kopjo</string>
@@ -199,7 +199,7 @@
     <string name="nav_opportunity">Mundësi</string>
     <string name="nav_aid">Ndihma</string>
     <string name="nav_ambassadors">Ambasadorët Globalë</string>
-    <string name="nav_ai">IA e ZRP</string>
+    <string name="nav_ai">IA e DuskVorn</string>
     <string name="nav_creator_studio">Studio i Krijuesit</string>
     <string name="nav_admin">Admin</string>
     <string name="nav_shorts">Video të shkurtra</string>
@@ -465,7 +465,7 @@
     <string name="feed_for_you">Për ju</string>
     <string name="feed_following">Duke ndjekur</string>
     <string name="search_placeholder">Kërko përdorues, postime, hashtags...</string>
-    <string name="search_discover_section_title">Eksploro ZRP</string>
+    <string name="search_discover_section_title">Eksploro DuskVorn</string>
     <string name="search_discover_section_subtitle">Muzikë, treg, punë, lojëra, lajme, IA dhe më shumë</string>
     <string name="search_users_tab">Përdoruesit (%1$d)</string>
     <string name="search_posts_tab">Postimet (%1$d)</string>
@@ -509,7 +509,7 @@
     <string name="search_date_from">Nga</string>
     <string name="search_date_to">Deri</string>
     <string name="search_no_results">Nuk u gjet asnjë rezultat.</string>
-    <string name="home_trending_on_zrp">Në trend në ZRP</string>
+    <string name="home_trending_on_duskvorn">Në trend në DuskVorn</string>
     <string name="home_see_all">Shiko të gjitha</string>
     <string name="right_panel_who_to_follow">Kë të ndiqni</string>
     <string name="right_panel_trending">Kryesore</string>
@@ -608,7 +608,7 @@
     <string name="moderation_muted_explanation">Përdoruesit që heshtni nuk do të mund të ndërveprojnë me ju, dhe postimet e tyre do të fshihen nga furnizimi juaj.</string>
     <string name="moderation_muted_count">%1$d të heshtur</string>
     <string name="moderation_muted_on">Heshtur më %1$s</string>
-    <string name="music_title">ZRP Music</string>
+    <string name="music_title">DuskVorn Music</string>
     <string name="music_verified_artist">Artist i verifikuar</string>
     <string name="music_like">Pëlqej</string>
     <string name="music_pause">Pauzë</string>
@@ -685,7 +685,7 @@
     <string name="profile_view_photo">Shiko foton e %1$s</string>
     <string name="profile_upload_avatar_failed">Ngarkimi i fotos së profilit dështoi</string>
     <string name="profile_upload_banner_failed">Ngarkimi i banderolës dështoi</string>
-    <string name="auth_welcome_title">ZRP Social</string>
+    <string name="auth_welcome_title">DuskVorn Social</string>
     <string name="auth_about_subtitle">Platforma Zvicerane Evropiane e Mediave Sociale</string>
     <string name="auth_right_panel_footer_text">35% e fitimeve shkojnë për bamirësi 🧡</string>
     <string name="auth_join_community">Bashkohuni me komunitetin</string>
@@ -726,7 +726,7 @@
     <string name="onboarding_step_profile">Profili</string>
     <string name="onboarding_step_follow">Ndiq</string>
     <string name="onboarding_step_done">Përfunduar</string>
-    <string name="onboarding_welcome_title">Mirë se vini në ZRP! 👋</string>
+    <string name="onboarding_welcome_title">Mirë se vini në DuskVorn! 👋</string>
     <string name="onboarding_setup_subtitle">Rregulloni profilin tuaj për të filluar.</string>
     <string name="onboarding_profile_picture">Foto e profilit</string>
     <string name="onboarding_upload">Ngarko</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Nuk ka sugjerime të disponueshme.</string>
     <string name="onboarding_users_selected">%1$d përdorues të zgjedhur</string>
     <string name="onboarding_done_title">Gjithçka është gati!</string>
-    <string name="onboarding_done_subtitle">Profili juaj është gati. Le të fillojmë eksplorimin në ZRP Social.</string>
+    <string name="onboarding_done_subtitle">Profili juaj është gati. Le të fillojmë eksplorimin në DuskVorn Social.</string>
     <string name="onboarding_skip">Kaloje për tani</string>
     <string name="onboarding_continue">Vazhdo</string>
     <string name="onboarding_finish">Përfundo</string>
@@ -846,10 +846,10 @@
     <!-- Music Studio: Artist Profile -->
     <string name="music_shell_studio_label">Studio Muzikore</string>
     <string name="music_shell_studio_eyebrow">Mjete për krijuesit</string>
-    <string name="music_shell_studio_description">Publiko muzikën tënde direkt në ZRP.</string>
+    <string name="music_shell_studio_description">Publiko muzikën tënde direkt në DuskVorn.</string>
     <string name="music_shell_gate_title">Studio Muzikore - Kërkohet statusi Artist ose Krijues</string>
-    <string name="music_shell_gate_body">Dëgjimi i ZRP Music është i hapur për të gjithë. Publikimi i muzikës kërkon status të miratuar Krijuesi ose profil të verifikuar Artisti Muzikor.</string>
-    <string name="music_shell_pending_verification">Profili yt si artist është dorëzuar dhe pret verifikim nga stafi i ZRP.</string>
+    <string name="music_shell_gate_body">Dëgjimi i DuskVorn Music është i hapur për të gjithë. Publikimi i muzikës kërkon status të miratuar Krijuesi ose profil të verifikuar Artisti Muzikor.</string>
+    <string name="music_shell_pending_verification">Profili yt si artist është dorëzuar dhe pret verifikim nga stafi i DuskVorn.</string>
     <string name="music_shell_apply_intro_prefix">Krijo një profil artisti për të aplikuar për verifikim si Artist Muzikor, ose</string>
     <string name="music_shell_apply_intro_link">apliko për status Krijuesi</string>
     <string name="music_shell_apply_intro_suffix">nga cilësimet e tua.</string>
@@ -873,7 +873,7 @@
     <string name="music_shell_cover_artwork_label">Kopertina</string>
     <string name="music_shell_publish_track">Publiko këngën</string>
     <string name="music_shell_publishing">Duke publikuar...</string>
-    <string name="music_shell_upload_hint">Audio dhe kopertina ngarkohen direkt në hapësirën tënde ekzistuese të ruajtjes në ZRP.</string>
+    <string name="music_shell_upload_hint">Audio dhe kopertina ngarkohen direkt në hapësirën tënde ekzistuese të ruajtjes në DuskVorn.</string>
     <string name="music_shell_publish_failed_default">Publikimi dështoi. Provo përsëri.</string>
     <string name="music_shell_empty_file_error">"%1$s" nuk mund të lexohej - skedari mund të jetë ende duke u shkarkuar nga iCloud ose ofruesi yt i ruajtjes në cloud. Prit derisa të përfundojë shkarkimi, pastaj provo përsëri.</string>
     <string name="music_studio_delete_track_title">Fshi këngën</string>
@@ -917,8 +917,8 @@
     <string name="music_studio_track_deleted_msg">Kënga u fshi.</string>
     <string name="music_studio_track_updated_msg">Kënga u përditësua.</string>
     <string name="music_studio_tab_albums">Albumet</string>
-    <!-- ZRP Market Plus: browse/detail/favorites (native phase 1) -->
-    <string name="marketplace_discover_entry">Zbulo ZRP Market Plus</string>
+    <!-- DuskVorn Market Plus: browse/detail/favorites (native phase 1) -->
+    <string name="marketplace_discover_entry">Zbulo DuskVorn Market Plus</string>
     <string name="marketplace_category_luxury_cars">Makina Luksoze dhe Ekzotike</string>
     <string name="marketplace_category_yachts_boats">Jahte dhe Varka</string>
     <string name="marketplace_category_private_aircraft">Avionë Privatë dhe Helikopterë</string>
@@ -926,8 +926,8 @@
     <string name="marketplace_category_luxury_real_estate">Prona të Luksit</string>
     <string name="marketplace_category_watches_jewelry">Orë dhe Bizhuteri</string>
     <string name="marketplace_category_other_luxury">Pasuri të Tjera Luksoze</string>
-    <string name="marketplace_hero_title">ZRP Market Plus</string>
-    <string name="marketplace_hero_subtitle">Marketplace i luksit për anëtarët e verifikuar të ZRP - makina ekzotike, jahte, avionë privatë, prona dhe më shumë.</string>
+    <string name="marketplace_hero_title">DuskVorn Market Plus</string>
+    <string name="marketplace_hero_subtitle">Marketplace i luksit për anëtarët e verifikuar të DuskVorn - makina ekzotike, jahte, avionë privatë, prona dhe më shumë.</string>
     <string name="marketplace_search_placeholder">Kërko shpallje...</string>
     <string name="marketplace_search">Kërko</string>
     <string name="marketplace_browse_categories">Shfleto Kategoritë</string>
@@ -957,8 +957,8 @@
     <string name="marketplace_verified_seller">Shitës i Verifikuar</string>
     <string name="marketplace_view_trust_passport">Shiko Trust Passport</string>
     <string name="marketplace_contact_seller">Kontakto Shitësin</string>
-    <string name="marketplace_safety_tip">Për sigurinë tuaj, mbajeni komunikimin brenda ZRP dhe mos dërgoni kurrë pagesë përpara se ta verifikoni artikullin personalisht.</string>
-    <!-- ZRP Market Plus: create/edit listing + My Listings (native phase 2) -->
+    <string name="marketplace_safety_tip">Për sigurinë tuaj, mbajeni komunikimin brenda DuskVorn dhe mos dërgoni kurrë pagesë përpara se ta verifikoni artikullin personalisht.</string>
+    <!-- DuskVorn Market Plus: create/edit listing + My Listings (native phase 2) -->
     <string name="marketplace_my_listings">Shpalljet e Mia</string>
     <string name="marketplace_err_category_required">Ju lutemi zgjidhni një kategori.</string>
     <string name="marketplace_err_photo_required">Kërkohet të paktën një foto.</string>
@@ -973,7 +973,7 @@
     <string name="marketplace_video_optional">Video (opsionale)</string>
     <string name="marketplace_add_video">Shto Video</string>
     <string name="marketplace_moderation_note">Çdo shpallje shqyrtohet nga ekipi ynë përpara se të publikohet, zakonisht brenda 24 orëve.</string>
-    <string name="marketplace_create_listing_note">Publiko artikullin tënd për komunitetin e verifikuar të blerësve dhe shitësve të ZRP.</string>
+    <string name="marketplace_create_listing_note">Publiko artikullin tënd për komunitetin e verifikuar të blerësve dhe shitësve të DuskVorn.</string>
     <string name="marketplace_submit_listing">Dërgo për Shqyrtim</string>
     <string name="marketplace_submitting">Duke dërguar...</string>
     <string name="marketplace_err_update_failed">Përditësimi i shpalljes dështoi. Provoni përsëri.</string>
@@ -997,8 +997,8 @@
     <string name="marketplace_status_sold">Shitur</string>
     <string name="marketplace_status_expired">Skaduar</string>
     <string name="marketplace_status_removed">Hequr</string>
-    <!-- ZRP OPPORTUNITY (native parity) -->
-    <string name="opportunity_discover_entry">Zbulo ZRP OPPORTUNITY</string>
+    <!-- DuskVorn OPPORTUNITY (native parity) -->
+    <string name="opportunity_discover_entry">Zbulo DuskVorn OPPORTUNITY</string>
     <string name="opportunity_add_skill">Shto</string>
     <string name="opportunity_all_types">Të gjitha llojet</string>
     <string name="opportunity_app_status_accepted">Pranuar</string>
@@ -1020,7 +1020,7 @@
     <string name="opportunity_compensation_placeholder">p.sh. 50-70 mijë €/vit, pa pagesë - kredite akademike</string>
     <string name="opportunity_cover_note_label">Letër Motivimi (opsionale)</string>
     <string name="opportunity_cover_note_placeholder">Trego pse je i/e përshtatshëm/e...</string>
-    <string name="opportunity_create_subtitle">Publiko një punë, praktikë, bursë, mentorim ose bashkëpunim për komunitetin e ZRP.</string>
+    <string name="opportunity_create_subtitle">Publiko një punë, praktikë, bursë, mentorim ose bashkëpunim për komunitetin e DuskVorn.</string>
     <string name="opportunity_create_title">Publiko një Mundësi</string>
     <string name="opportunity_deadline_label">Afati (opsional)</string>
     <string name="opportunity_description_label">Përshkrimi</string>
@@ -1030,11 +1030,11 @@
     <string name="opportunity_err_load_failed">Ngarkimi i kësaj shpalljeje dështoi.</string>
     <string name="opportunity_err_resume_upload_failed">Ngarkimi i CV-së dështoi.</string>
     <string name="opportunity_err_title_required">Kërkohet një titull.</string>
-    <string name="opportunity_external_url_hint">Nëse vendoset, kandidatët do të dërgohen te ky lidhje në vend të aplikimit në ZRP.</string>
+    <string name="opportunity_external_url_hint">Nëse vendoset, kandidatët do të dërgohen te ky lidhje në vend të aplikimit në DuskVorn.</string>
     <string name="opportunity_external_url_label">Lidhja Aplikimit të Jashtëm (opsionale)</string>
     <string name="opportunity_external_url_placeholder">https://...</string>
-    <string name="opportunity_hero_subtitle">Punë, punë në distancë, praktika, bursa, mentorim, projekte freelance dhe bashkëpunim - të mundësuara nga komuniteti i ZRP.</string>
-    <string name="opportunity_hero_title">ZRP OPPORTUNITY</string>
+    <string name="opportunity_hero_subtitle">Punë, punë në distancë, praktika, bursa, mentorim, projekte freelance dhe bashkëpunim - të mundësuara nga komuniteti i DuskVorn.</string>
+    <string name="opportunity_hero_title">DuskVorn OPPORTUNITY</string>
     <string name="opportunity_is_paid">Kjo është e paguar</string>
     <string name="opportunity_location_label">Vendndodhja (opsionale)</string>
     <string name="opportunity_login_to_apply">Identifikohu për të Aplikuar</string>
@@ -1090,8 +1090,8 @@
     <string name="opportunity_uploading">Duke ngarkuar...</string>
     <string name="opportunity_view_applicants">Kandidatët (%1$d)</string>
     <string name="opportunity_view_resume">Shiko CV-në</string>
-    <!-- ZRP Aid (native parity) -->
-    <string name="aid_discover_entry">Zbulo ZRP HELP</string>
+    <!-- DuskVorn Aid (native parity) -->
+    <string name="aid_discover_entry">Zbulo DuskVorn HELP</string>
     <string name="aid_add_images">Shto Foto</string>
     <string name="aid_all_categories">Të gjitha kategoritë</string>
     <string name="aid_amount_label">Shuma (USDC)</string>
@@ -1109,7 +1109,7 @@
     <string name="aid_confirm_withdrawal">Konfirmo</string>
     <string name="aid_contributions_count">%1$d kontribute</string>
     <string name="aid_create_campaign">Krijo Fushatë</string>
-    <string name="aid_create_subtitle">Publiko një fushatë humanitare transparente për komunitetin e ZRP.</string>
+    <string name="aid_create_subtitle">Publiko një fushatë humanitare transparente për komunitetin e DuskVorn.</string>
     <string name="aid_create_title">Krijo një Fushatë</string>
     <string name="aid_description_label">Përshkrimi</string>
     <string name="aid_err_create_failed">Krijimi i fushatës dështoi. Provo përsëri.</string>
@@ -1127,7 +1127,7 @@
     <string name="aid_err_withdraw_failed">Kërkesa për tërheqje dështoi.</string>
     <string name="aid_goal_amount_label">Shuma Synim (USDC)</string>
     <string name="aid_hero_subtitle">Një hapësirë humanitare e verifikuar për njerëzit dhe komunitetet e prekura nga lufta, katastrofat, varfëria ose urgjencat.</string>
-    <string name="aid_hero_title">ZRP HELP</string>
+    <string name="aid_hero_title">DuskVorn HELP</string>
     <string name="aid_images_label">Fotot</string>
     <string name="aid_location_label">Vendndodhja (opsionale)</string>
     <string name="aid_moderation_note">Çdo fushatë shqyrtohet nga ekipi ynë përpara publikimit, zakonisht brenda 24 orëve.</string>
@@ -1149,7 +1149,7 @@
     <string name="aid_offer_status_pending">Në pritje</string>
     <string name="aid_offers_count">%1$d oferta</string>
     <string name="aid_offers_review_title">Ofertat për Ndihmë</string>
-    <string name="aid_org_only_note">Vetëm organizatat e verifikuara mund të publikojnë një fushatë ZRP HELP. Kontakto mbështetjen për t\'u verifikuar.</string>
+    <string name="aid_org_only_note">Vetëm organizatat e verifikuara mund të publikojnë një fushatë DuskVorn HELP. Kontakto mbështetjen për t\'u verifikuar.</string>
     <string name="aid_proof_label">Dokumentacion Mbështetës</string>
     <string name="aid_publish">Publiko Fushatën</string>
     <string name="aid_publishing">Duke publikuar...</string>
@@ -1168,12 +1168,12 @@
     <string name="aid_status_removed">Hequr</string>
     <string name="aid_title_label">Titulli</string>
     <string name="aid_withdrawal_requested">Tërheqja u kërkua. Do të përpunohet brenda 24-48 orëve.</string>
-    <!-- ZRP PLAY (native parity) -->
-    <string name="play_discover_entry">Zbulo ZRP PLAY</string>
+    <!-- DuskVorn PLAY (native parity) -->
+    <string name="play_discover_entry">Zbulo DuskVorn PLAY</string>
     <string name="play_accept">Prano</string>
     <string name="play_accepted">E pranuar</string>
     <string name="play_achievements">Arritjet</string>
-    <string name="play_achievements_subtitle">Zhblloko stema teksa luan ZRP PLAY.</string>
+    <string name="play_achievements_subtitle">Zhblloko stema teksa luan DuskVorn PLAY.</string>
     <string name="play_achievements_title">Arritjet</string>
     <string name="play_active_duels">Duele aktive</string>
     <string name="play_add_option">Shto opsion</string>
@@ -1190,7 +1190,7 @@
     <string name="play_challenges_completed">Sfida të Përfunduara</string>
     <string name="play_completed">Përfunduar</string>
     <string name="play_create_challenge">Krijo Sfidë</string>
-    <string name="play_create_subtitle">Krijo një sfidë kuizi, memorie ose logjike për komunitetin e ZRP PLAY.</string>
+    <string name="play_create_subtitle">Krijo një sfidë kuizi, memorie ose logjike për komunitetin e DuskVorn PLAY.</string>
     <string name="play_create_title">Krijo një Sfidë</string>
     <string name="play_decline">Refuzo</string>
     <string name="play_declined">E refuzuar</string>
@@ -1206,7 +1206,7 @@
     <string name="play_duel_result_win">Fitove!</string>
     <string name="play_duel_sent">Sfida e duelit u dërgua!</string>
     <string name="play_duels_played">Duele të Luajtura</string>
-    <string name="play_duels_subtitle">Sfido miqtë e tu në duele ZRP PLAY 1 kundër 1.</string>
+    <string name="play_duels_subtitle">Sfido miqtë e tu në duele DuskVorn PLAY 1 kundër 1.</string>
     <string name="play_duels_title">Duele</string>
     <string name="play_duels_won">Duele të Fituara</string>
     <string name="play_err_create_failed">Krijimi i sfidës dështoi. Provo përsëri.</string>
@@ -1219,8 +1219,8 @@
     <string name="play_finish">Përfundo</string>
     <string name="play_generate">Gjenero</string>
     <string name="play_generating">Duke gjeneruar...</string>
-    <string name="play_hero_subtitle">Lojëra të shpejta, duele dhe sfida ditore - të mundësuara nga komuniteti i ZRP.</string>
-    <string name="play_hero_title">ZRP PLAY</string>
+    <string name="play_hero_subtitle">Lojëra të shpejta, duele dhe sfida ditore - të mundësuara nga komuniteti i DuskVorn.</string>
+    <string name="play_hero_title">DuskVorn PLAY</string>
     <string name="play_incoming_duels">Sfida të Ardhura</string>
     <string name="play_leaderboard">Renditja</string>
     <string name="play_leaderboard_title">Renditja</string>
@@ -1293,7 +1293,7 @@
     <string name="play_sharing">Duke shpërndarë...</string>
     <string name="play_share_success">U shpërnda në feed-in tënd!</string>
     <string name="play_err_share_failed">Shpërndarja e rezultatit tënd dështoi. Provo përsëri.</string>
-    <!-- ZRP News (native parity) -->
+    <!-- DuskVorn News (native parity) -->
     <string name="news_filter_all">Të gjitha</string>
     <string name="news_subtitle">Lajme dhe histori të pavarura nga Zvicra, Evropa dhe bota.</string>
     <string name="news_retry">Provo përsëri</string>
@@ -1305,9 +1305,9 @@
     <string name="news_load_more">Ngarko më shumë</string>
     <string name="news_loading_more">Duke ngarkuar...</string>
     <string name="news_err_failed_load">Ngarkimi i lajmeve dështoi</string>
-    <string name="news_err_unable_to_load">ZRP News nuk mund të ngarkohet tani.</string>
-    <string name="news_back_to_list">Kthehu te ZRP News</string>
-    <string name="news_more_news">Më shumë ZRP News</string>
+    <string name="news_err_unable_to_load">DuskVorn News nuk mund të ngarkohet tani.</string>
+    <string name="news_back_to_list">Kthehu te DuskVorn News</string>
+    <string name="news_more_news">Më shumë DuskVorn News</string>
     <string name="news_source">Burimi</string>
     <string name="news_category_world">Bota</string>
     <string name="news_category_europe">Evropa</string>
@@ -1321,9 +1321,9 @@
     <string name="news_category_culture">Kultura</string>
     <string name="news_category_community">Komuniteti</string>
     <string name="news_category_gaming">Lojëra Video</string>
-    <string name="news_title">ZRP News</string>
-    <string name="news_discover_entry">Zbulo ZRP News</string>
-    <!-- ZRP Shorts (native parity) -->
+    <string name="news_title">DuskVorn News</string>
+    <string name="news_discover_entry">Zbulo DuskVorn News</string>
+    <!-- DuskVorn Shorts (native parity) -->
     <string name="shorts_back">Prapa</string>
     <string name="shorts_post_a_short">Posto një Short</string>
     <string name="shorts_mute">Hesht zërin</string>
@@ -1365,7 +1365,7 @@
     <string name="shorts_premium_locked_cta">Shiko postimin</string>
     <string name="caption_view_more">Shiko më shumë</string>
     <string name="caption_view_less">Shiko më pak</string>
-    <!-- ZRP Creator Studio (native parity) -->
+    <!-- DuskVorn Creator Studio (native parity) -->
     <string name="creator_amount_usdc_label">Shuma (USDC)</string>
     <string name="creator_available_balance">Bilanci i disponueshëm: %1$s</string>
     <string name="creator_enter_amount_placeholder">Shkruaj shumën</string>
@@ -1420,7 +1420,7 @@
     <string name="creator_audience_new_followers_per_day_title">Ndjekës të rinj në ditë</string>
     <string name="creator_audience_new_last_30_days">Të rinj, 30 ditët e fundit</string>
     <string name="creator_audience_total_followers">Ndjekës gjithsej</string>
-    <!-- ZRP Trust Passport (native parity) -->
+    <!-- DuskVorn Trust Passport (native parity) -->
     <string name="trust_account_age_footnote">Mosha e llogarisë llogaritet automatikisht nga data origjinale e krijimit të llogarisë.</string>
     <string name="trust_account_age_label">Mosha e llogarisë:</string>
     <string name="trust_account_history_title">Historia e llogarisë</string>
@@ -1432,19 +1432,19 @@
     <string name="trust_category_history">Historia</string>
     <string name="trust_category_profile">Profili</string>
     <string name="trust_category_security">Siguria</string>
-    <string name="trust_category_zrp">ZRP</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">%1$s postime dhe %2$s ndjekës aktualisht lidhen me këtë llogari publike.</string>
     <string name="trust_community_participation_title">Pjesëmarrja në komunitet</string>
     <string name="trust_days_suffix">%1$d ditë.</string>
     <string name="trust_err_unable_to_load">Nuk mund të ngarkohet kjo Pasaportë Besimi.</string>
     <string name="trust_header_subtitle">Sinjale besimi transparente</string>
-    <string name="trust_header_title">Pasaporta e Besimit ZRP</string>
-    <string name="trust_joined_in">U bashkua me ZRP në %1$s.</string>
-    <string name="trust_level_desc_excellent">Kjo llogari ka një koleksion të fortë sinjalesh pozitive besimi ZRP.</string>
+    <string name="trust_header_title">Pasaporta e Besimit DuskVorn</string>
+    <string name="trust_joined_in">U bashkua me DuskVorn në %1$s.</string>
+    <string name="trust_level_desc_excellent">Kjo llogari ka një koleksion të fortë sinjalesh pozitive besimi DuskVorn.</string>
     <string name="trust_level_desc_good">Kjo llogari ka vendosur disa sinjale pozitive besimi.</string>
-    <string name="trust_level_desc_high">Kjo llogari ka një histori të fortë sinjalesh pozitive besimi ZRP.</string>
-    <string name="trust_level_desc_low">Kjo llogari ende po ndërton historinë e saj të besimit në ZRP.</string>
-    <string name="trust_level_desc_moderate">Kjo llogari është duke ndërtuar një histori në ZRP.</string>
+    <string name="trust_level_desc_high">Kjo llogari ka një histori të fortë sinjalesh pozitive besimi DuskVorn.</string>
+    <string name="trust_level_desc_low">Kjo llogari ende po ndërton historinë e saj të besimit në DuskVorn.</string>
+    <string name="trust_level_desc_moderate">Kjo llogari është duke ndërtuar një histori në DuskVorn.</string>
     <string name="trust_level_excellent">Besim i Shkëlqyer</string>
     <string name="trust_level_good">Besim i Mirë</string>
     <string name="trust_level_high">Besim i Lartë</string>
@@ -1456,64 +1456,64 @@
     <string name="trust_out_of_100">/ 100</string>
     <string name="trust_private_account_desc">Disa aktivitete të profilit janë qëllimisht private. Pasaporta e Besimit nuk zbulon informacione private të llogarisë.</string>
     <string name="trust_private_account_title">Llogari private</string>
-    <string name="trust_score_footnote">Rezultati llogaritet automatikisht nga sinjalet e disponueshme të besimit ZRP.</string>
-    <string name="trust_signal_account_age_desc_established">Kjo llogari ka qenë aktive në ZRP për të paktën një vit.</string>
-    <string name="trust_signal_account_age_desc_history_plural">Kjo llogari ka qenë në ZRP për %1$d muaj.</string>
-    <string name="trust_signal_account_age_desc_history_singular">Kjo llogari ka qenë në ZRP për %1$d muaj.</string>
+    <string name="trust_score_footnote">Rezultati llogaritet automatikisht nga sinjalet e disponueshme të besimit DuskVorn.</string>
+    <string name="trust_signal_account_age_desc_established">Kjo llogari ka qenë aktive në DuskVorn për të paktën një vit.</string>
+    <string name="trust_signal_account_age_desc_history_plural">Kjo llogari ka qenë në DuskVorn për %1$d muaj.</string>
+    <string name="trust_signal_account_age_desc_history_singular">Kjo llogari ka qenë në DuskVorn për %1$d muaj.</string>
     <string name="trust_signal_account_age_title_established">Llogari e konsoliduar</string>
     <string name="trust_signal_account_age_title_history">Historia e llogarisë</string>
     <string name="trust_signal_avatar_desc">Një foto profili është shtuar në llogari.</string>
     <string name="trust_signal_avatar_title">Foto profili e shtuar</string>
     <string name="trust_signal_bio_desc">Llogaria ka dhënë informacion profili.</string>
     <string name="trust_signal_bio_title">Bio profili e shtuar</string>
-    <string name="trust_signal_community_desc">Llogaria ka marrë pjesë në komunitetin ZRP.</string>
+    <string name="trust_signal_community_desc">Llogaria ka marrë pjesë në komunitetin DuskVorn.</string>
     <string name="trust_signal_community_title">Aktivitet në komunitet</string>
     <string name="trust_signal_cover_desc">Është shtuar një baner profili.</string>
     <string name="trust_signal_cover_title">Baner profili i shtuar</string>
     <string name="trust_signal_email_desc">Llogaria ka përfunduar verifikimin e email-it.</string>
     <string name="trust_signal_email_title">Email-i i verifikuar</string>
-    <string name="trust_signal_followers_desc">Llogaria ka krijuar lidhje me përdorues të tjerë të ZRP-së.</string>
+    <string name="trust_signal_followers_desc">Llogaria ka krijuar lidhje me përdorues të tjerë të DuskVorn-së.</string>
     <string name="trust_signal_followers_title">Lidhje komuniteti</string>
     <string name="trust_signal_location_desc">Një vendndodhje është shtuar në profilin publik.</string>
     <string name="trust_signal_location_title">Vendndodhja e shtuar</string>
     <string name="trust_signal_name_desc">Llogaria ka një emër shfaqjeje të konfiguruar.</string>
     <string name="trust_signal_name_title">Emri i shfaqjes i shtuar</string>
-    <string name="trust_signal_verified_desc">Kjo llogari aktualisht ka një distinktiv verifikimi ZRP.</string>
-    <string name="trust_signal_verified_title">Verifikimi ZRP</string>
+    <string name="trust_signal_verified_desc">Kjo llogari aktualisht ka një distinktiv verifikimi DuskVorn.</string>
+    <string name="trust_signal_verified_title">Verifikimi DuskVorn</string>
     <string name="trust_signal_wallet_verified_desc">Ky llogari ka një portofol kripto të verifikuar në mënyrë kriptografike të lidhur me të.</string>
     <string name="trust_signal_wallet_verified_title">Portofoli i verifikuar</string>
     <string name="trust_signal_website_desc">Një faqe interneti është shtuar në profil.</string>
     <string name="trust_signal_website_title">Faqja e internetit e shtuar</string>
     <string name="trust_stat_followers">Ndjekës</string>
-    <string name="trust_stat_on_zrp">Në ZRP</string>
+    <string name="trust_stat_on_duskvorn">Në DuskVorn</string>
     <string name="trust_stat_posts">Postime</string>
-    <string name="trust_transparency_notice">Pasaporta e Besimit ZRP bazohet në sinjalet e llogarisë dhe të komunitetit të disponueshme në ZRP. Rezultatet rillogariten automatikisht kur ndryshon informacioni ose aktiviteti i llogarisë. Pasaporta nuk zbulon adresa email, adresa IP, mesazhe private, raporte moderimi apo informacione të tjera private të llogarisë.</string>
+    <string name="trust_transparency_notice">Pasaporta e Besimit DuskVorn bazohet në sinjalet e llogarisë dhe të komunitetit të disponueshme në DuskVorn. Rezultatet rillogariten automatikisht kur ndryshon informacioni ose aktiviteti i llogarisë. Pasaporta nuk zbulon adresa email, adresa IP, mesazhe private, raporte moderimi apo informacione të tjera private të llogarisë.</string>
     <string name="trust_trust_signals_subtitle">Sinjale publike të përdorura për të llogaritur këtë pasaportë.</string>
     <string name="trust_trust_signals_title">Sinjalet e besimit</string>
     <string name="trust_unavailable_title">Pasaporta e Besimit nuk disponohet</string>
-    <string name="trust_what_it_means_desc">Pasaporta e Besimit ofron një pamje transparente të sinjaleve pozitive të llogarisë të disponueshme në ZRP. Nuk është një sistem verifikimi identiteti dhe nuk garanton identitetin, qëllimet apo sjelljen e ardhshme të një personi.</string>
+    <string name="trust_what_it_means_desc">Pasaporta e Besimit ofron një pamje transparente të sinjaleve pozitive të llogarisë të disponueshme në DuskVorn. Nuk është një sistem verifikimi identiteti dhe nuk garanton identitetin, qëllimet apo sjelljen e ardhshme të një personi.</string>
     <string name="trust_what_it_means_title">Çfarë do të thotë Pasaporta e Besimit</string>
     <string name="trust_years_plural">%1$d vite</string>
     <string name="trust_years_singular">%1$d vit</string>
     <string name="profile_trust_passport_badge">Besim</string>
     <string name="profile_trust_passport_desc">Shiko sinjalet e besimit të këtij llogarie</string>
-    <string name="profile_trust_passport_title">ZRP Trust Passport</string>
+    <string name="profile_trust_passport_title">DuskVorn Trust Passport</string>
     <string name="profile_trust_passport_view">Shiko</string>
-    <!-- ZRP Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
+    <!-- DuskVorn Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
     <string name="journalist_editor_article_not_found">Postimi nuk u gjet</string>
-    <string name="journalist_dash_become_subtitle">Apliko për qasje editoriale për të publikuar artikuj në ZRP News.</string>
-    <string name="journalist_dash_become_title">Bëhu Gazetar ZRP</string>
+    <string name="journalist_dash_become_subtitle">Apliko për qasje editoriale për të publikuar artikuj në DuskVorn News.</string>
+    <string name="journalist_dash_become_title">Bëhu Gazetar DuskVorn</string>
     <string name="journalist_dash_create_article">Krijo Artikull Lajmesh</string>
     <string name="journalist_dash_edit">Redakto</string>
     <string name="journalist_dash_err_failed_load">Ngarkimi i panelit të gazetarit dështoi</string>
     <string name="journalist_dash_err_failed_submit">Dërgimi i aplikimit dështoi</string>
-    <string name="journalist_dash_err_pitch_required">Na trego pse dëshiron të bëhesh Gazetar ZRP.</string>
+    <string name="journalist_dash_err_pitch_required">Na trego pse dëshiron të bëhesh Gazetar DuskVorn.</string>
     <string name="journalist_dash_no_articles_yet">Ende nuk ke shkruar asnjë artikull.</string>
     <string name="journalist_dash_outlet_label">Media / lidhja (opsionale)</string>
     <string name="journalist_dash_outlet_placeholder">p.sh. I pavarur, Radio Zürich…</string>
-    <string name="journalist_dash_pending_desc">Aplikimi yt si Gazetar ZRP është duke u shqyrtuar. Do të marrësh distinktivin e Gazetarit dhe do të mund të dërgosh artikuj për shqyrtim sapo një administrator ta aprovojë.</string>
+    <string name="journalist_dash_pending_desc">Aplikimi yt si Gazetar DuskVorn është duke u shqyrtuar. Do të marrësh distinktivin e Gazetarit dhe do të mund të dërgosh artikuj për shqyrtim sapo një administrator ta aprovojë.</string>
     <string name="journalist_dash_pending_title">Aplikimi në pritje</string>
-    <string name="journalist_dash_pitch_label">Pse dëshiron të shkruash për ZRP News?</string>
+    <string name="journalist_dash_pitch_label">Pse dëshiron të shkruash për DuskVorn News?</string>
     <string name="journalist_dash_pitch_placeholder">Na trego për përvojën tënde dhe çfarë do të dëshiroje të mbulosh.</string>
     <string name="journalist_dash_portfolio_label">Lidhja e portofolit / artikujve (opsionale)</string>
     <string name="journalist_dash_portfolio_placeholder">https://…</string>
@@ -1571,23 +1571,23 @@
     <string name="journalist_editor_upload_image">Ngarko foto</string>
     <string name="journalist_editor_uploading">Duke ngarkuar…</string>
     <string name="nav_journalist">Gazetar</string>
-    <!-- ZRP AI: chat page (ported from src/app/ai/, src/components/AI/) -->
-    <string name="ai_chat_ask_anything">Pyet ZRP AI çfarëdo</string>
-    <string name="ai_chat_charity_footer">🧡 35% e të ardhurave të ZRP AI shkojnë për bamirësi.</string>
+    <!-- DuskVorn AI: chat page (ported from src/app/ai/, src/components/AI/) -->
+    <string name="ai_chat_ask_anything">Pyet DuskVorn AI çfarëdo</string>
+    <string name="ai_chat_charity_footer">🧡 35% e të ardhurave të DuskVorn AI shkojnë për bamirësi.</string>
     <string name="ai_chat_err_could_not_generate">⚠️ Na vjen keq, nuk munda të gjeneroj një përgjigje. Ju lutemi provoni përsëri.</string>
     <string name="ai_chat_err_failed_response">Marrja e përgjigjes dështoi</string>
-    <string name="ai_chat_get_help_chat">Merr ndihmë me postimet, mëso për ZRP-në, ose thjesht bisedo!</string>
-    <string name="ai_chat_input_placeholder">Pyet ZRP AI çfarëdo...</string>
+    <string name="ai_chat_get_help_chat">Merr ndihmë me postimet, mëso për DuskVorn-në, ose thjesht bisedo!</string>
+    <string name="ai_chat_input_placeholder">Pyet DuskVorn AI çfarëdo...</string>
     <string name="ai_chat_new_chat">Bisedë e re</string>
     <string name="ai_chat_powered_by_deepseek">Mundësuar nga DeepSeek</string>
     <string name="ai_chat_remaining_today">%1$d të mbetura sot</string>
     <string name="ai_chat_suggestion_35_charity">Shpjegim i 35% për bamirësi</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Çfarë është ZRP?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Çfarë është DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Shkruaj për bamirësinë</string>
     <string name="ai_page_powered_by">Mundësuar nga DeepSeek · Me burim të hapur · Transparente</string>
-    <string name="ai_page_subtitle">Pyet çfarëdo. Merr ndihmë me postimet, mëso për ZRP-në, ose thjesht bisedo.</string>
-    <string name="ai_discover_entry">Zbulo ZRP AI</string>
-    <!-- ZRP Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
+    <string name="ai_page_subtitle">Pyet çfarëdo. Merr ndihmë me postimet, mëso për DuskVorn-në, ose thjesht bisedo.</string>
+    <string name="ai_discover_entry">Zbulo DuskVorn AI</string>
+    <!-- DuskVorn Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
     <string name="settings_solana_wallet_title">Portofoli Solana (për bakshishe direkte)</string>
     <string name="settings_solana_wallet_desc">Shtoni adresën tuaj të portofolit Solana për të marrë bakshishe direkte nga përdoruesit. Përdoruesit do të dërgojnë USDC direkt në këtë portofol: nuk aplikohen tarifa platforme.</string>
     <string name="settings_wallet_address">Adresa e portofolit</string>
@@ -1596,7 +1596,7 @@
     <string name="settings_save_wallet">Ruaj portofolin</string>
     <string name="settings_success_wallet_updated">Portofoli Solana u përditësua me sukses!</string>
     <string name="settings_err_wallet_update_failed">Përditësimi i adresës së portofolit dështoi.</string>
-    <!-- ZRP Support: ticket create/list/detail (ported from src/app/support/) -->
+    <!-- DuskVorn Support: ticket create/list/detail (ported from src/app/support/) -->
     <string name="support_category_account">Llogaria</string>
     <string name="support_category_bug">Gabim (Bug)</string>
     <string name="support_category_content">Përmbajtja</string>
@@ -1834,7 +1834,7 @@
     <string name="admin_music_artists_delete">Fshi</string>
     <string name="admin_music_artists_delete_confirm">Të fshihet %1$s dhe i gjithë katalogu? Humbin të gjitha këngët, albumet dhe ndjekësit. Nuk kthehet mbrapsht.</string>
     <string name="admin_music_artists_counts">%1$d këngë · %2$d ndjekës</string>
-    <string name="admin_music_artists_verify_warning">Verifikimi e shënon këtë artist si të njohur zyrtarisht në ZRP Music.</string>
+    <string name="admin_music_artists_verify_warning">Verifikimi e shënon këtë artist si të njohur zyrtarisht në DuskVorn Music.</string>
     <string name="admin_access_denied">Akses i mohuar. Vetëm për administratorët.</string>
     <string name="admin_support_title">Kërkesat e Mbështetjes</string>
     <string name="admin_support_all_status">Të gjitha statuset</string>
@@ -1907,7 +1907,7 @@
     <string name="admin_upgrade_requests_status_denied">E refuzuar</string>
     <string name="admin_users_change_plan">Ndrysho planin</string>
     <string name="admin_users_plan_confirm">Ta kalosh @%1$s në planin %2$s? Kjo ndryshon çfarë mund të përdorë dhe çfarë i faturohet.</string>
-    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real zrp.one pages -->
+    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real duskvorn.one pages -->
     <string name="legal_section_title">Ligjore</string>
     <string name="legal_terms">Kushtet e Shërbimit</string>
     <string name="legal_privacy">Politika e Privatësisë</string>
@@ -1915,7 +1915,7 @@
     <string name="legal_community_code">Kodi i Komunitetit dhe Lidershipit</string>
     <string name="legal_help">Qendra e Ndihmës</string>
     <string name="legal_contact">Kontakt</string>
-    <string name="legal_about">Rreth ZRP</string>
+    <string name="legal_about">Rreth DuskVorn</string>
     <string name="legal_careers">Karriera</string>
     <string name="legal_charity">Bamirësi</string>
     <string name="legal_press">Kit Shtypi</string>
@@ -1943,9 +1943,9 @@
     <string name="transparency_appeals_note">Kur një përdorues nuk pajtohet me një vendim moderimi, ai mund të bëjë ankesë. Këto janë rezultatet e grumbulluara - kurrë kush ka bërë ankesë apo çfarë është thënë.</string>
     <string name="transparency_generated_note">Të dhënat u gjeneruan më %1$s. Përditësohen çdo orë.</string>
     <string name="charity_committed_label">Angazhuar për bamirësi</string>
-    <string name="charity_committed_note">Llogaritet automatikisht nga bakshishet dhe blerjet e përfunduara të përmbajtjes premium: 35% e tarifës së platformës ZRP për secilën.</string>
+    <string name="charity_committed_note">Llogaritet automatikisht nga bakshishet dhe blerjet e përfunduara të përmbajtjes premium: 35% e tarifës së platformës DuskVorn për secilën.</string>
     <string name="charity_disbursed_label">Shpërndarë deri tani</string>
-    <string name="charity_disbursed_note">Pagesa reale që ZRP ka bërë për përfituesit, të regjistruara nga ekipi ynë ndërsa ndodhin.</string>
+    <string name="charity_disbursed_note">Pagesa reale që DuskVorn ka bërë për përfituesit, të regjistruara nga ekipi ynë ndërsa ndodhin.</string>
     <string name="charity_cause_orphanages">Jetimore</string>
     <string name="charity_cause_schools">Shkolla</string>
     <string name="charity_cause_hospitals">Spitale</string>
@@ -1969,8 +1969,8 @@
     <string name="profile_analytics_recent_posts">Postimet e fundit</string>
     <string name="profile_analytics_no_posts">Ende nuk ka postime për t\'u analizuar.</string>
     <string name="profile_analytics_failed">Analitika juaj nuk u ngarkua dot. Kontrolloni lidhjen dhe provoni sërish.</string>
-    <string name="profile_milestone_years">%1$d vjet në ZRP</string>
-    <string name="profile_milestone_six_months">6 muaj në ZRP</string>
+    <string name="profile_milestone_years">%1$d vjet në DuskVorn</string>
+    <string name="profile_milestone_six_months">6 muaj në DuskVorn</string>
     <string name="profile_milestone_new_member">Anëtar i ri</string>
     <string name="profile_milestone_posts_500">500+ postime</string>
     <string name="profile_milestone_posts_100">100+ postime</string>
@@ -2045,11 +2045,11 @@
     <string name="admin_storage_showing_sample">Duke shfaqur %1$s nga %2$s - fshirja i heq të gjithë, jo vetëm ata të listuar këtu.</string>
     <!-- Charity disbursements (GET/POST /api/admin/charity-disbursements, requireAdmin). No web admin page exists for this route; the cause labels match the public /charity ledger's own wording. -->
     <string name="admin_charity_title">Shpërndarjet bamirëse</string>
-    <string name="admin_charity_subtitle">Pagesa bamirëse reale që ka bërë ZRP. Çdo regjistrim shfaqet edhe në regjistrin publik.</string>
+    <string name="admin_charity_subtitle">Pagesa bamirëse reale që ka bërë DuskVorn. Çdo regjistrim shfaqet edhe në regjistrin publik.</string>
     <string name="admin_charity_saved">Shpërndarja u regjistrua.</string>
     <string name="admin_charity_record">Regjistro një shpërndarje</string>
     <string name="admin_charity_no_disbursements">Ende nuk është regjistruar asnjë shpërndarje.</string>
-    <string name="admin_charity_form_hint">Kjo krijon një regjistrim financiar real. Fut vetëm një pagesë që ZRP e ka kryer vërtet.</string>
+    <string name="admin_charity_form_hint">Kjo krijon një regjistrim financiar real. Fut vetëm një pagesë që DuskVorn e ka kryer vërtet.</string>
     <string name="admin_charity_beneficiary">Emri i përfituesit</string>
     <string name="admin_charity_cause">Kauza</string>
     <string name="admin_charity_amount">Shuma</string>
@@ -2073,7 +2073,7 @@
          /api/admin/news-network) - overview, feeds, sources, editorial queue
          and publications. Not the /admin/news article CMS. -->
     <string name="admin_dash_news_network">Rrjeti i lajmeve</string>
-    <string name="admin_news_network_title">Rrjeti i lajmeve ZRP</string>
+    <string name="admin_news_network_title">Rrjeti i lajmeve DuskVorn</string>
     <string name="admin_news_network_load_error">Gjendja e rrjetit të lajmeve nuk u ngarkua dot. Kontrollo lidhjen dhe provo sërish.</string>
     <string name="admin_news_network_retry">Provo sërish</string>
     <string name="admin_news_network_running">Në punë</string>
@@ -2183,10 +2183,10 @@
     <string name="admin_news_network_cycle_skipped">Cikli nuk u nis: %1$s</string>
     <string name="admin_news_network_cycle_skipped_generic">Cikli nuk u nis.</string>
 
-    <!-- Admin: ZRP News editorial desk (AdminNewsScreen) - ported from
+    <!-- Admin: DuskVorn News editorial desk (AdminNewsScreen) - ported from
          src/app/admin/news/page.tsx, driving the real /api/admin/news
          routes. Wording taken from that page's own translation keys. -->
-    <string name="admin_news_subtitle">Krijo, redakto dhe menaxho artikujt e ZRP News.</string>
+    <string name="admin_news_subtitle">Krijo, redakto dhe menaxho artikujt e DuskVorn News.</string>
     <string name="admin_news_new_article">Artikull i Ri</string>
     <string name="admin_news_stat_total_articles">Artikuj Gjithsej</string>
     <string name="admin_news_stat_published_on_page">Të Publikuar në Faqe</string>
@@ -2195,7 +2195,7 @@
     <string name="admin_news_all_statuses">Të gjitha Statuset</string>
     <string name="admin_news_all_categories">Të gjitha Kategoritë</string>
     <string name="admin_news_no_articles_found">Nuk u gjetën artikuj</string>
-    <string name="admin_news_create_first_article">Krijo artikullin tënd të parë të ZRP News.</string>
+    <string name="admin_news_create_first_article">Krijo artikullin tënd të parë të DuskVorn News.</string>
     <string name="admin_news_create_article_button">Krijo Artikull</string>
     <string name="admin_news_by_author">nga %1$s</string>
     <string name="admin_news_approve_title">Aprovo dhe publiko</string>
@@ -2207,15 +2207,15 @@
     <string name="admin_news_edit_title">Redakto Artikullin e Lajmeve</string>
     <string name="admin_news_create_title">Krijo Artikull Lajmesh</string>
     <string name="admin_news_editing_slug">Duke redaktuar %1$s</string>
-    <string name="admin_news_publish_new_desc">Publiko një artikull të ri në ZRP News.</string>
+    <string name="admin_news_publish_new_desc">Publiko një artikull të ri në DuskVorn News.</string>
     <string name="admin_news_cover_image_url_label">URL e Fotos Kryesore</string>
     <string name="admin_news_url_placeholder">https://...</string>
     <string name="admin_news_author_id_label">ID e Autorit</string>
     <string name="admin_news_author_id_placeholder">ID e përdoruesit të autorit të artikullit</string>
-    <string name="admin_news_author_id_hint">Përdor ID-në ekzistuese të përdoruesit ZRP për autorin editorial.</string>
+    <string name="admin_news_author_id_hint">Përdor ID-në ekzistuese të përdoruesit DuskVorn për autorin editorial.</string>
     <string name="admin_news_published_at_label">Publikuar Më</string>
     <string name="admin_news_featured_title">Artikull i veçuar</string>
-    <string name="admin_news_featured_desc">Shfaq këtë artikull si histori të veçuar në ZRP News.</string>
+    <string name="admin_news_featured_desc">Shfaq këtë artikull si histori të veçuar në DuskVorn News.</string>
     <string name="admin_news_saving">Duke ruajtur...</string>
     <string name="admin_news_update_article">Përditëso Artikullin</string>
     <string name="admin_news_err_content_required">Përmbajtja është e detyrueshme.</string>
@@ -2236,12 +2236,12 @@
     <string name="ambassadors_hero_title1">NDËRTO KOMUNITETIN TËND.</string>
     <string name="ambassadors_hero_title2">PËRFAQËSO VENDIN TËND.</string>
     <string name="ambassadors_hero_title3">LIDH BOTËN.</string>
-    <string name="ambassadors_hero_subtitle">Ambasadorët Globalë të ZRP udhëheqin komunitetin në vendin e tyre - njerëz të vërtetë, komunitete të vërteta, një lëvizje në rritje.</string>
-    <string name="ambassadors_hero_cta_primary">Bëhu Ambasador i ZRP</string>
+    <string name="ambassadors_hero_subtitle">Ambasadorët Globalë të DuskVorn udhëheqin komunitetin në vendin e tyre - njerëz të vërtetë, komunitete të vërteta, një lëvizje në rritje.</string>
+    <string name="ambassadors_hero_cta_primary">Bëhu Ambasador i DuskVorn</string>
     <string name="ambassadors_hero_cta_secondary">Eksploro botën</string>
     <string name="ambassadors_hero_stat_ambassadors">Ambasadorë</string>
     <string name="ambassadors_hero_stat_countries">Vende të përfaqësuara</string>
-    <string name="ambassadors_explorer_title">Bota e ZRP</string>
+    <string name="ambassadors_explorer_title">Bota e DuskVorn</string>
     <string name="ambassadors_explorer_subtitle">Çdo vend. Një lëvizje në rritje.</string>
     <string name="ambassadors_explorer_search_placeholder">Kërko një vend...</string>
     <string name="ambassadors_explorer_all_regions">Të gjitha rajonet</string>
@@ -2253,27 +2253,27 @@
     <string name="ambassadors_region_south_america">Amerika e Jugut</string>
     <string name="ambassadors_region_oceania">Oqeania</string>
     <string name="ambassadors_region_antarctica">Antarktida</string>
-    <string name="ambassadors_country_label_ambassadors">Ambasadorë të ZRP</string>
+    <string name="ambassadors_country_label_ambassadors">Ambasadorë të DuskVorn</string>
     <string name="ambassadors_country_label_communities">Komunitete aktive</string>
     <string name="ambassadors_country_label_members">Anëtarë aktivë</string>
-    <string name="ambassadors_country_has_ambassadors">Zbulo komunitetin e ZRP në %1$s.</string>
-    <string name="ambassadors_country_no_ambassadors_yet">Bëhu Ambasadori i parë i ZRP në %1$s.</string>
+    <string name="ambassadors_country_has_ambassadors">Zbulo komunitetin e DuskVorn në %1$s.</string>
+    <string name="ambassadors_country_no_ambassadors_yet">Bëhu Ambasadori i parë i DuskVorn në %1$s.</string>
     <string name="ambassadors_country_become_cta">Bëhu Ambasador</string>
     <string name="ambassadors_country_close">Mbyll</string>
     <string name="ambassadors_levels_title">Rruga jote drejt ndikimit global</string>
     <string name="ambassadors_levels_subtitle">Përparimi fitohet përmes aktivitetit të vërtetë në komunitet, jo thjesht duke u regjistruar.</string>
     <string name="ambassadors_level_explorer">Eksplorues</string>
-    <string name="ambassadors_level_explorer_desc">Çdo ambasador fillon këtu - duke zbuluar ZRP-në dhe komunitetin e saj.</string>
+    <string name="ambassadors_level_explorer_desc">Çdo ambasador fillon këtu - duke zbuluar DuskVorn-në dhe komunitetin e saj.</string>
     <string name="ambassadors_level_ambassador">Ambasador</string>
-    <string name="ambassadors_level_ambassador_desc">I miratuar për të përfaqësuar vendin tënd dhe për të rritur pranninë e ZRP-së atje.</string>
+    <string name="ambassadors_level_ambassador_desc">I miratuar për të përfaqësuar vendin tënd dhe për të rritur pranninë e DuskVorn-së atje.</string>
     <string name="ambassadors_level_community_leader">Lider Komuniteti</string>
-    <string name="ambassadors_level_community_leader_desc">Ka ndërtuar dhe mbajtur gjallë një komunitet të vërtetë dhe aktiv rreth ZRP-së.</string>
+    <string name="ambassadors_level_community_leader_desc">Ka ndërtuar dhe mbajtur gjallë një komunitet të vërtetë dhe aktiv rreth DuskVorn-së.</string>
     <string name="ambassadors_level_global_ambassador">Ambasador Global</string>
-    <string name="ambassadors_level_global_ambassador_desc">I njohur për ndikim afatgjatë në komunitetin global të ZRP-së.</string>
+    <string name="ambassadors_level_global_ambassador_desc">I njohur për ndikim afatgjatë në komunitetin global të DuskVorn-së.</string>
     <string name="ambassadors_apply_back">Kthehu te Ambasadorët Globalë</string>
-    <string name="ambassadors_apply_title">Bëhu Ambasador i ZRP</string>
+    <string name="ambassadors_apply_title">Bëhu Ambasador i DuskVorn</string>
     <string name="ambassadors_apply_subtitle">Na trego për vendin dhe komunitetin tënd. Çdo aplikim shqyrtohet nga ekipi ynë.</string>
-    <string name="ambassadors_apply_require_login">Hyr në llogari për të aplikuar si Ambasador i ZRP.</string>
+    <string name="ambassadors_apply_require_login">Hyr në llogari për të aplikuar si Ambasador i DuskVorn.</string>
     <string name="ambassadors_apply_field_country">Vendi</string>
     <string name="ambassadors_apply_select_country">Zgjidh një vend</string>
     <string name="ambassadors_apply_field_city_region">Qyteti ose rajoni (opsionale)</string>
@@ -2281,22 +2281,22 @@
     <string name="ambassadors_apply_add_language">Shto gjuhë</string>
     <string name="ambassadors_apply_field_links">Lidhje komuniteti ose rrjetesh sociale (opsionale)</string>
     <string name="ambassadors_apply_add_link">Shto lidhje</string>
-    <string name="ambassadors_apply_field_motivation">Pse dëshiron të bëhesh Ambasador i ZRP?</string>
+    <string name="ambassadors_apply_field_motivation">Pse dëshiron të bëhesh Ambasador i DuskVorn?</string>
     <string name="ambassadors_apply_field_description">Përshkruaj komunitetin tënd (opsionale)</string>
     <string name="ambassadors_apply_field_audience">Madhësia e përafërt e audiencës ose komunitetit tënd (opsionale)</string>
     <string name="ambassadors_apply_code_of_conduct_link_prefix">Duke aplikuar, ju konfirmoni se keni lexuar</string>
     <string name="ambassadors_apply_code_of_conduct_link_label">Kodin e Sjelljes së Ambasadorëve</string>
-    <string name="ambassadors_apply_code_of_conduct_checkbox">Kam lexuar dhe pranoj të respektoj Udhëzimet e Komunitetit të ZRP-së dhe Kodin e Sjelljes së Ambasadorëve.</string>
+    <string name="ambassadors_apply_code_of_conduct_checkbox">Kam lexuar dhe pranoj të respektoj Udhëzimet e Komunitetit të DuskVorn-së dhe Kodin e Sjelljes së Ambasadorëve.</string>
     <string name="ambassadors_apply_err_code_required">Duhet të pranoni Kodin e Sjelljes së Ambasadorëve për të aplikuar.</string>
     <string name="ambassadors_apply_submit">Dërgo aplikimin</string>
     <string name="ambassadors_apply_submitting">Duke dërguar...</string>
     <string name="ambassadors_apply_err_country_required">Zgjidh vendin tënd.</string>
-    <string name="ambassadors_apply_err_motivation_required">Na trego pse dëshiron të bëhesh Ambasador i ZRP.</string>
+    <string name="ambassadors_apply_err_motivation_required">Na trego pse dëshiron të bëhesh Ambasador i DuskVorn.</string>
     <string name="ambassadors_apply_err_generic">Diçka shkoi keq. Provo përsëri.</string>
     <string name="ambassadors_apply_success_title">Aplikimi u dërgua</string>
     <string name="ambassadors_apply_success_body">Faleminderit! Aplikimi yt është në pritje të shqyrtimit. Do të të njoftojmë sapo ekipi ynë të marrë një vendim - ende nuk je ambasador zyrtar.</string>
     <string name="ambassadors_dashboard_title">Paneli i Ambasadorit</string>
-    <string name="ambassadors_dashboard_not_applied_title">Ende nuk je Ambasador i ZRP</string>
+    <string name="ambassadors_dashboard_not_applied_title">Ende nuk je Ambasador i DuskVorn</string>
     <string name="ambassadors_dashboard_err_load">Nuk mundëm të ngarkojmë statusin tuaj të ambasadorit</string>
     <string name="ambassadors_dashboard_not_applied_body">Apliko sot për të përfaqësuar vendin tënd dhe për të ndërtuar komunitetin tënd.</string>
     <string name="ambassadors_dashboard_not_applied_cta">Apliko tani</string>
@@ -2306,8 +2306,8 @@
     <string name="ambassadors_dashboard_rejected_body">Aplikimi yt nuk u miratua këtë herë. Je i mirëpritur të aplikosh përsëri.</string>
     <string name="ambassadors_dashboard_reapply_cta">Apliko përsëri</string>
     <string name="ambassadors_dashboard_suspended_title">Statusi i ambasadorit i pezulluar</string>
-    <string name="ambassadors_dashboard_suspended_body">Statusi yt si ambasador është aktualisht i pezulluar. Kontakto mbështetjen e ZRP për më shumë informacion.</string>
-    <string name="ambassadors_apply_already_ambassador">Ti je tashmë Ambasador i ZRP. Statusi, niveli dhe lidhja jote e ftesës gjenden në panelin tënd.</string>
+    <string name="ambassadors_dashboard_suspended_body">Statusi yt si ambasador është aktualisht i pezulluar. Kontakto mbështetjen e DuskVorn për më shumë informacion.</string>
+    <string name="ambassadors_apply_already_ambassador">Ti je tashmë Ambasador i DuskVorn. Statusi, niveli dhe lidhja jote e ftesës gjenden në panelin tënd.</string>
     <string name="ambassadors_dashboard_my_country">Vendi im</string>
     <string name="ambassadors_dashboard_my_level">Niveli im</string>
     <string name="ambassadors_dashboard_my_invitation_link">Lidhja ime e ftesës</string>
@@ -2367,7 +2367,7 @@
     <string name="pricing_support_standard">Standarde</string>
     <string name="pricing_support_priority">Prioritare</string>
     <string name="pricing_support_247">24/7</string>
-    <string name="pricing_upgrade_web_only">Përmirësimet e planit aktualisht menaxhohen në ZRP Web.</string>
+    <string name="pricing_upgrade_web_only">Përmirësimet e planit aktualisht menaxhohen në DuskVorn Web.</string>
     <string name="upgrade_request_link">Kërko miratim manual</string>
     <string name="upgrade_request_title">Kalo te %1$s</string>
     <string name="upgrade_request_price_label">Çmimi: CHF %1$s / muaj</string>
@@ -2473,7 +2473,7 @@
     <string name="lists_error_create">Dështoi krijimi i listës.</string>
     <string name="lists_error_add_member">Dështoi shtimi i anëtarit.</string>
     <string name="lists_error_remove_member">Dështoi heqja e anëtarit.</string>
-    <string name="auth_err_network">ZRP nuk u arrit dot. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="auth_err_network">DuskVorn nuk u arrit dot. Kontrollo lidhjen dhe provo përsëri.</string>
     <string name="auth_registration_failed">Regjistrimi dështoi. Provo përsëri më vonë.</string>
     <string name="auth_enter_email_username_password">Shkruaj email-in ose emrin e përdoruesit dhe fjalëkalimin.</string>
     <string name="settings_err_fill_all_fields">Ju lutemi plotësoni të gjitha fushat.</string>
@@ -2555,7 +2555,7 @@
     <string name="admin_badge_verified">Verifikuar</string>
     <string name="admin_badge_organization">Organizata</string>
     <string name="admin_badge_government">Qeveria</string>
-    <string name="admin_badge_team">Ekipi ZRP</string>
+    <string name="admin_badge_team">Ekipi DuskVorn</string>
     <string name="admin_badge_none">Asnjë</string>
     <string name="post_show_translation">Shfaq përkthimin</string>
     <string name="post_show_original">Shfaq origjinalin</string>
@@ -2578,7 +2578,7 @@
     <string name="settings_theme_system">Përdor cilësimin e pajisjes</string>
     <string name="music_player_hidden">Luajtësi u fsheh. Luajtja vazhdon.</string>
     <string name="music_show_player">Shfaq luajtësin</string>
-    <!-- ZRP Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
+    <!-- DuskVorn Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
     <string name="nav_live_video">Video live</string>
     <string name="live_video_page_title">Video live</string>
     <string name="live_video_subtitle">Bashkohu në një dhomë video live, ose fillo tëndën.</string>
@@ -2596,11 +2596,11 @@
     <string name="live_video_camera_on_action">Ndiz kamerën</string>
     <string name="live_video_camera_on_self">Ndize kamerën tënde</string>
     <string name="live_video_camera_off_self">Fike kamerën tënde</string>
-    <!-- ZRP Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
+    <!-- DuskVorn Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
     <string name="live_video_switch_camera">Ndërro kamerën</string>
     <string name="live_gift_open">Dërgo një dhuratë</string>
     <string name="live_gift_panel_title">Dërgoji një dhuratë %1$s</string>
-    <string name="live_gift_top_up_web_only">Monedhat aktualisht mund të rimbushen në ZRP Web.</string>
+    <string name="live_gift_top_up_web_only">Monedhat aktualisht mund të rimbushen në DuskVorn Web.</string>
     <string name="live_gift_catalog_error">Dhuratat nuk u ngarkuan dot.</string>
     <string name="live_gift_catalog_empty_title">Ende nuk ka dhurata të disponueshme</string>
     <string name="live_gift_catalog_empty_body">Dhuratat do të shfaqen këtu sapo të shtohen.</string>

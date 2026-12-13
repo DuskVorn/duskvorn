@@ -51,7 +51,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AmbassadorsRepository
 import com.duskvorn.social.mobile.network.AdminAmbassadorProfile
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // The real UPPERCASE AmbassadorStatus values, in the same tab order as
@@ -199,7 +199,7 @@ fun AdminAmbassadorsScreen(onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmAction() }) {
-                    Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                    Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -263,10 +263,10 @@ private fun AmbassadorRow(
                 text = ambassadorStatusLabel(profile.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -330,12 +330,12 @@ private fun AmbassadorRow(
                             Text(stringResource(R.string.admin_review_approve))
                         }
                         TextButton(onClick = { onAction("reject") }) {
-                            Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                            Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                         }
                     }
                     "APPROVED" -> {
                         TextButton(onClick = { onAction("suspend") }) {
-                            Text(stringResource(R.string.admin_journalists_suspend), color = ZrpRed)
+                            Text(stringResource(R.string.admin_journalists_suspend), color = DuskVornRed)
                         }
                     }
                     "SUSPENDED" -> {
@@ -375,7 +375,7 @@ private fun AmbassadorReasonDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(reason) }) {
-                Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
             }
         },
         dismissButton = {

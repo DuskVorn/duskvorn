@@ -25,7 +25,7 @@ data class AdminOpportunityUiState(
 
 /**
  * Ported from src/app/admin/opportunity/page.tsx - the review queue for
- * real ZRP Opportunity listings (jobs/gigs/volunteering). Same
+ * real DuskVorn Opportunity listings (jobs/gigs/volunteering). Same
  * approve/reject/remove contract and same status gating as the
  * marketplace queue, against the OpportunityListing model instead of
  * Listing - see AdminMarketplaceViewModel's own KDoc.

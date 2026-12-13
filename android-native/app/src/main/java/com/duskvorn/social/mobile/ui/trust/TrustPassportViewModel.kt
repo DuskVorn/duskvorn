@@ -18,7 +18,7 @@ data class TrustPassportUiState(
 )
 
 /**
- * ZRP Trust Passport - ported from src/app/trust/[username]/page.tsx:
+ * DuskVorn Trust Passport - ported from src/app/trust/[username]/page.tsx:
  * a transparent trust score built entirely from public account
  * signals. See TrustApi's own KDoc for the full real contract - no
  * auth required, matching the real route.

@@ -48,7 +48,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminAdCampaign
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // The real AdCampaignStatus values the website's own review page
@@ -220,10 +220,10 @@ private fun AdCampaignRow(
                 text = adStatusLabel(campaign.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -308,12 +308,12 @@ private fun AdCampaignRow(
                 if (campaign.status == "PENDING_REVIEW") {
                     TextButton(onClick = onApprove) { Text(stringResource(R.string.admin_review_approve)) }
                     TextButton(onClick = onReject) {
-                        Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                        Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                     }
                 }
                 if (campaign.status == "ACTIVE" || campaign.status == "PAUSED") {
                     TextButton(onClick = onSuspend) {
-                        Text(stringResource(R.string.admin_ads_suspend), color = ZrpRed)
+                        Text(stringResource(R.string.admin_ads_suspend), color = DuskVornRed)
                     }
                 }
                 if (campaign.status == "SUSPENDED") {
@@ -321,7 +321,7 @@ private fun AdCampaignRow(
                 }
                 if (campaign.status in CANCELLABLE_STATUSES) {
                     TextButton(onClick = onCancel) {
-                        Text(stringResource(R.string.admin_ads_cancel), color = ZrpRed)
+                        Text(stringResource(R.string.admin_ads_cancel), color = DuskVornRed)
                     }
                 }
             }
@@ -383,7 +383,7 @@ private fun ReasonDialog(action: String, onDismiss: () -> Unit, onConfirm: (reas
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(reason) }) {
-                Text(confirmLabel, color = ZrpRed)
+                Text(confirmLabel, color = DuskVornRed)
             }
         },
         dismissButton = {

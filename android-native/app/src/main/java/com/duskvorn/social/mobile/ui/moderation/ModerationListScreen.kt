@@ -39,8 +39,8 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 import com.duskvorn.social.mobile.util.formatCount
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
@@ -214,10 +214,10 @@ private fun ModerationListRow(
             onClick = onActionClick,
             enabled = !isToggling,
             shape = MaterialTheme.shapes.large,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed, contentColor = ZrpWhite),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed, contentColor = DuskVornWhite),
         ) {
             if (isToggling) {
-                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = ZrpWhite)
+                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = DuskVornWhite)
             } else {
                 Text(stringResource(if (mode == ModerationListMode.BLOCKED) R.string.profile_unblock else R.string.profile_unmute))
             }

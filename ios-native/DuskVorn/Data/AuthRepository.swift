@@ -22,9 +22,9 @@ protocol AuthRepositoryProtocol: Sendable {
 /// character username, a well-formed email - and answers 400 with a
 /// `field` naming which one was rejected, so the form can point at it.
 ///
-/// `birthdate`/`termsAccepted` enforce the ZRP platform's minimum-age
+/// `birthdate`/`termsAccepted` enforce the DuskVorn platform's minimum-age
 /// policy (16+). The route requires both outright only for a request
-/// carrying `X-Zrp-Platform: ios` (sent unconditionally on every request
+/// carrying `X-DuskVorn-Platform: ios` (sent unconditionally on every request
 /// by `ApiClient`, see its own header note) - exactly the client this
 /// struct belongs to - so these are never optional here the way they
 /// still are for Android/web, which have not built this screen yet.

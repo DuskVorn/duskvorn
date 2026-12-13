@@ -68,7 +68,7 @@ function GiftIcon({ iconUrl, className }: { iconUrl: string | null | undefined; 
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={iconUrl} alt="" className={`${className} object-contain`} loading="lazy" />;
   }
-  return <Gift className={`${className} text-zrp-red`} aria-hidden="true" />;
+  return <Gift className={`${className} text-duskvorn-red`} aria-hidden="true" />;
 }
 
 export default function LiveGiftPanel({
@@ -135,7 +135,7 @@ export default function LiveGiftPanel({
         aria-expanded={open}
         className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-gray-100 dark:bg-white/10 text-gray-900 dark:text-white font-semibold text-sm hover:bg-gray-200 dark:hover:bg-white/20 transition"
       >
-        <Gift className="w-5 h-5 text-zrp-red" aria-hidden="true" />
+        <Gift className="w-5 h-5 text-duskvorn-red" aria-hidden="true" />
         <span className="sr-only sm:not-sr-only">{isHost ? t("liveGifts.received") : t("liveGifts.sendGift")}</span>
       </button>
 
@@ -264,7 +264,7 @@ function SendGiftForm({
         <p role="alert" className="text-sm text-gray-600 dark:text-gray-300 mb-3">
           {loadError}
         </p>
-        <button type="button" onClick={() => void load()} className="min-h-11 px-4 text-sm font-semibold text-zrp-red hover:underline">
+        <button type="button" onClick={() => void load()} className="min-h-11 px-4 text-sm font-semibold text-duskvorn-red hover:underline">
           {t("action.retry")}
         </button>
       </div>
@@ -283,7 +283,7 @@ function SendGiftForm({
         <button
           type="button"
           onClick={() => setBuyCoinsOpen(true)}
-          className="shrink-0 min-h-11 px-3 rounded-full border border-zrp-red/40 text-zrp-red font-semibold text-xs hover:bg-zrp-red/5 transition"
+          className="shrink-0 min-h-11 px-3 rounded-full border border-duskvorn-red/40 text-duskvorn-red font-semibold text-xs hover:bg-duskvorn-red/5 transition"
         >
           {t("buyCoins.title")}
         </button>
@@ -313,8 +313,8 @@ function SendGiftForm({
                     aria-pressed={isSelected}
                     className={`w-full flex flex-col items-center gap-1 p-2 rounded-xl border transition ${
                       isSelected
-                        ? "border-zrp-red bg-zrp-red/5"
-                        : "border-gray-200 dark:border-gray-700 hover:border-zrp-red/50"
+                        ? "border-duskvorn-red bg-duskvorn-red/5"
+                        : "border-gray-200 dark:border-gray-700 hover:border-duskvorn-red/50"
                     }`}
                   >
                     <GiftIcon iconUrl={gift.iconUrl} className="w-10 h-10" />
@@ -341,8 +341,8 @@ function SendGiftForm({
                   aria-pressed={quantity === q}
                   className={`min-h-11 min-w-11 px-3 rounded-md border text-sm font-semibold tabular-nums transition ${
                     quantity === q
-                      ? "border-zrp-red bg-zrp-red text-white"
-                      : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-zrp-red/50"
+                      ? "border-duskvorn-red bg-duskvorn-red text-white"
+                      : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-duskvorn-red/50"
                   }`}
                 >
                   ×{q}
@@ -352,7 +352,7 @@ function SendGiftForm({
           </fieldset>
 
           {(sendError || cannotAfford) && (
-            <p role="alert" aria-live="polite" className="text-sm text-zrp-red">
+            <p role="alert" aria-live="polite" className="text-sm text-duskvorn-red">
               {sendError ?? t("liveGifts.errInsufficientBalance")}
             </p>
           )}
@@ -362,7 +362,7 @@ function SendGiftForm({
             onClick={() => void send()}
             disabled={!selected || sending || cannotAfford}
             aria-busy={sending}
-            className="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full bg-zrp-red text-white font-semibold text-sm hover:bg-zrp-darkRed transition disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full bg-duskvorn-red text-white font-semibold text-sm hover:bg-duskvorn-darkRed transition disabled:opacity-50"
           >
             {sending ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Gift className="w-4 h-4" aria-hidden="true" />}
             {t("liveGifts.sendGift")}
@@ -403,7 +403,7 @@ function ReceivedGifts() {
         <p role="alert" className="text-sm text-gray-600 dark:text-gray-300 mb-3">
           {error}
         </p>
-        <button type="button" onClick={() => void load()} className="min-h-11 px-4 text-sm font-semibold text-zrp-red hover:underline">
+        <button type="button" onClick={() => void load()} className="min-h-11 px-4 text-sm font-semibold text-duskvorn-red hover:underline">
           {t("action.retry")}
         </button>
       </div>
@@ -521,9 +521,9 @@ function GiftToastOverlay({
       {current && (
         <div
           key={current.transactionId}
-          className={`${leaving ? styles.giftToastLeaving : styles.giftToast} flex items-center gap-3 max-w-full ps-2 pe-4 py-2 rounded-full border border-zrp-red/30 bg-white/95 dark:bg-zrp-charcoal/95 shadow-lg`}
+          className={`${leaving ? styles.giftToastLeaving : styles.giftToast} flex items-center gap-3 max-w-full ps-2 pe-4 py-2 rounded-full border border-duskvorn-red/30 bg-white/95 dark:bg-duskvorn-charcoal/95 shadow-lg`}
         >
-          <span className={`${styles.giftIcon} shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-zrp-red/10`}>
+          <span className={`${styles.giftIcon} shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-duskvorn-red/10`}>
             <GiftIcon iconUrl={iconUrl} className="w-7 h-7" />
           </span>
           <span className="min-w-0 truncate text-sm font-semibold text-gray-900 dark:text-white">

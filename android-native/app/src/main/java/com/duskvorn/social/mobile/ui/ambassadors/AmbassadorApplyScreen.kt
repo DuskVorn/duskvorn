@@ -64,11 +64,11 @@ import com.duskvorn.social.mobile.data.AmbassadorsRepository
 import com.duskvorn.social.mobile.network.AmbassadorCountry
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * Become a ZRP Ambassador - ported from src/app/ambassadors/apply/page.tsx.
+ * Become a DuskVorn Ambassador - ported from src/app/ambassadors/apply/page.tsx.
  * See AmbassadorApplyViewModel's own KDoc for the real submit contract.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -79,7 +79,7 @@ fun AmbassadorApplyScreen(
     // Where an already-pending/approved/suspended viewer is sent instead
     // of the form. Defaults to onBack (the Ambassadors overview, which
     // has its own dashboard action) so existing call sites keep working;
-    // ZrpNavHost should pass the dashboard route directly.
+    // DuskVornNavHost should pass the dashboard route directly.
     onOpenDashboard: () -> Unit = onBack,
 ) {
     val viewModel: AmbassadorApplyViewModel = viewModel(
@@ -232,9 +232,9 @@ fun AmbassadorApplyScreen(
                             Text(
                                 text = stringResource(R.string.ambassadors_apply_code_of_conduct_link_label),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = ZrpRed,
+                                color = DuskVornRed,
                                 modifier = Modifier.clickable {
-                                    uriHandler.openUri("https://zrp.one/community-code#b-ambassador-code")
+                                    uriHandler.openUri("https://duskvorn.one/community-code#b-ambassador-code")
                                 },
                             )
                         }
@@ -269,7 +269,7 @@ fun AmbassadorApplyScreen(
                         viewModel.submit(errCountryRequired, errMotivationRequired, errCodeOfConductRequired, errGeneric)
                     },
                     enabled = !state.isSubmitting,
-                    colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                    colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
                 ) {
                     if (state.isSubmitting) {
@@ -328,7 +328,7 @@ private fun ChipInputRow(
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = onAdd, enabled = value.isNotBlank()) {
-            Icon(Icons.Filled.Add, contentDescription = addLabel, tint = ZrpRed)
+            Icon(Icons.Filled.Add, contentDescription = addLabel, tint = DuskVornRed)
         }
     }
 }
@@ -385,7 +385,7 @@ private fun CountryPickerContent(
                 ) {
                     Text(text = country.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     if (state.countryCode == country.code) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = ZrpRed)
+                        Icon(Icons.Filled.Check, contentDescription = null, tint = DuskVornRed)
                     }
                 }
             }
@@ -431,7 +431,7 @@ private fun ExistingProfileBody(status: String?, onOpenDashboard: () -> Unit) {
         )
         Button(
             onClick = onOpenDashboard,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
         ) {
             Text(stringResource(R.string.ambassadors_dashboard_title))
@@ -449,10 +449,10 @@ private fun SuccessBody(onBack: () -> Unit) {
         Box(
             modifier = Modifier
                 .padding(bottom = Spacing.lg)
-                .background(ZrpRed.copy(alpha = 0.10f), CircleShape)
+                .background(DuskVornRed.copy(alpha = 0.10f), CircleShape)
                 .padding(Spacing.lg),
         ) {
-            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = ZrpRed, modifier = Modifier.height(48.dp))
+            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = DuskVornRed, modifier = Modifier.height(48.dp))
         }
         Text(
             text = stringResource(R.string.ambassadors_apply_success_title),
@@ -469,7 +469,7 @@ private fun SuccessBody(onBack: () -> Unit) {
         )
         Button(
             onClick = onBack,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.xl),
         ) {
             Text(stringResource(R.string.ambassadors_apply_back))

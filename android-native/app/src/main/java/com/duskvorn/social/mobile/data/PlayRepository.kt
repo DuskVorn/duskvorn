@@ -44,7 +44,7 @@ fun PlayChallengeDetail.parsedContent(): PlayChallengeContent? {
 data class GeneratedChallenge(val title: String, val description: String?, val content: PlayChallengeContent)
 
 /**
- * ZRP PLAY - the same real /play routes the website's /play pages use:
+ * DuskVorn PLAY - the same real /play routes the website's /play pages use:
  * trivia/memory/logic mini-games (solo and 1v1 duels), a daily
  * challenge with a streak bonus, XP/levels, achievements, and a
  * leaderboard. All scoring happens server-side against the real

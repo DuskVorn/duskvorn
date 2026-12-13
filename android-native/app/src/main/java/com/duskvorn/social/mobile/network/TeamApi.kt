@@ -51,7 +51,7 @@ data class TeamMemberResponse(val member: TeamMember)
 /**
  * The real Team Management feature (src/app/settings/team/page.tsx +
  * src/app/api/team/route.ts + src/app/api/team/[memberId]/route.ts) -
- * Business/Enterprise-plan account owners invite other existing ZRP
+ * Business/Enterprise-plan account owners invite other existing DuskVorn
  * users by email onto their account with a role, and manage that
  * roster. GET 403s with a plain error message for an ineligible plan
  * (canManageTeam() server-side) - TeamRepository turns that into a

@@ -56,7 +56,7 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // The real UPPERCASE JournalistStatus values, in the same tab order as
@@ -199,7 +199,7 @@ fun AdminJournalistsScreen(onBack: () -> Unit, onOpenProfile: (String) -> Unit) 
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmAction() }) {
-                    Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                    Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -281,7 +281,7 @@ private fun GrantJournalistCard(
                     enabled = username.isNotBlank(),
                     modifier = Modifier.padding(start = Spacing.sm),
                 ) {
-                    Text(stringResource(R.string.admin_journalists_grant), color = ZrpRed)
+                    Text(stringResource(R.string.admin_journalists_grant), color = DuskVornRed)
                 }
             }
         }
@@ -332,10 +332,10 @@ private fun JournalistRow(
                 text = journalistStatusLabel(profile.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -386,15 +386,15 @@ private fun JournalistRow(
                             Text(stringResource(R.string.admin_review_approve))
                         }
                         TextButton(onClick = { onAction("reject") }) {
-                            Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                            Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                         }
                     }
                     "VERIFIED" -> {
                         TextButton(onClick = { onAction("suspend") }) {
-                            Text(stringResource(R.string.admin_journalists_suspend), color = ZrpRed)
+                            Text(stringResource(R.string.admin_journalists_suspend), color = DuskVornRed)
                         }
                         TextButton(onClick = { onAction("remove") }) {
-                            Text(stringResource(R.string.admin_review_remove), color = ZrpRed)
+                            Text(stringResource(R.string.admin_review_remove), color = DuskVornRed)
                         }
                     }
                     "SUSPENDED" -> {
@@ -402,7 +402,7 @@ private fun JournalistRow(
                             Text(stringResource(R.string.admin_journalists_restore))
                         }
                         TextButton(onClick = { onAction("remove") }) {
-                            Text(stringResource(R.string.admin_review_remove), color = ZrpRed)
+                            Text(stringResource(R.string.admin_review_remove), color = DuskVornRed)
                         }
                     }
                 }
@@ -438,7 +438,7 @@ private fun JournalistReasonDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(reason) }) {
-                Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
             }
         },
         dismissButton = {

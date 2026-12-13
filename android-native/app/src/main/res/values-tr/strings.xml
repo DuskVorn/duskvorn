@@ -105,7 +105,7 @@
     <string name="api_keys_col_actions">İşlemler</string>
     <string name="api_keys_never">Asla</string>
     <string name="api_keys_how_to_use">API anahtarlarınızı nasıl kullanırsınız</string>
-    <string name="api_keys_how_to_use_desc">İsteklerin ZRP API\'sinde kimlik doğrulamasından geçmesi için API anahtarınızı kullanın. Bunu Authorization başlığına Bearer token olarak ekleyin.</string>
+    <string name="api_keys_how_to_use_desc">İsteklerin DuskVorn API\'sinde kimlik doğrulamasından geçmesi için API anahtarınızı kullanın. Bunu Authorization başlığına Bearer token olarak ekleyin.</string>
     <string name="api_keys_example_curl">curl ile örnek</string>
     <string name="api_keys_copied">Kopyalandı!</string>
     <string name="api_keys_copy">Kopyala</string>
@@ -199,7 +199,7 @@
     <string name="nav_opportunity">Fırsatlar</string>
     <string name="nav_aid">Yardım</string>
     <string name="nav_ambassadors">Küresel Elçiler</string>
-    <string name="nav_ai">ZRP Yapay Zeka</string>
+    <string name="nav_ai">DuskVorn Yapay Zeka</string>
     <string name="nav_creator_studio">Yaratıcı Stüdyosu</string>
     <string name="nav_admin">Yönetim</string>
     <string name="nav_shorts">Kısa Videolar</string>
@@ -465,7 +465,7 @@
     <string name="feed_for_you">Senin için</string>
     <string name="feed_following">Takip Edilenler</string>
     <string name="search_placeholder">Kullanıcı, gönderi, hashtag ara...</string>
-    <string name="search_discover_section_title">ZRP\'yi Keşfet</string>
+    <string name="search_discover_section_title">DuskVorn\'yi Keşfet</string>
     <string name="search_discover_section_subtitle">Müzik, pazar yeri, iş ilanları, oyunlar, haberler, yapay zeka ve daha fazlası</string>
     <string name="search_users_tab">Kullanıcılar (%1$d)</string>
     <string name="search_posts_tab">Gönderiler (%1$d)</string>
@@ -509,7 +509,7 @@
     <string name="search_date_from">Başlangıç</string>
     <string name="search_date_to">Bitiş</string>
     <string name="search_no_results">Sonuç bulunamadı.</string>
-    <string name="home_trending_on_zrp">ZRP\'de gündemde</string>
+    <string name="home_trending_on_duskvorn">DuskVorn\'de gündemde</string>
     <string name="home_see_all">Tümünü gör</string>
     <string name="right_panel_who_to_follow">Takip edilecekler</string>
     <string name="right_panel_trending">Gündemdekiler</string>
@@ -608,7 +608,7 @@
     <string name="moderation_muted_explanation">Sessize aldığınız kullanıcılar sizinle etkileşime giremez ve gönderileri akışınızdan gizlenir.</string>
     <string name="moderation_muted_count">%1$d sessize alındı</string>
     <string name="moderation_muted_on">%1$s tarihinde sessize alındı</string>
-    <string name="music_title">ZRP Music</string>
+    <string name="music_title">DuskVorn Music</string>
     <string name="music_verified_artist">Doğrulanmış sanatçı</string>
     <string name="music_like">Beğen</string>
     <string name="music_pause">Duraklat</string>
@@ -685,7 +685,7 @@
     <string name="profile_view_photo">%1$s adlı kullanıcının fotoğrafını görüntüle</string>
     <string name="profile_upload_avatar_failed">Profil fotoğrafı yüklenemedi</string>
     <string name="profile_upload_banner_failed">Kapak fotoğrafı yüklenemedi</string>
-    <string name="auth_welcome_title">ZRP Social</string>
+    <string name="auth_welcome_title">DuskVorn Social</string>
     <string name="auth_about_subtitle">İsviçre Avrupa Sosyal Medya Platformu</string>
     <string name="auth_right_panel_footer_text">Kârın %35\'i hayır kurumlarına gidiyor 🧡</string>
     <string name="auth_join_community">Topluluğa katılın</string>
@@ -726,7 +726,7 @@
     <string name="onboarding_step_profile">Profil</string>
     <string name="onboarding_step_follow">Takip Et</string>
     <string name="onboarding_step_done">Tamamlandı</string>
-    <string name="onboarding_welcome_title">ZRP\'ye Hoş Geldiniz! 👋</string>
+    <string name="onboarding_welcome_title">DuskVorn\'ye Hoş Geldiniz! 👋</string>
     <string name="onboarding_setup_subtitle">Başlamak için profilinizi oluşturun.</string>
     <string name="onboarding_profile_picture">Profil Fotoğrafı</string>
     <string name="onboarding_upload">Yükle</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Kullanılabilir öneri yok.</string>
     <string name="onboarding_users_selected">%1$d kullanıcı seçildi</string>
     <string name="onboarding_done_title">Her şey hazır!</string>
-    <string name="onboarding_done_subtitle">Profiliniz hazır. Hadi ZRP Social\'ı keşfetmeye başlayalım.</string>
+    <string name="onboarding_done_subtitle">Profiliniz hazır. Hadi DuskVorn Social\'ı keşfetmeye başlayalım.</string>
     <string name="onboarding_skip">Şimdilik atla</string>
     <string name="onboarding_continue">Devam Et</string>
     <string name="onboarding_finish">Bitir</string>
@@ -846,10 +846,10 @@
     <!-- Music Studio: Artist Profile -->
     <string name="music_shell_studio_label">Müzik Stüdyosu</string>
     <string name="music_shell_studio_eyebrow">İçerik üretici araçları</string>
-    <string name="music_shell_studio_description">Müziğini doğrudan ZRP\'ye yayınla.</string>
+    <string name="music_shell_studio_description">Müziğini doğrudan DuskVorn\'ye yayınla.</string>
     <string name="music_shell_gate_title">Müzik Stüdyosu - Sanatçı veya İçerik Üreticisi statüsü gerekli</string>
-    <string name="music_shell_gate_body">ZRP Music\'i dinlemek herkese açıktır. Müzik yayınlamak, onaylanmış bir İçerik Üreticisi statüsü veya doğrulanmış bir Müzik Sanatçısı profili gerektirir.</string>
-    <string name="music_shell_pending_verification">Sanatçı profilin gönderildi ve ZRP ekibi tarafından doğrulanmayı bekliyor.</string>
+    <string name="music_shell_gate_body">DuskVorn Music\'i dinlemek herkese açıktır. Müzik yayınlamak, onaylanmış bir İçerik Üreticisi statüsü veya doğrulanmış bir Müzik Sanatçısı profili gerektirir.</string>
+    <string name="music_shell_pending_verification">Sanatçı profilin gönderildi ve DuskVorn ekibi tarafından doğrulanmayı bekliyor.</string>
     <string name="music_shell_apply_intro_prefix">Müzik Sanatçısı doğrulaması için başvurmak üzere bir sanatçı profili oluştur veya</string>
     <string name="music_shell_apply_intro_link">İçerik Üreticisi statüsüne başvur</string>
     <string name="music_shell_apply_intro_suffix">ayarlarından.</string>
@@ -873,7 +873,7 @@
     <string name="music_shell_cover_artwork_label">Kapak görseli</string>
     <string name="music_shell_publish_track">Şarkıyı yayınla</string>
     <string name="music_shell_publishing">Yayınlanıyor...</string>
-    <string name="music_shell_upload_hint">Ses ve kapak görseli doğrudan mevcut ZRP depolama alanına yüklenir.</string>
+    <string name="music_shell_upload_hint">Ses ve kapak görseli doğrudan mevcut DuskVorn depolama alanına yüklenir.</string>
     <string name="music_shell_publish_failed_default">Yayınlama başarısız oldu. Lütfen tekrar dene.</string>
     <string name="music_shell_empty_file_error">"%1$s" okunamadı - dosya hâlâ iCloud\'dan veya bulut depolama sağlayıcından indiriliyor olabilir. İndirme tamamlanana kadar bekleyip tekrar dene.</string>
     <string name="music_studio_delete_track_title">Şarkıyı sil</string>
@@ -917,8 +917,8 @@
     <string name="music_studio_track_deleted_msg">Şarkı silindi.</string>
     <string name="music_studio_track_updated_msg">Şarkı güncellendi.</string>
     <string name="music_studio_tab_albums">Albümler</string>
-    <!-- ZRP Market Plus: browse/detail/favorites (native phase 1) -->
-    <string name="marketplace_discover_entry">ZRP Market Plus\'ı keşfet</string>
+    <!-- DuskVorn Market Plus: browse/detail/favorites (native phase 1) -->
+    <string name="marketplace_discover_entry">DuskVorn Market Plus\'ı keşfet</string>
     <string name="marketplace_category_luxury_cars">Lüks ve Egzotik Arabalar</string>
     <string name="marketplace_category_yachts_boats">Yatlar ve Tekneler</string>
     <string name="marketplace_category_private_aircraft">Özel Uçaklar ve Helikopterler</string>
@@ -926,8 +926,8 @@
     <string name="marketplace_category_luxury_real_estate">Lüks Emlak</string>
     <string name="marketplace_category_watches_jewelry">Saatler ve Mücevherler</string>
     <string name="marketplace_category_other_luxury">Diğer Lüks Varlıklar</string>
-    <string name="marketplace_hero_title">ZRP Market Plus</string>
-    <string name="marketplace_hero_subtitle">Doğrulanmış ZRP üyeleri için lüks pazar yeri - egzotik arabalar, yatlar, özel jetler, emlak ve daha fazlası.</string>
+    <string name="marketplace_hero_title">DuskVorn Market Plus</string>
+    <string name="marketplace_hero_subtitle">Doğrulanmış DuskVorn üyeleri için lüks pazar yeri - egzotik arabalar, yatlar, özel jetler, emlak ve daha fazlası.</string>
     <string name="marketplace_search_placeholder">İlanlarda ara...</string>
     <string name="marketplace_search">Ara</string>
     <string name="marketplace_browse_categories">Kategorilere Göz At</string>
@@ -957,8 +957,8 @@
     <string name="marketplace_verified_seller">Doğrulanmış Satıcı</string>
     <string name="marketplace_view_trust_passport">Trust Passport\'u Görüntüle</string>
     <string name="marketplace_contact_seller">Satıcıyla İletişime Geç</string>
-    <string name="marketplace_safety_tip">Güvenliğiniz için iletişimi ZRP üzerinde tutun ve ürünü şahsen doğrulamadan asla ödeme göndermeyin.</string>
-    <!-- ZRP Market Plus: create/edit listing + My Listings (native phase 2) -->
+    <string name="marketplace_safety_tip">Güvenliğiniz için iletişimi DuskVorn üzerinde tutun ve ürünü şahsen doğrulamadan asla ödeme göndermeyin.</string>
+    <!-- DuskVorn Market Plus: create/edit listing + My Listings (native phase 2) -->
     <string name="marketplace_my_listings">İlanlarım</string>
     <string name="marketplace_err_category_required">Lütfen bir kategori seçin.</string>
     <string name="marketplace_err_photo_required">En az bir fotoğraf gereklidir.</string>
@@ -973,7 +973,7 @@
     <string name="marketplace_video_optional">Video (isteğe bağlı)</string>
     <string name="marketplace_add_video">Video Ekle</string>
     <string name="marketplace_moderation_note">Her ilan yayınlanmadan önce ekibimiz tarafından incelenir, genellikle 24 saat içinde.</string>
-    <string name="marketplace_create_listing_note">Ürününüzü ZRP\'nin doğrulanmış alıcı ve satıcı topluluğuna listeleyin.</string>
+    <string name="marketplace_create_listing_note">Ürününüzü DuskVorn\'nin doğrulanmış alıcı ve satıcı topluluğuna listeleyin.</string>
     <string name="marketplace_submit_listing">İncelemeye Gönder</string>
     <string name="marketplace_submitting">Gönderiliyor...</string>
     <string name="marketplace_err_update_failed">İlan güncellenemedi. Lütfen tekrar deneyin.</string>
@@ -997,8 +997,8 @@
     <string name="marketplace_status_sold">Satıldı</string>
     <string name="marketplace_status_expired">Süresi Doldu</string>
     <string name="marketplace_status_removed">Kaldırıldı</string>
-    <!-- ZRP OPPORTUNITY (native parity) -->
-    <string name="opportunity_discover_entry">ZRP OPPORTUNITY keşfet</string>
+    <!-- DuskVorn OPPORTUNITY (native parity) -->
+    <string name="opportunity_discover_entry">DuskVorn OPPORTUNITY keşfet</string>
     <string name="opportunity_add_skill">Ekle</string>
     <string name="opportunity_all_types">Tüm Türler</string>
     <string name="opportunity_app_status_accepted">Kabul Edildi</string>
@@ -1020,7 +1020,7 @@
     <string name="opportunity_compensation_placeholder">ör. 50-70bin $/yıl, ücretsiz - akademik kredi</string>
     <string name="opportunity_cover_note_label">Ön Yazı (isteğe bağlı)</string>
     <string name="opportunity_cover_note_placeholder">Neden uygun olduğunu anlat...</string>
-    <string name="opportunity_create_subtitle">ZRP topluluğu için bir iş, staj, burs, mentorluk veya iş birliği ilanı paylaş.</string>
+    <string name="opportunity_create_subtitle">DuskVorn topluluğu için bir iş, staj, burs, mentorluk veya iş birliği ilanı paylaş.</string>
     <string name="opportunity_create_title">Bir Fırsat Paylaş</string>
     <string name="opportunity_deadline_label">Son Tarih (isteğe bağlı)</string>
     <string name="opportunity_description_label">Açıklama</string>
@@ -1030,11 +1030,11 @@
     <string name="opportunity_err_load_failed">Bu ilan yüklenemedi.</string>
     <string name="opportunity_err_resume_upload_failed">Özgeçmişin yüklenemedi.</string>
     <string name="opportunity_err_title_required">Bir başlık gerekli.</string>
-    <string name="opportunity_external_url_hint">Ayarlanırsa, başvuranlar ZRP\'de başvurmak yerine bu bağlantıya yönlendirilir.</string>
+    <string name="opportunity_external_url_hint">Ayarlanırsa, başvuranlar DuskVorn\'de başvurmak yerine bu bağlantıya yönlendirilir.</string>
     <string name="opportunity_external_url_label">Harici Başvuru Bağlantısı (isteğe bağlı)</string>
     <string name="opportunity_external_url_placeholder">https://...</string>
-    <string name="opportunity_hero_subtitle">İşler, uzaktan çalışma, stajlar, burslar, mentorluk, serbest çalışma projeleri ve iş birliği - ZRP topluluğu tarafından desteklenir.</string>
-    <string name="opportunity_hero_title">ZRP OPPORTUNITY</string>
+    <string name="opportunity_hero_subtitle">İşler, uzaktan çalışma, stajlar, burslar, mentorluk, serbest çalışma projeleri ve iş birliği - DuskVorn topluluğu tarafından desteklenir.</string>
+    <string name="opportunity_hero_title">DuskVorn OPPORTUNITY</string>
     <string name="opportunity_is_paid">Bu ücretlidir</string>
     <string name="opportunity_location_label">Konum (isteğe bağlı)</string>
     <string name="opportunity_login_to_apply">Başvurmak için Giriş Yap</string>
@@ -1090,8 +1090,8 @@
     <string name="opportunity_uploading">Yükleniyor...</string>
     <string name="opportunity_view_applicants">Başvuranlar (%1$d)</string>
     <string name="opportunity_view_resume">Özgeçmişi Gör</string>
-    <!-- ZRP Aid (native parity) -->
-    <string name="aid_discover_entry">ZRP HELP keşfet</string>
+    <!-- DuskVorn Aid (native parity) -->
+    <string name="aid_discover_entry">DuskVorn HELP keşfet</string>
     <string name="aid_add_images">Görsel Ekle</string>
     <string name="aid_all_categories">Tüm Kategoriler</string>
     <string name="aid_amount_label">Tutar (USDC)</string>
@@ -1109,7 +1109,7 @@
     <string name="aid_confirm_withdrawal">Onayla</string>
     <string name="aid_contributions_count">%1$d katkı</string>
     <string name="aid_create_campaign">Kampanya Oluştur</string>
-    <string name="aid_create_subtitle">ZRP topluluğu için şeffaf bir insani yardım kampanyası yayınla.</string>
+    <string name="aid_create_subtitle">DuskVorn topluluğu için şeffaf bir insani yardım kampanyası yayınla.</string>
     <string name="aid_create_title">Bir Kampanya Oluştur</string>
     <string name="aid_description_label">Açıklama</string>
     <string name="aid_err_create_failed">Kampanya oluşturulamadı. Lütfen tekrar dene.</string>
@@ -1127,7 +1127,7 @@
     <string name="aid_err_withdraw_failed">Para çekme talebi başarısız oldu.</string>
     <string name="aid_goal_amount_label">Hedef Tutar (USDC)</string>
     <string name="aid_hero_subtitle">Savaş, afet, yoksulluk veya acil durumlardan etkilenen insanlar ve topluluklar için doğrulanmış bir insani yardım alanı.</string>
-    <string name="aid_hero_title">ZRP HELP</string>
+    <string name="aid_hero_title">DuskVorn HELP</string>
     <string name="aid_images_label">Görseller</string>
     <string name="aid_location_label">Konum (isteğe bağlı)</string>
     <string name="aid_moderation_note">Her kampanya yayınlanmadan önce ekibimiz tarafından incelenir, genellikle 24 saat içinde.</string>
@@ -1149,7 +1149,7 @@
     <string name="aid_offer_status_pending">Beklemede</string>
     <string name="aid_offers_count">%1$d teklif</string>
     <string name="aid_offers_review_title">Yardım Teklifleri</string>
-    <string name="aid_org_only_note">Yalnızca doğrulanmış kuruluşlar bir ZRP HELP kampanyası yayınlayabilir. Doğrulanmak için destekle iletişime geç.</string>
+    <string name="aid_org_only_note">Yalnızca doğrulanmış kuruluşlar bir DuskVorn HELP kampanyası yayınlayabilir. Doğrulanmak için destekle iletişime geç.</string>
     <string name="aid_proof_label">Destekleyici Belgeler</string>
     <string name="aid_publish">Kampanyayı Yayınla</string>
     <string name="aid_publishing">Yayınlanıyor...</string>
@@ -1168,12 +1168,12 @@
     <string name="aid_status_removed">Kaldırıldı</string>
     <string name="aid_title_label">Başlık</string>
     <string name="aid_withdrawal_requested">Para çekme talep edildi. 24-48 saat içinde işlenecek.</string>
-    <!-- ZRP PLAY (native parity) -->
-    <string name="play_discover_entry">ZRP PLAY keşfet</string>
+    <!-- DuskVorn PLAY (native parity) -->
+    <string name="play_discover_entry">DuskVorn PLAY keşfet</string>
     <string name="play_accept">Kabul Et</string>
     <string name="play_accepted">Kabul Edildi</string>
     <string name="play_achievements">Başarımlar</string>
-    <string name="play_achievements_subtitle">ZRP PLAY oynarken rozetlerin kilidini aç.</string>
+    <string name="play_achievements_subtitle">DuskVorn PLAY oynarken rozetlerin kilidini aç.</string>
     <string name="play_achievements_title">Başarımlar</string>
     <string name="play_active_duels">Aktif Düellolar</string>
     <string name="play_add_option">Seçenek Ekle</string>
@@ -1190,7 +1190,7 @@
     <string name="play_challenges_completed">Tamamlanan Meydan Okumalar</string>
     <string name="play_completed">Tamamlandı</string>
     <string name="play_create_challenge">Meydan Okuma Oluştur</string>
-    <string name="play_create_subtitle">ZRP PLAY topluluğu için bir bilgi yarışması, hafıza veya mantık meydan okuması oluştur.</string>
+    <string name="play_create_subtitle">DuskVorn PLAY topluluğu için bir bilgi yarışması, hafıza veya mantık meydan okuması oluştur.</string>
     <string name="play_create_title">Bir Meydan Okuma Oluştur</string>
     <string name="play_decline">Reddet</string>
     <string name="play_declined">Reddedildi</string>
@@ -1206,7 +1206,7 @@
     <string name="play_duel_result_win">Kazandın!</string>
     <string name="play_duel_sent">Düello meydan okuması gönderildi!</string>
     <string name="play_duels_played">Oynanan Düellolar</string>
-    <string name="play_duels_subtitle">Arkadaşlarını 1\'e 1 ZRP PLAY düellolarına davet et.</string>
+    <string name="play_duels_subtitle">Arkadaşlarını 1\'e 1 DuskVorn PLAY düellolarına davet et.</string>
     <string name="play_duels_title">Düellolar</string>
     <string name="play_duels_won">Kazanılan Düellolar</string>
     <string name="play_err_create_failed">Meydan okuma oluşturulamadı. Lütfen tekrar dene.</string>
@@ -1219,8 +1219,8 @@
     <string name="play_finish">Bitir</string>
     <string name="play_generate">Oluştur</string>
     <string name="play_generating">Oluşturuluyor...</string>
-    <string name="play_hero_subtitle">Hızlı oyunlar, düellolar ve günlük meydan okumalar - ZRP topluluğu tarafından desteklenir.</string>
-    <string name="play_hero_title">ZRP PLAY</string>
+    <string name="play_hero_subtitle">Hızlı oyunlar, düellolar ve günlük meydan okumalar - DuskVorn topluluğu tarafından desteklenir.</string>
+    <string name="play_hero_title">DuskVorn PLAY</string>
     <string name="play_incoming_duels">Gelen Meydan Okumalar</string>
     <string name="play_leaderboard">Skor Tablosu</string>
     <string name="play_leaderboard_title">Skor Tablosu</string>
@@ -1293,7 +1293,7 @@
     <string name="play_sharing">Paylaşılıyor...</string>
     <string name="play_share_success">Akışına paylaşıldı!</string>
     <string name="play_err_share_failed">Sonucun paylaşılamadı. Lütfen tekrar dene.</string>
-    <!-- ZRP News (native parity) -->
+    <!-- DuskVorn News (native parity) -->
     <string name="news_filter_all">Tümü</string>
     <string name="news_subtitle">İsviçre, Avrupa ve dünyadan bağımsız haberler ve hikayeler.</string>
     <string name="news_retry">Tekrar dene</string>
@@ -1305,9 +1305,9 @@
     <string name="news_load_more">Daha fazla yükle</string>
     <string name="news_loading_more">Yükleniyor...</string>
     <string name="news_err_failed_load">Haberler yüklenemedi</string>
-    <string name="news_err_unable_to_load">ZRP News şu anda yüklenemiyor.</string>
-    <string name="news_back_to_list">ZRP News\'e dön</string>
-    <string name="news_more_news">Daha Fazla ZRP News</string>
+    <string name="news_err_unable_to_load">DuskVorn News şu anda yüklenemiyor.</string>
+    <string name="news_back_to_list">DuskVorn News\'e dön</string>
+    <string name="news_more_news">Daha Fazla DuskVorn News</string>
     <string name="news_source">Kaynak</string>
     <string name="news_category_world">Dünya</string>
     <string name="news_category_europe">Avrupa</string>
@@ -1321,9 +1321,9 @@
     <string name="news_category_culture">Kültür</string>
     <string name="news_category_community">Topluluk</string>
     <string name="news_category_gaming">Oyun</string>
-    <string name="news_title">ZRP News</string>
-    <string name="news_discover_entry">ZRP News\'i Keşfet</string>
-    <!-- ZRP Shorts (native parity) -->
+    <string name="news_title">DuskVorn News</string>
+    <string name="news_discover_entry">DuskVorn News\'i Keşfet</string>
+    <!-- DuskVorn Shorts (native parity) -->
     <string name="shorts_back">Geri</string>
     <string name="shorts_post_a_short">Short Paylaş</string>
     <string name="shorts_mute">Sessize al</string>
@@ -1365,7 +1365,7 @@
     <string name="shorts_premium_locked_cta">Gönderiyi görüntüle</string>
     <string name="caption_view_more">Daha fazla göster</string>
     <string name="caption_view_less">Daha az göster</string>
-    <!-- ZRP Creator Studio (native parity) -->
+    <!-- DuskVorn Creator Studio (native parity) -->
     <string name="creator_amount_usdc_label">Tutar (USDC)</string>
     <string name="creator_available_balance">Kullanılabilir bakiye: %1$s</string>
     <string name="creator_enter_amount_placeholder">Tutar girin</string>
@@ -1420,7 +1420,7 @@
     <string name="creator_audience_new_followers_per_day_title">Günlük yeni takipçiler</string>
     <string name="creator_audience_new_last_30_days">Yeni, son 30 gün</string>
     <string name="creator_audience_total_followers">Toplam takipçi</string>
-    <!-- ZRP Trust Passport (native parity) -->
+    <!-- DuskVorn Trust Passport (native parity) -->
     <string name="trust_account_age_footnote">Hesap yaşı, hesabın ilk oluşturulma tarihinden otomatik olarak hesaplanır.</string>
     <string name="trust_account_age_label">Hesap yaşı:</string>
     <string name="trust_account_history_title">Hesap geçmişi</string>
@@ -1432,19 +1432,19 @@
     <string name="trust_category_history">Geçmiş</string>
     <string name="trust_category_profile">Profil</string>
     <string name="trust_category_security">Güvenlik</string>
-    <string name="trust_category_zrp">ZRP</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">Bu herkese açık hesapla şu anda %1$s gönderi ve %2$s takipçi ilişkilendirilmiş durumda.</string>
     <string name="trust_community_participation_title">Topluluk katılımı</string>
     <string name="trust_days_suffix">%1$d gün.</string>
     <string name="trust_err_unable_to_load">Bu Güven Pasaportu yüklenemedi.</string>
     <string name="trust_header_subtitle">Şeffaf güven sinyalleri</string>
-    <string name="trust_header_title">ZRP Güven Pasaportu</string>
-    <string name="trust_joined_in">%1$s tarihinde ZRP\'ye katıldı.</string>
-    <string name="trust_level_desc_excellent">Bu hesap, güçlü bir olumlu ZRP güven sinyalleri koleksiyonuna sahip.</string>
+    <string name="trust_header_title">DuskVorn Güven Pasaportu</string>
+    <string name="trust_joined_in">%1$s tarihinde DuskVorn\'ye katıldı.</string>
+    <string name="trust_level_desc_excellent">Bu hesap, güçlü bir olumlu DuskVorn güven sinyalleri koleksiyonuna sahip.</string>
     <string name="trust_level_desc_good">Bu hesap birkaç olumlu güven sinyali oluşturmuş.</string>
-    <string name="trust_level_desc_high">Bu hesabın güçlü bir olumlu ZRP güven sinyali geçmişi var.</string>
-    <string name="trust_level_desc_low">Bu hesap hâlâ ZRP güven geçmişini oluşturuyor.</string>
-    <string name="trust_level_desc_moderate">Bu hesap ZRP\'de bir geçmiş oluşturuyor.</string>
+    <string name="trust_level_desc_high">Bu hesabın güçlü bir olumlu DuskVorn güven sinyali geçmişi var.</string>
+    <string name="trust_level_desc_low">Bu hesap hâlâ DuskVorn güven geçmişini oluşturuyor.</string>
+    <string name="trust_level_desc_moderate">Bu hesap DuskVorn\'de bir geçmiş oluşturuyor.</string>
     <string name="trust_level_excellent">Mükemmel Güven</string>
     <string name="trust_level_good">İyi Güven</string>
     <string name="trust_level_high">Yüksek Güven</string>
@@ -1456,64 +1456,64 @@
     <string name="trust_out_of_100">/ 100</string>
     <string name="trust_private_account_desc">Bazı profil etkinlikleri bilerek gizli tutulmaktadır. Güven Pasaportu, gizli hesap bilgilerini ifşa etmez.</string>
     <string name="trust_private_account_title">Gizli hesap</string>
-    <string name="trust_score_footnote">Puan, mevcut ZRP güven sinyallerinden otomatik olarak hesaplanır.</string>
-    <string name="trust_signal_account_age_desc_established">Bu hesap en az bir yıldır ZRP\'de aktif.</string>
-    <string name="trust_signal_account_age_desc_history_plural">Bu hesap %1$d aydır ZRP\'de.</string>
-    <string name="trust_signal_account_age_desc_history_singular">Bu hesap %1$d aydır ZRP\'de.</string>
+    <string name="trust_score_footnote">Puan, mevcut DuskVorn güven sinyallerinden otomatik olarak hesaplanır.</string>
+    <string name="trust_signal_account_age_desc_established">Bu hesap en az bir yıldır DuskVorn\'de aktif.</string>
+    <string name="trust_signal_account_age_desc_history_plural">Bu hesap %1$d aydır DuskVorn\'de.</string>
+    <string name="trust_signal_account_age_desc_history_singular">Bu hesap %1$d aydır DuskVorn\'de.</string>
     <string name="trust_signal_account_age_title_established">Köklü hesap</string>
     <string name="trust_signal_account_age_title_history">Hesap geçmişi</string>
     <string name="trust_signal_avatar_desc">Hesaba bir profil fotoğrafı eklendi.</string>
     <string name="trust_signal_avatar_title">Profil fotoğrafı eklendi</string>
     <string name="trust_signal_bio_desc">Hesap, profil bilgilerini sağlamış.</string>
     <string name="trust_signal_bio_title">Profil biyografisi eklendi</string>
-    <string name="trust_signal_community_desc">Hesap, ZRP topluluğuna katılım gösterdi.</string>
+    <string name="trust_signal_community_desc">Hesap, DuskVorn topluluğuna katılım gösterdi.</string>
     <string name="trust_signal_community_title">Topluluk etkinliği</string>
     <string name="trust_signal_cover_desc">Bir profil kapak görseli eklendi.</string>
     <string name="trust_signal_cover_title">Profil kapak görseli eklendi</string>
     <string name="trust_signal_email_desc">Hesap, e-posta doğrulamasını tamamladı.</string>
     <string name="trust_signal_email_title">E-posta doğrulandı</string>
-    <string name="trust_signal_followers_desc">Hesap, diğer ZRP kullanıcılarıyla bağlantılar kurdu.</string>
+    <string name="trust_signal_followers_desc">Hesap, diğer DuskVorn kullanıcılarıyla bağlantılar kurdu.</string>
     <string name="trust_signal_followers_title">Topluluk bağlantıları</string>
     <string name="trust_signal_location_desc">Herkese açık profile bir konum eklendi.</string>
     <string name="trust_signal_location_title">Konum eklendi</string>
     <string name="trust_signal_name_desc">Hesap için bir görünen ad ayarlanmış.</string>
     <string name="trust_signal_name_title">Görünen ad eklendi</string>
-    <string name="trust_signal_verified_desc">Bu hesapta şu anda bir ZRP doğrulama rozeti bulunuyor.</string>
-    <string name="trust_signal_verified_title">ZRP doğrulaması</string>
+    <string name="trust_signal_verified_desc">Bu hesapta şu anda bir DuskVorn doğrulama rozeti bulunuyor.</string>
+    <string name="trust_signal_verified_title">DuskVorn doğrulaması</string>
     <string name="trust_signal_wallet_verified_desc">Bu hesaba kriptografik olarak doğrulanmış bir kripto cüzdan bağlı.</string>
     <string name="trust_signal_wallet_verified_title">Cüzdan doğrulandı</string>
     <string name="trust_signal_website_desc">Profile bir web sitesi eklendi.</string>
     <string name="trust_signal_website_title">Web sitesi eklendi</string>
     <string name="trust_stat_followers">Takipçi</string>
-    <string name="trust_stat_on_zrp">ZRP\'de</string>
+    <string name="trust_stat_on_duskvorn">DuskVorn\'de</string>
     <string name="trust_stat_posts">Gönderi</string>
-    <string name="trust_transparency_notice">ZRP Güven Pasaportu, ZRP\'de bulunan hesap ve topluluk sinyallerine dayanır. Puanlar, altta yatan hesap bilgileri veya etkinliği değiştiğinde otomatik olarak yeniden hesaplanır. Pasaport; e-posta adreslerini, IP adreslerini, özel mesajları, moderasyon raporlarını veya diğer gizli hesap bilgilerini ifşa etmez.</string>
+    <string name="trust_transparency_notice">DuskVorn Güven Pasaportu, DuskVorn\'de bulunan hesap ve topluluk sinyallerine dayanır. Puanlar, altta yatan hesap bilgileri veya etkinliği değiştiğinde otomatik olarak yeniden hesaplanır. Pasaport; e-posta adreslerini, IP adreslerini, özel mesajları, moderasyon raporlarını veya diğer gizli hesap bilgilerini ifşa etmez.</string>
     <string name="trust_trust_signals_subtitle">Bu pasaportu hesaplamak için kullanılan herkese açık sinyaller.</string>
     <string name="trust_trust_signals_title">Güven sinyalleri</string>
     <string name="trust_unavailable_title">Güven Pasaportu kullanılamıyor</string>
-    <string name="trust_what_it_means_desc">Güven Pasaportu, ZRP\'de bulunan olumlu hesap sinyallerine şeffaf bir bakış sunar. Bu bir kimlik doğrulama sistemi değildir ve bir kişinin kimliğini, niyetlerini veya gelecekteki davranışlarını garanti etmez.</string>
+    <string name="trust_what_it_means_desc">Güven Pasaportu, DuskVorn\'de bulunan olumlu hesap sinyallerine şeffaf bir bakış sunar. Bu bir kimlik doğrulama sistemi değildir ve bir kişinin kimliğini, niyetlerini veya gelecekteki davranışlarını garanti etmez.</string>
     <string name="trust_what_it_means_title">Güven Pasaportu ne anlama gelir</string>
     <string name="trust_years_plural">%1$d yıl</string>
     <string name="trust_years_singular">%1$d yıl</string>
     <string name="profile_trust_passport_badge">Güven</string>
-    <string name="profile_trust_passport_desc">Bu hesabın ZRP güven sinyallerini görüntüle</string>
-    <string name="profile_trust_passport_title">ZRP Trust Passport</string>
+    <string name="profile_trust_passport_desc">Bu hesabın DuskVorn güven sinyallerini görüntüle</string>
+    <string name="profile_trust_passport_title">DuskVorn Trust Passport</string>
     <string name="profile_trust_passport_view">Görüntüle</string>
-    <!-- ZRP Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
+    <!-- DuskVorn Journalist: dashboard/apply/editor (ported from src/app/journalist/) -->
     <string name="journalist_editor_article_not_found">Gönderi bulunamadı</string>
-    <string name="journalist_dash_become_subtitle">ZRP News\'te makale yayınlamak için editoryal erişim başvurusu yapın.</string>
-    <string name="journalist_dash_become_title">ZRP Gazetecisi Olun</string>
+    <string name="journalist_dash_become_subtitle">DuskVorn News\'te makale yayınlamak için editoryal erişim başvurusu yapın.</string>
+    <string name="journalist_dash_become_title">DuskVorn Gazetecisi Olun</string>
     <string name="journalist_dash_create_article">Haber Makalesi Oluştur</string>
     <string name="journalist_dash_edit">Düzenle</string>
     <string name="journalist_dash_err_failed_load">Gazeteci paneli yüklenemedi</string>
     <string name="journalist_dash_err_failed_submit">Başvuru gönderilemedi</string>
-    <string name="journalist_dash_err_pitch_required">Neden ZRP Gazetecisi olmak istediğinizi bize anlatın.</string>
+    <string name="journalist_dash_err_pitch_required">Neden DuskVorn Gazetecisi olmak istediğinizi bize anlatın.</string>
     <string name="journalist_dash_no_articles_yet">Henüz hiç makale yazmadınız.</string>
     <string name="journalist_dash_outlet_label">Yayın kuruluşu / bağlantı (isteğe bağlı)</string>
     <string name="journalist_dash_outlet_placeholder">örn. Independent, Radio Zürich…</string>
-    <string name="journalist_dash_pending_desc">ZRP Gazetecisi başvurunuz inceleniyor. Bir yönetici onayladığında Gazeteci rozetini alacak ve inceleme için makale gönderebileceksiniz.</string>
+    <string name="journalist_dash_pending_desc">DuskVorn Gazetecisi başvurunuz inceleniyor. Bir yönetici onayladığında Gazeteci rozetini alacak ve inceleme için makale gönderebileceksiniz.</string>
     <string name="journalist_dash_pending_title">Başvuru inceleniyor</string>
-    <string name="journalist_dash_pitch_label">ZRP News için neden yazmak istiyorsunuz?</string>
+    <string name="journalist_dash_pitch_label">DuskVorn News için neden yazmak istiyorsunuz?</string>
     <string name="journalist_dash_pitch_placeholder">Geçmişiniz ve ele almak istediğiniz konular hakkında bize bilgi verin.</string>
     <string name="journalist_dash_portfolio_label">Portföy / çalışma bağlantısı (isteğe bağlı)</string>
     <string name="journalist_dash_portfolio_placeholder">https://…</string>
@@ -1571,23 +1571,23 @@
     <string name="journalist_editor_upload_image">Görsel yükle</string>
     <string name="journalist_editor_uploading">Yükleniyor…</string>
     <string name="nav_journalist">Gazeteci</string>
-    <!-- ZRP AI: chat page (ported from src/app/ai/, src/components/AI/) -->
-    <string name="ai_chat_ask_anything">ZRP AI\'a her şeyi sorun</string>
-    <string name="ai_chat_charity_footer">🧡 ZRP AI gelirinin %35\'i hayır kurumlarına gidiyor.</string>
+    <!-- DuskVorn AI: chat page (ported from src/app/ai/, src/components/AI/) -->
+    <string name="ai_chat_ask_anything">DuskVorn AI\'a her şeyi sorun</string>
+    <string name="ai_chat_charity_footer">🧡 DuskVorn AI gelirinin %35\'i hayır kurumlarına gidiyor.</string>
     <string name="ai_chat_err_could_not_generate">⚠️ Üzgünüz, bir yanıt oluşturamadım. Lütfen tekrar deneyin.</string>
     <string name="ai_chat_err_failed_response">Yanıt alınamadı</string>
-    <string name="ai_chat_get_help_chat">Gönderilerinizle ilgili yardım alın, ZRP hakkında bilgi edinin ya da sohbet edin!</string>
-    <string name="ai_chat_input_placeholder">ZRP AI\'a her şeyi sorun...</string>
+    <string name="ai_chat_get_help_chat">Gönderilerinizle ilgili yardım alın, DuskVorn hakkında bilgi edinin ya da sohbet edin!</string>
+    <string name="ai_chat_input_placeholder">DuskVorn AI\'a her şeyi sorun...</string>
     <string name="ai_chat_new_chat">Yeni sohbet</string>
     <string name="ai_chat_powered_by_deepseek">DeepSeek tarafından desteklenmektedir</string>
     <string name="ai_chat_remaining_today">Bugün %1$d kaldı</string>
     <string name="ai_chat_suggestion_35_charity">%35 hayır bağışı açıklaması</string>
-    <string name="ai_chat_suggestion_what_is_zrp">ZRP nedir?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">DuskVorn nedir?</string>
     <string name="ai_chat_suggestion_write_charity">Hayır işleri hakkında yaz</string>
     <string name="ai_page_powered_by">DeepSeek tarafından desteklenmektedir · Açık kaynak · Şeffaf</string>
-    <string name="ai_page_subtitle">Her şeyi sorun. Gönderilerinizle ilgili yardım alın, ZRP hakkında bilgi edinin ya da sohbet edin.</string>
-    <string name="ai_discover_entry">ZRP AI\'yi Keşfet</string>
-    <!-- ZRP Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
+    <string name="ai_page_subtitle">Her şeyi sorun. Gönderilerinizle ilgili yardım alın, DuskVorn hakkında bilgi edinin ya da sohbet edin.</string>
+    <string name="ai_discover_entry">DuskVorn AI\'yi Keşfet</string>
+    <!-- DuskVorn Wallet: Solana receiving-wallet field (ported from settings/page.tsx) -->
     <string name="settings_solana_wallet_title">Solana Cüzdanı (doğrudan bahşişler için)</string>
     <string name="settings_solana_wallet_desc">Kullanıcılardan doğrudan bahşiş almak için Solana cüzdan adresinizi ekleyin. Kullanıcılar USDC\'yi doğrudan bu cüzdana gönderecektir: platform ücreti alınmaz.</string>
     <string name="settings_wallet_address">Cüzdan Adresi</string>
@@ -1596,7 +1596,7 @@
     <string name="settings_save_wallet">Cüzdanı Kaydet</string>
     <string name="settings_success_wallet_updated">Solana cüzdanı başarıyla güncellendi!</string>
     <string name="settings_err_wallet_update_failed">Cüzdan adresi güncellenemedi.</string>
-    <!-- ZRP Support: ticket create/list/detail (ported from src/app/support/) -->
+    <!-- DuskVorn Support: ticket create/list/detail (ported from src/app/support/) -->
     <string name="support_category_account">Hesap</string>
     <string name="support_category_bug">Hata</string>
     <string name="support_category_content">İçerik</string>
@@ -1834,7 +1834,7 @@
     <string name="admin_music_artists_delete">Sil</string>
     <string name="admin_music_artists_delete_confirm">%1$s ve tüm kataloğu silinsin mi? Tüm parçalar, albümler ve takipçiler gider. Geri alınamaz.</string>
     <string name="admin_music_artists_counts">%1$d parça · %2$d takipçi</string>
-    <string name="admin_music_artists_verify_warning">Doğrulama, bu sanatçıyı ZRP Music\'te resmen tanınmış olarak işaretler.</string>
+    <string name="admin_music_artists_verify_warning">Doğrulama, bu sanatçıyı DuskVorn Music\'te resmen tanınmış olarak işaretler.</string>
     <string name="admin_access_denied">Erişim reddedildi. Yalnızca yönetici.</string>
     <string name="admin_support_title">Destek Talepleri</string>
     <string name="admin_support_all_status">Tüm Durumlar</string>
@@ -1907,7 +1907,7 @@
     <string name="admin_upgrade_requests_status_denied">Reddedildi</string>
     <string name="admin_users_change_plan">Planı değiştir</string>
     <string name="admin_users_plan_confirm">@%1$s %2$s planına geçirilsin mi? Bu, erişebildiği özellikleri ve faturalandırmasını değiştirir.</string>
-    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real zrp.one pages -->
+    <!-- Legal pages (Terms/Privacy/Guidelines) - link labels only, content lives in an in-app WebView pointed at the real duskvorn.one pages -->
     <string name="legal_section_title">Yasal</string>
     <string name="legal_terms">Kullanım Koşulları</string>
     <string name="legal_privacy">Gizlilik Politikası</string>
@@ -1915,7 +1915,7 @@
     <string name="legal_community_code">Topluluk ve Liderlik Kuralları</string>
     <string name="legal_help">Yardım Merkezi</string>
     <string name="legal_contact">İletişim</string>
-    <string name="legal_about">ZRP Hakkında</string>
+    <string name="legal_about">DuskVorn Hakkında</string>
     <string name="legal_careers">Kariyer</string>
     <string name="legal_charity">Hayır İşleri</string>
     <string name="legal_press">Basın Kiti</string>
@@ -1943,9 +1943,9 @@
     <string name="transparency_appeals_note">Bir kullanıcı bir moderasyon kararına katılmadığında itiraz edebilir. Burada yalnızca toplu sonuçlar gösterilir - kimin itiraz ettiği veya ne söylendiği asla gösterilmez.</string>
     <string name="transparency_generated_note">Veriler %1$s tarihinde oluşturuldu. Saatlik güncellenir.</string>
     <string name="charity_committed_label">Hayır işlerine ayrılan</string>
-    <string name="charity_committed_note">Tamamlanan bahşişlerden ve premium içerik satın alımlarından otomatik olarak hesaplanır: her birinde ZRP platform ücretinin %35\'i.</string>
+    <string name="charity_committed_note">Tamamlanan bahşişlerden ve premium içerik satın alımlarından otomatik olarak hesaplanır: her birinde DuskVorn platform ücretinin %35\'i.</string>
     <string name="charity_disbursed_label">Şimdiye kadar dağıtılan</string>
-    <string name="charity_disbursed_note">ZRP\'nin yararlanıcılara yaptığı gerçek ödemeler, gerçekleştikçe ekibimiz tarafından kaydedilir.</string>
+    <string name="charity_disbursed_note">DuskVorn\'nin yararlanıcılara yaptığı gerçek ödemeler, gerçekleştikçe ekibimiz tarafından kaydedilir.</string>
     <string name="charity_cause_orphanages">Yetimhaneler</string>
     <string name="charity_cause_schools">Okullar</string>
     <string name="charity_cause_hospitals">Hastaneler</string>
@@ -1969,8 +1969,8 @@
     <string name="profile_analytics_recent_posts">Son gönderiler</string>
     <string name="profile_analytics_no_posts">Analiz edilecek gönderi henüz yok.</string>
     <string name="profile_analytics_failed">Analitiğiniz yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
-    <string name="profile_milestone_years">ZRP\'de %1$d yıl</string>
-    <string name="profile_milestone_six_months">ZRP\'de 6 ay</string>
+    <string name="profile_milestone_years">DuskVorn\'de %1$d yıl</string>
+    <string name="profile_milestone_six_months">DuskVorn\'de 6 ay</string>
     <string name="profile_milestone_new_member">Yeni üye</string>
     <string name="profile_milestone_posts_500">500+ gönderi</string>
     <string name="profile_milestone_posts_100">100+ gönderi</string>
@@ -2045,11 +2045,11 @@
     <string name="admin_storage_showing_sample">%2$s kayıttan %1$s tanesi gösteriliyor - silme işlemi yalnızca burada listelenenleri değil, tümünü kaldırır.</string>
     <!-- Charity disbursements (GET/POST /api/admin/charity-disbursements, requireAdmin). No web admin page exists for this route; the cause labels match the public /charity ledger's own wording. -->
     <string name="admin_charity_title">Hayır Ödemeleri</string>
-    <string name="admin_charity_subtitle">ZRP\'nin gerçekten yaptığı hayır ödemeleri. Buradaki her kayıt herkese açık kayıt defterinde de görünür.</string>
+    <string name="admin_charity_subtitle">DuskVorn\'nin gerçekten yaptığı hayır ödemeleri. Buradaki her kayıt herkese açık kayıt defterinde de görünür.</string>
     <string name="admin_charity_saved">Ödeme kaydedildi.</string>
     <string name="admin_charity_record">Ödeme kaydet</string>
     <string name="admin_charity_no_disbursements">Henüz kaydedilmiş ödeme yok.</string>
-    <string name="admin_charity_form_hint">Bu, gerçek bir mali kayıt oluşturur. Yalnızca ZRP\'nin gerçekten yaptığı bir ödemeyi girin.</string>
+    <string name="admin_charity_form_hint">Bu, gerçek bir mali kayıt oluşturur. Yalnızca DuskVorn\'nin gerçekten yaptığı bir ödemeyi girin.</string>
     <string name="admin_charity_beneficiary">Yararlanıcı adı</string>
     <string name="admin_charity_cause">Amaç</string>
     <string name="admin_charity_amount">Tutar</string>
@@ -2073,7 +2073,7 @@
          /api/admin/news-network) - overview, feeds, sources, editorial queue
          and publications. Not the /admin/news article CMS. -->
     <string name="admin_dash_news_network">Haber Ağı</string>
-    <string name="admin_news_network_title">ZRP Haber Ağı</string>
+    <string name="admin_news_network_title">DuskVorn Haber Ağı</string>
     <string name="admin_news_network_load_error">Haber ağı durumu yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
     <string name="admin_news_network_retry">Tekrar dene</string>
     <string name="admin_news_network_running">Çalışıyor</string>
@@ -2183,10 +2183,10 @@
     <string name="admin_news_network_cycle_skipped">Döngü çalışmadı: %1$s</string>
     <string name="admin_news_network_cycle_skipped_generic">Döngü çalışmadı.</string>
 
-    <!-- Admin: ZRP News editorial desk (AdminNewsScreen) - ported from
+    <!-- Admin: DuskVorn News editorial desk (AdminNewsScreen) - ported from
          src/app/admin/news/page.tsx, driving the real /api/admin/news
          routes. Wording taken from that page's own translation keys. -->
-    <string name="admin_news_subtitle">ZRP News makalelerini oluşturun, düzenleyin ve yönetin.</string>
+    <string name="admin_news_subtitle">DuskVorn News makalelerini oluşturun, düzenleyin ve yönetin.</string>
     <string name="admin_news_new_article">Yeni Makale</string>
     <string name="admin_news_stat_total_articles">Toplam Makale</string>
     <string name="admin_news_stat_published_on_page">Sayfada Yayınlanan</string>
@@ -2195,7 +2195,7 @@
     <string name="admin_news_all_statuses">Tüm Durumlar</string>
     <string name="admin_news_all_categories">Tüm Kategoriler</string>
     <string name="admin_news_no_articles_found">Makale bulunamadı</string>
-    <string name="admin_news_create_first_article">İlk ZRP News makalenizi oluşturun.</string>
+    <string name="admin_news_create_first_article">İlk DuskVorn News makalenizi oluşturun.</string>
     <string name="admin_news_create_article_button">Makale Oluştur</string>
     <string name="admin_news_by_author">%1$s tarafından</string>
     <string name="admin_news_approve_title">Onayla ve yayınla</string>
@@ -2207,15 +2207,15 @@
     <string name="admin_news_edit_title">Haber Makalesini Düzenle</string>
     <string name="admin_news_create_title">Haber Makalesi Oluştur</string>
     <string name="admin_news_editing_slug">%1$s düzenleniyor</string>
-    <string name="admin_news_publish_new_desc">ZRP News\'e yeni bir makale yayınlayın.</string>
+    <string name="admin_news_publish_new_desc">DuskVorn News\'e yeni bir makale yayınlayın.</string>
     <string name="admin_news_cover_image_url_label">Kapak Görseli URL\'si</string>
     <string name="admin_news_url_placeholder">https://...</string>
     <string name="admin_news_author_id_label">Yazar Kimliği</string>
     <string name="admin_news_author_id_placeholder">Makale yazarının kullanıcı kimliği</string>
-    <string name="admin_news_author_id_hint">Editoryal yazar için mevcut ZRP kullanıcı kimliğini kullanın.</string>
+    <string name="admin_news_author_id_hint">Editoryal yazar için mevcut DuskVorn kullanıcı kimliğini kullanın.</string>
     <string name="admin_news_published_at_label">Yayınlanma Tarihi</string>
     <string name="admin_news_featured_title">Öne çıkan makale</string>
-    <string name="admin_news_featured_desc">Bu makaleyi ZRP News\'te öne çıkan haber olarak gösterin.</string>
+    <string name="admin_news_featured_desc">Bu makaleyi DuskVorn News\'te öne çıkan haber olarak gösterin.</string>
     <string name="admin_news_saving">Kaydediliyor...</string>
     <string name="admin_news_update_article">Makaleyi Güncelle</string>
     <string name="admin_news_err_content_required">İçerik gereklidir.</string>
@@ -2236,12 +2236,12 @@
     <string name="ambassadors_hero_title1">TOPLULUĞUNU KUR.</string>
     <string name="ambassadors_hero_title2">ÜLKENİ TEMSİL ET.</string>
     <string name="ambassadors_hero_title3">DÜNYAYI BİRLEŞTİR.</string>
-    <string name="ambassadors_hero_subtitle">ZRP Küresel Elçileri kendi ülkelerinde topluluğa öncülük eder - gerçek insanlar, gerçek topluluklar, büyüyen bir hareket.</string>
-    <string name="ambassadors_hero_cta_primary">ZRP Elçisi Ol</string>
+    <string name="ambassadors_hero_subtitle">DuskVorn Küresel Elçileri kendi ülkelerinde topluluğa öncülük eder - gerçek insanlar, gerçek topluluklar, büyüyen bir hareket.</string>
+    <string name="ambassadors_hero_cta_primary">DuskVorn Elçisi Ol</string>
     <string name="ambassadors_hero_cta_secondary">Dünyayı Keşfet</string>
     <string name="ambassadors_hero_stat_ambassadors">Elçiler</string>
     <string name="ambassadors_hero_stat_countries">Temsil Edilen Ülkeler</string>
-    <string name="ambassadors_explorer_title">ZRP Dünyası</string>
+    <string name="ambassadors_explorer_title">DuskVorn Dünyası</string>
     <string name="ambassadors_explorer_subtitle">Her ülke. Büyüyen tek bir hareket.</string>
     <string name="ambassadors_explorer_search_placeholder">Bir ülke ara...</string>
     <string name="ambassadors_explorer_all_regions">Tüm Bölgeler</string>
@@ -2253,27 +2253,27 @@
     <string name="ambassadors_region_south_america">Güney Amerika</string>
     <string name="ambassadors_region_oceania">Okyanusya</string>
     <string name="ambassadors_region_antarctica">Antarktika</string>
-    <string name="ambassadors_country_label_ambassadors">ZRP Elçileri</string>
+    <string name="ambassadors_country_label_ambassadors">DuskVorn Elçileri</string>
     <string name="ambassadors_country_label_communities">Aktif Topluluklar</string>
     <string name="ambassadors_country_label_members">Aktif Üyeler</string>
-    <string name="ambassadors_country_has_ambassadors">%1$s ülkesindeki ZRP topluluğunu keşfedin.</string>
-    <string name="ambassadors_country_no_ambassadors_yet">%1$s ülkesindeki ilk ZRP Elçisi ol.</string>
+    <string name="ambassadors_country_has_ambassadors">%1$s ülkesindeki DuskVorn topluluğunu keşfedin.</string>
+    <string name="ambassadors_country_no_ambassadors_yet">%1$s ülkesindeki ilk DuskVorn Elçisi ol.</string>
     <string name="ambassadors_country_become_cta">Elçi Ol</string>
     <string name="ambassadors_country_close">Kapat</string>
     <string name="ambassadors_levels_title">Küresel Etkiye Giden Yolun</string>
     <string name="ambassadors_levels_subtitle">İlerleme, yalnızca kaydolmakla değil, gerçek topluluk etkinliğiyle kazanılır.</string>
     <string name="ambassadors_level_explorer">Kâşif</string>
-    <string name="ambassadors_level_explorer_desc">Her elçi burada başlar - ZRP\'yi ve topluluğunu keşfederek.</string>
+    <string name="ambassadors_level_explorer_desc">Her elçi burada başlar - DuskVorn\'yi ve topluluğunu keşfederek.</string>
     <string name="ambassadors_level_ambassador">Elçi</string>
-    <string name="ambassadors_level_ambassador_desc">Ülkeni temsil etmek ve ZRP\'nin oradaki varlığını büyütmek üzere onaylandın.</string>
+    <string name="ambassadors_level_ambassador_desc">Ülkeni temsil etmek ve DuskVorn\'nin oradaki varlığını büyütmek üzere onaylandın.</string>
     <string name="ambassadors_level_community_leader">Topluluk Lideri</string>
-    <string name="ambassadors_level_community_leader_desc">ZRP etrafında gerçek, aktif bir topluluk kurdu ve canlı tuttu.</string>
+    <string name="ambassadors_level_community_leader_desc">DuskVorn etrafında gerçek, aktif bir topluluk kurdu ve canlı tuttu.</string>
     <string name="ambassadors_level_global_ambassador">Küresel Elçi</string>
-    <string name="ambassadors_level_global_ambassador_desc">ZRP\'nin küresel topluluğu üzerindeki kalıcı etkisiyle tanındı.</string>
+    <string name="ambassadors_level_global_ambassador_desc">DuskVorn\'nin küresel topluluğu üzerindeki kalıcı etkisiyle tanındı.</string>
     <string name="ambassadors_apply_back">Küresel Elçilere Dön</string>
-    <string name="ambassadors_apply_title">ZRP Elçisi Ol</string>
+    <string name="ambassadors_apply_title">DuskVorn Elçisi Ol</string>
     <string name="ambassadors_apply_subtitle">Bize ülken ve topluluğun hakkında bilgi ver. Her başvuru ekibimiz tarafından incelenir.</string>
-    <string name="ambassadors_apply_require_login">ZRP Elçisi olmak için başvurmadan önce giriş yap.</string>
+    <string name="ambassadors_apply_require_login">DuskVorn Elçisi olmak için başvurmadan önce giriş yap.</string>
     <string name="ambassadors_apply_field_country">Ülke</string>
     <string name="ambassadors_apply_select_country">Bir ülke seç</string>
     <string name="ambassadors_apply_field_city_region">Şehir veya bölge (isteğe bağlı)</string>
@@ -2281,22 +2281,22 @@
     <string name="ambassadors_apply_add_language">Dil ekle</string>
     <string name="ambassadors_apply_field_links">Topluluk veya sosyal medya bağlantıları (isteğe bağlı)</string>
     <string name="ambassadors_apply_add_link">Bağlantı ekle</string>
-    <string name="ambassadors_apply_field_motivation">Neden ZRP Elçisi olmak istiyorsun?</string>
+    <string name="ambassadors_apply_field_motivation">Neden DuskVorn Elçisi olmak istiyorsun?</string>
     <string name="ambassadors_apply_field_description">Topluluğunu tanımla (isteğe bağlı)</string>
     <string name="ambassadors_apply_field_audience">Kitlenin veya topluluğunun yaklaşık büyüklüğü (isteğe bağlı)</string>
     <string name="ambassadors_apply_code_of_conduct_link_prefix">Başvurarak, aşağıdakini okuduğunuzu onaylarsınız:</string>
     <string name="ambassadors_apply_code_of_conduct_link_label">Elçi Davranış Kuralları</string>
-    <string name="ambassadors_apply_code_of_conduct_checkbox">ZRP Topluluk Kurallarını ve Elçi Davranış Kurallarını okudum ve bunlara uymayı kabul ediyorum.</string>
+    <string name="ambassadors_apply_code_of_conduct_checkbox">DuskVorn Topluluk Kurallarını ve Elçi Davranış Kurallarını okudum ve bunlara uymayı kabul ediyorum.</string>
     <string name="ambassadors_apply_err_code_required">Başvurmak için Elçi Davranış Kurallarını kabul etmelisiniz.</string>
     <string name="ambassadors_apply_submit">Başvuruyu Gönder</string>
     <string name="ambassadors_apply_submitting">Gönderiliyor...</string>
     <string name="ambassadors_apply_err_country_required">Ülkeni seç.</string>
-    <string name="ambassadors_apply_err_motivation_required">Neden ZRP Elçisi olmak istediğini bize anlat.</string>
+    <string name="ambassadors_apply_err_motivation_required">Neden DuskVorn Elçisi olmak istediğini bize anlat.</string>
     <string name="ambassadors_apply_err_generic">Bir şeyler ters gitti. Lütfen tekrar dene.</string>
     <string name="ambassadors_apply_success_title">Başvuru gönderildi</string>
     <string name="ambassadors_apply_success_body">Teşekkürler! Başvurun inceleme aşamasında. Ekibimiz bir karar verir vermez sana haber vereceğiz - henüz resmi bir elçi değilsin.</string>
     <string name="ambassadors_dashboard_title">Elçi Paneli</string>
-    <string name="ambassadors_dashboard_not_applied_title">Henüz bir ZRP Elçisi değilsin</string>
+    <string name="ambassadors_dashboard_not_applied_title">Henüz bir DuskVorn Elçisi değilsin</string>
     <string name="ambassadors_dashboard_err_load">Elçi durumunuz yüklenemedi</string>
     <string name="ambassadors_dashboard_not_applied_body">Ülkeni temsil etmek ve topluluğunu kurmaya başlamak için bugün başvur.</string>
     <string name="ambassadors_dashboard_not_applied_cta">Şimdi başvur</string>
@@ -2306,8 +2306,8 @@
     <string name="ambassadors_dashboard_rejected_body">Başvurun bu sefer onaylanmadı. Tekrar başvurabilirsin.</string>
     <string name="ambassadors_dashboard_reapply_cta">Tekrar başvur</string>
     <string name="ambassadors_dashboard_suspended_title">Elçi durumu askıya alındı</string>
-    <string name="ambassadors_dashboard_suspended_body">Elçi durumun şu anda askıya alınmış. Daha fazla bilgi için ZRP desteğiyle iletişime geç.</string>
-    <string name="ambassadors_apply_already_ambassador">Zaten bir ZRP Elçisisin. Durumun, seviyen ve davet bağlantın panelinde.</string>
+    <string name="ambassadors_dashboard_suspended_body">Elçi durumun şu anda askıya alınmış. Daha fazla bilgi için DuskVorn desteğiyle iletişime geç.</string>
+    <string name="ambassadors_apply_already_ambassador">Zaten bir DuskVorn Elçisisin. Durumun, seviyen ve davet bağlantın panelinde.</string>
     <string name="ambassadors_dashboard_my_country">Ülkem</string>
     <string name="ambassadors_dashboard_my_level">Seviyem</string>
     <string name="ambassadors_dashboard_my_invitation_link">Davet Bağlantım</string>
@@ -2367,7 +2367,7 @@
     <string name="pricing_support_standard">Standart</string>
     <string name="pricing_support_priority">Öncelikli</string>
     <string name="pricing_support_247">7/24</string>
-    <string name="pricing_upgrade_web_only">Plan yükseltmeleri şu anda yalnızca ZRP Web üzerinden yönetiliyor.</string>
+    <string name="pricing_upgrade_web_only">Plan yükseltmeleri şu anda yalnızca DuskVorn Web üzerinden yönetiliyor.</string>
     <string name="upgrade_request_link">Bunun yerine manuel onay iste</string>
     <string name="upgrade_request_title">%1$s planına yükselt</string>
     <string name="upgrade_request_price_label">Fiyat: CHF %1$s / ay</string>
@@ -2473,7 +2473,7 @@
     <string name="lists_error_create">Liste oluşturulamadı.</string>
     <string name="lists_error_add_member">Üye eklenemedi.</string>
     <string name="lists_error_remove_member">Üye kaldırılamadı.</string>
-    <string name="auth_err_network">ZRP\'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="auth_err_network">DuskVorn\'ye ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="auth_registration_failed">Kayıt başarısız oldu. Daha sonra tekrar deneyin.</string>
     <string name="auth_enter_email_username_password">E-postanı veya kullanıcı adını ve şifreni gir.</string>
     <string name="settings_err_fill_all_fields">Lütfen tüm alanları doldurun.</string>
@@ -2555,7 +2555,7 @@
     <string name="admin_badge_verified">Onaylı</string>
     <string name="admin_badge_organization">Kuruluş</string>
     <string name="admin_badge_government">Devlet</string>
-    <string name="admin_badge_team">ZRP Ekibi</string>
+    <string name="admin_badge_team">DuskVorn Ekibi</string>
     <string name="admin_badge_none">Yok</string>
     <string name="post_show_translation">Çeviriyi göster</string>
     <string name="post_show_original">Orijinali göster</string>
@@ -2578,7 +2578,7 @@
     <string name="settings_theme_system">Cihaz ayarını kullan</string>
     <string name="music_player_hidden">Oynatıcı gizlendi. Oynatma devam ediyor.</string>
     <string name="music_show_player">Oynatıcıyı göster</string>
-    <!-- ZRP Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
+    <!-- DuskVorn Live: strings reused verbatim from web's translations.ts (same keys/meaning). -->
     <string name="nav_live_video">Canlı Video</string>
     <string name="live_video_page_title">Canlı Video</string>
     <string name="live_video_subtitle">Canlı bir video odasına katıl veya kendi odanı başlat.</string>
@@ -2596,11 +2596,11 @@
     <string name="live_video_camera_on_action">Kamerayı aç</string>
     <string name="live_video_camera_on_self">Kameranı aç</string>
     <string name="live_video_camera_off_self">Kameranı kapat</string>
-    <!-- ZRP Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
+    <!-- DuskVorn Live (gifts, chat, reactions, reminders, replay): model-authored translations, pending native-speaker review. -->
     <string name="live_video_switch_camera">Kamerayı değiştir</string>
     <string name="live_gift_open">Hediye gönder</string>
     <string name="live_gift_panel_title">%1$s adlı kişiye hediye gönder</string>
-    <string name="live_gift_top_up_web_only">Jetonlar şu anda ZRP Web üzerinden yüklenebilir.</string>
+    <string name="live_gift_top_up_web_only">Jetonlar şu anda DuskVorn Web üzerinden yüklenebilir.</string>
     <string name="live_gift_catalog_error">Hediyeler yüklenemedi.</string>
     <string name="live_gift_catalog_empty_title">Henüz kullanılabilir hediye yok</string>
     <string name="live_gift_catalog_empty_body">Hediyeler eklendiği anda burada görünecek.</string>

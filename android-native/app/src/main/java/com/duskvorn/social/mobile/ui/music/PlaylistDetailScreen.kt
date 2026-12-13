@@ -56,7 +56,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicPlaylistTrackRow
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The same real GET /music/playlists/{id} src/app/music/playlists/
@@ -155,7 +155,7 @@ fun PlaylistDetailScreen(playlistId: String, player: MusicPlayerViewModel, onBac
                                         modifier = Modifier.weight(1f, fill = false),
                                     )
                                     IconButton(onClick = viewModel::saveName) {
-                                        Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.music_playlist_detail_save_aria), tint = ZrpRed)
+                                        Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.music_playlist_detail_save_aria), tint = DuskVornRed)
                                     }
                                     IconButton(onClick = viewModel::onCancelEditingName) {
                                         Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.music_playlists_cancel_aria))

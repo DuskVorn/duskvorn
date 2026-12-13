@@ -25,7 +25,7 @@ data class AdminHelpUiState(
 
 /**
  * Ported from src/app/admin/help/page.tsx - the review queue for real
- * ZRP HELP aid campaigns (the same rows the Aid tab raises money
+ * DuskVorn HELP aid campaigns (the same rows the Aid tab raises money
  * against). Same approve/reject/remove contract and status gating as
  * the marketplace queue - see AdminMarketplaceViewModel's own KDoc -
  * except that approving a campaign here does not set an expiry, since

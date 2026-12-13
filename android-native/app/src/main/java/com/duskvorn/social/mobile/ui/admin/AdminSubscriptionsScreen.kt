@@ -49,7 +49,7 @@ import com.duskvorn.social.mobile.network.AdminSubscriptionRow
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val PLAN_FILTERS = listOf("ALL", "free", "pro", "business", "enterprise")
@@ -212,10 +212,10 @@ private fun SubscriptionRow(row: AdminSubscriptionRow, onView: () -> Unit) {
                 text = subscriptionStatusLabel(row.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }

@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The website's own /pricing (PricingCards.tsx) as a real native screen -
@@ -123,7 +123,7 @@ private fun PricingPlanCard(plan: PricingPlan, isCurrent: Boolean, onRequestUpgr
         shape = RoundedCornerShape(Spacing.md),
         tonalElevation = if (isCurrent) 3.dp else 1.dp,
         border = if (isCurrent) {
-            androidx.compose.foundation.BorderStroke(1.5.dp, ZrpRed)
+            androidx.compose.foundation.BorderStroke(1.5.dp, DuskVornRed)
         } else {
             null
         },
@@ -138,11 +138,11 @@ private fun PricingPlanCard(plan: PricingPlan, isCurrent: Boolean, onRequestUpgr
                     modifier = Modifier.weight(1f),
                 )
                 if (isCurrent) {
-                    Surface(shape = RoundedCornerShape(50), color = ZrpRed.copy(alpha = 0.12f)) {
+                    Surface(shape = RoundedCornerShape(50), color = DuskVornRed.copy(alpha = 0.12f)) {
                         Text(
                             text = stringResource(R.string.pricing_current_plan),
                             style = MaterialTheme.typography.labelMedium,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs),
                         )
@@ -230,7 +230,7 @@ private fun CheckFeatureRow(has: Boolean, hasRes: Int, notHasRes: Int) {
         Icon(
             imageVector = if (has) Icons.Filled.Check else Icons.Filled.Close,
             contentDescription = null,
-            tint = if (has) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (has) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .size(18.dp)
                 .padding(end = Spacing.sm),

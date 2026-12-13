@@ -80,7 +80,7 @@ fun duelStatusLabel(status: String): String = when (status) {
  * source array - the real web catalog isn't translated either.
  */
 val PLAY_ACHIEVEMENT_CATALOG: List<PlayAchievement> = listOf(
-    PlayAchievement("first_steps", "First Steps", "Complete your first ZRP PLAY challenge.", "Footprints", 10),
+    PlayAchievement("first_steps", "First Steps", "Complete your first DuskVorn PLAY challenge.", "Footprints", 10),
     PlayAchievement("getting_started", "Getting Started", "Complete 10 challenges.", "Rocket", 25),
     PlayAchievement("challenge_champion", "Challenge Champion", "Complete 50 challenges.", "Trophy", 75),
     PlayAchievement("play_legend", "PLAY Legend", "Complete 200 challenges.", "Crown", 200),

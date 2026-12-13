@@ -48,4 +48,4 @@ val DuskVornTypography = Typography(
 
 /** Temporary compatibility alias retained until all Kotlin call sites are verified. */
 @Deprecated("Use DuskVornTypography")
-val ZrpTypography = DuskVornTypography
+val DuskVornTypography = DuskVornTypography

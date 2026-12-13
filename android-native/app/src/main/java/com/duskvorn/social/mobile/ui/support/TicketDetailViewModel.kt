@@ -21,7 +21,7 @@ data class TicketDetailUiState(
 )
 
 /**
- * ZRP Support - ported from src/app/support/tickets/[id]/page.tsx:
+ * DuskVorn Support - ported from src/app/support/tickets/[id]/page.tsx:
  * one ticket's full thread + reply form, gated on status exactly like
  * the real route (blocked once RESOLVED/CLOSED).
  */

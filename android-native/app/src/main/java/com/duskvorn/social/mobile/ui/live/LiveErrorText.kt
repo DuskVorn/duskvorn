@@ -7,7 +7,7 @@ import com.duskvorn.social.mobile.data.LiveApiException
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * Translated text for a typed ZRP Live error. Branches on the server's
+ * Translated text for a typed DuskVorn Live error. Branches on the server's
  * machine-readable `code` (never on its English message), so every
  * language gets a real sentence; an unrecognised code falls back to the
  * server's own message, and only then to the generic "try again".

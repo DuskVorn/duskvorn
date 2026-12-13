@@ -2,7 +2,7 @@ package com.duskvorn.social.mobile.util
 
 /**
  * The native equivalent of PostCard.tsx's own sessionStorage-backed
- * "zrp_viewed_posts" list: the real POST /posts/{id}/view route has no
+ * "duskvorn_viewed_posts" list: the real POST /posts/{id}/view route has no
  * server-side dedup at all (see PostsApi.recordView's own KDoc), so
  * without this, re-rendering the same post - scrolling past it twice,
  * navigating back to a screen that still holds it - would count a

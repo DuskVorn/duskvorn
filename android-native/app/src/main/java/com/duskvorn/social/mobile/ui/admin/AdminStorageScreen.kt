@@ -42,7 +42,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminStorageScan
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -161,7 +161,7 @@ fun AdminStorageScreen(onBack: () -> Unit) {
                                     R.string.admin_storage_delete_button,
                                     orphanedCount.toString(),
                                 ),
-                                color = ZrpRed,
+                                color = DuskVornRed,
                             )
                         }
                     }
@@ -193,7 +193,7 @@ fun AdminStorageScreen(onBack: () -> Unit) {
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmDelete() }) {
-                    Text(stringResource(R.string.admin_reports_confirm_action), color = ZrpRed)
+                    Text(stringResource(R.string.admin_reports_confirm_action), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -318,7 +318,7 @@ private fun StorageStatCard(label: String, value: String) {
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .padding(Spacing.md),
     ) {
-        Text(text = value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = ZrpRed)
+        Text(text = value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = DuskVornRed)
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,

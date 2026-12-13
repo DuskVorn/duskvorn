@@ -42,8 +42,8 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -209,16 +209,16 @@ private fun FollowListRow(
                     containerColor = if (isFollowing) {
                         MaterialTheme.colorScheme.surfaceContainerHigh
                     } else {
-                        ZrpRed
+                        DuskVornRed
                     },
-                    contentColor = if (isFollowing) MaterialTheme.colorScheme.onSurface else ZrpWhite,
+                    contentColor = if (isFollowing) MaterialTheme.colorScheme.onSurface else DuskVornWhite,
                 ),
             ) {
                 if (isToggling) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(16.dp),
                         strokeWidth = 2.dp,
-                        color = if (isFollowing) MaterialTheme.colorScheme.onSurface else ZrpWhite,
+                        color = if (isFollowing) MaterialTheme.colorScheme.onSurface else DuskVornWhite,
                     )
                 } else {
                     Text(stringResource(if (isFollowing) R.string.action_following else R.string.action_follow))

@@ -148,7 +148,7 @@ data class HelpMyCampaign(
 data class HelpMyCampaignsPage(val campaigns: List<HelpMyCampaign>, val nextCursor: String?)
 
 /**
- * ZRP Aid - the same real GET/POST /help, GET /help/{id}, POST
+ * DuskVorn Aid - the same real GET/POST /help, GET /help/{id}, POST
  * /help/{id}/offer, GET /help/{id}/offer, PUT /help/offers/{id}, POST
  * /help/{id}/withdraw, and GET /help/my-campaigns routes the website's
  * /aid pages use. Deliberately excludes /help/{id}/contribute - see

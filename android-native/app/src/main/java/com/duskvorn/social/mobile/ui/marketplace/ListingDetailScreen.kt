@@ -72,7 +72,7 @@ import com.duskvorn.social.mobile.data.MarketplaceRepository
 import com.duskvorn.social.mobile.ui.components.ReportDialog
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -248,7 +248,7 @@ fun ListingDetailScreen(
                         text = categoryLabel(listing.category),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         modifier = Modifier.padding(top = Spacing.md),
                     )
                     Text(
@@ -290,7 +290,7 @@ fun ListingDetailScreen(
                             Icon(
                                 if (state.favorited) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                                 contentDescription = null,
-                                tint = if (state.favorited) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                                tint = if (state.favorited) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.size(18.dp),
                             )
                             Text(
@@ -300,7 +300,7 @@ fun ListingDetailScreen(
                         }
                         OutlinedButton(
                             onClick = {
-                                val url = "https://zrp.one/marketplace/listing/${listing.id}"
+                                val url = "https://duskvorn.one/marketplace/listing/${listing.id}"
                                 val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
                                     putExtra(Intent.EXTRA_TEXT, url)

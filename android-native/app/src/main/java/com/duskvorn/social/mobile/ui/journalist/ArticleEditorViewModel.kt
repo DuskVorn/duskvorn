@@ -44,7 +44,7 @@ private fun slugify(value: String): String =
         .replace(Regex("-+"), "-")
 
 /**
- * ZRP Journalist article editor - ported from ArticleEditorForm.tsx.
+ * DuskVorn Journalist article editor - ported from ArticleEditorForm.tsx.
  * Shared by both create (articleId == null, POST /journalist/articles)
  * and edit (articleId != null, PATCH /journalist/articles/{id}), the
  * same real shape that component already shares between the website's
@@ -71,7 +71,7 @@ private fun slugify(value: String): String =
  * affordance on touch, and the button is never disabled for this
  * reason natively either). A real submit failure from a status change
  * that happens to race the editor being open (e.g. suspended mid-edit)
- * still surfaces correctly via the server's own zrpErrorMessage().
+ * still surfaces correctly via the server's own duskvornErrorMessage().
  */
 class ArticleEditorViewModel(
     private val articleId: String?,

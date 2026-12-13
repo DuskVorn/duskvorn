@@ -60,11 +60,11 @@ import com.duskvorn.social.mobile.network.TrustSignal
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatCount
 
 /**
- * ZRP Trust Passport - ported from src/app/trust/[username]/page.tsx.
+ * DuskVorn Trust Passport - ported from src/app/trust/[username]/page.tsx.
  * See TrustApi's own KDoc for the full real GET
  * /api/users/{username}/trust contract this renders (no auth
  * required - any account's Trust Passport is public).
@@ -138,7 +138,7 @@ private fun TrustErrorBody(onOpenProfile: () -> Unit) {
         )
         Button(
             onClick = onOpenProfile,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier.padding(top = Spacing.lg),
         ) {
             Text(stringResource(R.string.trust_back_to_profile))
@@ -149,8 +149,8 @@ private fun TrustErrorBody(onOpenProfile: () -> Unit) {
 @Composable
 private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (String) -> Unit) {
     val score = data.passport.score.coerceIn(0, 100)
-    val scoreColor = if (score >= 55) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant
-    val categories = listOf("SECURITY", "PROFILE", "HISTORY", "COMMUNITY", "ZRP")
+    val scoreColor = if (score >= 55) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant
+    val categories = listOf("SECURITY", "PROFILE", "HISTORY", "COMMUNITY", "DuskVorn")
     val groupedSignals = categories.map { category -> category to data.signals.filter { it.category == category } }
     val accountAgeText = trustAccountAgeText(data.user.accountAgeMonths)
 
@@ -177,7 +177,7 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
                         .background(MaterialTheme.colorScheme.surface),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Filled.Shield, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(28.dp))
+                    Icon(Icons.Filled.Shield, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(28.dp))
                 }
             }
 
@@ -206,7 +206,7 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
 
             Surface(
                 shape = RoundedCornerShape(50),
-                color = if (score >= 55) ZrpRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = if (score >= 55) DuskVornRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerHigh,
                 modifier = Modifier.padding(top = Spacing.sm),
             ) {
                 Row(
@@ -237,8 +237,8 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
         // ─── Score ────────────────────────────────────────────────
         Surface(
             shape = MaterialTheme.shapes.large,
-            color = ZrpRed.copy(alpha = 0.05f),
-            border = BorderStroke(1.dp, ZrpRed.copy(alpha = 0.2f)),
+            color = DuskVornRed.copy(alpha = 0.05f),
+            border = BorderStroke(1.dp, DuskVornRed.copy(alpha = 0.2f)),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -251,7 +251,7 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
                     modifier = Modifier
                         .size(112.dp)
                         .clip(CircleShape)
-                        .border(8.dp, ZrpRed.copy(alpha = 0.2f), CircleShape),
+                        .border(8.dp, DuskVornRed.copy(alpha = 0.2f), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -291,7 +291,7 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
                         modifier = Modifier
                             .fillMaxSize(score / 100f)
                             .clip(RoundedCornerShape(50))
-                            .background(ZrpRed),
+                            .background(DuskVornRed),
                     )
                 }
                 Text(
@@ -314,7 +314,7 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
         ) {
             Box(Modifier.weight(1f)) { TrustStatCard(Icons.Filled.Description, formatCount(data.counts.posts), stringResource(R.string.trust_stat_posts)) }
             Box(Modifier.weight(1f)) { TrustStatCard(Icons.Filled.Group, formatCount(data.counts.followers), stringResource(R.string.trust_stat_followers)) }
-            Box(Modifier.weight(1f)) { TrustStatCard(Icons.Filled.CalendarMonth, accountAgeText, stringResource(R.string.trust_stat_on_zrp)) }
+            Box(Modifier.weight(1f)) { TrustStatCard(Icons.Filled.CalendarMonth, accountAgeText, stringResource(R.string.trust_stat_on_duskvorn)) }
         }
 
         // ─── Account history detail ──────────────────────────────
@@ -351,7 +351,7 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
                 .padding(top = Spacing.lg, bottom = Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Filled.Shield, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(20.dp))
+            Icon(Icons.Filled.Shield, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(20.dp))
             Column(modifier = Modifier.padding(start = Spacing.sm)) {
                 Text(text = stringResource(R.string.trust_trust_signals_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(
@@ -448,14 +448,14 @@ private fun TrustPassportBody(data: TrustPassportResponse, onOpenProfile: (Strin
         // ─── What this means ──────────────────────────────────────
         Surface(
             shape = MaterialTheme.shapes.medium,
-            color = ZrpRed.copy(alpha = 0.05f),
-            border = BorderStroke(1.dp, ZrpRed.copy(alpha = 0.2f)),
+            color = DuskVornRed.copy(alpha = 0.05f),
+            border = BorderStroke(1.dp, DuskVornRed.copy(alpha = 0.2f)),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = Spacing.md),
         ) {
             Row(modifier = Modifier.padding(Spacing.md)) {
-                Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(20.dp))
+                Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(20.dp))
                 Column(modifier = Modifier.padding(start = Spacing.sm)) {
                     Text(text = stringResource(R.string.trust_what_it_means_title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
@@ -509,7 +509,7 @@ private fun TrustStatCard(icon: ImageVector, value: String, label: String) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(18.dp))
             Text(text = value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 2.dp))
             Text(text = label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
@@ -525,7 +525,7 @@ private fun TrustInfoCard(
 ) {
     Surface(shape = MaterialTheme.shapes.medium, tonalElevation = 1.dp, modifier = modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(Spacing.md)) {
-            Icon(icon, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(20.dp))
             Column(modifier = Modifier.padding(start = Spacing.sm)) {
                 Text(text = title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 content()
@@ -541,7 +541,7 @@ private fun TrustSignalRow(signal: TrustSignal, accountAgeMonths: Int) {
         Icon(
             imageVector = if (signal.verified) Icons.Filled.CheckCircle else Icons.Filled.Circle,
             contentDescription = null,
-            tint = if (signal.verified) ZrpRed else MaterialTheme.colorScheme.outlineVariant,
+            tint = if (signal.verified) DuskVornRed else MaterialTheme.colorScheme.outlineVariant,
             modifier = Modifier.size(20.dp),
         )
         Column(modifier = Modifier.padding(start = Spacing.sm)) {
@@ -569,7 +569,7 @@ private fun TrustAdditionalSignalRow(signal: TrustAdditionalSignal) {
         Icon(
             imageVector = if (signal.verified) Icons.Filled.CheckCircle else Icons.Filled.Circle,
             contentDescription = null,
-            tint = if (signal.verified) ZrpRed else MaterialTheme.colorScheme.outlineVariant,
+            tint = if (signal.verified) DuskVornRed else MaterialTheme.colorScheme.outlineVariant,
             modifier = Modifier.size(20.dp),
         )
         Column(modifier = Modifier.padding(start = Spacing.sm)) {

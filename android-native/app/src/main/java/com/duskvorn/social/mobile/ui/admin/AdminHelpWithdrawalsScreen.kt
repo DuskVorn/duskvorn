@@ -45,7 +45,7 @@ import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminHelpWithdrawal
 import com.duskvorn.social.mobile.ui.support.formatTicketDateTime
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // The real WithdrawalStatus enum, verbatim - same enum /admin/withdrawals
@@ -195,7 +195,7 @@ fun AdminHelpWithdrawalsScreen(isAdmin: Boolean, onBack: () -> Unit) {
                         } else {
                             stringResource(R.string.admin_review_reject)
                         },
-                        color = ZrpRed,
+                        color = DuskVornRed,
                     )
                 }
             },
@@ -242,10 +242,10 @@ private fun HelpWithdrawalRow(
                 text = helpWithdrawalStatusLabel(withdrawal.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -300,7 +300,7 @@ private fun HelpWithdrawalRow(
             Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 TextButton(onClick = onApprove) { Text(stringResource(R.string.admin_review_approve)) }
                 TextButton(onClick = onReject) {
-                    Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                    Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                 }
             }
         }

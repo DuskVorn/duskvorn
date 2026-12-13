@@ -250,7 +250,7 @@ data class SocketGroupMessagePreview(
 
 // "typing-group"/"user-typing-group" - the group equivalent of
 // SocketTypingPayload above, carrying conversationId since a client's
-// socket can have several group rooms joined (see ZrpSocket's own
+// socket can have several group rooms joined (see DuskVornSocket's own
 // one-socket-per-screen convention - in practice this app only ever
 // joins one at a time, but the server itself is multi-room-capable).
 data class SocketGroupTypingPayload(val conversationId: String, val userId: String, val isTyping: Boolean)
@@ -264,7 +264,7 @@ data class SocketGroupTypingPayload(val conversationId: String, val userId: Stri
  * messages read as a side effect, matching the website's own behavior).
  *
  * ConversationViewModel also holds a real Socket.IO connection (see
- * ZrpSocket) for live push delivery, matching the website's own
+ * DuskVornSocket) for live push delivery, matching the website's own
  * ChatInterface.tsx - this REST layer's own getConversationMessages
  * poll stays running alongside it as a fallback, the same
  * belt-and-suspenders design the website itself uses.

@@ -61,7 +61,7 @@ data class NewsArticleDetail(
 data class NewsArticleDetailResponse(val article: NewsArticleDetail)
 
 /**
- * ZRP News - the same real GET /news and GET /news/{slug} routes the
+ * DuskVorn News - the same real GET /news and GET /news/{slug} routes the
  * website's /news pages use. Read-only: article authoring is a
  * journalist/admin editorial workflow, out of scope for this app the
  * same way Music Studio's upload tools are owner-only rather than a

@@ -46,7 +46,7 @@ import com.duskvorn.social.mobile.data.CommunitiesRepository
 import com.duskvorn.social.mobile.ui.components.ReportDialog
 import com.duskvorn.social.mobile.ui.home.PostCard
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 @Composable
 fun CommunityDetailScreen(
@@ -135,12 +135,12 @@ fun CommunityDetailScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 if (state.myRole == "OWNER") {
-                                    Surface(color = ZrpRed.copy(alpha = 0.12f), modifier = Modifier.padding(start = Spacing.md)) {
+                                    Surface(color = DuskVornRed.copy(alpha = 0.12f), modifier = Modifier.padding(start = Spacing.md)) {
                                         Text(
                                             text = stringResource(R.string.communities_detail_owner_badge),
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
-                                            color = ZrpRed,
+                                            color = DuskVornRed,
                                             modifier = Modifier.padding(horizontal = Spacing.sm, vertical = 2.dp),
                                         )
                                     }

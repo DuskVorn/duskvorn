@@ -44,7 +44,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.MusicTrack
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * A single track row - the native equivalent of TrackList.tsx's own
@@ -79,7 +79,7 @@ fun TrackRow(
         modifier = modifier
             .fillMaxWidth()
             .clickable(role = Role.Button) { player.playFromList(track, list) }
-            .background(if (isCurrent) ZrpRed.copy(alpha = 0.06f) else Color.Transparent)
+            .background(if (isCurrent) DuskVornRed.copy(alpha = 0.06f) else Color.Transparent)
             .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -133,7 +133,7 @@ fun TrackRow(
             Text(
                 text = track.title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (isCurrent) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                color = if (isCurrent) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -179,7 +179,7 @@ fun TrackRow(
             Icon(
                 imageVector = if (track.liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                 contentDescription = stringResource(if (track.liked) R.string.music_unlike else R.string.music_like),
-                tint = if (track.liked) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (track.liked) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         IconButton(onClick = { player.playNext(track) }) {
@@ -240,7 +240,7 @@ fun PlayAllShuffleRow(
         Button(
             onClick = onPlayAll,
             enabled = enabled,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
         ) {
             Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(stringResource(playLabelRes), modifier = Modifier.padding(start = Spacing.xs))

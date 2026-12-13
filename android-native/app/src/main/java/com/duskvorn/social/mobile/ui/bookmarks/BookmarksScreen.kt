@@ -51,7 +51,7 @@ import com.duskvorn.social.mobile.ui.components.EditPostDialog
 import com.duskvorn.social.mobile.ui.components.ReportDialog
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.home.PostCard
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
 
@@ -309,7 +309,7 @@ private fun BookmarkedCommentCard(
             modifier = Modifier
                 .fillMaxHeight()
                 .width(3.dp)
-                .background(ZrpRed),
+                .background(DuskVornRed),
         )
 
         Spacer(modifier = Modifier.width(13.dp))
@@ -348,7 +348,7 @@ private fun BookmarkedCommentCard(
             Text(
                 text = stringResource(R.string.comment_replying_to, comment.post.author.username),
                 style = MaterialTheme.typography.bodySmall,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
@@ -357,7 +357,7 @@ private fun BookmarkedCommentCard(
             Icon(
                 imageVector = Icons.Filled.Bookmark,
                 contentDescription = stringResource(R.string.action_remove_bookmark),
-                tint = ZrpRed,
+                tint = DuskVornRed,
             )
         }
     }

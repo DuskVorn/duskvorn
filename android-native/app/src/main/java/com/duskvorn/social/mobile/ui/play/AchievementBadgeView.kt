@@ -34,7 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.PlayAchievement
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /** Ported from AchievementBadge.tsx's own ICONS map (Lucide -> closest Material equivalent). */
 private fun achievementIcon(icon: String): ImageVector = when (icon) {
@@ -65,7 +65,7 @@ fun AchievementBadgeView(achievement: PlayAchievement, locked: Boolean = false, 
             modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape)
-                .background(if (locked) MaterialTheme.colorScheme.surfaceContainerHigh else ZrpRed),
+                .background(if (locked) MaterialTheme.colorScheme.surfaceContainerHigh else DuskVornRed),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

@@ -8,7 +8,7 @@ import com.duskvorn.social.mobile.network.CreateCommunityRequest
 import com.duskvorn.social.mobile.network.CreateReportRequest
 import com.duskvorn.social.mobile.network.PollVoteRequest
 import com.duskvorn.social.mobile.network.PostsPage
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 class CommunitiesRepository {
@@ -16,7 +16,7 @@ class CommunitiesRepository {
         return try {
             Result.success(ApiClient.communitiesApi.getCommunities(category, search, null).items)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load communities. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load communities. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -26,7 +26,7 @@ class CommunitiesRepository {
         return try {
             Result.success(ApiClient.communitiesApi.getCommunity(id))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load this community."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load this community."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -44,7 +44,7 @@ class CommunitiesRepository {
             )
             Result.success(response.community)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't create this community."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't create this community."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -54,7 +54,7 @@ class CommunitiesRepository {
         return try {
             Result.success(ApiClient.communitiesApi.joinCommunity(id))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't join this community."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't join this community."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -64,7 +64,7 @@ class CommunitiesRepository {
         return try {
             Result.success(ApiClient.communitiesApi.leaveCommunity(id))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't leave this community."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't leave this community."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -75,7 +75,7 @@ class CommunitiesRepository {
             ApiClient.communitiesApi.deleteCommunity(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't delete this community. Try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't delete this community. Try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -85,7 +85,7 @@ class CommunitiesRepository {
         return try {
             Result.success(ApiClient.communitiesApi.getCommunityFeed(id, cursor))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load this community's posts."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load this community's posts."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -102,7 +102,7 @@ class CommunitiesRepository {
             ApiClient.reportsApi.createReport(CreateReportRequest(postId = postId, reason = reason, details = details))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

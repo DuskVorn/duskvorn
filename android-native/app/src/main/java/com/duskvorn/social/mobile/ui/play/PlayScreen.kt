@@ -42,10 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.PlayRepository
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
- * ZRP PLAY home - ported from PlayHomePage.tsx: hero, own XP bar (when
+ * DuskVorn PLAY home - ported from PlayHomePage.tsx: hero, own XP bar (when
  * signed in and a profile already exists), incoming duel invites,
  * today's daily challenge, active duels, a trending-challenges grid,
  * and a leaderboard snippet. Web has no Achievements entry point on
@@ -109,12 +109,12 @@ fun PlayScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(ZrpRed.copy(alpha = 0.08f))
+                    .background(DuskVornRed.copy(alpha = 0.08f))
                     .padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.SportsEsports, contentDescription = null, tint = ZrpRed)
+                    Icon(Icons.Filled.SportsEsports, contentDescription = null, tint = DuskVornRed)
                     Text(
                         text = stringResource(R.string.play_hero_title),
                         style = MaterialTheme.typography.headlineSmall,
@@ -174,16 +174,16 @@ fun PlayScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
-                        .background(ZrpRed.copy(alpha = 0.06f))
+                        .background(DuskVornRed.copy(alpha = 0.06f))
                         .padding(16.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = ZrpRed, modifier = Modifier.padding(end = 4.dp))
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = DuskVornRed, modifier = Modifier.padding(end = 4.dp))
                         Text(
                             text = challengeTypeLabel(daily.type),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                         )
                     }
                     Text(
@@ -230,7 +230,7 @@ fun PlayScreen(
                     )
                     Text(
                         text = stringResource(R.string.play_view_duels),
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.clickable(onClick = onOpenDuels, role = Role.Button),
@@ -284,7 +284,7 @@ fun PlayScreen(
                 )
                 Text(
                     text = stringResource(R.string.play_view_leaderboard),
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.clickable(onClick = onOpenLeaderboard, role = Role.Button),

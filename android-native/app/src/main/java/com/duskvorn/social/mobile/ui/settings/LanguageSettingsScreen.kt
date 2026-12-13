@@ -40,10 +40,10 @@ import java.util.Locale
 
 /**
  * The native equivalent of the website's language switcher (Header.tsx/
- * Sidebar.tsx's "nav.language" menu) - the same 39 official ZRP
+ * Sidebar.tsx's "nav.language" menu) - the same 39 official DuskVorn
  * languages, backed by AppCompatDelegate's per-app language API rather
  * than a custom locale-storage mechanism. Unlike the website (which
- * persists the choice in a "zrp-lang" cookie scoped to that one
+ * persists the choice in a "duskvorn-lang" cookie scoped to that one
  * browser), there's no backend field for this - language is a
  * per-device preference on web too, so a per-device native preference
  * is genuine parity, not a shortfall.

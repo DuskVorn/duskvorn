@@ -509,7 +509,7 @@
     <string name="search_date_from">من</string>
     <string name="search_date_to">إلى</string>
     <string name="search_no_results">لم يتم العثور على نتائج.</string>
-    <string name="home_trending_on_zrp">الأكثر رواجاً على DuskVorn</string>
+    <string name="home_trending_on_duskvorn">الأكثر رواجاً على DuskVorn</string>
     <string name="home_see_all">عرض الكل</string>
     <string name="right_panel_who_to_follow">من تتابع</string>
     <string name="right_panel_trending">الرائج</string>
@@ -1432,7 +1432,7 @@
     <string name="trust_category_history">السجل</string>
     <string name="trust_category_profile">الملف الشخصي</string>
     <string name="trust_category_security">الأمان</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">يرتبط حاليًا بهذا الحساب العام %1$s منشورًا و%2$s متابعًا.</string>
     <string name="trust_community_participation_title">المشاركة المجتمعية</string>
     <string name="trust_days_suffix">%1$d يومًا.</string>
@@ -1485,7 +1485,7 @@
     <string name="trust_signal_website_desc">تمت إضافة موقع إلكتروني إلى الملف الشخصي.</string>
     <string name="trust_signal_website_title">تمت إضافة موقع إلكتروني</string>
     <string name="trust_stat_followers">المتابعون</string>
-    <string name="trust_stat_on_zrp">على DuskVorn</string>
+    <string name="trust_stat_on_duskvorn">على DuskVorn</string>
     <string name="trust_stat_posts">المنشورات</string>
     <string name="trust_transparency_notice">يعتمد جواز الثقة DuskVorn على إشارات الحساب والمجتمع المتاحة على DuskVorn. يتم إعادة احتساب النتائج تلقائيًا عند تغيّر معلومات الحساب أو النشاط الأساسي. لا يكشف الجواز عن عناوين البريد الإلكتروني أو عناوين IP أو الرسائل الخاصة أو تقارير الإشراف أو أي معلومات خاصة أخرى بالحساب.</string>
     <string name="trust_trust_signals_subtitle">الإشارات العامة المستخدمة لاحتساب هذا الجواز.</string>
@@ -1582,7 +1582,7 @@
     <string name="ai_chat_powered_by_deepseek">مدعوم بواسطة DeepSeek</string>
     <string name="ai_chat_remaining_today">%1$d متبقية اليوم</string>
     <string name="ai_chat_suggestion_35_charity">شرح نسبة 35% للأعمال الخيرية</string>
-    <string name="ai_chat_suggestion_what_is_zrp">ما هو DuskVorn؟</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">ما هو DuskVorn؟</string>
     <string name="ai_chat_suggestion_write_charity">اكتب عن الأعمال الخيرية</string>
     <string name="ai_page_powered_by">مدعوم بواسطة DeepSeek · مفتوح المصدر · شفاف</string>
     <string name="ai_page_subtitle">اسأل أي شيء. احصل على مساعدة في المنشورات، تعرّف على DuskVorn، أو تحدث فقط.</string>

@@ -58,7 +58,7 @@ import com.duskvorn.social.mobile.network.AdminUser
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val ROLE_FILTERS = listOf("ALL", "USER", "MODERATOR", "ADMIN")
@@ -216,7 +216,7 @@ fun AdminUsersScreen(isAdmin: Boolean, onBack: () -> Unit, onOpenProfile: (Strin
             },
             confirmButton = {
                 TextButton(onClick = { viewModel.confirmPlanChange() }) {
-                    Text(stringResource(R.string.admin_users_change_plan), color = ZrpRed)
+                    Text(stringResource(R.string.admin_users_change_plan), color = DuskVornRed)
                 }
             },
             dismissButton = {
@@ -342,10 +342,10 @@ private fun UserRow(
                     text = roleFilterLabel(user.role),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(ZrpRed.copy(alpha = 0.12f))
+                        .background(DuskVornRed.copy(alpha = 0.12f))
                         .let { if (isAdmin) it.clickable { roleMenuOpen = true } else it }
                         .padding(horizontal = 8.dp, vertical = 2.dp),
                 )
@@ -364,7 +364,7 @@ private fun UserRow(
             // The same dropdown pattern as the role chip beside it,
             // against PUT /admin/users/{id}/plan - also ADMIN-only
             // server-side, so it's shown on the same isAdmin gate. The
-            // chip is neutral rather than ZrpRed: a plan is billing
+            // chip is neutral rather than DuskVornRed: a plan is billing
             // state, not a staff privilege.
             Box(modifier = Modifier.padding(start = Spacing.sm)) {
                 Text(

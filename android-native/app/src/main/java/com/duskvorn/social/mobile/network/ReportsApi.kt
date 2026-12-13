@@ -15,7 +15,7 @@ data class CreateReportRequest(
     val postId: String? = null,
     val commentId: String? = null,
     val listingId: String? = null,
-    // ZRP PLAY user-created challenges (PlayChallenge) - the backend's
+    // DuskVorn PLAY user-created challenges (PlayChallenge) - the backend's
     // Report model has supported this target since it was added, but
     // this app never had the field, so it was impossible for any future
     // Android reporting UI on a PLAY challenge to reach it.

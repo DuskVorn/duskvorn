@@ -52,7 +52,7 @@ class GoogleSignInAttemptMarker(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "zrp_google_signin_marker"
+        private const val PREFS_NAME = "duskvorn_google_signin_marker"
         private const val KEY_STARTED_AT = "started_at"
         private const val STALE_THRESHOLD_MS = 5 * 60 * 1000L
     }

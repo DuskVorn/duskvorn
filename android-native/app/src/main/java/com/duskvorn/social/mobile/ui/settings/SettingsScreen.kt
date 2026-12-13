@@ -109,7 +109,7 @@ import com.duskvorn.social.mobile.ui.theme.Spacing
  * Admin routes to AdminDashboardScreen (the native surface onto
  * /admin) - only rendered when isStaff is true (the caller's role is
  * ADMIN or MODERATOR, resolved from the real signed-in session; see
- * ZrpNavHost's own isStaff). A normal user never sees this row at all,
+ * DuskVornNavHost's own isStaff). A normal user never sees this row at all,
  * matching the master directive's "normal users must NOT see admin
  * controls" - though every admin API call is still independently
  * enforced server-side (requireStaff/requireAdmin) regardless of what
@@ -117,7 +117,7 @@ import com.duskvorn.social.mobile.ui.theme.Spacing
  * boundary, not this one.
  *
  * Every label here is a string resource with real translations for
- * all 15 official ZRP languages (extracted from the website's own
+ * all 15 official DuskVorn languages (extracted from the website's own
  * src/lib/translations.ts) - see the per-language values directories
  * under res/.
  */

@@ -66,7 +66,7 @@ data class LiveVideoRoomUiState(
     val isCameraBusy: Boolean = false,
     val isFrontCamera: Boolean = true,
     val speakingUserIds: Set<String> = emptySet(),
-    // LiveKit identity (= ZRP userId, see mintLiveKitToken) -> that
+    // LiveKit identity (= DuskVorn userId, see mintLiveKitToken) -> that
     // participant's subscribed camera track (mine included once my camera
     // is on). A participant with no entry, or whose entry is in
     // [mutedVideoUserIds], renders as an avatar tile instead.
@@ -84,7 +84,7 @@ data class LiveVideoRoomUiState(
 )
 
 /**
- * ZRP Live Video's room - ported from src/app/live-video/[id]/page.tsx,
+ * DuskVorn Live Video's room - ported from src/app/live-video/[id]/page.tsx,
  * and structurally the same as LiveAudioRoomViewModel (read its KDoc
  * first: the socket-is-truth participant model, reconnect-with-fresh-
  * token on my own role change, and why leave() - not onCleared() - makes

@@ -81,13 +81,13 @@ import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatCount
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Discover - ported from src/app/discover/page.tsx: a full-screen,
+ * DuskVorn Discover - ported from src/app/discover/page.tsx: a full-screen,
  * server-ranked vertical video feed, distinct from the Search screen's
  * own "Discover" pre-search suggestions (a different backend and a
  * different concept sharing only the name). Comments open the app's
@@ -387,7 +387,7 @@ private fun DiscoverItemView(
             ) {
                 DiscoverActionButton(
                     icon = if (item.viewerState.liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    tint = if (item.viewerState.liked) ZrpRed else Color.White,
+                    tint = if (item.viewerState.liked) DuskVornRed else Color.White,
                     count = item.stats.likes,
                     contentDescription = stringResource(R.string.shorts_like),
                     onClick = onLike,
@@ -403,14 +403,14 @@ private fun DiscoverItemView(
                 }
                 DiscoverActionButton(
                     icon = Icons.Filled.Repeat,
-                    tint = if (item.viewerState.reposted) ZrpGreen else Color.White,
+                    tint = if (item.viewerState.reposted) DuskVornGreen else Color.White,
                     count = item.stats.reposts,
                     contentDescription = stringResource(R.string.shorts_repost),
                     onClick = onRepost,
                 )
                 DiscoverActionButton(
                     icon = if (item.viewerState.saved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
-                    tint = if (item.viewerState.saved) ZrpRed else Color.White,
+                    tint = if (item.viewerState.saved) DuskVornRed else Color.White,
                     count = item.stats.saves,
                     contentDescription = stringResource(R.string.action_bookmark),
                     onClick = onSave,
@@ -423,7 +423,7 @@ private fun DiscoverItemView(
                     onClick = {
                         val sendIntent = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, "https://zrp.one/post/${item.id}")
+                            putExtra(Intent.EXTRA_TEXT, "https://duskvorn.one/post/${item.id}")
                         }
                         context.startActivity(Intent.createChooser(sendIntent, shareTitle))
                     },

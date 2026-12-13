@@ -6,7 +6,7 @@ import java.security.MessageDigest
 /**
  * A bare 32-byte Solana address. Intentionally minimal - no signing, no
  * keypair generation, nothing this app should ever need since it never
- * holds a private key (see ZRP_LAUNCH_README at the top of ZrpLaunchKeys.kt
+ * holds a private key (see DuskVorn_LAUNCH_README at the top of DuskVornLaunchKeys.kt
  * for the non-custodial architecture this supports).
  */
 class SolanaPublicKey(val bytes: ByteArray) {

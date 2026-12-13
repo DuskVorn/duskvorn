@@ -40,7 +40,7 @@ import com.duskvorn.social.mobile.data.ProfileRepository
 import com.duskvorn.social.mobile.data.SearchRepository
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * "See all" destination for the Discover state's "Who to follow" list -
@@ -241,7 +241,7 @@ private fun ExplorePeopleRow(
             Button(
                 onClick = onFollowClick,
                 enabled = !isLoading,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)

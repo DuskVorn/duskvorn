@@ -81,8 +81,8 @@ import com.duskvorn.social.mobile.ui.components.copyTextWithFeedback
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
 
@@ -120,7 +120,7 @@ fun CommentsScreen(
         // registered on DuskVornNavHost - a link built with the old
         // "?comment=" param name never matched that route at all and
         // silently opened the post with no comment target.
-        val url = "https://zrp.one/post/$postId?commentId=${comment.id}"
+        val url = "https://duskvorn.one/post/$postId?commentId=${comment.id}"
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, url)
@@ -425,7 +425,7 @@ internal fun CommentThread(
             val bringIntoViewRequester = remember { BringIntoViewRequester() }
             var highlighted by remember { mutableStateOf(true) }
             val highlightColor by animateColorAsState(
-                targetValue = if (highlighted) ZrpRed.copy(alpha = 0.12f) else Color.Transparent,
+                targetValue = if (highlighted) DuskVornRed.copy(alpha = 0.12f) else Color.Transparent,
                 animationSpec = tween(durationMillis = 500),
                 label = "commentHighlight",
             )
@@ -592,7 +592,7 @@ private fun CommentRow(
                     icon = if (comment.liked == true) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                     count = comment._count.likes,
                     contentDescription = stringResource(if (comment.liked == true) R.string.action_unlike else R.string.action_like),
-                    tint = if (comment.liked == true) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (comment.liked == true) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = onLikeClick,
                 )
                 CommentStat(
@@ -606,14 +606,14 @@ private fun CommentRow(
                     icon = Icons.Filled.Repeat,
                     count = comment._count.reposts,
                     contentDescription = stringResource(if (comment.reposted == true) R.string.comment_undo_repost_cd else R.string.comment_repost_cd),
-                    tint = if (comment.reposted == true) ZrpGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (comment.reposted == true) DuskVornGreen else MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = onRepostClick,
                 )
                 CommentStat(
                     icon = if (comment.bookmarked == true) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                     count = comment._count.bookmarks,
                     contentDescription = stringResource(if (comment.bookmarked == true) R.string.action_remove_bookmark else R.string.action_bookmark),
-                    tint = if (comment.bookmarked == true) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (comment.bookmarked == true) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = onBookmarkClick,
                 )
                 IconButton(onClick = onShareClick, modifier = Modifier.size(TouchTarget.min)) {

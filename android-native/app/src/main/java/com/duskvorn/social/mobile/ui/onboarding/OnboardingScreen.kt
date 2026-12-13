@@ -54,8 +54,8 @@ import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -142,11 +142,11 @@ fun OnboardingScreen(onAccountMissing: () -> Unit, onFinished: () -> Unit) {
                     }
                 },
                 enabled = !state.isSaving,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                 modifier = Modifier.height(46.dp),
             ) {
                 if (state.isSaving) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = ZrpWhite)
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = DuskVornWhite)
                 } else {
                     Text(
                         text = stringResource(
@@ -186,17 +186,17 @@ private fun StepIndicator(step: Int) {
                 modifier = Modifier
                     .size(28.dp)
                     .background(
-                        if (isActiveOrDone) ZrpRed else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        if (isActiveOrDone) DuskVornRed else MaterialTheme.colorScheme.surfaceContainerHigh,
                         MaterialTheme.shapes.extraLarge,
                     ),
                 contentAlignment = Alignment.Center,
             ) {
                 if (index < step) {
-                    Icon(Icons.Filled.Check, contentDescription = null, tint = ZrpWhite, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Filled.Check, contentDescription = null, tint = DuskVornWhite, modifier = Modifier.size(16.dp))
                 } else {
                     Text(
                         text = (index + 1).toString(),
-                        color = if (isActiveOrDone) ZrpWhite else MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isActiveOrDone) DuskVornWhite else MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
@@ -206,7 +206,7 @@ private fun StepIndicator(step: Int) {
                     modifier = Modifier
                         .weight(1f)
                         .height(2.dp)
-                        .background(if (index < step) ZrpRed else MaterialTheme.colorScheme.surfaceContainerHigh),
+                        .background(if (index < step) DuskVornRed else MaterialTheme.colorScheme.surfaceContainerHigh),
                 )
             }
         }
@@ -243,9 +243,9 @@ private fun ProfileStep(
                         .background(Color.Black.copy(alpha = 0.6f), MaterialTheme.shapes.extraLarge),
                 ) {
                     if (state.isUploadingAvatar) {
-                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = ZrpWhite)
+                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = DuskVornWhite)
                     } else {
-                        Icon(Icons.Filled.CameraAlt, contentDescription = stringResource(R.string.onboarding_upload), tint = ZrpWhite, modifier = Modifier.size(14.dp))
+                        Icon(Icons.Filled.CameraAlt, contentDescription = stringResource(R.string.onboarding_upload), tint = DuskVornWhite, modifier = Modifier.size(14.dp))
                     }
                 }
             }
@@ -384,8 +384,8 @@ private fun SuggestedUserRow(user: SuggestedUser, isFollowing: Boolean, onClick:
             onClick = onClick,
             shape = MaterialTheme.shapes.large,
             colors = ButtonDefaults.buttonColors(
-                containerColor = if (isFollowing) MaterialTheme.colorScheme.surfaceContainerHigh else ZrpRed,
-                contentColor = if (isFollowing) MaterialTheme.colorScheme.onSurface else ZrpWhite,
+                containerColor = if (isFollowing) MaterialTheme.colorScheme.surfaceContainerHigh else DuskVornRed,
+                contentColor = if (isFollowing) MaterialTheme.colorScheme.onSurface else DuskVornWhite,
             ),
         ) {
             Text(stringResource(if (isFollowing) R.string.action_following else R.string.action_follow))

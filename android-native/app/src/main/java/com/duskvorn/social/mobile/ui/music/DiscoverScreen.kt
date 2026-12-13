@@ -35,7 +35,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicGenre
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The same real GET /music/genres + GET /music/tracks search
@@ -95,7 +95,7 @@ fun DiscoverScreen(
                             text = stringResource(R.string.music_discover_browse_by_genre),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                         )
                         GenreChipsRow(
                             genres = state.genres,

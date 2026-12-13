@@ -38,7 +38,7 @@ data class CharityTransparencyResponse(
  * from the real charityAmount already recorded on completed Tip/
  * PremiumPurchase transactions (what the 35% policy owes so far, not
  * proof it has been paid out); `disbursed` is the sum of real
- * CharityDisbursement records an admin has entered after ZRP actually
+ * CharityDisbursement records an admin has entered after DuskVorn actually
  * sent money to a beneficiary - empty until a real disbursement is
  * recorded, never estimated.
  */

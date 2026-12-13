@@ -18,7 +18,7 @@ import com.duskvorn.social.mobile.network.SearchResults
 import com.duskvorn.social.mobile.network.SearchUser
 import com.duskvorn.social.mobile.network.TrendingHashtag
 import com.duskvorn.social.mobile.network.UpdatePostRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import com.duskvorn.social.mobile.ui.search.SearchFilters
 import com.duskvorn.social.mobile.ui.search.SearchSort
 import retrofit2.HttpException
@@ -263,7 +263,7 @@ class SearchRepository {
             ApiClient.reportsApi.createReport(CreateReportRequest(postId = postId, reason = reason, details = details))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -273,7 +273,7 @@ class SearchRepository {
         return try {
             Result.success(ApiClient.postsApi.updatePost(postId, UpdatePostRequest(content)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't save this post. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't save this post. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

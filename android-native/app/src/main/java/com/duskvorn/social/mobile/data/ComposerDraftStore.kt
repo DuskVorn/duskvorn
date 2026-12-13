@@ -6,7 +6,7 @@ import org.json.JSONObject
 
 /**
  * The plain SharedPreferences equivalent of PostComposer.tsx's own
- * draft-protection block (localStorage["zrp:composer:draft"]) - a
+ * draft-protection block (localStorage["duskvorn:composer:draft"]) - a
  * draft post's own text/media is no more sensitive than any other
  * locally-cached UI state, unlike TokenStore's session token, so this
  * skips EncryptedSharedPreferences entirely.
@@ -49,7 +49,7 @@ class ComposerDraftStore(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "zrp_composer_draft"
+        private const val PREFS_NAME = "duskvorn_composer_draft"
         private const val KEY_DRAFT = "draft"
     }
 }

@@ -44,10 +44,10 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.NewsRepository
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatCount
 
-/** ZRP News article - ported from news/[slug]/page.tsx. */
+/** DuskVorn News article - ported from news/[slug]/page.tsx. */
 @Composable
 fun NewsArticleScreen(
     slug: String,
@@ -104,7 +104,7 @@ fun NewsArticleScreen(
                             color = Color.White,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
-                                .background(ZrpRed)
+                                .background(DuskVornRed)
                                 .padding(horizontal = 10.dp, vertical = 4.dp),
                         )
                         if (article.featured) {
@@ -112,10 +112,10 @@ fun NewsArticleScreen(
                                 text = stringResource(R.string.news_featured),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = ZrpRed,
+                                color = DuskVornRed,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(50))
-                                    .background(ZrpRed.copy(alpha = 0.1f))
+                                    .background(DuskVornRed.copy(alpha = 0.1f))
                                     .padding(horizontal = 10.dp, vertical = 4.dp),
                             )
                         }
@@ -210,7 +210,7 @@ fun NewsArticleScreen(
                                 text = article.sourceName,
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = if (sourceUrl != null) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                                color = if (sourceUrl != null) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier
                                     .padding(top = 2.dp)
                                     .let { m ->
@@ -240,7 +240,7 @@ fun NewsArticleScreen(
                         text = stringResource(R.string.news_more_news),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         modifier = Modifier
                             .clickable(onClick = onOpenNewsList, role = Role.Button)
                             .padding(bottom = 32.dp),

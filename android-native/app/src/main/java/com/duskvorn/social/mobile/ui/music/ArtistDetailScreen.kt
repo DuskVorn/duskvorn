@@ -48,7 +48,7 @@ import com.duskvorn.social.mobile.data.MusicRepository
 import com.duskvorn.social.mobile.network.MusicArtistAlbumRef
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The same real GET /music/artists/{id} src/app/music/artists/[id]/
@@ -113,7 +113,7 @@ fun ArtistDetailScreen(artistId: String, player: MusicPlayerViewModel, onBack: (
                                     Icon(
                                         imageVector = Icons.Filled.VerifiedUser,
                                         contentDescription = stringResource(R.string.music_verified_artist),
-                                        tint = ZrpRed,
+                                        tint = DuskVornRed,
                                         modifier = Modifier.padding(start = Spacing.xs).size(18.dp),
                                     )
                                 }
@@ -147,7 +147,7 @@ fun ArtistDetailScreen(artistId: String, player: MusicPlayerViewModel, onBack: (
                                         onClick = viewModel::toggleFollow,
                                         enabled = !state.isFollowBusy,
                                         colors = if (artist.isFollowing) {
-                                            ButtonDefaults.outlinedButtonColors(contentColor = ZrpRed)
+                                            ButtonDefaults.outlinedButtonColors(contentColor = DuskVornRed)
                                         } else {
                                             ButtonDefaults.outlinedButtonColors()
                                         },

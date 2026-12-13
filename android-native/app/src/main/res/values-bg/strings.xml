@@ -507,7 +507,7 @@
     <string name="search_date_from">От</string>
     <string name="search_date_to">До</string>
     <string name="search_no_results">Няма намерени резултати.</string>
-    <string name="home_trending_on_zrp">Актуално в DuskVorn</string>
+    <string name="home_trending_on_duskvorn">Актуално в DuskVorn</string>
     <string name="home_see_all">Виж всички</string>
     <string name="right_panel_who_to_follow">Кого да последваш</string>
     <string name="right_panel_trending">Актуално</string>
@@ -1412,7 +1412,7 @@
     <string name="trust_category_history">История</string>
     <string name="trust_category_profile">Профил</string>
     <string name="trust_category_security">Сигурност</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">В момента с този публичен акаунт са свързани %1$s публикации и %2$s последователи.</string>
     <string name="trust_community_participation_title">Участие в общността</string>
     <string name="trust_days_suffix">%1$d дни.</string>
@@ -1465,7 +1465,7 @@
     <string name="trust_signal_website_desc">Към профила е добавен уебсайт.</string>
     <string name="trust_signal_website_title">Добавен уебсайт</string>
     <string name="trust_stat_followers">Последователи</string>
-    <string name="trust_stat_on_zrp">В DuskVorn</string>
+    <string name="trust_stat_on_duskvorn">В DuskVorn</string>
     <string name="trust_stat_posts">Публикации</string>
     <string name="trust_transparency_notice">DuskVorn Trust Passport се базира на сигнали за акаунта и общността, налични в DuskVorn. Резултатите се преизчисляват автоматично, когато основната информация или активност на акаунта се промени. Паспортът не разкрива имейл адреси, IP адреси, лични съобщения, доклади за модерация или друга лична информация за акаунта.</string>
     <string name="trust_trust_signals_subtitle">Публични сигнали, използвани за изчисляване на този паспорт.</string>
@@ -1560,7 +1560,7 @@
     <string name="ai_chat_powered_by_deepseek">Задвижвано от DeepSeek</string>
     <string name="ai_chat_remaining_today">Остават %1$d за днес</string>
     <string name="ai_chat_suggestion_35_charity">Обяснение на 35% за благотворителност</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Какво е DuskVorn?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Какво е DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Напиши за благотворителността</string>
     <string name="ai_page_powered_by">Задвижвано от DeepSeek · С отворен код · Прозрачно</string>
     <string name="ai_page_subtitle">Питай каквото искаш. Получи помощ с публикации, научи повече за DuskVorn или просто си побъбри.</string>

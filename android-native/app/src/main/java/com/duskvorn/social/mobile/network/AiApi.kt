@@ -22,7 +22,7 @@ data class AiChatResponse(
 )
 
 /**
- * ZRP AI - the same real POST /api/ai/chat route the website's own
+ * DuskVorn AI - the same real POST /api/ai/chat route the website's own
  * AIChat.tsx calls (DeepSeek-backed, per-plan daily message limits
  * enforced server-side via AIDailyUsage). Web always sends
  * `stream: true` and reads Server-Sent Event chunks off the raw

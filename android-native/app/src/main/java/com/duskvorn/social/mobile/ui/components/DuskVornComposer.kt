@@ -51,8 +51,8 @@ import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 
 /**
  * DuskVorn's shared free-text composer field - the one input used by the DM
@@ -61,7 +61,7 @@ import com.duskvorn.social.mobile.ui.theme.ZrpWhite
  *
  * Every colour is set EXPLICITLY here rather than inherited from
  * Material3 defaults: the typed text is always `onSurface`, the cursor
- * is always [ZrpRed], the placeholder is always `onSurfaceVariant`, the
+ * is always [DuskVornRed], the placeholder is always `onSurfaceVariant`, the
  * container is the theme's raised surface. Nothing about what the user
  * is typing can silently depend on whichever `LocalContentColor` /
  * `LocalTextStyle` happens to be in scope at the call site (a dialog, a
@@ -93,7 +93,7 @@ fun DuskVornComposerField(
         onValueChange = onValueChange,
         enabled = enabled,
         textStyle = resolvedTextStyle,
-        cursorBrush = SolidColor(ZrpRed),
+        cursorBrush = SolidColor(DuskVornRed),
         minLines = minLines,
         maxLines = maxLines,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -141,7 +141,7 @@ fun DuskVornComposerField(
         onValueChange = onValueChange,
         enabled = enabled,
         textStyle = resolvedTextStyle,
-        cursorBrush = SolidColor(ZrpRed),
+        cursorBrush = SolidColor(DuskVornRed),
         minLines = minLines,
         maxLines = maxLines,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -162,7 +162,7 @@ fun DuskVornComposerField(
 /** Temporary source-compatibility bridges for screens not yet migrated. */
 @Deprecated("Use DuskVornComposerField")
 @Composable
-fun ZrpComposerField(
+fun DuskVornComposerField(
     value: String,
     onValueChange: (String) -> Unit,
     placeholder: String,
@@ -177,7 +177,7 @@ fun ZrpComposerField(
 
 @Deprecated("Use DuskVornComposerField")
 @Composable
-fun ZrpComposerField(
+fun DuskVornComposerField(
     value: TextFieldValue,
     onValueChange: (TextFieldValue) -> Unit,
     placeholder: String,
@@ -224,7 +224,7 @@ private fun ComposerFieldDecoration(
 }
 
 /**
- * The primary "send" control of a composer row: a filled [ZrpRed] disc
+ * The primary "send" control of a composer row: a filled [DuskVornRed] disc
  * inside a full [TouchTarget.min] hit area. Red is the only primary
  * action colour on the screen - the attach/mic controls beside it are
  * deliberately neutral so this is the one thing that reads as "go".
@@ -248,7 +248,7 @@ fun ComposerSendButton(
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
-                .background(if (active) ZrpRed else MaterialTheme.colorScheme.surfaceContainerHighest),
+                .background(if (active) DuskVornRed else MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center,
         ) {
             if (isSending) {
@@ -261,7 +261,7 @@ fun ComposerSendButton(
                 Icon(
                     imageVector = icon,
                     contentDescription = contentDescription,
-                    tint = if (active) ZrpWhite else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (active) DuskVornWhite else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(IconSize.sm + 2.dp),
                 )
             }

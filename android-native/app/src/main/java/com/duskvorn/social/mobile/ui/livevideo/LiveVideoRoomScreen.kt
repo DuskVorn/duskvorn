@@ -97,14 +97,14 @@ import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpSurfaceContainer
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornSurfaceContainer
 import com.duskvorn.social.mobile.util.localizedError
 
 private val ScrimColor = Color.Black.copy(alpha = 0.45f)
 
 /**
- * ZRP Live Video's room - ported from src/app/live-video/[id]/page.tsx
+ * DuskVorn Live Video's room - ported from src/app/live-video/[id]/page.tsx
  * to a fullscreen vertical layout: the host's camera fills the stage,
  * other on-camera participants float as small tiles, and chat,
  * reactions and gifts overlay the video without ever resizing it. See
@@ -349,7 +349,7 @@ private fun LiveVideoConnectedContent(
                 }
                 if (state.myRole == "HOST") {
                     TextButton(onClick = { confirmEnd = true }) {
-                        Text(stringResource(R.string.live_audio_end_room), color = ZrpRed, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.live_audio_end_room), color = DuskVornRed, fontWeight = FontWeight.Bold)
                     }
                 } else {
                     TextButton(onClick = onLeave) {
@@ -506,7 +506,7 @@ private fun LiveVideoConnectedContent(
                 TextButton(onClick = {
                     confirmEnd = false
                     viewModel.endRoom()
-                }) { Text(stringResource(R.string.live_audio_end_room), color = ZrpRed) }
+                }) { Text(stringResource(R.string.live_audio_end_room), color = DuskVornRed) }
             },
             dismissButton = { TextButton(onClick = { confirmEnd = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -521,7 +521,7 @@ private fun LiveVideoConnectedContent(
                 TextButton(onClick = {
                     confirmRemoveUserId = null
                     viewModel.remove(removeId)
-                }) { Text(stringResource(R.string.live_audio_remove_action), color = ZrpRed) }
+                }) { Text(stringResource(R.string.live_audio_remove_action), color = DuskVornRed) }
             },
             dismissButton = { TextButton(onClick = { confirmRemoveUserId = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -549,7 +549,7 @@ private fun VideoTile(
     val name = participant.user.name ?: participant.user.username
     val speaking = userId in state.speakingUserIds && !participant.isMuted
 
-    Box(modifier = modifier.background(ZrpSurfaceContainer), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.background(DuskVornSurfaceContainer), contentAlignment = Alignment.Center) {
         if (showVideo) {
             LiveVideoRenderer(
                 room = livekitRoom,
@@ -563,7 +563,7 @@ private fun VideoTile(
                     url = participant.user.avatarUrl,
                     name = name,
                     size = if (large) 96.dp else 40.dp,
-                    ringColor = if (speaking) ZrpRed else null,
+                    ringColor = if (speaking) DuskVornRed else null,
                 )
                 if (large) {
                     Text(
@@ -623,7 +623,7 @@ private fun GuestTile(
                 modifier = Modifier
                     .size(width = 92.dp, height = 124.dp)
                     .clip(shape)
-                    .border(if (speaking) 2.dp else 1.dp, if (speaking) ZrpRed else Color.White.copy(alpha = 0.25f), shape)
+                    .border(if (speaking) 2.dp else 1.dp, if (speaking) DuskVornRed else Color.White.copy(alpha = 0.25f), shape)
                     .then(if (canModerate) Modifier.clickable(role = Role.Button, onClickLabel = name) { menuOpen = true } else Modifier),
             )
             Text(
@@ -673,7 +673,7 @@ private fun ParticipantModerationMenu(
             )
         }
         DropdownMenuItem(
-            text = { Text(stringResource(R.string.live_audio_remove_action), color = ZrpRed) },
+            text = { Text(stringResource(R.string.live_audio_remove_action), color = DuskVornRed) },
             onClick = { onDismiss(); onRequestRemove() },
         )
     }
@@ -702,7 +702,7 @@ private fun ActionRail(
             }
         }
         RailButton(onClick = onTapReaction) {
-            Icon(Icons.Filled.Favorite, contentDescription = stringResource(R.string.live_reaction_send), tint = ZrpRed)
+            Icon(Icons.Filled.Favorite, contentDescription = stringResource(R.string.live_reaction_send), tint = DuskVornRed)
         }
         if (reactionCount > 0) {
             Text(text = reactionCount.toString(), color = Color.White, style = MaterialTheme.typography.labelSmall)
@@ -798,7 +798,7 @@ private fun MediaToggle(
         modifier = Modifier
             .size(TouchTarget.comfortable)
             .clip(CircleShape)
-            .background(if (on) ScrimColor else ZrpRed),
+            .background(if (on) ScrimColor else DuskVornRed),
     ) {
         if (busy) {
             CircularProgressIndicator(modifier = Modifier.size(IconSize.sm), color = Color.White, strokeWidth = 2.dp)
@@ -963,5 +963,5 @@ private fun PersonRow(
 
 @Composable
 private fun RoleLabel(text: String) {
-    Text(text = text, color = ZrpRed, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = Spacing.xs))
+    Text(text = text, color = DuskVornRed, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = Spacing.xs))
 }

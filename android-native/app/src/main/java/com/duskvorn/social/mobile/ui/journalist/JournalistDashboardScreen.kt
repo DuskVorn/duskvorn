@@ -57,10 +57,10 @@ import com.duskvorn.social.mobile.data.JournalistRepository
 import com.duskvorn.social.mobile.network.JournalistArticleSummary
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
- * ZRP Journalist - ported from journalist/page.tsx exactly. See
+ * DuskVorn Journalist - ported from journalist/page.tsx exactly. See
  * JournalistDashboardViewModel's own KDoc for the full status-branch
  * precedence this mirrors. Reachable from Settings (matching the
  * Creator Studio entry-point precedent) rather than the website's own
@@ -150,11 +150,11 @@ private fun ApplyFormBody(state: JournalistDashboardUiState, viewModel: Journali
             .padding(Spacing.lg),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = RoundedCornerShape(12.dp), color = ZrpRed.copy(alpha = 0.1f)) {
+            Surface(shape = RoundedCornerShape(12.dp), color = DuskVornRed.copy(alpha = 0.1f)) {
                 Icon(
                     imageVector = Icons.Filled.Newspaper,
                     contentDescription = null,
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier.padding(12.dp).size(24.dp),
                 )
             }

@@ -54,7 +54,7 @@ import com.duskvorn.social.mobile.ui.support.supportStatusColor
 import com.duskvorn.social.mobile.ui.support.supportStatusLabel
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // "" is the website's own empty <select> option (= no filter), the rest
@@ -67,7 +67,7 @@ fun adminTicketPriorityColor(priority: String): Color = when (priority) {
     "LOW" -> Color(0xFF9CA3AF)
     "NORMAL" -> Color(0xFF60A5FA)
     "HIGH" -> Color(0xFFFB923C)
-    "URGENT" -> ZrpRed
+    "URGENT" -> DuskVornRed
     else -> Color(0xFF9CA3AF)
 }
 
@@ -229,7 +229,7 @@ private fun StatsRow(stats: AdminSupportStats) {
                     text = value.toString(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
                 Text(
                     text = label,

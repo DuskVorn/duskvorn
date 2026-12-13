@@ -17,7 +17,7 @@ import coil.compose.SubcomposeAsyncImage
 
 /**
  * Display names for gift catalog keys, resolved client-side exactly like
- * ZRP PLAY's challengeTypeLabel() resolves a server-sent `type` - the
+ * DuskVorn PLAY's challengeTypeLabel() resolves a server-sent `type` - the
  * server never sends display text (see schema.prisma's GiftDefinition
  * comment).
  *

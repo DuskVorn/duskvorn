@@ -85,15 +85,15 @@ data class SessionResponse(
 )
 
 interface AuthApi {
-    // Relative to ApiClient's https://zrp.one/api/ base URL - this is
-    // POST https://zrp.one/api/mobile/auth/login.
+    // Relative to ApiClient's https://duskvorn.com/api/ base URL - this is
+    // POST https://duskvorn.com/api/mobile/auth/login.
     @POST("mobile/auth/login")
     suspend fun login(@Body request: LoginRequest): LoginResponse
 
     @POST("mobile/auth/google")
     suspend fun loginWithGoogle(@Body request: GoogleLoginRequest): LoginResponse
 
-    // NextAuth's own built-in endpoint, not one ZRP wrote - it reads
+    // NextAuth's own built-in endpoint, not one DuskVorn wrote - it reads
     // whatever session cookie is attached (ApiClient's interceptor
     // attaches the mobile-issued one) and returns the same session.user
     // shape the website's own client-side useSession() sees. This is

@@ -35,7 +35,7 @@ class ThemePreferenceStore(context: Context) {
     }
 
     companion object {
-        private const val PREFS_NAME = "zrp_theme_prefs"
+        private const val PREFS_NAME = "duskvorn_theme_prefs"
         private const val KEY_THEME = "theme_mode"
         private const val VALUE_DARK = "dark"
         private const val VALUE_LIGHT = "light"

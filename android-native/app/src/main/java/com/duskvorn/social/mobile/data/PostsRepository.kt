@@ -13,7 +13,7 @@ import com.duskvorn.social.mobile.network.PollVoteResponse
 import com.duskvorn.social.mobile.network.PostsPage
 import com.duskvorn.social.mobile.network.RepostResponse
 import com.duskvorn.social.mobile.network.UpdatePostRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -61,7 +61,7 @@ class PostsRepository {
             ApiClient.reportsApi.createReport(CreateReportRequest(postId = postId, reason = reason, details = details))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -98,7 +98,7 @@ class PostsRepository {
             )
             Result.success(ApiClient.postsApi.createPost(request).post)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't create this post. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't create this post. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -129,7 +129,7 @@ class PostsRepository {
         return try {
             Result.success(ApiClient.postsApi.updatePost(postId, UpdatePostRequest(content)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't save this post. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't save this post. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

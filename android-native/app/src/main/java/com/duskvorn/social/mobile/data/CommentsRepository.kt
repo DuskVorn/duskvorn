@@ -9,7 +9,7 @@ import com.duskvorn.social.mobile.network.CreateReportRequest
 import com.duskvorn.social.mobile.network.LikeResponse
 import com.duskvorn.social.mobile.network.RepostResponse
 import com.duskvorn.social.mobile.network.UpdateCommentRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -38,7 +38,7 @@ class CommentsRepository {
         return try {
             Result.success(ApiClient.commentsApi.createComment(postId, CreateCommentRequest(content, parentId)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't post this comment. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't post this comment. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -60,7 +60,7 @@ class CommentsRepository {
         return try {
             Result.success(ApiClient.commentsApi.updateComment(commentId, UpdateCommentRequest(content)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't save this comment. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't save this comment. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

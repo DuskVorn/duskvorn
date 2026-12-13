@@ -5,7 +5,7 @@ import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.TeamMemberResponse
 import com.duskvorn.social.mobile.network.TeamResponse
 import com.duskvorn.social.mobile.network.UpdateTeamMemberRoleRequest
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /** GET /api/team's own two real outcomes: a Business/Enterprise account (the real team, however empty), or a 403 for anything else - never a client-side plan guess. */
@@ -27,9 +27,9 @@ class TeamRepository {
             Result.success(TeamLoadOutcome.Eligible(ApiClient.teamApi.getTeam()))
         } catch (e: HttpException) {
             if (e.code() == 403) {
-                Result.success(TeamLoadOutcome.Ineligible(e.zrpErrorMessage()))
+                Result.success(TeamLoadOutcome.Ineligible(e.duskvornErrorMessage()))
             } else {
-                Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load your team."))
+                Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load your team."))
             }
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
@@ -55,7 +55,7 @@ class TeamRepository {
         return try {
             Result.success(block())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: genericError))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: genericError))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

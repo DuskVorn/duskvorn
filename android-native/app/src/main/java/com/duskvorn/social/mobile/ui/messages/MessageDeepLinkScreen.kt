@@ -25,7 +25,7 @@ import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
  * Resolves a conversation partner's real userId from just their
  * username, then hands off to the real ConversationScreen - the one
  * piece a "New Message" push notification's deep link
- * (`https://zrp.one/messages/{username}`, sent by sendPushNotification
+ * (`https://duskvorn.one/messages/{username}`, sent by sendPushNotification
  * in src/app/api/messages/route.ts) carries. Unlike ProfileScreen/
  * TrustPassportScreen, which render entirely from a username,
  * ConversationScreen needs a real partnerId to call
@@ -33,7 +33,7 @@ import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
  * GET /users/{username} lookup ProfileScreen already calls for that,
  * rather than adding a second identity-resolution path. Tapping the
  * notification used to only open the conversation LIST (the one deep
- * link ZrpNavHost previously registered for /messages) - this is what
+ * link DuskVornNavHost previously registered for /messages) - this is what
  * actually lands on the right thread.
  */
 @Composable

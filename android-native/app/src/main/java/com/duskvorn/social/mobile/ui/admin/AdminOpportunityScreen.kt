@@ -43,7 +43,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminOpportunityListing
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // The real OpportunityStatus values - the same four the marketplace
@@ -188,10 +188,10 @@ private fun OpportunityRow(
                 text = submissionStatusLabel(listing.status),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .background(ZrpRed.copy(alpha = 0.12f))
+                    .background(DuskVornRed.copy(alpha = 0.12f))
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
         }
@@ -232,13 +232,13 @@ private fun OpportunityRow(
             Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 TextButton(onClick = onApprove) { Text(stringResource(R.string.admin_review_approve)) }
                 TextButton(onClick = onReject) {
-                    Text(stringResource(R.string.admin_review_reject), color = ZrpRed)
+                    Text(stringResource(R.string.admin_review_reject), color = DuskVornRed)
                 }
             }
         } else if (listing.status == "ACTIVE") {
             Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 TextButton(onClick = onRemove) {
-                    Text(stringResource(R.string.admin_review_remove), color = ZrpRed)
+                    Text(stringResource(R.string.admin_review_remove), color = DuskVornRed)
                 }
             }
         }

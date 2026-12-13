@@ -12,7 +12,7 @@ import com.duskvorn.social.mobile.network.OpportunityWriteRequest
 import com.duskvorn.social.mobile.network.UpdateApplicationStatusRequest
 
 /**
- * ZRP OPPORTUNITY - the same real /opportunity routes the website's
+ * DuskVorn OPPORTUNITY - the same real /opportunity routes the website's
  * OPPORTUNITY pages use: browse/search/apply/save for job seekers, plus
  * create/edit/delete/applicants management for posters.
  */

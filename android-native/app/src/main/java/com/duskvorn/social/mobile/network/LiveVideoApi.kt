@@ -61,7 +61,7 @@ data class LiveVideoCameraRequest(val userId: String, val cameraOff: Boolean)
 data class LiveVideoCameraChangedPayload(val userId: String, val isCameraOff: Boolean)
 
 /**
- * ZRP Live Video - the camera-tile parallel to [LiveAudioApi]: identical
+ * DuskVorn Live Video - the camera-tile parallel to [LiveAudioApi]: identical
  * role model (HOST/MODERATOR/SPEAKER/LISTENER), lifecycle and LiveKit
  * token flow, under the same paid entitlement (requireLiveVideoAccess
  * reuses Live Audio's checkLiveAudioAccess). Request/response types that

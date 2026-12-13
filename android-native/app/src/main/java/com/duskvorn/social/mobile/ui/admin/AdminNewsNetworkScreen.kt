@@ -67,7 +67,7 @@ import com.duskvorn.social.mobile.network.AdminNewsSource
 import com.duskvorn.social.mobile.network.AdminNewsStory
 import com.duskvorn.social.mobile.ui.support.formatTicketDateTime
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 private val HealthyGreen = Color(0xFF15803D)
@@ -75,7 +75,7 @@ private val WarningAmber = Color(0xFFA16207)
 private val MutedGrey = Color(0xFF6B7280)
 
 /**
- * The native ZRP News Network console, ported from
+ * The native DuskVorn News Network console, ported from
  * src/app/admin/news-network/page.tsx - the automated editorial pipeline
  * (RSS ingestion, story clustering, per-language summaries, scheduled
  * publication from provisioned editorial accounts). Not the journalist
@@ -251,7 +251,7 @@ fun AdminNewsNetworkScreen(
                 Text(
                     text = stringResource(R.string.admin_news_network_last_cycle_failed, lastRunError),
                     style = MaterialTheme.typography.labelSmall,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
@@ -669,7 +669,7 @@ private fun FeedRow(
         Text(
             text = "@${feed.user.username}",
             style = MaterialTheme.typography.labelSmall,
-            color = ZrpRed,
+            color = DuskVornRed,
             modifier = Modifier.padding(top = 2.dp).clickable(onClick = onOpenProfile, role = Role.Button),
         )
 
@@ -677,7 +677,7 @@ private fun FeedRow(
             Text(
                 text = stringResource(R.string.admin_news_network_feed_banned),
                 style = MaterialTheme.typography.labelSmall,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
@@ -851,7 +851,7 @@ private fun SourceRow(
             Text(
                 text = source.lastError,
                 style = MaterialTheme.typography.labelSmall,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
@@ -967,7 +967,7 @@ private fun StoryRow(
             Text(
                 text = stringResource(R.string.admin_news_network_flag_sensitive),
                 style = MaterialTheme.typography.labelSmall,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
@@ -1014,7 +1014,7 @@ private fun StoryRow(
                 color = if (rendition.status == "READY") {
                     MaterialTheme.colorScheme.onSurface
                 } else {
-                    ZrpRed
+                    DuskVornRed
                 },
                 modifier = Modifier.padding(top = 4.dp),
             )
@@ -1033,7 +1033,7 @@ private fun StoryRow(
         } else {
             Row(modifier = Modifier.padding(top = Spacing.sm), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 TextButton(onClick = onReject, enabled = enabled) {
-                    Text(stringResource(R.string.admin_news_network_reject), color = ZrpRed)
+                    Text(stringResource(R.string.admin_news_network_reject), color = DuskVornRed)
                 }
                 TextButton(onClick = onCorrect, enabled = enabled) {
                     Text(stringResource(R.string.admin_news_network_correct))
@@ -1129,7 +1129,7 @@ private fun PublicationRow(
             Text(
                 text = publication.error,
                 style = MaterialTheme.typography.labelSmall,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
@@ -1155,7 +1155,7 @@ private fun PublicationRow(
                 // FAILED or already REMOVED row has nothing to remove.
                 if (publication.status == "PUBLISHED") {
                     TextButton(onClick = onRemove, enabled = enabled) {
-                        Text(stringResource(R.string.admin_news_network_remove), color = ZrpRed)
+                        Text(stringResource(R.string.admin_news_network_remove), color = DuskVornRed)
                     }
                 }
             }
@@ -1274,7 +1274,7 @@ private fun NewsNetworkActionDialog(
                     text = stringResource(R.string.admin_reports_confirm_action),
                     // Only the live button is red; a disabled one must not
                     // look like it is still waiting to be pressed.
-                    color = if (canConfirm) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (canConfirm) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         },
@@ -1357,7 +1357,7 @@ private fun NewsStatTile(label: String, value: String, alert: Boolean) {
             fontWeight = FontWeight.Bold,
             // Only a non-zero count of something wrong is red, matching
             // the website's own `tone === "alert" && value > 0`.
-            color = if (alert) ZrpRed else MaterialTheme.colorScheme.onSurface,
+            color = if (alert) DuskVornRed else MaterialTheme.colorScheme.onSurface,
         )
         Text(
             text = label,
@@ -1390,7 +1390,7 @@ private fun newsSourceStatusLabel(status: String): String = when (status) {
 private fun newsSourceStatusColor(status: String): Color = when (status) {
     "HEALTHY" -> HealthyGreen
     "WARNING" -> WarningAmber
-    "FAILED" -> ZrpRed
+    "FAILED" -> DuskVornRed
     else -> MutedGrey
 }
 

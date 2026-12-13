@@ -39,7 +39,7 @@ import com.duskvorn.social.mobile.data.AidRepository
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
- * ZRP Aid browse - ported from AidHomePage.tsx: a category filter row
+ * DuskVorn Aid browse - ported from AidHomePage.tsx: a category filter row
  * and an infinite-scroll list of the same real GET /help results
  * CampaignCard renders, plus the same Create Campaign (organizer-only,
  * gated inside AidFormScreen) and My Campaigns entry points the web

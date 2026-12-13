@@ -28,7 +28,7 @@ import com.duskvorn.social.mobile.R
  * elsewhere in the nav graph keeps working unchanged.
  *
  * Bottom bar is exactly five items: Home, Explore, Create, Messages,
- * Profile - `ZrpBottomBar` filters on `isBottomBarItem` rather than
+ * Profile - `DuskVornBottomBar` filters on `isBottomBarItem` rather than
  * iterating every entry. "Search" was renamed "Explore" in place (same
  * route, "search", unchanged - the underlying screen's content is
  * reworked in a later phase; this only changes what the tab is called
@@ -65,4 +65,4 @@ enum class DuskVornDestination(
 
 
 @Deprecated("Use DuskVornDestination")
-typealias ZrpDestination = DuskVornDestination
+typealias DuskVornDestination = DuskVornDestination

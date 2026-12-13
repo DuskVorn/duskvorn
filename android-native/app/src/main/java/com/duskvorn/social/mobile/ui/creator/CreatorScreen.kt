@@ -77,11 +77,11 @@ import com.duskvorn.social.mobile.network.CreatorTip
 import com.duskvorn.social.mobile.network.CreatorTopPost
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatCount
 
 /**
- * ZRP Creator Studio - ported from dashboard/page.tsx (earnings
+ * DuskVorn Creator Studio - ported from dashboard/page.tsx (earnings
  * overview + monetisation settings + withdraw) and
  * ContentPerformanceTab.tsx/AudienceGrowthTab.tsx. See CreatorApi's
  * own KDoc for the full real contract, and CreatorViewModel's for why
@@ -109,7 +109,7 @@ fun CreatorScreen(
     onBack: () -> Unit,
     onOpenPost: (String) -> Unit,
     onOpenProfile: (String) -> Unit,
-    // ZRP Live gift history (GET /creator/gifts) - its own screen, see LiveGiftsReceivedScreen.
+    // DuskVorn Live gift history (GET /creator/gifts) - its own screen, see LiveGiftsReceivedScreen.
     onOpenLiveGifts: () -> Unit = {},
 ) {
     val viewModel: CreatorViewModel = viewModel(
@@ -247,7 +247,7 @@ private fun OverviewTab(state: CreatorUiState, viewModel: CreatorViewModel, onOp
             Button(
                 onClick = viewModel::openWithdrawDialog,
                 enabled = profile.balance > 0,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -545,7 +545,7 @@ private fun EngagementBarChart(trend: List<CreatorEngagementDay>) {
                     .weight(1f)
                     .fillMaxHeight(fraction)
                     .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
-                    .background(ZrpRed.copy(alpha = 0.7f))
+                    .background(DuskVornRed.copy(alpha = 0.7f))
                     .semantics { contentDescription = label },
             )
         }
@@ -604,7 +604,7 @@ private fun AudienceTab(state: CreatorUiState) {
 
 @Composable
 private fun FollowerLineChart(trend: List<CreatorAudienceDay>) {
-    val lineColor = ZrpRed
+    val lineColor = DuskVornRed
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
@@ -641,7 +641,7 @@ private fun DailyFollowersBarChart(trend: List<CreatorAudienceDay>, modifier: Mo
                     .weight(1f)
                     .fillMaxHeight(fraction)
                     .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
-                    .background(ZrpRed.copy(alpha = 0.7f))
+                    .background(DuskVornRed.copy(alpha = 0.7f))
                     .semantics { contentDescription = "${day.date}: +${day.newFollowers}" },
             )
         }
@@ -713,7 +713,7 @@ private fun WithdrawDialog(state: CreatorUiState, viewModel: CreatorViewModel) {
                     Button(
                         onClick = viewModel::submitWithdraw,
                         enabled = !state.isWithdrawing,
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     ) {
                         if (state.isWithdrawing) {
                             CircularProgressIndicator(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)

@@ -9,15 +9,15 @@ import androidx.compose.runtime.compositionLocalOf
 /**
  * Routes a tapped URL to an in-app destination when one exists.
  *
- * Provided by ZrpNavHost (the one place that owns the NavController):
+ * Provided by DuskVornNavHost (the one place that owns the NavController):
  * it returns true when the URL matched one of the graph's registered
- * `https://zrp.one/...` deep links (post, profile, hashtag, messages,
+ * `https://duskvorn.com/...` deep links (post, profile, hashtag, messages,
  * ...) and navigation happened, false otherwise. The default (no
  * provider - e.g. a logged-out surface or a preview) never claims a
  * link.
  *
  * Why this exists: a post shared into a DM arrives as a plain
- * `https://zrp.one/post/<id>` URL (see PostCard's Send in Message),
+ * `https://duskvorn.com/post/<id>` URL (see PostCard's Send in Message),
  * rendered by LinkifiedText + LinkPreviewBlock. Both used to fire a
  * bare ACTION_VIEW intent for every URL, which for the app's own
  * domain either bounced through Android's app-link resolver into a

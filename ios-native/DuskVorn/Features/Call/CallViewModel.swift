@@ -33,7 +33,7 @@ enum CallError: Equatable {
 }
 
 /// `call-rejected`'s `reason` field to the `CallError` it means - pure
-/// and free of `ZrpSocket`/WebRTC so it can be unit tested directly.
+/// and free of `DuskVornSocket`/WebRTC so it can be unit tested directly.
 /// Mirrors `CallViewModel.kt`'s own inline `reason == "unavailable" ||
 /// reason == "service-unavailable"` check.
 func callErrorForRejectReason(_ reason: String?) -> CallError {
@@ -109,7 +109,7 @@ final class CallViewModel: NSObject, ObservableObject {
     @Published private(set) var remoteVideoTrack: RTCVideoTrack?
 
     private let repository: CallRepositoryProtocol
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
     private var otherPartyId: String?
     private var endingCall = false
@@ -118,7 +118,7 @@ final class CallViewModel: NSObject, ObservableObject {
     // `callId` field (`server.js`'s `calls.start()` mints it; there is
     // no way for this side to learn its OWN outgoing call's id, since
     // that only comes back via `call-user`'s socket.io ACK, and
-    // `ZrpSocket.emit` does not support acks - see this property's own
+    // `DuskVornSocket.emit` does not support acks - see this property's own
     // read sites below for exactly what that limits). Threaded into
     // `accept-call`/`reject-call`/`end-call` when this side is the one
     // that received the call, so a network-delayed one of those can't
@@ -161,10 +161,10 @@ final class CallViewModel: NSObject, ObservableObject {
     private var onIceGatheringComplete: (() -> Void)?
     private var currentCameraPosition: AVCaptureDevice.Position = .front
 
-    init(repository: CallRepositoryProtocol = CallRepository(), socket: ZrpSocket? = nil) {
+    init(repository: CallRepositoryProtocol = CallRepository(), socket: DuskVornSocket? = nil) {
         self.repository = repository
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated (see
+        // actor, and `DuskVornSocket.shared` is main-actor isolated (see
         // `LiveAudioRoomViewModel`'s own identical reasoning).
         self.socket = socket ?? .shared
         super.init()
@@ -497,7 +497,7 @@ final class CallViewModel: NSObject, ObservableObject {
         // Matches `trickle:false` on web / the Android sibling's
         // un-overridden default: one full SDP, sent only once ICE
         // gathering reaches `.complete` - see this type's own doc
-        // comment for why that's the wire contract every ZRP client
+        // comment for why that's the wire contract every DuskVorn client
         // already speaks.
         config.continualGatheringPolicy = .gatherOnce
         let constraints = RTCMediaConstraints(
@@ -515,17 +515,17 @@ final class CallViewModel: NSObject, ObservableObject {
 
         let audioConstraints = RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)
         let audioSource = Self.factory.audioSource(with: audioConstraints)
-        let audioTrack = Self.factory.audioTrack(with: audioSource, trackId: "zrp-audio")
+        let audioTrack = Self.factory.audioTrack(with: audioSource, trackId: "duskvorn-audio")
         localAudioTrack = audioTrack
-        _ = peerConnection.add(audioTrack, streamIds: ["zrp-stream"])
+        _ = peerConnection.add(audioTrack, streamIds: ["duskvorn-stream"])
 
         guard isVideo else { return }
         let videoSource = Self.factory.videoSource()
         let capturer = RTCCameraVideoCapturer(delegate: videoSource)
         videoCapturer = capturer
-        let videoTrack = Self.factory.videoTrack(with: videoSource, trackId: "zrp-video")
+        let videoTrack = Self.factory.videoTrack(with: videoSource, trackId: "duskvorn-video")
         localVideoTrack = videoTrack
-        _ = peerConnection.add(videoTrack, streamIds: ["zrp-stream"])
+        _ = peerConnection.add(videoTrack, streamIds: ["duskvorn-stream"])
 
         guard
             let frontCamera = RTCCameraVideoCapturer.captureDevices().first(where: { $0.position == .front }),

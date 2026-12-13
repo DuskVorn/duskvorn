@@ -318,7 +318,7 @@ data class SaveArtistProfileRequest(
 )
 
 /**
- * The same real ZRP Music catalogue the website's Music home page
+ * The same real DuskVorn Music catalogue the website's Music home page
  * uses. Artist/album/playlist detail, Discover, History, Liked and
  * Music Studio each have their own real routes beyond GET /music/home -
  * added screen by screen in later phases rather than all at once, so

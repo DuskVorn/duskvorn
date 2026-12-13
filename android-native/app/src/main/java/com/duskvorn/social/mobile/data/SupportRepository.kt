@@ -6,11 +6,11 @@ import com.duskvorn.social.mobile.network.SupportReply
 import com.duskvorn.social.mobile.network.SupportReplyRequest
 import com.duskvorn.social.mobile.network.SupportTicketDetail
 import com.duskvorn.social.mobile.network.SupportTicketSummary
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
- * ZRP Support - see SupportApi's own KDoc for the full real contract.
+ * DuskVorn Support - see SupportApi's own KDoc for the full real contract.
  */
 class SupportRepository {
     suspend fun getTickets(): Result<List<SupportTicketSummary>> = runCatching {
@@ -21,7 +21,7 @@ class SupportRepository {
         return try {
             Result.success(ApiClient.supportApi.createTicket(CreateTicketRequest(subject, category, message)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to submit your ticket."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to submit your ticket."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -36,7 +36,7 @@ class SupportRepository {
             ApiClient.supportApi.deleteTicket(id)
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to delete the ticket."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete the ticket."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }
@@ -46,7 +46,7 @@ class SupportRepository {
         return try {
             Result.success(ApiClient.supportApi.replyToTicket(id, SupportReplyRequest(message)))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Failed to send your reply."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to send your reply."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

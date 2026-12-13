@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.TriviaContent
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /** Ported from TriviaPlayer.tsx: one question at a time, all answered before Finish is enabled. */
 @Composable
@@ -59,7 +59,7 @@ fun TriviaPlayerView(content: TriviaContent, onSubmit: (answers: List<Int>, time
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (selected) ZrpRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerLow)
+                        .background(if (selected) DuskVornRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerLow)
                         .clickable(role = Role.Button) {
                             val next = answers.value.toMutableList()
                             next[index] = optIndex
@@ -69,10 +69,10 @@ fun TriviaPlayerView(content: TriviaContent, onSubmit: (answers: List<Int>, time
                 ) {
                     Text(
                         text = option,
-                        color = if (selected) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                        color = if (selected) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                     )
-                    if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = ZrpRed)
+                    if (selected) Icon(Icons.Filled.Check, contentDescription = null, tint = DuskVornRed)
                 }
             }
         }

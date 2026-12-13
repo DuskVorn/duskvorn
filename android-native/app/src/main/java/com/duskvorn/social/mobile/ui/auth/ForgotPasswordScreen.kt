@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AuthRepository
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The native Forgot Password screen - see ForgotPasswordViewModel's
@@ -98,7 +98,7 @@ fun ForgotPasswordScreen(onSignIn: () -> Unit) {
         Button(
             onClick = { viewModel.submit() },
             enabled = !state.isSubmitting && state.email.isNotBlank(),
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 24.dp)

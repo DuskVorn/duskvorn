@@ -507,7 +507,7 @@
     <string name="search_date_from">Από</string>
     <string name="search_date_to">Έως</string>
     <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα.</string>
-    <string name="home_trending_on_zrp">Δημοφιλή στο DuskVorn</string>
+    <string name="home_trending_on_duskvorn">Δημοφιλή στο DuskVorn</string>
     <string name="home_see_all">Δες τα όλα</string>
     <string name="right_panel_who_to_follow">Ποιους να ακολουθήσεις</string>
     <string name="right_panel_trending">Δημοφιλή</string>
@@ -1412,7 +1412,7 @@
     <string name="trust_category_history">Ιστορικό</string>
     <string name="trust_category_profile">Προφίλ</string>
     <string name="trust_category_security">Ασφάλεια</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">%1$s αναρτήσεις και %2$s ακόλουθοι σχετίζονται αυτή τη στιγμή με αυτόν τον δημόσιο λογαριασμό.</string>
     <string name="trust_community_participation_title">Συμμετοχή στην κοινότητα</string>
     <string name="trust_days_suffix">%1$d ημέρες.</string>
@@ -1465,7 +1465,7 @@
     <string name="trust_signal_website_desc">Έχει προστεθεί ιστότοπος στο προφίλ.</string>
     <string name="trust_signal_website_title">Προστέθηκε ιστότοπος</string>
     <string name="trust_stat_followers">Ακόλουθοι</string>
-    <string name="trust_stat_on_zrp">Στο DuskVorn</string>
+    <string name="trust_stat_on_duskvorn">Στο DuskVorn</string>
     <string name="trust_stat_posts">Αναρτήσεις</string>
     <string name="trust_transparency_notice">Το DuskVorn Trust Passport βασίζεται σε σήματα λογαριασμού και κοινότητας που είναι διαθέσιμα στο DuskVorn. Οι βαθμολογίες επανυπολογίζονται αυτόματα όταν αλλάζουν οι υποκείμενες πληροφορίες ή η δραστηριότητα του λογαριασμού. Το passport δεν εκθέτει διευθύνσεις email, διευθύνσεις IP, ιδιωτικά μηνύματα, αναφορές συντονισμού ή άλλες ιδιωτικές πληροφορίες λογαριασμού.</string>
     <string name="trust_trust_signals_subtitle">Δημόσια σήματα που χρησιμοποιούνται για τον υπολογισμό αυτού του passport.</string>
@@ -1560,7 +1560,7 @@
     <string name="ai_chat_powered_by_deepseek">Με την υποστήριξη του DeepSeek</string>
     <string name="ai_chat_remaining_today">%1$d απομένουν σήμερα</string>
     <string name="ai_chat_suggestion_35_charity">Το 35% για φιλανθρωπία εξηγείται</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Τι είναι το DuskVorn;</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Τι είναι το DuskVorn;</string>
     <string name="ai_chat_suggestion_write_charity">Γράψε για τη φιλανθρωπία</string>
     <string name="ai_page_powered_by">Με την υποστήριξη του DeepSeek · Ανοιχτού κώδικα · Διαφανές</string>
     <string name="ai_page_subtitle">Ρώτα οτιδήποτε. Λάβε βοήθεια με αναρτήσεις, μάθε για το DuskVorn, ή απλώς συνομίλησε.</string>

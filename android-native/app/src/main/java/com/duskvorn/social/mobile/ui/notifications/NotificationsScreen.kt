@@ -61,10 +61,10 @@ import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpBlue
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
-import com.duskvorn.social.mobile.ui.theme.ZrpWhite
+import com.duskvorn.social.mobile.ui.theme.DuskVornBlue
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornWhite
 import com.duskvorn.social.mobile.util.formatRelativeTime
 import com.duskvorn.social.mobile.util.localizedError
 
@@ -234,7 +234,7 @@ private fun FilterTabsRow(activeTab: NotificationFilterTab, onTabSelected: (Noti
                             .padding(top = 4.dp)
                             .size(width = 32.dp, height = 3.dp)
                             .clip(MaterialTheme.shapes.small)
-                            .background(ZrpRed),
+                            .background(DuskVornRed),
                     )
                 }
             }
@@ -248,15 +248,15 @@ private data class NotificationBadge(val icon: ImageVector, val tint: Color)
 // lets a user tell a like from a follow from a repost at a glance,
 // scanning a long list, instead of reading every row's sentence.
 private fun badgeFor(type: String): NotificationBadge = when (type) {
-    "like" -> NotificationBadge(Icons.Filled.Favorite, ZrpRed)
-    "comment" -> NotificationBadge(Icons.Filled.ChatBubbleOutline, ZrpBlue)
-    "repost" -> NotificationBadge(Icons.Filled.Repeat, ZrpGreen)
-    "follow", "follow_back", "follow_request" -> NotificationBadge(Icons.Filled.PersonAdd, ZrpRed)
-    "mention" -> NotificationBadge(Icons.Filled.AlternateEmail, ZrpBlue)
-    "message" -> NotificationBadge(Icons.Filled.MailOutline, ZrpBlue)
-    "appeal_resolved" -> NotificationBadge(Icons.Filled.Balance, ZrpRed)
-    "listing_approved", "listing_rejected", "listing_removed" -> NotificationBadge(Icons.Filled.Store, ZrpRed)
-    else -> NotificationBadge(Icons.Filled.Notifications, ZrpBlue)
+    "like" -> NotificationBadge(Icons.Filled.Favorite, DuskVornRed)
+    "comment" -> NotificationBadge(Icons.Filled.ChatBubbleOutline, DuskVornBlue)
+    "repost" -> NotificationBadge(Icons.Filled.Repeat, DuskVornGreen)
+    "follow", "follow_back", "follow_request" -> NotificationBadge(Icons.Filled.PersonAdd, DuskVornRed)
+    "mention" -> NotificationBadge(Icons.Filled.AlternateEmail, DuskVornBlue)
+    "message" -> NotificationBadge(Icons.Filled.MailOutline, DuskVornBlue)
+    "appeal_resolved" -> NotificationBadge(Icons.Filled.Balance, DuskVornRed)
+    "listing_approved", "listing_rejected", "listing_removed" -> NotificationBadge(Icons.Filled.Store, DuskVornRed)
+    else -> NotificationBadge(Icons.Filled.Notifications, DuskVornBlue)
 }
 
 @Composable
@@ -276,7 +276,7 @@ private fun NotificationRow(
             .clickable(onClick = onClick, role = Role.Button)
             .background(
                 if (!group.read) {
-                    ZrpRed.copy(alpha = 0.06f)
+                    DuskVornRed.copy(alpha = 0.06f)
                 } else {
                     MaterialTheme.colorScheme.surface
                 },
@@ -305,7 +305,7 @@ private fun NotificationRow(
                     Icon(
                         imageVector = badge.icon,
                         contentDescription = null,
-                        tint = ZrpWhite,
+                        tint = DuskVornWhite,
                         modifier = Modifier.size(10.dp),
                     )
                 }
@@ -376,18 +376,18 @@ private fun NotificationRow(
                         containerColor = if (followBackState == FollowBackState.DONE || followBackState == FollowBackState.REQUESTED) {
                             MaterialTheme.colorScheme.surfaceContainerHigh
                         } else {
-                            ZrpRed
+                            DuskVornRed
                         },
                         contentColor = if (followBackState == FollowBackState.DONE || followBackState == FollowBackState.REQUESTED) {
                             MaterialTheme.colorScheme.onSurface
                         } else {
-                            ZrpWhite
+                            DuskVornWhite
                         },
                     ),
                     modifier = Modifier.padding(top = Spacing.xs),
                 ) {
                     if (followBackState == FollowBackState.LOADING) {
-                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = ZrpWhite)
+                        CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = DuskVornWhite)
                     } else {
                         Text(
                             text = when (followBackState) {
@@ -408,7 +408,7 @@ private fun NotificationRow(
                     .padding(top = 4.dp)
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(ZrpRed),
+                    .background(DuskVornRed),
             )
         }
     }

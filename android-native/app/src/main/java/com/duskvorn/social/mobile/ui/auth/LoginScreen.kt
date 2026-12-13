@@ -42,7 +42,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.duskvorn.social.mobile.R
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -170,7 +170,7 @@ fun LoginScreen(
         Button(
             onClick = { onLogin(identifier, password) },
             enabled = !isSubmitting,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 24.dp)

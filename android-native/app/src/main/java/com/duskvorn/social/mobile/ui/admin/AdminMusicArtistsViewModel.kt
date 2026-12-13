@@ -24,7 +24,7 @@ data class AdminMusicArtistsUiState(
 )
 
 /**
- * Ported from src/app/admin/music/page.tsx - the ZRP Music artist
+ * Ported from src/app/admin/music/page.tsx - the DuskVorn Music artist
  * roster: the verified badge on an artist profile, and removing an
  * artist outright. Deleting is deliberately far more destructive than
  * anything else in this admin surface: MusicTrack/MusicAlbum/MusicFollow

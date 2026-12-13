@@ -50,7 +50,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.network.AdminMusicArtist
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 // This route's own filter values, verbatim - it filters on the
@@ -239,10 +239,10 @@ private fun MusicArtistRow(
                     text = stringResource(R.string.admin_music_artists_verified),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier
                         .clip(RoundedCornerShape(50))
-                        .background(ZrpRed.copy(alpha = 0.12f))
+                        .background(DuskVornRed.copy(alpha = 0.12f))
                         .padding(horizontal = 8.dp, vertical = 2.dp),
                 )
             }

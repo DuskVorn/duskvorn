@@ -1045,7 +1045,7 @@ private fun DiscoverContent(
         if (state.trendingHashtags.isNotEmpty()) {
             item {
                 SectionHeaderWithSeeAll(
-                    title = stringResource(R.string.home_trending_on_zrp),
+                    title = stringResource(R.string.home_trending_on_duskvorn),
                     onSeeAllClick = onOpenTrending,
                 )
             }

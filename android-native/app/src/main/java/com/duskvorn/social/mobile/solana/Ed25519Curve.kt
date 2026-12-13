@@ -72,7 +72,7 @@ object Ed25519Curve {
      * True if the given 32 little-endian bytes decode to a valid point on
      * the ed25519 curve (RFC 8032 mode). A Solana PDA is valid precisely
      * when this returns false - see PublicKeys.findProgramAddress in
-     * ZrpLaunchKeys.kt.
+     * DuskVornLaunchKeys.kt.
      */
     fun isOnCurve(bytes32: ByteArray): Boolean {
         require(bytes32.size == 32) { "Expected exactly 32 bytes, got ${bytes32.size}" }

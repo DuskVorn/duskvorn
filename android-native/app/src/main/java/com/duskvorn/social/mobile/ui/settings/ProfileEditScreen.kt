@@ -35,7 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.SettingsRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -241,7 +241,7 @@ private fun ProfileEditForm(state: ProfileEditUiState, viewModel: ProfileEditVie
             Button(
                 onClick = { viewModel.save() },
                 enabled = !state.isSaving,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             ) {
                 if (state.isSaving) {
                     CircularProgressIndicator(
@@ -304,7 +304,7 @@ private fun ProfileEditForm(state: ProfileEditUiState, viewModel: ProfileEditVie
             Button(
                 onClick = { viewModel.saveWallet() },
                 enabled = !state.isSavingWallet,
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             ) {
                 if (state.isSavingWallet) {
                     CircularProgressIndicator(

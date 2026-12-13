@@ -529,9 +529,9 @@ class CallViewModel(
         setupCallAudio(context, defaultToSpeaker = isVideo)
 
         val audioSource = factory.createAudioSource(MediaConstraints())
-        val audioTrack = factory.createAudioTrack("zrp-audio", audioSource)
+        val audioTrack = factory.createAudioTrack("duskvorn-audio", audioSource)
         localAudioTrack = audioTrack
-        pc.addTrack(audioTrack, listOf("zrp-stream"))
+        pc.addTrack(audioTrack, listOf("duskvorn-stream"))
 
         if (isVideo) {
             val enumerator = Camera2Enumerator(context)
@@ -545,10 +545,10 @@ class CallViewModel(
                 val videoSource = factory.createVideoSource(capturer.isScreencast)
                 capturer.initialize(helper, context.applicationContext, videoSource.capturerObserver)
                 capturer.startCapture(1280, 720, 30)
-                val videoTrack = factory.createVideoTrack("zrp-video", videoSource)
+                val videoTrack = factory.createVideoTrack("duskvorn-video", videoSource)
                 localVideoTrack = videoTrack
                 _localVideoTrack.value = videoTrack
-                pc.addTrack(videoTrack, listOf("zrp-stream"))
+                pc.addTrack(videoTrack, listOf("duskvorn-stream"))
             }
         }
     }

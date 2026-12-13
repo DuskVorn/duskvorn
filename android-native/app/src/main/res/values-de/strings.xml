@@ -509,7 +509,7 @@
     <string name="search_date_from">Von</string>
     <string name="search_date_to">Bis</string>
     <string name="search_no_results">Keine Ergebnisse gefunden.</string>
-    <string name="home_trending_on_zrp">Trends auf DuskVorn</string>
+    <string name="home_trending_on_duskvorn">Trends auf DuskVorn</string>
     <string name="home_see_all">Alle anzeigen</string>
     <string name="right_panel_who_to_follow">Wem du folgen könntest</string>
     <string name="right_panel_trending">Im Trend</string>
@@ -1432,7 +1432,7 @@
     <string name="trust_category_history">Historie</string>
     <string name="trust_category_profile">Profil</string>
     <string name="trust_category_security">Sicherheit</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">%1$s Beiträge und %2$s Follower sind derzeit mit diesem öffentlichen Konto verknüpft.</string>
     <string name="trust_community_participation_title">Community-Beteiligung</string>
     <string name="trust_days_suffix">%1$d Tage.</string>
@@ -1485,7 +1485,7 @@
     <string name="trust_signal_website_desc">Dem Profil wurde eine Website hinzugefügt.</string>
     <string name="trust_signal_website_title">Website hinzugefügt</string>
     <string name="trust_stat_followers">Follower</string>
-    <string name="trust_stat_on_zrp">Auf DuskVorn</string>
+    <string name="trust_stat_on_duskvorn">Auf DuskVorn</string>
     <string name="trust_stat_posts">Beiträge</string>
     <string name="trust_transparency_notice">Der DuskVorn-Vertrauenspass basiert auf Konto- und Community-Signalen, die auf DuskVorn verfügbar sind. Die Werte werden automatisch neu berechnet, wenn sich die zugrunde liegenden Kontoinformationen oder Aktivitäten ändern. Der Pass gibt keine E-Mail-Adressen, IP-Adressen, privaten Nachrichten, Moderationsmeldungen oder anderen privaten Kontoinformationen preis.</string>
     <string name="trust_trust_signals_subtitle">Öffentliche Signale, die zur Berechnung dieses Passes verwendet werden.</string>
@@ -1582,7 +1582,7 @@
     <string name="ai_chat_powered_by_deepseek">Unterstützt von DeepSeek</string>
     <string name="ai_chat_remaining_today">%1$d heute übrig</string>
     <string name="ai_chat_suggestion_35_charity">35 % für wohltätige Zwecke erklärt</string>
-    <string name="ai_chat_suggestion_what_is_zrp">Was ist DuskVorn?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">Was ist DuskVorn?</string>
     <string name="ai_chat_suggestion_write_charity">Über wohltätige Zwecke schreiben</string>
     <string name="ai_page_powered_by">Unterstützt von DeepSeek · Open Source · Transparent</string>
     <string name="ai_page_subtitle">Frag alles. Hol dir Hilfe bei Beiträgen, erfahre mehr über DuskVorn oder chatte einfach.</string>

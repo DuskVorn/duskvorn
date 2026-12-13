@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.sp
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * The shared top bar for the four bottom-bar "home" screens (Home,
@@ -49,7 +49,7 @@ fun DuskVornTopBar(
                 text = stringResource(R.string.app_name),
                 fontWeight = FontWeight.Black,
                 fontSize = 20.sp,
-                color = ZrpRed,
+                color = DuskVornRed,
             )
         },
         navigationIcon = {

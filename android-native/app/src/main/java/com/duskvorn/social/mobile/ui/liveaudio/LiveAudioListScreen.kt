@@ -49,11 +49,11 @@ import com.duskvorn.social.mobile.network.LiveAudioRoomSummary
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.live.LiveCreateRoomDialog
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Live Audio's discovery/"Go Live" screen - ported from
+ * DuskVorn Live Audio's discovery/"Go Live" screen - ported from
  * src/app/live-audio/page.tsx + CreateLiveAudioModal.tsx. The list works
  * logged-out for PUBLIC rooms; creating a room is paid-gated server-side
  * (requireLiveAudioAccess), never re-implemented client-side - a free
@@ -89,7 +89,7 @@ fun LiveAudioListScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.shorts_back))
             }
-            Icon(Icons.Filled.Podcasts, contentDescription = null, tint = ZrpRed, modifier = Modifier.padding(start = Spacing.xs))
+            Icon(Icons.Filled.Podcasts, contentDescription = null, tint = DuskVornRed, modifier = Modifier.padding(start = Spacing.xs))
             Text(
                 text = stringResource(R.string.live_audio_page_title),
                 fontWeight = FontWeight.Bold,
@@ -190,10 +190,10 @@ private fun LiveAudioRoomCard(room: LiveAudioRoomSummary, onClick: () -> Unit) {
             Avatar(url = room.host.avatarUrl, name = room.host.name ?: room.host.username, size = 44.dp)
             Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(modifier = Modifier.size(6.dp).background(ZrpRed, CircleShape))
+                    Box(modifier = Modifier.size(6.dp).background(DuskVornRed, CircleShape))
                     Text(
                         text = stringResource(R.string.live_audio_live_now),
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.padding(start = Spacing.xs),

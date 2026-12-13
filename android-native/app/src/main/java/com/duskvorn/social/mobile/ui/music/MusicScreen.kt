@@ -69,15 +69,15 @@ import com.duskvorn.social.mobile.network.MusicPlaylistSummary
 import com.duskvorn.social.mobile.network.MusicTrack
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Music - real tracks, real playback, real likes. Reached from the
+ * DuskVorn Music - real tracks, real playback, real likes. Reached from the
  * Search tab's Discover section rather than a bottom-nav tab, matching
  * how the website itself treats Music as one of several destinations
- * beyond the core social loop (see ZrpDestination's own KDoc). Playback
- * itself is owned by [player] (hoisted above ZrpNavHost), not this
+ * beyond the core social loop (see DuskVornDestination's own KDoc). Playback
+ * itself is owned by [player] (hoisted above DuskVornNavHost), not this
  * screen, so it keeps running when this screen is left for Queue or any
  * other Music screen.
  */
@@ -285,7 +285,7 @@ fun MusicScreen(
             }
         }
 
-        // The mini player itself now lives in ZrpNavHost's Scaffold (see
+        // The mini player itself now lives in DuskVornNavHost's Scaffold (see
         // its bottomBar comment) so it persists on every route, not just
         // this screen. What remains here is the way back after the bar's
         // X was tapped: a one-line "now playing" row with Show player, so
@@ -311,7 +311,7 @@ fun MusicScreen(
                 Text(
                     text = stringResource(R.string.music_show_player),
                     style = MaterialTheme.typography.labelLarge,
-                    color = ZrpRed,
+                    color = DuskVornRed,
                     modifier = Modifier.padding(start = Spacing.sm),
                 )
             }
@@ -394,7 +394,7 @@ private fun TrackCard(track: MusicTrack, isCurrent: Boolean, onClick: () -> Unit
             text = track.title,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
-            color = if (isCurrent) ZrpRed else Color.Unspecified,
+            color = if (isCurrent) DuskVornRed else Color.Unspecified,
             maxLines = 1,
             modifier = Modifier.padding(top = 6.dp),
         )
@@ -410,7 +410,7 @@ private fun TrackCard(track: MusicTrack, isCurrent: Boolean, onClick: () -> Unit
                 Icon(
                     imageVector = Icons.Filled.VerifiedUser,
                     contentDescription = stringResource(R.string.music_verified_artist),
-                    tint = ZrpRed,
+                    tint = DuskVornRed,
                     modifier = Modifier
                         .padding(start = 3.dp)
                         .size(12.dp),
@@ -499,7 +499,7 @@ private fun PopularArtistsSection(artists: List<MusicArtistSummary>, onArtistCli
                             Icon(
                                 imageVector = Icons.Filled.VerifiedUser,
                                 contentDescription = stringResource(R.string.music_verified_artist),
-                                tint = ZrpRed,
+                                tint = DuskVornRed,
                                 modifier = Modifier
                                     .padding(start = 3.dp, top = 6.dp)
                                     .size(12.dp),
@@ -604,7 +604,7 @@ internal fun MiniPlayerBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(2.dp),
-            color = ZrpRed,
+            color = DuskVornRed,
             trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         )
 
@@ -651,7 +651,7 @@ internal fun MiniPlayerBar(
                         Icon(
                             imageVector = Icons.Filled.VerifiedUser,
                             contentDescription = stringResource(R.string.music_verified_artist),
-                            tint = ZrpRed,
+                            tint = DuskVornRed,
                             modifier = Modifier
                                 .padding(start = 3.dp)
                                 .size(11.dp),
@@ -664,7 +664,7 @@ internal fun MiniPlayerBar(
                 Icon(
                     imageVector = if (track.liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                     contentDescription = stringResource(if (track.liked) R.string.music_unlike else R.string.music_like),
-                    tint = if (track.liked) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (track.liked) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
@@ -675,7 +675,7 @@ internal fun MiniPlayerBar(
                     Icon(
                         imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                         contentDescription = stringResource(if (isPlaying) R.string.music_pause else R.string.music_play),
-                        tint = ZrpRed,
+                        tint = DuskVornRed,
                     )
                 }
             }

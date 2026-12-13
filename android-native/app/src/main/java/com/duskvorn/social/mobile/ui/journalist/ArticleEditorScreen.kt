@@ -66,7 +66,7 @@ import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Journalist article editor - ported from ArticleEditorForm.tsx.
+ * DuskVorn Journalist article editor - ported from ArticleEditorForm.tsx.
  * See ArticleEditorViewModel's own KDoc for why canSubmit is not
  * threaded through as a loaded flag here.
  */

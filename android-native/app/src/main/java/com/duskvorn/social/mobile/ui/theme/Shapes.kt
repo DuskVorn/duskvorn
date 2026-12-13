@@ -20,4 +20,4 @@ val DuskVornShapes = Shapes(
 
 /** Temporary compatibility alias retained until all Kotlin call sites are verified. */
 @Deprecated("Use DuskVornShapes")
-val ZrpShapes = DuskVornShapes
+val DuskVornShapes = DuskVornShapes

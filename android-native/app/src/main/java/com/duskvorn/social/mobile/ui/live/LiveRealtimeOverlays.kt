@@ -42,7 +42,7 @@ import com.duskvorn.social.mobile.network.LiveChatAuthor
 import com.duskvorn.social.mobile.network.LiveGift
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import kotlin.math.sin
 
 /**
@@ -168,7 +168,7 @@ private fun ReactionBurstView(burst: LiveReactionBurst, onDone: () -> Unit) {
             Icon(
                 imageVector = Icons.Filled.Favorite,
                 contentDescription = null,
-                tint = if (burst.mine) ZrpRed else ZrpRed.copy(alpha = 0.85f),
+                tint = if (burst.mine) DuskVornRed else DuskVornRed.copy(alpha = 0.85f),
                 modifier = Modifier
                     .size(if (index == 0) 26.dp else 20.dp)
                     .graphicsLayer {
@@ -195,7 +195,7 @@ private fun ReactionBurstView(burst: LiveReactionBurst, onDone: () -> Unit) {
                         translationX = lane * lanePx
                         alpha = 1f - progress.value
                     }
-                    .background(ZrpRed, CircleShape)
+                    .background(DuskVornRed, CircleShape)
                     .padding(horizontal = Spacing.sm, vertical = 2.dp),
             )
         }

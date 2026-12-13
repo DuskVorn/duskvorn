@@ -146,7 +146,7 @@ data class LiveReactionTapPayload(val userId: String, val count: Int, val roomRe
 data class LiveRecordingStartedPayload(val recordingId: String)
 
 /**
- * ZRP Live interactions shared by Live Audio AND Live Video - every
+ * DuskVorn Live interactions shared by Live Audio AND Live Video - every
  * room-scoped route exists identically under both `live-audio/rooms/...`
  * and `live-video/rooms/...` (the route files are one-line wrappers
  * around the same service with roomType "AUDIO"/"VIDEO"), so [kind] is

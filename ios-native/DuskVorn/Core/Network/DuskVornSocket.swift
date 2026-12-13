@@ -336,7 +336,3 @@ final class DuskVornSocket: ObservableObject {
         }
     }
 }
-
-/// Temporary compatibility alias retained until all Swift call sites are verified.
-@available(*, deprecated, renamed: "DuskVornSocket")
-typealias ZrpSocket = DuskVornSocket

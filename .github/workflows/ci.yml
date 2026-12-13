@@ -24,6 +24,13 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "android-native/**"
+      - "ios-native/**"
+      - "public/**"
+      - "docs/**"
+      - "CLAUDE.md"
+      - "README.md"
+      - "tailwind.config.js"
       - "prisma/**"
       - "prisma.config.ts"
       - "server.js"
@@ -73,6 +80,9 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Audit legacy brand references (report-only during cutover)
+        run: python3 scripts/audit-brand-references.py
+
       # `npm ci` runs postinstall -> prisma generate, but generate is what
       # produces the typed client every one of these checks reads. Running
       # it explicitly means a failure here is unambiguous rather than
@@ -98,13 +108,13 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: zrp
-          POSTGRES_PASSWORD: zrp
-          POSTGRES_DB: zrp_test
+          POSTGRES_USER: duskvorn
+          POSTGRES_PASSWORD: duskvorn
+          POSTGRES_DB: duskvorn_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U zrp"
+          --health-cmd "pg_isready -U duskvorn"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 20
@@ -120,7 +130,7 @@ jobs:
           --health-retries 20
 
     env:
-      DATABASE_URL: postgresql://zrp:zrp@localhost:5432/zrp_test
+      DATABASE_URL: postgresql://duskvorn:duskvorn@localhost:5432/duskvorn_test
       REDIS_URL: redis://localhost:6379
       # Tests that mint or verify sessions need these to exist; they are
       # deliberately throwaway values with no production counterpart.

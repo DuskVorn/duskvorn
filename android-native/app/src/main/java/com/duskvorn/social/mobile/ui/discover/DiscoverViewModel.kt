@@ -74,7 +74,7 @@ internal fun applyOptimisticRepost(item: DiscoverItem): DiscoverItem {
 }
 
 /**
- * ZRP Discover - ported from src/app/discover/page.tsx: the real
+ * DuskVorn Discover - ported from src/app/discover/page.tsx: the real
  * server-ranked vertical video feed against GET /api/discover, plus its
  * own watch-event reporting (IMPRESSION/START/PROGRESS_25/50/75/
  * COMPLETE/SKIP - see DiscoverWatchEvents.kt) and "not interested"/mute/

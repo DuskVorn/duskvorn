@@ -49,7 +49,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.SettingsRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.formatRelativeTime
 
 /**
@@ -179,7 +179,7 @@ fun AccountSettingsScreen(onBack: () -> Unit, onOpenDeleteAccount: () -> Unit, o
                     Button(
                         onClick = { viewModel.updateUsername() },
                         enabled = !state.isUpdatingUsername && state.usernameCooldownDays <= 0,
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     ) {
                         if (state.isUpdatingUsername) {
                             CircularProgressIndicator(
@@ -249,7 +249,7 @@ fun AccountSettingsScreen(onBack: () -> Unit, onOpenDeleteAccount: () -> Unit, o
                     Button(
                         onClick = { viewModel.updateEmail() },
                         enabled = !state.isUpdatingEmail,
-                        colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+                        colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
                     ) {
                         if (state.isUpdatingEmail) {
                             CircularProgressIndicator(

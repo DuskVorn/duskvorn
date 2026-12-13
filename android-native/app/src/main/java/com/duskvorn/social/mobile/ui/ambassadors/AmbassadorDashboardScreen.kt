@@ -53,7 +53,7 @@ import com.duskvorn.social.mobile.ui.theme.Spacing
  * See AmbassadorDashboardViewModel's own KDoc for why this diverges from
  * the web page on network-failure handling. "Community activity" /
  * "Achievements" / "Global position" are deliberately not rendered:
- * ZRP has no Community model, activity feed or leaderboard for
+ * DuskVorn has no Community model, activity feed or leaderboard for
  * ambassadors yet, and this screen never fabricates numbers to fill a
  * section that has no real data behind it (same reasoning as the web
  * page's own top comment).
@@ -120,7 +120,7 @@ fun AmbassadorDashboardScreen(onBack: () -> Unit, onApply: () -> Unit) {
 @Composable
 private fun DashboardBody(profile: AmbassadorProfile, countryName: String?, onApply: () -> Unit) {
     val clipboard = LocalClipboardManager.current
-    val invitationLink = "https://zrp.one/signup?ref=${profile.invitationCode}"
+    val invitationLink = "https://duskvorn.one/signup?ref=${profile.invitationCode}"
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),

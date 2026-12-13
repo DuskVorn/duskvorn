@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.HelpCampaignSummary
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * Ported from src/components/help/CampaignCard.tsx - same cover image +
@@ -126,7 +126,7 @@ fun AidCardView(campaign: HelpCampaignSummary, onClick: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 8.dp),
-                    color = ZrpRed,
+                    color = DuskVornRed,
                 )
                 Text(
                     text = "${formatCampaignAmount(campaign.raisedAmount, campaign.currency)} ${stringResource(R.string.aid_raised_of)} " +

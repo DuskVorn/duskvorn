@@ -33,7 +33,7 @@ data class LiveAudioListUiState(
 )
 
 /**
- * ZRP Live Audio's discovery/"Go Live" screen - ported from
+ * DuskVorn Live Audio's discovery/"Go Live" screen - ported from
  * src/app/live-audio/page.tsx. The list itself works logged-out for
  * PUBLIC rooms (GET /live-audio/rooms has no auth requirement), but
  * creating a room always requires a paid plan - server-enforced

@@ -74,13 +74,13 @@ import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Radius
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 // The same 7 continents REGION_BY_CODE assigns every one of the real
 // 250 countries to server-side (src/lib/ambassadors/countries.ts) -
 // used only to filter the already-fetched, already-complete list this
 // screen receives from GET /api/ambassadors/countries, never to drop a
-// country from it. Region keys are the real uppercase ZrpRegion enum
+// country from it. Region keys are the real uppercase DuskVornRegion enum
 // values the API's own country.region field already returns.
 private val REGIONS = listOf(
     "AFRICA", "ASIA", "EUROPE", "NORTH_AMERICA", "SOUTH_AMERICA", "OCEANIA", "ANTARCTICA",
@@ -225,7 +225,7 @@ private fun HeroSection(
             .fillMaxWidth()
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(ZrpRed.copy(alpha = 0.10f), MaterialTheme.colorScheme.surface),
+                    colors = listOf(DuskVornRed.copy(alpha = 0.10f), MaterialTheme.colorScheme.surface),
                 ),
             )
             .padding(horizontal = Spacing.lg, vertical = Spacing.xxl),
@@ -233,13 +233,13 @@ private fun HeroSection(
     ) {
         Surface(
             shape = RoundedCornerShape(50),
-            color = ZrpRed.copy(alpha = 0.12f),
+            color = DuskVornRed.copy(alpha = 0.12f),
         ) {
             Text(
                 text = stringResource(R.string.ambassadors_hero_badge),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = ZrpRed,
+                color = DuskVornRed,
                 modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs),
             )
         }
@@ -256,7 +256,7 @@ private fun HeroSection(
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Black,
             textAlign = TextAlign.Center,
-            color = ZrpRed,
+            color = DuskVornRed,
         )
         Text(
             text = stringResource(R.string.ambassadors_hero_title3),
@@ -283,7 +283,7 @@ private fun HeroSection(
 
         Button(
             onClick = onApply,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier.padding(top = Spacing.xl).fillMaxWidth(),
         ) {
             Text(stringResource(R.string.ambassadors_hero_cta_primary))
@@ -413,7 +413,7 @@ private fun CountryCard(country: AmbassadorCountry, onClick: () -> Unit) {
                     Text(
                         text = country.ambassadors.toString(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                     )
                 }
             }
@@ -466,7 +466,7 @@ private fun CountryDetailSheet(
 
         Button(
             onClick = onBecomeAmbassador,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier.fillMaxWidth().padding(top = Spacing.lg, bottom = Spacing.xl),
         ) {
             Text(stringResource(R.string.ambassadors_country_become_cta))
@@ -525,10 +525,10 @@ private fun LevelCard(level: LevelInfo) {
             Box(
                 modifier = Modifier
                     .size(48.dp)
-                    .background(ZrpRed.copy(alpha = 0.10f), CircleShape),
+                    .background(DuskVornRed.copy(alpha = 0.10f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(level.icon, contentDescription = null, tint = ZrpRed, modifier = Modifier.size(IconSize.md))
+                Icon(level.icon, contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(IconSize.md))
             }
             Column(modifier = Modifier.padding(start = Spacing.md)) {
                 Text(text = stringResource(level.nameRes), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)

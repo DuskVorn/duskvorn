@@ -19,7 +19,7 @@ data class SupportTicketsUiState(
 )
 
 /**
- * ZRP Support - ported from src/app/support/tickets/page.tsx: the
+ * DuskVorn Support - ported from src/app/support/tickets/page.tsx: the
  * caller's own ticket list, with delete only exposed (both here and
  * on the real route) while a ticket is RESOLVED or CLOSED.
  *

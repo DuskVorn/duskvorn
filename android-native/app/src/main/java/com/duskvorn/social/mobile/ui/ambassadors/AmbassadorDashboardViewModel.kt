@@ -19,11 +19,11 @@ data class AmbassadorDashboardUiState(
     val linkCopied: Boolean = false,
 ) {
     val invitationLink: String?
-        get() = profile?.let { "https://zrp.one/signup?ref=${it.invitationCode}" }
+        get() = profile?.let { "https://duskvorn.one/signup?ref=${it.invitationCode}" }
 }
 
 /**
- * ZRP Global Ambassadors dashboard - ported from src/app/ambassadors/dashboard/page.tsx.
+ * DuskVorn Global Ambassadors dashboard - ported from src/app/ambassadors/dashboard/page.tsx.
  * Always re-fetches GET /api/ambassadors/me on load: status/level are
  * never cached client-side as a trusted role (see AmbassadorsApi's own
  * KDoc). A user who never applied gets the honest "not applied" empty

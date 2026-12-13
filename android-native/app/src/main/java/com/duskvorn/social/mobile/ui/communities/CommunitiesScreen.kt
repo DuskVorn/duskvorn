@@ -55,7 +55,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.CommunitiesRepository
 import com.duskvorn.social.mobile.network.CommunitySummary
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 @Composable
@@ -241,12 +241,12 @@ private fun CommunityCard(
                 when {
                     // The owner can't leave (POST .../leave answers 409) - no
                     // toggle on the card; delete lives on the detail screen.
-                    community.myRole == "OWNER" -> Surface(color = ZrpRed.copy(alpha = 0.12f)) {
+                    community.myRole == "OWNER" -> Surface(color = DuskVornRed.copy(alpha = 0.12f)) {
                         Text(
                             text = stringResource(R.string.communities_detail_owner_badge),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             modifier = Modifier.padding(horizontal = Spacing.sm, vertical = Spacing.xs),
                         )
                     }

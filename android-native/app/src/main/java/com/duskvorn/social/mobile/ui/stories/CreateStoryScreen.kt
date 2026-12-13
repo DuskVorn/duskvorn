@@ -54,7 +54,7 @@ import coil.compose.AsyncImage
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.StoriesRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -117,7 +117,7 @@ fun CreateStoryScreen(onPosted: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = Spacing.sm),
-                color = ZrpRed,
+                color = DuskVornRed,
             )
         }
 
@@ -188,7 +188,7 @@ fun CreateStoryScreen(onPosted: () -> Unit) {
         Button(
             onClick = { viewModel.submit() },
             enabled = (state.content.isNotBlank() || state.mediaUrl != null) && !state.isPosting && !state.isUploading,
-            colors = ButtonDefaults.buttonColors(containerColor = ZrpRed),
+            colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp),

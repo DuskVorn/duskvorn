@@ -19,7 +19,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 private val CONTENT_REGEX = Regex("""(@\w+)|(#\w+)|(https?://\S+)|(www\.\S+)""")
 private val TRAILING_PUNCTUATION = Regex("""[.,!?;:'")\]}]+$""")
@@ -47,9 +47,9 @@ private const val TAG_URL = "url"
  * text once LinkPreviewCard confirms it found something for that exact
  * link, so the same URL isn't shown twice in one post.
  *
- * [linkColor] overrides the token color (default [ZrpRed]) - needed on
+ * [linkColor] overrides the token color (default [DuskVornRed]) - needed on
  * a surface that itself renders on a red background (an own-message
- * chat bubble), where ZrpRed-on-ZrpRed would be unreadable.
+ * chat bubble), where DuskVornRed-on-DuskVornRed would be unreadable.
  *
  * [onLongClick], when set, is the text's own long-press action. This
  * is rendered as a plain Text with its own tap detector rather than
@@ -71,7 +71,7 @@ fun LinkifiedText(
     onNonLinkClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     suppressUrl: String? = null,
-    linkColor: Color = ZrpRed,
+    linkColor: Color = DuskVornRed,
 ) {
     val context = LocalContext.current
     val inAppLinkHandler = LocalInAppLinkHandler.current
@@ -95,7 +95,7 @@ fun LinkifiedText(
                         hashtag != null -> onHashtagClick(hashtag.item)
                         url != null -> {
                             val href = if (url.item.startsWith("http")) url.item else "https://${url.item}"
-                            // A zrp.one post/profile/hashtag link opens in-app
+                            // A duskvorn.one post/profile/hashtag link opens in-app
                             // (see LocalInAppLinkHandler); anything else opens
                             // the browser exactly as before.
                             openLink(context, inAppLinkHandler, href)
@@ -108,7 +108,7 @@ fun LinkifiedText(
     )
 }
 
-private fun buildLinkifiedString(content: String, suppressUrl: String? = null, linkColor: Color = ZrpRed): AnnotatedString {
+private fun buildLinkifiedString(content: String, suppressUrl: String? = null, linkColor: Color = DuskVornRed): AnnotatedString {
     return AnnotatedString.Builder(content.length).apply {
         var lastIndex = 0
         for (match in CONTENT_REGEX.findAll(content)) {

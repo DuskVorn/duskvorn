@@ -30,7 +30,7 @@ data class GroupCreateUiState(
  * /api/conversations. Every rejection the route can return (too few
  * real members, an unknown user id, a blocked user in either direction,
  * a name that's empty/too long) surfaces as this route's own real
- * message (zrpErrorMessage(), see MessagesRepository.createGroup) -
+ * message (duskvornErrorMessage(), see MessagesRepository.createGroup) -
  * never a native-invented validation copy.
  */
 class GroupCreateViewModel(private val repository: MessagesRepository) : ViewModel() {

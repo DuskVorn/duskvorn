@@ -3,13 +3,13 @@ package com.duskvorn.social.mobile.data
 import androidx.appcompat.app.AppCompatDelegate
 import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.LegalContentResponse
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import com.duskvorn.social.mobile.ui.settings.SUPPORTED_LANGUAGES
 import retrofit2.HttpException
 import java.util.Locale
 
 /**
- * ZRP Terms of Service / Privacy Policy / Community Guidelines / Help
+ * DuskVorn Terms of Service / Privacy Policy / Community Guidelines / Help
  * Center / Contact - real content, read live from GET /api/legal/{page}
  * (see LegalApi's own KDoc for the full contract). Rendered as a real
  * native Compose screen (LegalScreen) - no embedded browser view.
@@ -19,9 +19,9 @@ class LegalRepository {
         return try {
             Result.success(ApiClient.legalApi.getLegalContent(page = page, lang = currentLanguageCode()))
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load this page."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load this page."))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 

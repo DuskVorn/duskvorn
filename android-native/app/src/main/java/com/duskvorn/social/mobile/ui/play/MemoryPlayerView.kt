@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.network.MemoryContent
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 private data class MemoryCard(val id: Int, val value: String, val pairKey: Int)
 
@@ -100,7 +100,7 @@ fun MemoryPlayerView(content: MemoryContent, onSubmit: (moves: Int, matchedPairs
                                 .background(
                                     when {
                                         isMatched -> Color(0xFF15803D).copy(alpha = 0.1f)
-                                        isFlipped -> ZrpRed.copy(alpha = 0.1f)
+                                        isFlipped -> DuskVornRed.copy(alpha = 0.1f)
                                         else -> MaterialTheme.colorScheme.surfaceContainerHigh
                                     },
                                 )
@@ -119,7 +119,7 @@ fun MemoryPlayerView(content: MemoryContent, onSubmit: (moves: Int, matchedPairs
                                 fontWeight = FontWeight.Bold,
                                 color = when {
                                     isMatched -> Color(0xFF15803D)
-                                    isFlipped -> ZrpRed
+                                    isFlipped -> DuskVornRed
                                     else -> Color.Transparent
                                 },
                             )

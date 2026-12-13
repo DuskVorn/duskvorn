@@ -92,7 +92,7 @@ data class AdminNewsNetworkUiState(
 )
 
 /**
- * The native ZRP News Network console - a surface onto the same
+ * The native DuskVorn News Network console - a surface onto the same
  * /api/admin/news-network routes the website's own
  * src/app/admin/news-network/page.tsx calls, with the same five sections
  * it has: overview, feeds, sources, the editorial queue and

@@ -143,7 +143,7 @@ data class UpdateApplicationStatusRequest(val status: String)
 data class UpdateApplicationStatusResponse(val application: OpportunityApplication)
 
 /**
- * ZRP OPPORTUNITY - the same real GET/POST /opportunity, GET/PUT/DELETE
+ * DuskVorn OPPORTUNITY - the same real GET/POST /opportunity, GET/PUT/DELETE
  * /opportunity/{id}, POST/DELETE /opportunity/{id}/save, POST
  * /opportunity/{id}/apply, GET /opportunity/{id}/applications, GET
  * /opportunity/my-listings, GET /opportunity/my-applications, and PUT

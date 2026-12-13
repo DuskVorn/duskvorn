@@ -102,7 +102,7 @@ class PlayChallengeViewModel(
         _state.update { it.copy(isSharing = true) }
         viewModelScope.launch {
             postsRepository.createPost(
-                content = "I just scored ${result.score}/${result.maxScore} on \"${challenge.title}\" in ZRP PLAY! 🎮",
+                content = "I just scored ${result.score}/${result.maxScore} on \"${challenge.title}\" in DuskVorn PLAY! 🎮",
             ).onSuccess {
                 _state.update { it.copy(isSharing = false, shared = true) }
             }.onFailure {

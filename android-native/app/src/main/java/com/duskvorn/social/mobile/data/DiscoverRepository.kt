@@ -14,7 +14,7 @@ import com.duskvorn.social.mobile.network.NearbyPeoplePage
 import com.duskvorn.social.mobile.network.MuteToggleRequest
 import com.duskvorn.social.mobile.network.MuteToggleResponse
 import com.duskvorn.social.mobile.network.RepostResponse
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /**
@@ -86,7 +86,7 @@ class DiscoverRepository {
             ApiClient.reportsApi.createReport(CreateReportRequest(postId = postId, reason = reason, details = details))
             Result.success(Unit)
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't submit this report. Please try again."))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't submit this report. Please try again."))
         } catch (e: Exception) {
             Result.failure(Exception(DuskVornErrors.NETWORK))
         }

@@ -27,7 +27,7 @@ data class AdminMarketplaceUiState(
 
 /**
  * Ported from src/app/admin/marketplace/page.tsx - the review queue for
- * real ZRP Market Plus listings. Approve/reject only apply to a
+ * real DuskVorn Market Plus listings. Approve/reject only apply to a
  * PENDING_REVIEW listing and remove only to an ACTIVE one (a live
  * listing being pulled for a policy violation); the route enforces that
  * split and 400s otherwise, so each row only offers the actions valid

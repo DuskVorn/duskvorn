@@ -9,7 +9,7 @@ import com.duskvorn.social.mobile.network.ListingWriteRequest
 import com.duskvorn.social.mobile.network.ListingsPage
 
 /**
- * ZRP Market Plus - the same real /listings routes the website's
+ * DuskVorn Market Plus - the same real /listings routes the website's
  * marketplace pages use: real browsing, search, listing detail,
  * favoriting, and (phase 2) creating/editing/deleting a listing.
  */

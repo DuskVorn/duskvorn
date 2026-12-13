@@ -54,7 +54,7 @@ import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.live.LiveCreateRoomDialog
 import com.duskvorn.social.mobile.ui.theme.IconSize
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -102,7 +102,7 @@ fun LiveVideoListScreen(
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.nav_back))
             }
-            Icon(Icons.Filled.Videocam, contentDescription = null, tint = ZrpRed, modifier = Modifier.padding(start = Spacing.xs))
+            Icon(Icons.Filled.Videocam, contentDescription = null, tint = DuskVornRed, modifier = Modifier.padding(start = Spacing.xs))
             Text(
                 text = stringResource(R.string.live_video_page_title),
                 fontWeight = FontWeight.Bold,
@@ -113,7 +113,7 @@ fun LiveVideoListScreen(
             )
             Button(
                 onClick = { showCreate = true },
-                colors = ButtonDefaults.buttonColors(containerColor = ZrpRed, contentColor = Color.White),
+                colors = ButtonDefaults.buttonColors(containerColor = DuskVornRed, contentColor = Color.White),
             ) {
                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(IconSize.sm))
                 Text(text = stringResource(R.string.live_audio_go_live), modifier = Modifier.padding(start = Spacing.xs))
@@ -191,13 +191,13 @@ private fun LiveVideoRoomCard(room: LiveVideoRoomSummary, onClick: () -> Unit) {
         shape = MaterialTheme.shapes.medium,
     ) {
         Row(modifier = Modifier.fillMaxWidth().padding(Spacing.md), verticalAlignment = Alignment.CenterVertically) {
-            Avatar(url = room.host.avatarUrl, name = hostName, size = 48.dp, ringColor = ZrpRed, ringWidth = 2.dp)
+            Avatar(url = room.host.avatarUrl, name = hostName, size = 48.dp, ringColor = DuskVornRed, ringWidth = 2.dp)
             Column(modifier = Modifier.weight(1f).padding(start = Spacing.md)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(modifier = Modifier.size(6.dp).background(ZrpRed, CircleShape))
+                    Box(modifier = Modifier.size(6.dp).background(DuskVornRed, CircleShape))
                     Text(
                         text = stringResource(R.string.live_audio_live_now),
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.padding(start = Spacing.xs),

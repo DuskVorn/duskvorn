@@ -507,7 +507,7 @@
     <string name="search_date_from">থেকে</string>
     <string name="search_date_to">পর্যন্ত</string>
     <string name="search_no_results">কোনো রেজাল্ট পাওয়া যায়নি।</string>
-    <string name="home_trending_on_zrp">DuskVorn-তে ট্রেন্ডিং</string>
+    <string name="home_trending_on_duskvorn">DuskVorn-তে ট্রেন্ডিং</string>
     <string name="home_see_all">সব দেখুন</string>
     <string name="right_panel_who_to_follow">কাকে ফলো করবেন</string>
     <string name="right_panel_trending">ট্রেন্ডিং</string>
@@ -1396,7 +1396,7 @@
     <string name="trust_category_history">ইতিহাস</string>
     <string name="trust_category_profile">প্রোফাইল</string>
     <string name="trust_category_security">সুরক্ষা</string>
-    <string name="trust_category_zrp">DuskVorn</string>
+    <string name="trust_category_duskvorn">DuskVorn</string>
     <string name="trust_community_participation_desc">এই পাবলিক অ্যাকাউন্টের সাথে বর্তমানে %1$s পোস্ট এবং %2$s ফলোয়ার যুক্ত আছে।</string>
     <string name="trust_community_participation_title">কমিউনিটি অংশগ্রহণ</string>
     <string name="trust_days_suffix">%1$d দিন।</string>
@@ -1449,7 +1449,7 @@
     <string name="trust_signal_website_desc">প্রোফাইলে একটি ওয়েবসাইট যুক্ত করা হয়েছে।</string>
     <string name="trust_signal_website_title">ওয়েবসাইট যুক্ত হয়েছে</string>
     <string name="trust_stat_followers">ফলোয়ার</string>
-    <string name="trust_stat_on_zrp">DuskVorn-তে</string>
+    <string name="trust_stat_on_duskvorn">DuskVorn-তে</string>
     <string name="trust_stat_posts">পোস্ট</string>
     <string name="trust_transparency_notice">DuskVorn Trust Passport DuskVorn-তে উপলব্ধ অ্যাকাউন্ট ও কমিউনিটি সংকেতের ভিত্তিতে তৈরি। অন্তর্নিহিত অ্যাকাউন্ট তথ্য বা কার্যকলাপ পরিবর্তিত হলে স্কোর স্বয়ংক্রিয়ভাবে পুনরায় হিসাব করা হয়। পাসপোর্টটি ইমেইল অ্যাড্রেস, IP অ্যাড্রেস, প্রাইভেট মেসেজ, মডারেশন রিপোর্ট বা অন্য কোনো প্রাইভেট অ্যাকাউন্ট তথ্য প্রকাশ করে না।</string>
     <string name="trust_trust_signals_subtitle">এই পাসপোর্ট হিসাব করতে ব্যবহৃত পাবলিক সংকেত।</string>
@@ -1544,7 +1544,7 @@
     <string name="ai_chat_powered_by_deepseek">DeepSeek দ্বারা পরিচালিত</string>
     <string name="ai_chat_remaining_today">আজ %1$d টি বাকি</string>
     <string name="ai_chat_suggestion_35_charity">৩৫% দাতব্য ব্যাখ্যা করা হলো</string>
-    <string name="ai_chat_suggestion_what_is_zrp">DuskVorn কী?</string>
+    <string name="ai_chat_suggestion_what_is_duskvorn">DuskVorn কী?</string>
     <string name="ai_chat_suggestion_write_charity">দাতব্য সম্পর্কে লিখুন</string>
     <string name="ai_page_powered_by">DeepSeek দ্বারা পরিচালিত · ওপেন-সোর্স · স্বচ্ছ</string>
     <string name="ai_page_subtitle">যা খুশি জিজ্ঞাসা করুন। পোস্ট নিয়ে সাহায্য নিন, DuskVorn সম্পর্কে জানুন, বা শুধু কথা বলুন।</string>

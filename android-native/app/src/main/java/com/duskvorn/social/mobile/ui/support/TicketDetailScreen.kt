@@ -43,11 +43,11 @@ import com.duskvorn.social.mobile.data.SupportRepository
 import com.duskvorn.social.mobile.network.SupportReply
 import com.duskvorn.social.mobile.network.SupportTicketDetail
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
- * ZRP Support - ported from src/app/support/tickets/[id]/page.tsx.
+ * DuskVorn Support - ported from src/app/support/tickets/[id]/page.tsx.
  * See TicketDetailViewModel's own KDoc for the reply-gating behavior.
  * Every reply (including admin-only internal notes, styled with the
  * same yellow "Internal Note" badge) is shown exactly as the real
@@ -237,11 +237,11 @@ private fun UserLine(username: String, dateTime: String) {
 
 @Composable
 private fun InitialAvatar(username: String) {
-    Surface(shape = CircleShape, color = ZrpRed.copy(alpha = 0.2f)) {
+    Surface(shape = CircleShape, color = DuskVornRed.copy(alpha = 0.2f)) {
         Box(modifier = Modifier.size(32.dp), contentAlignment = Alignment.Center) {
             Text(
                 text = username.take(1).uppercase(),
-                color = ZrpRed,
+                color = DuskVornRed,
                 fontWeight = FontWeight.Bold,
                 style = MaterialTheme.typography.labelMedium,
             )
@@ -278,7 +278,7 @@ private fun ReplyCard(reply: SupportReply) {
                     Text(
                         text = "(${stringResource(R.string.support_detail_support_badge)})",
                         style = MaterialTheme.typography.labelSmall,
-                        color = ZrpRed,
+                        color = DuskVornRed,
                         modifier = Modifier.padding(start = 4.dp),
                     )
                 }

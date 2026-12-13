@@ -4,7 +4,7 @@ import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.ApiKeysResponse
 import com.duskvorn.social.mobile.network.CreateApiKeyRequest
 import com.duskvorn.social.mobile.network.CreateApiKeyResponse
-import com.duskvorn.social.mobile.network.zrpErrorMessage
+import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import retrofit2.HttpException
 
 /** GET /api/api-keys's own two real outcomes - matches TeamLoadOutcome's shape exactly for the identical real reason. */
@@ -25,12 +25,12 @@ class ApiKeysRepository {
             Result.success(ApiKeysLoadOutcome.Eligible(ApiClient.apiKeysApi.getApiKeys()))
         } catch (e: HttpException) {
             if (e.code() == 403) {
-                Result.success(ApiKeysLoadOutcome.Ineligible(e.zrpErrorMessage()))
+                Result.success(ApiKeysLoadOutcome.Ineligible(e.duskvornErrorMessage()))
             } else {
-                Result.failure(Exception(e.zrpErrorMessage() ?: "Couldn't load your API keys."))
+                Result.failure(Exception(e.duskvornErrorMessage() ?: "Couldn't load your API keys."))
             }
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 
@@ -48,9 +48,9 @@ class ApiKeysRepository {
         return try {
             Result.success(block())
         } catch (e: HttpException) {
-            Result.failure(Exception(e.zrpErrorMessage() ?: genericError))
+            Result.failure(Exception(e.duskvornErrorMessage() ?: genericError))
         } catch (e: Exception) {
-            Result.failure(Exception(ZrpErrors.NETWORK))
+            Result.failure(Exception(DuskVornErrors.NETWORK))
         }
     }
 }

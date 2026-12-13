@@ -60,7 +60,7 @@ private val isoDayFormat = ThreadLocal.withInitial {
  * the fields the CharityDisbursement rows actually carry, and the form
  * sends exactly the fields the POST body accepts.
  *
- * These records are real money ZRP sent to a real beneficiary, and they
+ * These records are real money DuskVorn sent to a real beneficiary, and they
  * surface publicly on /charity through the transparency endpoint - so
  * the form refuses to submit anything the route itself would reject
  * (missing beneficiary, no cause, a non-positive amount, a missing or

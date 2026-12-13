@@ -111,8 +111,8 @@ import com.duskvorn.social.mobile.ui.components.extractFirstUrl
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.TouchTarget
 import com.duskvorn.social.mobile.ui.theme.IconSize
-import com.duskvorn.social.mobile.ui.theme.ZrpGreen
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornGreen
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.ViewedPostsTracker
 import com.duskvorn.social.mobile.util.formatCount
 import com.duskvorn.social.mobile.util.formatRelativeTime
@@ -455,7 +455,7 @@ fun PostCard(
                     // (edit, translate, share); only the rendered text
                     // is ever shortened, and only until Show more is
                     // tapped. Previously this rendered the entire
-                    // content unclamped, unlike every other ZRP surface.
+                    // content unclamped, unlike every other DuskVorn surface.
                     val isLongContent = post.content.length > POST_CONTENT_TRUNCATE_LENGTH
                     val displayedContent = if (isLongContent && !contentExpanded) {
                         post.content.take(POST_CONTENT_TRUNCATE_LENGTH) + "..."
@@ -478,7 +478,7 @@ fun PostCard(
                         Text(
                             text = if (contentExpanded) "Show less" else "Show more",
                             style = MaterialTheme.typography.bodySmall,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             modifier = Modifier
                                 .padding(top = 1.dp)
                                 .clickable { contentExpanded = !contentExpanded },
@@ -541,20 +541,20 @@ fun PostCard(
                             CircularProgressIndicator(
                                 modifier = Modifier.size(14.dp),
                                 strokeWidth = 2.dp,
-                                color = ZrpRed,
+                                color = DuskVornRed,
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Filled.Translate,
                                 contentDescription = null,
-                                tint = ZrpRed,
+                                tint = DuskVornRed,
                                 modifier = Modifier.size(14.dp),
                             )
                         }
                         Text(
                             text = stringResource(if (showTranslation) R.string.post_show_original else R.string.post_show_translation),
                             style = MaterialTheme.typography.bodySmall,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             modifier = Modifier.padding(start = 4.dp),
                         )
                     }
@@ -879,7 +879,7 @@ private fun RepostStat(
     onViewQuotes: () -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
-    val resolvedTint = if (reposted) ZrpGreen else MaterialTheme.colorScheme.onSurfaceVariant
+    val resolvedTint = if (reposted) DuskVornGreen else MaterialTheme.colorScheme.onSurfaceVariant
 
     Box {
         Row(
@@ -938,7 +938,7 @@ private fun RepostStat(
 // The native equivalent of the website's Post Share overflow menu
 // (PR #383, src/components/PostCard.tsx's three-dot menu): Copy link and
 // Send in Message always appear first, using the same canonical
-// `https://zrp.one/post/<id>` URL web uses (inlined the same way
+// `https://duskvorn.one/post/<id>` URL web uses (inlined the same way
 // ShortsScreen.kt/CommentsScreen.kt already build the identical URL for
 // their own share actions - no shared helper exists anywhere in
 // android-native yet). Whatever Pin/Edit/Delete or Report action already
@@ -949,7 +949,7 @@ private fun RepostStat(
 // exact same local boolean-plus-delayed-reset copied-label pattern
 // ApiKeysScreen.kt's own copy button uses (reusing that real string
 // too, rather than inventing a new one), since this app has no
-// app-wide Snackbar host (confirmed in ZrpNavHost's Scaffold) to show
+// app-wide Snackbar host (confirmed in DuskVornNavHost's Scaffold) to show
 // a toast-style confirmation instead. "More options"/"Copy link"/
 // "Send"/"Sent" below are likewise reused, already-translated strings
 // (profile_more_actions, ambassadors_dashboard_copy_link,
@@ -971,7 +971,7 @@ private fun PostActionsMenu(
     var linkCopied by remember(post.id) { mutableStateOf(false) }
     var showSendInMessage by remember(post.id) { mutableStateOf(false) }
     val clipboard = LocalClipboardManager.current
-    val shareUrl = remember(post.id) { "https://zrp.one/post/${post.id}" }
+    val shareUrl = remember(post.id) { "https://duskvorn.one/post/${post.id}" }
 
     LaunchedEffect(linkCopied) {
         if (linkCopied) {
@@ -1041,7 +1041,7 @@ private fun PostActionsMenu(
                             Icon(
                                 imageVector = if (isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                                 contentDescription = null,
-                                tint = if (isPinned) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = if (isPinned) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         },
                         text = { Text(stringResource(if (isPinned) R.string.post_unpin_cd else R.string.post_pin_cd)) },
@@ -1256,13 +1256,13 @@ private fun SendInMessageRow(user: SearchUser, state: SendInMessageState, onSend
                 Icon(
                     imageVector = Icons.Filled.Check,
                     contentDescription = null,
-                    tint = ZrpGreen,
+                    tint = DuskVornGreen,
                     modifier = Modifier.size(IconSize.sm),
                 )
                 Text(
                     text = stringResource(R.string.story_reply_sent),
                     style = MaterialTheme.typography.labelSmall,
-                    color = ZrpGreen,
+                    color = DuskVornGreen,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             }
@@ -1437,12 +1437,12 @@ private fun PollOptionRow(
     canVote: Boolean,
     onClick: () -> Unit,
 ) {
-    val borderColor = if (isSelected) ZrpRed else MaterialTheme.colorScheme.outlineVariant
+    val borderColor = if (isSelected) DuskVornRed else MaterialTheme.colorScheme.outlineVariant
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .background(if (isSelected) ZrpRed.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface)
+            .background(if (isSelected) DuskVornRed.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surface)
             .border(if (isSelected) 2.dp else 1.dp, borderColor, MaterialTheme.shapes.small)
             .then(if (canVote) Modifier.clickable(onClick = onClick, role = Role.Button) else Modifier),
     ) {
@@ -1456,7 +1456,7 @@ private fun PollOptionRow(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(fraction = pollOptionFraction(percentage))
-                    .background(ZrpRed.copy(alpha = 0.12f)),
+                    .background(DuskVornRed.copy(alpha = 0.12f)),
             )
         }
 
@@ -1518,7 +1518,7 @@ private fun LikeStat(liked: Boolean, count: Int, onClick: () -> Unit) {
             Icon(
                 imageVector = if (liked) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                 contentDescription = stringResource(if (liked) R.string.action_unlike else R.string.action_like),
-                tint = if (liked) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (liked) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .size(IconSize.sm)
                     .scale(scale.value),
@@ -1527,7 +1527,7 @@ private fun LikeStat(liked: Boolean, count: Int, onClick: () -> Unit) {
         Text(
             text = formatCount(count),
             style = MaterialTheme.typography.bodySmall,
-            color = if (liked) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (liked) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -1566,7 +1566,7 @@ private fun BookmarkButton(bookmarked: Boolean, onClick: () -> Unit) {
         Icon(
             imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
             contentDescription = stringResource(if (bookmarked) R.string.action_remove_bookmark else R.string.action_bookmark),
-            tint = if (bookmarked) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (bookmarked) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(IconSize.sm),
         )
     }
@@ -1584,8 +1584,8 @@ private fun ReactionPill(emoji: String, count: Int, isOwn: Boolean, onClick: () 
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .clip(MaterialTheme.shapes.extraLarge)
-            .background(if (isOwn) ZrpRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerHigh)
-            .border(1.dp, if (isOwn) ZrpRed else MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraLarge)
+            .background(if (isOwn) DuskVornRed.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(1.dp, if (isOwn) DuskVornRed else MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraLarge)
             .clickable(onClick = onClick, role = Role.Button)
             .padding(horizontal = Spacing.sm, vertical = 4.dp),
     ) {
@@ -1593,7 +1593,7 @@ private fun ReactionPill(emoji: String, count: Int, isOwn: Boolean, onClick: () 
         Text(
             text = count.toString(),
             style = MaterialTheme.typography.labelSmall,
-            color = if (isOwn) ZrpRed else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (isOwn) DuskVornRed else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 4.dp),
         )
     }

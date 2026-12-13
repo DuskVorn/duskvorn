@@ -31,7 +31,7 @@ data class ShortsUiState(
 )
 
 /**
- * ZRP Shorts - ported from shorts/page.tsx: the real vertical video
+ * DuskVorn Shorts - ported from shorts/page.tsx: the real vertical video
  * feed against GET /api/videos (filtered video posts, same Post shape
  * and cursor pagination as every other feed), with the same real
  * like/repost/comment interaction model PostCard already uses

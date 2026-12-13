@@ -58,7 +58,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.AdminRepository
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 import com.duskvorn.social.mobile.util.localizedError
 
 /**
@@ -267,7 +267,7 @@ fun AdminDashboardScreen(
                     )
                     Text(stringResource(R.string.admin_dash_manage_music_artists))
                 }
-                // The ZRP News desk sits with the staff-wide actions,
+                // The DuskVorn News desk sits with the staff-wide actions,
                 // not below in the isAdmin block: both /api/admin/news
                 // routes are requireStaff (ADMIN or MODERATOR), the same
                 // bar as reports/posts and the review queues above.
@@ -404,7 +404,7 @@ private fun StatCard(label: String, value: String) {
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .padding(Spacing.md),
     ) {
-        Text(text = value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = ZrpRed)
+        Text(text = value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = DuskVornRed)
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,

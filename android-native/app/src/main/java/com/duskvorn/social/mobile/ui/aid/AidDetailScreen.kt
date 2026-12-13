@@ -51,7 +51,7 @@ import com.duskvorn.social.mobile.data.AidRepository
 import com.duskvorn.social.mobile.ui.components.ReportDialog
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
 import com.duskvorn.social.mobile.ui.theme.Spacing
-import com.duskvorn.social.mobile.ui.theme.ZrpRed
+import com.duskvorn.social.mobile.ui.theme.DuskVornRed
 
 /**
  * A single Aid campaign - ported from CampaignDetailPage.tsx: cover
@@ -140,12 +140,12 @@ fun AidDetailScreen(
                     }
 
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = Spacing.md)) {
-                        Icon(campaignCategoryIcon(campaign.category), contentDescription = null, tint = ZrpRed, modifier = Modifier.size(16.dp))
+                        Icon(campaignCategoryIcon(campaign.category), contentDescription = null, tint = DuskVornRed, modifier = Modifier.size(16.dp))
                         Text(
                             text = campaignCategoryLabel(campaign.category),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = ZrpRed,
+                            color = DuskVornRed,
                             modifier = Modifier.padding(start = 4.dp),
                         )
                     }
@@ -173,7 +173,7 @@ fun AidDetailScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = Spacing.md),
-                            color = ZrpRed,
+                            color = DuskVornRed,
                         )
                         Text(
                             text = buildString {
@@ -228,7 +228,7 @@ fun AidDetailScreen(
                             Text(
                                 text = url,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = ZrpRed,
+                                color = DuskVornRed,
                                 maxLines = 1,
                             )
                         }
@@ -311,7 +311,7 @@ fun AidDetailScreen(
                                                 .padding(end = 6.dp)
                                                 .clip(RoundedCornerShape(50))
                                                 .background(
-                                                    if (selected) ZrpRed.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                                    if (selected) DuskVornRed.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerHigh,
                                                 )
                                                 .clickable(role = Role.Button) { viewModel.onSelectOfferType(need) }
                                                 .padding(horizontal = 10.dp, vertical = 6.dp),
@@ -319,13 +319,13 @@ fun AidDetailScreen(
                                             Icon(
                                                 helpNeedTypeIcon(need),
                                                 contentDescription = null,
-                                                tint = if (selected) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                                                tint = if (selected) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                                                 modifier = Modifier.size(14.dp),
                                             )
                                             Text(
                                                 text = helpNeedTypeLabel(need),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = if (selected) ZrpRed else MaterialTheme.colorScheme.onSurface,
+                                                color = if (selected) DuskVornRed else MaterialTheme.colorScheme.onSurface,
                                                 modifier = Modifier.padding(start = 4.dp),
                                             )
                                         }
