@@ -58,7 +58,7 @@ import com.duskvorn.social.mobile.network.ConversationParticipantDto
 import com.duskvorn.social.mobile.ui.components.Avatar
 import com.duskvorn.social.mobile.ui.components.BadgeSize
 import com.duskvorn.social.mobile.ui.components.VerifiedBadge
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 import com.duskvorn.social.mobile.ui.theme.Spacing
 import com.duskvorn.social.mobile.ui.theme.ZrpRed
 import com.duskvorn.social.mobile.util.localizedError
@@ -155,7 +155,7 @@ fun GroupParticipantsScreen(
             }
             conversation == null -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    ZrpEmptyState(icon = Icons.Filled.Groups, title = localizedError(state.error) ?: stringResource(R.string.group_load_error))
+                    DuskVornEmptyState(icon = Icons.Filled.Groups, title = localizedError(state.error) ?: stringResource(R.string.group_load_error))
                 }
             }
             else -> {
