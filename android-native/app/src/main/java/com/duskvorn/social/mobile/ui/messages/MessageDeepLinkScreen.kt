@@ -19,7 +19,7 @@ import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.ProfileRepository
 import com.duskvorn.social.mobile.ui.call.CallViewModel
 import com.duskvorn.social.mobile.ui.components.EmptyStateAction
-import com.duskvorn.social.mobile.ui.components.ZrpEmptyState
+import com.duskvorn.social.mobile.ui.components.DuskVornEmptyState
 
 /**
  * Resolves a conversation partner's real userId from just their
@@ -69,7 +69,7 @@ fun MessageDeepLinkScreen(
             callViewModel = callViewModel,
         )
         loadError != null -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            ZrpEmptyState(
+            DuskVornEmptyState(
                 icon = Icons.Filled.CloudOff,
                 title = loadError,
                 primaryAction = EmptyStateAction(
