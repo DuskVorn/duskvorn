@@ -46,7 +46,7 @@ class TokenStore(context: Context) {
     }
 
     companion object {
-        private const val PREFS_FILE_NAME = "zrp_secure_session"
+        private const val PREFS_FILE_NAME = "duskvorn_secure_session"
         private const val KEY_SESSION_TOKEN = "session_token"
         private const val KEY_COOKIE_NAME = "cookie_name"
 
