@@ -105,7 +105,7 @@ final class PushCoordinator: NSObject, ObservableObject {
                 UIApplication.shared.registerForRemoteNotifications()
             }
         } catch {
-            ZrpLog.error("Notification authorization request failed: \(error)")
+            DuskVornLog.error("Notification authorization request failed: \(error)")
             await refreshPermissionState()
         }
     }
@@ -136,7 +136,7 @@ final class PushCoordinator: NSObject, ObservableObject {
     /// future diagnostics/settings screen can show it.
     func didFailToRegister(_ error: Error) {
         lastRegistrationError = error.localizedDescription
-        ZrpLog.error("APNs registration failed: \(error)")
+        DuskVornLog.error("APNs registration failed: \(error)")
     }
 
     /// Called here on attach/sign-in, and by `SessionController` on
@@ -148,7 +148,7 @@ final class PushCoordinator: NSObject, ObservableObject {
         do {
             try await repository.registerAlertToken(hex)
         } catch {
-            ZrpLog.error("Failed to register push token with backend: \(error)")
+            DuskVornLog.error("Failed to register push token with backend: \(error)")
         }
     }
 
@@ -161,7 +161,7 @@ final class PushCoordinator: NSObject, ObservableObject {
         do {
             try await repository.unregisterAlertToken(hex)
         } catch {
-            ZrpLog.error("Failed to unregister push token with backend: \(error)")
+            DuskVornLog.error("Failed to unregister push token with backend: \(error)")
         }
     }
 
@@ -200,9 +200,9 @@ final class PushCoordinator: NSObject, ObservableObject {
         guard
             let path = userInfo["url"] as? String,
             path.hasPrefix("/"),
-            let url = URL(string: "https://zrp.one" + path)
+            let url = URL(string: "https://www.duskvorn.com" + path)
         else {
-            ZrpLog.debug("Push notification tapped with no usable url in payload")
+            DuskVornLog.debug("Push notification tapped with no usable url in payload")
             return
         }
         deepLinks.receive(url)
