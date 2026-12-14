@@ -48,16 +48,16 @@ struct ChatContactSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: ZrpSpacing.lg) {
+                VStack(spacing: DuskVornSpacing.lg) {
                     identity
                     actions
                     sharedMedia
                 }
-                .padding(ZrpSpacing.lg)
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .padding(DuskVornSpacing.lg)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -79,27 +79,27 @@ struct ChatContactSheet: View {
     }
 
     private var identity: some View {
-        VStack(spacing: ZrpSpacing.sm) {
+        VStack(spacing: DuskVornSpacing.sm) {
             AvatarView(
                 url: partner.avatarUrl,
                 displayName: partner.displayName,
-                size: ZrpMetrics.avatarLarge
+                size: DuskVornMetrics.avatarLarge
             )
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(verbatim: partner.displayName)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 VerifiedBadge(badgeType: partner.badgeType)
             }
             Text(verbatim: partner.handle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .accessibilityElement(children: .combine)
     }
 
     private var actions: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button {
                 dismiss()
                 navigator.push(.profile(username: partner.username))
@@ -137,31 +137,31 @@ struct ChatContactSheet: View {
     }
 
     private func tile(_ systemImage: String, _ label: L10nKey) -> some View {
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             Image(systemName: systemImage)
                 .font(.title3)
             Text(label)
                 .font(.caption)
         }
-        .foregroundStyle(ZrpColor.onSurface)
+        .foregroundStyle(DuskVornColor.onSurface)
         .frame(maxWidth: .infinity)
-        .frame(minHeight: ZrpMetrics.minTouchTarget + 16)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .frame(minHeight: DuskVornMetrics.minTouchTarget + 16)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .contentShape(Rectangle())
     }
 
     @ViewBuilder
     private var sharedMedia: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.chatSharedMedia)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if sharedImages.isEmpty {
                 Text(.chatNoSharedMedia)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 LazyVGrid(
                     columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 3),
@@ -170,13 +170,13 @@ struct ChatContactSheet: View {
                     ForEach(sharedImages) { message in
                         if let url = message.imageUrl {
                             RemoteImage(url: url, targetSize: 160) {
-                                Rectangle().fill(ZrpColor.surfaceElevated)
+                                Rectangle().fill(DuskVornColor.surfaceElevated)
                             }
                             .scaledToFill()
                             .frame(minWidth: 0, maxWidth: .infinity)
                             .aspectRatio(1, contentMode: .fill)
                             .clipped()
-                            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
                         }
                     }
                 }

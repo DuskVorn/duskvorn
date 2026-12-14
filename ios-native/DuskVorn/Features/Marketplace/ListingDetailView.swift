@@ -50,7 +50,7 @@ struct ListingDetailView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.marketplaceHeroTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -93,28 +93,28 @@ struct ListingDetailView: View {
     @ViewBuilder
     private func detail(_ listing: Listing) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 gallery(listing)
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                     Text(verbatim: listing.priceLabel)
                         .font(.title2.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
 
                     Text(verbatim: listing.title)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
 
                     metadata(listing)
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
+                .padding(.horizontal, DuskVornSpacing.lg)
 
                 if let description = listing.description, !description.isEmpty {
                     Text(verbatim: description)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .padding(.horizontal, DuskVornSpacing.lg)
                 }
 
                 if let seller = listing.seller {
@@ -124,8 +124,8 @@ struct ListingDetailView: View {
                 if let actionError {
                     Text(verbatim: actionError)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .foregroundStyle(DuskVornColor.red)
+                        .padding(.horizontal, DuskVornSpacing.lg)
                 }
 
                 // Shown on every listing, not just suspicious ones: it is
@@ -133,23 +133,23 @@ struct ListingDetailView: View {
                 // buyer is most likely to act on it.
                 Text(.marketplaceSafetyTip)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, ZrpSpacing.lg)
+                    .padding(.horizontal, DuskVornSpacing.lg)
 
                 if isOwner {
                     ownerActions(listing)
                 }
             }
-            .padding(.bottom, ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.bottom, DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
     }
 
     private func gallery(_ listing: Listing) -> some View {
-        VStack(spacing: ZrpSpacing.sm) {
+        VStack(spacing: DuskVornSpacing.sm) {
             if listing.imageUrls.isEmpty {
                 ListingImageView(url: nil, height: 280)
             } else {
@@ -181,12 +181,12 @@ struct ListingDetailView: View {
                     }
                     .font(.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
+                .padding(.horizontal, DuskVornSpacing.lg)
             }
         }
         .fullScreenCover(item: $playingVideo) { item in
@@ -199,7 +199,7 @@ struct ListingDetailView: View {
     }
 
     private func metadata(_ listing: Listing) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             if let category = listing.category {
                 Label { Text(category.titleKey) } icon: { Image(systemName: category.systemImage) }
             }
@@ -213,28 +213,28 @@ struct ListingDetailView: View {
             }
         }
         .font(.caption)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
     }
 
     private func sellerRow(_ seller: ListingSeller, listing: Listing) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Button {
                 navigator.push(.profile(username: seller.username))
             } label: {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     AvatarView(
                         url: seller.avatarUrl,
                         displayName: seller.displayName,
-                        size: ZrpMetrics.avatarMedium
+                        size: DuskVornMetrics.avatarMedium
                     )
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: seller.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         if seller.isVerified {
                             Text(.marketplaceVerifiedSeller)
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.blue)
+                                .foregroundStyle(DuskVornColor.blue)
                         }
                     }
                     Spacer(minLength: 0)
@@ -244,15 +244,15 @@ struct ListingDetailView: View {
             .buttonStyle(.plain)
 
             if !isOwner {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Button { contactSeller(seller, listing: listing) } label: {
                         Label { Text(.marketplaceContactSeller) } icon: { Image(systemName: "bubble.left") }
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(ZrpColor.red)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(DuskVornColor.red)
                             .foregroundStyle(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                     }
                     .buttonStyle(.plain)
 
@@ -264,20 +264,20 @@ struct ListingDetailView: View {
                         }
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.surfaceHighest)
-                        .foregroundStyle(isFavorited ? ZrpColor.red : ZrpColor.onSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.surfaceHighest)
+                        .foregroundStyle(isFavorited ? DuskVornColor.red : DuskVornColor.onSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                     }
                     .buttonStyle(.plain)
                 }
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 
     private func ownerActions(_ listing: Listing) -> some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             // The route refuses to edit a SOLD or REMOVED listing, so the
             // control is not offered for one rather than failing on tap.
             if listing.status != .sold && listing.status != .removed {
@@ -287,10 +287,10 @@ struct ListingDetailView: View {
                     Text(.marketplaceEdit)
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.surfaceHighest)
-                        .foregroundStyle(ZrpColor.onSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.surfaceHighest)
+                        .foregroundStyle(DuskVornColor.onSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
             }
@@ -299,20 +299,20 @@ struct ListingDetailView: View {
                 Text(.marketplaceDelete)
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceHighest)
-                    .foregroundStyle(ZrpColor.red)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceHighest)
+                    .foregroundStyle(DuskVornColor.red)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(isDeleting)
         }
-        .padding(.horizontal, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 
     // MARK: - Actions
 
-    /// Opens the existing ZRP conversation with the seller, pre-filled
+    /// Opens the existing DuskVorn conversation with the seller, pre-filled
     /// with the same opening line and listing link the website composes.
     /// Nothing is sent automatically - the person edits and sends it.
     private func contactSeller(_ seller: ListingSeller, listing: Listing) {
@@ -325,7 +325,7 @@ struct ListingDetailView: View {
             plan: nil
         )
         let draft = L10n.string(.marketplaceContactSellerPrefill)
-            + " https://zrp.one/marketplace/listing/\(listing.id)"
+            + " https://www.duskvorn.com/marketplace/listing/\(listing.id)"
         navigator.push(.listingConversation(partner: partner, draft: draft))
     }
 

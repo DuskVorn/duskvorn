@@ -4,7 +4,7 @@ import LiveKit
 /// LISTENER < SPEAKER < MODERATOR ~= HOST - matches
 /// `src/lib/live-audio/room-service.ts`'s own role checks
 /// (`canPromoteSpeaker`/`isRoomAuthority`). `internal` (module-default)
-/// visibility so `ZRPSocialTests` can exercise these directly.
+/// visibility so `DuskVornTests` can exercise these directly.
 func canPublishLiveAudio(_ role: String?) -> Bool {
     role == "HOST" || role == "MODERATOR" || role == "SPEAKER"
 }
@@ -37,9 +37,9 @@ enum LiveAudioPhase: Equatable {
     case error
 }
 
-/// ZRP Live Audio's room screen - ported from `src/app/live-audio/[id]/
+/// DuskVorn Live Audio's room screen - ported from `src/app/live-audio/[id]/
 /// page.tsx`. Room/participant state (who's in the room, roles, mutes)
-/// is carried entirely by the app's existing `ZrpSocket` `live-audio:*`
+/// is carried entirely by the app's existing `DuskVornSocket` `live-audio:*`
 /// events layered on top of a plain REST detail re-fetch on every
 /// event; the LiveKit `Room` connection underneath is purely the audio
 /// transport (publishing/hearing tracks) and is never consulted for
@@ -104,7 +104,7 @@ final class LiveAudioRoomViewModel: NSObject, ObservableObject {
 
     private let roomId: String
     private let repository: LiveAudioRepositoryProtocol
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
     private var connectToken: UUID?
     private var liveKitRoom: LiveKit.Room?
@@ -119,12 +119,12 @@ final class LiveAudioRoomViewModel: NSObject, ObservableObject {
         roomId: String,
         repository: LiveAudioRepositoryProtocol = LiveAudioRepository(),
         engagementRepository: LiveEngagementRepositoryProtocol = LiveEngagementRepository(),
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.roomId = roomId
         self.repository = repository
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated (see
+        // actor, and `DuskVornSocket.shared` is main-actor isolated (see
         // `PresenceStore`'s own identical reasoning).
         let resolvedSocket = socket ?? .shared
         self.socket = resolvedSocket
@@ -299,7 +299,7 @@ final class LiveAudioRoomViewModel: NSObject, ObservableObject {
         socketToken = socket.subscribe { [weak self] event in
             self?.handle(event)
         }
-        // `ZrpSocket.emit` silently does nothing until the socket is
+        // `DuskVornSocket.emit` silently does nothing until the socket is
         // connected, and a reconnect starts a fresh server-side socket
         // that is in no room at all. Emitting the join only once, right
         // after `connect()`, meant a socket that was still handshaking
@@ -503,7 +503,7 @@ final class LiveAudioRoomViewModel: NSObject, ObservableObject {
         // a synchronous `deinit`. Capture the room itself (not `self`,
         // which must never be referenced from inside `deinit`) into the
         // spawned `Task` so teardown runs to completion independently of
-        // this view model's own lifetime - matching `ZrpSocket.disconnect()`'s
+        // this view model's own lifetime - matching `DuskVornSocket.disconnect()`'s
         // own fire-and-forget teardown shape.
         let room = liveKitRoom
         Task { await room?.disconnect() }

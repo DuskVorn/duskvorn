@@ -58,7 +58,7 @@ struct LiveGiftsReceivedView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.iosLiveGiftReceivedTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -66,44 +66,44 @@ struct LiveGiftsReceivedView: View {
 
     private func list(_ gifts: [LiveReceivedGift]) -> some View {
         List(gifts) { gift in
-            HStack(spacing: ZrpSpacing.md) {
-                AvatarView(url: gift.sender.avatarUrl, displayName: gift.sender.displayName, size: ZrpMetrics.avatarMedium)
+            HStack(spacing: DuskVornSpacing.md) {
+                AvatarView(url: gift.sender.avatarUrl, displayName: gift.sender.displayName, size: DuskVornMetrics.avatarMedium)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: gift.sender.displayName)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Text(.iosLiveGiftQuantityLabel, [
                         "gift": liveGiftDisplayName(gift.giftDefinition.key),
                         "n": "\(gift.quantity)",
                     ])
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
                     Text(verbatim: RelativeTime.compact(from: gift.createdAt))
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .accessibilityLabel(Text(verbatim: RelativeTime.accessible(from: gift.createdAt)))
                 }
-                Spacer(minLength: ZrpSpacing.sm)
+                Spacer(minLength: DuskVornSpacing.sm)
                 VStack(alignment: .trailing, spacing: 2) {
                     RemoteImage(url: gift.giftDefinition.iconUrl, targetSize: 32) {
                         Image(systemName: "gift.fill")
                             .resizable()
                             .scaledToFit()
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                     .scaledToFit()
                     .frame(width: 32, height: 32)
                     .accessibilityHidden(true)
                     Text(.iosLiveGiftCoins, ["n": CountFormatting.exact(gift.totalCoins)])
                         .font(.caption.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
             }
-            .padding(.vertical, ZrpSpacing.xs)
+            .padding(.vertical, DuskVornSpacing.xs)
             .accessibilityElement(children: .combine)
-            .listRowBackground(ZrpColor.surface)
+            .listRowBackground(DuskVornColor.surface)
         }
         .listStyle(.plain)
         .refreshable { await viewModel.load() }

@@ -34,7 +34,7 @@ struct ChatAttachmentView: View {
         // reason to build a second player.
         VideoPlayer(player: AVPlayer(url: URL(string: url) ?? URL(fileURLWithPath: "/")))
             .frame(width: 240, height: 180)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             .accessibilityLabel(Text(.iosA11yPlayVideo))
     }
 
@@ -42,11 +42,11 @@ struct ChatAttachmentView: View {
 
     private var image: some View {
         RemoteImage(url: url, targetSize: 320) {
-            Rectangle().fill(ZrpColor.surfaceHighest)
+            Rectangle().fill(DuskVornColor.surfaceHighest)
         }
         .aspectRatio(contentMode: .fit)
         .frame(maxWidth: 240, maxHeight: 320)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .accessibilityLabel(Text(.iosA11yMessagePhoto))
     }
 
@@ -63,7 +63,7 @@ struct ChatAttachmentView: View {
         let name = ChatAttachmentMarker.documentName(from: content)
 
         Link(destination: URL(string: url) ?? URL(fileURLWithPath: "/")) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Image(systemName: "doc.fill")
                     .font(.title3)
                 if let name {
@@ -81,12 +81,12 @@ struct ChatAttachmentView: View {
                 Image(systemName: "arrow.down.circle")
                     .font(.footnote)
             }
-            .foregroundStyle(isOwn ? .white : ZrpColor.onSurface)
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.sm)
+            .foregroundStyle(isOwn ? .white : DuskVornColor.onSurface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.sm)
             .background(
-                (isOwn ? Color.white.opacity(0.15) : ZrpColor.surfaceHighest),
-                in: RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
+                (isOwn ? Color.white.opacity(0.15) : DuskVornColor.surfaceHighest),
+                in: RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
             )
         }
         .accessibilityLabel(Text(.chatAttachment))
@@ -109,11 +109,11 @@ struct VoiceNoteBubble: View {
     private var isCurrent: Bool { player.isCurrent(url) }
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             Button { player.toggle(url) } label: {
                 if isCurrent && player.isLoading {
                     ProgressView()
-                        .tint(isOwn ? .white : ZrpColor.onSurface)
+                        .tint(isOwn ? .white : DuskVornColor.onSurface)
                         .frame(width: 28, height: 28)
                 } else {
                     Image(systemName: isCurrent && player.isPlaying ? "pause.fill" : "play.fill")
@@ -122,7 +122,7 @@ struct VoiceNoteBubble: View {
                 }
             }
             .buttonStyle(.plain)
-            .foregroundStyle(isOwn ? .white : ZrpColor.onSurface)
+            .foregroundStyle(isOwn ? .white : DuskVornColor.onSurface)
             .accessibilityLabel(
                 Text(isCurrent && player.isPlaying ? L10nKey.musicCommonPause : .musicCommonPlay)
             )
@@ -133,9 +133,9 @@ struct VoiceNoteBubble: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(isOwn ? Color.white.opacity(0.3) : ZrpColor.surfaceHighest)
+                        .fill(isOwn ? Color.white.opacity(0.3) : DuskVornColor.surfaceHighest)
                     Capsule()
-                        .fill(isOwn ? Color.white : ZrpColor.red)
+                        .fill(isOwn ? Color.white : DuskVornColor.red)
                         .frame(width: geometry.size.width * (isCurrent ? player.progress : 0))
                 }
             }
@@ -144,11 +144,11 @@ struct VoiceNoteBubble: View {
             if let duration = ChatAttachmentMarker.voiceDuration(from: content) {
                 Text(verbatim: duration)
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(isOwn ? .white.opacity(0.85) : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(isOwn ? .white.opacity(0.85) : DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(.horizontal, ZrpSpacing.sm)
-        .padding(.vertical, ZrpSpacing.xs)
+        .padding(.horizontal, DuskVornSpacing.sm)
+        .padding(.vertical, DuskVornSpacing.xs)
         .accessibilityElement(children: .combine)
     }
 }

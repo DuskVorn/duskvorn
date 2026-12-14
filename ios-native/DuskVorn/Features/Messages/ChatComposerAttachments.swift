@@ -84,8 +84,8 @@ struct ChatAttachmentMenu: View {
         } label: {
             Image(systemName: "plus.circle.fill")
                 .font(.title2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
         }
         .disabled(isBusy)
@@ -165,8 +165,8 @@ struct VoiceNoteComposer: View {
         } label: {
             Image(systemName: "mic")
                 .font(.title3)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
         }
         .disabled(isBusy)
@@ -180,18 +180,18 @@ struct VoiceNoteComposer: View {
     /// impairment, and a voice note that can only be sent by holding
     /// still for a minute is not a feature everybody has.
     private var recordingStrip: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button { recorder.cancel() } label: {
                 Image(systemName: "trash")
                     .font(.title3)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Text(.actionCancel))
 
             Circle()
-                .fill(ZrpColor.red)
+                .fill(DuskVornColor.red)
                 .frame(width: 8, height: 8)
                 // The dot pulses with the input level, so someone can
                 // see the microphone is actually hearing them rather
@@ -201,7 +201,7 @@ struct VoiceNoteComposer: View {
 
             Text(verbatim: Self.elapsed(recorder.elapsedSeconds))
                 .font(.subheadline.monospacedDigit())
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             Spacer(minLength: 0)
 
@@ -217,15 +217,15 @@ struct VoiceNoteComposer: View {
             } label: {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.title2)
-                    .foregroundStyle(ZrpColor.red)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.red)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Text(.iosA11ySendMessage))
         }
-        .padding(.horizontal, ZrpSpacing.md)
-        .padding(.vertical, ZrpSpacing.sm)
-        .background(ZrpColor.surfaceElevated)
+        .padding(.horizontal, DuskVornSpacing.md)
+        .padding(.vertical, DuskVornSpacing.sm)
+        .background(DuskVornColor.surfaceElevated)
         .clipShape(Capsule())
     }
 

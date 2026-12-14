@@ -36,10 +36,10 @@ struct LiveVideoRoomView: View {
 
     var body: some View {
         content
-            .background((isStage ? Color.black : ZrpColor.background).ignoresSafeArea())
+            .background((isStage ? Color.black : DuskVornColor.background).ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(viewModel.phase == .connected)
-            .toolbarBackground(isStage ? Color.black : ZrpColor.background, for: .navigationBar)
+            .toolbarBackground(isStage ? Color.black : DuskVornColor.background, for: .navigationBar)
             .toolbarColorScheme(isStage ? .dark : nil, for: .navigationBar)
             .toolbar(.hidden, for: .tabBar)
             .toolbar { toolbarContent }
@@ -77,11 +77,11 @@ struct LiveVideoRoomView: View {
     private var content: some View {
         switch viewModel.phase {
         case .loading, .connecting:
-            VStack(spacing: ZrpSpacing.md) {
-                ProgressView().tint(isStage ? .white : ZrpColor.red)
+            VStack(spacing: DuskVornSpacing.md) {
+                ProgressView().tint(isStage ? .white : DuskVornColor.red)
                 Text(.liveAudioConnecting)
                     .font(.footnote)
-                    .foregroundStyle(isStage ? Color.white.opacity(0.8) : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(isStage ? Color.white.opacity(0.8) : DuskVornColor.onSurfaceMuted)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .error:
@@ -113,22 +113,22 @@ struct LiveVideoRoomView: View {
     }
 
     private var errorState: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(verbatim: viewModel.error ?? L10n.string(.liveAudioJoinError))
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
             Button {
                 Task { await viewModel.start(currentUserId: session.currentUser?.id) }
             } label: {
                 Text(.feedTryAgain)
                     .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.xl)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red, in: Capsule())
+                    .padding(.horizontal, DuskVornSpacing.xl)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red, in: Capsule())
                     .foregroundStyle(.white)
             }
             Button {
@@ -136,11 +136,11 @@ struct LiveVideoRoomView: View {
             } label: {
                 Text(.liveVideoBackToLiveVideo)
                     .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
             }
-            .tint(ZrpColor.onSurface)
+            .tint(DuskVornColor.onSurface)
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -189,7 +189,7 @@ struct LiveVideoRoomView: View {
                     } label: {
                         Text(.liveAudioEndRoom)
                     }
-                    .tint(ZrpColor.red)
+                    .tint(DuskVornColor.red)
                 } else {
                     Button {
                         navigator.pop()
@@ -220,12 +220,12 @@ struct LiveVideoRoomView: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 statusRow
                 notices
                 Spacer(minLength: 0)
                 LiveGiftBannerLayer(engagement: viewModel.engagement)
-                HStack(alignment: .bottom, spacing: ZrpSpacing.md) {
+                HStack(alignment: .bottom, spacing: DuskVornSpacing.md) {
                     if showChat {
                         LiveChatOverlay(engagement: viewModel.engagement, style: .overVideo)
                             .frame(maxWidth: .infinity, maxHeight: 300, alignment: .bottom)
@@ -236,8 +236,8 @@ struct LiveVideoRoomView: View {
                 }
                 controlBar
             }
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.bottom, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.bottom, DuskVornSpacing.sm)
 
             LiveReactionLayerHost(engagement: viewModel.engagement)
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -246,16 +246,16 @@ struct LiveVideoRoomView: View {
     }
 
     private var statusRow: some View {
-        HStack(spacing: ZrpSpacing.sm) {
-            HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Circle().fill(Color.white).frame(width: 6, height: 6)
                 Text(.liveAudioLiveNow)
                     .font(.caption2.weight(.bold))
             }
             .foregroundStyle(.white)
-            .padding(.horizontal, ZrpSpacing.sm)
-            .padding(.vertical, ZrpSpacing.xs)
-            .background(ZrpColor.red, in: Capsule())
+            .padding(.horizontal, DuskVornSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.xs)
+            .background(DuskVornColor.red, in: Capsule())
 
             Label {
                 Text(.liveVideoViewerCount, ["n": "\(viewModel.participants.count)"])
@@ -264,14 +264,14 @@ struct LiveVideoRoomView: View {
             }
             .font(.caption2.weight(.semibold))
             .foregroundStyle(.white)
-            .padding(.horizontal, ZrpSpacing.sm)
-            .padding(.vertical, ZrpSpacing.xs)
+            .padding(.horizontal, DuskVornSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.xs)
             .background(Color.black.opacity(0.45), in: Capsule())
 
             LiveRecordingIndicator(engagement: viewModel.engagement)
             Spacer(minLength: 0)
         }
-        .padding(.top, ZrpSpacing.sm)
+        .padding(.top, DuskVornSpacing.sm)
     }
 
     @ViewBuilder
@@ -291,15 +291,15 @@ struct LiveVideoRoomView: View {
                 }
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.white)
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.red, in: Capsule())
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.red, in: Capsule())
             }
         }
     }
 
     private var actionRail: some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             LiveReactionButton(engagement: viewModel.engagement, onVideo: true)
 
             if !viewModel.amHost {
@@ -319,7 +319,7 @@ struct LiveVideoRoomView: View {
                 }
                 if viewModel.amAuthority, viewModel.pendingRequestCount > 0 || !viewModel.pendingJoinRequestUserIds.isEmpty {
                     Circle()
-                        .fill(ZrpColor.red)
+                        .fill(DuskVornColor.red)
                         .frame(width: 10, height: 10)
                         .accessibilityHidden(true)
                 }
@@ -332,14 +332,14 @@ struct LiveVideoRoomView: View {
             Image(systemName: systemImage)
                 .font(.title3)
                 .foregroundStyle(.white)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .background(Color.black.opacity(0.45), in: Circle())
         }
         .accessibilityLabel(Text(label))
     }
 
     private var controlBar: some View {
-        HStack(spacing: ZrpSpacing.lg) {
+        HStack(spacing: DuskVornSpacing.lg) {
             Spacer(minLength: 0)
             if viewModel.canPublish {
                 mediaButton(
@@ -384,15 +384,15 @@ struct LiveVideoRoomView: View {
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     .background(Color.white.opacity(viewModel.joinRequestSent ? 0.12 : 0.22), in: Capsule())
                 }
                 .disabled(viewModel.joinRequestSent)
             }
             Spacer(minLength: 0)
         }
-        .padding(.top, ZrpSpacing.xs)
+        .padding(.top, DuskVornSpacing.xs)
     }
 
     private var cameraButtonLabel: L10nKey {
@@ -418,7 +418,7 @@ struct LiveVideoRoomView: View {
                 }
             }
             .frame(width: 52, height: 52)
-            .background(isOn ? Color.white.opacity(0.22) : ZrpColor.red, in: Circle())
+            .background(isOn ? Color.white.opacity(0.22) : DuskVornColor.red, in: Circle())
         }
         .disabled(isBusy)
         .accessibilityLabel(Text(label))
@@ -508,7 +508,7 @@ private struct LiveVideoTile: View {
             if let track, !participant.isCameraOff {
                 SwiftUIVideoView(track, layoutMode: .fill, mirrorMode: .auto)
             } else {
-                VStack(spacing: ZrpSpacing.sm) {
+                VStack(spacing: DuskVornSpacing.sm) {
                     AvatarView(
                         url: participant.user.avatarUrl,
                         displayName: participant.user.displayName,
@@ -524,20 +524,20 @@ private struct LiveVideoTile: View {
             }
 
             nameChip
-                .padding(prominent ? ZrpSpacing.md : ZrpSpacing.xs)
+                .padding(prominent ? DuskVornSpacing.md : DuskVornSpacing.xs)
                 .padding(.bottom, prominent ? 160 : 0)
         }
         .clipped()
         .overlay(
             Rectangle()
-                .strokeBorder(isSpeaking ? ZrpColor.red : Color.clear, lineWidth: 3)
+                .strokeBorder(isSpeaking ? DuskVornColor.red : Color.clear, lineWidth: 3)
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: accessibilityText))
     }
 
     private var nameChip: some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             if participant.isMuted {
                 Image(systemName: "mic.slash.fill")
                     .font(.caption2)
@@ -548,16 +548,16 @@ private struct LiveVideoTile: View {
             if participant.role == "HOST" {
                 Text(.liveAudioHostBadge)
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             } else if participant.role == "MODERATOR" {
                 Text(.liveAudioModeratorBadge)
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             }
         }
         .foregroundStyle(.white)
-        .padding(.horizontal, ZrpSpacing.sm)
-        .padding(.vertical, ZrpSpacing.xs)
+        .padding(.horizontal, DuskVornSpacing.sm)
+        .padding(.vertical, DuskVornSpacing.xs)
         .background(Color.black.opacity(0.5), in: Capsule())
     }
 
@@ -643,8 +643,8 @@ private struct LiveVideoPeopleSheet: View {
 
     private func requestRow(_ userId: String) -> some View {
         let user = viewModel.participants.first { $0.user.id == userId }?.user
-        return HStack(spacing: ZrpSpacing.sm) {
-            AvatarView(url: user?.avatarUrl, displayName: user?.displayName ?? userId, size: ZrpMetrics.avatarSmall)
+        return HStack(spacing: DuskVornSpacing.sm) {
+            AvatarView(url: user?.avatarUrl, displayName: user?.displayName ?? userId, size: DuskVornMetrics.avatarSmall)
             Text(verbatim: user?.displayName ?? userId)
                 .font(.subheadline)
                 .lineLimit(1)
@@ -656,19 +656,19 @@ private struct LiveVideoPeopleSheet: View {
                     viewModel.resolveJoinRequest(userId: userId, approve: true)
                 } label: {
                     Image(systemName: "checkmark")
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 }
                 .buttonStyle(.borderless)
-                .tint(ZrpColor.green)
+                .tint(DuskVornColor.green)
                 .accessibilityLabel(Text(.liveAudioApprove))
                 Button {
                     viewModel.resolveJoinRequest(userId: userId, approve: false)
                 } label: {
                     Image(systemName: "xmark")
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 }
                 .buttonStyle(.borderless)
-                .tint(ZrpColor.onSurfaceMuted)
+                .tint(DuskVornColor.onSurfaceMuted)
                 .accessibilityLabel(Text(.liveAudioDecline))
             }
         }
@@ -677,28 +677,28 @@ private struct LiveVideoPeopleSheet: View {
     private func personRow(_ participant: LiveVideoParticipant) -> some View {
         let userId = participant.user.id
         let canModerate = viewModel.amAuthority && userId != viewModel.myUserId
-        return HStack(spacing: ZrpSpacing.sm) {
-            AvatarView(url: participant.user.avatarUrl, displayName: participant.user.displayName, size: ZrpMetrics.avatarSmall)
+        return HStack(spacing: DuskVornSpacing.sm) {
+            AvatarView(url: participant.user.avatarUrl, displayName: participant.user.displayName, size: DuskVornMetrics.avatarSmall)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: participant.user.displayName)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
                 if participant.role == "HOST" {
-                    Text(.liveAudioHostBadge).font(.caption2.weight(.semibold)).foregroundStyle(ZrpColor.red)
+                    Text(.liveAudioHostBadge).font(.caption2.weight(.semibold)).foregroundStyle(DuskVornColor.red)
                 } else if participant.role == "MODERATOR" {
-                    Text(.liveAudioModeratorBadge).font(.caption2.weight(.semibold)).foregroundStyle(ZrpColor.red)
+                    Text(.liveAudioModeratorBadge).font(.caption2.weight(.semibold)).foregroundStyle(DuskVornColor.red)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
             if participant.isMuted {
                 Image(systemName: "mic.slash.fill")
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .accessibilityLabel(Text(.liveAudioMutedLabel))
             }
             if participant.isCameraOff {
                 Image(systemName: "video.slash.fill")
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .accessibilityLabel(Text(.liveVideoCameraOffLabel))
             }
 
@@ -709,7 +709,7 @@ private struct LiveVideoPeopleSheet: View {
                     moderationActions(participant)
                 } label: {
                     Image(systemName: "ellipsis")
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 }
                 .accessibilityLabel(Text(.chatContactMore))
             }

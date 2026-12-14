@@ -33,7 +33,7 @@ struct MyListingsView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.marketplaceMyListings))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -58,9 +58,9 @@ struct MyListingsView: View {
 
     private func list(_ listings: [Listing]) -> some View {
         ScrollView {
-            LazyVStack(spacing: ZrpSpacing.lg) {
+            LazyVStack(spacing: DuskVornSpacing.lg) {
                 ForEach(listings) { listing in
-                    VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                         Button {
                             navigator.push(.listingDetail(id: listing.id))
                         } label: {
@@ -72,19 +72,19 @@ struct MyListingsView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(.marketplaceRejectionReasonLabel)
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(ZrpColor.red)
+                                    .foregroundStyle(DuskVornColor.red)
                                 Text(verbatim: reason)
                                     .font(.caption)
-                                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
-                            .padding(.horizontal, ZrpSpacing.lg)
+                            .padding(.horizontal, DuskVornSpacing.lg)
                         }
                     }
                 }
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
@@ -117,7 +117,7 @@ struct ListingFavoritesView: View {
                     )
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: ZrpSpacing.lg) {
+                        LazyVStack(spacing: DuskVornSpacing.lg) {
                             ForEach(listings) { listing in
                                 Button {
                                     navigator.push(.listingDetail(id: listing.id))
@@ -127,8 +127,8 @@ struct ListingFavoritesView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        .padding(.vertical, ZrpSpacing.lg)
-                        .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                        .padding(.vertical, DuskVornSpacing.lg)
+                        .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                         .frame(maxWidth: .infinity)
                     }
                     .refreshable { await load() }
@@ -137,7 +137,7 @@ struct ListingFavoritesView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.marketplaceFavorites))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
