@@ -19,7 +19,7 @@ struct TrustPassportView: View {
     /// The five groups the website uses, in its order. A category the
     /// backend adds later is not silently dropped - it falls into the
     /// ungrouped section below.
-    private static let categories = ["SECURITY", "PROFILE", "HISTORY", "COMMUNITY", "DuskVorn"]
+    private static let categories = ["SECURITY", "PROFILE", "HISTORY", "COMMUNITY", "ZRP"]
 
     var body: some View {
         Group {
@@ -192,7 +192,7 @@ struct TrustPassportView: View {
                         // The category name is the backend's constant,
                         // not a label - shown as it comes rather than
                         // invented wording for it.
-                        Text(verbatim: category.capitalized)
+                        Text(verbatim: category == "ZRP" ? "DuskVorn" : category.capitalized)
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         ForEach(matching) { signal in
