@@ -75,7 +75,7 @@ final class SessionStore: @unchecked Sendable {
             // let the next launch fall back to signed-out.
             //
             // Deliberately logs only the failure, never the token.
-            ZrpLog.error("Keychain write failed; session held in memory for this launch only")
+            DuskVornLog.error("Keychain write failed; session held in memory for this launch only")
             cached = Session(token: token, cookieName: cookieName)
             didLoad = true
         }
