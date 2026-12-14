@@ -60,7 +60,7 @@ struct PostCardView: View {
                     content: displayed,
                     onHashtag: { navigator.push(.hashtag(tag: $0)) },
                     onMention: { navigator.push(.profile(username: $0)) },
-                    onZrpLink: { navigator.push($0) }
+                    onDuskVornLink: { navigator.push($0) }
                 )
             }
             recruitmentCard
@@ -456,7 +456,7 @@ struct PostCardView: View {
             if let target {
                 // A www.duskvorn.com link unfurls into the app's own screen for
                 // it, not Safari - the same rule the post text follows.
-                LinkPreviewCard(url: target, onZrpLink: { navigator.push($0) })
+                LinkPreviewCard(url: target, onDuskVornLink: { navigator.push($0) })
             }
         }
     }
