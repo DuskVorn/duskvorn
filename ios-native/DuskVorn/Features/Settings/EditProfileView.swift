@@ -52,7 +52,7 @@ struct EditProfileView: View {
                 form
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.settingsProfile))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -90,7 +90,7 @@ struct EditProfileView: View {
 
     private var form: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 imagePickers
 
                 labelled(.settingsDisplayName) { field(.settingsDisplayName, text: $name) }
@@ -106,27 +106,27 @@ struct EditProfileView: View {
 
                 Text(.settingsProfessionalProfileTitle)
                     .font(.subheadline.weight(.semibold))
-                    .padding(.top, ZrpSpacing.sm)
+                    .padding(.top, DuskVornSpacing.sm)
                 Text(.settingsProfessionalProfileHint)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 labelled(.settingsHeadline) { field(.settingsHeadlinePlaceholder, text: $headline) }
                 labelled(.settingsCompany) { field(.settingsCompanyPlaceholder, text: $company) }
                 labelled(.settingsPosition) { field(.settingsPositionPlaceholder, text: $position) }
                 labelled(.settingsSkills) {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                         field(.settingsSkillsPlaceholder, text: $skillsInput)
                         Text(.settingsSkillsHint)
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
 
                 if let message {
                     Text(verbatim: message.text)
                         .font(.footnote)
-                        .foregroundStyle(message.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(message.isError ? DuskVornColor.red : DuskVornColor.green)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -134,42 +134,42 @@ struct EditProfileView: View {
                     Text(isSaving ? L10nKey.settingsSaving : L10nKey.settingsUpdateProfile)
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.red)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.red)
                         .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(isSaving || !uploading.isEmpty)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
 
     private var imagePickers: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             ZStack(alignment: .bottomLeading) {
-                RemoteImage(url: coverUrl, targetSize: 160) { ZrpColor.surfaceHighest }
+                RemoteImage(url: coverUrl, targetSize: 160) { DuskVornColor.surfaceHighest }
                     .scaledToFill()
                     .frame(height: 120)
                     .frame(maxWidth: .infinity)
                     .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                 AvatarView(
                     url: avatarUrl,
                     displayName: name.isEmpty ? (session.currentUser?.displayName ?? "") : name,
-                    size: ZrpMetrics.avatarLarge
+                    size: DuskVornMetrics.avatarLarge
                 )
-                .overlay(Circle().strokeBorder(ZrpColor.background, lineWidth: 3))
-                .padding(.leading, ZrpSpacing.md)
-                .offset(y: ZrpMetrics.avatarLarge / 2)
+                .overlay(Circle().strokeBorder(DuskVornColor.background, lineWidth: 3))
+                .padding(.leading, DuskVornSpacing.md)
+                .offset(y: DuskVornMetrics.avatarLarge / 2)
             }
-            .padding(.bottom, ZrpMetrics.avatarLarge / 2)
+            .padding(.bottom, DuskVornMetrics.avatarLarge / 2)
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 PhotosPicker(selection: $avatarSelection, matching: .images) {
                     pickerLabel(.settingsProfilePicture, isBusy: uploading.contains("avatar"))
                 }
@@ -183,7 +183,7 @@ struct EditProfileView: View {
 
             Text(.settingsUploadProfilePicNote)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 
@@ -191,10 +191,10 @@ struct EditProfileView: View {
         Text(isBusy ? L10nKey.settingsUploading : key)
             .font(.footnote.weight(.medium))
             .frame(maxWidth: .infinity)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
-            .background(ZrpColor.surfaceElevated)
-            .foregroundStyle(ZrpColor.onSurface)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+            .background(DuskVornColor.surfaceElevated)
+            .foregroundStyle(DuskVornColor.onSurface)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     /// Uploads through UploadThing, then tells the account about the
@@ -268,10 +268,10 @@ struct EditProfileView: View {
         _ key: L10nKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(key)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             content()
         }
     }
@@ -279,17 +279,17 @@ struct EditProfileView: View {
     private func field(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     private func multiline(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), axis: .vertical, label: { Text(key) })
             .labelsHidden()
             .lineLimit(3...8)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 }

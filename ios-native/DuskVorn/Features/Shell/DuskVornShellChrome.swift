@@ -37,7 +37,7 @@ extension View {
     /// so none of them has to know it is currently a tab root - and so
     /// `ProfileView`, which is also pushed for other people, does not
     /// sprout a menu button when it is somebody else's profile.
-    func zrpRootChrome(wordmark: Bool = false, bell: Bool = false) -> some View {
+    func duskvornRootChrome(wordmark: Bool = false, bell: Bool = false) -> some View {
         modifier(DuskVornRootChrome(showsWordmark: wordmark, showsBell: bell))
     }
 }

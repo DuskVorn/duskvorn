@@ -44,7 +44,7 @@ struct LanguagePickerView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navLanguage))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -56,18 +56,18 @@ struct LanguagePickerView: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 Text(verbatim: title)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if let subtitle {
                     Text(verbatim: subtitle)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Spacer(minLength: 0)
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
             }
             .contentShape(Rectangle())
@@ -75,7 +75,7 @@ struct LanguagePickerView: View {
         .buttonStyle(.plain)
         // The DuskVorn surface rather than the system grouped-row grey, so
         // the list matches every other settings screen in dark mode.
-        .listRowBackground(ZrpColor.surface)
+        .listRowBackground(DuskVornColor.surface)
         // Read as one control, and announced as chosen - a checkmark
         // alone tells VoiceOver nothing.
         .accessibilityElement(children: .combine)

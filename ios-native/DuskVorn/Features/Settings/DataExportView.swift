@@ -17,10 +17,10 @@ struct DataExportView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.settingsExportDataDesc)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button { export() } label: {
@@ -31,10 +31,10 @@ struct DataExportView: View {
                     }
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(isWorking)
@@ -46,25 +46,25 @@ struct DataExportView: View {
                         Label { Text(.settingsExportData) } icon: { Image(systemName: "square.and.arrow.up") }
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(ZrpColor.surfaceHighest)
-                            .foregroundStyle(ZrpColor.onSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(DuskVornColor.surfaceHighest)
+                            .foregroundStyle(DuskVornColor.onSurface)
+                            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                     }
                 }
 
                 if let errorText {
                     Text(verbatim: errorText)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.settingsExportDataHeading))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -128,7 +128,7 @@ struct ReportSheet: View {
                     Text(.reportDetailsLabel)
                 } footer: {
                     if let errorText {
-                        Text(verbatim: errorText).foregroundStyle(ZrpColor.red)
+                        Text(verbatim: errorText).foregroundStyle(DuskVornColor.red)
                     }
                 }
 
@@ -141,7 +141,7 @@ struct ReportSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.reportModalTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

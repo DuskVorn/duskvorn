@@ -2,12 +2,12 @@ import SafariServices
 import SwiftUI
 import UIKit
 
-/// A ZRP page that exists only on the web, opened inside the app.
+/// A DuskVorn page that exists only on the web, opened inside the app.
 ///
 /// Terms of Service, the Privacy Policy, the Community Guidelines, About,
 /// the Help Center and the Community & Leadership Code are long-form text
 /// that is already written, already reviewed, and already translated into
-/// all 49 languages on zrp.one. A native reimplementation would be a
+/// all 49 languages on www.duskvorn.com. A native reimplementation would be a
 /// second copy that drifts the next time Legal changes a paragraph -
 /// which is a compliance risk a Terms or Privacy page specifically cannot
 /// carry. Android reached the same conclusion and loads the same live
@@ -75,7 +75,7 @@ enum WebPage: String, Hashable, Identifiable, CaseIterable {
     /// cannot be `nil` in practice; the optional keeps the force-unwrap
     /// out of the app.
     var url: URL? {
-        URL(string: "https://zrp.one/\(rawValue)")
+        URL(string: "https://www.duskvorn.com/\(rawValue)")
     }
 }
 
@@ -96,7 +96,7 @@ struct WebPageView: UIViewControllerRepresentable {
         // Legal text is long; Reader is offered where the page supports it.
         configuration.entersReaderIfAvailable = false
         let controller = SFSafariViewController(url: url, configuration: configuration)
-        controller.preferredControlTintColor = UIColor(ZrpColor.red)
+        controller.preferredControlTintColor = UIColor(DuskVornColor.red)
         return controller
     }
 

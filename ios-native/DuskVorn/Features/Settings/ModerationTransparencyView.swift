@@ -29,7 +29,7 @@ final class ModerationTransparencyViewModel: ObservableObject {
     }
 }
 
-/// ZRP's public moderation record.
+/// DuskVorn's public moderation record.
 ///
 /// The other half of `/transparency`, and the half iOS never had. Like
 /// the charity ledger it works signed out, because a transparency page
@@ -54,7 +54,7 @@ struct ModerationTransparencyView: View {
                 loaded(data)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.transparencyHeroTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -62,10 +62,10 @@ struct ModerationTransparencyView: View {
 
     private func loaded(_ data: ModerationTransparency) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 Text(.transparencyHeroSubtitle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 headline(data)
@@ -99,7 +99,7 @@ struct ModerationTransparencyView: View {
                 // commitment the page exists to make.
                 Text(.transparencyPrivacyNote)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(
@@ -107,10 +107,10 @@ struct ModerationTransparencyView: View {
                     ["date": data.generatedAt.formatted(date: .abbreviated, time: .shortened)]
                 )
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -119,12 +119,12 @@ struct ModerationTransparencyView: View {
     // MARK: - Headline figures
 
     private func headline(_ data: ModerationTransparency) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
-            HStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 stat(.transparencyTotalReportsLabel, CountFormatting.exact(data.totals.allTime))
                 stat(.transparencyLast30DaysLabel, CountFormatting.exact(data.totals.last30Days))
             }
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 stat(.transparencyActionsTakenLabel, CountFormatting.exact(data.actionedCount))
                 stat(.transparencyMedianResolutionLabel, medianText(data.medianResolutionHours))
             }
@@ -150,21 +150,21 @@ struct ModerationTransparencyView: View {
     }
 
     private func stat(_ label: L10nKey, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(verbatim: value)
                 .font(.title2.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .monospacedDigit()
             Text(label)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -181,26 +181,26 @@ struct ModerationTransparencyView: View {
     private func trend(_ series: [ModerationTransparency.MonthPoint]) -> some View {
         let peak = max(1, series.flatMap { [$0.received, $0.actioned] }.max() ?? 1)
 
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.transparencyTrendHeading)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
-            HStack(spacing: ZrpSpacing.md) {
-                legend(.transparencyReportsReceivedLegend, ZrpColor.onSurfaceMuted)
-                legend(.transparencyReportsActionedLegend, ZrpColor.red)
+            HStack(spacing: DuskVornSpacing.md) {
+                legend(.transparencyReportsReceivedLegend, DuskVornColor.onSurfaceMuted)
+                legend(.transparencyReportsActionedLegend, DuskVornColor.red)
             }
 
-            HStack(alignment: .bottom, spacing: ZrpSpacing.xs) {
+            HStack(alignment: .bottom, spacing: DuskVornSpacing.xs) {
                 ForEach(series) { point in
-                    VStack(spacing: ZrpSpacing.xs) {
+                    VStack(spacing: DuskVornSpacing.xs) {
                         HStack(alignment: .bottom, spacing: 1) {
-                            bar(point.received, peak: peak, color: ZrpColor.onSurfaceMuted)
-                            bar(point.actioned, peak: peak, color: ZrpColor.red)
+                            bar(point.received, peak: peak, color: DuskVornColor.onSurfaceMuted)
+                            bar(point.actioned, peak: peak, color: DuskVornColor.red)
                         }
                         Text(verbatim: ModerationLabels.month(point.month))
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                             // Twelve labels across a phone is tight, so
                             // they shrink - but from a Dynamic Type
@@ -224,11 +224,11 @@ struct ModerationTransparencyView: View {
             }
             .frame(height: 96, alignment: .bottom)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -243,11 +243,11 @@ struct ModerationTransparencyView: View {
     }
 
     private func legend(_ label: L10nKey, _ color: Color) -> some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             RoundedRectangle(cornerRadius: 1).fill(color).frame(width: 8, height: 8)
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 
@@ -266,13 +266,13 @@ struct ModerationTransparencyView: View {
     ) -> some View {
         let peak = max(1, rows.map(\.count).max() ?? 1)
 
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(heading)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             ForEach(rows, id: \.id) { row in
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     HStack {
                         // An unrecognised taxonomy value shows its raw
                         // form rather than vanishing: it is still real
@@ -283,18 +283,18 @@ struct ModerationTransparencyView: View {
                         } else {
                             Text(verbatim: row.id)
                         }
-                        Spacer(minLength: ZrpSpacing.md)
+                        Spacer(minLength: DuskVornSpacing.md)
                         Text(verbatim: CountFormatting.exact(row.count))
                             .monospacedDigit()
                     }
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                     GeometryReader { geometry in
                         ZStack(alignment: .leading) {
-                            Capsule().fill(ZrpColor.surfaceHighest)
+                            Capsule().fill(DuskVornColor.surfaceHighest)
                             Capsule()
-                                .fill(ZrpColor.red)
+                                .fill(DuskVornColor.red)
                                 .frame(
                                     width: row.count == 0
                                         ? 0
@@ -307,48 +307,48 @@ struct ModerationTransparencyView: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
     private func appeals(_ appeals: ModerationTransparency.Appeals) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.transparencyAppealsHeading)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             Text(.transparencyAppealsNote)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: ZrpSpacing.md) {
-                appealFigure(.appealsStatusPending, appeals.pending, ZrpColor.onSurfaceMuted)
-                appealFigure(.appealsStatusUpheld, appeals.upheld, ZrpColor.green)
-                appealFigure(.appealsStatusOverturned, appeals.overturned, ZrpColor.amber)
+            HStack(spacing: DuskVornSpacing.md) {
+                appealFigure(.appealsStatusPending, appeals.pending, DuskVornColor.onSurfaceMuted)
+                appealFigure(.appealsStatusUpheld, appeals.upheld, DuskVornColor.green)
+                appealFigure(.appealsStatusOverturned, appeals.overturned, DuskVornColor.amber)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
     private func appealFigure(_ label: L10nKey, _ value: Int, _ tint: Color) -> some View {
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             Text(verbatim: CountFormatting.exact(value))
                 .font(.title3.weight(.bold))
                 .foregroundStyle(tint)
                 .monospacedDigit()
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
