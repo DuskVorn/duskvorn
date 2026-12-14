@@ -41,7 +41,7 @@ on:
       - "package-lock.json"
       - "vitest.config.ts"
       - "tsconfig.json"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
   push:
     branches: [main]
     paths:
@@ -56,7 +56,7 @@ on:
       - "package-lock.json"
       - "vitest.config.ts"
       - "tsconfig.json"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
 
 permissions:
   contents: read
