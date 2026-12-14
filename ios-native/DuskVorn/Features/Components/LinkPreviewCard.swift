@@ -16,7 +16,7 @@ struct LinkPreviewCard: View {
     /// a DuskVorn post in Safari - signed out - is not what anyone tapping a
     /// DuskVorn link inside DuskVorn wants. Hosts without a navigator pass
     /// nothing and every link opens externally.
-    var onZrpLink: ((Route) -> Void)?
+    var onDuskVornLink: ((Route) -> Void)?
 
     @State private var phase: Phase = .loading
     @Environment(\.openURL) private var openURL
@@ -63,8 +63,8 @@ struct LinkPreviewCard: View {
         // other link - including App Store links, which the system
         // hands to the App Store - opens outside, so the address stays
         // visible to the reader.
-        if let onZrpLink, let route = DeepLink.target(for: target)?.route {
-            onZrpLink(route)
+        if let onDuskVornLink, let route = DeepLink.target(for: target)?.route {
+            onDuskVornLink(route)
             return
         }
         openURL(target)
