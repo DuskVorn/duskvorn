@@ -78,7 +78,7 @@ struct PostListView<Header: View>: View {
         }
         // Caps the reading width on iPad and in landscape rather than
         // stretching a post across a 12.9" display.
-        .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+        .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
         .frame(maxWidth: .infinity)
         .postSheets(sheets, onCreated: onCreated)
         // A refused like/repost/bookmark surfaces wherever the post is,
@@ -90,20 +90,20 @@ struct PostListView<Header: View>: View {
     @ViewBuilder
     private var footer: some View {
         if isLoadingMore {
-            HStack(spacing: ZrpSpacing.sm) {
-                ProgressView().tint(ZrpColor.onSurfaceMuted)
+            HStack(spacing: DuskVornSpacing.sm) {
+                ProgressView().tint(DuskVornColor.onSurfaceMuted)
                 Text(.feedLoadingMore)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .frame(maxWidth: .infinity)
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
         } else if !hasMore && !visiblePosts.isEmpty {
             Text(.feedEndOfFeed)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .frame(maxWidth: .infinity)
-                .padding(ZrpSpacing.xl)
+                .padding(DuskVornSpacing.xl)
         }
     }
 }
@@ -142,39 +142,39 @@ private struct PostActionErrorAlert: ViewModifier {
 enum TimelineStateView {
 
     static func loading() -> some View {
-        VStack(spacing: ZrpSpacing.md) {
-            ProgressView().tint(ZrpColor.red)
+        VStack(spacing: DuskVornSpacing.md) {
+            ProgressView().tint(DuskVornColor.red)
             Text(.actionLoading)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     static func error(_ error: ApiError, retry: (() -> Void)?) -> some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             Image(systemName: error == .offline ? "wifi.slash" : "exclamationmark.triangle")
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Text(verbatim: error.userFacingMessage)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
 
             if error.isRetryable, let retry {
                 Button(action: retry) {
                     Text(.feedTryAgain)
                         .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, ZrpSpacing.xl)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.red)
+                        .padding(.horizontal, DuskVornSpacing.xl)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.red)
                         .foregroundStyle(.white)
                         .clipShape(Capsule())
                 }
             }
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -183,23 +183,23 @@ enum TimelineStateView {
         title: L10nKey,
         subtitle: L10nKey?
     ) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: systemImage)
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Text(title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             if let subtitle {
                 Text(subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.center)
             }
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

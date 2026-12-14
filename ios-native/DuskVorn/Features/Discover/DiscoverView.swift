@@ -305,7 +305,7 @@ final class DiscoverViewModel: ObservableObject {
     func dismissToast() { toast = nil }
 }
 
-/// ZRP Discover - the real server-ranked, TikTok-style vertical video
+/// DuskVorn Discover - the real server-ranked, TikTok-style vertical video
 /// feed (`GET /api/discover`), ported from `src/app/discover/page.tsx` +
 /// `DiscoverSlide.tsx`. Distinct from Search's own "Discover" pre-search
 /// state (suggested users/trending hashtags) - a different backend
@@ -348,10 +348,10 @@ struct DiscoverView: View {
                 Text(toast.key)
                     .font(.subheadline)
                     .foregroundStyle(.white)
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.vertical, ZrpSpacing.sm)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.sm)
                     .background(.black.opacity(0.85), in: Capsule())
-                    .padding(.bottom, ZrpSpacing.xxl)
+                    .padding(.bottom, DuskVornSpacing.xxl)
                     .frame(maxHeight: .infinity, alignment: .bottom)
                     .allowsHitTesting(false)
             }
@@ -375,7 +375,7 @@ struct DiscoverView: View {
     }
 
     private var empty: some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: "bolt.fill")
                 .font(.largeTitle)
             Text(.discoverEndOfFeed)
@@ -383,7 +383,7 @@ struct DiscoverView: View {
                 .multilineTextAlignment(.center)
         }
         .foregroundStyle(.white.opacity(0.85))
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
     }
 
     private var pager: some View {

@@ -39,7 +39,7 @@ struct PickedMedia: Transferable, Identifiable, Equatable {
     /// it for a `PhotosPickerItem` - one real init, two real sources.
     init(copying source: URL, isVideo: Bool) throws {
         let destination = FileManager.default.temporaryDirectory
-            .appendingPathComponent("zrp-picked-\(UUID().uuidString)")
+            .appendingPathComponent("duskvorn-picked-\(UUID().uuidString)")
             .appendingPathExtension(source.pathExtension)
 
         try FileManager.default.copyItem(at: source, to: destination)

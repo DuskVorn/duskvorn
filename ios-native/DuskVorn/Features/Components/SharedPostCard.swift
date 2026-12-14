@@ -1,21 +1,21 @@
 import SwiftUI
 
-/// What the first link in a chat message points at on ZRP, if anything.
+/// What the first link in a chat message points at on DuskVorn, if anything.
 ///
 /// Reuses the same extractor a post's own unfurl uses and the same
 /// deep-link parser a tapped link uses, so the three agree on which link
 /// a message carries and where it leads. Mirrors the website's
 /// `classifyInternalLink` (`src/lib/link-preview-internal.ts`): a post
 /// and a profile get a native card built from the live API; any other
-/// zrp.one page gets no unfurl at all, because `/api/link-preview` can
-/// never read ZRP's own pages (its SSRF guard rejects the server's own
+/// www.duskvorn.com page gets no unfurl at all, because `/api/link-preview` can
+/// never read DuskVorn's own pages (its SSRF guard rejects the server's own
 /// origin) and the link text is already tappable and routes in-app.
 enum SharedZrpLink: Equatable {
     case post(id: String)
     case profile(username: String)
     case other
 
-    /// `nil` when the message's first link is not on zrp.one at all.
+    /// `nil` when the message's first link is not on www.duskvorn.com at all.
     static func classify(in content: String) -> SharedZrpLink? {
         guard
             let raw = FirstURL.first(in: content),
@@ -35,10 +35,10 @@ enum SharedZrpLink: Equatable {
     }
 }
 
-/// A ZRP post shared into a chat, drawn as a real post card.
+/// A DuskVorn post shared into a chat, drawn as a real post card.
 ///
-/// "Send in Message" on every ZRP client sends the post's canonical URL
-/// (`https://zrp.one/post/{id}`) as the message body - see
+/// "Send in Message" on every DuskVorn client sends the post's canonical URL
+/// (`https://www.duskvorn.com/post/{id}`) as the message body - see
 /// `SharePostModal.tsx`, which is the only way a post reaches a DM. Until
 /// now this app showed that as a bare link plus whatever the generic
 /// unfurl route could scrape from the web page, and tapping the card
@@ -56,7 +56,7 @@ struct SharedPostCard: View {
     let postId: String
 
     /// Opens the post. The card never navigates on its own: the host
-    /// owns the navigator, exactly as `LinkifiedText` hands ZRP links
+    /// owns the navigator, exactly as `LinkifiedText` hands DuskVorn links
     /// back to its host.
     let onOpen: (Post) -> Void
 
@@ -114,54 +114,54 @@ struct SharedPostCard: View {
         Button {
             onOpen(post)
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Label {
                     Text(.iosChatSharedPost)
                 } icon: {
                     Image(systemName: "arrowshape.turn.up.forward")
                 }
                 .font(.caption2.weight(.medium))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     AvatarView(
                         url: post.author.avatarUrl,
                         displayName: post.author.displayName,
-                        size: ZrpMetrics.avatarSmall
+                        size: DuskVornMetrics.avatarSmall
                     )
                     Text(verbatim: post.author.displayName)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     VerifiedBadge(badgeType: post.author.badgeType, size: 12)
                     Text(verbatim: post.author.handle)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                         .layoutPriority(-1)
                     Spacer(minLength: 0)
                     Text(verbatim: RelativeTime.compact(from: post.createdAt))
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 if !post.content.isEmpty {
                     Text(verbatim: post.content)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.leading)
                         .lineLimit(5)
                 }
 
                 if let first = post.galleryImageURLs.first {
                     RemoteImage(url: first, targetSize: 560) {
-                        Rectangle().fill(ZrpColor.surfaceHighest)
+                        Rectangle().fill(DuskVornColor.surfaceHighest)
                     }
                     .aspectRatio(contentMode: .fill)
                     .frame(maxWidth: .infinity)
                     .frame(height: 150)
                     .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
                     .overlay(alignment: .center) {
                         if PostMedia.isVideo(post) {
                             Image(systemName: "play.circle.fill")
@@ -172,13 +172,13 @@ struct SharedPostCard: View {
                     }
                 }
             }
-            .padding(ZrpSpacing.md)
+            .padding(DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ZrpColor.surface)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .background(DuskVornColor.surface)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                    .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                    .strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
             .contentShape(Rectangle())
         }
@@ -190,30 +190,30 @@ struct SharedPostCard: View {
     /// The same shape as the loaded card, greyed, so the bubble does not
     /// jump in height when the post arrives.
     private var skeleton: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Circle()
-                    .fill(ZrpColor.surfaceHighest)
-                    .frame(width: ZrpMetrics.avatarSmall, height: ZrpMetrics.avatarSmall)
+                    .fill(DuskVornColor.surfaceHighest)
+                    .frame(width: DuskVornMetrics.avatarSmall, height: DuskVornMetrics.avatarSmall)
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(ZrpColor.surfaceHighest)
+                    .fill(DuskVornColor.surfaceHighest)
                     .frame(width: 120, height: 12)
             }
             RoundedRectangle(cornerRadius: 4)
-                .fill(ZrpColor.surfaceHighest)
+                .fill(DuskVornColor.surfaceHighest)
                 .frame(maxWidth: .infinity)
                 .frame(height: 12)
             RoundedRectangle(cornerRadius: 4)
-                .fill(ZrpColor.surfaceHighest)
+                .fill(DuskVornColor.surfaceHighest)
                 .frame(width: 160, height: 12)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surface)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
         .accessibilityLabel(Text(.actionLoading))
     }
@@ -226,19 +226,19 @@ struct SharedPostCard: View {
         } icon: {
             Image(systemName: systemImage)
         }
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
-        .padding(ZrpSpacing.md)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surface)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 }
 
-/// A ZRP profile linked from a chat message, drawn as a real card.
+/// A DuskVorn profile linked from a chat message, drawn as a real card.
 ///
 /// The profile counterpart of `SharedPostCard`: built from
 /// `GET /api/users/{username}`, and opens the profile in-app when
@@ -298,28 +298,28 @@ struct SharedProfileCard: View {
         Button {
             onOpen(profile.username)
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 AvatarView(
                     url: profile.avatarUrl,
                     displayName: profile.displayName,
-                    size: ZrpMetrics.avatarMedium
+                    size: DuskVornMetrics.avatarMedium
                 )
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: profile.displayName)
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         VerifiedBadge(badgeType: profile.badgeType, size: 12)
                     }
                     Text(verbatim: profile.handle)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                     if let bio = profile.bio, !bio.isEmpty {
                         Text(verbatim: bio)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .multilineTextAlignment(.leading)
                             .lineLimit(2)
                             .padding(.top, 2)
@@ -327,13 +327,13 @@ struct SharedProfileCard: View {
                 }
                 Spacer(minLength: 0)
             }
-            .padding(ZrpSpacing.md)
+            .padding(DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ZrpColor.surface)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .background(DuskVornColor.surface)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                    .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                    .strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
             .contentShape(Rectangle())
         }
@@ -343,26 +343,26 @@ struct SharedProfileCard: View {
     }
 
     private var skeleton: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Circle()
-                .fill(ZrpColor.surfaceHighest)
-                .frame(width: ZrpMetrics.avatarMedium, height: ZrpMetrics.avatarMedium)
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                .fill(DuskVornColor.surfaceHighest)
+                .frame(width: DuskVornMetrics.avatarMedium, height: DuskVornMetrics.avatarMedium)
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(ZrpColor.surfaceHighest)
+                    .fill(DuskVornColor.surfaceHighest)
                     .frame(width: 120, height: 12)
                 RoundedRectangle(cornerRadius: 4)
-                    .fill(ZrpColor.surfaceHighest)
+                    .fill(DuskVornColor.surfaceHighest)
                     .frame(width: 80, height: 10)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surface)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
         .accessibilityLabel(Text(.actionLoading))
     }
@@ -375,14 +375,14 @@ struct SharedProfileCard: View {
         } icon: {
             Image(systemName: systemImage)
         }
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
-        .padding(ZrpSpacing.md)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surface)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 }

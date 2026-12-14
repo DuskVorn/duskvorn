@@ -124,7 +124,7 @@ struct EditPostSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 TextField(
                     L10n.string(.composerPlaceholderDefault),
                     text: $draft,
@@ -132,13 +132,13 @@ struct EditPostSheet: View {
                 )
                 .font(.body)
                 .lineLimit(4...12)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                 Spacer()
             }
-            .padding(ZrpSpacing.lg)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .padding(DuskVornSpacing.lg)
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.iosPostEditTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

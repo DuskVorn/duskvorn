@@ -48,7 +48,7 @@ struct DiscoverSlideView: View {
     }
 
     private var shareURL: URL? {
-        URL(string: "https://zrp.one/post/\(item.id)")
+        URL(string: "https://www.duskvorn.com/post/\(item.id)")
     }
 
     var body: some View {
@@ -104,10 +104,10 @@ struct DiscoverSlideView: View {
 
     @ViewBuilder
     private func lockedContent(_ premiumPost: DiscoverPremiumPost) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: "lock.fill")
                 .font(.largeTitle)
-                .padding(ZrpSpacing.lg)
+                .padding(DuskVornSpacing.lg)
                 .background(.white.opacity(0.1), in: Circle())
             Text(.shortsPremiumLockedTitle)
                 .font(.headline)
@@ -119,15 +119,15 @@ struct DiscoverSlideView: View {
             } label: {
                 Text(.shortsPremiumLockedCta)
                     .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.vertical, ZrpSpacing.sm)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.sm)
                     .background(.white.opacity(0.15), in: Capsule())
             }
-            .padding(.top, ZrpSpacing.xs)
+            .padding(.top, DuskVornSpacing.xs)
         }
         .foregroundStyle(.white)
         .multilineTextAlignment(.center)
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
     }
 
     private func formattedPrice(_ price: Double) -> String {
@@ -149,13 +149,13 @@ struct DiscoverSlideView: View {
     }
 
     private var caption: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Button {
                     navigator.push(.profile(username: item.author.username))
                 } label: {
-                    HStack(spacing: ZrpSpacing.sm) {
-                        AvatarView(url: item.author.avatarUrl, displayName: item.author.displayName, size: ZrpMetrics.avatarSmall)
+                    HStack(spacing: DuskVornSpacing.sm) {
+                        AvatarView(url: item.author.avatarUrl, displayName: item.author.displayName, size: DuskVornMetrics.avatarSmall)
                         Text(verbatim: item.author.displayName)
                             .font(.subheadline.weight(.semibold))
                         VerifiedBadge(badgeType: item.author.badgeType)
@@ -171,7 +171,7 @@ struct DiscoverSlideView: View {
                     Button(action: onToggleFollow) {
                         Text(followLabel)
                             .font(.caption.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.sm)
                             .padding(.vertical, 4)
                             .background(followState == .following ? .white.opacity(0.15) : .white, in: Capsule())
                             .foregroundStyle(followState == .following ? .white : .black)
@@ -186,8 +186,8 @@ struct DiscoverSlideView: View {
                     .lineLimit(3)
             }
         }
-        .padding(ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.xxl)
+        .padding(DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.xxl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             LinearGradient(colors: [.clear, .black.opacity(0.65)], startPoint: .top, endPoint: .bottom)
@@ -203,11 +203,11 @@ struct DiscoverSlideView: View {
     }
 
     private var actions: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             action(
                 systemImage: item.viewerState.liked ? "heart.fill" : "heart",
                 count: item.stats.likes,
-                tint: item.viewerState.liked ? ZrpColor.red : .white,
+                tint: item.viewerState.liked ? DuskVornColor.red : .white,
                 label: .shortsLike,
                 action: onToggleLike
             )
@@ -226,7 +226,7 @@ struct DiscoverSlideView: View {
             action(
                 systemImage: "arrow.2.squarepath",
                 count: item.stats.reposts,
-                tint: item.viewerState.reposted ? ZrpColor.green : .white,
+                tint: item.viewerState.reposted ? DuskVornColor.green : .white,
                 label: .shortsRepost,
                 action: onToggleRepost
             )
@@ -282,17 +282,17 @@ struct DiscoverSlideView: View {
             .accessibilityLabel(Text(videos.isMuted ? L10nKey.shortsUnmute : L10nKey.shortsMute))
         }
         .buttonStyle(.plain)
-        .padding(ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.xxl)
+        .padding(DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.xxl)
     }
 
     private var whyAmISeeingSheet: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
                 Text(item.reason == "recent" ? L10nKey.discoverReasonRecent : L10nKey.discoverReasonPopular)
                     .font(.body)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .navigationTitle(Text(.discoverWhyAmISeeing))
             .navigationBarTitleDisplayMode(.inline)
@@ -334,7 +334,7 @@ struct DiscoverSlideView: View {
         Image(systemName: systemImage)
             .font(.title2)
             .foregroundStyle(tint)
-            .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+            .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
             .background(.black.opacity(0.35), in: Circle())
     }
 }

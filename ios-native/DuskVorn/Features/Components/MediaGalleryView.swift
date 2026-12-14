@@ -30,7 +30,7 @@ struct MediaGalleryView: View {
     /// media, which is a preview rather than a place to watch something.
     var inlineVideoId: String?
 
-    var cornerRadius: CGFloat = ZrpRadius.md
+    var cornerRadius: CGFloat = DuskVornRadius.md
 
     @State private var page = 0
     @State private var presentation: MediaPresentation?
@@ -72,7 +72,7 @@ struct MediaGalleryView: View {
     // MARK: -
 
     private var gallery: some View {
-        VStack(spacing: ZrpSpacing.sm) {
+        VStack(spacing: DuskVornSpacing.sm) {
             TabView(selection: $page) {
                 ForEach(Array(imageURLs.enumerated()), id: \.offset) { index, url in
                     imageButton(url: url, index: index).tag(index)
@@ -83,10 +83,10 @@ struct MediaGalleryView: View {
 
             // A custom indicator rather than the built-in dots, which sit
             // inside the image and vanish against a light photo.
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 ForEach(imageURLs.indices, id: \.self) { index in
                     Capsule()
-                        .fill(index == page ? ZrpColor.red : ZrpColor.outline)
+                        .fill(index == page ? DuskVornColor.red : DuskVornColor.outline)
                         .frame(width: index == page ? 16 : 6, height: 6)
                 }
             }
@@ -138,7 +138,7 @@ struct MediaGalleryView: View {
             presentation = MediaPresentation(urls: [url], isVideo: true, startIndex: 0)
         } label: {
             ZStack {
-                ZrpColor.surfaceHighest
+                DuskVornColor.surfaceHighest
                 Image(systemName: "play.circle.fill")
                     .font(.system(size: 56))
                     .foregroundStyle(.white.opacity(0.9))
@@ -154,10 +154,10 @@ struct MediaGalleryView: View {
 
     private func placeholder(systemImage: String) -> some View {
         ZStack {
-            ZrpColor.surfaceElevated
+            DuskVornColor.surfaceElevated
             Image(systemName: systemImage)
                 .font(.title)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 }

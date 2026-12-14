@@ -15,17 +15,17 @@ struct LinkifiedText: View {
     var onHashtag: ((String) -> Void)?
     var onMention: ((String) -> Void)?
 
-    /// Called for a zrp.one link that names a screen this app has. Web
-    /// links to anywhere else - and to ZRP pages iOS has not built - keep
+    /// Called for a www.duskvorn.com link that names a screen this app has. Web
+    /// links to anywhere else - and to DuskVorn pages iOS has not built - keep
     /// going to Safari.
     var onZrpLink: ((Route) -> Void)?
 
     /// Overrides for a surface that renders on its own colored
-    /// background (an own-message chat bubble is ZrpColor.red) - the
+    /// background (an own-message chat bubble is DuskVornColor.red) - the
     /// defaults match every existing call site (post/comment/profile
     /// text on a plain surface) unchanged.
-    var textColor: Color = ZrpColor.onSurface
-    var linkColor: Color = ZrpColor.red
+    var textColor: Color = DuskVornColor.onSurface
+    var linkColor: Color = DuskVornColor.red
     var font: Font = .body
 
     /// The scheme is never registered in Info.plist. It exists only as a
@@ -42,10 +42,10 @@ struct LinkifiedText: View {
             .textSelection(.enabled)
             .environment(\.openURL, OpenURLAction { url in
                 guard url.scheme == Self.internalScheme else {
-                    // A ZRP link inside a post opens the app's own screen
-                    // for it - leaving the app to read a ZRP post in
+                    // A DuskVorn link inside a post opens the app's own screen
+                    // for it - leaving the app to read a DuskVorn post in
                     // Safari, signed out, would be absurd. Everything
-                    // else, including ZRP pages this app has no screen
+                    // else, including DuskVorn pages this app has no screen
                     // for, goes to the system so it opens in Safari with
                     // the usual protections rather than in an in-app web
                     // view that would hide the address from the reader.

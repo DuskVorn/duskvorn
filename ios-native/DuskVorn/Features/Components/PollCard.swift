@@ -32,10 +32,10 @@ struct PollCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(verbatim: poll.question)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(Array(poll.options.enumerated()), id: \.offset) { index, option in
@@ -45,18 +45,18 @@ struct PollCard: View {
             if let message = state.errorMessage {
                 Text(verbatim: message)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             }
 
             footer
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surfaceHighest)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surfaceHighest)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -67,25 +67,25 @@ struct PollCard: View {
         return Button {
             interactions.vote(on: poll, optionIndex: index)
         } label: {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: option)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .multilineTextAlignment(.leading)
-                Spacer(minLength: ZrpSpacing.sm)
+                Spacer(minLength: DuskVornSpacing.sm)
                 if showsResults {
                     Text(verbatim: "\(percent)%")
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 if isChosen {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.md)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(alignment: .leading) {
                 // The filled bar is drawn only alongside the numbers it
@@ -93,16 +93,16 @@ struct PollCard: View {
                 if showsResults {
                     GeometryReader { proxy in
                         Rectangle()
-                            .fill(ZrpColor.red.opacity(isChosen ? 0.25 : 0.12))
+                            .fill(DuskVornColor.red.opacity(isChosen ? 0.25 : 0.12))
                             .frame(width: proxy.size.width * CGFloat(percent) / 100)
                     }
                 }
             }
-            .background(ZrpColor.surface)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+            .background(DuskVornColor.surface)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous)
-                    .strokeBorder(isChosen ? ZrpColor.red : ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous)
+                    .strokeBorder(isChosen ? DuskVornColor.red : DuskVornColor.outline, lineWidth: 1)
             )
             .contentShape(Rectangle())
         }
@@ -118,29 +118,29 @@ struct PollCard: View {
     }
 
     private var footer: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             Text(verbatim: CountFormatting.exact(state.total))
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(.iosPollVotes)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Spacer(minLength: 0)
 
             if poll.hasEnded {
                 Text(.iosPollEnded)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else if let expiresAt = poll.expiresAt {
                 Text(.iosPollEnds, ["date": expiresAt.formatted(date: .abbreviated, time: .omitted)])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             if state.isVoting {
                 ProgressView()
-                    .tint(ZrpColor.onSurfaceMuted)
+                    .tint(DuskVornColor.onSurfaceMuted)
             }
         }
     }
