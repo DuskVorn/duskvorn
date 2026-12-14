@@ -129,7 +129,7 @@ enum AdminBadgeFilter: String, CaseIterable, Identifiable {
         case .verified: return "Verified"
         case .organization: return "Organization"
         case .government: return "Government"
-        case .team: return "ZRP Team"
+        case .team: return "DuskVorn Team"
         }
     }
 }
@@ -190,7 +190,7 @@ enum AdminBadgeType: String, CaseIterable, Identifiable {
         case .verified: return "Verified"
         case .organization: return "Organization"
         case .government: return "Government"
-        case .team: return "ZRP Team"
+        case .team: return "DuskVorn Team"
         case .journalist: return "Journalist"
         }
     }
