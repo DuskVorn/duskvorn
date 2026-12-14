@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// ZRP Market Plus review queue - the native answer to `/admin/marketplace`.
+/// DuskVorn Market Plus review queue - the native answer to `/admin/marketplace`.
 struct AdminMarketplaceView: View {
 
     let repository: AdminRepositoryProtocol

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// ZRP HELP campaign review queue - the native answer to `/admin/help`.
+/// DuskVorn HELP campaign review queue - the native answer to `/admin/help`.
 struct AdminHelpCampaignsView: View {
 
     let repository: AdminRepositoryProtocol

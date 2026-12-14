@@ -14,7 +14,7 @@ struct AdminHelpWithdrawalsView: View {
     var body: some View {
         AdminWithdrawalQueueView(
             title: "HELP withdrawals",
-            approveWarning: "This sends real USDC on-chain to the wallet address below, from ZRP's platform wallet. Once broadcast, it cannot be recalled or reversed from this app.",
+            approveWarning: "This sends real USDC on-chain to the wallet address below, from DuskVorn's platform wallet. Once broadcast, it cannot be recalled or reversed from this app.",
             fetch: { status in try await repository.helpWithdrawals(status: status) },
             approve: { id in try await repository.approveHelpWithdrawal(id: id) },
             reject: { id in try await repository.rejectHelpWithdrawal(id: id) }

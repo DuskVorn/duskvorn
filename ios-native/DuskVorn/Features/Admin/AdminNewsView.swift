@@ -120,7 +120,7 @@ final class AdminNewsViewModel: ObservableObject {
     }
 }
 
-/// ZRP News CMS - the native answer to `/admin/news`. Staff (ADMIN or
+/// DuskVorn News CMS - the native answer to `/admin/news`. Staff (ADMIN or
 /// MODERATOR); this route was previously reachable with **no auth check
 /// at all** and was fixed to `requireStaff` in the same pass that built
 /// this screen's web page - matches here.
@@ -134,7 +134,7 @@ struct AdminNewsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "News"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search title, slug, excerpt, content"))
@@ -220,7 +220,7 @@ struct AdminNewsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentArticle: article) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -231,16 +231,16 @@ struct AdminNewsView: View {
         Button {
             editingArticle = article
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     if article.featured {
                         Image(systemName: "star.fill")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.amber)
+                            .foregroundStyle(DuskVornColor.amber)
                     }
                     Text(verbatim: article.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     AdminStatusChip(status: article.status)
@@ -248,20 +248,20 @@ struct AdminNewsView: View {
                 if let excerpt = article.excerpt, !excerpt.isEmpty {
                     Text(verbatim: excerpt)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(2)
                 }
                 Text(verbatim: "\(article.category.capitalized) \u{00B7} @\(article.author.username) \u{00B7} \(CountFormatting.exact(article.views)) views \u{00B7} \(RelativeTime.compact(from: article.createdAt))")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .contextMenu {
             Button(role: .destructive) {

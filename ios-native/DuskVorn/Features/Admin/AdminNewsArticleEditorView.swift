@@ -175,7 +175,7 @@ struct AdminNewsArticleEditorView: View {
                         .font(.footnote.monospaced())
                 } footer: {
                     // No author-search picker in this pass - see PARITY.md.
-                    Text(verbatim: "Defaults to your own account. Must be an existing ZRP user's id, not a username.")
+                    Text(verbatim: "Defaults to your own account. Must be an existing DuskVorn user's id, not a username.")
                 }
             }
             .navigationTitle(Text(verbatim: existing == nil ? "New article" : "Edit article"))

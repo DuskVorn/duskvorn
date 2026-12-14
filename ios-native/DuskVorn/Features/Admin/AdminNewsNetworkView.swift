@@ -78,7 +78,7 @@ final class AdminNewsNetworkViewModel: ObservableObject {
     }
 }
 
-/// ZRP News Network automation - the native answer to
+/// DuskVorn News Network automation - the native answer to
 /// `/admin/news-network`'s overview. Staff can view status; pausing and
 /// running a cycle are **admin-only**, matching the route split
 /// (`GET status` is `requireStaff`, `PATCH settings` and `POST run` are
@@ -98,7 +98,7 @@ struct AdminNewsNetworkView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "News Network"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadIfNeeded() }
@@ -158,16 +158,16 @@ struct AdminNewsNetworkView: View {
         case .loaded:
             if let status = viewModel.status {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                         pauseCard(status)
                         statGrid(status)
                         sourceHealthSection(status)
 
                         Text(verbatim: "Feeds, Sources, the editorial Stories queue and Publications management aren't built in this app yet - see the web console for those.")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
-                    .padding(ZrpSpacing.lg)
+                    .padding(DuskVornSpacing.lg)
                 }
                 .refreshable { await viewModel.load() }
             }
@@ -175,16 +175,16 @@ struct AdminNewsNetworkView: View {
     }
 
     private func pauseCard(_ status: AdminNewsNetworkStatus) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: status.status.paused ? "Paused" : "Running")
                         .font(.headline)
-                        .foregroundStyle(status.status.paused ? ZrpColor.amber : ZrpColor.green)
+                        .foregroundStyle(status.status.paused ? DuskVornColor.amber : DuskVornColor.green)
                     if let next = status.status.nextCycleAt, !status.status.paused {
                         Text(verbatim: "Next cycle: \(RelativeTime.compact(from: next))")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
                 Spacer(minLength: 0)
@@ -193,9 +193,9 @@ struct AdminNewsNetworkView: View {
                 } label: {
                     Text(verbatim: status.status.paused ? "Resume" : "Pause")
                         .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .padding(.vertical, ZrpSpacing.sm)
-                        .background(status.status.paused ? ZrpColor.green : ZrpColor.red, in: Capsule())
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .padding(.vertical, DuskVornSpacing.sm)
+                        .background(status.status.paused ? DuskVornColor.green : DuskVornColor.red, in: Capsule())
                         .foregroundStyle(.white)
                 }
                 .disabled(viewModel.isWorking)
@@ -208,8 +208,8 @@ struct AdminNewsNetworkView: View {
             }
             .disabled(viewModel.isWorking)
         }
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
     }
 
     private func statGrid(_ status: AdminNewsNetworkStatus) -> some View {
@@ -223,34 +223,34 @@ struct AdminNewsNetworkView: View {
             ("Pending sensitive review", status.stories.pendingSensitiveReview),
             ("Duplicates prevented today", status.duplicatesPreventedToday),
         ]
-        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: ZrpSpacing.md) {
+        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: DuskVornSpacing.md) {
             ForEach(cards, id: \.0) { label, value in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: CountFormatting.exact(value))
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(value > 0 && label.contains("Failed") ? ZrpColor.red : ZrpColor.onSurface)
+                        .foregroundStyle(value > 0 && label.contains("Failed") ? DuskVornColor.red : DuskVornColor.onSurface)
                     Text(verbatim: label)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
             }
         }
     }
 
     private func sourceHealthSection(_ status: AdminNewsNetworkStatus) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(verbatim: "Source health")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .textCase(.uppercase)
-            HStack(spacing: ZrpSpacing.md) {
-                healthPill("Healthy", status.sourceHealth.healthy, ZrpColor.green)
-                healthPill("Warning", status.sourceHealth.warning, ZrpColor.amber)
-                healthPill("Failed", status.sourceHealth.failed, ZrpColor.red)
-                healthPill("Disabled", status.sourceHealth.disabled, ZrpColor.onSurfaceMuted)
+            HStack(spacing: DuskVornSpacing.md) {
+                healthPill("Healthy", status.sourceHealth.healthy, DuskVornColor.green)
+                healthPill("Warning", status.sourceHealth.warning, DuskVornColor.amber)
+                healthPill("Failed", status.sourceHealth.failed, DuskVornColor.red)
+                healthPill("Disabled", status.sourceHealth.disabled, DuskVornColor.onSurfaceMuted)
             }
         }
     }
@@ -262,10 +262,10 @@ struct AdminNewsNetworkView: View {
                 .foregroundStyle(tint)
             Text(verbatim: label)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, ZrpSpacing.sm)
-        .background(ZrpColor.surfaceHighest, in: RoundedRectangle(cornerRadius: 12))
+        .padding(.vertical, DuskVornSpacing.sm)
+        .background(DuskVornColor.surfaceHighest, in: RoundedRectangle(cornerRadius: 12))
     }
 }
