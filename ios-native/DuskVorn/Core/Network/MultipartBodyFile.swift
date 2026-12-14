@@ -25,7 +25,7 @@ struct MultipartBodyFile {
     ) throws {
         boundary = "Boundary-\(UUID().uuidString)"
         url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("zrp-upload-\(UUID().uuidString).tmp")
+            .appendingPathComponent("duskvorn-upload-\(UUID().uuidString).tmp")
 
         FileManager.default.createFile(atPath: url.path, contents: nil)
         let output = try FileHandle(forWritingTo: url)
