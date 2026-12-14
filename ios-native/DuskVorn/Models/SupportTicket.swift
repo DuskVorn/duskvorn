@@ -50,7 +50,7 @@ struct TicketReply: Decodable, Identifiable, Equatable {
     let isInternal: Bool?
     let user: Author?
 
-    /// Whether this reply came from ZRP rather than the ticket's author.
+    /// Whether this reply came from DuskVorn rather than the ticket's author.
     /// A display distinction only.
     var isFromSupport: Bool {
         guard let role = user?.role?.uppercased() else { return false }
