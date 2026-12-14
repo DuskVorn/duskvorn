@@ -26,7 +26,7 @@ struct LiveChatOverlay: View {
     @FocusState private var composerFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             messageArea
             if let error = engagement.chatError {
                 errorRow(error)
@@ -59,9 +59,9 @@ struct LiveChatOverlay: View {
 
     // MARK: - Colours
 
-    private var primaryText: Color { style == .overVideo ? .white : ZrpColor.onSurface }
-    private var secondaryText: Color { style == .overVideo ? Color.white.opacity(0.8) : ZrpColor.onSurfaceMuted }
-    private var chipBackground: Color { style == .overVideo ? Color.black.opacity(0.45) : ZrpColor.surfaceElevated }
+    private var primaryText: Color { style == .overVideo ? .white : DuskVornColor.onSurface }
+    private var secondaryText: Color { style == .overVideo ? Color.white.opacity(0.8) : DuskVornColor.onSurfaceMuted }
+    private var chipBackground: Color { style == .overVideo ? Color.black.opacity(0.45) : DuskVornColor.surfaceElevated }
 
     // MARK: - Messages
 
@@ -70,12 +70,12 @@ struct LiveChatOverlay: View {
         switch engagement.chatPhase {
         case .idle, .loading:
             HStack {
-                ProgressView().tint(style == .overVideo ? .white : ZrpColor.red)
+                ProgressView().tint(style == .overVideo ? .white : DuskVornColor.red)
                 Spacer()
             }
             .frame(maxHeight: .infinity, alignment: .bottom)
         case .failed(let message):
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Text(verbatim: message)
                     .font(.footnote)
                     .foregroundStyle(secondaryText)
@@ -84,9 +84,9 @@ struct LiveChatOverlay: View {
                 } label: {
                     Text(.actionRetry)
                         .font(.footnote.weight(.semibold))
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
                 }
-                .tint(style == .overVideo ? .white : ZrpColor.red)
+                .tint(style == .overVideo ? .white : DuskVornColor.red)
             }
             .frame(maxHeight: .infinity, alignment: .bottom)
         case .loaded:
@@ -104,12 +104,12 @@ struct LiveChatOverlay: View {
     private var messageList: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                LazyVStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     if engagement.hasOlderMessages {
                         Button {
                             engagement.loadOlderMessages()
                         } label: {
-                            HStack(spacing: ZrpSpacing.xs) {
+                            HStack(spacing: DuskVornSpacing.xs) {
                                 if engagement.isLoadingOlder {
                                     ProgressView().controlSize(.small)
                                 }
@@ -117,7 +117,7 @@ struct LiveChatOverlay: View {
                                     .font(.caption.weight(.semibold))
                             }
                             .foregroundStyle(secondaryText)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
                         }
                         .disabled(engagement.isLoadingOlder)
                     }
@@ -127,7 +127,7 @@ struct LiveChatOverlay: View {
                             .id(message.id)
                     }
                 }
-                .padding(.vertical, ZrpSpacing.xs)
+                .padding(.vertical, DuskVornSpacing.xs)
             }
             .scrollIndicators(.hidden)
             .defaultScrollAnchor(.bottom)
@@ -147,7 +147,7 @@ struct LiveChatOverlay: View {
         let knownMuted = engagement.knownChatMutes[message.authorId]
         let canReport = message.authorId != engagement.myUserId
 
-        return HStack(alignment: .top, spacing: ZrpSpacing.sm) {
+        return HStack(alignment: .top, spacing: DuskVornSpacing.sm) {
             AvatarView(url: author?.avatarUrl, displayName: author?.displayName ?? "", size: 24)
             VStack(alignment: .leading, spacing: 2) {
                 if let author {
@@ -163,10 +163,10 @@ struct LiveChatOverlay: View {
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, ZrpSpacing.sm)
-        .padding(.vertical, ZrpSpacing.xs)
-        .background(chipBackground, in: RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(.horizontal, DuskVornSpacing.sm)
+        .padding(.vertical, DuskVornSpacing.xs)
+        .background(chipBackground, in: RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
+        .contentShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .accessibilityElement(children: .combine)
         .contextMenu {
             if canDelete {
@@ -238,25 +238,25 @@ struct LiveChatOverlay: View {
     // MARK: - Status
 
     private func errorRow(_ error: String) -> some View {
-        HStack(alignment: .top, spacing: ZrpSpacing.sm) {
+        HStack(alignment: .top, spacing: DuskVornSpacing.sm) {
             Text(verbatim: error)
                 .font(.footnote)
-                .foregroundStyle(style == .overVideo ? .white : ZrpColor.red)
+                .foregroundStyle(style == .overVideo ? .white : DuskVornColor.red)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button {
                 engagement.dismissChatError()
             } label: {
                 Image(systemName: "xmark")
                     .font(.caption)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
             }
             .foregroundStyle(secondaryText)
             .accessibilityLabel(Text(.chatDismiss))
         }
-        .padding(.horizontal, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.sm)
         .background(
-            style == .overVideo ? ZrpColor.darkRed.opacity(0.8) : ZrpColor.surfaceElevated,
-            in: RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
+            style == .overVideo ? DuskVornColor.darkRed.opacity(0.8) : DuskVornColor.surfaceElevated,
+            in: RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
         )
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isStaticText)
@@ -289,7 +289,7 @@ struct LiveChatOverlay: View {
         let state = engagement.composerState
         let length = engagement.draft.trimmingCharacters(in: .whitespacesAndNewlines).utf16.count
 
-        return HStack(alignment: .bottom, spacing: ZrpSpacing.sm) {
+        return HStack(alignment: .bottom, spacing: DuskVornSpacing.sm) {
             TextField(L10n.string(.iosLiveChatPlaceholder), text: $engagement.draft, axis: .vertical)
                 .lineLimit(1...3)
                 .font(.subheadline)
@@ -297,17 +297,17 @@ struct LiveChatOverlay: View {
                 .submitLabel(.send)
                 .onSubmit { engagement.sendMessage() }
                 .disabled(state == .muted)
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.sm)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(chipBackground, in: RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.sm)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(chipBackground, in: RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
                 .foregroundStyle(primaryText)
 
             if length > liveChatMaxLength - 50 {
                 Text(verbatim: "\(length)/\(liveChatMaxLength)")
                     .font(.caption2.monospacedDigit())
-                    .foregroundStyle(state == .tooLong ? ZrpColor.red : secondaryText)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(state == .tooLong ? DuskVornColor.red : secondaryText)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
             }
 
             Button {
@@ -321,8 +321,8 @@ struct LiveChatOverlay: View {
                             .foregroundStyle(.white)
                     }
                 }
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
-                .background(state == .ready ? ZrpColor.red : ZrpColor.red.opacity(0.35), in: Circle())
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
+                .background(state == .ready ? DuskVornColor.red : DuskVornColor.red.opacity(0.35), in: Circle())
             }
             .disabled(state != .ready || engagement.isSendingMessage)
             .accessibilityLabel(Text(.chatSendMessageAria))

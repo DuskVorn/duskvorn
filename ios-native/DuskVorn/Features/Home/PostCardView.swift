@@ -46,11 +46,11 @@ struct PostCardView: View {
     /// The canonical web URL for a post - what Share hands to other apps,
     /// and what "Copy link" copies. Same path the website itself uses.
     private var shareURL: URL? {
-        URL(string: "https://zrp.one/post/\(post.id)")
+        URL(string: "https://www.duskvorn.com/post/\(post.id)")
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             header
             // The edited text when the viewer has edited this post,
             // otherwise what the server sent.
@@ -72,11 +72,11 @@ struct PostCardView: View {
             quotedPost
             actionBar
         }
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surface)
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surface)
         .overlay(alignment: .bottom) {
             Rectangle()
-                .fill(ZrpColor.outlineFaint)
+                .fill(DuskVornColor.outlineFaint)
                 .frame(height: 0.5)
         }
         .confirmationDialog(
@@ -97,14 +97,14 @@ struct PostCardView: View {
     // MARK: - Header
 
     private var header: some View {
-        HStack(alignment: .top, spacing: ZrpSpacing.md) {
+        HStack(alignment: .top, spacing: DuskVornSpacing.md) {
             Button {
                 navigator.push(.profile(username: post.author.username))
             } label: {
                 AvatarView(
                     url: post.author.avatarUrl,
                     displayName: post.author.displayName,
-                    size: ZrpMetrics.avatarMedium
+                    size: DuskVornMetrics.avatarMedium
                 )
             }
             .buttonStyle(.plain)
@@ -116,17 +116,17 @@ struct PostCardView: View {
                 Button {
                     navigator.push(.profile(username: post.author.username))
                 } label: {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: post.author.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
 
                         VerifiedBadge(badgeType: post.author.badgeType)
 
                         Text(verbatim: post.author.handle)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                             .layoutPriority(-1)
                     }
@@ -137,10 +137,10 @@ struct PostCardView: View {
                     Text(.iosA11yOpenProfile, ["name": post.author.displayName])
                 )
 
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: RelativeTime.compact(from: post.createdAt))
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .accessibilityLabel(
                             Text(verbatim: RelativeTime.accessible(from: post.createdAt))
                         )
@@ -166,11 +166,11 @@ struct PostCardView: View {
                 Image(systemName: symbol)
             }
             .font(.caption2)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
-            .padding(.horizontal, ZrpSpacing.sm)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
+            .padding(.horizontal, DuskVornSpacing.sm)
             .padding(.vertical, 2)
             .overlay(
-                Capsule().strokeBorder(ZrpColor.outline, lineWidth: 1)
+                Capsule().strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
         }
     }
@@ -249,8 +249,8 @@ struct PostCardView: View {
         } label: {
             Image(systemName: "ellipsis")
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(Text(.iosA11yPostOptions))
@@ -276,11 +276,11 @@ struct PostCardView: View {
            post.company?.isEmpty == false
             || post.location?.isEmpty == false
             || post.applyUrl?.isEmpty == false {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 if let company = post.company, !company.isEmpty {
                     Text(verbatim: company)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
 
                 if let location = post.location, !location.isEmpty {
@@ -290,7 +290,7 @@ struct PostCardView: View {
                     } icon: {
                         Image(systemName: "mappin.and.ellipse")
                     }
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 if let apply = post.applyUrl,
@@ -308,20 +308,20 @@ struct PostCardView: View {
                             Image(systemName: "arrow.up.right.square")
                         }
                         .foregroundStyle(.white)
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(Capsule().fill(ZrpColor.red))
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(Capsule().fill(DuskVornColor.red))
                     }
-                    .padding(.top, ZrpSpacing.xs)
+                    .padding(.top, DuskVornSpacing.xs)
                 }
             }
-            .padding(ZrpSpacing.md)
+            .padding(DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous)
-                    .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous)
+                    .strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
         }
     }
@@ -338,27 +338,27 @@ struct PostCardView: View {
     @ViewBuilder
     private var articleBody: some View {
         if post.type == .article, let preview = articlePreview, !preview.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Label {
                     Text(.composerArticle)
                         .font(.footnote.weight(.semibold))
                 } icon: {
                     Image(systemName: "doc.text")
                 }
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 Text(verbatim: preview)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(ZrpSpacing.md)
+            .padding(DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous)
-                    .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous)
+                    .strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
         }
     }
@@ -418,20 +418,20 @@ struct PostCardView: View {
     private var translation: some View {
         if interaction.isTranslating {
             ProgressView()
-                .tint(ZrpColor.onSurfaceMuted)
+                .tint(DuskVornColor.onSurfaceMuted)
         } else if interaction.translationFailed {
             Text(.iosPostTranslationUnavailable)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         } else if interaction.isShowingTranslation, let text = interaction.translation {
             Text(verbatim: text)
                 .font(.body)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, ZrpSpacing.md)
+                .padding(.leading, DuskVornSpacing.md)
                 .overlay(alignment: .leading) {
                     Rectangle()
-                        .fill(ZrpColor.outline)
+                        .fill(DuskVornColor.outline)
                         .frame(width: 2)
                         .accessibilityHidden(true)
                 }
@@ -454,7 +454,7 @@ struct PostCardView: View {
             let target = post.linkUrl.flatMap { $0.isEmpty ? nil : $0 }
                 ?? FirstURL.first(in: displayed)
             if let target {
-                // A zrp.one link unfurls into the app's own screen for
+                // A www.duskvorn.com link unfurls into the app's own screen for
                 // it, not Safari - the same rule the post text follows.
                 LinkPreviewCard(url: target, onZrpLink: { navigator.push($0) })
             }
@@ -481,25 +481,25 @@ struct PostCardView: View {
             // onTapGesture on the container, so the still-more-specific
             // nested author/media buttons below keep their own meaning)
             // is what was missing, not a wrong id anywhere.
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Button {
                         navigator.push(.profile(username: quoted.author.username))
                     } label: {
-                        HStack(spacing: ZrpSpacing.sm) {
+                        HStack(spacing: DuskVornSpacing.sm) {
                             AvatarView(
                                 url: quoted.author.avatarUrl,
                                 displayName: quoted.author.displayName,
-                                size: ZrpMetrics.avatarSmall
+                                size: DuskVornMetrics.avatarSmall
                             )
                             Text(verbatim: quoted.author.displayName)
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .lineLimit(1)
                             VerifiedBadge(badgeType: quoted.author.badgeType, size: 12)
                             Text(verbatim: quoted.author.handle)
                                 .font(.footnote)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .lineLimit(1)
                                 .layoutPriority(-1)
                         }
@@ -514,13 +514,13 @@ struct PostCardView: View {
 
                     Text(verbatim: RelativeTime.compact(from: quoted.createdAt))
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 if !quoted.content.isEmpty {
                     Text(verbatim: quoted.content)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(6)
                 }
 
@@ -534,19 +534,19 @@ struct PostCardView: View {
                             url: quotedURLs.first,
                             mediaType: quoted.mediaType
                         ),
-                        cornerRadius: ZrpRadius.sm
+                        cornerRadius: DuskVornRadius.sm
                     )
                 }
             }
-            .padding(ZrpSpacing.md)
+            .padding(DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
             .onTapGesture {
                 navigator.push(.postDetail(postId: quoted.id, preloaded: nil, targetCommentId: nil))
             }
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                    .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                    .strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
             .accessibilityElement(children: .contain)
             .accessibilityAction {
@@ -562,7 +562,7 @@ struct PostCardView: View {
             actionButton(
                 systemImage: "bubble.left",
                 isActive: false,
-                activeTint: ZrpColor.onSurfaceMuted,
+                activeTint: DuskVornColor.onSurfaceMuted,
                 count: post.counts.comments,
                 label: L10n.string(.actionReply),
                 disabledWhileMutating: false,
@@ -590,7 +590,7 @@ struct PostCardView: View {
                     Label { Text(.iosPostQuote) } icon: { Image(systemName: "quote.bubble") }
                 }
             } label: {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Image(systemName: "arrow.2.squarepath")
                         .font(.subheadline)
                     if let text = CountFormatting.compact(interaction.repostCount) {
@@ -600,9 +600,9 @@ struct PostCardView: View {
                     }
                 }
                 .foregroundStyle(
-                    (interaction.reposted ?? false) ? ZrpColor.green : ZrpColor.onSurfaceMuted
+                    (interaction.reposted ?? false) ? DuskVornColor.green : DuskVornColor.onSurfaceMuted
                 )
-                .frame(minWidth: ZrpMetrics.minTouchTarget, minHeight: ZrpMetrics.minTouchTarget)
+                .frame(minWidth: DuskVornMetrics.minTouchTarget, minHeight: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
             }
             .disabled(interaction.isMutating)
@@ -616,7 +616,7 @@ struct PostCardView: View {
             actionButton(
                 systemImage: interaction.liked ? "heart.fill" : "heart",
                 isActive: interaction.liked,
-                activeTint: ZrpColor.red,
+                activeTint: DuskVornColor.red,
                 count: interaction.likeCount,
                 label: interaction.liked
                     ? L10n.string(.iosA11yUnlike)
@@ -628,7 +628,7 @@ struct PostCardView: View {
 
             // A public tally, not a control: the route counts a view on
             // display, and there is nothing here for a reader to press.
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Image(systemName: "chart.bar")
                     .font(.subheadline)
                 if let text = CountFormatting.compact(interaction.viewCount) {
@@ -637,8 +637,8 @@ struct PostCardView: View {
                         .monospacedDigit()
                 }
             }
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(.iosA11yViews))
             .accessibilityValue(Text(verbatim: CountFormatting.exact(interaction.viewCount)))
@@ -648,7 +648,7 @@ struct PostCardView: View {
             actionButton(
                 systemImage: (interaction.bookmarked ?? false) ? "bookmark.fill" : "bookmark",
                 isActive: interaction.bookmarked ?? false,
-                activeTint: ZrpColor.red,
+                activeTint: DuskVornColor.red,
                 count: nil,
                 label: (interaction.bookmarked ?? false)
                     ? L10n.string(.iosA11yRemoveBookmark)
@@ -662,14 +662,14 @@ struct PostCardView: View {
                 ShareLink(item: shareURL) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        .frame(minWidth: ZrpMetrics.minTouchTarget, minHeight: ZrpMetrics.minTouchTarget)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        .frame(minWidth: DuskVornMetrics.minTouchTarget, minHeight: DuskVornMetrics.minTouchTarget)
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(Text(.profileShare))
             }
         }
-        .padding(.top, ZrpSpacing.xs)
+        .padding(.top, DuskVornSpacing.xs)
     }
 
     private func actionButton(
@@ -690,7 +690,7 @@ struct PostCardView: View {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             action()
         } label: {
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Image(systemName: systemImage)
                     .font(.subheadline)
                 if let count, let text = CountFormatting.compact(count) {
@@ -699,8 +699,8 @@ struct PostCardView: View {
                         .monospacedDigit()
                 }
             }
-            .foregroundStyle(isActive ? activeTint : ZrpColor.onSurfaceMuted)
-            .frame(minWidth: ZrpMetrics.minTouchTarget, minHeight: ZrpMetrics.minTouchTarget)
+            .foregroundStyle(isActive ? activeTint : DuskVornColor.onSurfaceMuted)
+            .frame(minWidth: DuskVornMetrics.minTouchTarget, minHeight: DuskVornMetrics.minTouchTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

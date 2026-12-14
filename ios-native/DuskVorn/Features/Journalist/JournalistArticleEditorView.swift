@@ -259,7 +259,7 @@ struct JournalistArticleEditorView: View {
                 form
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(
             Text(viewModel.isNew ? L10nKey.journalistEditorNewTitle : .journalistEditorEditTitle)
         )
@@ -306,7 +306,7 @@ struct JournalistArticleEditorView: View {
                         ["status": lockedStatusName]
                     )
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.amber)
+                    .foregroundStyle(DuskVornColor.amber)
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -315,14 +315,14 @@ struct JournalistArticleEditorView: View {
                 Section {
                     Text(.journalistEditorRejectedTitle)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                     Text(.journalistEditorRejectedHint)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     if let note = viewModel.reviewNote, !note.isEmpty {
                         Text(verbatim: note)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -379,16 +379,16 @@ struct JournalistArticleEditorView: View {
             Section {
                 if let cover = viewModel.coverImage, !cover.isEmpty {
                     RemoteImage(url: cover, targetSize: 320) {
-                        Rectangle().fill(ZrpColor.surfaceHighest)
+                        Rectangle().fill(DuskVornColor.surfaceHighest)
                     }
                     .aspectRatio(16 / 9, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm))
                 }
 
                 if viewModel.isEditable {
                     if viewModel.isUploadingCover {
                         HStack {
-                            ProgressView().tint(ZrpColor.red)
+                            ProgressView().tint(DuskVornColor.red)
                             Text(.journalistEditorUploading)
                         }
                     } else {
@@ -429,7 +429,7 @@ struct JournalistArticleEditorView: View {
         }
         .disabled(!viewModel.isEditable)
         .scrollContentBackground(.hidden)
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
     }
 
     /// The translated name of the state that locked this article, for
@@ -467,7 +467,7 @@ struct JournalistArticleEditorView: View {
             } else {
                 Text(.journalistEditorSubmitTooltip)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 

@@ -176,7 +176,7 @@ struct ListDetailView: View {
                 .refreshable { await viewModel.refresh() }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: viewModel.list?.name ?? L10n.string(.listsTitle)))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -209,20 +209,20 @@ struct ListDetailView: View {
     @ViewBuilder
     private var header: some View {
         if let list = viewModel.list {
-            VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
                 if let description = list.description, !description.isEmpty {
                     Text(verbatim: description)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
 
                 if viewModel.isOwner {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         TextField(L10n.string(.listsDetailAddMemberPlaceholder), text: $addUsername)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
-                            .padding(ZrpSpacing.md)
-                            .background(ZrpColor.surfaceElevated)
+                            .padding(DuskVornSpacing.md)
+                            .background(DuskVornColor.surfaceElevated)
                             .clipShape(Capsule())
 
                         if viewModel.isAddingMember {
@@ -237,9 +237,9 @@ struct ListDetailView: View {
                             }) {
                                 Text(.listsDetailAddMemberButton)
                                     .font(.footnote.weight(.semibold))
-                                    .padding(.horizontal, ZrpSpacing.lg)
-                                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                                    .background(ZrpColor.red)
+                                    .padding(.horizontal, DuskVornSpacing.lg)
+                                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                                    .background(DuskVornColor.red)
                                     .foregroundStyle(.white)
                                     .clipShape(Capsule())
                             }
@@ -255,28 +255,28 @@ struct ListDetailView: View {
 
                 Text(L10n.string(.listsDetailMembersHeading) + " (\(list.memberCount))")
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 if list.members.isEmpty {
                     Text(.listsDetailEmptyMembers)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } else {
                     ForEach(list.members) { entry in
-                        HStack(spacing: ZrpSpacing.sm) {
+                        HStack(spacing: DuskVornSpacing.sm) {
                             Button {
                                 navigator.push(.profile(username: entry.user.username))
                             } label: {
-                                HStack(spacing: ZrpSpacing.sm) {
+                                HStack(spacing: DuskVornSpacing.sm) {
                                     AvatarView(
                                         url: entry.user.avatarUrl,
                                         displayName: entry.user.name ?? entry.user.username,
-                                        size: ZrpMetrics.avatarSmall
+                                        size: DuskVornMetrics.avatarSmall
                                     )
                                     HStack(spacing: 2) {
                                         Text(verbatim: entry.user.name ?? entry.user.username)
                                             .font(.subheadline.weight(.semibold))
-                                            .foregroundStyle(ZrpColor.onSurface)
+                                            .foregroundStyle(DuskVornColor.onSurface)
                                             .lineLimit(1)
                                         VerifiedBadge(badgeType: entry.user.badgeType, size: 12)
                                     }
@@ -287,8 +287,8 @@ struct ListDetailView: View {
                             if viewModel.isOwner {
                                 Button(action: { viewModel.removeMember(userId: entry.user.id) }) {
                                     Image(systemName: "person.badge.minus")
-                                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                                        .frame(minWidth: ZrpMetrics.minTouchTarget, minHeight: ZrpMetrics.minTouchTarget)
+                                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                                        .frame(minWidth: DuskVornMetrics.minTouchTarget, minHeight: DuskVornMetrics.minTouchTarget)
                                 }
                                 .accessibilityLabel(
                                     Text(.listsDetailRemoveMemberAria, ["name": entry.user.name ?? entry.user.username])
@@ -299,25 +299,25 @@ struct ListDetailView: View {
                 }
 
                 if viewModel.posts.isEmpty {
-                    VStack(spacing: ZrpSpacing.md) {
+                    VStack(spacing: DuskVornSpacing.md) {
                         Image(systemName: "text.bubble")
                             .font(.largeTitle)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         Text(.listsDetailFeedEmptyTitle)
                             .font(.headline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         Text(.listsDetailFeedEmptyBody)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.top, ZrpSpacing.xl)
+                    .padding(.top, DuskVornSpacing.xl)
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
 
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

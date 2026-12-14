@@ -117,7 +117,7 @@ struct JournalistDashboardView: View {
                 content(dashboard)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.journalistDashTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -137,26 +137,26 @@ struct JournalistDashboardView: View {
     @ViewBuilder
     private func content(_ dashboard: JournalistDashboard) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 switch viewModel.status {
                 case .pending:
                     notice(
                         .journalistDashPendingTitle,
                         .journalistDashPendingDesc,
-                        tint: ZrpColor.amber
+                        tint: DuskVornColor.amber
                     )
                 case .suspended:
                     notice(
                         .journalistDashSuspendedTitle,
                         .journalistDashSuspendedDefaultReason,
-                        tint: ZrpColor.red,
+                        tint: DuskVornColor.red,
                         detail: dashboard.profile?.suspensionReason
                     )
                 case .rejected:
                     notice(
                         .journalistDashRejectedNoticeTitle,
                         .journalistDashRejectedNoticeHint,
-                        tint: ZrpColor.onSurfaceMuted,
+                        tint: DuskVornColor.onSurfaceMuted,
                         detail: dashboard.profile?.rejectionReason
                     )
                 case .verified, .unknown, .none:
@@ -172,8 +172,8 @@ struct JournalistDashboardView: View {
                     articles(dashboard.recentArticles)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -182,22 +182,22 @@ struct JournalistDashboardView: View {
     // MARK: - Application
 
     private var applicationForm: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Text(.journalistDashBecomeTitle)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.journalistDashBecomeSubtitle)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
             field(.journalistDashOutletLabel, text: $viewModel.outlet)
             field(.journalistDashPortfolioLabel, text: $viewModel.portfolioUrl, isURL: true)
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Text(.journalistDashPitchLabel)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 TextField(
                     text: $viewModel.pitch,
                     prompt: Text(.journalistDashPitchPlaceholder),
@@ -206,9 +206,9 @@ struct JournalistDashboardView: View {
                 )
                 .labelsHidden()
                 .lineLimit(4...10)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
 
             Button {
@@ -217,10 +217,10 @@ struct JournalistDashboardView: View {
                 Text(.journalistDashSubmitApplication)
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.md)
-                    .background(viewModel.canSubmitApplication ? ZrpColor.red : ZrpColor.surfaceHighest)
-                    .foregroundStyle(viewModel.canSubmitApplication ? .white : ZrpColor.onSurfaceMuted)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .padding(.vertical, DuskVornSpacing.md)
+                    .background(viewModel.canSubmitApplication ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                    .foregroundStyle(viewModel.canSubmitApplication ? .white : DuskVornColor.onSurfaceMuted)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
             .buttonStyle(.plain)
             .disabled(!viewModel.canSubmitApplication)
@@ -230,14 +230,14 @@ struct JournalistDashboardView: View {
             if viewModel.pitch.trimmingCharacters(in: .whitespaces).isEmpty {
                 Text(.journalistDashErrPitchRequired)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -246,31 +246,31 @@ struct JournalistDashboardView: View {
         text: Binding<String>,
         isURL: Bool = false
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(label)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             TextField(text: text, prompt: Text(label), label: { Text(label) })
                 .labelsHidden()
                 .autocorrectionDisabled(isURL)
                 .textInputAutocapitalization(isURL ? .never : .sentences)
                 .keyboardType(isURL ? .URL : .default)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
         }
     }
 
     // MARK: - Stats and articles
 
     private func stats(_ counts: JournalistCounts) -> some View {
-        VStack(spacing: ZrpSpacing.sm) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(spacing: DuskVornSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 stat(.journalistDashStatTotalArticles, counts.total)
                 stat(.journalistDashStatDrafts, counts.draft)
                 stat(.journalistDashStatPendingReview, counts.pendingReview)
             }
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 stat(.journalistDashStatPublished, counts.published)
                 stat(.journalistDashStatRejected, counts.rejected)
                 stat(.journalistDashStatusArchived, counts.archived)
@@ -279,32 +279,32 @@ struct JournalistDashboardView: View {
     }
 
     private func stat(_ label: L10nKey, _ value: Int) -> some View {
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             Text(verbatim: CountFormatting.exact(value))
                 .font(.title3.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .monospacedDigit()
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, ZrpSpacing.sm)
+        .padding(.vertical, DuskVornSpacing.sm)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
         .accessibilityElement(children: .combine)
     }
 
     private func articles(_ articles: [JournalistArticle]) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             HStack {
                 Text(.journalistDashRecentArticles)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
-                Spacer(minLength: ZrpSpacing.sm)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                Spacer(minLength: DuskVornSpacing.sm)
 
                 // Writing needs the role; submitting needs
                 // verification. A pending journalist gets the editor and
@@ -318,16 +318,16 @@ struct JournalistDashboardView: View {
                         .font(.caption.weight(.semibold))
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                 }
             }
 
             if articles.isEmpty {
                 Text(.journalistDashNoArticlesYet)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, ZrpSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.lg)
             } else {
                 ForEach(articles) { article in
                     row(article)
@@ -338,20 +338,20 @@ struct JournalistDashboardView: View {
 
     private func row(_ article: JournalistArticle) -> some View {
         Button { navigator.push(.journalistArticle(id: article.id, canSubmit: viewModel.canSubmitForReview)) } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(verbatim: article.title.isEmpty
                         ? L10n.string(.journalistEditorUntitledArticle)
                         : article.title)
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
-                    Spacer(minLength: ZrpSpacing.sm)
+                    Spacer(minLength: DuskVornSpacing.sm)
                     if let statusKey = article.status.titleKey {
                         Text(statusKey)
                             .font(.caption2.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.sm)
                             .padding(.vertical, 2)
                             .background(statusTint(article.status).opacity(0.15))
                             .foregroundStyle(statusTint(article.status))
@@ -359,7 +359,7 @@ struct JournalistDashboardView: View {
                     }
                 }
 
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     if let categoryKey = article.category.titleKey {
                         Text(categoryKey)
                     }
@@ -369,7 +369,7 @@ struct JournalistDashboardView: View {
                     }
                 }
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 // The reviewer's note is the only feedback a rejected
                 // article carries. Showing it in the list means somebody
@@ -377,16 +377,16 @@ struct JournalistDashboardView: View {
                 if article.status == .rejected, let note = article.reviewNote, !note.isEmpty {
                     Text(verbatim: note)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(ZrpSpacing.sm)
+                        .padding(DuskVornSpacing.sm)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(ZrpColor.surfaceElevated)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm))
+                        .background(DuskVornColor.surfaceElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.sm)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -395,10 +395,10 @@ struct JournalistDashboardView: View {
 
     private func statusTint(_ status: ArticleStatus) -> Color {
         switch status {
-        case .published: return ZrpColor.green
-        case .pendingReview: return ZrpColor.amber
-        case .rejected: return ZrpColor.red
-        default: return ZrpColor.onSurfaceMuted
+        case .published: return DuskVornColor.green
+        case .pendingReview: return DuskVornColor.amber
+        case .rejected: return DuskVornColor.red
+        default: return DuskVornColor.onSurfaceMuted
         }
     }
 
@@ -408,30 +408,30 @@ struct JournalistDashboardView: View {
         tint: Color,
         detail: String? = nil
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(title)
                 .font(.headline)
                 .foregroundStyle(tint)
             Text(body)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail, !detail.isEmpty {
                 Text(verbatim: detail)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(ZrpSpacing.sm)
+                    .padding(DuskVornSpacing.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm))
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 }

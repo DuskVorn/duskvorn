@@ -63,7 +63,7 @@ struct ListsView: View {
                     )
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: ZrpSpacing.md) {
+                        LazyVStack(spacing: DuskVornSpacing.md) {
                             ForEach(viewModel.lists) { list in
                                 Button(action: { navigator.push(.listDetail(id: list.id)) }) {
                                     ListRow(list: list)
@@ -71,13 +71,13 @@ struct ListsView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        .padding(ZrpSpacing.lg)
+                        .padding(DuskVornSpacing.lg)
                     }
                     .refreshable { await viewModel.load() }
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.listsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -102,21 +102,21 @@ private struct ListRow: View {
     let list: UserListSummary
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(verbatim: list.name)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if list.isPrivate {
                     Image(systemName: "lock.fill")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
             if let description = list.description, !description.isEmpty {
                 Text(verbatim: description)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(2)
             }
             Text(
@@ -124,11 +124,11 @@ private struct ListRow: View {
                 ["n": "\(list.memberCount)"]
             )
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surfaceElevated)
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surfaceElevated)
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }

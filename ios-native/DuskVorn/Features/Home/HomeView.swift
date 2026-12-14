@@ -19,11 +19,11 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 0) {
             tabPicker
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             storiesHeader
             feed
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navHome))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $router.isComposing) {
@@ -101,20 +101,20 @@ struct HomeView: View {
                         viewModel.selectedTab = tab
                     }
                 } label: {
-                    VStack(spacing: ZrpSpacing.sm) {
+                    VStack(spacing: DuskVornSpacing.sm) {
                         Text(tab.titleKey)
                             .font(.subheadline.weight(viewModel.selectedTab == tab ? .semibold : .regular))
                             .foregroundStyle(
                                 viewModel.selectedTab == tab
-                                    ? ZrpColor.onSurface
-                                    : ZrpColor.onSurfaceMuted
+                                    ? DuskVornColor.onSurface
+                                    : DuskVornColor.onSurfaceMuted
                             )
                         Capsule()
-                            .fill(viewModel.selectedTab == tab ? ZrpColor.red : .clear)
+                            .fill(viewModel.selectedTab == tab ? DuskVornColor.red : .clear)
                             .frame(height: 3)
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -123,7 +123,7 @@ struct HomeView: View {
                 )
             }
         }
-        .background(ZrpColor.background)
+        .background(DuskVornColor.background)
     }
 
     // MARK: - Feed

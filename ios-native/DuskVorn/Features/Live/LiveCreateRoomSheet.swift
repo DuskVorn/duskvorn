@@ -73,7 +73,7 @@ struct LiveCreateRoomSheet: View {
                 if let error = localError ?? createError {
                     Section {
                         Text(verbatim: error)
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                 }
 
@@ -108,7 +108,7 @@ struct LiveCreateRoomSheet: View {
                         if myCommunities.isEmpty {
                             Text(.liveAudioNoCommunitiesHint)
                                 .font(.footnote)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         } else {
                             Picker(L10n.string(.liveAudioCommunityLabel), selection: $communityId) {
                                 Text(.liveAudioSelectCommunityPlaceholder).tag(String?.none)
@@ -126,7 +126,7 @@ struct LiveCreateRoomSheet: View {
                     Toggle(isOn: $schedule) {
                         Text(.iosLiveScheduleToggle)
                     }
-                    .tint(ZrpColor.red)
+                    .tint(DuskVornColor.red)
 
                     if schedule {
                         DatePicker(
@@ -139,7 +139,7 @@ struct LiveCreateRoomSheet: View {
                         .environment(\.locale, L10n.activeLocale)
                         Text(.iosLiveScheduleHint)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 } header: {
                     Text(.composerSchedule)
