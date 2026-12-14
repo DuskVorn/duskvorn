@@ -5,7 +5,7 @@ import Foundation
 /// Ported field-for-field from the web app's own `PostCard.tsx` rather
 /// than guessed, so a post that plays as a video on the website plays as
 /// one here too. The heuristic has to combine `mediaType`, the file
-/// extension, *and* URL path patterns because ZRP's storage/CDN URLs
+/// extension, *and* URL path patterns because DuskVorn's storage/CDN URLs
 /// frequently carry no extension at all.
 enum PostMedia {
 

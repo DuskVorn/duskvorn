@@ -1,7 +1,7 @@
 import Foundation
 
 /// Registers/unregisters this device's two independent push
-/// subscriptions with the existing ZRP backend: the ordinary APNs alert
+/// subscriptions with the existing DuskVorn backend: the ordinary APNs alert
 /// token (`POST/DELETE /api/push/fcm`, the same route Android's FCM
 /// token already uses - `platform: "ios"` is already accepted there, see
 /// `src/app/api/push/fcm/route.ts`) and the separate PushKit VoIP token

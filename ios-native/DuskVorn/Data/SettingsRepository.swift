@@ -2,7 +2,7 @@ import Foundation
 
 /// Account settings, moderation and deletion.
 ///
-/// Every call maps to a route the ZRP website already uses. Two contract
+/// Every call maps to a route the DuskVorn website already uses. Two contract
 /// shapes here are unusual enough to be worth stating, because getting
 /// either wrong would be silent:
 ///
@@ -94,7 +94,7 @@ struct Appeal: Decodable, Identifiable, Equatable {
 
 // MARK: - Email preferences
 
-/// Which notifications ZRP may email about.
+/// Which notifications DuskVorn may email about.
 ///
 /// Six booleans, and exactly six: `PUT /api/user/email-preferences`
 /// refuses any key it does not recognise with a 400, so the shape here
@@ -235,12 +235,12 @@ struct ReportRequest: Encodable {
         case user(String)
         // Two more of the route's ten polymorphic targets that had a
         // backend field and working web + Android UI but no case here at
-        // all - an Opportunity listing and a ZRP HELP campaign.
+        // all - an Opportunity listing and a DuskVorn HELP campaign.
         case opportunity(String)
         case campaign(String)
         // The remaining four of the route's ten polymorphic targets
-        // (src/app/api/reports/route.ts): a PLAY challenge, a ZRP Live
-        // Audio room, a ZRP Live Video room, and one message inside
+        // (src/app/api/reports/route.ts): a PLAY challenge, a DuskVorn Live
+        // Audio room, a DuskVorn Live Video room, and one message inside
         // either room's shared chat. None had a case here before this
         // pass, even though every one of them already has a real entry
         // point on web - see PlayChallengeView, LiveAudioRoomView,
@@ -432,7 +432,7 @@ struct SettingsRepository: SettingsRepositoryProtocol {
     func exportData() async throws -> URL {
         let data = try await client.sendRaw(Endpoint.get("settings/export-data"))
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("zrp-data-export.json")
+            .appendingPathComponent("duskvorn-data-export.json")
         try data.write(to: url, options: .atomic)
         return url
     }

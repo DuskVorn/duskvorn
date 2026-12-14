@@ -4,7 +4,7 @@ import Foundation
 /// Records a voice note to a file the uploader can stream.
 ///
 /// AAC in an MP4 container (`.m4a`). Chosen because it is what every
-/// other ZRP client can play back: the web chat renders voice notes in a
+/// other DuskVorn client can play back: the web chat renders voice notes in a
 /// plain `<audio>` element, and Safari, Chrome and Firefox all decode
 /// AAC/M4A. Recording Apple Lossless or a raw PCM `.caf` would produce
 /// notes that play on iPhone and nowhere else - a message nobody can
@@ -67,7 +67,7 @@ final class VoiceRecorder: NSObject, ObservableObject {
         }
 
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("zrp-voice-\(UUID().uuidString)")
+            .appendingPathComponent("duskvorn-voice-\(UUID().uuidString)")
             .appendingPathExtension("m4a")
 
         let settings: [String: Any] = [

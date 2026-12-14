@@ -1,6 +1,6 @@
 import Foundation
 
-/// How ZRP says what kind of attachment a message carries.
+/// How DuskVorn says what kind of attachment a message carries.
 ///
 /// `Message` has **one** media column, `imageUrl`, and **no** type
 /// column. The kind is therefore encoded as a marker at the start of

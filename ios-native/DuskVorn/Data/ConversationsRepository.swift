@@ -60,7 +60,7 @@ struct ConversationsRepository: ConversationsRepositoryProtocol {
 
     /// The route refuses a message that is empty with no attachment
     /// (400), one over the length cap (400), and any `imageUrl` that did
-    /// not come from ZRP's own upload storage (400) - the same media
+    /// not come from DuskVorn's own upload storage (400) - the same media
     /// allowlist the post routes use. The composer mirrors the first
     /// rule; the other two are the server's to enforce and its wording
     /// is shown as written.
@@ -140,7 +140,7 @@ struct ConversationsRepository: ConversationsRepositoryProtocol {
     ///
     /// The route also refuses an empty or whitespace-only name, a name
     /// over 100 characters, and an `avatarUrl` that did not come from
-    /// ZRP's own upload storage - a group avatar is rendered for every
+    /// DuskVorn's own upload storage - a group avatar is rendered for every
     /// member, so it may not be an arbitrary remote URL.
     func update(
         id: String,

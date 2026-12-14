@@ -1,6 +1,6 @@
 import Foundation
 
-/// ZRP Discover - a server-ranked, TikTok-style vertical video feed
+/// DuskVorn Discover - a server-ranked, TikTok-style vertical video feed
 /// (`GET /api/discover`), distinct from Search's own "Discover"
 /// pre-search state (suggested users/trending hashtags) - a different
 /// backend concern entirely, despite the shared name.

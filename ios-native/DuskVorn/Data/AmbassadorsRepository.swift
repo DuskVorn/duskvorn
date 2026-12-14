@@ -44,7 +44,7 @@ struct AmbassadorsRepository: AmbassadorsRepositoryProtocol {
     /// the route validates it against its own supported list, falling
     /// back to English for anything else. Sending the app's active
     /// language rather than the device's means someone who chose Turkish
-    /// inside ZRP on an English phone reads Turkish country names, which
+    /// inside DuskVorn on an English phone reads Turkish country names, which
     /// is the same rule every formatter in this app follows.
     func countries() async throws -> [AmbassadorCountry] {
         let page: AmbassadorCountriesPage = try await client.send(

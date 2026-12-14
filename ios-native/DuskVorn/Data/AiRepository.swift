@@ -1,6 +1,6 @@
 import Foundation
 
-/// One turn in a ZRP AI conversation, as `POST /api/ai/chat` returns it.
+/// One turn in a DuskVorn AI conversation, as `POST /api/ai/chat` returns it.
 struct AiMessage: Decodable, Identifiable, Equatable {
     let id: String
     /// `user` or `assistant`.

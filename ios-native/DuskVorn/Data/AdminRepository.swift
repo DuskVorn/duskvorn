@@ -586,7 +586,7 @@ struct AdminRepository: AdminRepositoryProtocol {
     }
 
     /// `POST /api/admin/journalists` `{username}` - staff. Direct grant,
-    /// no application involved; the target must already have a ZRP account.
+    /// no application involved; the target must already have a DuskVorn account.
     func grantJournalist(username: String) async throws {
         try await client.sendIgnoringResponse(
             try Endpoint.post(
@@ -799,7 +799,7 @@ struct AdminRepository: AdminRepositoryProtocol {
     }
 
     /// `POST /api/admin/charity-disbursements` - admin-only. Every field
-    /// here becomes part of ZRP's public charity ledger.
+    /// here becomes part of DuskVorn's public charity ledger.
     func recordCharityDisbursement(
         beneficiaryName: String,
         cause: AdminCharityCause,

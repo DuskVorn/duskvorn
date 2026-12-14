@@ -8,7 +8,7 @@ import UIKit
 /// scrolling feed. It decodes at the image's **full** resolution and
 /// keeps no decoded cache, so a 4032x3024 listing photo shown in a
 /// 200pt card costs roughly 48MB of memory every time the row scrolls
-/// back into view. ZRP's uploads reach 4MB for images, and a feed shows
+/// back into view. DuskVorn's uploads reach 4MB for images, and a feed shows
 /// many at once.
 ///
 /// This does three things `AsyncImage` does not:
@@ -44,10 +44,10 @@ final class RemoteImageLoader {
         configuration.urlCache = URLCache(
             memoryCapacity: 32 * 1024 * 1024,
             diskCapacity: 256 * 1024 * 1024,
-            diskPath: "zrp-images"
+            diskPath: "duskvorn-images"
         )
         configuration.requestCachePolicy = .returnCacheDataElseLoad
-        // Images live on UploadThing's CDN, never on zrp.one, so the
+        // Images live on UploadThing's CDN, never on www.duskvorn.com, so the
         // session cookie must not travel with them.
         configuration.httpCookieAcceptPolicy = .never
         configuration.httpShouldSetCookies = false
