@@ -20,7 +20,7 @@ enum SharedZrpLink: Equatable {
         guard
             let raw = FirstURL.first(in: content),
             let url = URL(string: raw),
-            DeepLink.isZrpHost(url)
+            DeepLink.isDuskVornHost(url)
         else {
             return nil
         }
