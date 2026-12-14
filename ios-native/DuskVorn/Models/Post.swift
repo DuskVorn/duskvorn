@@ -103,7 +103,7 @@ enum PostType: String, Decodable, Equatable, Hashable {
     }
 }
 
-/// A ZRP post.
+/// A DuskVorn post.
 ///
 /// The union of what the two feed routes return. `GET /api/posts?tab=following`
 /// selects a wider set than `GET /api/posts/explore` (link previews, poll
