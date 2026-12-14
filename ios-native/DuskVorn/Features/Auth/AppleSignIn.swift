@@ -6,7 +6,7 @@ import SwiftUI
 /// Sign in with Apple.
 ///
 /// App Store rule 4.8 requires it wherever an app offers another
-/// third-party sign-in, and ZRP offers Google. This is the native flow -
+/// third-party sign-in, and DuskVorn offers Google. This is the native flow -
 /// `ASAuthorizationAppleIDProvider` hands the app a signed identity
 /// token directly, with no browser - and its counterpart is
 /// `POST /api/mobile/auth/apple`, which verifies that token against
@@ -107,8 +107,8 @@ struct AppleSignInButton: View {
             handle(result)
         }
         .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-        .frame(height: ZrpMetrics.minTouchTarget)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .frame(height: DuskVornMetrics.minTouchTarget)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 
     private func handle(_ result: Result<ASAuthorization, Error>) {

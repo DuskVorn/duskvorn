@@ -181,7 +181,7 @@ struct CommunityDetailView: View {
                 .refreshable { await viewModel.refresh() }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: viewModel.community?.name ?? L10n.string(.communitiesTitle)))
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -252,12 +252,12 @@ struct CommunityDetailView: View {
     @ViewBuilder
     private var header: some View {
         if let community = viewModel.community {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Text(verbatim: community.description)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     Label(
                         L10n.string(
                             community.memberCount == 1 ? .communitiesMemberCountOne : .communitiesMemberCountOther,
@@ -270,10 +270,10 @@ struct CommunityDetailView: View {
                     if viewModel.myRole == "OWNER" {
                         Text(.communitiesDetailOwnerBadge)
                             .font(.caption.weight(.bold))
-                            .padding(.horizontal, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.sm)
                             .padding(.vertical, 2)
-                            .background(ZrpColor.red.opacity(0.12))
-                            .foregroundStyle(ZrpColor.red)
+                            .background(DuskVornColor.red.opacity(0.12))
+                            .foregroundStyle(DuskVornColor.red)
                             .clipShape(Capsule())
                     }
 
@@ -284,8 +284,8 @@ struct CommunityDetailView: View {
                             showDeleteConfirm = true
                         } label: {
                             Image(systemName: "trash")
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                                 .contentShape(Rectangle())
                         }
                         .accessibilityLabel(Text(.communitiesDetailDeleteButton))
@@ -295,9 +295,9 @@ struct CommunityDetailView: View {
                         Button(action: { viewModel.join() }) {
                             Text(.communitiesJoin)
                                 .font(.footnote.weight(.semibold))
-                                .padding(.horizontal, ZrpSpacing.lg)
-                                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                                .background(ZrpColor.red)
+                                .padding(.horizontal, DuskVornSpacing.lg)
+                                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                                .background(DuskVornColor.red)
                                 .foregroundStyle(.white)
                                 .clipShape(Capsule())
                         }
@@ -306,54 +306,54 @@ struct CommunityDetailView: View {
                         // non-interactive "Joined" and the hint below.
                         Text(.communitiesJoined)
                             .font(.footnote.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.lg)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(ZrpColor.surfaceElevated)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .padding(.horizontal, DuskVornSpacing.lg)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(DuskVornColor.surfaceElevated)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .clipShape(Capsule())
                     } else {
                         Button(action: { showLeaveConfirm = true }) {
                             Text(.communitiesLeave)
                                 .font(.footnote.weight(.semibold))
-                                .padding(.horizontal, ZrpSpacing.lg)
-                                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                                .background(ZrpColor.surfaceElevated)
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .padding(.horizontal, DuskVornSpacing.lg)
+                                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                                .background(DuskVornColor.surfaceElevated)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .clipShape(Capsule())
                         }
                     }
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 if viewModel.myRole == "OWNER" {
                     Text(.communitiesDetailOwnerCannotLeave)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
 
             if viewModel.posts.isEmpty {
-                VStack(spacing: ZrpSpacing.md) {
+                VStack(spacing: DuskVornSpacing.md) {
                     Image(systemName: "text.bubble")
                         .font(.largeTitle)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(.communitiesDetailFeedEmptyTitle)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(.communitiesDetailFeedEmptyBody, ["hashtag": community.hashtag])
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.top, ZrpSpacing.xl)
-                .padding(.horizontal, ZrpSpacing.xl)
+                .padding(.top, DuskVornSpacing.xl)
+                .padding(.horizontal, DuskVornSpacing.xl)
             }
 
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

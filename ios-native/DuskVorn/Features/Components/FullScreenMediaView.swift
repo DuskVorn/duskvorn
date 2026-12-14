@@ -87,10 +87,10 @@ struct FullScreenMediaView: View {
             Image(systemName: "xmark")
                 .font(.headline)
                 .foregroundStyle(.white)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .background(.black.opacity(0.5), in: Circle())
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .accessibilityLabel(Text(.iosMediaClose))
     }
 }
@@ -126,7 +126,7 @@ private struct ZoomableImage: View {
                 // Says what happened, in the viewer's language, and
                 // offers the one useful action - a bare warning glyph
                 // on black told nobody anything.
-                VStack(spacing: ZrpSpacing.md) {
+                VStack(spacing: DuskVornSpacing.md) {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.largeTitle)
                         .foregroundStyle(.white.opacity(0.7))
@@ -137,14 +137,14 @@ private struct ZoomableImage: View {
                     Button { attempt += 1 } label: {
                         Text(.actionRetry)
                             .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.xl)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(ZrpColor.red)
+                            .padding(.horizontal, DuskVornSpacing.xl)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(DuskVornColor.red)
                             .foregroundStyle(.white)
                             .clipShape(Capsule())
                     }
                 }
-                .padding(ZrpSpacing.xl)
+                .padding(DuskVornSpacing.xl)
             case .empty:
                 ProgressView().tint(.white)
             @unknown default:

@@ -6,7 +6,7 @@ struct AvatarView: View {
 
     let url: String?
     let displayName: String
-    var size: CGFloat = ZrpMetrics.avatarMedium
+    var size: CGFloat = DuskVornMetrics.avatarMedium
 
     var body: some View {
         // `RemoteImage` resolves a nil or empty URL to its placeholder
@@ -16,16 +16,16 @@ struct AvatarView: View {
             .scaledToFill()
             .frame(width: size, height: size)
             .clipShape(Circle())
-            .overlay(Circle().strokeBorder(ZrpColor.outline, lineWidth: 0.5))
+            .overlay(Circle().strokeBorder(DuskVornColor.outline, lineWidth: 0.5))
             .accessibilityLabel(Text(.iosA11yAvatarOf, ["name": displayName]))
     }
 
     private var initials: some View {
         ZStack {
-            ZrpColor.surfaceHighest
+            DuskVornColor.surfaceHighest
             Text(verbatim: initialsText)
                 .font(.system(size: size * 0.4, weight: .semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 

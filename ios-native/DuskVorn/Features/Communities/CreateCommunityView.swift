@@ -85,7 +85,7 @@ struct CreateCommunityView: View {
                 Section {
                     HStack {
                         Text(verbatim: "#")
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         TextField(L10n.string(.communitiesCreateHashtagPlaceholder), text: $viewModel.hashtag)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()

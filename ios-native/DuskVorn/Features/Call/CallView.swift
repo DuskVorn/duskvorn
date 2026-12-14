@@ -54,12 +54,12 @@ struct CallView: View {
         if viewModel.isVideo, viewModel.isVideoEnabled, let localTrack = viewModel.localVideoTrack {
             CallVideoView(track: localTrack, mirror: true)
                 .frame(width: 120, height: 160)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
-                .padding(ZrpSpacing.lg)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.lg)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
         }
 
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             Text(viewModel.callerName.isEmpty ? L10n.string(.iosCallFallbackName) : viewModel.callerName)
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(.white)
@@ -72,7 +72,7 @@ struct CallView: View {
         }
         .padding(.top, 56)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .padding(.horizontal, ZrpSpacing.xl)
+        .padding(.horizontal, DuskVornSpacing.xl)
 
         controls
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
@@ -84,17 +84,17 @@ struct CallView: View {
     /// own tap (`viewModel.dismissError()`), never by a timer racing
     /// their reading speed.
     private var errorOverlay: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             Image(systemName: "phone.down.fill")
                 .font(.system(size: 40))
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
 
             if let error = viewModel.error {
                 Text(verbatim: callErrorMessage(error))
                     .font(.body)
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, ZrpSpacing.xl)
+                    .padding(.horizontal, DuskVornSpacing.xl)
             }
 
             callButton(
@@ -114,13 +114,13 @@ struct CallView: View {
             switch viewModel.phase {
             case .incoming:
                 ZStack {
-                    Circle().fill(ZrpColor.red.opacity(0.3)).frame(width: 96, height: 96)
+                    Circle().fill(DuskVornColor.red.opacity(0.3)).frame(width: 96, height: 96)
                     Image(systemName: "phone.fill")
                         .font(.system(size: 40))
                         .foregroundStyle(.white)
                 }
             case .calling where !viewModel.hasRemoteStream:
-                ProgressView().tint(ZrpColor.red).scaleEffect(1.4)
+                ProgressView().tint(DuskVornColor.red).scaleEffect(1.4)
             default:
                 VStack(spacing: 4) {
                     Text(.iosCallNoVideo)
@@ -146,12 +146,12 @@ struct CallView: View {
 
     @ViewBuilder
     private var controls: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             if viewModel.phase == .active, viewModel.hasRemoteStream {
-                HStack(spacing: ZrpSpacing.xl) {
+                HStack(spacing: DuskVornSpacing.xl) {
                     callButton(
                         systemImage: viewModel.isSpeakerOn ? "speaker.wave.2.fill" : "speaker.fill",
-                        background: viewModel.isSpeakerOn ? ZrpColor.red : Color(white: 0.22),
+                        background: viewModel.isSpeakerOn ? DuskVornColor.red : Color(white: 0.22),
                         accessibilityLabel: viewModel.isSpeakerOn ? .iosA11yTurnOffSpeaker : .iosA11yTurnOnSpeaker,
                         action: viewModel.toggleSpeaker
                     )
@@ -166,18 +166,18 @@ struct CallView: View {
                 }
             }
 
-            HStack(spacing: ZrpSpacing.xl) {
+            HStack(spacing: DuskVornSpacing.xl) {
                 if viewModel.phase == .active, viewModel.hasRemoteStream {
                     callButton(
                         systemImage: viewModel.isMuted ? "mic.slash.fill" : "mic.fill",
-                        background: viewModel.isMuted ? ZrpColor.red : Color(white: 0.22),
+                        background: viewModel.isMuted ? DuskVornColor.red : Color(white: 0.22),
                         accessibilityLabel: viewModel.isMuted ? .iosA11yUnmute : .iosA11yMute,
                         action: viewModel.toggleMute
                     )
                     if viewModel.isVideo {
                         callButton(
                             systemImage: viewModel.isVideoEnabled ? "video.fill" : "video.slash.fill",
-                            background: viewModel.isVideoEnabled ? Color(white: 0.22) : ZrpColor.red,
+                            background: viewModel.isVideoEnabled ? Color(white: 0.22) : DuskVornColor.red,
                             accessibilityLabel: viewModel.isVideoEnabled ? .iosA11yTurnOffCamera : .iosA11yTurnOnCamera,
                             action: viewModel.toggleVideo
                         )
@@ -186,7 +186,7 @@ struct CallView: View {
 
                 callButton(
                     systemImage: viewModel.phase == .incoming ? "phone.fill" : "phone.down.fill",
-                    background: viewModel.phase == .incoming ? Color(red: 0.13, green: 0.77, blue: 0.37) : ZrpColor.red,
+                    background: viewModel.phase == .incoming ? Color(red: 0.13, green: 0.77, blue: 0.37) : DuskVornColor.red,
                     accessibilityLabel: viewModel.phase == .incoming ? .iosA11yAcceptCall : .iosA11yEndCall,
                     large: true,
                     action: {
@@ -201,7 +201,7 @@ struct CallView: View {
                 if viewModel.phase == .incoming {
                     callButton(
                         systemImage: "xmark",
-                        background: ZrpColor.red,
+                        background: DuskVornColor.red,
                         accessibilityLabel: .iosA11yDeclineCall,
                         action: { viewModel.rejectCall() }
                     )

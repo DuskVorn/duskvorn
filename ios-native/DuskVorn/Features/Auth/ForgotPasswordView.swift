@@ -28,14 +28,14 @@ struct ForgotPasswordView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.iosAuthForgotTitle)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 Text(.iosAuthForgotBody)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 TextField(text: $email, prompt: Text(.authEmail), label: { Text(.authEmail) })
@@ -44,21 +44,21 @@ struct ForgotPasswordView: View {
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .padding(ZrpSpacing.md)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .padding(DuskVornSpacing.md)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                 if didSend {
                     Text(.iosAuthForgotSent)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.green)
+                        .foregroundStyle(DuskVornColor.green)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if let errorText {
                     Text(verbatim: errorText)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -66,19 +66,19 @@ struct ForgotPasswordView: View {
                     Text(isSending ? L10nKey.authResendVerificationSending : L10nKey.iosAuthForgotSend)
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(canSend ? ZrpColor.red : ZrpColor.surfaceHighest)
-                        .foregroundStyle(canSend ? .white : ZrpColor.onSurfaceMuted)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(canSend ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                        .foregroundStyle(canSend ? .white : DuskVornColor.onSurfaceMuted)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(!canSend)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.authForgotPassword))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

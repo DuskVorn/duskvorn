@@ -84,7 +84,7 @@ struct CommunitiesView: View {
                 content
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.communitiesTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -108,7 +108,7 @@ struct CommunitiesView: View {
 
     private var content: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
                 searchField
                 categoryFilter
 
@@ -119,7 +119,7 @@ struct CommunitiesView: View {
                         subtitle: .communitiesEmptyBody
                     )
                     .frame(maxWidth: .infinity)
-                    .padding(.top, ZrpSpacing.xxl)
+                    .padding(.top, DuskVornSpacing.xxl)
                 } else {
                     ForEach(viewModel.communities) { community in
                         CommunityRow(
@@ -130,26 +130,26 @@ struct CommunitiesView: View {
                     }
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
         }
         .refreshable { await viewModel.load() }
     }
 
     private var searchField: some View {
-        HStack(spacing: ZrpSpacing.sm) {
-            Image(systemName: "magnifyingglass").foregroundStyle(ZrpColor.onSurfaceMuted)
+        HStack(spacing: DuskVornSpacing.sm) {
+            Image(systemName: "magnifyingglass").foregroundStyle(DuskVornColor.onSurfaceMuted)
             TextField(L10n.string(.communitiesSearchPlaceholder), text: $viewModel.search)
                 .onSubmit { Task { await viewModel.load() } }
                 .submitLabel(.search)
         }
-        .padding(ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated)
+        .padding(DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated)
         .clipShape(Capsule())
     }
 
     private var categoryFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 CategoryChip(title: L10n.string(.communitiesCategoryFilterAll), isSelected: viewModel.category == nil) {
                     viewModel.category = nil
                     Task { await viewModel.load() }
@@ -174,10 +174,10 @@ private struct CategoryChip: View {
         Button(action: onTap) {
             Text(verbatim: title)
                 .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.sm)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated)
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.sm)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
     }
@@ -189,18 +189,18 @@ private struct CommunityRow: View {
     let onToggleMembership: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Button(action: onOpen) {
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     Text(verbatim: community.name)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(L10n.string(community.category.titleKey))
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(verbatim: community.description)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(2)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -210,13 +210,13 @@ private struct CommunityRow: View {
             HStack {
                 Image(systemName: "person.2")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 Text(
                     community.memberCount == 1 ? .communitiesMemberCountOne : .communitiesMemberCountOther,
                     ["n": "\(community.memberCount)"]
                 )
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 Spacer()
 
@@ -225,26 +225,26 @@ private struct CommunityRow: View {
                     // no toggle on the row; delete lives on the detail screen.
                     Text(.communitiesDetailOwnerBadge)
                         .font(.caption.weight(.bold))
-                        .padding(.horizontal, ZrpSpacing.sm)
-                        .padding(.vertical, ZrpSpacing.xs)
-                        .background(ZrpColor.red.opacity(0.12))
-                        .foregroundStyle(ZrpColor.red)
+                        .padding(.horizontal, DuskVornSpacing.sm)
+                        .padding(.vertical, DuskVornSpacing.xs)
+                        .background(DuskVornColor.red.opacity(0.12))
+                        .foregroundStyle(DuskVornColor.red)
                         .clipShape(Capsule())
                 } else {
                     Button(action: onToggleMembership) {
                         (community.isMember ? Text(.communitiesJoined) : Text(.communitiesJoin))
                             .font(.footnote.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.lg)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(community.isMember ? ZrpColor.surfaceElevated : ZrpColor.red)
-                            .foregroundStyle(community.isMember ? ZrpColor.onSurface : .white)
+                            .padding(.horizontal, DuskVornSpacing.lg)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(community.isMember ? DuskVornColor.surfaceElevated : DuskVornColor.red)
+                            .foregroundStyle(community.isMember ? DuskVornColor.onSurface : .white)
                             .clipShape(Capsule())
                     }
                 }
             }
         }
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surfaceElevated)
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surfaceElevated)
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
