@@ -84,7 +84,7 @@ struct AdminSubscriptionDetailView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Billing"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.load() }
@@ -166,7 +166,7 @@ struct AdminSubscriptionDetailView: View {
                             if sub.isLegacyBackfill {
                                 Text(verbatim: "Backfilled from a legacy entitlement, not a real payment.")
                                     .font(.caption)
-                                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             }
                         } header: {
                             Text(verbatim: "Subscription")
@@ -180,7 +180,7 @@ struct AdminSubscriptionDetailView: View {
                                             .font(.subheadline)
                                         Text(verbatim: "\(payment.paymentMethod) \u{00B7} \(RelativeTime.compact(from: payment.createdAt))")
                                             .font(.caption)
-                                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                     }
                                 }
                             } header: {
@@ -190,7 +190,7 @@ struct AdminSubscriptionDetailView: View {
                     } else {
                         Section {
                             Text(verbatim: detail.user.plan == "free" ? "No subscription on file." : "Paid per the account's plan field, but with no Subscription record yet - needs reconciliation.")
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
 

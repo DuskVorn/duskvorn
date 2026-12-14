@@ -66,7 +66,7 @@ struct AdminStorageCleanupView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Storage cleanup"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadIfNeeded() }
@@ -104,19 +104,19 @@ struct AdminStorageCleanupView: View {
         case .loaded:
             if let scan = viewModel.scan {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                         if let last = viewModel.lastCleanup {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: "Last cleanup")
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 Text(verbatim: "Deleted \(CountFormatting.exact(last.deleted)) files (\(String(format: "%.1f", last.orphanedSizeMB)) MB)")
                                     .font(.subheadline)
-                                    .foregroundStyle(ZrpColor.green)
+                                    .foregroundStyle(DuskVornColor.green)
                             }
-                            .padding(ZrpSpacing.md)
+                            .padding(DuskVornSpacing.md)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(ZrpColor.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
+                            .background(DuskVornColor.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 12))
                         }
 
                         statRow("Files in storage", CountFormatting.exact(scan.totalFilesInUploadThing))
@@ -127,14 +127,14 @@ struct AdminStorageCleanupView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: "Eligible for deletion")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             Text(verbatim: "\(CountFormatting.exact(scan.orphanedCount)) files \u{00B7} \(String(format: "%.1f", scan.orphanedSizeMB)) MB")
                                 .font(.title3.weight(.bold))
-                                .foregroundStyle(scan.orphanedCount > 0 ? ZrpColor.red : ZrpColor.onSurface)
+                                .foregroundStyle(scan.orphanedCount > 0 ? DuskVornColor.red : DuskVornColor.onSurface)
                         }
-                        .padding(ZrpSpacing.md)
+                        .padding(DuskVornSpacing.md)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+                        .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
 
                         if scan.orphanedCount > 0 {
                             Button(role: .destructive) {
@@ -143,18 +143,18 @@ struct AdminStorageCleanupView: View {
                                 Text(verbatim: "Delete \(CountFormatting.exact(scan.orphanedCount)) orphaned files")
                                     .font(.subheadline.weight(.semibold))
                                     .frame(maxWidth: .infinity)
-                                    .padding(.vertical, ZrpSpacing.sm)
+                                    .padding(.vertical, DuskVornSpacing.sm)
                             }
                             .buttonStyle(.borderedProminent)
-                            .tint(ZrpColor.red)
+                            .tint(DuskVornColor.red)
                             .disabled(viewModel.isWorking)
                         }
 
                         Text(verbatim: "This is a dry-run scan until you choose to delete. Files uploaded in the last 24 hours are always held back, in case an upload is still mid-flow.")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
-                    .padding(ZrpSpacing.lg)
+                    .padding(DuskVornSpacing.lg)
                 }
                 .refreshable { await viewModel.rescan() }
             }
@@ -165,11 +165,11 @@ struct AdminStorageCleanupView: View {
         HStack {
             Text(verbatim: label)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-            Spacer(minLength: ZrpSpacing.sm)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+            Spacer(minLength: DuskVornSpacing.sm)
             Text(verbatim: value)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
         }
     }
 }

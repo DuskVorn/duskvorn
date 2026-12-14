@@ -131,7 +131,7 @@ struct AdminReviewQueueView<Item: AdminReviewableItem>: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -193,7 +193,7 @@ struct AdminReviewQueueView<Item: AdminReviewableItem>: View {
                         .task { await viewModel.loadMoreIfNeeded(currentItem: item) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -204,38 +204,38 @@ struct AdminReviewQueueView<Item: AdminReviewableItem>: View {
         Button {
             selectedItem = item
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: item.reviewTitle)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     AdminStatusChip(status: item.status)
                 }
                 Text(verbatim: item.reviewDetailLine)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                HStack(spacing: ZrpSpacing.xs) {
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: "@\(item.reviewOwner.username)")
                     Text(verbatim: "\u{00B7}")
                     Text(verbatim: RelativeTime.compact(from: item.createdAt))
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 if let reason = item.rejectionReason, !reason.isEmpty {
                     Text(verbatim: "Reason: \(reason)")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }
@@ -249,11 +249,11 @@ struct AdminStatusChip: View {
 
     private var tint: Color {
         switch status {
-        case "PENDING_REVIEW", "PENDING": return ZrpColor.amber
-        case "ACTIVE", "APPROVED", "VERIFIED", "COMPLETED": return ZrpColor.green
-        case "REJECTED", "REMOVED", "SUSPENDED", "FAILED", "CANCELLED": return ZrpColor.red
-        case "PROCESSING", "PAYMENT_PENDING": return ZrpColor.blue
-        default: return ZrpColor.onSurfaceMuted
+        case "PENDING_REVIEW", "PENDING": return DuskVornColor.amber
+        case "ACTIVE", "APPROVED", "VERIFIED", "COMPLETED": return DuskVornColor.green
+        case "REJECTED", "REMOVED", "SUSPENDED", "FAILED", "CANCELLED": return DuskVornColor.red
+        case "PROCESSING", "PAYMENT_PENDING": return DuskVornColor.blue
+        default: return DuskVornColor.onSurfaceMuted
         }
     }
 
@@ -261,7 +261,7 @@ struct AdminStatusChip: View {
         Text(verbatim: status.replacingOccurrences(of: "_", with: " ").capitalized)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(tint)
-            .padding(.horizontal, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.sm)
             .padding(.vertical, 2)
             .background(tint.opacity(0.12), in: Capsule())
     }
@@ -285,7 +285,7 @@ struct AdminReviewActionSheet<Item: AdminReviewableItem>: View {
                     LabeledContent { Text(verbatim: "@\(item.reviewOwner.username)") } label: { Text(verbatim: "Submitted by") }
                     Text(verbatim: item.reviewDetailLine)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     LabeledContent { Text(verbatim: RelativeTime.compact(from: item.createdAt)) } label: { Text(verbatim: "Submitted") }
                 }
 
@@ -341,7 +341,7 @@ struct AdminReviewActionSheet<Item: AdminReviewableItem>: View {
                 if item.availableReviewActions.isEmpty {
                     Section {
                         Text(verbatim: "This item's current status has no available staff action.")
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
             }

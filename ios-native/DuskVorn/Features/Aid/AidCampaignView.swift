@@ -100,7 +100,7 @@ struct AidCampaignView: View {
                 detail(campaign)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navHelp))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -140,13 +140,13 @@ struct AidCampaignView: View {
 
     private func detail(_ campaign: HelpCampaign) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if let images = campaign.imageUrls, !images.isEmpty {
                     MediaGalleryView(imageURLs: images, isVideo: false)
                 }
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.md) {
-                    HStack(spacing: ZrpSpacing.sm) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         if let key = campaign.category.titleKey {
                             Label {
                                 Text(key)
@@ -154,33 +154,33 @@ struct AidCampaignView: View {
                                 Image(systemName: campaign.category.systemImage)
                             }
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                         }
                         if let location = campaign.location, !location.isEmpty {
                             Text(verbatim: location)
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
 
                     Text(verbatim: campaign.title)
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .fixedSize(horizontal: false, vertical: true)
 
                     if let organizer = campaign.organizer {
                         Button {
                             navigator.push(.profile(username: organizer.username))
                         } label: {
-                            HStack(spacing: ZrpSpacing.xs) {
+                            HStack(spacing: DuskVornSpacing.xs) {
                                 AvatarView(
                                     url: organizer.avatarUrl,
                                     displayName: organizer.displayName,
-                                    size: ZrpMetrics.avatarSmall
+                                    size: DuskVornMetrics.avatarSmall
                                 )
                                 Text(verbatim: organizer.displayName)
                                     .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(ZrpColor.onSurface)
+                                    .foregroundStyle(DuskVornColor.onSurface)
                                 VerifiedBadge(badgeType: organizer.badgeType)
                             }
                         }
@@ -193,17 +193,17 @@ struct AidCampaignView: View {
                     if let description = campaign.description, !description.isEmpty {
                         Text(verbatim: description)
                             .font(.body)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
                     }
 
                     offers(campaign)
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.bottom, ZrpSpacing.xxl)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.bottom, DuskVornSpacing.xxl)
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -215,10 +215,10 @@ struct AidCampaignView: View {
     private func offers(_ campaign: HelpCampaign) -> some View {
         let needs = campaign.offerableNeeds
         if !needs.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Text(.helpOfferHelpTitle)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 ForEach(needs) { need in
                     if let key = need.titleKey {
@@ -233,15 +233,15 @@ struct AidCampaignView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(ZrpColor.red)
-                            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(DuskVornColor.red)
+                            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                         }
                         .buttonStyle(.plain)
                     }
                 }
             }
-            .padding(.top, ZrpSpacing.md)
+            .padding(.top, DuskVornSpacing.md)
         }
     }
 }
@@ -266,7 +266,7 @@ private struct OfferHelpSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if let key = needType.titleKey {
                     Label {
                         Text(key)
@@ -274,7 +274,7 @@ private struct OfferHelpSheet: View {
                         Image(systemName: needType.systemImage)
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                 }
 
                 TextField(
@@ -284,14 +284,14 @@ private struct OfferHelpSheet: View {
                 )
                 .font(.body)
                 .lineLimit(4...12)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
 
                 Spacer()
             }
-            .padding(ZrpSpacing.lg)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .padding(DuskVornSpacing.lg)
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.helpOfferHelpTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

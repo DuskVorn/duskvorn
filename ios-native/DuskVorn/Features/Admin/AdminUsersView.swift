@@ -169,7 +169,7 @@ struct AdminUsersView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Users"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search username, name, email"))
@@ -222,7 +222,7 @@ struct AdminUsersView: View {
 
     private var filterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Picker(selection: $viewModel.roleFilter) {
                     ForEach(AdminRoleFilter.allCases) { role in
                         Text(verbatim: role.displayName).tag(role)
@@ -253,22 +253,22 @@ struct AdminUsersView: View {
                 if let stats = viewModel.stats {
                     Text(verbatim: "\(CountFormatting.exact(stats.total)) total \u{00B7} \(CountFormatting.exact(stats.banned)) banned")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        .padding(.leading, ZrpSpacing.sm)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        .padding(.leading, DuskVornSpacing.sm)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
     }
 
     private func filterChip(title: String) -> some View {
         Text(verbatim: title)
             .font(.caption.weight(.semibold))
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.sm)
-            .background(ZrpColor.surfaceHighest, in: Capsule())
-            .foregroundStyle(ZrpColor.onSurface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.sm)
+            .background(DuskVornColor.surfaceHighest, in: Capsule())
+            .foregroundStyle(DuskVornColor.onSurface)
     }
 
     private var list: some View {
@@ -279,7 +279,7 @@ struct AdminUsersView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentUser: user) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -290,35 +290,35 @@ struct AdminUsersView: View {
         Button {
             editingUserId = user.id
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: user.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         if user.banned {
                             Text(verbatim: "BANNED")
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 1)
-                                .background(Capsule().fill(ZrpColor.red))
+                                .background(Capsule().fill(DuskVornColor.red))
                         }
                     }
                     Text(verbatim: "@\(user.username)")
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     if let email = user.email {
                         Text(verbatim: email)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         roleChip(user.role)
                         if let badgeType = user.badgeType {
                             Text(verbatim: badgeType)
                                 .font(.caption2.weight(.medium))
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
                     .padding(.top, 2)
@@ -326,31 +326,31 @@ struct AdminUsersView: View {
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 
     private func roleChip(_ role: String) -> some View {
         let tint: Color = {
             switch role {
-            case "ADMIN": return ZrpColor.red
-            case "MODERATOR": return ZrpColor.amber
-            case "JOURNALIST": return ZrpColor.blue
-            default: return ZrpColor.onSurfaceMuted
+            case "ADMIN": return DuskVornColor.red
+            case "MODERATOR": return DuskVornColor.amber
+            case "JOURNALIST": return DuskVornColor.blue
+            default: return DuskVornColor.onSurfaceMuted
             }
         }()
         return Text(verbatim: role)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(tint)
-            .padding(.horizontal, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.sm)
             .padding(.vertical, 2)
             .background(tint.opacity(0.12), in: Capsule())
     }
@@ -419,11 +419,11 @@ struct AdminUserDetailSheet: View {
                             Text(verbatim: "Role")
                             Spacer()
                             Text(verbatim: "Journalist")
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                         Text(verbatim: "Journalist status is managed from the Journalists admin page (web only), not this role picker.")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     } else {
                         Picker(
                             selection: Binding(
@@ -463,7 +463,7 @@ struct AdminUserDetailSheet: View {
                         confirmingBan = true
                     } label: {
                         Text(verbatim: user.banned ? "Unban this account" : "Ban this account")
-                            .foregroundStyle(user.banned ? ZrpColor.onSurface : ZrpColor.red)
+                            .foregroundStyle(user.banned ? DuskVornColor.onSurface : DuskVornColor.red)
                     }
                     .disabled(viewModel.isWorking)
                 } footer: {

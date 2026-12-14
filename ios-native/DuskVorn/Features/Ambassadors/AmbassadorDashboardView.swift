@@ -69,11 +69,11 @@ final class AmbassadorDashboardViewModel: ObservableObject {
         }
     }
 
-    /// `https://zrp.one/signup?ref=<code>` - what the web dashboard's
+    /// `https://www.duskvorn.com/signup?ref=<code>` - what the web dashboard's
     /// "My Invitation Link" copies.
     var invitationLink: String? {
         guard let code = profile?.invitationCode, !code.isEmpty else { return nil }
-        return "https://zrp.one/signup?ref=\(code)"
+        return "https://www.duskvorn.com/signup?ref=\(code)"
     }
 }
 
@@ -101,7 +101,7 @@ struct AmbassadorDashboardView: View {
                 content(profile)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.ambassadorsDashboardTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -121,20 +121,20 @@ struct AmbassadorDashboardView: View {
     @ViewBuilder
     private func content(_ profile: AmbassadorProfile?) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if let profile {
                     switch profile.status {
                     case .pending:
                         notice(
                             title: .ambassadorsDashboardPendingTitle,
                             body: .ambassadorsDashboardPendingBody,
-                            tint: ZrpColor.amber
+                            tint: DuskVornColor.amber
                         )
                     case .rejected:
                         notice(
                             title: .ambassadorsDashboardRejectedTitle,
                             body: .ambassadorsDashboardRejectedBody,
-                            tint: ZrpColor.onSurfaceMuted,
+                            tint: DuskVornColor.onSurfaceMuted,
                             // The admin's own reason, when there is one.
                             // Somebody re-applying deserves to know what
                             // to change.
@@ -145,7 +145,7 @@ struct AmbassadorDashboardView: View {
                         notice(
                             title: .ambassadorsDashboardSuspendedTitle,
                             body: .ambassadorsDashboardSuspendedBody,
-                            tint: ZrpColor.red,
+                            tint: DuskVornColor.red,
                             detail: profile.suspensionReason
                         )
                     case .approved:
@@ -167,13 +167,13 @@ struct AmbassadorDashboardView: View {
                     notice(
                         title: .ambassadorsDashboardNotAppliedTitle,
                         body: .ambassadorsDashboardNotAppliedBody,
-                        tint: ZrpColor.onSurfaceMuted
+                        tint: DuskVornColor.onSurfaceMuted
                     )
                     applyButton(.ambassadorsDashboardNotAppliedCta)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -187,30 +187,30 @@ struct AmbassadorDashboardView: View {
         tint: Color,
         detail: String? = nil
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(title)
                 .font(.headline)
                 .foregroundStyle(tint)
             Text(body)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail, !detail.isEmpty {
                 Text(verbatim: detail)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(ZrpSpacing.sm)
+                    .padding(DuskVornSpacing.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm))
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -219,21 +219,21 @@ struct AmbassadorDashboardView: View {
             Text(label)
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, ZrpSpacing.md)
-                .background(ZrpColor.red)
+                .padding(.vertical, DuskVornSpacing.md)
+                .background(DuskVornColor.red)
                 .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         }
         .buttonStyle(.plain)
     }
 
     private func approved(_ profile: AmbassadorProfile) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
-            HStack(spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
+            HStack(spacing: DuskVornSpacing.lg) {
                 labelled(.ambassadorsDashboardMyCountry) {
                     Text(verbatim: profile.countryCode)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
                 // A level this build has no string for simply shows
                 // nothing rather than a placeholder dash, which would
@@ -242,23 +242,23 @@ struct AmbassadorDashboardView: View {
                     labelled(.ambassadorsDashboardMyLevel) {
                         Text(key)
                             .font(.headline)
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                 }
             }
 
             if let link = viewModel.invitationLink {
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     Text(.ambassadorsDashboardMyInvitationLink)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     HStack {
                         Text(verbatim: link)
                             .font(.caption.monospaced())
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                             .truncationMode(.middle)
-                        Spacer(minLength: ZrpSpacing.sm)
+                        Spacer(minLength: DuskVornSpacing.sm)
                         Button {
                             UIPasteboard.general.string = link
                             copied = true
@@ -267,17 +267,17 @@ struct AmbassadorDashboardView: View {
                         }
                         .accessibilityLabel(Text(.ambassadorsDashboardCopyLink))
                     }
-                    .padding(ZrpSpacing.sm)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm))
+                    .padding(DuskVornSpacing.sm)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm))
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -285,10 +285,10 @@ struct AmbassadorDashboardView: View {
         _ label: L10nKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(label)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -296,13 +296,13 @@ struct AmbassadorDashboardView: View {
     }
 
     private var codeOfConductPrompt: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.ambassadorsDashboardCodeUpdatedTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.amber)
+                .foregroundStyle(DuskVornColor.amber)
             Text(.ambassadorsDashboardCodeUpdatedBody)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Button {
@@ -317,50 +317,50 @@ struct AmbassadorDashboardView: View {
             }
             .disabled(viewModel.isAccepting)
             .buttonStyle(.plain)
-            .foregroundStyle(ZrpColor.red)
+            .foregroundStyle(DuskVornColor.red)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.amber.opacity(0.5), lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.amber.opacity(0.5), lineWidth: 1)
         )
     }
 
     @ViewBuilder
     private func details(_ profile: AmbassadorProfile) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             if let accepted = profile.codeOfConductAcceptedAt {
                 HStack {
                     Text(.ambassadorsDashboardCodeAcceptedOn)
-                    Spacer(minLength: ZrpSpacing.sm)
+                    Spacer(minLength: DuskVornSpacing.sm)
                     Text(verbatim: accepted.formatted(date: .abbreviated, time: .omitted))
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             if !profile.languages.isEmpty {
                 HStack(alignment: .top) {
                     Text(.ambassadorsApplyFieldLanguages)
-                    Spacer(minLength: ZrpSpacing.sm)
+                    Spacer(minLength: DuskVornSpacing.sm)
                     Text(verbatim: profile.languages.joined(separator: ", "))
                         .multilineTextAlignment(.trailing)
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             if let city = profile.cityRegion, !city.isEmpty {
                 HStack {
                     Text(.ambassadorsApplyFieldCityRegion)
-                    Spacer(minLength: ZrpSpacing.sm)
+                    Spacer(minLength: DuskVornSpacing.sm)
                     Text(verbatim: city)
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(.top, ZrpSpacing.sm)
+        .padding(.top, DuskVornSpacing.sm)
     }
 }

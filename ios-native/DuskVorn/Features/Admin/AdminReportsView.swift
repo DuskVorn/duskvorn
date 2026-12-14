@@ -144,7 +144,7 @@ struct AdminReportsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Reports"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -224,7 +224,7 @@ struct AdminReportsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentReport: report) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -235,34 +235,34 @@ struct AdminReportsView: View {
         Button {
             selectedReport = report
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: report.reason)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     statusChip(report.status)
                 }
                 Text(verbatim: targetSummary(report.target))
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(2)
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: "Reported by @\(report.reporter.username)")
                     Text(verbatim: "\u{00B7}")
                     Text(verbatim: RelativeTime.compact(from: report.createdAt))
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .contextMenu {
             if report.status != "pending" {
@@ -278,16 +278,16 @@ struct AdminReportsView: View {
     private func statusChip(_ status: String) -> some View {
         let tint: Color = {
             switch status {
-            case "pending": return ZrpColor.amber
-            case "reviewed": return ZrpColor.blue
-            case "actioned": return ZrpColor.red
-            default: return ZrpColor.onSurfaceMuted
+            case "pending": return DuskVornColor.amber
+            case "reviewed": return DuskVornColor.blue
+            case "actioned": return DuskVornColor.red
+            default: return DuskVornColor.onSurfaceMuted
             }
         }()
         return Text(verbatim: status.capitalized)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(tint)
-            .padding(.horizontal, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.sm)
             .padding(.vertical, 2)
             .background(tint.opacity(0.12), in: Capsule())
     }
@@ -334,7 +334,7 @@ struct AdminReportActionSheet: View {
                     if let details = report.details, !details.isEmpty {
                         Text(verbatim: details)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                     }
                     LabeledContent { Text(verbatim: "@\(report.reporter.username)") } label: { Text(verbatim: "Reported by") }
                     LabeledContent { Text(verbatim: RelativeTime.compact(from: report.createdAt)) } label: { Text(verbatim: "Filed") }
@@ -345,7 +345,7 @@ struct AdminReportActionSheet: View {
                 Section {
                     Text(verbatim: targetSummary(report.target))
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 } header: {
                     Text(verbatim: "Target")
                 }
@@ -359,7 +359,7 @@ struct AdminReportActionSheet: View {
                         if let note = report.actionNote, !note.isEmpty {
                             Text(verbatim: note)
                                 .font(.subheadline)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     } header: {
                         Text(verbatim: "Already resolved")

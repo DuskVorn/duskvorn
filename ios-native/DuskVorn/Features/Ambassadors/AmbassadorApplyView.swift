@@ -119,7 +119,7 @@ final class AmbassadorApplyViewModel: ObservableObject {
     }
 }
 
-/// Applying to become a ZRP Global Ambassador.
+/// Applying to become a DuskVorn Global Ambassador.
 ///
 /// Submitting creates a **PENDING** application and nothing more. No
 /// badge, no level, no privilege - an admin approves on a separate
@@ -138,17 +138,17 @@ struct AmbassadorApplyView: View {
                 Section {
                     Text(.ambassadorsApplySuccessTitle)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.green)
+                        .foregroundStyle(DuskVornColor.green)
                     Text(.ambassadorsApplySuccessBody)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } else if viewModel.isCheckingExisting {
                 Section {
                     HStack {
                         Spacer()
-                        ProgressView().tint(ZrpColor.red)
+                        ProgressView().tint(DuskVornColor.red)
                         Spacer()
                     }
                 }
@@ -164,7 +164,7 @@ struct AmbassadorApplyView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.ambassadorsApplyTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -191,22 +191,22 @@ struct AmbassadorApplyView: View {
         Section {
             switch viewModel.existingStatus {
             case .pending:
-                Text(.ambassadorsDashboardPendingTitle).font(.headline).foregroundStyle(ZrpColor.onSurface)
+                Text(.ambassadorsDashboardPendingTitle).font(.headline).foregroundStyle(DuskVornColor.onSurface)
                 Text(.ambassadorsDashboardPendingBody)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             case .suspended:
-                Text(.ambassadorsDashboardSuspendedTitle).font(.headline).foregroundStyle(ZrpColor.onSurface)
+                Text(.ambassadorsDashboardSuspendedTitle).font(.headline).foregroundStyle(DuskVornColor.onSurface)
                 Text(.ambassadorsDashboardSuspendedBody)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             default:
-                Text(.ambassadorsLevelsAmbassador).font(.headline).foregroundStyle(ZrpColor.onSurface)
+                Text(.ambassadorsLevelsAmbassador).font(.headline).foregroundStyle(DuskVornColor.onSurface)
                 Text(.ambassadorsApplyAlreadyAmbassador)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -214,10 +214,10 @@ struct AmbassadorApplyView: View {
                 Text(.ambassadorsDashboardTitle)
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.md)
-                    .background(ZrpColor.red)
+                    .padding(.vertical, DuskVornSpacing.md)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
             .buttonStyle(.plain)
         }
@@ -375,15 +375,15 @@ struct AmbassadorApplyView: View {
             // link opens it rather than this app paraphrasing a document
             // people are being asked to agree to. No force-unwrap: a
             // missing link is better than a crash on a constant.
-            if let url = URL(string: "https://zrp.one/community-code") {
+            if let url = URL(string: "https://www.duskvorn.com/community-code") {
                 Link(destination: url) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(.ambassadorsApplyCodeOfConductLinkPrefix)
                         Text(.ambassadorsApplyCodeOfConductLinkLabel)
                             .underline()
                     }
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -410,15 +410,15 @@ struct AmbassadorApplyView: View {
             if viewModel.countryCode.isEmpty {
                 Text(.ambassadorsApplyErrCountryRequired)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else if viewModel.motivation.trimmingCharacters(in: .whitespaces).isEmpty {
                 Text(.ambassadorsApplyErrMotivationRequired)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else if !viewModel.codeAccepted {
                 Text(.ambassadorsApplyErrCodeRequired)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
     }
