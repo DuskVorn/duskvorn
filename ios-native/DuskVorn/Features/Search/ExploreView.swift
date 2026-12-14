@@ -181,14 +181,14 @@ struct ExploreView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
 
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
 
             content
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.exploreTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadIfNeeded() }
@@ -224,7 +224,7 @@ struct ExploreView: View {
                         tagList
                     }
                 }
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
             .refreshable { await viewModel.load() }
@@ -239,7 +239,7 @@ struct ExploreView: View {
                 title: .onboardingNoSuggestions,
                 subtitle: nil
             )
-            .padding(.top, ZrpSpacing.xxl)
+            .padding(.top, DuskVornSpacing.xxl)
         } else {
             ForEach(viewModel.people) { user in
                 personRow(
@@ -267,26 +267,26 @@ struct ExploreView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(.iosExplorePeopleNearYouTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.iosExplorePeopleNearYouSubtitle)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.top, ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.top, DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
 
         if viewModel.nearbyPhase == .idle || viewModel.nearbyPhase == .loading {
             ProgressView()
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, ZrpSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.lg)
         } else if viewModel.nearbyPeople.isEmpty {
             Text(.iosExplorePeopleNearYouEmpty)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.bottom, ZrpSpacing.lg)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.bottom, DuskVornSpacing.lg)
         } else {
             ForEach(viewModel.nearbyPeople) { user in
                 personRow(
@@ -309,27 +309,27 @@ struct ExploreView: View {
         avatarUrl: String?,
         badgeType: String?
     ) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button {
                 navigator.push(.profile(username: username))
             } label: {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     AvatarView(
                         url: avatarUrl,
                         displayName: displayName,
-                        size: ZrpMetrics.avatarMedium
+                        size: DuskVornMetrics.avatarMedium
                     )
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: ZrpSpacing.xs) {
+                        HStack(spacing: DuskVornSpacing.xs) {
                             Text(verbatim: displayName)
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .lineLimit(1)
                             VerifiedBadge(badgeType: badgeType)
                         }
                         Text(verbatim: subtitle ?? "@\(username)")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                     }
                     Spacer(minLength: 0)
@@ -340,9 +340,9 @@ struct ExploreView: View {
 
             followButton(id: id, username: username)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 
@@ -353,13 +353,13 @@ struct ExploreView: View {
         } label: {
             Text(isFollowing ? L10nKey.actionFollowing : L10nKey.actionFollow)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(isFollowing ? ZrpColor.onSurface : .white)
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget - 8)
-                .background(isFollowing ? ZrpColor.surfaceElevated : ZrpColor.red, in: Capsule())
+                .foregroundStyle(isFollowing ? DuskVornColor.onSurface : .white)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget - 8)
+                .background(isFollowing ? DuskVornColor.surfaceElevated : DuskVornColor.red, in: Capsule())
                 .overlay(
                     Capsule().strokeBorder(
-                        isFollowing ? ZrpColor.outline : .clear,
+                        isFollowing ? DuskVornColor.outline : .clear,
                         lineWidth: 1
                     )
                 )
@@ -377,34 +377,34 @@ struct ExploreView: View {
                 title: .rightPanelNoTrending,
                 subtitle: nil
             )
-            .padding(.top, ZrpSpacing.xxl)
+            .padding(.top, DuskVornSpacing.xxl)
         } else {
             ForEach(viewModel.hashtags) { hashtag in
                 Button {
                     navigator.push(.hashtag(tag: hashtag.tag))
                 } label: {
-                    HStack(spacing: ZrpSpacing.md) {
+                    HStack(spacing: DuskVornSpacing.md) {
                         Image(systemName: "number")
                             .font(.headline)
-                            .foregroundStyle(ZrpColor.red)
-                            .frame(width: ZrpMetrics.avatarSmall)
+                            .foregroundStyle(DuskVornColor.red)
+                            .frame(width: DuskVornMetrics.avatarSmall)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: "#\(hashtag.tag)")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .lineLimit(1)
                             Text(.explorePostCount, ["n": CountFormatting.exact(hashtag.count)])
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                         Spacer(minLength: 0)
                     }
-                    .padding(ZrpSpacing.lg)
+                    .padding(DuskVornSpacing.lg)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .overlay(alignment: .bottom) {
-                    Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+                    Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
                 }
             }
         }

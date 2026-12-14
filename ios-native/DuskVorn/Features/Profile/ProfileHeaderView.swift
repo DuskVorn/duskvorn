@@ -22,19 +22,19 @@ struct ProfileHeaderView: View {
     private static let joinedFormatter: DateFormatter = {
         let formatter = DateFormatter()
         // Locale-appropriate month + year ordering rather than a fixed
-        // format, which reads wrong in most of ZRP's 25 languages.
+        // format, which reads wrong in most of DuskVorn's 25 languages.
         formatter.setLocalizedDateFormatFromTemplate("MMMMy")
         return formatter
     }()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             cover
             identity
             if let bio = profile.bio, !bio.isEmpty {
                 Text(verbatim: bio)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
             }
             metadata
@@ -42,10 +42,10 @@ struct ProfileHeaderView: View {
             impact
             milestoneBadges
         }
-        .padding(.bottom, ZrpSpacing.md)
-        .background(ZrpColor.surface)
+        .padding(.bottom, DuskVornSpacing.md)
+        .background(DuskVornColor.surface)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outline).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outline).frame(height: 0.5)
         }
     }
 
@@ -66,7 +66,7 @@ struct ProfileHeaderView: View {
                         )
                     } label: {
                         RemoteImage(url: coverUrl, targetSize: 200) {
-                            ZrpColor.surfaceHighest
+                            DuskVornColor.surfaceHighest
                         }
                         .scaledToFill()
                     }
@@ -79,7 +79,7 @@ struct ProfileHeaderView: View {
                     // brand treatment rather than an empty grey band. There
                     // is nothing to view full-size, so this stays decorative.
                     LinearGradient(
-                        colors: [ZrpColor.red.opacity(0.7), ZrpColor.darkRed.opacity(0.5)],
+                        colors: [DuskVornColor.red.opacity(0.7), DuskVornColor.darkRed.opacity(0.5)],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
@@ -92,7 +92,7 @@ struct ProfileHeaderView: View {
 
             avatarButton
         }
-        .padding(.bottom, ZrpMetrics.avatarLarge / 2)
+        .padding(.bottom, DuskVornMetrics.avatarLarge / 2)
         .fullScreenCover(item: $mediaPresentation) { item in
             FullScreenMediaView(urls: item.urls, isVideo: item.isVideo, startIndex: item.startIndex)
         }
@@ -108,9 +108,9 @@ struct ProfileHeaderView: View {
         let avatar = AvatarView(
             url: profile.avatarUrl,
             displayName: profile.displayName,
-            size: ZrpMetrics.avatarLarge
+            size: DuskVornMetrics.avatarLarge
         )
-        .overlay(Circle().strokeBorder(ZrpColor.background, lineWidth: 4))
+        .overlay(Circle().strokeBorder(DuskVornColor.background, lineWidth: 4))
 
         if let avatarUrl = profile.avatarUrl, !avatarUrl.isEmpty {
             Button {
@@ -126,32 +126,32 @@ struct ProfileHeaderView: View {
             .accessibilityLabel(
                 Text(verbatim: L10n.string(.profileViewPhotoAria, ["name": profile.displayName]))
             )
-            .padding(.leading, ZrpSpacing.lg)
-            .offset(y: ZrpMetrics.avatarLarge / 2)
+            .padding(.leading, DuskVornSpacing.lg)
+            .offset(y: DuskVornMetrics.avatarLarge / 2)
         } else {
             avatar
-                .padding(.leading, ZrpSpacing.lg)
-                .offset(y: ZrpMetrics.avatarLarge / 2)
+                .padding(.leading, DuskVornSpacing.lg)
+                .offset(y: DuskVornMetrics.avatarLarge / 2)
         }
     }
 
     private var identity: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: profile.displayName)
                         .font(.title2.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     VerifiedBadge(badgeType: profile.badgeType, size: 18)
                 }
                 Text(verbatim: profile.handle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            Spacer(minLength: ZrpSpacing.md)
+            Spacer(minLength: DuskVornSpacing.md)
             followControl
         }
-        .padding(.horizontal, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 
     @ViewBuilder
@@ -168,12 +168,12 @@ struct ProfileHeaderView: View {
                 Text(.profileEditProfileButton)
                     .font(.subheadline.weight(.semibold))
                     .frame(minWidth: 100)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .background(ZrpColor.surfaceHighest)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .background(DuskVornColor.surfaceHighest)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .clipShape(Capsule())
-                    .overlay(Capsule().strokeBorder(ZrpColor.outline, lineWidth: 1))
+                    .overlay(Capsule().strokeBorder(DuskVornColor.outline, lineWidth: 1))
             }
         } else {
             // A private account the viewer has already sent a request to
@@ -189,7 +189,7 @@ struct ProfileHeaderView: View {
                 Group {
                     if isTogglingFollow {
                         ProgressView()
-                            .tint(profile.isFollowing || profile.isRequested ? ZrpColor.onSurface : .white)
+                            .tint(profile.isFollowing || profile.isRequested ? DuskVornColor.onSurface : .white)
                     } else {
                         Text(
                             profile.isFollowing ? L10nKey.actionFollowing
@@ -200,16 +200,16 @@ struct ProfileHeaderView: View {
                     }
                 }
                 .frame(minWidth: 100)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .padding(.horizontal, ZrpSpacing.lg)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .padding(.horizontal, DuskVornSpacing.lg)
                 .background(
-                    profile.isFollowing || profile.isRequested ? ZrpColor.surfaceHighest : ZrpColor.red
+                    profile.isFollowing || profile.isRequested ? DuskVornColor.surfaceHighest : DuskVornColor.red
                 )
-                .foregroundStyle(profile.isFollowing || profile.isRequested ? ZrpColor.onSurface : .white)
+                .foregroundStyle(profile.isFollowing || profile.isRequested ? DuskVornColor.onSurface : .white)
                 .clipShape(Capsule())
                 .overlay(
                     Capsule().strokeBorder(
-                        profile.isFollowing || profile.isRequested ? ZrpColor.outline : .clear,
+                        profile.isFollowing || profile.isRequested ? DuskVornColor.outline : .clear,
                         lineWidth: 1
                     )
                 )
@@ -230,12 +230,12 @@ struct ProfileHeaderView: View {
         // website, and join date at once, and at large Dynamic Type sizes
         // they will not fit on one line.
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: ZrpSpacing.lg) { metadataItems }
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) { metadataItems }
+            HStack(spacing: DuskVornSpacing.lg) { metadataItems }
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) { metadataItems }
         }
         .font(.footnote)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
-        .padding(.horizontal, ZrpSpacing.lg)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 
     @ViewBuilder
@@ -250,7 +250,7 @@ struct ProfileHeaderView: View {
             Link(destination: url) {
                 Label { Text(verbatim: website) } icon: { Image(systemName: "link") }
             }
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
         }
         Label {
             Text(verbatim: L10n.string(.profileJoined) + " " + Self.joinedFormatter.string(from: profile.createdAt))
@@ -260,7 +260,7 @@ struct ProfileHeaderView: View {
     }
 
     private var stats: some View {
-        HStack(spacing: ZrpSpacing.xl) {
+        HStack(spacing: DuskVornSpacing.xl) {
             stat(count: profile.counts.posts, label: .profilePosts, route: nil)
             stat(
                 count: profile.counts.followers,
@@ -274,8 +274,8 @@ struct ProfileHeaderView: View {
             )
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.top, ZrpSpacing.xs)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.top, DuskVornSpacing.xs)
     }
 
     /// What this account has sent to charity, and the platform's own
@@ -293,7 +293,7 @@ struct ProfileHeaderView: View {
     @ViewBuilder
     private var impact: some View {
         if let amount = profile.charityContributionUsdc {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Label {
                     Text(.profileImpact, ["amount": Self.usdc(amount)])
                         .font(.caption)
@@ -301,22 +301,22 @@ struct ProfileHeaderView: View {
                     Image(systemName: "heart.fill")
                         .font(.caption)
                 }
-                .foregroundStyle(ZrpColor.red)
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.xs)
-                .background(ZrpColor.red.opacity(0.1))
+                .foregroundStyle(DuskVornColor.red)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.xs)
+                .background(DuskVornColor.red.opacity(0.1))
                 .clipShape(Capsule())
 
                 // The share is the website's own constant, passed as a
                 // parameter there too - not a number invented here.
                 Text(.profileCharityNote, ["pct": CountFormatting.exact(Self.charitySharePercent)])
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.top, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.top, DuskVornSpacing.sm)
         }
     }
 
@@ -347,46 +347,46 @@ struct ProfileHeaderView: View {
         let earned = (profile.milestones ?? []).filter { $0.localizedTitle != nil }
         if !earned.isEmpty {
             LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: 110), spacing: ZrpSpacing.sm)],
+                columns: [GridItem(.adaptive(minimum: 110), spacing: DuskVornSpacing.sm)],
                 alignment: .leading,
-                spacing: ZrpSpacing.sm
+                spacing: DuskVornSpacing.sm
             ) {
                 ForEach(earned) { milestone in
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: milestone.icon)
                             .font(.caption)
                         Text(verbatim: milestone.localizedTitle ?? "")
                             .font(.caption.weight(.medium))
                             .lineLimit(1)
                     }
-                    .padding(.horizontal, ZrpSpacing.sm)
-                    .padding(.vertical, ZrpSpacing.xs)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .background(ZrpColor.surfaceElevated)
+                    .padding(.horizontal, DuskVornSpacing.sm)
+                    .padding(.vertical, DuskVornSpacing.xs)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .background(DuskVornColor.surfaceElevated)
                     .clipShape(Capsule())
-                    .overlay(Capsule().strokeBorder(ZrpColor.outline, lineWidth: 1))
+                    .overlay(Capsule().strokeBorder(DuskVornColor.outline, lineWidth: 1))
                     // One element per badge, read as "icon, label" -
                     // the emoji alone would be announced by name.
                     .accessibilityElement(children: .combine)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.top, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.top, DuskVornSpacing.sm)
         }
     }
 
     @ViewBuilder
     private func stat(count: Int, label: L10nKey, route: Route?) -> some View {
-        let content = HStack(spacing: ZrpSpacing.xs) {
+        let content = HStack(spacing: DuskVornSpacing.xs) {
             Text(verbatim: CountFormatting.compact(count) ?? "0")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .monospacedDigit()
             Text(label)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .frame(minHeight: ZrpMetrics.minTouchTarget)
+        .frame(minHeight: DuskVornMetrics.minTouchTarget)
 
         if let route {
             Button { navigator.push(route) } label: { content }

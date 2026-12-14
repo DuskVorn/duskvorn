@@ -40,10 +40,10 @@ struct PostReactionsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             if !grouped.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         ForEach(grouped, id: \.emoji) { group in
                             pill(group.emoji, count: group.count, isMine: group.mine)
                         }
@@ -62,10 +62,10 @@ struct PostReactionsView: View {
                 } label: {
                     Label { Text(.iosPostAddReaction) } icon: { Image(systemName: "face.smiling") }
                         .font(.caption.weight(.medium))
-                        .padding(.horizontal, ZrpSpacing.md)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.surfaceHighest)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .padding(.horizontal, DuskVornSpacing.md)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.surfaceHighest)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .clipShape(Capsule())
                 }
                 .accessibilityLabel(Text(.iosPostAddReaction))
@@ -87,15 +87,15 @@ struct PostReactionsView: View {
 
     private func pill(_ emoji: String, count: Int, isMine: Bool) -> some View {
         Button { toggle(emoji) } label: {
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(verbatim: emoji)
                 Text(verbatim: CountFormatting.exact(count))
                     .font(.caption.monospacedDigit())
             }
-            .padding(.horizontal, ZrpSpacing.md)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
-            .background(isMine ? ZrpColor.red.opacity(0.15) : ZrpColor.surfaceHighest)
-            .foregroundStyle(isMine ? ZrpColor.red : ZrpColor.onSurface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+            .background(isMine ? DuskVornColor.red.opacity(0.15) : DuskVornColor.surfaceHighest)
+            .foregroundStyle(isMine ? DuskVornColor.red : DuskVornColor.onSurface)
             .clipShape(Capsule())
         }
         .buttonStyle(.plain)

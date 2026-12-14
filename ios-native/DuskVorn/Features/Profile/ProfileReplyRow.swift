@@ -17,58 +17,58 @@ struct ProfileReplyRow: View {
         Button {
             navigator.push(.postDetail(postId: reply.postId, preloaded: nil, targetCommentId: nil))
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 if let target = reply.replyTo {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Image(systemName: "arrowshape.turn.up.left")
                             .font(.caption2)
                         Text(.iosCommentReplyingTo, ["name": target.author.displayName])
                             .font(.caption)
                     }
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                     Text(verbatim: target.content)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(2)
-                        .padding(.leading, ZrpSpacing.md)
+                        .padding(.leading, DuskVornSpacing.md)
                         .overlay(alignment: .leading) {
                             Rectangle()
-                                .fill(ZrpColor.outline)
+                                .fill(DuskVornColor.outline)
                                 .frame(width: 1)
                                 .accessibilityHidden(true)
                         }
                 }
 
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     AvatarView(
                         url: reply.author.avatarUrl,
                         displayName: reply.author.displayName,
-                        size: ZrpMetrics.avatarSmall
+                        size: DuskVornMetrics.avatarSmall
                     )
                     Text(verbatim: reply.author.displayName)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     VerifiedBadge(badgeType: reply.author.badgeType, size: 12)
                     Spacer(minLength: 0)
                     Text(verbatim: RelativeTime.compact(from: reply.createdAt))
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 Text(verbatim: reply.content)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
     }

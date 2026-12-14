@@ -49,7 +49,7 @@ struct AccountSettingsView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.settingsAccountInfo))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -69,7 +69,7 @@ struct AccountSettingsView: View {
             Section {
                 LabeledContent {
                     Text(verbatim: status.username)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } label: {
                     Text(.settingsCurrentUsername)
                 }
@@ -93,14 +93,14 @@ struct AccountSettingsView: View {
                     // and then be refused is the worse version of this.
                     Text(.settingsCooldownNote, ["n": CountFormatting.exact(status.cooldownDays)])
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             } header: {
                 Text(.settingsUsernameTitle)
             } footer: {
                 if let usernameMessage {
                     Text(verbatim: usernameMessage.text)
-                        .foregroundStyle(usernameMessage.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(usernameMessage.isError ? DuskVornColor.red : DuskVornColor.green)
                 } else {
                     Text(.settingsUsernameHint)
                 }
@@ -133,7 +133,7 @@ struct AccountSettingsView: View {
             } footer: {
                 if let emailMessage {
                     Text(verbatim: emailMessage.text)
-                        .foregroundStyle(emailMessage.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(emailMessage.isError ? DuskVornColor.red : DuskVornColor.green)
                 } else {
                     Text(.settingsEmailVerifyNote)
                 }

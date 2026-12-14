@@ -132,7 +132,7 @@ struct PostQuotesView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.quotesTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task {

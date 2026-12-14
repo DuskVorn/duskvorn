@@ -108,7 +108,7 @@ struct ApiKeysView: View {
                 list
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.apiKeysTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -154,27 +154,27 @@ struct ApiKeysView: View {
     }
 
     private func upgradeNotice(_ message: String) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: "key")
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(.apiKeysUpgradeRequired)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(verbatim: message)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             // No upgrade button, for the same store-policy reason as
             // the team screen: a plan purchase is not an in-app surface.
             Text(.apiKeysUpgradeDesc)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -184,7 +184,7 @@ struct ApiKeysView: View {
                 if viewModel.keys.isEmpty {
                     Text(.apiKeysNoKeysYet)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     ForEach(viewModel.keys) { key in
@@ -194,7 +194,7 @@ struct ApiKeysView: View {
             } header: {
                 HStack {
                     Text(.apiKeysYourKeys)
-                    Spacer(minLength: ZrpSpacing.sm)
+                    Spacer(minLength: DuskVornSpacing.sm)
                     Text(verbatim: CountFormatting.exact(viewModel.keys.count))
                 }
             }
@@ -202,11 +202,11 @@ struct ApiKeysView: View {
             Section {
                 Text(.apiKeysSecurityDesc)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(.apiKeysRateLimitingDesc)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             } header: {
                 Text(.apiKeysSecurity)
@@ -232,12 +232,12 @@ struct ApiKeysView: View {
     }
 
     private func row(_ key: ApiKeyRecord) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(verbatim: key.name)
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 if let created = key.createdAt {
                     label(.apiKeysColCreated, created.formatted(date: .abbreviated, time: .omitted))
                 }
@@ -255,7 +255,7 @@ struct ApiKeysView: View {
                     ?? L10n.string(.apiKeysNever)
             )
         }
-        .padding(.vertical, ZrpSpacing.xs)
+        .padding(.vertical, DuskVornSpacing.xs)
         .swipeActions(edge: .trailing) {
             Button(role: .destructive) { confirmingRevoke = key } label: {
                 Text(.apiKeysRevokedTitle)
@@ -268,12 +268,12 @@ struct ApiKeysView: View {
     }
 
     private func label(_ key: L10nKey, _ value: String) -> some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             Text(key)
             Text(verbatim: value)
         }
         .font(.caption2)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
     }
 }
 
@@ -315,7 +315,7 @@ struct GenerateApiKeySheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.apiKeysGenerateDialogTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -365,20 +365,20 @@ struct NewApiKeySheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.apiKeysCopyNowWarning)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.amber)
+                    .foregroundStyle(DuskVornColor.amber)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(verbatim: created.plainKey)
                     .font(.caption.monospaced())
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(ZrpSpacing.md)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .padding(DuskVornSpacing.md)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                 Button {
                     UIPasteboard.general.string = created.plainKey
@@ -391,23 +391,23 @@ struct NewApiKeySheet: View {
                     }
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.md)
-                    .background(ZrpColor.red)
+                    .padding(.vertical, DuskVornSpacing.md)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                 }
                 .buttonStyle(.plain)
 
                 Text(.apiKeysSecurityDesc)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Spacer(minLength: 0)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.apiKeysKeyGenerated))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

@@ -37,21 +37,21 @@ struct CommentRowView: View {
     /// readable on a 320-point screen instead of collapsing into a
     /// column two words wide.
     private var indent: CGFloat {
-        CGFloat(min(depth, 4)) * ZrpSpacing.lg
+        CGFloat(min(depth, 4)) * DuskVornSpacing.lg
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             if depth > 0 {
                 Rectangle()
-                    .fill(ZrpColor.outline)
+                    .fill(DuskVornColor.outline)
                     .frame(width: 1)
                     .padding(.leading, indent)
-                    .padding(.trailing, ZrpSpacing.md)
+                    .padding(.trailing, DuskVornSpacing.md)
                     .accessibilityHidden(true)
             }
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 header
                 // Post text has always gone through `LinkifiedText`; this
                 // row rendered its own text with a plain `Text(verbatim:)`
@@ -62,7 +62,7 @@ struct CommentRowView: View {
                     content: comment.content,
                     onHashtag: { navigator.push(.hashtag(tag: $0)) },
                     onMention: { navigator.push(.profile(username: $0)) },
-                    onZrpLink: { navigator.push($0) },
+                    onDuskVornLink: { navigator.push($0) },
                     font: .subheadline
                 )
                 .fixedSize(horizontal: false, vertical: true)
@@ -71,12 +71,12 @@ struct CommentRowView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
-        .background(isHighlighted ? ZrpColor.red.opacity(0.12) : Color.clear)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
+        .background(isHighlighted ? DuskVornColor.red.opacity(0.12) : Color.clear)
         .animation(.easeOut(duration: 0.6), value: isHighlighted)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .confirmationDialog(
             Text(.iosCommentDeleteConfirmTitle),
@@ -92,19 +92,19 @@ struct CommentRowView: View {
     }
 
     private var header: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             Button {
                 navigator.push(.profile(username: comment.author.username))
             } label: {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     AvatarView(
                         url: comment.author.avatarUrl,
                         displayName: comment.author.displayName,
-                        size: ZrpMetrics.avatarSmall
+                        size: DuskVornMetrics.avatarSmall
                     )
                     Text(verbatim: comment.author.displayName)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     VerifiedBadge(badgeType: comment.author.badgeType, size: 12)
                 }
@@ -119,7 +119,7 @@ struct CommentRowView: View {
 
             Text(verbatim: RelativeTime.compact(from: comment.createdAt))
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .accessibilityLabel(
                     Text(verbatim: RelativeTime.accessible(from: comment.createdAt))
                 )
@@ -160,8 +160,8 @@ struct CommentRowView: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Text(.iosA11yPostOptions))
@@ -174,20 +174,20 @@ struct CommentRowView: View {
     private var translation: some View {
         if interaction.isTranslating {
             ProgressView()
-                .tint(ZrpColor.onSurfaceMuted)
+                .tint(DuskVornColor.onSurfaceMuted)
         } else if interaction.translationFailed {
             Text(.iosPostTranslationUnavailable)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         } else if interaction.isShowingTranslation, let text = interaction.translation {
             Text(verbatim: text)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, ZrpSpacing.md)
+                .padding(.leading, DuskVornSpacing.md)
                 .overlay(alignment: .leading) {
                     Rectangle()
-                        .fill(ZrpColor.outline)
+                        .fill(DuskVornColor.outline)
                         .frame(width: 2)
                         .accessibilityHidden(true)
                 }
@@ -195,12 +195,12 @@ struct CommentRowView: View {
     }
 
     private var actions: some View {
-        HStack(spacing: ZrpSpacing.lg) {
+        HStack(spacing: DuskVornSpacing.lg) {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 onLike()
             } label: {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Image(systemName: interaction.liked ? "heart.fill" : "heart")
                         .font(.caption)
                     if let count = CountFormatting.compact(interaction.likeCount) {
@@ -209,8 +209,8 @@ struct CommentRowView: View {
                             .monospacedDigit()
                     }
                 }
-                .foregroundStyle(interaction.liked ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(interaction.liked ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -225,8 +225,8 @@ struct CommentRowView: View {
             Button(action: onReply) {
                 Text(.postDetailReply)
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -240,7 +240,7 @@ struct CommentRowView: View {
             counterButton(
                 systemImage: "arrow.2.squarepath",
                 isOn: interaction.reposted,
-                tint: ZrpColor.green,
+                tint: DuskVornColor.green,
                 count: interaction.repostCount,
                 action: onRepost
             )
@@ -254,7 +254,7 @@ struct CommentRowView: View {
             counterButton(
                 systemImage: interaction.bookmarked ? "bookmark.fill" : "bookmark",
                 isOn: interaction.bookmarked,
-                tint: ZrpColor.red,
+                tint: DuskVornColor.red,
                 count: interaction.bookmarkCount,
                 action: onBookmark
             )
@@ -283,7 +283,7 @@ struct CommentRowView: View {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             action()
         } label: {
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Image(systemName: systemImage)
                     .font(.caption)
                 if let text = CountFormatting.compact(count) {
@@ -292,8 +292,8 @@ struct CommentRowView: View {
                         .monospacedDigit()
                 }
             }
-            .foregroundStyle(isOn ? tint : ZrpColor.onSurfaceMuted)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
+            .foregroundStyle(isOn ? tint : DuskVornColor.onSurfaceMuted)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -32,7 +32,7 @@ final class PlayHomeViewModel: ObservableObject {
     }
 }
 
-/// ZRP PLAY.
+/// DuskVorn PLAY.
 ///
 /// Today's challenge, what is trending, the top of the leaderboard, and
 /// the viewer's own standing - all from `GET /api/play/home`, which
@@ -59,7 +59,7 @@ struct PlayHomeView: View {
                 content(home)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navPlay))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -92,7 +92,7 @@ struct PlayHomeView: View {
 
     private func content(_ home: PlayHome) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 if let profile = home.myProfile {
                     standing(profile)
                 }
@@ -100,8 +100,8 @@ struct PlayHomeView: View {
                 trending(home.trending)
                 leaderboard(home.topLeaderboard)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -111,21 +111,21 @@ struct PlayHomeView: View {
     /// server's own `xpProgress`, never recalculated here. The level
     /// curve is the backend's to define.
     private func standing(_ profile: PlayProfile) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             HStack {
                 Text(.playLevel, ["n": CountFormatting.exact(profile.level)])
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer()
                 Text(.playXp, ["n": CountFormatting.exact(profile.totalXp)])
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             }
 
             ProgressView(value: profile.levelFraction)
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
-            HStack(spacing: ZrpSpacing.lg) {
+            HStack(spacing: DuskVornSpacing.lg) {
                 if let streak = profile.currentStreak {
                     stat(.playLongestStreak, value: streak)
                 }
@@ -134,9 +134,9 @@ struct PlayHomeView: View {
                 }
             }
         }
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -144,19 +144,19 @@ struct PlayHomeView: View {
         VStack(alignment: .leading, spacing: 1) {
             Text(verbatim: CountFormatting.exact(value))
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(key)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 
     @ViewBuilder
     private func daily(_ challenge: PlayChallenge?) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.playTodaysChallenge)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             if let challenge {
                 Button {
@@ -168,7 +168,7 @@ struct PlayHomeView: View {
             } else {
                 Text(.playNoDailyChallenge)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
     }
@@ -182,15 +182,15 @@ struct PlayHomeView: View {
         // tapped. Filtered out of browsing instead, matching the Android
         // sibling's `filterPlayableChallenges`.
         let playable = challenges.filter { $0.type != .unknown }
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.playTrending)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             if playable.isEmpty {
                 Text(.playNoTrendingYet)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 ForEach(playable) { challenge in
                     Button {
@@ -206,18 +206,18 @@ struct PlayHomeView: View {
 
     @ViewBuilder
     private func leaderboard(_ entries: [PlayLeaderboardEntry]) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             HStack {
                 Text(.playLeaderboard)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer()
                 Button {
                     navigator.push(.playLeaderboard)
                 } label: {
                     Text(.playViewLeaderboard)
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 .buttonStyle(.plain)
             }
@@ -225,7 +225,7 @@ struct PlayHomeView: View {
             if entries.isEmpty {
                 Text(.playNoLeaderboardData)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 ForEach(entries) { entry in
                     PlayLeaderboardRow(entry: entry)
@@ -242,36 +242,36 @@ struct PlayChallengeCard: View {
     let isDaily: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 if let key = challenge.type.titleKey {
                     Text(key)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 if let key = challenge.difficulty?.titleKey {
                     Text(key)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Spacer(minLength: 0)
                 if isDaily, challenge.alreadyPlayed == true {
                     Text(.playPlayed)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.green)
+                        .foregroundStyle(DuskVornColor.green)
                 }
             }
 
             Text(verbatim: challenge.title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let description = challenge.description, !description.isEmpty {
                 Text(verbatim: description)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
             }
@@ -279,13 +279,13 @@ struct PlayChallengeCard: View {
             if let plays = challenge.playCount, plays > 0 {
                 Text(.playPlays, ["n": CountFormatting.exact(plays)])
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -300,7 +300,7 @@ struct PlayLeaderboardRow: View {
 
     var body: some View {
         content
-            .padding(.vertical, ZrpSpacing.xs)
+            .padding(.vertical, DuskVornSpacing.xs)
             .accessibilityElement(children: .combine)
     }
 
@@ -319,29 +319,29 @@ struct PlayLeaderboardRow: View {
     }
 
     private func row(user: PostAuthor?) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             if let rank = entry.rank {
                 Text(verbatim: CountFormatting.exact(rank))
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .frame(minWidth: 24, alignment: .trailing)
             }
             if let user {
                 AvatarView(
                     url: user.avatarUrl,
                     displayName: user.displayName,
-                    size: ZrpMetrics.avatarSmall
+                    size: DuskVornMetrics.avatarSmall
                 )
                 Text(verbatim: user.displayName)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(1)
                 VerifiedBadge(badgeType: user.badgeType)
             }
             Spacer(minLength: 0)
             Text(.playXp, ["n": CountFormatting.exact(entry.totalXp)])
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 }
@@ -372,23 +372,23 @@ struct PlayLeaderboardView: View {
                         LazyVStack(spacing: 0) {
                             ForEach(viewModel.entries) { entry in
                                 PlayLeaderboardRow(entry: entry)
-                                    .padding(.horizontal, ZrpSpacing.lg)
-                                    .padding(.vertical, ZrpSpacing.sm)
+                                    .padding(.horizontal, DuskVornSpacing.lg)
+                                    .padding(.vertical, DuskVornSpacing.sm)
                                     .overlay(alignment: .bottom) {
                                         Rectangle()
-                                            .fill(ZrpColor.outlineFaint)
+                                            .fill(DuskVornColor.outlineFaint)
                                             .frame(height: 0.5)
                                     }
                             }
                         }
-                        .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                        .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                         .frame(maxWidth: .infinity)
                     }
                     .refreshable { await viewModel.load() }
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.playLeaderboardTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadIfNeeded() }
