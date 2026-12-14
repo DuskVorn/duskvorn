@@ -92,7 +92,7 @@ struct TrustUser: Decodable, Equatable {
 }
 
 /// One signal. `category` is one of `SECURITY`, `PROFILE`, `HISTORY`,
-/// `COMMUNITY`, and the legacy `ZRP` wire category (displayed as DuskVorn) - the five the website groups by. A category the
+/// `COMMUNITY`, and the legacy platform wire category (displayed as DuskVorn) - the five the website groups by. A category the
 /// backend adds later would simply not be grouped, rather than being
 /// dropped.
 struct TrustSignal: Decodable, Identifiable, Equatable {
