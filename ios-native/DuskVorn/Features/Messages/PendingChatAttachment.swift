@@ -19,7 +19,7 @@ struct PickedDocument: Equatable {
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
 
         let destination = FileManager.default.temporaryDirectory
-            .appendingPathComponent("zrp-doc-\(UUID().uuidString)")
+            .appendingPathComponent("duskvorn-doc-\(UUID().uuidString)")
             .appendingPathExtension(source.pathExtension)
 
         try FileManager.default.copyItem(at: source, to: destination)

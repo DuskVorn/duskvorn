@@ -40,7 +40,7 @@ struct ConversationView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: viewModel.partner.displayName))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) { composer }
@@ -175,7 +175,7 @@ struct ConversationView: View {
     private var thread: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: ZrpSpacing.sm) {
+                LazyVStack(spacing: DuskVornSpacing.sm) {
                     loadOlderControl(proxy)
 
                     ForEach(viewModel.messages) { message in
@@ -199,9 +199,9 @@ struct ConversationView: View {
                         .id(message.id)
                     }
                 }
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.md)
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.md)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -236,14 +236,14 @@ struct ConversationView: View {
     @ViewBuilder
     private func loadOlderControl(_ proxy: ScrollViewProxy) -> some View {
         if viewModel.isLoadingOlder {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 ProgressView()
                 Text(.feedLoadingMore)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.sm)
         } else if viewModel.canLoadOlder {
             Button {
                 // The message currently at the top, captured before the
@@ -262,10 +262,10 @@ struct ConversationView: View {
                 Text(.feedLoadMore)
                     .font(.footnote.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.sm)
+                    .padding(.vertical, DuskVornSpacing.sm)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(ZrpColor.red)
+            .foregroundStyle(DuskVornColor.red)
         }
     }
 
@@ -274,11 +274,11 @@ struct ConversationView: View {
         if viewModel.partnerIsTyping {
             Text(.chatTyping)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.xs)
-                .background(ZrpColor.surfaceElevated, in: Capsule())
-                .padding(.top, ZrpSpacing.sm)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.xs)
+                .background(DuskVornColor.surfaceElevated, in: Capsule())
+                .padding(.top, DuskVornSpacing.sm)
                 .transition(.opacity)
                 .animation(.easeInOut(duration: 0.15), value: viewModel.partnerIsTyping)
         }
@@ -287,24 +287,24 @@ struct ConversationView: View {
     private var composer: some View {
         VStack(spacing: 0) {
             if let target = viewModel.replyTarget {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(.iosChatReplyingTo, [
                         "name": target.sender?.displayName ?? viewModel.partner.displayName,
                     ])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
                     Spacer(minLength: 0)
                     Button { viewModel.replyTarget = nil } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
-                            .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                            .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                             .contentShape(Rectangle())
                     }
                     .accessibilityLabel(Text(.iosCommentCancelReply))
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.top, ZrpSpacing.xs)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.top, DuskVornSpacing.xs)
             }
 
             if let pending = viewModel.pendingImage {
@@ -315,8 +315,8 @@ struct ConversationView: View {
             // the attachments that send immediately and so never get one.
             if let progress = viewModel.uploadProgress, viewModel.pendingImage == nil {
                 ProgressView(value: progress)
-                    .tint(ZrpColor.red)
-                    .padding(.horizontal, ZrpSpacing.lg)
+                    .tint(DuskVornColor.red)
+                    .padding(.horizontal, DuskVornSpacing.lg)
                     .accessibilityLabel(Text(.composerUploading))
             }
 
@@ -328,10 +328,10 @@ struct ConversationView: View {
                     },
                     isBusy: viewModel.isSending
                 )
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.vertical, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.sm)
             } else {
-                HStack(alignment: .bottom, spacing: ZrpSpacing.sm) {
+                HStack(alignment: .bottom, spacing: DuskVornSpacing.sm) {
                     // Camera, photo library, GIF, video and document all
                     // live behind one "+" - five separate 44pt icons
                     // left the text field itself ~8pt wide on a 375pt
@@ -365,19 +365,19 @@ struct ConversationView: View {
                     // `surfaceElevated`, and the primary text colour is
                     // the one guaranteed to read on it in both
                     // appearances. The caret follows the brand.
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .tint(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .tint(DuskVornColor.red)
                     .lineLimit(1...5)
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .padding(.vertical, ZrpSpacing.sm)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .padding(.vertical, DuskVornSpacing.sm)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     .frame(maxWidth: .infinity)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous)
+                        RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous)
                             .strokeBorder(
-                                isComposerFocused ? ZrpColor.red : ZrpColor.outline,
+                                isComposerFocused ? DuskVornColor.red : DuskVornColor.outline,
                                 lineWidth: 1
                             )
                     )
@@ -395,8 +395,8 @@ struct ConversationView: View {
                     } label: {
                         if viewModel.isSending {
                             ProgressView()
-                                .tint(ZrpColor.red)
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .tint(DuskVornColor.red)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                         } else {
                             Image(systemName: "arrow.up.circle.fill")
                                 .font(.title2)
@@ -404,8 +404,8 @@ struct ConversationView: View {
                                 // send: a permanently red send button
                                 // next to an empty field promises a tap
                                 // that does nothing.
-                                .foregroundStyle(viewModel.canSend ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .foregroundStyle(viewModel.canSend ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                                 .contentShape(Rectangle())
                         }
                     }
@@ -413,8 +413,8 @@ struct ConversationView: View {
                     .disabled(viewModel.isSending || !viewModel.canSend)
                     .accessibilityLabel(Text(.iosA11ySendMessage))
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.vertical, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.sm)
             }
         }
         .background(.bar)
@@ -426,16 +426,16 @@ struct ConversationView: View {
     /// changing your mind costs nothing and puts nothing on UploadThing.
     /// Progress appears here once sending starts.
     private func pendingImageRow(_ media: PickedMedia) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             AttachmentThumbnail(fileURL: media.url, remoteURL: nil, isVideo: false, side: 44)
 
             if let progress = viewModel.uploadProgress {
                 ProgressView(value: progress)
-                    .tint(ZrpColor.red)
+                    .tint(DuskVornColor.red)
             } else {
                 Text(verbatim: media.fileName)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
 
@@ -446,15 +446,15 @@ struct ConversationView: View {
                 viewModel.pendingImage = nil
             } label: {
                 Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .disabled(viewModel.isSending)
             .accessibilityLabel(Text(.iosA11yRemoveAttachment))
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.top, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.top, DuskVornSpacing.sm)
     }
 
     /// Copies the chosen file out of the picker's short-lived sandbox,
@@ -483,23 +483,23 @@ struct ConversationView: View {
 
     private func editSheet(for message: Message) -> some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 TextField(
                     L10n.string(.iosChatMessagePlaceholder),
                     text: $editDraft,
                     axis: .vertical
                 )
                 .font(.body)
-                .foregroundStyle(ZrpColor.onSurface)
-                .tint(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.onSurface)
+                .tint(DuskVornColor.red)
                 .lineLimit(3...10)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                 Spacer()
             }
-            .padding(ZrpSpacing.lg)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .padding(DuskVornSpacing.lg)
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.iosChatEditMessage))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -543,7 +543,7 @@ private struct MessageBubble: View {
         HStack {
             if isOwn { Spacer(minLength: 40) }
 
-            VStack(alignment: isOwn ? .trailing : .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: isOwn ? .trailing : .leading, spacing: DuskVornSpacing.xs) {
                 // Never both at once (see `Message.story`'s own doc
                 // comment) - a story reply is its own kind of DM, not a
                 // reply to another message.
@@ -577,7 +577,7 @@ private struct MessageBubble: View {
     }
 
     private var bubble: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             // The route accepts a picture with no text at all, so the
             // text line is drawn only when there is text - otherwise a
             // picture-only message would carry an empty caption strip.
@@ -594,24 +594,24 @@ private struct MessageBubble: View {
                     content: message.content,
                     onHashtag: { navigator.push(.hashtag(tag: $0)) },
                     onMention: { navigator.push(.profile(username: $0)) },
-                    onZrpLink: { navigator.push($0) },
-                    // An own-message bubble is ZrpColor.red - the
+                    onDuskVornLink: { navigator.push($0) },
+                    // An own-message bubble is DuskVornColor.red - the
                     // default onSurface/red pair would be unreadable on
                     // it, so both text and link stay white there, with
                     // the link's underline as the only visual cue.
-                    textColor: isOwn ? .white : ZrpColor.onSurface,
-                    linkColor: isOwn ? .white : ZrpColor.red,
+                    textColor: isOwn ? .white : DuskVornColor.onSurface,
+                    linkColor: isOwn ? .white : DuskVornColor.red,
                     font: .subheadline
                 )
             }
-            // A ZRP post link is what "Send in Message" sends, so it is
+            // A DuskVorn post link is what "Send in Message" sends, so it is
             // drawn as the post itself and opens the post in-app - not
             // as a generic web unfurl that opened Safari. Any other link
             // follows the same rule PostCardView's own `linkPreview`
             // uses: no preview once the message already carries an
             // image, and only the message's own text is scanned.
             if message.imageUrl?.isEmpty != false {
-                switch SharedZrpLink.classify(in: message.content) {
+                switch SharedDuskVornLink.classify(in: message.content) {
                 case .post(let id)?:
                     SharedPostCard(postId: id) { post in
                         navigator.push(.postDetail(postId: post.id, preloaded: post, targetCommentId: nil))
@@ -620,19 +620,19 @@ private struct MessageBubble: View {
                     SharedProfileCard(username: username) { navigator.push(.profile(username: $0)) }
                 case .other?:
                     // The link text above already routes in-app; the generic
-                    // unfurl route cannot read ZRP's own pages.
+                    // unfurl route cannot read DuskVorn's own pages.
                     EmptyView()
                 case nil:
                     if let target = FirstURL.first(in: message.content) {
-                        LinkPreviewCard(url: target, onZrpLink: { navigator.push($0) })
+                        LinkPreviewCard(url: target, onDuskVornLink: { navigator.push($0) })
                     }
                 }
             }
         }
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.sm)
-            .background(isOwn ? ZrpColor.red : ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.sm)
+            .background(isOwn ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
             .contextMenu {
                 Button(action: onReply) {
                     Label { Text(.iosChatReply) } icon: { Image(systemName: "arrowshape.turn.up.left") }
@@ -701,9 +701,9 @@ private struct MessageBubble: View {
     }
 
     private func replyContext(_ replyTo: RepliedMessage) -> some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             Rectangle()
-                .fill(ZrpColor.outline)
+                .fill(DuskVornColor.outline)
                 .frame(width: 2)
             VStack(alignment: .leading, spacing: 0) {
                 if let sender = replyTo.sender {
@@ -715,17 +715,17 @@ private struct MessageBubble: View {
                             VerifiedBadge(badgeType: sender.badgeType, size: 11)
                         }
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     .buttonStyle(.plain)
                 }
                 Text(verbatim: replyTo.content)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(2)
             }
         }
-        .padding(.horizontal, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.sm)
         .frame(maxWidth: 260, alignment: .leading)
     }
 
@@ -735,7 +735,7 @@ private struct MessageBubble: View {
     /// already decoded this on every thread fetch; this bubble simply
     /// never looked at it before.
     private func storyContext(_ story: RepliedStory) -> some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             if let mediaUrl = story.mediaUrl, !mediaUrl.isEmpty {
                 if story.mediaType == "video" {
                     ZStack {
@@ -758,17 +758,17 @@ private struct MessageBubble: View {
             // own hardcoded English string, which this mirrors exactly.
             Text(verbatim: isOwn ? "Replied to their story" : "Replied to your story")
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(.horizontal, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.sm)
         .padding(.vertical, 6)
-        .background(ZrpColor.surfaceHighest.opacity(0.6))
+        .background(DuskVornColor.surfaceHighest.opacity(0.6))
         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
         .frame(maxWidth: 260, alignment: .leading)
     }
 
     private func reactionRow(_ reactions: [MessageReaction]) -> some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             // Grouped by emoji with a count - the route allows one
             // reaction per person, so the count is the number of people.
             ForEach(grouped(reactions), id: \.emoji) { entry in
@@ -778,12 +778,12 @@ private struct MessageBubble: View {
                         Text(verbatim: "\(entry.count)")
                             .font(.caption2)
                             .monospacedDigit()
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
-                .padding(.horizontal, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.sm)
                 .padding(.vertical, 2)
-                .background(ZrpColor.surfaceHighest)
+                .background(DuskVornColor.surfaceHighest)
                 .clipShape(Capsule())
             }
         }
@@ -805,14 +805,14 @@ private struct MessageBubble: View {
     }
 
     private var footer: some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             Text(verbatim: RelativeTime.compact(from: message.createdAt))
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             if message.edited {
                 Text(.iosChatEdited)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if isOwn && message.read {
                 // A read receipt, from the row's own `read` flag - set by
@@ -820,7 +820,7 @@ private struct MessageBubble: View {
                 // route does as a side effect.
                 Image(systemName: "checkmark.circle.fill")
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
         .accessibilityElement(children: .combine)

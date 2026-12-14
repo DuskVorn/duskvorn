@@ -8,7 +8,7 @@ import SwiftUI
 /// already-fetched conversation list, which the toolbar does not have
 /// access to and which would be stale the moment a message arrived.
 ///
-/// Also listens on the app's session-long socket (`ZrpSocket.shared`,
+/// Also listens on the app's session-long socket (`DuskVornSocket.shared`,
 /// already held open for calling/presence - see `MainTabView`) for
 /// `receive-message` / `receive-group-message` / `notification:new`,
 /// the exact three events `UnreadCountContext.tsx` listens for on web,
@@ -22,18 +22,18 @@ final class UnreadBadgeViewModel: ObservableObject {
 
     private let repository: MessagesRepositoryProtocol
     private let notifications: NotificationsRepositoryProtocol
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
 
     init(
         repository: MessagesRepositoryProtocol = MessagesRepository(),
         notifications: NotificationsRepositoryProtocol = NotificationsRepository(),
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.repository = repository
         self.notifications = notifications
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated.
+        // actor, and `DuskVornSocket.shared` is main-actor isolated.
         self.socket = socket ?? .shared
     }
 

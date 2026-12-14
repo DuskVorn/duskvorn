@@ -85,7 +85,7 @@ struct NewGroupView: View {
                 nameField
                 PeoplePickerView(viewModel: picker)
             }
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.groupNew))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -119,11 +119,11 @@ struct NewGroupView: View {
     }
 
     private var nameField: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Text(.groupCreateNameLabel)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 TextField(
                     text: $viewModel.name,
@@ -133,9 +133,9 @@ struct NewGroupView: View {
                 .labelsHidden()
                 .focused($nameFocused)
                 .submitLabel(.done)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
 
             // Says what is still needed, rather than leaving a disabled
@@ -151,16 +151,16 @@ struct NewGroupView: View {
                     )]
                 )
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 Text(.groupCreateSelectedCount, ["count": CountFormatting.exact(picker.selected.count)])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.top, ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.top, DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.md)
     }
 
     private func create() {

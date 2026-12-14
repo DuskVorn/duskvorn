@@ -103,7 +103,7 @@ final class MusicPlayer: ObservableObject {
             try session.setCategory(.playback, mode: .default)
             try session.setActive(true)
         } catch {
-            ZrpLog.error("Audio session could not be configured; playback may not survive backgrounding")
+            DuskVornLog.error("Audio session could not be configured; playback may not survive backgrounding")
         }
     }
 

@@ -50,14 +50,14 @@ struct MusicPlaylistEditView: View {
                     TextField(L10n.string(.iosPlaylistDescription), text: $description, axis: .vertical)
                         .lineLimit(1...4)
                     Toggle(isOn: $isPublic) { Text(.iosPlaylistPublic) }
-                        .tint(ZrpColor.red)
+                        .tint(DuskVornColor.red)
                 }
 
                 if let errorMessage {
                     Section {
                         Text(verbatim: errorMessage)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                 }
             }
@@ -70,7 +70,7 @@ struct MusicPlaylistEditView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
-                        ProgressView().tint(ZrpColor.red)
+                        ProgressView().tint(DuskVornColor.red)
                     } else {
                         Button { Task { await save() } } label: { Text(.actionSave) }
                             .disabled(trimmedName.isEmpty)
@@ -155,7 +155,7 @@ struct MusicPlaylistCurateView: View {
                             .lineLimit(1)
                         Text(verbatim: entry.track.artistName)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                     }
                 }
@@ -176,7 +176,7 @@ struct MusicPlaylistCurateView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSaving {
-                        ProgressView().tint(ZrpColor.red)
+                        ProgressView().tint(DuskVornColor.red)
                     } else {
                         Button { Task { await saveOrder() } } label: { Text(.actionSave) }
                             .disabled(entries.isEmpty)
@@ -289,7 +289,7 @@ struct MusicAddToPlaylistView: View {
                     }
                 }
             }
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.iosPlaylistAddTo))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -317,15 +317,15 @@ struct MusicAddToPlaylistView: View {
             Button {
                 Task { await toggle(playlist) }
             } label: {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     Text(verbatim: playlist.name)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Spacer(minLength: 0)
                     if busyPlaylistId == playlist.id {
-                        ProgressView().tint(ZrpColor.onSurfaceMuted)
+                        ProgressView().tint(DuskVornColor.onSurfaceMuted)
                     } else if let state = added[playlist.id] {
                         Image(systemName: state ? "checkmark.circle.fill" : "minus.circle")
-                            .foregroundStyle(state ? ZrpColor.green : ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(state ? DuskVornColor.green : DuskVornColor.onSurfaceMuted)
                     }
                 }
                 .contentShape(Rectangle())

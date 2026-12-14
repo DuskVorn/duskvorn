@@ -31,18 +31,18 @@ final class MessagesListViewModel: ObservableObject {
 
     private let repository: MessagesRepositoryProtocol
     private let conversationsRepository: ConversationsRepositoryProtocol
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
 
     init(
         repository: MessagesRepositoryProtocol = MessagesRepository(),
         conversationsRepository: ConversationsRepositoryProtocol = ConversationsRepository(),
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.repository = repository
         self.conversationsRepository = conversationsRepository
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated.
+        // actor, and `DuskVornSocket.shared` is main-actor isolated.
         self.socket = socket ?? .shared
     }
 
@@ -180,7 +180,7 @@ struct MessagesListView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.messagesTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -259,7 +259,7 @@ struct MessagesListView: View {
                     }
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -277,40 +277,40 @@ struct MessagesListView: View {
         Button {
             navigator.push(.groupConversation(id: conversation.id))
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 GroupAvatarView(
                     url: conversation.avatarUrl,
                     name: conversation.name,
-                    size: ZrpMetrics.avatarMedium
+                    size: DuskVornMetrics.avatarMedium
                 )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: conversation.name ?? L10n.string(.iosGroupUntitled))
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
 
                         Image(systemName: "person.2.fill")
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         Text(verbatim: CountFormatting.exact(conversation.participantCount))
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                         Spacer(minLength: 0)
 
                         if let last = conversation.lastMessage {
                             Text(verbatim: RelativeTime.compact(from: last.createdAt))
                                 .font(.caption2)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
 
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         Text(verbatim: groupPreview(for: conversation))
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                             .multilineTextAlignment(.leading)
 
@@ -319,23 +319,23 @@ struct MessagesListView: View {
                         if conversation.unreadCount > 0 {
                             Text(verbatim: CountFormatting.exact(conversation.unreadCount))
                                 .font(.caption2.weight(.bold))
-                                .padding(.horizontal, ZrpSpacing.sm)
+                                .padding(.horizontal, DuskVornSpacing.sm)
                                 .padding(.vertical, 2)
-                                .background(ZrpColor.red)
+                                .background(DuskVornColor.red)
                                 .foregroundStyle(.white)
                                 .clipShape(Capsule())
                         }
                     }
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outline).frame(height: 1)
+            Rectangle().fill(DuskVornColor.outline).frame(height: 1)
         }
     }
 
@@ -359,28 +359,28 @@ struct MessagesListView: View {
         Button {
             navigator.push(.conversation(partner: summary.partner))
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 AvatarView(
                     url: summary.partner.avatarUrl,
                     displayName: summary.partner.displayName,
-                    size: ZrpMetrics.avatarMedium
+                    size: DuskVornMetrics.avatarMedium
                 )
                 .overlay(alignment: .bottomTrailing) {
                     PresenceDot(userId: summary.partner.id)
-                        .overlay(Circle().strokeBorder(ZrpColor.surface, lineWidth: 2))
+                        .overlay(Circle().strokeBorder(DuskVornColor.surface, lineWidth: 2))
                 }
 
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: summary.partner.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         VerifiedBadge(badgeType: summary.partner.badgeType, size: 12)
                         Spacer(minLength: 0)
                         Text(verbatim: RelativeTime.compact(from: summary.lastMessage.createdAt))
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
 
                     // The website prefixes the preview with "You:" when
@@ -388,7 +388,7 @@ struct MessagesListView: View {
                     Text(verbatim: preview(for: summary))
                         .font(.footnote)
                         .foregroundStyle(
-                            summary.unreadCount > 0 ? ZrpColor.onSurface : ZrpColor.onSurfaceMuted
+                            summary.unreadCount > 0 ? DuskVornColor.onSurface : DuskVornColor.onSurfaceMuted
                         )
                         .lineLimit(2)
                 }
@@ -400,16 +400,16 @@ struct MessagesListView: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
-                        .background(ZrpColor.red, in: Capsule())
+                        .background(DuskVornColor.red, in: Capsule())
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         // A context menu rather than `.swipeActions`: swipe actions only
         // function inside a `List`, and this is a LazyVStack in a

@@ -72,7 +72,7 @@ struct MusicLibraryListView: View {
                 list
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(kind.titleKey))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -110,11 +110,11 @@ struct MusicLibraryListView: View {
                         onPlay: { player.play(tracks, startingAt: index) },
                         onToggleLike: { Task { await likes.toggle(track) } }
                     )
-                    .padding(.vertical, ZrpSpacing.xs)
+                    .padding(.vertical, DuskVornSpacing.xs)
                 }
             }
-            .padding(.vertical, ZrpSpacing.md)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.md)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
@@ -151,7 +151,7 @@ struct MusicPlaylistsView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicNavPlaylistsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -178,31 +178,31 @@ struct MusicPlaylistsView: View {
                     Button {
                         navigator.push(.musicPlaylist(id: playlist.id))
                     } label: {
-                        HStack(spacing: ZrpSpacing.md) {
+                        HStack(spacing: DuskVornSpacing.md) {
                             TrackArtworkView(url: playlist.coverUrl, side: 52)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: playlist.name)
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(ZrpColor.onSurface)
+                                    .foregroundStyle(DuskVornColor.onSurface)
                                     .lineLimit(1)
                                 if let description = playlist.description, !description.isEmpty {
                                     Text(verbatim: description)
                                         .font(.caption)
-                                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                         .lineLimit(1)
                                 }
                             }
                             Spacer(minLength: 0)
                         }
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .padding(.vertical, ZrpSpacing.md)
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .padding(.vertical, DuskVornSpacing.md)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .combine)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.run() }
@@ -235,7 +235,7 @@ struct MusicPlaylistDetailView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: detail?.name ?? ""))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -341,13 +341,13 @@ struct MusicPlaylistDetailView: View {
                     } label: {
                         Label { Text(.musicCommonPlayAll) } icon: { Image(systemName: "play.fill") }
                             .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.xl)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .background(ZrpColor.red)
+                            .padding(.horizontal, DuskVornSpacing.xl)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .background(DuskVornColor.red)
                             .foregroundStyle(.white)
                             .clipShape(Capsule())
                     }
-                    .padding(.vertical, ZrpSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.lg)
                 }
 
                 ForEach(Array(detail.tracks.enumerated()), id: \.element.id) { index, track in
@@ -359,11 +359,11 @@ struct MusicPlaylistDetailView: View {
                         onPlay: { player.play(detail.tracks, startingAt: index) },
                         onToggleLike: { Task { await likes.toggle(track) } }
                     )
-                    .padding(.vertical, ZrpSpacing.xs)
+                    .padding(.vertical, DuskVornSpacing.xs)
                 }
             }
-            .padding(.bottom, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.bottom, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
@@ -391,7 +391,7 @@ struct MusicQueueView: View {
                 list
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicQueueTitle))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -417,11 +417,11 @@ struct MusicQueueView: View {
                         onPlay: { player.jump(to: index) },
                         onToggleLike: { Task { await likes.toggle(track) } }
                     )
-                    .padding(.vertical, ZrpSpacing.xs)
+                    .padding(.vertical, DuskVornSpacing.xs)
                 }
             }
-            .padding(.vertical, ZrpSpacing.md)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.md)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -429,9 +429,9 @@ struct MusicQueueView: View {
     private func sectionLabel(_ key: L10nKey) -> some View {
         Text(key)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.top, ZrpSpacing.md)
-            .padding(.bottom, ZrpSpacing.xs)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.top, DuskVornSpacing.md)
+            .padding(.bottom, DuskVornSpacing.xs)
     }
 }
