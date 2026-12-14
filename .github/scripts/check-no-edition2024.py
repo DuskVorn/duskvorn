@@ -97,8 +97,8 @@ if bad_edition or bad_msrv:
     print("The following crates, reachable for this build, are incompatible")
     print("with the platform-tools cargo bundled with cargo build-sbf. Pin")
     print("each one (or whatever pulls it in) as a direct dependency of")
-    print("programs/zrp-launchpad, following the pattern already used in")
-    print("that crate's Cargo.toml for zeroize/toml_edit/blake3/indexmap/")
+    print("the affected Solana program, following the dependency pinning pattern")
+    print("already used in its Cargo.toml for zeroize/toml_edit/blake3/indexmap/")
     print("zeroize_derive/toml_datetime/toml_writer/toml_parser/")
     print("unicode-segmentation/proc-macro-crate:")
     for p in bad_edition:
