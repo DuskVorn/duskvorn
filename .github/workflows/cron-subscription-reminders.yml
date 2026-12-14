@@ -19,6 +19,9 @@ permissions:
 
 jobs:
   trigger:
+    # Fail closed: production cron endpoints remain inactive until the
+    # repository variable is explicitly set to the string "true".
+    if: vars.DUSKVORN_PRODUCTION_CRONS_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Call the subscription-reminders cron route
