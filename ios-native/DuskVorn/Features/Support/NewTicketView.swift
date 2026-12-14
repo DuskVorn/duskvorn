@@ -96,7 +96,7 @@ struct NewTicketView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.supportPageTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

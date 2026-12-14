@@ -1,6 +1,6 @@
 import Foundation
 
-/// `GET /api/transparency/charity` - ZRP's public charity ledger.
+/// `GET /api/transparency/charity` - DuskVorn's public charity ledger.
 ///
 /// Public, and deliberately so: the whole point of a transparency page is
 /// that anyone can read it without an account. The route takes no session

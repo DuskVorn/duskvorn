@@ -18,24 +18,24 @@ struct StoriesRailView: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 createButton
                 ForEach(groups) { group in
                     ring(for: group)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
         }
-        .background(ZrpColor.background)
+        .background(DuskVornColor.background)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 
     private var createButton: some View {
         Button(action: onCreate) {
-            VStack(spacing: ZrpSpacing.xs) {
+            VStack(spacing: DuskVornSpacing.xs) {
                 ZStack(alignment: .bottomTrailing) {
                     AvatarView(
                         url: session.currentUser?.avatarUrl,
@@ -44,13 +44,13 @@ struct StoriesRailView: View {
                     )
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 20))
-                        .foregroundStyle(ZrpColor.red, ZrpColor.background)
+                        .foregroundStyle(DuskVornColor.red, DuskVornColor.background)
                 }
                 .frame(width: ringSize, height: ringSize)
 
                 Text(.storiesYourStory)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
             .frame(width: 72)
@@ -63,7 +63,7 @@ struct StoriesRailView: View {
         Button {
             onOpen(group)
         } label: {
-            VStack(spacing: ZrpSpacing.xs) {
+            VStack(spacing: DuskVornSpacing.xs) {
                 AvatarView(
                     url: group.user.avatarUrl,
                     displayName: group.user.displayName,
@@ -75,10 +75,10 @@ struct StoriesRailView: View {
                         // A fully-seen group drops to a flat outline, the
                         // same signal the web and Android rails use.
                         group.isFullyViewed
-                            ? AnyShapeStyle(ZrpColor.outline)
+                            ? AnyShapeStyle(DuskVornColor.outline)
                             : AnyShapeStyle(
                                 LinearGradient(
-                                    colors: [ZrpColor.red, ZrpColor.darkRed],
+                                    colors: [DuskVornColor.red, DuskVornColor.darkRed],
                                     startPoint: .topLeading,
                                     endPoint: .bottomTrailing
                                 )
@@ -90,7 +90,7 @@ struct StoriesRailView: View {
 
                 Text(verbatim: group.user.displayName)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
             .frame(width: 72)

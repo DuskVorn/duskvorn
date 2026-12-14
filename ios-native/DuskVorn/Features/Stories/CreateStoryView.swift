@@ -125,7 +125,7 @@ struct CreateStoryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                     TextField(
                         L10n.string(.storiesWhatsOnYourMind),
                         text: $viewModel.text,
@@ -133,21 +133,21 @@ struct CreateStoryView: View {
                     )
                     .font(.body)
                     .lineLimit(3...8)
-                    .padding(ZrpSpacing.md)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .padding(DuskVornSpacing.md)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
 
                     mediaSection
 
                     Text(.storiesExpiryNote)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
-                .padding(ZrpSpacing.lg)
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .padding(DuskVornSpacing.lg)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle(Text(.storiesAddStory))
             .navigationBarTitleDisplayMode(.inline)
@@ -178,7 +178,7 @@ struct CreateStoryView: View {
     @ViewBuilder
     private var mediaSection: some View {
         if let media = viewModel.media {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 AttachmentThumbnail(
                     fileURL: media.url,
                     remoteURL: nil,
@@ -186,12 +186,12 @@ struct CreateStoryView: View {
                     side: 72
                 )
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     if let progress = viewModel.uploadProgress {
-                        ProgressView(value: progress).tint(ZrpColor.red)
+                        ProgressView(value: progress).tint(DuskVornColor.red)
                         Text(.storiesUploading)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     } else if viewModel.uploaded != nil {
                         Label {
                             Text(.iosComposeUploaded)
@@ -199,7 +199,7 @@ struct CreateStoryView: View {
                             Image(systemName: "checkmark.circle.fill")
                         }
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.green)
+                        .foregroundStyle(DuskVornColor.green)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -210,15 +210,15 @@ struct CreateStoryView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .font(.title3)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(Text(.iosComposeRemoveAttachment))
             }
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         } else {
             PhotosPicker(
                 selection: $pickerItem,
@@ -231,10 +231,10 @@ struct CreateStoryView: View {
                 }
                 .font(.subheadline.weight(.medium))
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: ZrpMetrics.minTouchTarget + 8)
-                .background(ZrpColor.surfaceElevated)
-                .foregroundStyle(ZrpColor.red)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .frame(minHeight: DuskVornMetrics.minTouchTarget + 8)
+                .background(DuskVornColor.surfaceElevated)
+                .foregroundStyle(DuskVornColor.red)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
         }
     }
@@ -260,7 +260,7 @@ struct CreateStoryView: View {
                 }
             }
             .buttonStyle(.borderedProminent)
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
             .disabled(!viewModel.canPost)
         }
     }

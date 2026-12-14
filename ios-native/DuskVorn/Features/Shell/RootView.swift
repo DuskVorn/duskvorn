@@ -57,7 +57,7 @@ struct RootView: View {
 
     private var launchState: some View {
         ZStack {
-            ZrpColor.background.ignoresSafeArea()
+            DuskVornColor.background.ignoresSafeArea()
             Image("DuskVornLogo")
                 .resizable()
                 .scaledToFit()

@@ -146,11 +146,11 @@ struct StoryViewerView: View {
                 .font(.title2.weight(.medium))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
-                .padding(ZrpSpacing.xxl)
+                .padding(DuskVornSpacing.xxl)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(
                     LinearGradient(
-                        colors: [ZrpColor.red, ZrpColor.darkRed],
+                        colors: [DuskVornColor.red, DuskVornColor.darkRed],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
@@ -202,7 +202,7 @@ struct StoryViewerView: View {
                 Text(verbatim: content)
                     .font(.subheadline)
                     .foregroundStyle(.white)
-                    .padding(ZrpSpacing.md)
+                    .padding(DuskVornSpacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(.black.opacity(0.35))
             }
@@ -245,8 +245,8 @@ struct StoryViewerView: View {
                 .frame(height: 2.5)
             }
         }
-        .padding(.horizontal, ZrpSpacing.md)
-        .padding(.top, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.md)
+        .padding(.top, DuskVornSpacing.sm)
     }
 
     private func fill(for position: Int) -> Double {
@@ -256,15 +256,15 @@ struct StoryViewerView: View {
     }
 
     private func header(for story: Story) -> some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             Button {
                 navigator.push(.profile(username: group.user.username))
             } label: {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     AvatarView(
                         url: group.user.avatarUrl,
                         displayName: group.user.displayName,
-                        size: ZrpMetrics.avatarSmall
+                        size: DuskVornMetrics.avatarSmall
                     )
                     VStack(alignment: .leading, spacing: 0) {
                         Text(verbatim: group.user.displayName)
@@ -282,30 +282,30 @@ struct StoryViewerView: View {
                 Image(systemName: "xmark")
                     .font(.headline)
                     .foregroundStyle(.white)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Text(.iosA11yCloseStory))
         }
-        .padding(.horizontal, ZrpSpacing.md)
-        .padding(.top, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.md)
+        .padding(.top, DuskVornSpacing.sm)
     }
 
     private func footer(for story: Story) -> some View {
-        HStack(spacing: ZrpSpacing.lg) {
+        HStack(spacing: DuskVornSpacing.lg) {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 Task { await viewModel.toggleLike(story) }
             } label: {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Image(systemName: story.liked ? "heart.fill" : "heart")
                         .font(.title3)
                     if let count = CountFormatting.compact(story.likeCount) {
                         Text(verbatim: count).font(.footnote).monospacedDigit()
                     }
                 }
-                .foregroundStyle(story.liked ? ZrpColor.red : .white)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(story.liked ? DuskVornColor.red : .white)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -327,32 +327,32 @@ struct StoryViewerView: View {
                 .foregroundStyle(.white.opacity(0.8))
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.lg)
     }
 
     // MARK: - Reply composer
 
     private func replyComposer(for story: Story) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             if let replyError {
                 Text(verbatim: replyError)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             } else if replySent {
                 Text(.storiesReplySent)
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.8))
             }
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 TextField(L10n.string(.storiesReplyPlaceholder), text: $replyDraft, axis: .vertical)
                     .focused($isReplyFocused)
                     .lineLimit(1...4)
                     .foregroundStyle(.white)
                     .tint(.white)
-                    .padding(ZrpSpacing.md)
-                    .background(.white.opacity(0.15), in: RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+                    .padding(DuskVornSpacing.md)
+                    .background(.white.opacity(0.15), in: RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
                     .disabled(isSendingReply)
 
                 Button {
@@ -366,13 +366,13 @@ struct StoryViewerView: View {
                             .foregroundStyle(.white)
                     }
                 }
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .disabled(isSendingReply || replyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .accessibilityLabel(Text(.iosA11ySendMessage))
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.sm)
     }
 
     private func sendReply(to story: Story) async {
