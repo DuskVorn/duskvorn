@@ -88,11 +88,11 @@ final class NewsViewModel: ObservableObject {
     }
 }
 
-/// ZRP News.
+/// DuskVorn News.
 ///
 /// The public `GET /api/news` feed, with the same twelve categories and
 /// the same "All" default as the website. Nothing here needs a session -
-/// the route serves it signed out, exactly as zrp.one/news does.
+/// the route serves it signed out, exactly as www.duskvorn.com/news does.
 struct NewsView: View {
 
     @EnvironmentObject private var navigator: Navigator
@@ -101,10 +101,10 @@ struct NewsView: View {
     var body: some View {
         VStack(spacing: 0) {
             categories
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             content
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navNews))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadIfNeeded() }
@@ -112,7 +112,7 @@ struct NewsView: View {
 
     private var categories: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 chip(nil, title: Text(.newsCategoryAll))
                 ForEach(NewsCategory.selectable) { category in
                     if let key = category.titleKey {
@@ -120,8 +120,8 @@ struct NewsView: View {
                     }
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
         .scrollIndicators(.hidden)
     }
@@ -133,10 +133,10 @@ struct NewsView: View {
         } label: {
             title
                 .font(.footnote.weight(isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget - 8)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated, in: Capsule())
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget - 8)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
@@ -181,11 +181,11 @@ struct NewsView: View {
 
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.reload() }
@@ -198,59 +198,59 @@ private struct NewsRow: View {
     let article: NewsArticle
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             if let cover = article.coverImage {
                 RemoteImage(url: cover, targetSize: 400) {
-                    Rectangle().fill(ZrpColor.surfaceElevated)
+                    Rectangle().fill(DuskVornColor.surfaceElevated)
                 }
                 .scaledToFill()
                 .frame(maxWidth: .infinity)
                 .aspectRatio(16.0 / 9.0, contentMode: .fill)
                 .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 if let key = article.category.titleKey {
                     Text(key)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 if article.featured {
                     Text(.newsFeatured)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
 
             Text(verbatim: article.title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let excerpt = article.excerpt, !excerpt.isEmpty {
                 Text(verbatim: excerpt)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.leading)
                     .lineLimit(3)
             }
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 if let published = article.publishedAt {
                     Text(verbatim: RelativeTime.compact(from: published))
                 }
                 Text(.newsViewsCount, ["count": CountFormatting.exact(article.views)])
             }
             .font(.caption2)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
     }

@@ -157,10 +157,10 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             steps
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
 
             ScrollView {
-                VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                     switch viewModel.step {
                     case .profile: profileStep
                     case .follow: followStep
@@ -170,16 +170,16 @@ struct OnboardingView: View {
                     if let errorText = viewModel.errorText {
                         Text(verbatim: errorText)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .padding(ZrpSpacing.lg)
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+                .padding(DuskVornSpacing.lg)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .onChange(of: avatarSelection) { _, item in
             guard let item else { return }
             Task { await viewModel.uploadAvatar(item) }
@@ -187,45 +187,45 @@ struct OnboardingView: View {
     }
 
     private var steps: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             ForEach(OnboardingViewModel.Step.allCases, id: \.rawValue) { step in
                 Text(step.titleKey)
                     .font(.caption.weight(step == viewModel.step ? .bold : .regular))
-                    .foregroundStyle(step == viewModel.step ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(step == viewModel.step ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
                     .frame(maxWidth: .infinity)
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
         .accessibilityElement(children: .combine)
     }
 
     // MARK: - Step 1
 
     private var profileStep: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
             Text(.onboardingWelcomeTitle)
                 .font(.title3.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.onboardingSetupSubtitle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 AvatarView(
                     url: viewModel.avatarUrl,
                     displayName: viewModel.name.isEmpty
                         ? (session.currentUser?.displayName ?? "")
                         : viewModel.name,
-                    size: ZrpMetrics.avatarLarge
+                    size: DuskVornMetrics.avatarLarge
                 )
                 PhotosPicker(selection: $avatarSelection, matching: .images) {
                     Text(viewModel.isUploadingAvatar ? L10nKey.settingsUploading : L10nKey.onboardingUpload)
                         .font(.subheadline.weight(.medium))
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.surfaceElevated)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.surfaceElevated)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .clipShape(Capsule())
                 }
                 .disabled(viewModel.isUploadingAvatar)
@@ -250,27 +250,27 @@ struct OnboardingView: View {
     // MARK: - Step 2
 
     private var followStep: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
             Text(.onboardingFollowTitle)
                 .font(.title3.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.onboardingFollowSubtitle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if viewModel.isLoadingSuggestions {
-                ProgressView().tint(ZrpColor.red).frame(maxWidth: .infinity)
+                ProgressView().tint(DuskVornColor.red).frame(maxWidth: .infinity)
             } else if viewModel.suggestions.isEmpty {
                 Text(.onboardingNoSuggestions)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 ForEach(viewModel.suggestions) { user in
                     suggestionRow(user)
                 }
                 Text(.onboardingUsersSelected, ["n": CountFormatting.exact(viewModel.selectedCount)])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             actions(
@@ -287,21 +287,21 @@ struct OnboardingView: View {
         return Button {
             viewModel.toggle(user)
         } label: {
-            HStack(spacing: ZrpSpacing.md) {
-                AvatarView(url: user.avatarUrl, displayName: user.displayName, size: ZrpMetrics.avatarMedium)
+            HStack(spacing: DuskVornSpacing.md) {
+                AvatarView(url: user.avatarUrl, displayName: user.displayName, size: DuskVornMetrics.avatarMedium)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: user.displayName)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Text(verbatim: user.handle)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(isSelected ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
                     .accessibilityHidden(true)
             }
             .contentShape(Rectangle())
@@ -314,13 +314,13 @@ struct OnboardingView: View {
     // MARK: - Step 3
 
     private var doneStep: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
             Text(.onboardingDoneTitle)
                 .font(.title3.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.onboardingDoneSubtitle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Button {
                 Task {
@@ -335,10 +335,10 @@ struct OnboardingView: View {
                 Text(viewModel.isWorking ? L10nKey.settingsSaving : L10nKey.onboardingGoToHome)
                     .font(.subheadline.weight(.bold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(viewModel.isWorking)
@@ -352,17 +352,17 @@ struct OnboardingView: View {
         primaryAction: @escaping () async -> Void,
         skip: @escaping () -> Void
     ) -> some View {
-        VStack(spacing: ZrpSpacing.sm) {
+        VStack(spacing: DuskVornSpacing.sm) {
             Button {
                 Task { await primaryAction() }
             } label: {
                 Text(viewModel.isWorking ? L10nKey.settingsSaving : primary)
                     .font(.subheadline.weight(.bold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(viewModel.isWorking)
@@ -370,7 +370,7 @@ struct OnboardingView: View {
             Button(action: skip) {
                 Text(.onboardingSkip)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .buttonStyle(.plain)
         }
@@ -379,17 +379,17 @@ struct OnboardingView: View {
     private func field(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     private func multilineField(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), axis: .vertical, label: { Text(key) })
             .labelsHidden()
             .lineLimit(3...6)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 }

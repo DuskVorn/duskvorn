@@ -125,7 +125,7 @@ struct OpportunityDetailView: View {
                 detail(listing)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navOpportunity))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -163,17 +163,17 @@ struct OpportunityDetailView: View {
 
     private func detail(_ listing: Opportunity) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.md) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     if let key = listing.type.titleKey {
                         Text(key)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                     if listing.remote == true {
                         Text(.opportunityRemote)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     Spacer(minLength: 0)
                     saveButton
@@ -181,13 +181,13 @@ struct OpportunityDetailView: View {
 
                 Text(verbatim: listing.title)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let organization = listing.organizationName, !organization.isEmpty {
                     Text(verbatim: organization)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 facts(listing)
@@ -196,7 +196,7 @@ struct OpportunityDetailView: View {
                 if let description = listing.description, !description.isEmpty {
                     Text(verbatim: description)
                         .font(.body)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .fixedSize(horizontal: false, vertical: true)
                         .textSelection(.enabled)
                 }
@@ -205,15 +205,15 @@ struct OpportunityDetailView: View {
                     Button {
                         navigator.push(.profile(username: poster.username))
                     } label: {
-                        HStack(spacing: ZrpSpacing.xs) {
+                        HStack(spacing: DuskVornSpacing.xs) {
                             AvatarView(
                                 url: poster.avatarUrl,
                                 displayName: poster.displayName,
-                                size: ZrpMetrics.avatarSmall
+                                size: DuskVornMetrics.avatarSmall
                             )
                             Text(verbatim: poster.displayName)
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                             VerifiedBadge(badgeType: poster.badgeType)
                         }
                     }
@@ -222,15 +222,15 @@ struct OpportunityDetailView: View {
 
                 applyControl(listing)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
 
     @ViewBuilder
     private func facts(_ listing: Opportunity) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             if let location = listing.location, !location.isEmpty {
                 fact(.opportunityLocationLabel, value: location)
             }
@@ -245,11 +245,11 @@ struct OpportunityDetailView: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
     }
 
     private func fact(_ key: L10nKey, value: String) -> some View {
-        HStack(alignment: .top, spacing: ZrpSpacing.xs) {
+        HStack(alignment: .top, spacing: DuskVornSpacing.xs) {
             Text(key).fontWeight(.semibold)
             Text(verbatim: value)
         }
@@ -258,10 +258,10 @@ struct OpportunityDetailView: View {
     @ViewBuilder
     private func skills(_ listing: Opportunity) -> some View {
         if let skills = listing.skills, !skills.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Text(.opportunitySkillsLabel)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 // A wrapping row of chips. `Layout` would be the tidy way
                 // to do this, but SwiftUI has no built-in flow layout and
@@ -269,19 +269,19 @@ struct OpportunityDetailView: View {
                 // words - a lazy grid with adaptive columns wraps the same
                 // way with none of it.
                 LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 72), spacing: ZrpSpacing.xs)],
+                    columns: [GridItem(.adaptive(minimum: 72), spacing: DuskVornSpacing.xs)],
                     alignment: .leading,
-                    spacing: ZrpSpacing.xs
+                    spacing: DuskVornSpacing.xs
                 ) {
                     ForEach(skills, id: \.self) { skill in
                         Text(verbatim: skill)
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
-                            .padding(.horizontal, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.sm)
                             .padding(.vertical, 3)
                             .frame(maxWidth: .infinity)
-                            .background(ZrpColor.surfaceElevated, in: Capsule())
+                            .background(DuskVornColor.surfaceElevated, in: Capsule())
                     }
                 }
             }
@@ -293,8 +293,8 @@ struct OpportunityDetailView: View {
             Task { await viewModel.toggleSaved() }
         } label: {
             Image(systemName: viewModel.isSaved == true ? "bookmark.fill" : "bookmark")
-                .foregroundStyle(viewModel.isSaved == true ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(viewModel.isSaved == true ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
         }
         .buttonStyle(.plain)
         .disabled(viewModel.isBusy || session.currentUser == nil)
@@ -304,7 +304,7 @@ struct OpportunityDetailView: View {
     /// Applying, or the reason there is no button.
     ///
     /// A listing with an external link is applied to on somebody else's
-    /// site - the route stores that link precisely so ZRP does not collect
+    /// site - the route stores that link precisely so DuskVorn does not collect
     /// the application - so the control opens it rather than posting one.
     @ViewBuilder
     private func applyControl(_ listing: Opportunity) -> some View {
@@ -335,19 +335,19 @@ struct OpportunityDetailView: View {
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
-            .background(ZrpColor.red)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+            .background(DuskVornColor.red)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 
     private func note(_ key: L10nKey) -> some View {
         Text(key)
             .font(.footnote)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
             .frame(maxWidth: .infinity, alignment: .center)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 }
 
@@ -374,10 +374,10 @@ private struct ApplySheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.opportunityCoverNoteLabel)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 TextField(
                     L10n.string(.opportunityCoverNotePlaceholder),
@@ -386,16 +386,16 @@ private struct ApplySheet: View {
                 )
                 .font(.body)
                 .lineLimit(5...14)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
 
                 resumeField
 
                 Spacer()
             }
-            .padding(ZrpSpacing.lg)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .padding(DuskVornSpacing.lg)
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.opportunityApplyTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -439,29 +439,29 @@ private struct ApplySheet: View {
 
     @ViewBuilder
     private var resumeField: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(.opportunityResumeLabel)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if let resumeName {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Image(systemName: "paperclip")
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(verbatim: resumeName)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                 }
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             } else {
                 Button {
                     isPickingResume = true
                 } label: {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         if isUploadingResume {
                             ProgressView()
                         } else {
@@ -470,12 +470,12 @@ private struct ApplySheet: View {
                         Text(isUploadingResume ? L10nKey.opportunityUploading : L10nKey.opportunityAttachResume)
                             .font(.footnote)
                     }
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     .overlay(
-                        RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                            .strokeBorder(ZrpColor.outline, style: StrokeStyle(lineWidth: 1, dash: [4]))
+                        RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                            .strokeBorder(DuskVornColor.outline, style: StrokeStyle(lineWidth: 1, dash: [4]))
                     )
                 }
                 .buttonStyle(.plain)

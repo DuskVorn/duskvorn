@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// ZRP Music Studio.
+/// DuskVorn Music Studio.
 ///
 /// Publishing is gated server-side on an approved Creator status or a
 /// verified Music Artist profile (`getMusicPublishAccess`). This screen
@@ -22,7 +22,7 @@ struct MusicStudioView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.musicShellStudioLabel))
             .navigationBarTitleDisplayMode(.inline)
             .task {
@@ -62,11 +62,11 @@ struct MusicStudioView: View {
             }
             .labelsHidden()
             .pickerStyle(.segmented)
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
             .accessibilityLabel(Text(.musicShellStudioLabel))
 
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
 
             switch tab {
             case .upload:
@@ -92,10 +92,10 @@ struct MusicStudioView: View {
     private func bannerView(_ banner: MusicStudioViewModel.Banner) -> some View {
         Text(verbatim: banner.text)
             .font(.footnote.weight(.medium))
-            .foregroundStyle(banner.kind == .success ? ZrpColor.green : ZrpColor.red)
+            .foregroundStyle(banner.kind == .success ? DuskVornColor.green : DuskVornColor.red)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
             .accessibilityAddTraits(.isStaticText)
             .onTapGesture { viewModel.banner = nil }
     }
@@ -114,46 +114,46 @@ struct MusicStudioGateView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Image(systemName: "music.mic")
                     .font(.largeTitle)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 if viewModel.access?.reason == "unauthenticated" {
                     Text(.musicShellSignInTitle)
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(.musicShellSignInBody)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } else if viewModel.isAwaitingVerification {
                     Text(.musicShellGateTitle)
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(.musicShellPendingVerification)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } else {
                     Text(.musicShellGateTitle)
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(.musicShellGateBody)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(.musicShellApplyIntroPrefix)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     applyForm
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
 
     private var applyForm: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             TextField(
                 text: $artistName,
                 prompt: Text(.musicShellArtistNamePlaceholder),
@@ -163,9 +163,9 @@ struct MusicStudioGateView: View {
             .textFieldStyle(.plain)
             .textInputAutocapitalization(.words)
             .autocorrectionDisabled()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
             Button {
                 Task {
@@ -177,10 +177,10 @@ struct MusicStudioGateView: View {
                 Text(isApplying ? L10nKey.musicShellApplySubmitting : L10nKey.musicShellApplySubmit)
                     .font(.subheadline.weight(.bold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(isApplying || artistName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)

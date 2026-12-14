@@ -54,24 +54,24 @@ struct MusicStudioTracksView: View {
             LazyVStack(spacing: 0) {
                 ForEach(viewModel.tracks) { track in
                     row(track)
-                    Divider().overlay(ZrpColor.outlineFaint)
+                    Divider().overlay(DuskVornColor.outlineFaint)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.reloadTracks() }
     }
 
     private func row(_ track: StudioTrack) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             TrackArtworkView(url: track.coverUrl, side: 48)
 
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: track.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     // A track that is not published is shown as such
                     // rather than looking identical to a live one.
@@ -84,14 +84,14 @@ struct MusicStudioTracksView: View {
                             .font(.caption2.weight(.bold))
                             .padding(.horizontal, 4)
                             .padding(.vertical, 1)
-                            .background(ZrpColor.surfaceHighest)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .background(DuskVornColor.surfaceHighest)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .clipShape(RoundedRectangle(cornerRadius: 3))
                     }
                 }
                 Text(verbatim: track.album?.title ?? L10n.string(.musicStudioNoAlbum))
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
 
@@ -107,14 +107,14 @@ struct MusicStudioTracksView: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .accessibilityLabel(Text(.musicStudioEditTrack))
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
     }
 }
 
@@ -159,7 +159,7 @@ struct MusicTrackEditView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 coverRow
 
                 field(.musicShellSongTitlePlaceholder, text: $title)
@@ -169,24 +169,24 @@ struct MusicTrackEditView: View {
                 Toggle(isOn: $explicit) {
                     Text(.musicStudioExplicitLabel)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 albumPicker
 
                 if let error {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicStudioEditTrack))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -210,22 +210,22 @@ struct MusicTrackEditView: View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
             .textFieldStyle(.plain)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     private var coverRow: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             TrackArtworkView(url: coverUrl.isEmpty ? nil : coverUrl, side: 64)
             PhotosPicker(selection: $coverSelection, matching: .images) {
                 Text(isUploadingCover ? L10nKey.musicStudioUploading : L10nKey.musicStudioChangeCover)
                     .font(.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .disabled(isUploadingCover)
         }
@@ -241,7 +241,7 @@ struct MusicTrackEditView: View {
             Text(.musicStudioTabAlbums)
         }
         .pickerStyle(.menu)
-        .tint(ZrpColor.onSurface)
+        .tint(DuskVornColor.onSurface)
     }
 
     private func uploadCover(_ item: PhotosPickerItem) {

@@ -18,11 +18,11 @@ struct RoutePickerButton: UIViewRepresentable {
 
     func makeUIView(context: Context) -> AVRoutePickerView {
         let view = AVRoutePickerView()
-        view.tintColor = UIColor(ZrpColor.onSurfaceMuted)
+        view.tintColor = UIColor(DuskVornColor.onSurfaceMuted)
         // The colour used once a route is actually connected, so the
         // control reads as active the same way shuffle and repeat do.
-        view.activeTintColor = UIColor(ZrpColor.red)
-        // ZRP plays audio, not video, so the picker should not offer to
+        view.activeTintColor = UIColor(DuskVornColor.red)
+        // DuskVorn plays audio, not video, so the picker should not offer to
         // mirror the whole screen.
         view.prioritizesVideoDevices = false
         return view

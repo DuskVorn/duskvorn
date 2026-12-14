@@ -71,10 +71,10 @@ struct OpportunityComposerView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(isEditing ? L10nKey.opportunityEditSubtitle : L10nKey.opportunityCreateSubtitle)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 typePicker
@@ -91,16 +91,16 @@ struct OpportunityComposerView: View {
                 Toggle(isOn: $draft.remote) {
                     Text(.opportunityRemote)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 Toggle(isOn: $draft.isPaid) {
                     Text(.opportunityIsPaid)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 if draft.isPaid {
                     labelled(.opportunityCompensationLabel) {
@@ -114,7 +114,7 @@ struct OpportunityComposerView: View {
                 if let error {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -122,26 +122,26 @@ struct OpportunityComposerView: View {
                 // listing will not be live the moment they press this.
                 Text(noteKey)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button { save() } label: {
                     Text(saveLabel)
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(canSave ? ZrpColor.red : ZrpColor.surfaceHighest)
-                        .foregroundStyle(canSave ? .white : ZrpColor.onSurfaceMuted)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(canSave ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                        .foregroundStyle(canSave ? .white : DuskVornColor.onSurfaceMuted)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(!canSave)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(isEditing ? L10nKey.opportunityEditTitle : L10nKey.opportunityCreateTitle))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -168,7 +168,7 @@ struct OpportunityComposerView: View {
             Text(.opportunityTypeLabel)
         }
         .pickerStyle(.menu)
-        .tint(ZrpColor.onSurface)
+        .tint(DuskVornColor.onSurface)
     }
 
     private var descriptionField: some View {
@@ -180,9 +180,9 @@ struct OpportunityComposerView: View {
         )
         .labelsHidden()
         .lineLimit(5...14)
-        .padding(ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+        .padding(DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     /// Skills are a list, not a comma-separated string: the route stores
@@ -194,8 +194,8 @@ struct OpportunityComposerView: View {
     /// than a version the server will quietly rewrite.
     private var skillsSection: some View {
         labelled(.opportunitySkillsLabel) {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     TextField(
                         text: $skillEntry,
                         prompt: Text(.opportunitySkillsPlaceholder),
@@ -205,47 +205,47 @@ struct OpportunityComposerView: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .onSubmit(addSkill)
-                    .padding(ZrpSpacing.md)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .padding(DuskVornSpacing.md)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                     Button(action: addSkill) {
                         Image(systemName: "plus")
                             .frame(
-                                width: ZrpMetrics.minTouchTarget,
-                                height: ZrpMetrics.minTouchTarget
+                                width: DuskVornMetrics.minTouchTarget,
+                                height: DuskVornMetrics.minTouchTarget
                             )
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(canAddSkill ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(canAddSkill ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
                     .disabled(!canAddSkill)
                     .accessibilityLabel(Text(.opportunityAddSkill))
                 }
 
                 if !draft.skills.isEmpty {
                     LazyVGrid(
-                        columns: [GridItem(.adaptive(minimum: 96), spacing: ZrpSpacing.sm)],
+                        columns: [GridItem(.adaptive(minimum: 96), spacing: DuskVornSpacing.sm)],
                         alignment: .leading,
-                        spacing: ZrpSpacing.sm
+                        spacing: DuskVornSpacing.sm
                     ) {
                         ForEach(draft.skills, id: \.self) { skill in
                             Button {
                                 draft.skills.removeAll { $0 == skill }
                             } label: {
-                                HStack(spacing: ZrpSpacing.xs) {
+                                HStack(spacing: DuskVornSpacing.xs) {
                                     Text(verbatim: skill)
                                         .font(.caption)
                                         .lineLimit(1)
                                     Image(systemName: "xmark")
                                         .font(.caption2)
                                 }
-                                .padding(.horizontal, ZrpSpacing.sm)
-                                .padding(.vertical, ZrpSpacing.xs)
-                                .background(ZrpColor.surfaceElevated)
+                                .padding(.horizontal, DuskVornSpacing.sm)
+                                .padding(.vertical, DuskVornSpacing.xs)
+                                .background(DuskVornColor.surfaceElevated)
                                 .clipShape(Capsule())
                             }
                             .buttonStyle(.plain)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         }
                     }
                 }
@@ -276,12 +276,12 @@ struct OpportunityComposerView: View {
         skillEntry = ""
     }
 
-    /// The route refuses an external URL pointing back at ZRP itself,
-    /// with a message explaining that leaving it blank uses ZRP's own
+    /// The route refuses an external URL pointing back at DuskVorn itself,
+    /// with a message explaining that leaving it blank uses DuskVorn's own
     /// apply flow. The hint says the same thing up front.
     private var externalUrlSection: some View {
         labelled(.opportunityExternalUrlLabel) {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 TextField(
                     text: $draft.externalUrl,
                     prompt: Text(.opportunityExternalUrlPlaceholder),
@@ -291,26 +291,26 @@ struct OpportunityComposerView: View {
                 .keyboardType(.URL)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                 Text(.opportunityExternalUrlHint)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
     private var deadlineSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Toggle(isOn: $hasDeadline) {
                 Text(.opportunityDeadlineLabel)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
             }
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
 
             if hasDeadline {
                 DatePicker(
@@ -332,10 +332,10 @@ struct OpportunityComposerView: View {
         _ key: L10nKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(key)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             content()
         }
     }
@@ -343,9 +343,9 @@ struct OpportunityComposerView: View {
     private func field(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     // MARK: - Saving
@@ -370,7 +370,7 @@ struct OpportunityComposerView: View {
             } catch let apiError as ApiError {
                 // The route distinguishes a bad type, an over-long title,
                 // an invalid deadline and an external URL pointing back
-                // at ZRP - each with its own sentence. Those are worth
+                // at DuskVorn - each with its own sentence. Those are worth
                 // reading as written; a generic failure would throw away
                 // the only thing that says how to fix it.
                 error = apiError.userFacingMessage

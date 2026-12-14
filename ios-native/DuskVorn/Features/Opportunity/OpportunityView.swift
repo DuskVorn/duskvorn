@@ -92,11 +92,11 @@ final class OpportunityViewModel: ObservableObject {
     }
 }
 
-/// ZRP OPPORTUNITY: jobs, internships, scholarships, mentorship,
+/// DuskVorn OPPORTUNITY: jobs, internships, scholarships, mentorship,
 /// freelance work and collaborations.
 ///
 /// Browsing is public - `GET /api/opportunity` serves it without a
-/// session, as zrp.one/opportunity does.
+/// session, as www.duskvorn.com/opportunity does.
 ///
 /// **Posting a listing is not offered here.** Every listing goes through
 /// moderation before it is live (the route creates it as
@@ -112,10 +112,10 @@ struct OpportunityView: View {
     var body: some View {
         VStack(spacing: 0) {
             filters
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             content
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navOpportunity))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -134,7 +134,7 @@ struct OpportunityView: View {
     private var filters: some View {
         VStack(spacing: 0) {
             ScrollView(.horizontal) {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     chip(nil, title: Text(.opportunityAllTypes))
                     ForEach(OpportunityType.selectable) { type in
                         if let key = type.titleKey {
@@ -142,8 +142,8 @@ struct OpportunityView: View {
                         }
                     }
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.vertical, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.sm)
             }
             .scrollIndicators(.hidden)
 
@@ -151,9 +151,9 @@ struct OpportunityView: View {
                 Text(.opportunityRemoteOnly)
                     .font(.footnote)
             }
-            .tint(ZrpColor.red)
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.bottom, ZrpSpacing.sm)
+            .tint(DuskVornColor.red)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.bottom, DuskVornSpacing.sm)
         }
     }
 
@@ -164,10 +164,10 @@ struct OpportunityView: View {
         } label: {
             title
                 .font(.footnote.weight(isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget - 8)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated, in: Capsule())
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget - 8)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
@@ -211,11 +211,11 @@ struct OpportunityView: View {
                 }
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.reload() }
@@ -228,39 +228,39 @@ struct OpportunityRow: View {
     let listing: Opportunity
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 if let key = listing.type.titleKey {
                     Text(key)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 if listing.remote == true {
                     Text(.opportunityRemote)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 if listing.isPaid == true {
                     Text(.opportunityIsPaid)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.green)
+                        .foregroundStyle(DuskVornColor.green)
                 }
             }
 
             Text(verbatim: listing.title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let organization = listing.organizationName, !organization.isEmpty {
                 Text(verbatim: organization)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
 
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 if let location = listing.location, !location.isEmpty {
                     Text(verbatim: location)
                 }
@@ -273,13 +273,13 @@ struct OpportunityRow: View {
                 }
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
     }

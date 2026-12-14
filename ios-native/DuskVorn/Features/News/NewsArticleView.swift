@@ -30,7 +30,7 @@ final class NewsArticleViewModel: ObservableObject {
     }
 }
 
-/// One ZRP News article.
+/// One DuskVorn News article.
 ///
 /// Reading it is what counts a view - the route increments the tally
 /// server-side on every fetch, so nothing here reports one separately.
@@ -57,7 +57,7 @@ struct NewsArticleView: View {
                 articleBody(loaded)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navNews))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -66,10 +66,10 @@ struct NewsArticleView: View {
     @ViewBuilder
     private func articleBody(_ article: NewsArticle) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if let cover = article.coverImage {
                     RemoteImage(url: cover, targetSize: 600) {
-                        Rectangle().fill(ZrpColor.surfaceElevated)
+                        Rectangle().fill(DuskVornColor.surfaceElevated)
                     }
                     .scaledToFill()
                     .frame(maxWidth: .infinity)
@@ -77,16 +77,16 @@ struct NewsArticleView: View {
                     .clipped()
                 }
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
                     if let key = article.category.titleKey {
                         Text(key)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
 
                     Text(verbatim: article.title)
                         .font(.title2.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .fixedSize(horizontal: false, vertical: true)
 
                     byline(article)
@@ -94,7 +94,7 @@ struct NewsArticleView: View {
                     if let excerpt = article.excerpt, !excerpt.isEmpty {
                         Text(verbatim: excerpt)
                             .font(.headline)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
@@ -106,37 +106,37 @@ struct NewsArticleView: View {
                         // format the backend does not define.
                         Text(verbatim: content)
                             .font(.body)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
                     }
 
                     source(article)
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.bottom, ZrpSpacing.xxl)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.bottom, DuskVornSpacing.xxl)
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
 
     @ViewBuilder
     private func byline(_ article: NewsArticle) -> some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             if let author = article.author {
                 Button {
                     navigator.push(.profile(username: author.username))
                 } label: {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         AvatarView(
                             url: author.avatarUrl,
                             displayName: author.displayName,
-                            size: ZrpMetrics.avatarSmall
+                            size: DuskVornMetrics.avatarSmall
                         )
                         Text(verbatim: author.displayName)
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         VerifiedBadge(badgeType: author.badgeType)
                     }
                 }
@@ -148,7 +148,7 @@ struct NewsArticleView: View {
             if let published = article.publishedAt {
                 Text(verbatim: RelativeTime.compact(from: published))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
     }
@@ -156,7 +156,7 @@ struct NewsArticleView: View {
     /// The original publication, when the article credits one.
     ///
     /// Opened in the browser: it is somebody else's site, and the app has
-    /// no business rendering it as if it were ZRP's.
+    /// no business rendering it as if it were DuskVorn's.
     @ViewBuilder
     private func source(_ article: NewsArticle) -> some View {
         if let name = article.sourceName, !name.isEmpty {
@@ -164,18 +164,18 @@ struct NewsArticleView: View {
                 Button {
                     openURL(url)
                 } label: {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Image(systemName: "arrow.up.right.square")
                         Text(verbatim: name)
                     }
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                 }
                 .buttonStyle(.plain)
             } else {
                 Text(verbatim: name)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
     }
