@@ -10,13 +10,13 @@ import SwiftUI
 /// www.duskvorn.com page gets no unfurl at all, because `/api/link-preview` can
 /// never read DuskVorn's own pages (its SSRF guard rejects the server's own
 /// origin) and the link text is already tappable and routes in-app.
-enum SharedZrpLink: Equatable {
+enum SharedDuskVornLink: Equatable {
     case post(id: String)
     case profile(username: String)
     case other
 
     /// `nil` when the message's first link is not on www.duskvorn.com at all.
-    static func classify(in content: String) -> SharedZrpLink? {
+    static func classify(in content: String) -> SharedDuskVornLink? {
         guard
             let raw = FirstURL.first(in: content),
             let url = URL(string: raw),
