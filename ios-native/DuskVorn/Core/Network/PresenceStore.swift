@@ -121,7 +121,7 @@ struct PresenceDot: View {
     var body: some View {
         if presence.isKnown(userId) {
             Circle()
-                .fill(presence.isOnline(userId) ? ZrpColor.green : ZrpColor.onSurfaceMuted)
+                .fill(presence.isOnline(userId) ? DuskVornColor.green : DuskVornColor.onSurfaceMuted)
                 .frame(width: 8, height: 8)
                 // The status is announced by the row's own label rather
                 // than as a separate stop for VoiceOver.
