@@ -23,9 +23,9 @@ enum Keychain {
         case unexpectedStatus(OSStatus)
     }
 
-    /// All ZRP keychain items live under one service so `removeAll()` can
+    /// All DuskVorn keychain items live under one service so `removeAll()` can
     /// clear the whole session on logout without knowing every key.
-    private static let service = "one.zrp.social.session"
+    private static let service = "com.duskvorn.social.session"
 
     static func set(_ value: String, for key: String) throws {
         guard let data = value.data(using: .utf8) else {
@@ -79,7 +79,7 @@ enum Keychain {
         SecItemDelete(query as CFDictionary)
     }
 
-    /// Clears every ZRP keychain item. Used on sign-out and whenever the
+    /// Clears every DuskVorn keychain item. Used on sign-out and whenever the
     /// server rejects the stored token with a 401.
     static func removeAll() {
         let query: [String: Any] = [
