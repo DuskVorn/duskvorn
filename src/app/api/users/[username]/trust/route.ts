@@ -703,7 +703,7 @@ export async function GET(_request: Request, props: RouteContext) {
 
       {
         key: "verified",
-        title: "ZRP verification",
+        title: "DuskVorn verification",
         description:
           "This account currently has a DuskVorn verification badge.",
         ...SIGNAL_KEYS.verified,
@@ -796,7 +796,7 @@ export async function GET(_request: Request, props: RouteContext) {
       },
     });
   } catch (error) {
-    console.error("ZRP Trust Passport error:", error);
+    console.error("DuskVorn Trust Passport error:", error);
 
     return NextResponse.json(
       {
