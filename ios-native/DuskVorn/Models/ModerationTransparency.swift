@@ -1,6 +1,6 @@
 import Foundation
 
-/// `GET /api/transparency/moderation` - ZRP's public moderation record.
+/// `GET /api/transparency/moderation` - DuskVorn's public moderation record.
 ///
 /// Aggregate counts only, by the route's own design: no reporter, no
 /// reported user, no post or comment content. Everything here is derived

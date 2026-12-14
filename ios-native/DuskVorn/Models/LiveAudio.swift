@@ -1,6 +1,6 @@
 import Foundation
 
-/// ZRP Live Audio - a LiveKit-backed audio room feature (Twitter Spaces/
+/// DuskVorn Live Audio - a LiveKit-backed audio room feature (Twitter Spaces/
 /// Clubhouse-style), paid-gated to pro/business/enterprise plans
 /// server-side (`src/lib/live-audio/entitlement.ts` - `liveAudio` in
 /// `limits.ts`). Every route requires a signed-in session
@@ -9,7 +9,7 @@ import Foundation
 ///
 /// Real-time room state (participants joining/leaving, role/mute
 /// changes, the room ending, a speak request) arrives over the app's
-/// existing app-wide `ZrpSocket` as `live-audio:*` events - see
+/// existing app-wide `DuskVornSocket` as `live-audio:*` events - see
 /// `LiveAudioRoomViewModel`'s own doc comment for the exact event
 /// contract, which mirrors `src/lib/live-audio/room-service.ts`'s own
 /// `emitToLiveAudioRoom`/`emitToUser` calls verbatim. These REST routes

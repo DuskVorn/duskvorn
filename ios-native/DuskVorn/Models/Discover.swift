@@ -65,7 +65,7 @@ struct DiscoverViewerState: Decodable, Equatable {
 
 /// This app has never built a purchase flow for any feature - tips,
 /// plan upgrades, HELP contributions, or a premium post - since every
-/// request it sends carries `x-zrp-native-app`, and the corresponding
+/// request it sends carries `x-duskvorn-native-app`, and the corresponding
 /// server routes refuse it outright (Apple 3.1.1; see this app's own
 /// store-policy notes). `GET /api/discover` is the first route that can
 /// hand this app a locked item at all, and the same rule applies here:

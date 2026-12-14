@@ -1,6 +1,6 @@
 import Foundation
 
-/// A ZRP PLAY challenge.
+/// A DuskVorn PLAY challenge.
 ///
 /// `content` is only present on the routes that serve a challenge to be
 /// played, and it arrives with the answers **stripped server-side**
