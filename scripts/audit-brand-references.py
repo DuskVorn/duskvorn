@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 NEEDLE = "".join(("z", "r", "p"))
-LEGACY_WORD = re.compile(r"\b" + NEEDLE + r"\\b", re.IGNORECASE)
+LEGACY_WORD = re.compile(r"\b" + NEEDLE + r"\b", re.IGNORECASE)
 SKIP = {
     ".git", "node_modules", ".next", "dist", "build", "target",
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
