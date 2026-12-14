@@ -135,7 +135,7 @@ final class VoipPushCoordinator: NSObject, ObservableObject {
         do { try await repository.registerVoipToken(hex) }
         catch {
             lastRegistrationError = error.localizedDescription
-            ZrpLog.error("Failed to register VoIP token: \(error)")
+            DuskVornLog.error("Failed to register VoIP token: \(error)")
         }
     }
 
@@ -155,7 +155,7 @@ final class VoipPushCoordinator: NSObject, ObservableObject {
 
     private func unregisterCurrentToken(_ hex: String) async {
         do { try await repository.unregisterVoipToken(hex) }
-        catch { ZrpLog.error("Failed to unregister VoIP token: \(error)") }
+        catch { DuskVornLog.error("Failed to unregister VoIP token: \(error)") }
     }
 
     // MARK: - Incoming VoIP push -> CallKit
@@ -185,7 +185,7 @@ final class VoipPushCoordinator: NSObject, ObservableObject {
 
         provider.reportNewIncomingCall(with: uuid, update: update) { [weak self] error in
             if let error {
-                ZrpLog.error("CXProvider failed to report incoming call: \(error)")
+                DuskVornLog.error("CXProvider failed to report incoming call: \(error)")
             }
             completion()
             // Only after CallKit has the call: use the background time
@@ -264,7 +264,7 @@ extension VoipPushCoordinator: PKPushRegistryDelegate {
     /// The one hard real-time requirement in this whole task: this
     /// method must report a call to CallKit before/very close to when
     /// it returns, or iOS may terminate this app and eventually revoke
-    /// its VoIP push entitlement (Apple's PushKit contract, not a ZRP
+    /// its VoIP push entitlement (Apple's PushKit contract, not a DuskVorn
     /// design choice).
     nonisolated func pushRegistry(
         _ registry: PKPushRegistry,
