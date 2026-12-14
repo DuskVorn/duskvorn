@@ -6,7 +6,7 @@ import SwiftUI
 /// wraps, honours Dynamic Type, and is read by VoiceOver as one passage -
 /// none of which a stack of per-word views would do.
 ///
-/// Internal taps use a private `zrp://` scheme intercepted by the
+/// Internal taps use a private `duskvorn://` scheme intercepted by the
 /// `openURL` handler below, rather than a real link, so a hashtag can
 /// route inside the app instead of leaving it. Web links open in Safari.
 struct LinkifiedText: View {
@@ -18,7 +18,7 @@ struct LinkifiedText: View {
     /// Called for a www.duskvorn.com link that names a screen this app has. Web
     /// links to anywhere else - and to DuskVorn pages iOS has not built - keep
     /// going to Safari.
-    var onZrpLink: ((Route) -> Void)?
+    var onDuskVornLink: ((Route) -> Void)?
 
     /// Overrides for a surface that renders on its own colored
     /// background (an own-message chat bubble is DuskVornColor.red) - the
@@ -32,7 +32,7 @@ struct LinkifiedText: View {
     /// marker inside the attributed string and is always consumed by the
     /// handler below, so nothing outside the app can ever be launched
     /// with it - it is not a deep-link surface.
-    private static let internalScheme = "zrp-inline"
+    private static let internalScheme = "duskvorn-inline"
 
     var body: some View {
         Text(attributed)
@@ -49,8 +49,8 @@ struct LinkifiedText: View {
                     // for, goes to the system so it opens in Safari with
                     // the usual protections rather than in an in-app web
                     // view that would hide the address from the reader.
-                    if let onZrpLink, let route = DeepLink.target(for: url)?.route {
-                        onZrpLink(route)
+                    if let onDuskVornLink, let route = DeepLink.target(for: url)?.route {
+                        onDuskVornLink(route)
                         return .handled
                     }
                     return .systemAction
