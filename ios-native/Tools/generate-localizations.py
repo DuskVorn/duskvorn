@@ -62,7 +62,7 @@ def normalize_brand(value: str) -> str:
         value,
     )
     value = re.sub(
-        r"(?i)(?<![A-Z0-9._%+-@])(?:www\.)?zrp\.one(?=/|\b)",
+        r"(?i)(?<![A-Z0-9._%@+-])(?:www\.)?zrp\.one(?=/|\b)",
         "www.duskvorn.com",
         value,
     )
