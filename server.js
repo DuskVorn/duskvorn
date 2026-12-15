@@ -35,7 +35,7 @@ const {
   isLiveVideoParticipant,
 } = require("./socket-authz");
 const { runLegacyPasswordMigrationAtStartup } = require("./legacy-passwords");
-const { assertMigrationsApplied } = require("./migrations-check");
+const { assertSchemaReady } = require("./migrations-check");
 const {
   createPresenceTracker,
   createRedisPresenceStore,
@@ -163,7 +163,7 @@ const allowedOrigins = (process.env.SOCKET_ALLOWED_ORIGINS || process.env.NEXTAU
   .filter(Boolean);
 
 app.prepare().then(async () => {
-  await assertMigrationsApplied(prisma);
+  await assertSchemaReady(prisma);
 
   const server = createServer((req, res) => {
     const parsedUrl = parse(req.url, true);
