@@ -85,10 +85,10 @@ interface CreateNotificationParams {
   commentId?: string;
   ticketId?: string; // ✅ added for ticket links
   ticketSubject?: string; // ✅ added for ticket subject in email
-  listingId?: string; // ZRP Market Plus - links a listing approval/rejection email to the listing
-  duelId?: string; // ZRP PLAY - links a duel notification email to the duel
-  opportunityId?: string; // ZRP OPPORTUNITY - links a listing/application email to the listing
-  campaignId?: string; // ZRP HELP - links a campaign/offer email to the campaign
+  listingId?: string; // DuskVorn Market Plus - links a listing approval/rejection email to the listing
+  duelId?: string; // DuskVorn PLAY - links a duel notification email to the duel
+  opportunityId?: string; // DuskVorn OPPORTUNITY - links a listing/application email to the listing
+  campaignId?: string; // DuskVorn HELP - links a campaign/offer email to the campaign
 }
 
 const defaultPreferences = {
@@ -277,20 +277,20 @@ export async function createNotification({
       listing_approved: { action: "approved your marketplace listing", emoji: "✅" },
       listing_rejected: { action: "didn't approve your marketplace listing", emoji: "🚫" },
       listing_removed: { action: "removed your marketplace listing", emoji: "⚠️" },
-      play_duel_challenge: { action: "challenged you to a ZRP PLAY duel", emoji: "⚔️" },
-      play_duel_accepted: { action: "accepted your ZRP PLAY duel", emoji: "🎮" },
-      play_duel_result: { action: "finished your ZRP PLAY duel", emoji: "🏆" },
-      opportunity_listing_approved: { action: "approved your ZRP OPPORTUNITY listing", emoji: "✅" },
-      opportunity_listing_rejected: { action: "didn't approve your ZRP OPPORTUNITY listing", emoji: "🚫" },
-      opportunity_listing_removed: { action: "removed your ZRP OPPORTUNITY listing", emoji: "⚠️" },
-      opportunity_new_application: { action: "applied to your ZRP OPPORTUNITY listing", emoji: "📄" },
-      opportunity_application_accepted: { action: "accepted your ZRP OPPORTUNITY application", emoji: "🎉" },
-      opportunity_application_rejected: { action: "didn't move forward with your ZRP OPPORTUNITY application", emoji: "📭" },
-      help_campaign_approved: { action: "approved your ZRP HELP campaign", emoji: "✅" },
-      help_campaign_rejected: { action: "didn't approve your ZRP HELP campaign", emoji: "🚫" },
-      help_campaign_removed: { action: "removed your ZRP HELP campaign", emoji: "⚠️" },
-      help_new_offer: { action: "offered to help with your ZRP HELP campaign", emoji: "🤝" },
-      music_artist_verified: { action: "verified your ZRP Music Artist profile", emoji: "🎵" },
+      play_duel_challenge: { action: "challenged you to a DuskVorn PLAY duel", emoji: "⚔️" },
+      play_duel_accepted: { action: "accepted your DuskVorn PLAY duel", emoji: "🎮" },
+      play_duel_result: { action: "finished your DuskVorn PLAY duel", emoji: "🏆" },
+      opportunity_listing_approved: { action: "approved your DuskVorn OPPORTUNITY listing", emoji: "✅" },
+      opportunity_listing_rejected: { action: "didn't approve your DuskVorn OPPORTUNITY listing", emoji: "🚫" },
+      opportunity_listing_removed: { action: "removed your DuskVorn OPPORTUNITY listing", emoji: "⚠️" },
+      opportunity_new_application: { action: "applied to your DuskVorn OPPORTUNITY listing", emoji: "📄" },
+      opportunity_application_accepted: { action: "accepted your DuskVorn OPPORTUNITY application", emoji: "🎉" },
+      opportunity_application_rejected: { action: "didn't move forward with your DuskVorn OPPORTUNITY application", emoji: "📭" },
+      help_campaign_approved: { action: "approved your DuskVorn HELP campaign", emoji: "✅" },
+      help_campaign_rejected: { action: "didn't approve your DuskVorn HELP campaign", emoji: "🚫" },
+      help_campaign_removed: { action: "removed your DuskVorn HELP campaign", emoji: "⚠️" },
+      help_new_offer: { action: "offered to help with your DuskVorn HELP campaign", emoji: "🤝" },
+      music_artist_verified: { action: "verified your DuskVorn Music Artist profile", emoji: "🎵" },
       live_audio_started: { action: "started a Live Audio room", emoji: "🎙️" },
       live_audio_speaker_invited: { action: "invited you to speak", emoji: "🎙️" },
       live_audio_speaker_approved: { action: "approved your request to speak", emoji: "✅" },
@@ -354,7 +354,7 @@ export async function createNotification({
       customHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://zrp.one/logo.png" alt="ZRP" style="height: 40px;" />
+            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
           </div>
           <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
           <h1 style="font-size: 24px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">${actorName}</h1>
@@ -368,7 +368,7 @@ export async function createNotification({
           </a>
           <p style="font-size: 12px; color: #9ca3af; text-align: center; margin-top: 24px; border-top: 1px solid #e5e7eb; padding-top: 16px;">
             You are receiving this email because you have notifications enabled for support tickets.<br />
-            Manage your preferences in your <a href="${process.env.NEXTAUTH_URL}/settings" style="color: #FF2D2D; text-decoration: underline;">ZRP settings</a>.
+            Manage your preferences in your <a href="${process.env.NEXTAUTH_URL}/settings" style="color: #FF2D2D; text-decoration: underline;">DuskVorn settings</a>.
           </p>
         </div>
       `;
@@ -383,7 +383,7 @@ export async function createNotification({
       customHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://zrp.one/logo.png" alt="ZRP" style="height: 40px;" />
+            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
           </div>
           <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
           <h1 style="font-size: 22px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">A moderation appeal you filed has been resolved</h1>
@@ -410,14 +410,14 @@ export async function createNotification({
           ? "Your marketplace listing was removed"
           : "Your marketplace listing needs changes";
       const body = isApproved
-        ? "It's now visible to the ZRP Market Plus community."
+        ? "It's now visible to the DuskVorn Market Plus community."
         : type === "listing_removed"
           ? "It was taken down by our moderation team for violating marketplace guidelines. Check your seller dashboard for details."
           : "Check your seller dashboard for the reviewer's note, then resubmit.";
       customHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://zrp.one/logo.png" alt="ZRP" style="height: 40px;" />
+            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
           </div>
           <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
           <h1 style="font-size: 22px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">${heading}</h1>
@@ -450,7 +450,7 @@ export async function createNotification({
       customHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://zrp.one/logo.png" alt="ZRP" style="height: 40px;" />
+            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
           </div>
           <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
           <h1 style="font-size: 22px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">${heading}</h1>
@@ -496,7 +496,7 @@ export async function createNotification({
                   : "An update on your application";
       const body =
         type === "opportunity_listing_approved"
-          ? "It's now visible to the ZRP OPPORTUNITY community."
+          ? "It's now visible to the DuskVorn OPPORTUNITY community."
           : type === "opportunity_listing_rejected"
             ? "Check your listings dashboard for the reviewer's note, then resubmit."
             : type === "opportunity_listing_removed"
@@ -509,7 +509,7 @@ export async function createNotification({
       customHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://zrp.one/logo.png" alt="ZRP" style="height: 40px;" />
+            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
           </div>
           <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
           <h1 style="font-size: 22px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">${heading}</h1>
@@ -543,7 +543,7 @@ export async function createNotification({
               : `${actorName} offered to help with your campaign`;
       const body =
         type === "help_campaign_approved"
-          ? "It's now visible to the ZRP HELP community."
+          ? "It's now visible to the DuskVorn HELP community."
           : type === "help_campaign_rejected"
             ? "Check your campaigns dashboard for the reviewer's note, then resubmit."
             : type === "help_campaign_removed"
@@ -552,7 +552,7 @@ export async function createNotification({
       customHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
           <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://zrp.one/logo.png" alt="ZRP" style="height: 40px;" />
+            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
           </div>
           <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
           <h1 style="font-size: 22px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">${heading}</h1>
@@ -584,21 +584,21 @@ export async function createNotification({
       listing_approved: "Your marketplace listing is live",
       listing_rejected: "Your marketplace listing needs changes",
       listing_removed: "Your marketplace listing was removed",
-      play_duel_challenge: `${actorName} challenged you to a ZRP PLAY duel`,
-      play_duel_accepted: `${actorName} accepted your ZRP PLAY duel`,
-      play_duel_result: "Your ZRP PLAY duel has finished",
-      opportunity_listing_approved: "Your ZRP OPPORTUNITY listing is live",
-      opportunity_listing_rejected: "Your ZRP OPPORTUNITY listing needs changes",
-      opportunity_listing_removed: "Your ZRP OPPORTUNITY listing was removed",
-      opportunity_new_application: `${actorName} applied to your ZRP OPPORTUNITY listing`,
-      opportunity_application_accepted: "Your ZRP OPPORTUNITY application was accepted",
-      opportunity_application_rejected: "An update on your ZRP OPPORTUNITY application",
-      help_campaign_approved: "Your ZRP HELP campaign is live",
-      help_campaign_rejected: "Your ZRP HELP campaign needs changes",
-      help_campaign_removed: "Your ZRP HELP campaign was removed",
-      help_new_offer: `${actorName} offered to help with your ZRP HELP campaign`,
+      play_duel_challenge: `${actorName} challenged you to a DuskVorn PLAY duel`,
+      play_duel_accepted: `${actorName} accepted your DuskVorn PLAY duel`,
+      play_duel_result: "Your DuskVorn PLAY duel has finished",
+      opportunity_listing_approved: "Your DuskVorn OPPORTUNITY listing is live",
+      opportunity_listing_rejected: "Your DuskVorn OPPORTUNITY listing needs changes",
+      opportunity_listing_removed: "Your DuskVorn OPPORTUNITY listing was removed",
+      opportunity_new_application: `${actorName} applied to your DuskVorn OPPORTUNITY listing`,
+      opportunity_application_accepted: "Your DuskVorn OPPORTUNITY application was accepted",
+      opportunity_application_rejected: "An update on your DuskVorn OPPORTUNITY application",
+      help_campaign_approved: "Your DuskVorn HELP campaign is live",
+      help_campaign_rejected: "Your DuskVorn HELP campaign needs changes",
+      help_campaign_removed: "Your DuskVorn HELP campaign was removed",
+      help_new_offer: `${actorName} offered to help with your DuskVorn HELP campaign`,
     };
-    const subject = subjectMap[type] || "New notification from ZRP";
+    const subject = subjectMap[type] || "New notification from DuskVorn";
 
     // ─── 8. Send email ──────────────────────────────────────────────
     await sendEmail({

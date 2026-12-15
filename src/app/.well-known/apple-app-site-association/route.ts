@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 // Serves the Apple-required Universal Links association file at
-// https://zrp.one/.well-known/apple-app-site-association. Current Apple
+// https://duskvorn.com/.well-known/apple-app-site-association. Current Apple
 // documentation only specifies this location (the legacy, no-".well-known"
 // root path was for pre-iOS-9 devices and is not replicated here - this
 // app's deployment target is well above that).
@@ -13,17 +13,17 @@ import { NextResponse } from "next/server";
 // other gate - see the allow-path added there alongside this file.
 //
 // The app's half of Universal Links is real and complete:
-// ZRPSocial.entitlements declares (once the association below is
-// genuinely live) `applinks:zrp.one`, and DeepLink.swift maps every
-// zrp.one path this app has a screen for. What this route supplies is
+// DuskVornSocial.entitlements declares (once the association below is
+// genuinely live) `applinks:duskvorn.com`, and DeepLink.swift maps every
+// duskvorn.com path this app has a screen for. What this route supplies is
 // the other half of the handshake Apple requires before it will ever
-// trust that entitlement: proof, hosted on zrp.one itself, that the
+// trust that entitlement: proof, hosted on duskvorn.com itself, that the
 // domain's owner authorizes a specific app (identified by
 // "<TeamID>.<BundleID>") to handle its links.
 //
 // The one piece this repository cannot supply is the Team ID - there is
 // no Apple Developer account for this app yet (see
-// ZRPSocial.entitlements's own note). Rather than commit a guessed or
+// DuskVornSocial.entitlements's own note). Rather than commit a guessed or
 // placeholder Team ID - which Apple would simply never match against any
 // real app, while looking "done" to a reader who does not check - this
 // route reads APPLE_TEAM_ID at request time. That env var is not new:
@@ -42,7 +42,7 @@ import { NextResponse } from "next/server";
 // list as "no app claims this domain," not as an error. The only change
 // needed once a real Team ID exists is that one environment variable -
 // no code change, no redeploy of this file's logic.
-const BUNDLE_ID = "one.zrp.social";
+const BUNDLE_ID = "one.duskvorn.social";
 const TEAM_ID_RE = /^[A-Z0-9]{10}$/;
 
 function buildAasaBody() {

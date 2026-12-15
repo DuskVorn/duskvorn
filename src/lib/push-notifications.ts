@@ -84,7 +84,7 @@ function getWebPush() {
   }
 
   webpush.setVapidDetails(
-    "mailto:support@zrp.one",
+    "mailto:support@duskvorn.com",
     vapidPublicKey,
     vapidPrivateKey
   );

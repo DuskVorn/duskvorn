@@ -21,7 +21,7 @@ import { prisma } from "./db";
 // here is a safe no-op if they are unset or malformed (see apns.test.ts),
 // never throwing into a caller that's sending a best-effort push. As of
 // this change there is no real Apple Developer account or APNs key for
-// this project (see ZRPSocial.entitlements's own note on Sign in with
+// this project (see DuskVornSocial.entitlements's own note on Sign in with
 // Apple), so in every environment today these env vars are unset and
 // this module is intentionally inert - the wiring is real and correct
 // for when real credentials exist, but has not been exercised against
@@ -231,7 +231,7 @@ function isPermanentFailure(outcome: ApnsSendOutcome): boolean {
 /**
  * The iOS-alert analogue of sendFcmPush(userId, title, body, url):
  * exact same three-field payload contract (see fcm.ts / Android's
- * ZrpFirebaseMessagingService.onMessageReceived) so a notification tap
+ * DuskVornFirebaseMessagingService.onMessageReceived) so a notification tap
  * routes identically regardless of which transport delivered it.
  */
 export async function sendApnsAlert(userId: string, title: string, body: string, url: string = "/"): Promise<void> {
