@@ -131,7 +131,7 @@ export default function ListDetailPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 text-center">
         <div className="font-bold text-lg">{t("lists.detail.notFound")}</div>
-        <Link href="/lists" className="text-zrp-red font-semibold">{t("lists.title")}</Link>
+        <Link href="/lists" className="text-duskvorn-red font-semibold">{t("lists.title")}</Link>
       </div>
     );
   }
@@ -156,7 +156,7 @@ export default function ListDetailPage() {
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 text-center">
         <Lock className="w-8 h-8 text-gray-400" />
         <div className="font-bold text-lg">{t("lists.detail.privateNotice")}</div>
-        <Link href="/lists" className="text-zrp-red font-semibold">{t("lists.title")}</Link>
+        <Link href="/lists" className="text-duskvorn-red font-semibold">{t("lists.title")}</Link>
       </div>
     );
   }
@@ -202,13 +202,13 @@ export default function ListDetailPage() {
               onKeyDown={(e) => e.key === "Enter" && addMember()}
               placeholder={t("lists.detail.addMemberPlaceholder")}
               aria-label={t("lists.detail.addMemberPlaceholder")}
-              className="flex-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none text-sm"
+              className="flex-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none text-sm"
             />
             <button
               type="button"
               disabled={addBusy || !addUsername.trim()}
               onClick={addMember}
-              className="h-10 px-4 rounded-full bg-zrp-red text-white font-bold text-sm disabled:opacity-40 shrink-0"
+              className="h-10 px-4 rounded-full bg-duskvorn-red text-white font-bold text-sm disabled:opacity-40 shrink-0"
             >
               {t("lists.detail.addMemberButton")}
             </button>
@@ -252,7 +252,7 @@ export default function ListDetailPage() {
         <div className="mt-8 border-t border-gray-200 dark:border-white/10 pt-6">
           {feedLoading ? (
             <div className="py-12 flex justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
             </div>
           ) : feedError ? (
             <div className="text-center py-12 text-gray-500 dark:text-white/50">

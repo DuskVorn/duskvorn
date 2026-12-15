@@ -47,7 +47,7 @@ export default function MusicArtistsPage() {
               onChange={(e) => setQ(e.target.value)}
               placeholder={t("music.artists.searchPlaceholder")}
               aria-label={t("music.artists.searchPlaceholder")}
-              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-zrp-red/40 outline-none transition text-sm"
+              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
             />
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function MusicArtistsPage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : !artists.length ? (
           <div className="rounded-[24px] border border-dashed border-gray-300 dark:border-white/10 py-20 text-center">
@@ -69,7 +69,7 @@ export default function MusicArtistsPage() {
               <Link
                 key={artist.id}
                 href={`/music/artists/${artist.id}`}
-                className="group rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-zrp-red/30 hover:bg-zrp-red/[0.03] transition text-center"
+                className="group rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-duskvorn-red/30 hover:bg-duskvorn-red/[0.03] transition text-center"
               >
                 <img
                   src={artist.avatarUrl || "/logo.png"}
@@ -78,7 +78,7 @@ export default function MusicArtistsPage() {
                 />
                 <div className="mt-3 flex min-w-0 items-center justify-center gap-1 font-bold">
                   <span className="truncate">{artist.displayName}</span>
-                  {artist.verified && <ShieldCheck className="w-4 h-4 text-zrp-red shrink-0" />}
+                  {artist.verified && <ShieldCheck className="w-4 h-4 text-duskvorn-red shrink-0" />}
                 </div>
                 <div className="text-xs text-gray-500 mt-1">
                   {t(artist._count.tracks === 1 ? "music.count.tracksOne" : "music.count.tracksOther", { count: artist._count.tracks })}

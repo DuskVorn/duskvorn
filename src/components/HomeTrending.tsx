@@ -12,7 +12,7 @@ interface TrendingTag {
 
 // Same real data source (/api/hashtags/trending) RightPanel already
 // uses on desktop, reformatted as a compact card so mobile/tablet feeds
-// get a "Trending on ZRP" module too. Real counts only - never invents
+// get a "Trending on DuskVorn" module too. Real counts only - never invents
 // numbers when the endpoint returns nothing.
 export default function HomeTrending() {
   const { t } = useLanguage();
@@ -39,9 +39,9 @@ export default function HomeTrending() {
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
+      <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
         <div className="flex justify-center py-4">
-          <Loader2 className="w-5 h-5 animate-spin text-zrp-red" />
+          <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
         </div>
       </div>
     );
@@ -50,16 +50,16 @@ export default function HomeTrending() {
   if (trending.length === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
+    <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
       <div className="flex items-center justify-between mb-3">
         <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white">
-          <TrendingUp className="w-4 h-4 text-zrp-blue" />
-          {t("home.trendingOnZrp")}
+          <TrendingUp className="w-4 h-4 text-duskvorn-blue" />
+          {t("home.trendingOnDuskVorn")}
         </h2>
 
         <Link
           href="/explore/trending"
-          className="inline-block -m-2 p-2 text-xs font-semibold text-zrp-red hover:underline"
+          className="inline-block -m-2 p-2 text-xs font-semibold text-duskvorn-red hover:underline"
         >
           {t("home.seeAll")}
         </Link>
@@ -70,7 +70,7 @@ export default function HomeTrending() {
           <Link
             key={item.tag}
             href={`/hashtag/${item.tag}`}
-            className="rounded-xl border border-zrp-blue/20 bg-zrp-blue/5 dark:bg-zrp-blue/10 px-3 py-2.5 hover:bg-zrp-blue/10 dark:hover:bg-zrp-blue/15 transition"
+            className="rounded-xl border border-duskvorn-blue/20 bg-duskvorn-blue/5 dark:bg-duskvorn-blue/10 px-3 py-2.5 hover:bg-duskvorn-blue/10 dark:hover:bg-duskvorn-blue/15 transition"
           >
             <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
               #{item.tag}
