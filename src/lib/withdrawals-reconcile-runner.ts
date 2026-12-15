@@ -50,7 +50,7 @@ export function startWithdrawalReconciliation(): () => void {
       const results = await reconcileStuckWithdrawals();
       if (results.size > 0) {
         console.log(
-          `[zrp-withdrawals] reconciliation pass touched ${results.size} stuck withdrawal(s): ${Array.from(
+          `[duskvorn-withdrawals] reconciliation pass touched ${results.size} stuck withdrawal(s): ${Array.from(
             results.entries()
           )
             .map(([id, outcome]) => `${id}=${outcome}`)
@@ -61,7 +61,7 @@ export function startWithdrawalReconciliation(): () => void {
       // Never take the web server down because reconciliation failed -
       // the next pass tries again, and a stuck withdrawal that's been
       // stuck for minutes can wait a few more.
-      console.error("[zrp-withdrawals] reconciliation pass failed:", error);
+      console.error("[duskvorn-withdrawals] reconciliation pass failed:", error);
     } finally {
       running = false;
     }
