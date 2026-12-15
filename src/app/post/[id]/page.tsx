@@ -103,7 +103,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
 
   // Deliberately does NOT redirect logged-out visitors to /login - a
   // shared post link is exactly the case where the recipient may not
-  // have a ZRP account yet, and /api/posts/[id] already returns a
+  // have a DuskVorn account yet, and /api/posts/[id] already returns a
   // public post to an anonymous request (see canViewPrivateContent).
   // Only a private-account post 404s below, same as it would for a
   // signed-in non-follower.

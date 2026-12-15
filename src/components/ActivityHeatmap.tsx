@@ -60,7 +60,7 @@ function getColorClass(count: number) {
   //
   // The intensity scale is the brand red at four opacity steps (the same
   // duskvorn-red token everything else on the profile uses), not the secondary
-  // blue: this graph sits on the public profile as part of ZRP's own
+  // blue: this graph sits on the public profile as part of DuskVorn's own
   // identity, so it carries the brand accent. Keep the steps far enough
   // apart that each level stays distinguishable on both the white and
   // #050505 grounds.

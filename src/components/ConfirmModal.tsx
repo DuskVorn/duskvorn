@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * A small in-app confirmation dialog, for destructive actions that
  * previously relied on window.confirm().
  *
- * window.confirm()/alert() are unreliable across ZRP's real deployment
+ * window.confirm()/alert() are unreliable across DuskVorn's real deployment
  * surfaces: iOS Safari in standalone/home-screen (PWA) display mode does
  * not reliably show them, and embedded in-app browsers (Telegram,
  * WhatsApp, Instagram) commonly suppress them outright - the call

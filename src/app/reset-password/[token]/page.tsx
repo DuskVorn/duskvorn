@@ -63,7 +63,7 @@ export default function ResetPasswordPage(props: { params: Promise<{ token: stri
           <Link href="/" className="inline-block mb-6">
             <Image
               src="/logo.png"
-              alt="ZRP"
+              alt="DuskVorn"
               width={96}
               height={96}
               className="w-20 h-20 sm:w-24 sm:h-24 object-contain mx-auto"

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 
-// Shared Prisma `select` shape for any feed that renders ZRP's standard
+// Shared Prisma `select` shape for any feed that renders DuskVorn's standard
 // PostCard (web) - matches src/app/api/posts/explore/route.ts's select
 // field-for-field so a Communities/Lists feed post looks and behaves
 // exactly like a For You/Following post, not a stripped-down copy.

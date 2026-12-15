@@ -1,4 +1,4 @@
-// Classifies a URL found in user text as one of ZRP's own linkable
+// Classifies a URL found in user text as one of DuskVorn's own linkable
 // entities, so a link to a post or a profile can be rendered as a real
 // in-app card (built from the live /api/posts/[id] and
 // /api/users/[username] data) instead of being handed to the generic

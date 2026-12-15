@@ -394,7 +394,7 @@ export default function NotificationsPage() {
       ) : (
         <div className="space-y-2">
           {grouped.map((g) => {
-            // Announcements render as their own card shape (ZRP sender,
+            // Announcements render as their own card shape (DuskVorn sender,
             // a real title + body + optional image, optional action
             // link) rather than the generic "X liked your post"
             // avatar/action-suffix row below - that shape has nowhere to
@@ -421,7 +421,7 @@ export default function NotificationsPage() {
                     <Megaphone className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white">ZRP</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">DuskVorn</p>
                     <p className="mt-0.5 font-semibold text-gray-900 dark:text-white break-words">{ann.title}</p>
                     <p className="mt-1 text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap break-words">{ann.body}</p>
                     {ann.imageUrl && (

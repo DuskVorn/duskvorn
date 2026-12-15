@@ -15,7 +15,7 @@ import { giftDisplayName as packageDisplayName } from "./live-api";
 
 /*
  * ============================================================
- * Web-only USDC top-up for ZRP coins, paid through the exact same
+ * Web-only USDC top-up for DuskVorn coins, paid through the exact same
  * on-chain-verification mechanism /api/creator/tip already uses - see
  * TipModal.tsx's own comment for why that's the pattern here too: the
  * buyer pays manually from their own wallet app, then pastes the
@@ -29,9 +29,9 @@ import { giftDisplayName as packageDisplayName } from "./live-api";
  * is what makes that block actually apply when this modal somehow
  * renders inside the native app shell.
  *
- * ⚠️ CORRECTNESS: the deposit address shown below MUST be ZRP's
+ * ⚠️ CORRECTNESS: the deposit address shown below MUST be DuskVorn's
  * platform wallet (NEXT_PUBLIC_PLATFORM_WALLET) - every on-chain
- * payment on ZRP settles there, never to a per-creator address.
+ * payment on DuskVorn settles there, never to a per-creator address.
  * ============================================================
  */
 

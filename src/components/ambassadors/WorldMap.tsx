@@ -25,7 +25,7 @@ import type { MyAmbassadorStatus } from "@/lib/ambassadors/entry";
  * Geometry source: /data/world-countries-50m.json (Natural Earth via
  * the `world-atlas` package, MIT license, copied into public/ once -
  * see the PR description for exactly how). It draws 241 distinct
- * landmasses; 235 of ZRP's 250 canonical ISO countries have a
+ * landmasses; 235 of DuskVorn's 250 canonical ISO countries have a
  * distinguishable shape in it at this resolution. The 15 that don't
  * (Bouvet Island, Christmas Island, Tokelau, several small Caribbean/
  * Indian-Ocean territories, ...) are real countries too small to

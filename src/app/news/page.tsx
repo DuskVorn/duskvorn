@@ -157,7 +157,7 @@ export default function NewsPage() {
         setHasMore(Boolean(data.pagination?.hasMore));
         setNextCursor(data.pagination?.nextCursor || null);
       } catch (err) {
-        console.error("ZRP News page error:", err);
+        console.error("DuskVorn News page error:", err);
 
         if (!loadMore) {
           setError(t("news.errUnableToLoad"));
@@ -203,7 +203,7 @@ export default function NewsPage() {
         setHasMore(Boolean(data.pagination?.hasMore));
         setNextCursor(data.pagination?.nextCursor || null);
       } catch (err) {
-        console.error("ZRP News initial load error:", err);
+        console.error("DuskVorn News initial load error:", err);
         setError(t("news.errUnableToLoad"));
       } finally {
         setLoading(false);
@@ -233,7 +233,7 @@ export default function NewsPage() {
                 </span>
 
                 <span className="text-sm font-semibold uppercase tracking-[0.18em] text-red-600">
-                  ZRP
+                  DuskVorn
                 </span>
               </div>
 
@@ -353,7 +353,7 @@ export default function NewsPage() {
                   ) : (
                     <div className="flex h-full min-h-[260px] items-center justify-center bg-gradient-to-br from-red-600 to-red-900">
                       <span className="text-7xl font-black text-white/90">
-                        ZRP
+                        DuskVorn
                       </span>
                     </div>
                   )}
@@ -434,7 +434,7 @@ export default function NewsPage() {
                     ) : (
                       <div className="flex h-full items-center justify-center bg-gradient-to-br from-red-600 to-red-900">
                         <span className="text-4xl font-black text-white/90">
-                          ZRP
+                          DuskVorn
                         </span>
                       </div>
                     )}

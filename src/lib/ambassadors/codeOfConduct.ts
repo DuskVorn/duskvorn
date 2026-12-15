@@ -1,6 +1,6 @@
 /**
  * The version an Ambassador must have accepted to be considered current
- * on the Ambassador Code of Conduct (ZRP Community & Leadership Code,
+ * on the Ambassador Code of Conduct (DuskVorn Community & Leadership Code,
  * section B). Bump this string when the Code's substance changes -
  * existing Ambassadors then see the re-acceptance prompt on their
  * dashboard (isCodeOfConductCurrent below) until they accept again.

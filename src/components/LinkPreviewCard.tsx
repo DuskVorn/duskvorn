@@ -53,7 +53,7 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
   const [failed, setFailed] = useState(false);
   const [imageErrored, setImageErrored] = useState(false);
 
-  // A link to one of ZRP's own posts or profiles is unfurled from the
+  // A link to one of DuskVorn's own posts or profiles is unfurled from the
   // live post/user API into an in-app card (see LinkPreviewInternalCard)
   // - the generic OG scraper can't fetch the app's own origin (SSRF
   // guard, loopback in dev) and shouldn't need to. Any other internal

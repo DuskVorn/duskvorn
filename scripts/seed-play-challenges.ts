@@ -1,5 +1,5 @@
 /*
- * One-off seeder: creates a starter batch of ZRP PLAY challenges so the
+ * One-off seeder: creates a starter batch of DuskVorn PLAY challenges so the
  * five game types (TRIVIA, MEMORY, LOGIC, REACTION, SEQUENCE) actually
  * have something playable in "Défis tendance" - a fresh migration adds
  * the game *type*, not any content, and PLAY has no other seed data
@@ -12,7 +12,7 @@
  *   npx tsx scripts/seed-play-challenges.ts --dry-run   # print only, zero writes
  *   npx tsx scripts/seed-play-challenges.ts             # create
  *
- * Attribution: if a user named "ZRP" exists (the account already used
+ * Attribution: if a user named "DuskVorn" exists (the account already used
  * for the existing trending challenges), new challenges are attributed
  * to it so they render "par @ZRP" the same way. Otherwise creatorId is
  * left null (a system challenge, same as the daily-challenge pattern).
@@ -145,14 +145,14 @@ async function main() {
   }
 
   const zrpAccount = await prisma.user.findFirst({
-    where: { username: { equals: "ZRP", mode: "insensitive" } },
+    where: { username: { equals: "DuskVorn", mode: "insensitive" } },
     select: { id: true, username: true },
   });
   const creatorId = zrpAccount?.id ?? null;
   console.log(
     zrpAccount
       ? `Attributing new challenges to @${zrpAccount.username} (${zrpAccount.id}).`
-      : "No 'ZRP' account found - new challenges will be created as system challenges (no creator)."
+      : "No 'DuskVorn' account found - new challenges will be created as system challenges (no creator)."
   );
 
   let created = 0;

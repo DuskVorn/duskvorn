@@ -36,7 +36,7 @@ const LEVEL_LABEL: Record<AmbassadorProfile["level"], TranslationKey> = {
  * empty state with a real CTA, not a fabricated preview dashboard.
  *
  * "Community activity" / "Achievements" / "Global position" from the
- * brief's list of possible sections are UI foundation only: ZRP has no
+ * brief's list of possible sections are UI foundation only: DuskVorn has no
  * Community model, activity feed or leaderboard for ambassadors yet
  * (see the PR description), so this deliberately does not render
  * placeholder numbers for them - only the sections backed by a real

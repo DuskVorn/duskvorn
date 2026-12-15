@@ -37,13 +37,13 @@ function detectBrowserLanguage(): Language {
   return "en";
 }
 
-// The translation catalog contains legacy ZRP brand wording in all
+// The translation catalog contains legacy DuskVorn brand wording in all
 // supported locales. Normalize only catalog copy here so user-visible
 // text consistently uses DuskVorn without rewriting technical identifiers,
 // route names, or user-supplied interpolation values.
 function normalizeBrand(str: string) {
   return str
-    .replace(/https?:\/\/(?:www\.)?zrp\.one/gi, "https://www.duskvorn.com")
+    .replace(/https?:\/\/(?:www\.)?DuskVorn\.one/gi, "https://www.duskvorn.com")
     .replace(/\bzrp\b/gi, "DuskVorn");
 }
 

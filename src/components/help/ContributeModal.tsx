@@ -11,8 +11,8 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
  * Same manual "send from your own wallet app, then paste the
  * transaction signature" flow as TipModal (see that file for why:
  * no wallet-adapter dependency in this app). The deposit address
- * shown here is ZRP's platform wallet - the same address every
- * on-chain payment on ZRP settles to (tips, premium purchases, and
+ * shown here is DuskVorn's platform wallet - the same address every
+ * on-chain payment on DuskVorn settles to (tips, premium purchases, and
  * now HELP contributions) - never a per-campaign address. The
  * backend verifies the transaction landed there before crediting
  * anything, exactly like /api/creator/tip.

@@ -11,7 +11,7 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
 
 /*
  * /ambassadors/apply - the real application form behind the hero's
- * "Become a ZRP Ambassador" CTA, and behind the "Become an Ambassador"
+ * "Become a DuskVorn Ambassador" CTA, and behind the "Become an Ambassador"
  * action on every country panel (which arrives here with ?country=CODE
  * pre-filled).
  *

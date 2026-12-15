@@ -107,7 +107,7 @@ export default function PlayChallengePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          content: `I just scored ${result.score}/${result.maxScore} on "${challenge.title}" in ZRP PLAY! 🎮`,
+          content: `I just scored ${result.score}/${result.maxScore} on "${challenge.title}" in DuskVorn PLAY! 🎮`,
         }),
       });
       const data = await res.json();
