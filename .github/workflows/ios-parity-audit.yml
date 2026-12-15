@@ -29,12 +29,14 @@ on:
       - "src/app/api/**"
       - "ios-native/PARITY.md"
       - "ios-native/Tools/audit-parity.py"
+      - ".github/workflows/ios-parity-audit.yml"
   push:
     branches: [main]
     paths:
       - "src/app/api/**"
       - "ios-native/PARITY.md"
       - "ios-native/Tools/audit-parity.py"
+      - ".github/workflows/ios-parity-audit.yml"
 
 permissions:
   contents: read
