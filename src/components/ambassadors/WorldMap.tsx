@@ -43,7 +43,7 @@ import type { MyAmbassadorStatus } from "@/lib/ambassadors/entry";
  * the map.
  *
  * Hover recoloring is done in CSS (globals.css, scoped to
- * .zrp-world-map), not by recomputing fill in React state on every
+ * .duskvorn-world-map), not by recomputing fill in React state on every
  * mouse-move - 241 SVG paths is exactly the kind of surface where that
  * would matter for the "no unnecessary continuous work" requirement.
  * React state here only tracks which country is hovered for the
@@ -105,7 +105,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
   return (
     <div className="relative">
       <div
-        className="zrp-world-map overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/40"
+        className="duskvorn-world-map overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/40"
         onMouseLeave={handleLeave}
       >
         <ComposableMap
