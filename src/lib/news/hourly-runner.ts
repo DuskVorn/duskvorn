@@ -5,7 +5,7 @@ import { runPipelineCycle } from "./pipeline";
  * The hourly trigger
  * ============================================================
  *
- * ZRP News needs a cycle to run every hour. The GitHub Actions
+ * DuskVorn News needs a cycle to run every hour. The GitHub Actions
  * schedule that used to be the only trigger is best-effort and,
  * measured against this repository's own run history, delivered
  * roughly 43% of its runs - one every 4.7 hours against a two-hourly
@@ -63,7 +63,7 @@ export function startHourlyNewsCycles(): () => void {
 
       if (result.ran) {
         console.log(
-          `[zrp-news] cycle: published ${result.published}, ` +
+          `[duskvorn-news] cycle: published ${result.published}, ` +
             `stories ${result.storiesCreated}, sources ${result.sourcesFetched}`
         );
       } else {
@@ -79,12 +79,12 @@ export function startHourlyNewsCycles(): () => void {
          * In production that would be an outage that looks like quiet
          * news.
          */
-        console.warn(`[zrp-news] cycle did not run: ${result.reason ?? "unknown reason"}`);
+        console.warn(`[duskvorn-news] cycle did not run: ${result.reason ?? "unknown reason"}`);
       }
     } catch (error) {
       // Never take the web server down because a news cycle failed. The
       // pipeline records its own failures; this is the last resort.
-      console.error("[zrp-news] scheduled cycle failed:", error);
+      console.error("[duskvorn-news] scheduled cycle failed:", error);
     } finally {
       running = false;
     }

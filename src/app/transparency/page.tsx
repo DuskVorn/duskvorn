@@ -94,10 +94,10 @@ export default function TransparencyPage() {
   const seriesData = data?.series.map((s) => ({ ...s, label: formatMonth(s.month, locale) })) ?? [];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
         {/* Hero */}
-        <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-20 px-4">
+        <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-20 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <ShieldCheck className="w-12 h-12 text-white/90 mx-auto mb-4" aria-hidden="true" />
             <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
@@ -111,9 +111,9 @@ export default function TransparencyPage() {
 
         {/* What this is / isn't */}
         <section className="py-12 px-4 max-w-4xl mx-auto">
-          <div className="flex items-start gap-3 bg-zrp-silver/10 dark:bg-zrp-charcoal/30 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-xl p-5">
-            <Info className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-sm text-zrp-charcoal/80 dark:text-white/70 font-inter">
+          <div className="flex items-start gap-3 bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-xl p-5">
+            <Info className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-sm text-duskvorn-charcoal/80 dark:text-white/70 font-inter">
               {t("transparency.privacyNote")}
             </p>
           </div>
@@ -121,12 +121,12 @@ export default function TransparencyPage() {
 
         {loading && (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-8 h-8 text-zrp-red animate-spin" aria-hidden="true" />
+            <Loader2 className="w-8 h-8 text-duskvorn-red animate-spin" aria-hidden="true" />
           </div>
         )}
 
         {!loading && error && (
-          <div className="text-center py-20 text-zrp-charcoal/60 dark:text-white/60 font-inter">
+          <div className="text-center py-20 text-duskvorn-charcoal/60 dark:text-white/60 font-inter">
             {t("transparency.errLoad")}
           </div>
         )}
@@ -136,43 +136,43 @@ export default function TransparencyPage() {
             {/* Headline stats */}
             <section className="px-4 max-w-6xl mx-auto">
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div className="text-center p-6 bg-zrp-silver/20 dark:bg-zrp-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
-                  <Flag className="w-6 h-6 text-zrp-red mx-auto mb-2" aria-hidden="true" />
-                  <div className="text-3xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
+                  <Flag className="w-6 h-6 text-duskvorn-red mx-auto mb-2" aria-hidden="true" />
+                  <div className="text-3xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.totals.allTime.toLocaleString(locale)}
                   </div>
-                  <p className="text-zrp-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
+                  <p className="text-duskvorn-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
                     {t("transparency.totalReportsLabel")}
                   </p>
                 </div>
-                <div className="text-center p-6 bg-zrp-silver/20 dark:bg-zrp-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
-                  <Clock className="w-6 h-6 text-zrp-red mx-auto mb-2" aria-hidden="true" />
-                  <div className="text-3xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
+                  <Clock className="w-6 h-6 text-duskvorn-red mx-auto mb-2" aria-hidden="true" />
+                  <div className="text-3xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.totals.last30Days.toLocaleString(locale)}
                   </div>
-                  <p className="text-zrp-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
+                  <p className="text-duskvorn-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
                     {t("transparency.last30DaysLabel")}
                   </p>
                 </div>
-                <div className="text-center p-6 bg-zrp-silver/20 dark:bg-zrp-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
-                  <CheckCircle2 className="w-6 h-6 text-zrp-red mx-auto mb-2" aria-hidden="true" />
-                  <div className="text-3xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
+                  <CheckCircle2 className="w-6 h-6 text-duskvorn-red mx-auto mb-2" aria-hidden="true" />
+                  <div className="text-3xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.byStatus.find((s) => s.status === "actioned")?.count.toLocaleString(locale) ?? 0}
                   </div>
-                  <p className="text-zrp-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
+                  <p className="text-duskvorn-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
                     {t("transparency.actionsTakenLabel")}
                   </p>
                 </div>
-                <div className="text-center p-6 bg-zrp-silver/20 dark:bg-zrp-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
-                  <Clock className="w-6 h-6 text-zrp-red mx-auto mb-2" aria-hidden="true" />
-                  <div className="text-3xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
+                  <Clock className="w-6 h-6 text-duskvorn-red mx-auto mb-2" aria-hidden="true" />
+                  <div className="text-3xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.medianResolutionHours === null
                       ? "-"
                       : data.medianResolutionHours < 24
                       ? t("transparency.hoursValue", { n: Math.round(data.medianResolutionHours) })
                       : t("transparency.daysValue", { n: Math.round(data.medianResolutionHours / 24) })}
                   </div>
-                  <p className="text-zrp-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
+                  <p className="text-duskvorn-charcoal/70 dark:text-white/70 mt-1 text-sm font-inter">
                     {t("transparency.medianResolutionLabel")}
                   </p>
                 </div>
@@ -181,32 +181,32 @@ export default function TransparencyPage() {
 
             {/* Trend */}
             <section className="py-16 px-4 max-w-6xl mx-auto">
-              <h2 className="text-2xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-8">
+              <h2 className="text-2xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-8">
                 {t("transparency.trendHeading")}
               </h2>
-              <div className="bg-white dark:bg-zrp-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal p-4">
+              <div className="bg-white dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-4">
                 <TransparencyTrendChart seriesData={seriesData} t={t} />
               </div>
             </section>
 
             {/* Reason breakdown */}
             <section className="py-8 px-4 max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-8">
+              <h2 className="text-2xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-8">
                 {t("transparency.reasonHeading")}
               </h2>
               <div className="space-y-3">
                 {data.byReason.map((r) => (
                   <div key={r.reason} className="flex items-center gap-4">
-                    <span className="w-40 flex-shrink-0 text-sm text-zrp-charcoal/80 dark:text-white/70 font-inter">
+                    <span className="w-40 flex-shrink-0 text-sm text-duskvorn-charcoal/80 dark:text-white/70 font-inter">
                       {t(REASON_KEYS[r.reason] ?? "transparency.reasonOther")}
                     </span>
-                    <div className="flex-1 bg-zrp-silver/20 dark:bg-zrp-charcoal/50 rounded-full h-3">
+                    <div className="flex-1 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-full h-3">
                       <div
-                        className="bg-zrp-red h-3 rounded-full"
+                        className="bg-duskvorn-red h-3 rounded-full"
                         style={{ width: `${(r.count / maxReasonCount) * 100}%` }}
                       />
                     </div>
-                    <span className="w-12 text-right text-sm font-semibold text-zrp-charcoal dark:text-white font-mono">
+                    <span className="w-12 text-right text-sm font-semibold text-duskvorn-charcoal dark:text-white font-mono">
                       {r.count}
                     </span>
                   </div>
@@ -217,19 +217,19 @@ export default function TransparencyPage() {
             {/* Status + action breakdown */}
             <section className="py-16 px-4 max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
               <div>
-                <h2 className="text-xl font-bold text-zrp-charcoal dark:text-white font-orbitron mb-6">
+                <h2 className="text-xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron mb-6">
                   {t("transparency.statusHeading")}
                 </h2>
                 <div className="grid grid-cols-2 gap-4">
                   {data.byStatus.map((s) => (
                     <div
                       key={s.status}
-                      className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal text-center"
+                      className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center"
                     >
-                      <p className="text-2xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                      <p className="text-2xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                         {s.count}
                       </p>
-                      <p className="text-xs text-zrp-charcoal/60 dark:text-white/60 font-inter mt-1">
+                      <p className="text-xs text-duskvorn-charcoal/60 dark:text-white/60 font-inter mt-1">
                         {t(STATUS_KEYS[s.status])}
                       </p>
                     </div>
@@ -238,10 +238,10 @@ export default function TransparencyPage() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-zrp-charcoal dark:text-white font-orbitron mb-6">
+                <h2 className="text-xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron mb-6">
                   {t("transparency.actionHeading")}
                 </h2>
-                <div className="bg-white dark:bg-zrp-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal p-4">
+                <div className="bg-white dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-4">
                   <TransparencyActionChart
                     byActionType={data.byActionType}
                     maxActionCount={maxActionCount}
@@ -254,44 +254,44 @@ export default function TransparencyPage() {
 
             {/* Appeals */}
             <section className="py-8 px-4 max-w-4xl mx-auto">
-              <h2 className="text-2xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-2">
+              <h2 className="text-2xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-2">
                 {t("transparency.appealsHeading")}
               </h2>
-              <p className="text-center text-sm text-zrp-charcoal/60 dark:text-white/60 font-inter mb-8 max-w-2xl mx-auto">
+              <p className="text-center text-sm text-duskvorn-charcoal/60 dark:text-white/60 font-inter mb-8 max-w-2xl mx-auto">
                 {t("transparency.appealsNote")}
               </p>
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
-                  <Scale className="w-5 h-5 text-zrp-red mx-auto mb-1" aria-hidden="true" />
-                  <p className="text-2xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
+                  <Scale className="w-5 h-5 text-duskvorn-red mx-auto mb-1" aria-hidden="true" />
+                  <p className="text-2xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.appeals.pending.toLocaleString(locale)}
                   </p>
-                  <p className="text-xs text-zrp-charcoal/60 dark:text-white/60 font-inter mt-1">
+                  <p className="text-xs text-duskvorn-charcoal/60 dark:text-white/60 font-inter mt-1">
                     {t("appeals.statusPending")}
                   </p>
                 </div>
-                <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
-                  <Scale className="w-5 h-5 text-zrp-red mx-auto mb-1" aria-hidden="true" />
-                  <p className="text-2xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
+                  <Scale className="w-5 h-5 text-duskvorn-red mx-auto mb-1" aria-hidden="true" />
+                  <p className="text-2xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.appeals.upheld.toLocaleString(locale)}
                   </p>
-                  <p className="text-xs text-zrp-charcoal/60 dark:text-white/60 font-inter mt-1">
+                  <p className="text-xs text-duskvorn-charcoal/60 dark:text-white/60 font-inter mt-1">
                     {t("appeals.statusUpheld")}
                   </p>
                 </div>
-                <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
-                  <Scale className="w-5 h-5 text-zrp-red mx-auto mb-1" aria-hidden="true" />
-                  <p className="text-2xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+                <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
+                  <Scale className="w-5 h-5 text-duskvorn-red mx-auto mb-1" aria-hidden="true" />
+                  <p className="text-2xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
                     {data.appeals.overturned.toLocaleString(locale)}
                   </p>
-                  <p className="text-xs text-zrp-charcoal/60 dark:text-white/60 font-inter mt-1">
+                  <p className="text-xs text-duskvorn-charcoal/60 dark:text-white/60 font-inter mt-1">
                     {t("appeals.statusOverturned")}
                   </p>
                 </div>
               </div>
             </section>
 
-            <p className="text-center text-xs text-zrp-charcoal/50 dark:text-white/50 pb-16 px-4 font-inter">
+            <p className="text-center text-xs text-duskvorn-charcoal/50 dark:text-white/50 pb-16 px-4 font-inter">
               {t("transparency.generatedNote", {
                 date: new Date(data.generatedAt).toLocaleString(locale),
               })}
@@ -300,14 +300,14 @@ export default function TransparencyPage() {
         )}
 
         {/* CTA */}
-        <section className="bg-gradient-to-r from-zrp-darkRed to-zrp-deepBlack py-16 px-4">
+        <section className="bg-gradient-to-r from-duskvorn-darkRed to-duskvorn-deepBlack py-16 px-4">
           <div className="max-w-4xl mx-auto text-center text-white">
             <h2 className="text-2xl font-bold font-orbitron">{t("transparency.ctaHeading")}</h2>
             <p className="mt-4 text-lg opacity-90 font-inter">{t("transparency.ctaDesc")}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/faq"
-                className="px-8 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
+                className="px-8 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 {t("transparency.ctaFaq")}
               </Link>

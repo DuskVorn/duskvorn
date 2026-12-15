@@ -49,7 +49,7 @@ export default function MusicAlbumsPage() {
               onChange={(e) => setQ(e.target.value)}
               placeholder={t("music.albums.searchPlaceholder")}
               aria-label={t("music.albums.searchPlaceholder")}
-              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-zrp-red/40 outline-none transition text-sm"
+              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
             />
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function MusicAlbumsPage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : !albums.length ? (
           <div className="rounded-[24px] border border-dashed border-gray-300 dark:border-white/10 py-20 text-center">
@@ -71,7 +71,7 @@ export default function MusicAlbumsPage() {
               <Link
                 key={album.id}
                 href={`/music/albums/${album.id}`}
-                className="group rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] overflow-hidden hover:border-zrp-red/30 transition"
+                className="group rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] overflow-hidden hover:border-duskvorn-red/30 transition"
               >
                 <div className="aspect-square bg-gray-200 dark:bg-white/5 overflow-hidden">
                   {album.coverUrl ? (

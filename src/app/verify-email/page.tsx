@@ -37,11 +37,11 @@ export default function VerifyEmailPage() {
   }, [token, t]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-zrp-deepBlack px-4">
-      <div className="max-w-md w-full bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-8 text-center">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-duskvorn-deepBlack px-4">
+      <div className="max-w-md w-full bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-8 text-center">
         {status === "loading" && (
           <>
-            <div className="w-12 h-12 border-4 border-zrp-red border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-12 h-12 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-gray-600 dark:text-gray-400">{t("verifyEmail.verifying")}</p>
           </>
         )}
@@ -54,7 +54,7 @@ export default function VerifyEmailPage() {
             </div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("verifyEmail.verifiedTitle")}</h1>
             <p className="text-gray-600 dark:text-gray-400 mt-2">{message}</p>
-            <Link href="/login" className="mt-4 inline-block bg-zrp-red text-white px-6 py-2 rounded-lg hover:bg-zrp-darkRed transition">
+            <Link href="/login" className="mt-4 inline-block bg-duskvorn-red text-white px-6 py-2 rounded-lg hover:bg-duskvorn-darkRed transition">
               {t("verifyEmail.logIn")}
             </Link>
           </>
@@ -68,7 +68,7 @@ export default function VerifyEmailPage() {
             </div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("verifyEmail.failedTitle")}</h1>
             <p className="text-gray-600 dark:text-gray-400 mt-2">{message}</p>
-            <Link href="/login" className="mt-4 inline-block bg-zrp-red text-white px-6 py-2 rounded-lg hover:bg-zrp-darkRed transition">
+            <Link href="/login" className="mt-4 inline-block bg-duskvorn-red text-white px-6 py-2 rounded-lg hover:bg-duskvorn-darkRed transition">
               {t("verifyEmail.goToLogin")}
             </Link>
           </>
