@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Pure-function coverage for ZRP Live's client-side interaction logic
+ * Pure-function coverage for DuskVorn Live's client-side interaction logic
  * (LiveInteractionsLogic.kt) - the parts that decide what the user sees
  * and how often the app talks to the server, independent of Compose or
  * the network.

@@ -118,8 +118,8 @@ class LocalizationCompletenessTest {
     private val optionalTokens = setOf("%2\$s")
 
     /**
-     * Values legitimately identical to English in EVERY language: ZRP's
-     * own plan-tier brand names, "ZRP <Feature>" product names, format-
+     * Values legitimately identical to English in EVERY language: DuskVorn's
+     * own plan-tier brand names, "DuskVorn <Feature>" product names, format-
      * only strings (numerals/symbols/emoji), technical placeholders
      * (URLs, slugs), and third-party attribution text.
      */
@@ -127,8 +127,8 @@ class LocalizationCompletenessTest {
         "Free", "Pro", "Business", "Enterprise",
         "Admin", "Slug", "Legal", "Website", "Emoji", "Spam", "Editor",
         "Trivia", "Global", "Offline", "vs", "24/7",
-        "ZRP", "ZRP Social", "ZRP AI", "ZRP PLAY", "ZRP OPPORTUNITY", "ZRP HELP",
-        "ZRP Market Plus", "ZRP News", "ZRP Trust Passport", "Music Studio",
+        "DuskVorn", "DuskVorn Social", "DuskVorn AI", "DuskVorn PLAY", "DuskVorn OPPORTUNITY", "DuskVorn HELP",
+        "DuskVorn Market Plus", "DuskVorn News", "DuskVorn Trust Passport", "Music Studio",
         "Powered by DeepSeek",
         "https://...", "https://…", "https://your-site.com", "https://your-website.com",
         "user@example.com", "article-slug",
@@ -286,7 +286,7 @@ class LocalizationCompletenessTest {
             "support_message_label",
             "team_col_actions",
             "team_role_admin",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             // "Article" - identical spelling and meaning in French, a
             // genuine cognate (see this file's own header on the
@@ -308,7 +308,7 @@ class LocalizationCompletenessTest {
             // genuine cognate (Live Audio room badges/labels).
             "live_audio_moderator_badge",
             // "Plan"/"Status" are the identical German nouns (der Plan,
-            // der Status); "ZRP Team" uses "Team", an established German
+            // der Status); "DuskVorn Team" uses "Team", an established German
             // loanword (das Team) - same reasoning as "Bank" below.
             // Subscriptions & Billing / badge editor.
             "admin_subscription_detail_field_plan",
@@ -417,7 +417,7 @@ class LocalizationCompletenessTest {
             "team_role_admin",
             "team_role_editor",
             "trust_category_community",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "it" to setOf(
@@ -504,7 +504,7 @@ class LocalizationCompletenessTest {
             "team_role_admin",
             "team_role_editor",
             "trust_category_community",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "sq" to setOf(
@@ -559,7 +559,7 @@ class LocalizationCompletenessTest {
             "report_reason_spam",
             "stories_video",
             "team_col_email",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "es" to setOf(
@@ -627,7 +627,7 @@ class LocalizationCompletenessTest {
             "support_detail_priority_normal",
             "team_role_admin",
             "team_role_editor",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "ru" to setOf(
@@ -655,7 +655,7 @@ class LocalizationCompletenessTest {
             "pricing_support_247",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "ar" to setOf(
@@ -682,7 +682,7 @@ class LocalizationCompletenessTest {
             "pricing_plan_pro",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "zh" to setOf(
@@ -706,7 +706,7 @@ class LocalizationCompletenessTest {
             "play_xp",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "tr" to setOf(
@@ -750,7 +750,7 @@ class LocalizationCompletenessTest {
             "stories_video",
             "support_detail_priority_normal",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "id" to setOf(
@@ -845,7 +845,7 @@ class LocalizationCompletenessTest {
             "team_email_placeholder",
             "team_role_admin",
             "team_role_editor",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "pt" to setOf(
@@ -907,7 +907,7 @@ class LocalizationCompletenessTest {
             "team_role_editor",
             "transparency_days_value",
             "transparency_hours_value",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "ja" to setOf(
@@ -937,7 +937,7 @@ class LocalizationCompletenessTest {
             "pricing_plan_pro",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_header_title",
             "trust_out_of_100",
         ),
@@ -956,7 +956,7 @@ class LocalizationCompletenessTest {
             "opportunity_external_url_placeholder",
             "play_xp",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "hi" to setOf(
@@ -981,7 +981,7 @@ class LocalizationCompletenessTest {
             "pricing_support_247",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_header_title",
             "trust_out_of_100",
         ),
@@ -1644,7 +1644,7 @@ class LocalizationCompletenessTest {
             "shorts_title",
             "stories_video",
             "support_detail_status_label",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             "upgrade_request_bic_label",
             "upgrade_request_iban_label",
@@ -1676,7 +1676,7 @@ class LocalizationCompletenessTest {
             "pricing_plan_pro",
             "pricing_support_247",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             "upgrade_request_bic_label",
             "upgrade_request_iban_label",
@@ -1882,7 +1882,7 @@ class LocalizationCompletenessTest {
             // filter option (same reasoning already applied to this exact
             // key in fr/de/es/pt/mt/rm above).
             "search_media_gif",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1895,7 +1895,7 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "fa" to setOf(
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1923,7 +1923,7 @@ class LocalizationCompletenessTest {
             // in several other languages (fr/de above).
             "opportunity_type_hackathon",
             "communities_create_hashtag_label",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1940,7 +1940,7 @@ class LocalizationCompletenessTest {
             // several languages (matches fr/de's identical treatment of
             // this exact key above).
             "legal_faq",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1957,7 +1957,7 @@ class LocalizationCompletenessTest {
             // already applied to this exact key in fr/de/es/pt/mt/rm
             // above).
             "search_media_gif",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1970,7 +1970,7 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "am" to setOf(
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1983,7 +1983,7 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "th" to setOf(
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -2010,7 +2010,7 @@ class LocalizationCompletenessTest {
             // in several other languages (fr/de above).
             "opportunity_type_hackathon",
             "communities_create_hashtag_label",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -2036,7 +2036,7 @@ class LocalizationCompletenessTest {
             // in several other languages (fr/de above).
             "opportunity_type_hackathon",
             "communities_create_hashtag_label",
-            // "ZRP Music"/"ZRP Team" are locked sub-brand/badge names.
+            // "DuskVorn Music"/"DuskVorn Team" are locked sub-brand/badge names.
             "music_title",
             "admin_badge_team",
             // Format-only strings/placeholder example.

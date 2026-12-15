@@ -38,7 +38,7 @@ class SolanaTransactionCompilerTest {
         val associatedTokenProgram = SolanaPublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL")
         val systemProgram = SolanaPublicKey("11111111111111111111111111111111")
 
-        val data = ZrpLaunchpad.encodeBuyIx(BigInteger.valueOf(1_500_000_000), BigInteger.valueOf(999_999))
+        val data = DuskVornLaunchpad.encodeBuyIx(BigInteger.valueOf(1_500_000_000), BigInteger.valueOf(999_999))
         val ix = CompiledInstruction(
             programId = programId,
             accounts = listOf(
@@ -78,7 +78,7 @@ class SolanaTransactionCompilerTest {
         val systemProgram = SolanaPublicKey("11111111111111111111111111111111")
         val rentSysvar = SolanaPublicKey("SysvarRent111111111111111111111111111111111")
 
-        val data = ZrpLaunchpad.encodeCreateAndBuyIx(
+        val data = DuskVornLaunchpad.encodeCreateAndBuyIx(
             name = "Test", symbol = "TST", uri = "https://x.test/m.json",
             initialBuyLamports = BigInteger.valueOf(2_000_000_000), minTokensOut = BigInteger.ONE,
         )

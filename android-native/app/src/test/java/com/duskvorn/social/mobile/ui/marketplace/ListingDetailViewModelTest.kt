@@ -52,11 +52,11 @@ class ListingDetailViewModelTest {
     @Test
     fun `a non-404 failure with an unparsable body falls back to the generic network message`() {
         val error = http(500, "not json")
-        assertEquals(com.duskvorn.social.mobile.data.ZrpErrors.NETWORK, listingLoadErrorMessage(error))
+        assertEquals(com.duskvorn.social.mobile.data.DuskVornErrors.NETWORK, listingLoadErrorMessage(error))
     }
 
     @Test
     fun `a plain network failure falls back to the generic network message`() {
-        assertEquals(com.duskvorn.social.mobile.data.ZrpErrors.NETWORK, listingLoadErrorMessage(IOException("offline")))
+        assertEquals(com.duskvorn.social.mobile.data.DuskVornErrors.NETWORK, listingLoadErrorMessage(IOException("offline")))
     }
 }

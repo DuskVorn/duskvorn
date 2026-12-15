@@ -31,7 +31,7 @@ class DiscoverViewModelTest {
     ): DiscoverItem = DiscoverItem(
         id = "item-1",
         author = DiscoverAuthor(id = "author-1", username = "leonidas", name = "Leonidas", avatarUrl = null, badgeType = null),
-        media = DiscoverMedia(url = "https://cdn.zrp.one/video.mp4", type = "video"),
+        media = DiscoverMedia(url = "https://cdn.duskvorn.com/video.mp4", type = "video"),
         caption = "Hello Discover",
         stats = DiscoverStats(likes = likes, comments = 0, reposts = reposts, saves = 0, views = 0),
         viewerState = DiscoverViewerState(liked = liked, saved = false, reposted = reposted, followsAuthor = false),
