@@ -28,7 +28,7 @@ const hasRealDatabaseUrl =
 function call(secret?: string) {
   const headers = new Headers();
   if (secret !== undefined) headers.set("authorization", `Bearer ${secret}`);
-  return GET(new NextRequest("https://zrp.one/api/cron/delete-scheduled-accounts", { headers }));
+  return GET(new NextRequest("https://www.duskvorn.com/api/cron/delete-scheduled-accounts", { headers }));
 }
 
 // Regression coverage for the account-deletion audit: User.deletionScheduledFor

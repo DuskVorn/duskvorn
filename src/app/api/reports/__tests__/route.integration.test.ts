@@ -31,7 +31,7 @@ function sessionFor(userId: string) {
 }
 
 function jsonReq(body?: unknown) {
-  return new NextRequest("https://zrp.one/api/reports", {
+  return new NextRequest("https://www.duskvorn.com/api/reports", {
     method: "POST",
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     headers: { "Content-Type": "application/json" },

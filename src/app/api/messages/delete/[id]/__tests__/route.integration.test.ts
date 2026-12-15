@@ -13,7 +13,7 @@ const hasRealDatabaseUrl =
 
 function call(messageId: string, ip?: string) {
   return DELETE(
-    new NextRequest(`https://zrp.one/api/messages/delete/${messageId}`, {
+    new NextRequest(`https://www.duskvorn.com/api/messages/delete/${messageId}`, {
       method: "DELETE",
       headers: { "x-forwarded-for": ip || `203.0.113.${Math.floor(Math.random() * 250) + 1}` },
     }),

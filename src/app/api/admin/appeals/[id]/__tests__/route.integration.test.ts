@@ -65,7 +65,7 @@ describe.skipIf(!hasRealDatabaseUrl)("PUT /api/admin/appeals/[id] (integration, 
 
   const put = (status: string) =>
     PUT(
-      new NextRequest(`https://zrp.one/api/admin/appeals/${appealId}`, {
+      new NextRequest(`https://www.duskvorn.com/api/admin/appeals/${appealId}`, {
         method: "PUT",
         body: JSON.stringify({ status }),
       }),
@@ -135,7 +135,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("a moderator cannot overturn a BAN_USER appeal against another staff account", async () => {
       const res = await PUT(
-        new NextRequest(`https://zrp.one/api/admin/appeals/${appealId}`, {
+        new NextRequest(`https://www.duskvorn.com/api/admin/appeals/${appealId}`, {
           method: "PUT",
           body: JSON.stringify({ status: "overturned" }),
         }),

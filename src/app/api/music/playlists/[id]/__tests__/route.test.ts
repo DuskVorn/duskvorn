@@ -16,7 +16,7 @@ function sessionFor(userId: string) {
 }
 
 function call(id: string) {
-  return GET(new NextRequest(`https://zrp.one/api/music/playlists/${id}`), {
+  return GET(new NextRequest(`https://www.duskvorn.com/api/music/playlists/${id}`), {
     params: Promise.resolve({ id }),
   });
 }

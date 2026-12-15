@@ -20,7 +20,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function delReq() {
-  return new NextRequest("https://zrp.one/x", { method: "DELETE" });
+  return new NextRequest("https://www.duskvorn.com/x", { method: "DELETE" });
 }
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
 

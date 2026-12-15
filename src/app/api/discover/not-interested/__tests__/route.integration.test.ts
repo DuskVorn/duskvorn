@@ -13,7 +13,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function req(body: unknown, ip = "203.0.113.70") {
-  return new NextRequest("https://zrp.one/api/discover/not-interested", {
+  return new NextRequest("https://www.duskvorn.com/api/discover/not-interested", {
     method: "POST",
     headers: { "x-forwarded-for": ip, "content-type": "application/json" },
     body: JSON.stringify(body),

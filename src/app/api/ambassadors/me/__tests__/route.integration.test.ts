@@ -20,7 +20,7 @@ const hasRealDatabaseUrl =
 
 function review(userId: string, action: string, reason?: string) {
   return adminPatch(
-    new NextRequest(`https://zrp.one/api/admin/ambassadors/${userId}`, {
+    new NextRequest(`https://www.duskvorn.com/api/admin/ambassadors/${userId}`, {
       method: "PATCH",
       body: JSON.stringify({ action, reason }),
     }),

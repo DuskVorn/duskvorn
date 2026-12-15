@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function jsonReq(body: unknown) {
-  return new NextRequest("https://zrp.one/api/journalist/articles", {
+  return new NextRequest("https://www.duskvorn.com/api/journalist/articles", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

@@ -20,7 +20,7 @@ const NEW_ENDPOINT = "https://fcm.googleapis.com/fcm/send/NEW-ENDPOINT";
 const OLD_ENDPOINT = "https://fcm.googleapis.com/fcm/send/OLD-ENDPOINT";
 
 function req(body: unknown) {
-  return new NextRequest("https://zrp.one/api/push/subscribe", {
+  return new NextRequest("https://www.duskvorn.com/api/push/subscribe", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

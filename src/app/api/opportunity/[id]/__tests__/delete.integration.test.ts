@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function deleteReq(id: string) {
-  return new NextRequest(`https://zrp.one/api/opportunity/${id}`, { method: "DELETE" });
+  return new NextRequest(`https://www.duskvorn.com/api/opportunity/${id}`, { method: "DELETE" });
 }
 
 function call(id: string) {

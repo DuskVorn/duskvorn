@@ -107,7 +107,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
   async function createCampaignFor(advertiserId: string, postId: string, overrides: Record<string, unknown> = {}) {
     asUser(advertiserId);
     const res = await createCampaign(
-      req("https://zrp.one/api/ads/campaigns", "POST", {
+      req("https://www.duskvorn.com/api/ads/campaigns", "POST", {
         postId,
         name: "Test campaign",
         bidType: "CPM",
@@ -125,7 +125,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
   async function approveViaAdmin(campaignId: string) {
     asStaff();
     const res = await adminReview(
-      req(`https://zrp.one/api/admin/ads/${campaignId}`, "PUT", { action: "approve" }),
+      req(`https://www.duskvorn.com/api/admin/ads/${campaignId}`, "PUT", { action: "approve" }),
       { params: Promise.resolve({ id: campaignId }) }
     );
     return res;
@@ -163,7 +163,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(attacker.id);
     const res = await createCampaign(
-      req("https://zrp.one/api/ads/campaigns", "POST", {
+      req("https://www.duskvorn.com/api/ads/campaigns", "POST", {
         postId: post.id,
         name: "Steal this post",
         bidType: "CPC",
@@ -194,7 +194,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asStaff();
     const res = await adminReview(
-      req(`https://zrp.one/api/admin/ads/${campaign.id}`, "PUT", { action: "reject", rejectionReason: "Off-brand." }),
+      req(`https://www.duskvorn.com/api/admin/ads/${campaign.id}`, "PUT", { action: "reject", rejectionReason: "Off-brand." }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(200);
@@ -210,7 +210,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asNonStaff();
     const res = await adminReview(
-      req(`https://zrp.one/api/admin/ads/${campaign.id}`, "PUT", { action: "approve" }),
+      req(`https://www.duskvorn.com/api/admin/ads/${campaign.id}`, "PUT", { action: "approve" }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(403);
@@ -241,7 +241,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     asUser(advertiser.id);
 
     const res = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: txId }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: txId }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(200);
@@ -262,7 +262,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     asUser(advertiser.id);
 
     const res = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: txId }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: txId }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(400);
@@ -282,7 +282,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     asUser(advertiser.id);
 
     const failed = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: badTx }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: badTx }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(failed.status).toBe(400);
@@ -293,7 +293,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     const goodTx = `tx-ad-pay-retry-${randomUUID()}`;
     verifyUsdcTransaction.mockResolvedValueOnce(validVerification({ amount: 50 }));
     const retried = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: goodTx }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: goodTx }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(retried.status).toBe(200);
@@ -317,14 +317,14 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(advertiser1.id);
     const first = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign1.id}/pay`, "POST", { transactionId: sharedTx }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign1.id}/pay`, "POST", { transactionId: sharedTx }),
       { params: Promise.resolve({ id: campaign1.id }) }
     );
     expect(first.status).toBe(200);
 
     asUser(advertiser2.id);
     const second = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign2.id}/pay`, "POST", { transactionId: sharedTx }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign2.id}/pay`, "POST", { transactionId: sharedTx }),
       { params: Promise.resolve({ id: campaign2.id }) }
     );
     expect(second.status).toBe(409);
@@ -341,7 +341,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(attacker.id);
     const res = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(403);
@@ -354,7 +354,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(advertiser.id);
     const res = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(400);
@@ -386,25 +386,25 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     // Still PENDING_REVIEW: never served.
     asLoggedOut();
-    let serveRes = await serveAd(req("https://zrp.one/api/ads/serve", "GET"));
+    let serveRes = await serveAd(req("https://www.duskvorn.com/api/ads/serve", "GET"));
     let serveBody = await serveRes.json();
     expect(serveBody.ad?.campaignId).not.toBe(campaign.id);
 
     await approveViaAdmin(campaign.id); // PAYMENT_PENDING: still never served.
-    serveRes = await serveAd(req("https://zrp.one/api/ads/serve", "GET"));
+    serveRes = await serveAd(req("https://www.duskvorn.com/api/ads/serve", "GET"));
     serveBody = await serveRes.json();
     expect(serveBody.ad?.campaignId).not.toBe(campaign.id);
 
     verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 50 }));
     asUser(advertiser.id);
     await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
 
     // Now ACTIVE and paid: eligible (viewer is a different user).
     asUser(viewer.id);
-    serveRes = await serveAd(req("https://zrp.one/api/ads/serve", "GET"));
+    serveRes = await serveAd(req("https://www.duskvorn.com/api/ads/serve", "GET"));
     serveBody = await serveRes.json();
     expect(serveBody.ad?.campaignId).toBe(campaign.id);
   });
@@ -419,7 +419,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 10 }));
     asUser(advertiser.id);
     await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     // Directly confirm status went ACTIVE despite the already-past endDate
@@ -429,7 +429,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     expect(row?.status).toBe("ACTIVE");
 
     asUser(viewer.id);
-    const serveRes = await serveAd(req("https://zrp.one/api/ads/serve", "GET"));
+    const serveRes = await serveAd(req("https://www.duskvorn.com/api/ads/serve", "GET"));
     const serveBody = await serveRes.json();
     expect(serveBody.ad?.campaignId).not.toBe(campaign.id);
   });
@@ -443,7 +443,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(advertiser.id);
     const res = await putCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(200);
@@ -456,12 +456,12 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     const post = await createPost(advertiser.id);
     const campaign = await createCampaignFor(advertiser.id, post.id);
     asUser(advertiser.id);
-    await putCampaign(req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }), {
+    await putCampaign(req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }), {
       params: Promise.resolve({ id: campaign.id }),
     });
 
     const again = await putCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(again.status).toBe(400);
@@ -475,13 +475,13 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 10 }));
     asUser(advertiser.id);
     await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
 
     asStaff();
     const suspend = await adminReview(
-      req(`https://zrp.one/api/admin/ads/${campaign.id}`, "PUT", { action: "suspend", rejectionReason: "Policy hold." }),
+      req(`https://www.duskvorn.com/api/admin/ads/${campaign.id}`, "PUT", { action: "suspend", rejectionReason: "Policy hold." }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(suspend.status).toBe(200);
@@ -491,14 +491,14 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     // The advertiser cannot lift a staff suspension themselves.
     asUser(advertiser.id);
     const selfResume = await putCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { status: "ACTIVE" }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { status: "ACTIVE" }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(selfResume.status).toBe(400);
 
     asStaff();
     const resume = await adminReview(
-      req(`https://zrp.one/api/admin/ads/${campaign.id}`, "PUT", { action: "resume" }),
+      req(`https://www.duskvorn.com/api/admin/ads/${campaign.id}`, "PUT", { action: "resume" }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(resume.status).toBe(200);
@@ -532,7 +532,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
         data: { status: "ACTIVE" },
       });
 
-      const cronReq = new NextRequest("https://zrp.one/api/cron/expire-ad-campaigns", {
+      const cronReq = new NextRequest("https://www.duskvorn.com/api/cron/expire-ad-campaigns", {
         headers: { authorization: "Bearer test-cron-secret" },
       });
       const res = await expireCron(cronReq);
@@ -551,7 +551,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     const originalSecret = process.env.CRON_SECRET;
     process.env.CRON_SECRET = "test-cron-secret";
     try {
-      const res = await expireCron(new NextRequest("https://zrp.one/api/cron/expire-ad-campaigns"));
+      const res = await expireCron(new NextRequest("https://www.duskvorn.com/api/cron/expire-ad-campaigns"));
       expect(res.status).toBe(401);
     } finally {
       process.env.CRON_SECRET = originalSecret;
@@ -569,14 +569,14 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 1000 }));
     asUser(advertiser.id);
     await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
 
     asUser(viewer.id);
-    await logImpression(req("https://zrp.one/api/ads/impression", "POST", { campaignId: campaign.id }));
-    await logImpression(req("https://zrp.one/api/ads/impression", "POST", { campaignId: campaign.id }));
-    await logImpression(req("https://zrp.one/api/ads/impression", "POST", { campaignId: campaign.id }));
+    await logImpression(req("https://www.duskvorn.com/api/ads/impression", "POST", { campaignId: campaign.id }));
+    await logImpression(req("https://www.duskvorn.com/api/ads/impression", "POST", { campaignId: campaign.id }));
+    await logImpression(req("https://www.duskvorn.com/api/ads/impression", "POST", { campaignId: campaign.id }));
 
     const impressionCount = await prisma.adImpression.count({ where: { campaignId: campaign.id, userId: viewer.id } });
     expect(impressionCount).toBe(1);
@@ -591,14 +591,14 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 1000 }));
     asUser(advertiser.id);
     await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: `tx-${randomUUID()}` }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
 
     asUser(viewer.id);
-    await logClick(req("https://zrp.one/api/ads/click", "POST", { campaignId: campaign.id }));
-    await logClick(req("https://zrp.one/api/ads/click", "POST", { campaignId: campaign.id }));
-    await logClick(req("https://zrp.one/api/ads/click", "POST", { campaignId: campaign.id }));
+    await logClick(req("https://www.duskvorn.com/api/ads/click", "POST", { campaignId: campaign.id }));
+    await logClick(req("https://www.duskvorn.com/api/ads/click", "POST", { campaignId: campaign.id }));
+    await logClick(req("https://www.duskvorn.com/api/ads/click", "POST", { campaignId: campaign.id }));
 
     const clickCount = await prisma.adClick.count({ where: { campaignId: campaign.id, userId: viewer.id } });
     expect(clickCount).toBe(1);
@@ -616,12 +616,12 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(attacker.id);
     const putRes = await putCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { status: "CANCELLED" }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(putRes.status).toBe(403);
 
-    const deleteRes = await deleteCampaign(req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "DELETE"), {
+    const deleteRes = await deleteCampaign(req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "DELETE"), {
       params: Promise.resolve({ id: campaign.id }),
     });
     expect(deleteRes.status).toBe(403);
@@ -634,7 +634,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     verifyUsdcTransaction.mockResolvedValue(validVerification({ amount, ...(from ? { from } : {}) }));
     asUser(advertiserId);
     return payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaignId}/pay`, "POST", { transactionId: txId }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaignId}/pay`, "POST", { transactionId: txId }),
       { params: Promise.resolve({ id: campaignId }) }
     );
   }
@@ -648,14 +648,14 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
 
     asUser(advertiser.id);
     const raise = await putCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { budgetTotal: 1_000_000 }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { budgetTotal: 1_000_000 }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(raise.status).toBe(400);
     expect((await prisma.adCampaign.findUnique({ where: { id: campaign.id } }))?.budgetTotal.toNumber()).toBe(50);
 
     const lower = await putCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { budgetTotal: 40 }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { budgetTotal: 40 }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(lower.status).toBe(200);
@@ -670,14 +670,14 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     asUser(advertiser.id);
     const { GET: listCampaigns } = await import("../campaigns/route");
     const { GET: getCampaign } = await import("../campaigns/[id]/route");
-    const listBody = await (await listCampaigns(req("https://zrp.one/api/ads/campaigns", "GET"))).json();
+    const listBody = await (await listCampaigns(req("https://www.duskvorn.com/api/ads/campaigns", "GET"))).json();
     const oneBody = await (
-      await getCampaign(req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "GET"), {
+      await getCampaign(req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "GET"), {
         params: Promise.resolve({ id: campaign.id }),
       })
     ).json();
     const putBody = await (
-      await putCampaign(req(`https://zrp.one/api/ads/campaigns/${campaign.id}`, "PUT", { name: "x" }), {
+      await putCampaign(req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}`, "PUT", { name: "x" }), {
         params: Promise.resolve({ id: campaign.id }),
       })
     ).json();
@@ -696,7 +696,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     asUser(advertiser.id);
     for (const bad of ["javascript:alert(document.cookie)", "data:text/html,<script>1</script>", "not a url"]) {
       const res = await createCampaign(
-        req("https://zrp.one/api/ads/campaigns", "POST", {
+        req("https://www.duskvorn.com/api/ads/campaigns", "POST", {
           postId: post.id,
           name: "xss",
           bidType: "CPC",
@@ -715,7 +715,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
       data: { status: "ACTIVE", targetUrl: "javascript:alert(1)" },
     });
     asLoggedOut();
-    const click = await logClick(req("https://zrp.one/api/ads/click", "POST", { campaignId: campaign.id }));
+    const click = await logClick(req("https://www.duskvorn.com/api/ads/click", "POST", { campaignId: campaign.id }));
     const body = await click.json();
     expect(body.redirectUrl).toBe(`/post/${post.id}`);
   });
@@ -734,7 +734,7 @@ describe.skipIf(!hasRealDatabaseUrl)("AdCampaign lifecycle (integration, real Po
     });
     asUser(advertiser.id);
     const res = await payCampaign(
-      req(`https://zrp.one/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: txId }),
+      req(`https://www.duskvorn.com/api/ads/campaigns/${campaign.id}/pay`, "POST", { transactionId: txId }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(409);

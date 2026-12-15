@@ -18,7 +18,7 @@ const hasRealDatabaseUrl =
 
 function patch(userId: string, action: string, reason?: string) {
   return PATCH(
-    new NextRequest(`https://zrp.one/api/admin/ambassadors/${userId}`, {
+    new NextRequest(`https://www.duskvorn.com/api/admin/ambassadors/${userId}`, {
       method: "PATCH",
       body: JSON.stringify({ action, reason }),
     }),
@@ -195,7 +195,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/admin/ambassadors (integration, r
       data: { userId: user.id, countryCode: "JP", motivation: "test" },
     });
 
-    const res = await LIST(new NextRequest("https://zrp.one/api/admin/ambassadors?status=PENDING"));
+    const res = await LIST(new NextRequest("https://www.duskvorn.com/api/admin/ambassadors?status=PENDING"));
     const body = await res.json();
 
     expect(res.status).toBe(200);

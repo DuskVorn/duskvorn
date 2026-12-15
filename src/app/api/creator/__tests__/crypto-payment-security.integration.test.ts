@@ -144,7 +144,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const res = await tip(
-        req("https://zrp.one/api/creator/tip", {
+        req("https://www.duskvorn.com/api/creator/tip", {
           recipientId: profile.userId,
           amount: 10,
           transactionId: txId,
@@ -164,12 +164,12 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const first = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
       expect(first.status).toBe(200);
 
       const second = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
       expect(second.status).toBe(409);
 
@@ -187,13 +187,13 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
       asUser(original.id);
       const first = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
       expect(first.status).toBe(200);
 
       asUser(attacker.id);
       const second = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
       expect(second.status).toBe(409);
 
@@ -217,7 +217,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
       asUser(contributor.id);
       const contributionRes = await contribute(
-        req(`https://zrp.one/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
+        req(`https://www.duskvorn.com/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
         { params: Promise.resolve({ id: campaign.id }) }
       );
       expect(contributionRes.status).toBe(200);
@@ -227,7 +227,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const attacker = await createUser("attacker-cross1");
       asUser(attacker.id);
       const tipRes = await tip(
-        req("https://zrp.one/api/creator/tip", {
+        req("https://www.duskvorn.com/api/creator/tip", {
           recipientId: creatorProfile.userId,
           amount: 10,
           transactionId: txId,
@@ -250,7 +250,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
       asUser(contributor.id);
       const contributionRes = await contribute(
-        req(`https://zrp.one/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
+        req(`https://www.duskvorn.com/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
         { params: Promise.resolve({ id: campaign.id }) }
       );
       expect(contributionRes.status).toBe(200);
@@ -258,7 +258,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const attacker = await createUser("attacker-cross2");
       asUser(attacker.id);
       const purchaseRes = await premiumPurchase(
-        req("https://zrp.one/api/creator/premium-purchase", {
+        req("https://www.duskvorn.com/api/creator/premium-purchase", {
           premiumPostId: premiumPost.id,
           transactionId: txId,
         })
@@ -276,7 +276,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
       asUser(sender.id);
       const tipRes = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
       expect(tipRes.status).toBe(200);
 
@@ -285,7 +285,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const attacker = await createUser("attacker-cross3");
       asUser(attacker.id);
       const contributionRes = await contribute(
-        req(`https://zrp.one/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
+        req(`https://www.duskvorn.com/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
         { params: Promise.resolve({ id: campaign.id }) }
       );
 
@@ -327,10 +327,10 @@ describe.skipIf(!hasRealDatabaseUrl)(
       // collide - not the unrelated @@unique([premiumPostId, userId]).
       const [r1, r2] = await Promise.all([
         premiumPurchase(
-          req("https://zrp.one/api/creator/premium-purchase", { premiumPostId: postA.id, transactionId: txId })
+          req("https://www.duskvorn.com/api/creator/premium-purchase", { premiumPostId: postA.id, transactionId: txId })
         ),
         premiumPurchase(
-          req("https://zrp.one/api/creator/premium-purchase", { premiumPostId: postB.id, transactionId: txId })
+          req("https://www.duskvorn.com/api/creator/premium-purchase", { premiumPostId: postB.id, transactionId: txId })
         ),
       ]);
 
@@ -376,7 +376,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
         .catch((err) => (err?.code === "P2002" ? ("lost" as const) : Promise.reject(err)));
 
       const purchaseCall = premiumPurchase(
-        req("https://zrp.one/api/creator/premium-purchase", { premiumPostId: premiumPost.id, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/premium-purchase", { premiumPostId: premiumPost.id, transactionId: txId })
       );
 
       const [tipOutcome, purchaseRes] = await Promise.all([directTipWrite, purchaseCall]);
@@ -404,7 +404,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const res = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
 
       expect(res.status).toBe(400);
@@ -420,7 +420,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const res = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
 
       expect(res.status).toBe(200);
@@ -437,7 +437,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const res = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
 
       expect(res.status).toBe(200);
@@ -454,7 +454,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const res = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 1000, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 1000, transactionId: txId })
       );
 
       expect(res.status).toBe(400);
@@ -482,7 +482,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(buyer.id);
 
       const res = await premiumPurchase(
-        req("https://zrp.one/api/creator/premium-purchase", {
+        req("https://www.duskvorn.com/api/creator/premium-purchase", {
           premiumPostId: premiumPost.id,
           transactionId: txId,
         })
@@ -505,7 +505,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(buyer.id);
 
       const res = await premiumPurchase(
-        req("https://zrp.one/api/creator/premium-purchase", {
+        req("https://www.duskvorn.com/api/creator/premium-purchase", {
           premiumPostId: premiumPost.id,
           transactionId: txId,
         })
@@ -526,7 +526,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       asUser(sender.id);
 
       const res = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
 
       expect(res.status).toBe(400);
@@ -540,11 +540,11 @@ describe.skipIf(!hasRealDatabaseUrl)(
       verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 10 }));
       asUser(sender.id);
 
-      await tip(req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId }));
+      await tip(req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId }));
       verifyUsdcTransaction.mockClear();
 
       const second = await tip(
-        req("https://zrp.one/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
+        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
       );
 
       expect(second.status).toBe(409);

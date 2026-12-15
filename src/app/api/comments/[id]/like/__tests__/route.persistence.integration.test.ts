@@ -13,14 +13,14 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function likeReq(commentId: string, ip = "203.0.113.96") {
-  return new NextRequest(`https://zrp.one/api/comments/${commentId}/like`, {
+  return new NextRequest(`https://www.duskvorn.com/api/comments/${commentId}/like`, {
     method: "POST",
     headers: { "x-forwarded-for": ip },
   });
 }
 
 function commentsReq(postId: string) {
-  return new NextRequest(`https://zrp.one/api/posts/${postId}/comments`);
+  return new NextRequest(`https://www.duskvorn.com/api/posts/${postId}/comments`);
 }
 
 function sessionFor(user: { id: string; username: string; name?: string | null }) {

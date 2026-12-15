@@ -13,7 +13,7 @@ const hasRealDatabaseUrl =
 
 function req(username: string) {
   return {
-    request: new NextRequest(`https://zrp.one/api/users/${username}/posts`),
+    request: new NextRequest(`https://www.duskvorn.com/api/users/${username}/posts`),
     props: { params: Promise.resolve({ username }) },
   };
 }

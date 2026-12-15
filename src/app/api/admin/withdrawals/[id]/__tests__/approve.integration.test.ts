@@ -82,7 +82,7 @@ class PreBroadcastError extends Error {
 
 function call(id: string) {
   return POST(
-    new NextRequest(`https://zrp.one/api/admin/withdrawals/${id}/approve`, { method: "POST" }),
+    new NextRequest(`https://www.duskvorn.com/api/admin/withdrawals/${id}/approve`, { method: "POST" }),
     { params: Promise.resolve({ id }) }
   );
 }

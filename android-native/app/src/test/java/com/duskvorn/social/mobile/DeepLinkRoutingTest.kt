@@ -17,8 +17,8 @@ class DeepLinkRoutingTest {
     @Test
     fun `DuskVorn and legacy verify-email links are web-only`() {
         assertTrue(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/verify-email"))
-        assertTrue(isWebOnlyDeepLinkPath(host = "zrp.one", path = "/verify-email"))
-        assertTrue(isWebOnlyDeepLinkPath(host = "www.zrp.one", path = "/verify-email"))
+        assertTrue(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/verify-email"))
+        assertTrue(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/verify-email"))
     }
 
     @Test

@@ -33,7 +33,7 @@ function ip() {
 }
 
 function req(method: string, body?: unknown, headers?: Record<string, string>) {
-  return new NextRequest("https://zrp.one/api/admin/announcements", {
+  return new NextRequest("https://www.duskvorn.com/api/admin/announcements", {
     method,
     headers: { "content-type": "application/json", "x-forwarded-for": ip(), ...headers },
     body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -268,7 +268,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Global announcement broadcast system (inte
 
     getServerSession.mockResolvedValueOnce({ user: { id: recipient.id } });
     const res = await listNotifications(
-      new NextRequest("https://zrp.one/api/notifications", { headers: { "x-forwarded-for": ip() } })
+      new NextRequest("https://www.duskvorn.com/api/notifications", { headers: { "x-forwarded-for": ip() } })
     );
     const list = await res.json();
     const found = list.find((n: any) => n.announcement?.id === announcement.id);
@@ -301,7 +301,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Global announcement broadcast system (inte
 
     process.env.CRON_SECRET = process.env.CRON_SECRET || "dev-cron-secret";
     const cronRes = await cronBroadcasts(
-      new NextRequest("https://zrp.one/api/cron/broadcasts", {
+      new NextRequest("https://www.duskvorn.com/api/cron/broadcasts", {
         headers: { authorization: `Bearer ${process.env.CRON_SECRET}` },
       })
     );
@@ -323,7 +323,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Global announcement broadcast system (inte
   });
 
   it("cron route rejects requests without a valid CRON_SECRET", async () => {
-    const res = await cronBroadcasts(new NextRequest("https://zrp.one/api/cron/broadcasts"));
+    const res = await cronBroadcasts(new NextRequest("https://www.duskvorn.com/api/cron/broadcasts"));
     expect(res.status).toBe(401);
   });
 

@@ -48,7 +48,7 @@ describe.skipIf(!hasRealDatabaseUrl)("admin source verification", () => {
 
   function call(id: string) {
     return verifyRoute(
-      new NextRequest(`https://zrp.one/api/admin/news-network/sources/${id}/verify`, {
+      new NextRequest(`https://www.duskvorn.com/api/admin/news-network/sources/${id}/verify`, {
         method: "POST",
       }),
       { params: Promise.resolve({ id }) }

@@ -43,7 +43,7 @@ const hasRealDatabaseUrl =
 
 function call(id: string, action: "approve" | "deny") {
   return PUT(
-    new NextRequest(`https://zrp.one/api/upgrade-requests/${id}`, {
+    new NextRequest(`https://www.duskvorn.com/api/upgrade-requests/${id}`, {
       method: "PUT",
       body: JSON.stringify({ action }),
     }),

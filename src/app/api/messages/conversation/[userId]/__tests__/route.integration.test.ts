@@ -16,7 +16,7 @@ const hasRealDatabaseUrl =
 
 function call(otherUserId: string, ip?: string) {
   return DELETE(
-    new NextRequest(`https://zrp.one/api/messages/conversation/${otherUserId}`, {
+    new NextRequest(`https://www.duskvorn.com/api/messages/conversation/${otherUserId}`, {
       method: "DELETE",
       headers: { "x-forwarded-for": ip || `203.0.113.${Math.floor(Math.random() * 250) + 1}` },
     }),
@@ -26,7 +26,7 @@ function call(otherUserId: string, ip?: string) {
 
 function fetchMessages(otherUserId: string) {
   return getMessages(
-    new NextRequest(`https://zrp.one/api/messages/${otherUserId}`, {
+    new NextRequest(`https://www.duskvorn.com/api/messages/${otherUserId}`, {
       headers: { "x-forwarded-for": `203.0.113.${Math.floor(Math.random() * 250) + 1}` },
     }),
     { params: Promise.resolve({ userId: otherUserId }) },
@@ -155,7 +155,7 @@ describe.skipIf(!hasRealDatabaseUrl)("DELETE /api/messages/conversation/[userId]
     await call(b.id);
 
     getServerSession.mockResolvedValueOnce(sessionFor(a.id));
-    const res = await getUnread(new NextRequest("https://zrp.one/api/messages/unread"));
+    const res = await getUnread(new NextRequest("https://www.duskvorn.com/api/messages/unread"));
     expect(res.status).toBe(200);
     // Only C's message: B's two unread messages are in a conversation A
     // cleared, so the list shows nothing for B and the badge must agree.

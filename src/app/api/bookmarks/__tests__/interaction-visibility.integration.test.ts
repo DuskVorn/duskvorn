@@ -17,7 +17,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function req(url: string, body?: unknown) {
-  return new NextRequest(`https://zrp.one${url}`, {
+  return new NextRequest(`https://www.duskvorn.com${url}`, {
     method: body === undefined ? "POST" : "POST",
     headers: {
       "content-type": "application/json",
@@ -123,7 +123,7 @@ describe.skipIf(!hasRealDatabaseUrl)("interaction routes - post visibility (inte
     expect((await bookmarkComment(req(`/api/comments/${comment.id}/bookmark`), params(comment.id))).status).toBe(200);
 
     as(viewer.id);
-    const body = await (await listBookmarks(new NextRequest("https://zrp.one/api/bookmarks"))).json();
+    const body = await (await listBookmarks(new NextRequest("https://www.duskvorn.com/api/bookmarks"))).json();
     const item = body.items.find((i: { type: string; id: string }) => i.type === "comment");
     expect(item.comment.post.content).toBe("preview");
     expect(JSON.stringify(body)).not.toContain("SECRET PAID TEXT");
@@ -169,7 +169,7 @@ describe.skipIf(!hasRealDatabaseUrl)("interaction routes - post visibility (inte
     const visible = await mk(publicQuoter.id);
 
     as(viewer.id);
-    const body = await (await listQuotes(new NextRequest(`https://zrp.one/api/posts/${original.id}/quotes`), params(original.id))).json();
+    const body = await (await listQuotes(new NextRequest(`https://www.duskvorn.com/api/posts/${original.id}/quotes`), params(original.id))).json();
     const ids = body.items.map((p: { id: string }) => p.id);
     expect(ids).toContain(visible.id);
     for (const id of hiddenIds) expect(ids).not.toContain(id);

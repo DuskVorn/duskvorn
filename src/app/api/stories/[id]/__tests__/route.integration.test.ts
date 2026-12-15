@@ -14,7 +14,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function putReq(id: string, body: unknown) {
-  return new NextRequest(`https://zrp.one/api/stories/${id}`, {
+  return new NextRequest(`https://www.duskvorn.com/api/stories/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -22,11 +22,11 @@ function putReq(id: string, body: unknown) {
 }
 
 function deleteReq(id: string) {
-  return new NextRequest(`https://zrp.one/api/stories/${id}`, { method: "DELETE" });
+  return new NextRequest(`https://www.duskvorn.com/api/stories/${id}`, { method: "DELETE" });
 }
 
 function viewReq(id: string) {
-  return new NextRequest(`https://zrp.one/api/stories/${id}/view`, { method: "POST" });
+  return new NextRequest(`https://www.duskvorn.com/api/stories/${id}/view`, { method: "POST" });
 }
 
 // Regression coverage for the reported bug: "I posted a story without
@@ -130,7 +130,7 @@ describe.skipIf(!hasRealDatabaseUrl)("PUT/DELETE /api/stories/[id] (integration,
       await DELETE(deleteReq(story.id), { params: Promise.resolve({ id: story.id }) });
 
       getServerSession.mockResolvedValueOnce({ user: { id: owner.id } });
-      const listRes = await listStories(new NextRequest("https://zrp.one/api/stories"));
+      const listRes = await listStories(new NextRequest("https://www.duskvorn.com/api/stories"));
       const groups = await listRes.json();
       const ownGroup = groups.find((g: any) => g.user.id === owner.id);
       expect(ownGroup?.stories.some((s: any) => s.id === story.id)).not.toBe(true);

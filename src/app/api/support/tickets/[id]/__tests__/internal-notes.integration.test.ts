@@ -52,7 +52,7 @@ describe.skipIf(!hasRealDatabaseUrl)("support tickets - internal notes (integrat
   });
 
   const get = () =>
-    getTicket(new NextRequest(`https://zrp.one/api/support/tickets/${ticketId}`), {
+    getTicket(new NextRequest(`https://www.duskvorn.com/api/support/tickets/${ticketId}`), {
       params: Promise.resolve({ id: ticketId }),
     });
 
@@ -74,7 +74,7 @@ describe.skipIf(!hasRealDatabaseUrl)("support tickets - internal notes (integrat
 
   it("the owner's ticket list neither previews nor counts internal notes", async () => {
     getServerSession.mockResolvedValue({ user: { id: ownerId } });
-    const res = await listTickets(new NextRequest("https://zrp.one/api/support/tickets"));
+    const res = await listTickets(new NextRequest("https://www.duskvorn.com/api/support/tickets"));
     expect(res.status).toBe(200);
     const [ticket] = (await res.json()).filter((t: { id: string }) => t.id === ticketId);
     expect(ticket._count.replies).toBe(1);

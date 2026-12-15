@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function req(username: string) {
-  return new NextRequest(new URL(`https://zrp.one/api/users/${username}`));
+  return new NextRequest(new URL(`https://www.duskvorn.com/api/users/${username}`));
 }
 
 function sessionFor(userId: string) {

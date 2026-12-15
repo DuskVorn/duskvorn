@@ -12,11 +12,11 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function feedReq(tab: string) {
-  return new NextRequest(`https://zrp.one/api/posts?tab=${tab}`);
+  return new NextRequest(`https://www.duskvorn.com/api/posts?tab=${tab}`);
 }
 
 function createReq(body: unknown) {
-  return new NextRequest("https://zrp.one/api/posts", {
+  return new NextRequest("https://www.duskvorn.com/api/posts", {
     method: "POST",
     headers: { "content-type": "application/json", "x-forwarded-for": `10.9.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` },
     body: JSON.stringify(body),
