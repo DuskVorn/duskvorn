@@ -1,9 +1,9 @@
 import Foundation
 
-/// Everything that can go wrong talking to the ZRP API, in the shape the
+/// Everything that can go wrong talking to the DuskVorn API, in the shape the
 /// UI actually needs to branch on.
 ///
-/// Every ZRP route that rejects a request answers with `{"error": "..."}`,
+/// Every DuskVorn route that rejects a request answers with `{"error": "..."}`,
 /// and a handful (profile update, onboarding-complete, and the others that
 /// resolve a session user) add a machine-readable `code` alongside it -
 /// `ACCOUNT_NOT_FOUND` for a session whose underlying `User` row is gone,
@@ -129,7 +129,7 @@ extension ApiError {
     }
 }
 
-/// The `{error, code}` body every failing ZRP route returns.
+/// The `{error, code}` body every failing DuskVorn route returns.
 struct ApiErrorBody: Decodable {
     let error: String?
     let code: String?

@@ -12,11 +12,11 @@ struct UploadCandidate: Equatable {
 
     /// Milliseconds since the epoch, matching what a browser's `File`
     /// reports. The presign request carries it because the protocol asks
-    /// for it, not because ZRP uses it.
+    /// for it, not because DuskVorn uses it.
     let lastModifiedMilliseconds: Int64
 }
 
-/// What the ZRP backend's `onUploadComplete` handler hands back once the
+/// What the DuskVorn backend's `onUploadComplete` handler hands back once the
 /// bytes have landed.
 struct UploadedMedia: Equatable {
     let url: String
@@ -27,7 +27,7 @@ struct UploadedMedia: Equatable {
 
     /// The server classifies GIFs explicitly (`isGifFile()` in
     /// `src/lib/uploadthing.ts`) and returns them as `type: "image"` with
-    /// this set, because an animated GIF is an image for ZRP's media
+    /// this set, because an animated GIF is an image for DuskVorn's media
     /// system and must never become a video.
     let isGif: Bool
 
@@ -37,7 +37,7 @@ struct UploadedMedia: Equatable {
     /// deleted track leaves its audio orphaned in storage forever.
     ///
     /// Optional because not every `UploadedMedia` came from an upload: a
-    /// GIF chosen from the GIF picker is a third-party URL that ZRP
+    /// GIF chosen from the GIF picker is a third-party URL that DuskVorn
     /// never stored, so it genuinely has no key. The music routes accept
     /// a null key for the same reason.
     let key: String?
@@ -53,7 +53,7 @@ struct UploadedMedia: Equatable {
 ///
 /// 1. **Presign.** `POST /api/uploadthing?actionType=upload&slug=<router key>`
 ///    with `{input, files: [{name, size, type, lastModified}]}`. This
-///    hits *ZRP's own* route (`src/app/api/uploadthing/route.ts`), which
+///    hits *DuskVorn's own* route (`src/app/api/uploadthing/route.ts`), which
 ///    authenticates the caller, applies the router's middleware (plan
 ///    checks), and talks to UploadThing with a server-only secret. The
 ///    client never holds an UploadThing credential.
@@ -64,13 +64,13 @@ struct UploadedMedia: Equatable {
 ///    and a `multipart/form-data` body containing exactly one field
 ///    named `file`. The easy detail to miss is that it really is
 ///    multipart, not a raw body. UploadThing's ingest server invokes
-///    ZRP's `onUploadComplete` internally and returns its result inline
+///    DuskVorn's `onUploadComplete` internally and returns its result inline
 ///    as `serverData` in this same response - there is no webhook or
 ///    polling to wait on.
 ///
 /// The presigned URL points at UploadThing's storage host, not
-/// `zrp.one`, so this deliberately uses its own `URLSession` rather than
-/// `ApiClient`: ZRP's session cookie must never be sent to a third-party
+/// `www.duskvorn.com`, so this deliberately uses its own `URLSession` rather than
+/// `ApiClient`: DuskVorn's session cookie must never be sent to a third-party
 /// host.
 final class UploadThingClient: NSObject, @unchecked Sendable {
 
@@ -124,9 +124,9 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
     /// Identifies the client in `x-uploadthing-package`. Deliberately not
     /// impersonating `@uploadthing/react` - this is a different client,
     /// and the header is diagnostic only.
-    private static let packageIdentifier = "zrp-ios-native"
+    private static let packageIdentifier = "duskvorn-ios-native"
 
-    private let apiBaseURL = URL(string: "https://zrp.one/api/")!
+    private let apiBaseURL = URL(string: "https://www.duskvorn.com/api/")!
     private let sessionStore: SessionStore
 
     private let session: URLSession = {
@@ -147,7 +147,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
 
     // MARK: - Public
 
-    /// Uploads one file and returns what ZRP's own completion handler
+    /// Uploads one file and returns what DuskVorn's own completion handler
     /// said about it.
     ///
     /// `onProgress` receives 0...1 on an arbitrary queue. Cancelling the
@@ -217,7 +217,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
     }
 
     private struct PresignRequest: Encodable {
-        /// Always null for ZRP's routers - none of them declares an
+        /// Always null for DuskVorn's routers - none of them declares an
         /// `.input()` schema. Present because the protocol expects the
         /// key.
         let input: String?
@@ -249,7 +249,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
         request.setValue(Self.packageIdentifier, forHTTPHeaderField: "x-uploadthing-package")
         request.setValue(Self.protocolVersion, forHTTPHeaderField: "x-uploadthing-version")
 
-        // This request goes to zrp.one, so it carries the session - the
+        // This request goes to www.duskvorn.com, so it carries the session - the
         // router's middleware needs it to authorise the upload and apply
         // the caller's plan limits.
         if let session = sessionStore.current {
@@ -283,7 +283,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
             // which are far more useful than "upload failed".
             let message = (try? JSONDecoder().decode(ApiErrorBody.self, from: data))?.error
                 ?? String(data: data, encoding: .utf8)
-            ZrpLog.error("UploadThing presign rejected with \(http.statusCode)")
+            DuskVornLog.error("UploadThing presign rejected with \(http.statusCode)")
             throw UploadError.presignFailed(message)
         }
         return try JSONDecoder().decode([PresignedUpload].self, from: data)
@@ -334,7 +334,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
             forHTTPHeaderField: "Content-Type"
         )
         // Deliberately no Cookie header: this host is UploadThing's, not
-        // ZRP's, and the session must not leave zrp.one.
+        // DuskVorn's, and the session must not leave www.duskvorn.com.
 
         let (data, response) = try await upload(
             request: request,
@@ -346,7 +346,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
             throw UploadError.uploadFailed(status: -1, message: nil)
         }
         guard (200..<300).contains(http.statusCode) else {
-            ZrpLog.error("UploadThing PUT failed with \(http.statusCode)")
+            DuskVornLog.error("UploadThing PUT failed with \(http.statusCode)")
             throw UploadError.uploadFailed(
                 status: http.statusCode,
                 message: String(data: data, encoding: .utf8)
@@ -355,7 +355,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
 
         let decoded = try? JSONDecoder().decode(UploadResponse.self, from: data)
 
-        // `serverData` is ZRP's own onUploadComplete result, and its
+        // `serverData` is DuskVorn's own onUploadComplete result, and its
         // presence is what proves the handler ran. A missing serverData
         // is therefore still a failure rather than something papered
         // over with the transport-level url.
@@ -366,7 +366,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
             throw UploadError.missingServerData
         }
 
-        // Only some of ZRP's completion handlers classify the file:
+        // Only some of DuskVorn's completion handlers classify the file:
         // `postMedia`, `storyMedia` and `musicTrack` return a `type`,
         // while `avatar`, `banner` and `chatImage` return `{ url }`
         // alone (see src/lib/uploadthing.ts). Requiring `type` therefore
@@ -392,7 +392,7 @@ final class UploadThingClient: NSObject, @unchecked Sendable {
     }
 
     /// The category a route would have reported, for the routes that
-    /// report none. Matches the vocabulary ZRP's own handlers use.
+    /// report none. Matches the vocabulary DuskVorn's own handlers use.
     private static func mediaCategory(for mimeType: String) -> String {
         let lowercased = mimeType.lowercased()
         if lowercased.hasPrefix("video/") { return "video" }
