@@ -152,14 +152,14 @@ export default function InvestorsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
 
         {/* ─────────────────────────────────────────────────────── */}
         {/* HERO */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-20 px-4">
+        <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-20 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <span className="inline-block bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-medium text-white/90 mb-6 font-inter">
               {t("investors.hero.badge")}
@@ -178,7 +178,7 @@ export default function InvestorsPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
                 href="mailto:investors@duskvorn.com"
-                className="px-6 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
+                className="px-6 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 {t("investors.hero.ctaContact")}
               </a>
@@ -209,7 +209,7 @@ export default function InvestorsPage() {
         {/* THE PROBLEM */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-4xl mx-auto">
             <SectionHeading title={t("investors.problem.heading")} />
             <div className="space-y-5 text-duskvorn-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
@@ -235,7 +235,7 @@ export default function InvestorsPage() {
         {/* PLATFORM ECOSYSTEM */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-6xl mx-auto">
             <SectionHeading
               title={t("investors.platform.heading")}
@@ -248,7 +248,7 @@ export default function InvestorsPage() {
                 return (
                   <div
                     key={item.title}
-                    className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal"
+                    className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                   >
                     <div className="w-10 h-10 rounded-lg bg-duskvorn-red/10 dark:bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red">
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -274,17 +274,17 @@ export default function InvestorsPage() {
           <SectionHeading title={t("investors.traction.heading")} />
 
           <div className="grid sm:grid-cols-3 gap-6">
-            <div className="text-center p-7 bg-zrp-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+            <div className="text-center p-7 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
               <div className="text-4xl font-bold font-orbitron text-duskvorn-red">{t("investors.traction.stat1Value")}</div>
               <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">{t("investors.traction.stat1Label")}</p>
               <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter">{t("investors.traction.stat1Date")}</p>
             </div>
-            <div className="text-center p-7 bg-zrp-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+            <div className="text-center p-7 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
               <div className="text-4xl font-bold font-orbitron text-duskvorn-red">{t("investors.traction.stat2Value")}</div>
               <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">{t("investors.traction.stat2Label")}</p>
               <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter">{t("investors.traction.stat2Date")}</p>
             </div>
-            <div className="text-center p-7 bg-zrp-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+            <div className="text-center p-7 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
               <div className="text-4xl font-bold font-orbitron text-duskvorn-red">{t("investors.traction.stat3Value")}</div>
               <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">{t("investors.traction.stat3Label")}</p>
               <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter">{t("investors.traction.stat3Date")}</p>
@@ -308,7 +308,7 @@ export default function InvestorsPage() {
         {/* BUSINESS MODEL */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHeading
               title={t("investors.businessModel.heading")}
@@ -321,7 +321,7 @@ export default function InvestorsPage() {
                 return (
                   <div
                     key={item.title}
-                    className="bg-white dark:bg-duskvorn-charcoal/80 p-6 sm:p-8 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal"
+                    className="bg-white dark:bg-duskvorn-charcoal/80 p-6 sm:p-8 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                   >
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-10 h-10 rounded-lg bg-duskvorn-red/10 dark:bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red flex-shrink-0">
@@ -351,7 +351,7 @@ export default function InvestorsPage() {
             </div>
 
             {/* Subscription tiers */}
-            <div className="mt-10 bg-white dark:bg-duskvorn-charcoal/80 p-6 sm:p-8 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+            <div className="mt-10 bg-white dark:bg-duskvorn-charcoal/80 p-6 sm:p-8 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
               <h4 className="text-lg font-bold font-orbitron text-duskvorn-charcoal dark:text-white mb-5">
                 {t("investors.businessModel.tiersHeading")}
               </h4>
@@ -364,7 +364,7 @@ export default function InvestorsPage() {
                 ].map((plan) => (
                   <div
                     key={plan.name}
-                    className="p-4 rounded-lg bg-zrp-silver/10 dark:bg-duskvorn-charcoal/50 border border-zrp-silver/30 dark:border-duskvorn-charcoal"
+                    className="p-4 rounded-lg bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                   >
                     <div className="font-orbitron font-bold text-duskvorn-charcoal dark:text-white">{plan.name}</div>
                     <div className="text-duskvorn-red font-semibold mt-1">{plan.price}</div>
@@ -390,15 +390,15 @@ export default function InvestorsPage() {
           <SectionHeading title={t("investors.market.heading")} />
 
           <div className="space-y-6 font-inter">
-            <div className="p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30">
+            <div className="p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30">
               <h4 className="font-semibold text-duskvorn-charcoal dark:text-white mb-2">{t("investors.market.factHeading")}</h4>
               <p className="text-sm text-duskvorn-charcoal/80 dark:text-white/70 leading-relaxed">{t("investors.market.factBody")}</p>
             </div>
-            <div className="p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30">
+            <div className="p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30">
               <h4 className="font-semibold text-duskvorn-charcoal dark:text-white mb-2">{t("investors.market.targetHeading")}</h4>
               <p className="text-sm text-duskvorn-charcoal/80 dark:text-white/70 leading-relaxed">{t("investors.market.targetBody")}</p>
             </div>
-            <div className="p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30">
+            <div className="p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30">
               <h4 className="font-semibold text-duskvorn-charcoal dark:text-white mb-2">{t("investors.market.opportunityHeading")}</h4>
               <p className="text-sm text-duskvorn-charcoal/80 dark:text-white/70 leading-relaxed">{t("investors.market.opportunityBody")}</p>
             </div>
@@ -409,33 +409,33 @@ export default function InvestorsPage() {
         {/* TECHNOLOGY & INFRASTRUCTURE */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHeading title={t("investors.technology.heading")} />
 
             <div className="grid sm:grid-cols-2 gap-6">
-              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
                 <div className="flex items-center gap-3 mb-3">
                   <Smartphone className="w-5 h-5 text-duskvorn-red" aria-hidden="true" />
                   <h4 className="font-bold font-orbitron text-duskvorn-charcoal dark:text-white">{t("investors.technology.crossPlatform.title")}</h4>
                 </div>
                 <p className="text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter leading-relaxed">{t("investors.technology.crossPlatform.desc")}</p>
               </div>
-              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
                 <div className="flex items-center gap-3 mb-3">
                   <Server className="w-5 h-5 text-duskvorn-red" aria-hidden="true" />
                   <h4 className="font-bold font-orbitron text-duskvorn-charcoal dark:text-white">{t("investors.technology.realtime.title")}</h4>
                 </div>
                 <p className="text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter leading-relaxed">{t("investors.technology.realtime.desc")}</p>
               </div>
-              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
                 <div className="flex items-center gap-3 mb-3">
                   <Coins className="w-5 h-5 text-duskvorn-red" aria-hidden="true" />
                   <h4 className="font-bold font-orbitron text-duskvorn-charcoal dark:text-white">{t("investors.technology.payments.title")}</h4>
                 </div>
                 <p className="text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter leading-relaxed">{t("investors.technology.payments.desc")}</p>
               </div>
-              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+              <div className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
                 <div className="flex items-center gap-3 mb-3">
                   <Languages className="w-5 h-5 text-duskvorn-red" aria-hidden="true" />
                   <h4 className="font-bold font-orbitron text-duskvorn-charcoal dark:text-white">{t("investors.technology.localization.title")}</h4>
@@ -470,7 +470,7 @@ export default function InvestorsPage() {
         {/* SWISS / EUROPEAN POSITIONING */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <SectionHeading title={t("investors.swiss.heading")} />
             <p className="text-duskvorn-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
@@ -484,7 +484,7 @@ export default function InvestorsPage() {
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="py-16 px-4 max-w-6xl mx-auto">
-          <div className="bg-gradient-to-r from-duskvorn-red to-zrp-darkRed rounded-xl p-8 sm:p-10 text-white">
+          <div className="bg-gradient-to-r from-duskvorn-red to-duskvorn-darkRed rounded-xl p-8 sm:p-10 text-white">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
                 <h2 className="text-3xl font-bold font-orbitron">{t("investors.impact.heading")}</h2>
@@ -509,7 +509,7 @@ export default function InvestorsPage() {
         {/* ROADMAP */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-5xl mx-auto">
             <SectionHeading
               title={t("investors.roadmap.heading")}
@@ -519,7 +519,7 @@ export default function InvestorsPage() {
               {ROADMAP.map((stage) => (
                 <div
                   key={stage.label}
-                  className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal"
+                  className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                 >
                   <h4 className="text-sm font-bold uppercase tracking-wide text-duskvorn-red font-inter mb-4">
                     {stage.label}
@@ -553,7 +553,7 @@ export default function InvestorsPage() {
               return (
                 <div
                   key={item.title}
-                  className="flex items-start gap-4 p-6 bg-zrp-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal"
+                  className="flex items-start gap-4 p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                 >
                   <div className="w-10 h-10 rounded-lg bg-duskvorn-red/10 dark:bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red flex-shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
@@ -572,7 +572,7 @@ export default function InvestorsPage() {
         {/* INVESTOR TYPES */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-4xl mx-auto">
             <SectionHeading title={t("investors.types.heading")} />
             <div className="grid sm:grid-cols-2 gap-4">
@@ -581,7 +581,7 @@ export default function InvestorsPage() {
                 return (
                   <div
                     key={type.label}
-                    className="flex items-center gap-3 p-4 bg-white dark:bg-duskvorn-charcoal/80 rounded-lg border border-zrp-silver/30 dark:border-duskvorn-charcoal"
+                    className="flex items-center gap-3 p-4 bg-white dark:bg-duskvorn-charcoal/80 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                   >
                     <Icon className="w-5 h-5 text-duskvorn-red flex-shrink-0" aria-hidden="true" />
                     <span className="text-duskvorn-charcoal/90 dark:text-white/80 font-inter">{type.label}</span>
@@ -596,7 +596,7 @@ export default function InvestorsPage() {
         {/* INVESTOR RELATIONS CTA */}
         {/* ─────────────────────────────────────────────────────── */}
 
-        <section className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 px-4">
+        <section className="bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 px-4">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl sm:text-3xl font-bold text-white font-orbitron">
               {t("investors.cta.heading")}
@@ -607,7 +607,7 @@ export default function InvestorsPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <a
                 href="mailto:investors@duskvorn.com"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 investors@duskvorn.com
@@ -632,7 +632,7 @@ export default function InvestorsPage() {
             {FAQ.map((item) => (
               <details
                 key={item.q}
-                className="group bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-5"
+                className="group bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-5"
               >
                 <summary className="font-semibold text-duskvorn-charcoal dark:text-white font-inter cursor-pointer list-none flex items-center justify-between gap-4">
                   {item.q}

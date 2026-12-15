@@ -49,7 +49,7 @@ export default function MyApplicationsPage() {
               <Link
                 key={app.id}
                 href={`/opportunity/listing/${app.listing.id}`}
-                className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red transition"
+                className="p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red transition"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

@@ -148,7 +148,7 @@ export default function PlayChallengePage() {
         {t("play.backToPlay")}
       </Link>
 
-      <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
         {!result ? (
           <>
             <div className="mb-5">

@@ -108,7 +108,7 @@ export default function AmbassadorDashboardPage() {
         <p className="text-sm text-gray-600 dark:text-gray-400">{t("ambassadors.apply.requireLogin")}</p>
         <Link
           href={`/login?callbackUrl=${encodeURIComponent("/ambassadors/dashboard")}`}
-          className="mt-4 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+          className="mt-4 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
         >
           {t("nav.login")}
         </Link>
@@ -126,7 +126,7 @@ export default function AmbassadorDashboardPage() {
         </p>
         <Link
           href="/ambassadors/apply"
-          className="mt-5 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+          className="mt-5 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
         >
           {t("ambassadors.dashboard.notAppliedCta")}
         </Link>
@@ -156,7 +156,7 @@ export default function AmbassadorDashboardPage() {
                 type="button"
                 onClick={acceptCurrentCode}
                 disabled={acceptingCode}
-                className="inline-flex items-center justify-center rounded-full bg-duskvorn-red px-4 py-2 text-xs font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-duskvorn-red px-4 py-2 text-xs font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
               >
                 {acceptingCode ? t("ambassadors.dashboard.codeAccepting") : t("ambassadors.dashboard.codeReviewCta")}
               </button>
@@ -222,7 +222,7 @@ export default function AmbassadorDashboardPage() {
                 readOnly
                 value={invitationLink}
                 onFocus={(e) => e.target.select()}
-                className="w-full truncate rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-600 dark:border-gray-700 dark:bg-zrp-deepBlack dark:text-gray-300"
+                className="w-full truncate rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-600 dark:border-gray-700 dark:bg-duskvorn-deepBlack dark:text-gray-300"
               />
               <button
                 type="button"

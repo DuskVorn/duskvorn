@@ -65,7 +65,7 @@ export default function CryptoPaymentModal({ plan, amount, onClose, onSuccess }:
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="focus:outline-none bg-white dark:bg-zrp-deepBlack rounded-xl shadow-xl max-w-md w-full p-6 relative" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+      <div className="focus:outline-none bg-white dark:bg-duskvorn-deepBlack rounded-xl shadow-xl max-w-md w-full p-6 relative" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <button
           onClick={onClose}
           aria-label={t("help.close")}
@@ -120,7 +120,7 @@ export default function CryptoPaymentModal({ plan, amount, onClose, onSuccess }:
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="w-full bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+            className="w-full bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
           >
             {submitting ? t("cryptoPayment.submitting") : t("cryptoPayment.submitButton")}
           </button>

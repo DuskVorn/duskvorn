@@ -141,7 +141,7 @@ export default function UpgradeRequestModal({ plan, limits, onClose, onSuccess }
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition flex items-center gap-2"
+              className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition flex items-center gap-2"
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               {loading ? t("upgradeRequest.sending") : t("upgradeRequest.submitButton")}

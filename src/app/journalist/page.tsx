@@ -236,7 +236,7 @@ export default function JournalistDashboardPage() {
             <button
               type="submit"
               disabled={applying}
-              className="inline-flex items-center gap-2 rounded-lg bg-duskvorn-red px-5 py-3 text-sm font-semibold text-white hover:bg-zrp-darkRed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-duskvorn-red px-5 py-3 text-sm font-semibold text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
             >
               {applying && <Loader2 className="h-4 w-4 animate-spin" />}
               {t("journalistDash.submitApplication")}
@@ -289,7 +289,7 @@ export default function JournalistDashboardPage() {
 
           <Link
             href="/journalist/articles/new"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-duskvorn-red px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-zrp-darkRed"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-duskvorn-red px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-duskvorn-darkRed"
           >
             <Plus className="h-5 w-5" />
             {t("journalistDash.createArticle")}

@@ -250,7 +250,7 @@ export default function GroupInfoPanel({
       aria-labelledby="group-info-title"
     >
       <div
-        className="w-full sm:w-[420px] sm:max-h-[85vh] bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
+        className="w-full sm:w-[420px] sm:max-h-[85vh] bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
@@ -279,7 +279,7 @@ export default function GroupInfoPanel({
             </div>
             {isOwner && (
               <label
-                className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-duskvorn-red text-white flex items-center justify-center cursor-pointer hover:bg-zrp-darkRed transition"
+                className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-duskvorn-red text-white flex items-center justify-center cursor-pointer hover:bg-duskvorn-darkRed transition"
                 title={t("group.info.changePhoto")}
               >
                 {uploadingAvatar ? (
@@ -402,7 +402,7 @@ export default function GroupInfoPanel({
                     )}
                     {hasStatus(p.userId) && (
                       <span
-                        className={`absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-zrp-deepBlack ${
+                        className={`absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-duskvorn-deepBlack ${
                           online ? "bg-green-500" : "bg-gray-400"
                         }`}
                         aria-hidden="true"

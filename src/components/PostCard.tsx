@@ -1726,7 +1726,7 @@ export default function PostCard({
 
   return (
     <>
-      <div className="bg-white dark:bg-zrp-deepBlack px-4 py-3 border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50/70 dark:hover:bg-white/[0.03] transition">
+      <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-3 border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50/70 dark:hover:bg-white/[0.03] transition">
         <div className="flex items-start gap-3">
 
           {/* AVATAR */}
@@ -2328,7 +2328,7 @@ export default function PostCard({
                 (post.company ||
                   post.location ||
                   post.applyUrl) && (
-                  <div className="mt-3 rounded-2xl overflow-hidden border border-blue-100 dark:border-blue-900/40 bg-gradient-to-br from-blue-50/80 to-white dark:from-blue-950/30 dark:to-zrp-deepBlack">
+                  <div className="mt-3 rounded-2xl overflow-hidden border border-blue-100 dark:border-blue-900/40 bg-gradient-to-br from-blue-50/80 to-white dark:from-blue-950/30 dark:to-duskvorn-deepBlack">
 
                     <div className="px-4 py-3 border-b border-blue-100 dark:border-blue-900/40 flex items-center gap-2">
                       <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
@@ -3074,7 +3074,7 @@ export default function PostCard({
       {/* DELETE CONFIRMATION */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
-          <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl shadow-xl max-w-sm w-full p-6">
+          <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl shadow-xl max-w-sm w-full p-6">
 
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
               {t("postCard.deleteTitle")}
@@ -3286,7 +3286,7 @@ export default function PostCard({
           }
         >
           <div
-            className="w-full sm:w-auto max-h-[70vh] sm:max-h-[80vh] overflow-hidden rounded-t-2xl sm:rounded-xl bg-white dark:bg-zrp-deepBlack shadow-2xl"
+            className="w-full sm:w-auto max-h-[70vh] sm:max-h-[80vh] overflow-hidden rounded-t-2xl sm:rounded-xl bg-white dark:bg-duskvorn-deepBlack shadow-2xl"
             onClick={(e) =>
               e.stopPropagation()
             }

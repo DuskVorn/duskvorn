@@ -36,7 +36,7 @@ export default function DuelCard({ duel, onAccept, onDecline, busy }: DuelCardPr
   const canPlay = duel.status === "ACCEPTED";
 
   return (
-    <div className="flex items-center gap-3 p-3 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
+    <div className="flex items-center gap-3 p-3 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
       <Link href={`/play/profile/${opponent.username}`} className="flex-shrink-0">
         <img
           src={opponent.avatarUrl || "/default-avatar.png"}

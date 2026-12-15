@@ -270,7 +270,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
           </div>
 
           {/* Seller card */}
-          <div className="mt-6 p-4 bg-white dark:bg-zrp-deepBlack border border-gray-200 dark:border-gray-700 rounded-xl">
+          <div className="mt-6 p-4 bg-white dark:bg-duskvorn-deepBlack border border-gray-200 dark:border-gray-700 rounded-xl">
             <Link href={`/profile/${listing.seller.username}`} className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex-shrink-0">
                 {listing.seller.avatarUrl && (

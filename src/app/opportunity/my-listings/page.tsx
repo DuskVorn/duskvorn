@@ -65,7 +65,7 @@ export default function MyOpportunityListingsPage() {
           {listings.map((listing) => {
             const meta = TYPE_META[listing.type];
             return (
-              <div key={listing.id} className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
+              <div key={listing.id} className="p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-duskvorn-red">

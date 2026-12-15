@@ -25,12 +25,12 @@ export default function AchievementBadge({ achievement, locked }: AchievementBad
       className={`flex flex-col items-center text-center gap-2 p-4 rounded-xl border transition ${
         locked
           ? "bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-800 opacity-50"
-          : "bg-white dark:bg-zrp-deepBlack border-duskvorn-red/40 shadow-sm"
+          : "bg-white dark:bg-duskvorn-deepBlack border-duskvorn-red/40 shadow-sm"
       }`}
     >
       <div
         className={`w-12 h-12 rounded-full flex items-center justify-center ${
-          locked ? "bg-gray-200 dark:bg-gray-800" : "bg-gradient-to-br from-duskvorn-red to-zrp-darkRed"
+          locked ? "bg-gray-200 dark:bg-gray-800" : "bg-gradient-to-br from-duskvorn-red to-duskvorn-darkRed"
         }`}
       >
         <Icon className={`w-6 h-6 ${locked ? "text-gray-400" : "text-white"}`} />

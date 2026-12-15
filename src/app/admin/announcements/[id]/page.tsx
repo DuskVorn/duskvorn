@@ -367,7 +367,7 @@ export default function AdminAnnouncementDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowSendModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
                   >
                     <Megaphone className="h-4 w-4" aria-hidden="true" />
                     {t("adminAnnouncements.sendButton")}
@@ -545,7 +545,7 @@ export default function AdminAnnouncementDetailPage() {
                   onClick={handleSave}
                   disabled={saving}
                   aria-busy={saving}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {saving ? t("adminAnnouncements.saving") : t("action.save")}

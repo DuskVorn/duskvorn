@@ -144,7 +144,7 @@ export default function AdminAdsReview() {
           {campaigns.map((c) => (
             <div
               key={c.id}
-              className="bg-white dark:bg-zrp-deepBlack border border-gray-200 dark:border-gray-700 rounded-lg p-4"
+              className="bg-white dark:bg-duskvorn-deepBlack border border-gray-200 dark:border-gray-700 rounded-lg p-4"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">

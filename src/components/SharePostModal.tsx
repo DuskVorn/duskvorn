@@ -108,7 +108,7 @@ export default function SharePostModal({ postId, onClose }: SharePostModalProps)
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-post-modal-title"
-        className="focus:outline-none bg-white dark:bg-zrp-deepBlack rounded-2xl shadow-xl max-w-md w-full max-h-[80dvh] flex flex-col"
+        className="focus:outline-none bg-white dark:bg-duskvorn-deepBlack rounded-2xl shadow-xl max-w-md w-full max-h-[80dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">

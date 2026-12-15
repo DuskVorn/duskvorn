@@ -22,7 +22,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
   return (
     <Link
       href={`/aid/campaign/${campaign.id}`}
-      className="group flex flex-col bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-duskvorn-red hover:shadow-md transition"
+      className="group flex flex-col bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-duskvorn-red hover:shadow-md transition"
     >
       <div className="relative aspect-[16/9] bg-gray-100 dark:bg-gray-800">
         {coverImage ? (

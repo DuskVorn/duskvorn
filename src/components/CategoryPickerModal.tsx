@@ -47,7 +47,7 @@ export default function CategoryPickerModal({
 
   return (
     <div className="fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center sm:justify-center">
-      <div className="focus:outline-none bg-white dark:bg-zrp-deepBlack w-full sm:max-w-lg sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+      <div className="focus:outline-none bg-white dark:bg-duskvorn-deepBlack w-full sm:max-w-lg sm:rounded-2xl max-h-[85vh] flex flex-col overflow-hidden" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         {/* ─── Header ─────────────────────────────────────────────── */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
           <button
@@ -122,7 +122,7 @@ export default function CategoryPickerModal({
           <button
             onClick={handleSave}
             disabled={!selected}
-            className="w-full bg-duskvorn-red text-white font-semibold py-3 rounded-full hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="w-full bg-duskvorn-red text-white font-semibold py-3 rounded-full hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             {t("categoryPicker.save")}
           </button>

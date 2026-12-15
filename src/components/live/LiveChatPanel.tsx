@@ -321,7 +321,7 @@ export default function LiveChatPanel({
         id={slowSelectId}
         value={slowMode}
         onChange={(e) => void changeSlowMode(Number(e.target.value))}
-        className="min-h-11 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack px-2 text-sm text-gray-900 dark:text-white"
+        className="min-h-11 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-deepBlack px-2 text-sm text-gray-900 dark:text-white"
       >
         {/* A value set from another client (e.g. 45s) is still shown truthfully. */}
         {!SLOW_MODE_OPTIONS.includes(slowMode as (typeof SLOW_MODE_OPTIONS)[number]) && (
@@ -371,14 +371,14 @@ export default function LiveChatPanel({
               disabled={inputDisabled}
               placeholder={t("liveChat.placeholder")}
               autoComplete="off"
-              className="flex-1 min-w-0 min-h-11 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack px-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 disabled:opacity-60"
+              className="flex-1 min-w-0 min-h-11 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-deepBlack px-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-500 disabled:opacity-60"
             />
             <button
               type="submit"
               disabled={inputDisabled || !trimmed}
               aria-label={t("chat.sendMessageAria")}
               aria-busy={sending}
-              className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-duskvorn-red text-white hover:bg-zrp-darkRed transition disabled:opacity-50"
+              className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-duskvorn-red text-white hover:bg-duskvorn-darkRed transition disabled:opacity-50"
             >
               {sending ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />}
             </button>

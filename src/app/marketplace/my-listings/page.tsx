@@ -91,7 +91,7 @@ export default function MyListingsPage() {
             return (
               <div
                 key={listing.id}
-                className="flex flex-col sm:flex-row gap-3 bg-white dark:bg-zrp-deepBlack border border-gray-200 dark:border-gray-700 rounded-xl p-4"
+                className="flex flex-col sm:flex-row gap-3 bg-white dark:bg-duskvorn-deepBlack border border-gray-200 dark:border-gray-700 rounded-xl p-4"
               >
                 <Link
                   href={`/marketplace/listing/${listing.id}`}

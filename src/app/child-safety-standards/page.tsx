@@ -10,8 +10,8 @@ export default function ChildSafetyStandardsPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
-      <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
+      <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
           <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />

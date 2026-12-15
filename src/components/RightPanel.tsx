@@ -231,7 +231,7 @@ export default function RightPanel() {
                     className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${
                       alreadyFollowing
                         ? "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
-                        : "bg-duskvorn-red text-white hover:bg-zrp-darkRed"
+                        : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                     } disabled:opacity-50`}
                   >
                     {followLoading === user.id ? (

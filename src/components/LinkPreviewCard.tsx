@@ -172,7 +172,7 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
         href={safeHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zrp-deepBlack rounded-2xl"
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-duskvorn-deepBlack rounded-2xl"
         aria-label={accessibleLabel}
       >
         {preview.image && !imageErrored && (

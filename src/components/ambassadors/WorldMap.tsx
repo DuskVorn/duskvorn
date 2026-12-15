@@ -64,7 +64,7 @@ function fillFor(ambassadors: number, resolvable: boolean, isDark: boolean): str
   if (ambassadors === 0) return isDark ? "#27272a" : "#e4e4e7";
   if (ambassadors < 3) return "#fca5a5"; // red-300
   if (ambassadors < 10) return "#f87171"; // red-400
-  return "#B10000"; // zrp-darkRed - an established presence
+  return "#B10000"; // duskvorn-darkRed - an established presence
 }
 
 export default function WorldMap({ countries, myStatus }: WorldMapProps) {

@@ -167,7 +167,7 @@ export default function AppealsPage() {
                     <button
                       onClick={() => submitAppeal(r.id)}
                       disabled={submitting || !message.trim()}
-                      className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition flex items-center gap-1"
+                      className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition flex items-center gap-1"
                     >
                       {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       {t("appeals.submit")}

@@ -236,7 +236,7 @@ export default function TrustPassportPage(
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-zrp-deepBlack">
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-duskvorn-deepBlack">
         <Loader2 className="w-7 h-7 animate-spin text-duskvorn-red" />
       </div>
     );
@@ -250,7 +250,7 @@ export default function TrustPassportPage(
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-white dark:bg-zrp-deepBlack flex flex-col items-center justify-center px-6 text-center">
+      <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack flex flex-col items-center justify-center px-6 text-center">
         <ShieldCheck className="w-14 h-14 text-gray-400 mb-4" />
 
         <h1 className="text-xl font-bold text-gray-900 dark:text-white">
@@ -265,7 +265,7 @@ export default function TrustPassportPage(
           href={`/profile/${encodeURIComponent(
             params.username
           )}`}
-          className="mt-6 px-5 py-2 rounded-full bg-duskvorn-red text-white text-sm font-medium hover:bg-zrp-darkRed transition"
+          className="mt-6 px-5 py-2 rounded-full bg-duskvorn-red text-white text-sm font-medium hover:bg-duskvorn-darkRed transition"
         >
           {t("trust.backToProfile")}
         </Link>
@@ -334,13 +334,13 @@ export default function TrustPassportPage(
    */
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-zrp-deepBlack">
-      <div className="max-w-2xl mx-auto min-h-screen bg-white dark:bg-zrp-deepBlack">
+    <div className="min-h-screen bg-gray-50 dark:bg-duskvorn-deepBlack">
+      <div className="max-w-2xl mx-auto min-h-screen bg-white dark:bg-duskvorn-deepBlack">
         {/* =========================================================
             HEADER
         ========================================================= */}
 
-        <div className="sticky top-0 z-20 border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur">
+        <div className="sticky top-0 z-20 border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur">
           <div className="px-4 py-3 flex items-center gap-3">
             <Link
               href={`/profile/${data.user.username}`}

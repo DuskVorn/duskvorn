@@ -108,7 +108,7 @@ export default function CreateLiveVideoModal({ onClose, onCreated }: CreateLiveV
       aria-labelledby="create-live-video-title"
     >
       <div
-        className="w-full sm:w-[440px] max-h-[100dvh] sm:max-h-[85vh] bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]"
+        className="w-full sm:w-[440px] max-h-[100dvh] sm:max-h-[85vh] bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-800">
@@ -248,7 +248,7 @@ export default function CreateLiveVideoModal({ onClose, onCreated }: CreateLiveV
             <button
               type="submit"
               disabled={!canSubmit}
-              className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold text-white bg-duskvorn-red hover:bg-zrp-darkRed transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold text-white bg-duskvorn-red hover:bg-duskvorn-darkRed transition disabled:opacity-50"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {t("liveAudio.createSubmit")}

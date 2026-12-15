@@ -35,13 +35,13 @@ export default function PrivacyPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
 
         {/* ─────────────────────────────────────────────────────────────
             HERO
         ───────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+        <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
             <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />
@@ -161,7 +161,7 @@ export default function PrivacyPage() {
 
               <div className="sticky top-24">
 
-                <div className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 border border-zrp-silver/30 dark:border-duskvorn-charcoal rounded-2xl p-5">
+                <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-2xl p-5">
 
                   <h2 className="font-orbitron font-bold text-sm uppercase tracking-wider text-duskvorn-charcoal dark:text-white mb-4">
                     {t("privacy.guideHeading")}
@@ -681,7 +681,7 @@ export default function PrivacyPage() {
                     {t("privacy.moderation.p2")}
                   </Text>
 
-                  <div className="rounded-2xl bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack p-6 sm:p-8 text-white">
+                  <div className="rounded-2xl bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack p-6 sm:p-8 text-white">
 
                     <div className="flex items-start gap-4">
 
@@ -841,7 +841,7 @@ export default function PrivacyPage() {
                 </section>
 
                 {/* Privacy Summary */}
-                <section className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 p-6 sm:p-8">
+                <section className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-6 sm:p-8">
 
                   <div className="flex items-center gap-3 mb-6">
 
@@ -910,7 +910,7 @@ export default function PrivacyPage() {
         {/* ─────────────────────────────────────────────────────────────
             BOTTOM CTA
         ───────────────────────────────────────────────────────────── */}
-        <section className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-14 px-4">
+        <section className="bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-14 px-4">
 
           <div className="max-w-3xl mx-auto text-center">
 
@@ -932,7 +932,7 @@ export default function PrivacyPage() {
 
             <a
               href="mailto:legal@duskvorn.com"
-              className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
+              className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
             >
               {t("privacy.cta.button")}
             </a>
@@ -1031,7 +1031,7 @@ function Callout({
       className={
         variant === "red"
           ? "mt-6 rounded-xl border border-duskvorn-red/25 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/80 dark:text-white/75"
-          : "mt-6 rounded-xl border border-zrp-silver/40 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70"
+          : "mt-6 rounded-xl border border-duskvorn-silver/40 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70"
       }
     >
       {children}
@@ -1049,7 +1049,7 @@ function DataCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <div className="text-2xl mb-3">
         {icon}
@@ -1075,7 +1075,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
         {title}
@@ -1097,7 +1097,7 @@ function LegalBasisCard({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-4 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/30 p-5">
+    <div className="flex items-start gap-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/30 p-5">
 
       <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold text-sm">
         ✓
@@ -1129,7 +1129,7 @@ function SecurityCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <div className="text-2xl mb-3">
         {icon}
@@ -1155,7 +1155,7 @@ function RightCard({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-white dark:bg-zrp-deepBlack/50 border border-zrp-silver/20 dark:border-duskvorn-charcoal p-4">
+    <div className="flex items-start gap-3 rounded-xl bg-white dark:bg-duskvorn-deepBlack/50 border border-duskvorn-silver/20 dark:border-duskvorn-charcoal p-4">
 
       <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold">
         ✓
@@ -1185,7 +1185,7 @@ function PrincipleCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl bg-white dark:bg-zrp-deepBlack/50 border border-zrp-silver/20 dark:border-duskvorn-charcoal p-4">
+    <div className="rounded-xl bg-white dark:bg-duskvorn-deepBlack/50 border border-duskvorn-silver/20 dark:border-duskvorn-charcoal p-4">
 
       <div className="flex items-center gap-2">
 
@@ -1213,7 +1213,7 @@ function ContactCard({
   email: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <div className="text-xs uppercase tracking-wider font-orbitron text-duskvorn-charcoal/50 dark:text-white/45">
         {title}

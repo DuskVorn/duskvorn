@@ -77,7 +77,7 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
       aria-labelledby="new-group-title"
     >
       <div
-        className="w-full sm:w-[440px] sm:max-h-[85vh] bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
+        className="w-full sm:w-[440px] sm:max-h-[85vh] bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
@@ -163,7 +163,7 @@ export default function NewGroupModal({ onClose, onCreated }: NewGroupModalProps
               type="submit"
               disabled={!canSubmit}
               aria-busy={submitting}
-              className="flex-1 bg-duskvorn-red text-white py-2.5 rounded-xl font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition inline-flex items-center justify-center gap-2"
+              className="flex-1 bg-duskvorn-red text-white py-2.5 rounded-xl font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition inline-flex items-center justify-center gap-2"
             >
               {submitting ? (
                 <>

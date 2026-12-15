@@ -263,7 +263,7 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-duskvorn-red to-zrp-darkRed p-6 text-white">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-duskvorn-red to-duskvorn-darkRed p-6 text-white">
             <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
 
             <div className="relative flex items-start gap-4">
@@ -381,8 +381,8 @@ export default function HelpPage() {
                     key={feature.name}
                     className={
                       index % 2 === 0
-                        ? "bg-white dark:bg-zrp-deepBlack"
-                        : "bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40"
+                        ? "bg-white dark:bg-duskvorn-deepBlack"
+                        : "bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40"
                     }
                   >
                     <td className="px-4 py-3 font-medium text-duskvorn-charcoal dark:text-white">
@@ -612,7 +612,7 @@ export default function HelpPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/support"
-              className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white hover:bg-zrp-darkRed transition"
+              className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white hover:bg-duskvorn-darkRed transition"
             >
               <Ticket className="w-4 h-4" />
               {t("help.support.openSupportBtn")}
@@ -620,7 +620,7 @@ export default function HelpPage() {
 
             <a
               href="mailto:support@duskvorn.com"
-              className="inline-flex items-center gap-2 rounded-full border border-zrp-silver/40 dark:border-duskvorn-charcoal px-5 py-2.5 text-sm font-semibold text-duskvorn-charcoal dark:text-white hover:border-duskvorn-red hover:text-duskvorn-red transition"
+              className="inline-flex items-center gap-2 rounded-full border border-duskvorn-silver/40 dark:border-duskvorn-charcoal px-5 py-2.5 text-sm font-semibold text-duskvorn-charcoal dark:text-white hover:border-duskvorn-red hover:text-duskvorn-red transition"
             >
               <Mail className="w-4 h-4" />
               support@duskvorn.com
@@ -783,7 +783,7 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="rounded-2xl bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack p-6 text-white">
+          <div className="rounded-2xl bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack p-6 text-white">
             <div className="flex items-start gap-4">
               <Scale className="w-7 h-7 text-duskvorn-red flex-shrink-0" />
 
@@ -957,7 +957,7 @@ export default function HelpPage() {
               ].map((level) => (
                 <div
                   key={level.score}
-                  className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-4"
+                  className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 p-4"
                 >
                   <div className="text-lg font-orbitron font-bold text-duskvorn-red">
                     {level.score}
@@ -1010,7 +1010,7 @@ export default function HelpPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-5">
+          <div className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-5">
             <div className="flex items-start gap-3">
               <Sparkles className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
@@ -1417,10 +1417,10 @@ export default function HelpPage() {
     : sections;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter text-duskvorn-charcoal dark:text-white">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter text-duskvorn-charcoal dark:text-white">
       {/* HERO */}
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed via-zrp-deepBlack to-black py-16 sm:py-24 px-4">
+      <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed via-duskvorn-deepBlack to-black py-16 sm:py-24 px-4">
         <div
           className="absolute inset-0 opacity-[0.08]"
           style={{
@@ -1564,7 +1564,7 @@ export default function HelpPage() {
 
       {/* QUICK NAV */}
 
-      <section className="border-b border-zrp-silver/20 dark:border-duskvorn-charcoal bg-white dark:bg-zrp-deepBlack">
+      <section className="border-b border-duskvorn-silver/20 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-deepBlack">
         <div className="max-w-6xl mx-auto px-4 py-5">
           <div className="flex items-center gap-3 overflow-x-auto scrollbar-hide">
             <span className="flex-shrink-0 text-xs font-orbitron uppercase tracking-wider text-duskvorn-charcoal/40 dark:text-white/40">
@@ -1575,7 +1575,7 @@ export default function HelpPage() {
               <a
                 key={section.id}
                 href={`#help-${section.id}`}
-                className="flex-shrink-0 rounded-full border border-zrp-silver/30 dark:border-duskvorn-charcoal px-4 py-2 text-xs font-medium text-duskvorn-charcoal/65 dark:text-white/60 hover:border-duskvorn-red hover:text-duskvorn-red transition"
+                className="flex-shrink-0 rounded-full border border-duskvorn-silver/30 dark:border-duskvorn-charcoal px-4 py-2 text-xs font-medium text-duskvorn-charcoal/65 dark:text-white/60 hover:border-duskvorn-red hover:text-duskvorn-red transition"
               >
                 {section.title}
               </a>
@@ -1633,13 +1633,13 @@ export default function HelpPage() {
                 className={`group overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
                     ? "border-duskvorn-red/30 shadow-lg shadow-red-950/5"
-                    : "border-zrp-silver/30 dark:border-duskvorn-charcoal"
-                } bg-white dark:bg-zrp-deepBlack`}
+                    : "border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
+                } bg-white dark:bg-duskvorn-deepBlack`}
               >
                 <button
                   type="button"
                   onClick={() => toggleSection(section.id)}
-                  className="w-full flex items-center gap-4 p-5 sm:p-6 text-left hover:bg-zrp-silver/5 dark:hover:bg-white/[0.02] transition"
+                  className="w-full flex items-center gap-4 p-5 sm:p-6 text-left hover:bg-duskvorn-silver/5 dark:hover:bg-white/[0.02] transition"
                   aria-expanded={isOpen}
                 >
                   <div
@@ -1679,7 +1679,7 @@ export default function HelpPage() {
 
                 {isOpen && (
                   <div className="px-5 sm:px-6 pb-6">
-                    <div className="border-t border-zrp-silver/20 dark:border-duskvorn-charcoal pt-6">
+                    <div className="border-t border-duskvorn-silver/20 dark:border-duskvorn-charcoal pt-6">
                       {section.content}
                     </div>
                   </div>
@@ -1689,7 +1689,7 @@ export default function HelpPage() {
           })}
 
           {filteredSections.length === 0 && (
-            <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-12 text-center">
+            <div className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-12 text-center">
               <Search className="w-10 h-10 mx-auto text-duskvorn-red/50" />
 
               <h3 className="mt-4 font-orbitron font-bold text-lg">
@@ -1712,7 +1712,7 @@ export default function HelpPage() {
 
         {/* SUPPORT CTA */}
 
-        <section className="relative overflow-hidden mt-14 rounded-3xl bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack p-8 sm:p-12 text-white">
+        <section className="relative overflow-hidden mt-14 rounded-3xl bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack p-8 sm:p-12 text-white">
           <div className="absolute inset-0 opacity-[0.06]">
             <div
               className="absolute inset-0"
@@ -1745,7 +1745,7 @@ export default function HelpPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/support"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zrp-darkRed hover:bg-gray-100 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-duskvorn-darkRed hover:bg-gray-100 transition"
               >
                 <Ticket className="w-4 h-4" />
                 {t("help.cta.openTicket")}
@@ -1833,7 +1833,7 @@ function PlanCard({
       className={`relative rounded-2xl border ${accent} ${
         featured
           ? "bg-gradient-to-b from-duskvorn-red/10 to-transparent"
-          : "bg-zrp-silver/10 dark:bg-duskvorn-charcoal/50"
+          : "bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50"
       } p-5`}
     >
       {featured && (
@@ -1887,7 +1887,7 @@ function FeatureCard({
   description: string;
 }) {
   return (
-    <div className="group rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5 hover:border-duskvorn-red/30 transition">
+    <div className="group rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 p-5 hover:border-duskvorn-red/30 transition">
       <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red group-hover:bg-duskvorn-red group-hover:text-white transition">
         <Icon className="w-5 h-5" />
       </div>
@@ -1913,7 +1913,7 @@ function StepCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-4">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 p-4">
       <div className="font-mono text-xs text-duskvorn-red">{number}</div>
 
       <h3 className="mt-3 font-orbitron font-bold text-sm">{title}</h3>
@@ -1963,7 +1963,7 @@ function ActionGuide({
   steps: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-5">
+    <div className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-5">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red">
           <Icon className="w-5 h-5" />
@@ -1978,7 +1978,7 @@ function ActionGuide({
             key={step}
             className="flex items-start gap-3 text-sm text-duskvorn-charcoal/65 dark:text-white/60"
           >
-            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-zrp-silver/20 dark:bg-duskvorn-charcoal flex items-center justify-center text-[10px] font-mono text-duskvorn-red">
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal flex items-center justify-center text-[10px] font-mono text-duskvorn-red">
               {index + 1}
             </span>
 
@@ -1992,7 +1992,7 @@ function ActionGuide({
 
 function ChecklistItem({ text }: { text: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-zrp-silver/25 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 px-4 py-3">
+    <div className="flex items-center gap-3 rounded-xl border border-duskvorn-silver/25 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 px-4 py-3">
       <CheckCircle className="w-4 h-4 text-duskvorn-red flex-shrink-0" />
 
       <span className="text-sm text-duskvorn-charcoal/70 dark:text-white/65">
@@ -2012,7 +2012,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/25 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/25 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
       <Icon className="w-5 h-5 text-duskvorn-red" />
 
       <h3 className="mt-3 font-orbitron font-bold text-sm">{title}</h3>
@@ -2032,7 +2032,7 @@ function FaqItem({
   answer: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/25 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/25 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
       <h3 className="font-semibold text-sm text-duskvorn-charcoal dark:text-white">
         {question}
       </h3>
@@ -2054,7 +2054,7 @@ function QuickCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
+    <div className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red">
           <Icon className="w-5 h-5" />

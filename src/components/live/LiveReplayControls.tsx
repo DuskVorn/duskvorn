@@ -132,7 +132,7 @@ export default function LiveReplayControls({
             aria-busy={busy}
             className={`inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full text-sm font-semibold transition disabled:opacity-50 ${
               recording
-                ? "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                ? "bg-zrp-red text-white hover:bg-duskvorn-darkRed"
                 : "border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/10"
             }`}
           >

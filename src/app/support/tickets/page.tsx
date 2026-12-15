@@ -108,7 +108,7 @@ export default function MyTicketsPage() {
   if (loading) return <div className="p-8 text-center">{t('support.tickets.loadingTickets')}</div>;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter py-8 px-4">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-orbitron text-duskvorn-charcoal dark:text-white">
@@ -116,7 +116,7 @@ export default function MyTicketsPage() {
           </h1>
           <Link
             href="/support"
-            className="px-4 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-zrp-darkRed transition text-sm font-medium"
+            className="px-4 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-duskvorn-darkRed transition text-sm font-medium"
           >
             + {t('settings.newTicket')}
           </Link>
@@ -137,7 +137,7 @@ export default function MyTicketsPage() {
               return (
                 <div
                   key={ticket.id}
-                  className="p-4 border border-zrp-silver/30 dark:border-duskvorn-charcoal rounded-xl hover:bg-zrp-silver/10 dark:hover:bg-duskvorn-charcoal/30 transition"
+                  className="p-4 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-xl hover:bg-duskvorn-silver/10 dark:hover:bg-duskvorn-charcoal/30 transition"
                 >
                   <div className="flex items-start justify-between">
                     <Link

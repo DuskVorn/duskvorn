@@ -318,7 +318,7 @@ export default function AdminAmbassadorsPage() {
                           type="button"
                           disabled={actingOn === profile.user.id}
                           onClick={() => act(profile.user.id, "approve")}
-                          className="rounded-lg bg-zrp-red px-3 py-1.5 text-xs font-medium text-white transition hover:bg-zrp-darkRed disabled:opacity-50"
+                          className="rounded-lg bg-zrp-red px-3 py-1.5 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
                         >
                           {t("adminJournalists.approve")}
                         </button>

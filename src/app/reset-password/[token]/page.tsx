@@ -57,7 +57,7 @@ export default function ResetPasswordPage(props: { params: Promise<{ token: stri
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-zrp-deepBlack px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-duskvorn-deepBlack px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-10 sm:mb-12">
           <Link href="/" className="inline-block mb-6">
@@ -118,7 +118,7 @@ export default function ResetPasswordPage(props: { params: Promise<{ token: stri
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-duskvorn-red hover:bg-zrp-darkRed text-white py-3.5 sm:py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm text-base"
+            className="w-full bg-duskvorn-red hover:bg-duskvorn-darkRed text-white py-3.5 sm:py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm text-base"
           >
             {loading ? t("resetPassword.resetting") : t("resetPassword.resetButton")}
           </button>

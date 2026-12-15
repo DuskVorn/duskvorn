@@ -1108,7 +1108,7 @@ export default function HomePage() {
             FEED CONTROLS
         ========================================================== */}
 
-        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-3 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur-md">
+        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-3 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur-md">
 
           <div className="relative">
             <div className="flex items-center border-b border-gray-200 dark:border-gray-800">
@@ -1368,7 +1368,7 @@ export default function HomePage() {
                         "for-you"
                       )
                     }
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-zrp-darkRed transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-duskvorn-darkRed transition"
                   >
                     <Sparkles className="w-4 h-4" />
                     {t(
@@ -1378,7 +1378,7 @@ export default function HomePage() {
 
                   <Link
                     href="/music"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zrp-blue/30 text-zrp-blue text-sm font-semibold hover:bg-zrp-blue/10 transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-duskvorn-blue/30 text-duskvorn-blue text-sm font-semibold hover:bg-duskvorn-blue/10 transition"
                   >
                     {t(
                       "home.ctaExploreMusic"
@@ -1400,7 +1400,7 @@ export default function HomePage() {
                   onClick={() =>
                     loadPosts(true)
                   }
-                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-zrp-darkRed transition"
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-duskvorn-darkRed transition"
                 >
                   <RefreshCw className="w-4 h-4" />
 

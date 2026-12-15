@@ -108,7 +108,7 @@ export default function FollowersPage(props: { params: Promise<{ username: strin
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white dark:bg-zrp-deepBlack min-h-screen p-4">
+    <div className="max-w-2xl mx-auto bg-white dark:bg-duskvorn-deepBlack min-h-screen p-4">
       <div className="flex items-center gap-3 mb-4">
         <Link
           href={`/profile/${params.username}`}
@@ -169,7 +169,7 @@ export default function FollowersPage(props: { params: Promise<{ username: strin
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium transition ${
                     user.isFollowing
                       ? "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600"
-                      : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                      : "bg-zrp-red text-white hover:bg-duskvorn-darkRed"
                   }`}
                 >
                   {followLoading === user.id ? (

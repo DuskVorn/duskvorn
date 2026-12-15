@@ -93,7 +93,7 @@ export default function MarketplaceBrowse({ fixedCategory }: MarketplaceBrowsePr
       </div>
 
       {showFilters && (
-        <div className="bg-white dark:bg-zrp-deepBlack border border-gray-200 dark:border-gray-700 rounded-xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="bg-white dark:bg-duskvorn-deepBlack border border-gray-200 dark:border-gray-700 rounded-xl p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}

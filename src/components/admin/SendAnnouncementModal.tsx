@@ -103,7 +103,7 @@ export default function SendAnnouncementModal({
             onClick={onConfirm}
             disabled={busy}
             aria-busy={busy}
-            className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {busy ? t("adminAnnouncements.sending") : t("adminAnnouncements.sendConfirmButton")}

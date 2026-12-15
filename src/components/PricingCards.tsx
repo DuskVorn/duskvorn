@@ -145,7 +145,7 @@ function PricingCard({ plan, limits, isCurrent, isAdmin, onUpgrade }: PricingCar
           className={`w-full mt-4 py-2 rounded-lg font-medium transition ${
             isCurrent
               ? "bg-gray-500 text-white cursor-default"
-              : "bg-duskvorn-red text-white hover:bg-zrp-darkRed"
+              : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
           }`}
         >
           {isCurrent ? t("pricing.currentPlan") : t("pricing.upgradeTo", { plan: planLabel })}
@@ -164,7 +164,7 @@ function PricingCard({ plan, limits, isCurrent, isAdmin, onUpgrade }: PricingCar
                     ? setShowNativeNotice(true)
                     : setShowCryptoModal(true)
                 }
-                className="w-full bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed transition"
+                className="w-full bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
               >
                 {t("pricing.subscribeWithCrypto")}
               </button>

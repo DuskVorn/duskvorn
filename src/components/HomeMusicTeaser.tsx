@@ -43,7 +43,7 @@ export default function HomeMusicTeaser() {
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
+      <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
         <div className="flex justify-center py-4">
           <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
         </div>
@@ -54,7 +54,7 @@ export default function HomeMusicTeaser() {
   if (tracks.length === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
+    <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
       <div className="flex items-center justify-between mb-3">
         <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white">
           <Music2 className="w-4 h-4 text-duskvorn-red" />

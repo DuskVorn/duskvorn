@@ -112,7 +112,7 @@ export default function OpportunityListingPage() {
         {t("opportunity.backToOpportunity")}
       </Link>
 
-      <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-duskvorn-red">

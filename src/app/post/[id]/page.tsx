@@ -395,7 +395,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
                 <button
                   type="submit"
                   disabled={submitting || (!commentContent.trim() && !attachedImageUrl)}
-                  className="flex-shrink-0 px-4 py-2 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+                  className="flex-shrink-0 px-4 py-2 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
                 >
                   {submitting ? t("postDetail.sending") : t("postDetail.reply")}
                 </button>

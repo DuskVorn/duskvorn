@@ -154,7 +154,7 @@ export default function LinkPreviewInternalCard({ link, onLoaded }: Props) {
     return (
       <Link
         href={link.path}
-        className={`${shell} flex items-center gap-3 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zrp-deepBlack`}
+        className={`${shell} flex items-center gap-3 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-duskvorn-deepBlack`}
         aria-label={t("linkPreview.viewProfile", { name: displayName })}
         onClick={(event) => event.stopPropagation()}
       >

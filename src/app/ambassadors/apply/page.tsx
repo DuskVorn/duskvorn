@@ -188,7 +188,7 @@ export default function ApplyAmbassadorPage() {
           <p className="text-sm text-gray-600 dark:text-gray-400">{t("ambassadors.apply.requireLogin")}</p>
           <Link
             href={`/login?callbackUrl=${encodeURIComponent("/ambassadors/apply")}`}
-            className="mt-4 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+            className="mt-4 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
           >
             {t("nav.login")}
           </Link>
@@ -421,7 +421,7 @@ export default function ApplyAmbassadorPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-duskvorn-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-duskvorn-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {submitting ? t("ambassadors.apply.submitting") : t("ambassadors.apply.submit")}

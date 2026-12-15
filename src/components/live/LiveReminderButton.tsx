@@ -78,7 +78,7 @@ export default function LiveReminderButton({
         className={`inline-flex items-center gap-1.5 min-h-11 px-5 rounded-full font-semibold text-sm transition disabled:opacity-60 ${
           reminded
             ? "border border-duskvorn-red text-duskvorn-red hover:bg-duskvorn-red/10"
-            : "bg-duskvorn-red text-white hover:bg-zrp-darkRed"
+            : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
         }`}
       >
         {busy || loading ? (

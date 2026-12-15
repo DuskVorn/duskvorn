@@ -73,7 +73,7 @@ export default function CampaignOffersPage() {
           {offers.map((offer) => {
             const meta = NEED_TYPE_META[offer.needType];
             return (
-              <div key={offer.id} className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
+              <div key={offer.id} className="p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <img src={offer.offerer.avatarUrl || "/default-avatar.png"} alt={offer.offerer.username} className="w-9 h-9 rounded-full object-cover flex-shrink-0" />

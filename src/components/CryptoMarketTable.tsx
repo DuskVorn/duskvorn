@@ -155,7 +155,7 @@ export default function CryptoMarketTable() {
     >
       <div className="flex items-center justify-between border-b border-border p-4">
         <h2 className="text-base font-semibold">{t("news.cryptoMarketsTitle")}</h2>
-        <span className="text-xs text-zrp-blue">
+        <span className="text-xs text-duskvorn-blue">
           {rows.length}
         </span>
       </div>

@@ -17,7 +17,7 @@ export default function LeaderboardTable({ entries }: LeaderboardTableProps) {
   const myId = session?.user?.id;
 
   return (
-    <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
       {entries.map((entry) => (
         <Link
           key={entry.userId}

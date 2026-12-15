@@ -225,7 +225,7 @@ export default function AdminAnnouncementsPage() {
         <button
           type="button"
           onClick={() => setShowCreateForm((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+          className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
         >
           <Megaphone className="h-4 w-4" aria-hidden="true" />
           {t("adminAnnouncements.createButton")}
@@ -234,7 +234,7 @@ export default function AdminAnnouncementsPage() {
       <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">{t("adminAnnouncements.subtitle")}</p>
 
       {showCreateForm && (
-        <div className="mb-6 grid grid-cols-1 gap-6 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-zrp-deepBlack lg:grid-cols-2">
+        <div className="mb-6 grid grid-cols-1 gap-6 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-duskvorn-deepBlack lg:grid-cols-2">
           <div className="space-y-4">
             <div>
               <label htmlFor="announcement-title" className="mb-1 block text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -344,7 +344,7 @@ export default function AdminAnnouncementsPage() {
                 onClick={handleCreate}
                 disabled={creating}
                 aria-busy={creating}
-                className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
               >
                 {creating && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                 {creating ? t("adminAnnouncements.saving") : t("adminAnnouncements.createButton")}
@@ -415,7 +415,7 @@ export default function AdminAnnouncementsPage() {
               <Link
                 key={a.id}
                 href={`/admin/announcements/${a.id}`}
-                className="block rounded-xl border border-gray-200 bg-white p-4 transition hover:border-duskvorn-red/40 hover:shadow-sm dark:border-gray-700 dark:bg-zrp-deepBlack"
+                className="block rounded-xl border border-gray-200 bg-white p-4 transition hover:border-duskvorn-red/40 hover:shadow-sm dark:border-gray-700 dark:bg-duskvorn-deepBlack"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">

@@ -971,7 +971,7 @@ export default function SettingsPage() {
                     </div>
                     <label
                       htmlFor="avatar-upload"
-                      className="absolute bottom-0 right-0 bg-zrp-red text-white rounded-full p-1.5 cursor-pointer hover:bg-zrp-darkRed transition"
+                      className="absolute bottom-0 right-0 bg-zrp-red text-white rounded-full p-1.5 cursor-pointer hover:bg-duskvorn-darkRed transition"
                     >
                       <Camera className="w-4 h-4" />
                     </label>
@@ -1386,7 +1386,7 @@ export default function SettingsPage() {
                   </div>
                   <Link
                     href="/pricing"
-                    className="px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-zrp-darkRed transition"
+                    className="px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
                   >
                     {t("settings.upgradePlan")}
                   </Link>
@@ -1431,7 +1431,7 @@ export default function SettingsPage() {
                     <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("settings.creatorMonetisation")}</h2>
                     <Link
                       href="/creator/dashboard"
-                      className="inline-flex items-center gap-1.5 text-sm bg-zrp-red text-white px-4 py-2 rounded-lg font-medium hover:bg-zrp-darkRed transition"
+                      className="inline-flex items-center gap-1.5 text-sm bg-zrp-red text-white px-4 py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
                     >
                       <TrendingUp className="w-4 h-4" />
                       {t("settings.dashboard")}
@@ -1544,7 +1544,7 @@ export default function SettingsPage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/support/tickets"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-zrp-darkRed transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
                   >
                     <Ticket className="w-4 h-4" />
                     {t("settings.viewTickets") || "My Tickets"}

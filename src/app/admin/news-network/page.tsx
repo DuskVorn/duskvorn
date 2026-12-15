@@ -370,7 +370,7 @@ export default function AdminNewsNetworkPage() {
         <button
           type="button"
           onClick={loadAll}
-          className="rounded-full bg-zrp-red px-4 py-2 text-sm font-medium text-white transition hover:bg-zrp-darkRed"
+          className="rounded-full bg-zrp-red px-4 py-2 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed"
         >
           {COPY.retry}
         </button>
@@ -404,7 +404,7 @@ export default function AdminNewsNetworkPage() {
                 paused ? t("adminNewsNetwork.toastAutomationResumed") : t("adminNewsNetwork.toastAutomationPaused")
               )
             }
-            className="inline-flex items-center gap-2 rounded-full bg-zrp-red px-4 py-2 text-sm font-medium text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-zrp-red px-4 py-2 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
           >
             {busy === "pause" ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

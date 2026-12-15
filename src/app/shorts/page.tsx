@@ -1354,7 +1354,7 @@ export default function ShortsPage() {
                 true
               )
             }
-            className="text-white bg-zrp-red rounded-full px-4 py-2 hover:bg-zrp-darkRed transition flex items-center gap-2"
+            className="text-white bg-zrp-red rounded-full px-4 py-2 hover:bg-duskvorn-darkRed transition flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             {t("shorts.postAShort")}

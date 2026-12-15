@@ -64,7 +64,7 @@ export default function HomeCreatorsRow() {
 
   if (loading) {
     return (
-      <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
+      <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
         <div className="flex justify-center py-4">
           <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
         </div>
@@ -75,7 +75,7 @@ export default function HomeCreatorsRow() {
   if (suggestions.length === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
+    <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-base font-bold text-gray-900 dark:text-white">
           {t("rightPanel.whoToFollow")}
@@ -139,7 +139,7 @@ export default function HomeCreatorsRow() {
                 className={`mt-2 w-full px-2 py-1.5 rounded-full text-xs font-semibold transition ${
                   alreadyFollowing
                     ? "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
-                    : "bg-duskvorn-red text-white hover:bg-zrp-darkRed"
+                    : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                 } disabled:opacity-50`}
               >
                 {followLoading === user.id ? (

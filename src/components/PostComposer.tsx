@@ -2377,7 +2377,7 @@ export default function PostComposer({
                       dark:border-gray-600
                       rounded-lg
                       bg-white
-                      dark:bg-zrp-deepBlack
+                      dark:bg-duskvorn-deepBlack
                       text-gray-900
                       dark:text-white
                       text-sm
@@ -2413,7 +2413,7 @@ export default function PostComposer({
                       dark:border-gray-600
                       rounded-lg
                       bg-white
-                      dark:bg-zrp-deepBlack
+                      dark:bg-duskvorn-deepBlack
                       text-gray-900
                       dark:text-white
                       text-sm
@@ -2448,7 +2448,7 @@ export default function PostComposer({
                       dark:border-gray-600
                       rounded-lg
                       bg-white
-                      dark:bg-zrp-deepBlack
+                      dark:bg-duskvorn-deepBlack
                       text-gray-900
                       dark:text-white
                       text-sm
@@ -2682,7 +2682,7 @@ export default function PostComposer({
                         dark:border-gray-600
                         rounded-lg
                         bg-white
-                        dark:bg-zrp-deepBlack
+                        dark:bg-duskvorn-deepBlack
                         text-gray-900
                         dark:text-white
                         text-sm
@@ -2740,7 +2740,7 @@ export default function PostComposer({
                                 dark:border-gray-600
                                 rounded-lg
                                 bg-white
-                                dark:bg-zrp-deepBlack
+                                dark:bg-duskvorn-deepBlack
                                 text-gray-900
                                 dark:text-white
                                 text-sm
@@ -2843,7 +2843,7 @@ export default function PostComposer({
                             dark:border-gray-600
                             rounded-lg
                             bg-white
-                            dark:bg-zrp-deepBlack
+                            dark:bg-duskvorn-deepBlack
                             text-gray-900
                             dark:text-white
                             text-sm
@@ -3273,7 +3273,7 @@ export default function PostComposer({
                     rounded-full
                     text-sm
                     font-semibold
-                    hover:bg-zrp-darkRed
+                    hover:bg-duskvorn-darkRed
                     disabled:opacity-40
                     disabled:cursor-not-allowed
                     transition

@@ -341,7 +341,7 @@ export default function MusicMiniPlayer() {
       {!expanded && (
         <div className="fixed bottom-[64px] lg:bottom-0 inset-x-0 lg:start-64 z-[9998]">
           <div className="mx-auto max-w-[1200px] px-2 sm:px-3">
-            <div className="relative overflow-hidden rounded-2xl lg:rounded-none border border-white/10 bg-zrp-deepBlack/95 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.25)]">
+            <div className="relative overflow-hidden rounded-2xl lg:rounded-none border border-white/10 bg-duskvorn-deepBlack/95 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.25)]">
               {/* Progress line */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-white/10">
                 <div

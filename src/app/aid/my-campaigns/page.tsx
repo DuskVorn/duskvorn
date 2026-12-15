@@ -89,7 +89,7 @@ export default function MyCampaignsPage() {
             const meta = CATEGORY_META[campaign.category];
             const needsMoney = campaign.needTypes.includes("MONEY");
             return (
-              <div key={campaign.id} className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
+              <div key={campaign.id} className="p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-duskvorn-red">

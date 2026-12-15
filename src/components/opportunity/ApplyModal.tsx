@@ -64,7 +64,7 @@ export default function ApplyModal({ listingId, onClose, onApplied }: ApplyModal
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white dark:bg-zrp-deepBlack p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-xl bg-white dark:bg-duskvorn-deepBlack p-6 shadow-xl">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("opportunity.applyTitle")}</h2>
           <button type="button" onClick={onClose} aria-label={t("opportunity.close")}>

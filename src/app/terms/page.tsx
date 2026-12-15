@@ -34,11 +34,11 @@ export default function TermsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
 
         {/* Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+        <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
             <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />
@@ -153,7 +153,7 @@ export default function TermsPage() {
 
               <div className="sticky top-24">
 
-                <div className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 border border-zrp-silver/30 dark:border-duskvorn-charcoal rounded-2xl p-5">
+                <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-2xl p-5">
 
                   <h2 className="font-orbitron font-bold text-sm uppercase tracking-wider text-duskvorn-charcoal dark:text-white mb-4">
                     {t("terms.contentsHeading")}
@@ -191,7 +191,7 @@ export default function TermsPage() {
                 {/* 01 */}
                 <section
                   id="introduction"
-                  className="scroll-mt-24 bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8"
+                  className="scroll-mt-24 bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8"
                 >
                   <SectionHeader number="01" title={t("terms.h.introduction")} />
 
@@ -569,7 +569,7 @@ export default function TermsPage() {
                     title={t("terms.h.charity")}
                   />
 
-                  <div className="rounded-2xl bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack p-6 sm:p-8 text-white">
+                  <div className="rounded-2xl bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack p-6 sm:p-8 text-white">
 
                     <div className="flex flex-col sm:flex-row gap-6 items-start">
 
@@ -685,7 +685,7 @@ export default function TermsPage() {
                 </section>
 
                 {/* Rights Summary */}
-                <section className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 p-6 sm:p-8">
+                <section className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-6 sm:p-8">
 
                   <div className="flex items-center gap-3 mb-6">
 
@@ -750,7 +750,7 @@ export default function TermsPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-14 px-4">
+        <section className="bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-14 px-4">
 
           <div className="max-w-3xl mx-auto text-center">
 
@@ -772,7 +772,7 @@ export default function TermsPage() {
 
             <a
               href="mailto:legal@duskvorn.com"
-              className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
+              className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
             >
               {t("terms.cta.button")}
             </a>
@@ -863,7 +863,7 @@ function Callout({
       className={
         variant === "red"
           ? "mt-6 rounded-xl border border-duskvorn-red/25 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/80 dark:text-white/75"
-          : "mt-6 rounded-xl border border-zrp-silver/40 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70"
+          : "mt-6 rounded-xl border border-duskvorn-silver/40 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70"
       }
     >
       {children}
@@ -879,7 +879,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
         {title}
@@ -901,7 +901,7 @@ function ContactCard({
   email: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <div className="text-xs uppercase tracking-wider font-orbitron text-duskvorn-charcoal/50 dark:text-white/45">
         {title}
@@ -926,7 +926,7 @@ function RightCard({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-white dark:bg-zrp-deepBlack/50 border border-zrp-silver/20 dark:border-duskvorn-charcoal p-4">
+    <div className="flex items-start gap-3 rounded-xl bg-white dark:bg-duskvorn-deepBlack/50 border border-duskvorn-silver/20 dark:border-duskvorn-charcoal p-4">
 
       <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold">
         ✓

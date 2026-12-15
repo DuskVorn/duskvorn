@@ -43,7 +43,7 @@ export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorSt
       };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-zrp-deepBlack via-duskvorn-charcoal to-zrp-deepBlack px-4 py-20 text-center sm:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-b from-duskvorn-deepBlack via-duskvorn-charcoal to-duskvorn-deepBlack px-4 py-20 text-center sm:py-28">
       {/* A single, static radial glow behind the headline - depth, not
           decoration; no particles, no loop. */}
       <div
@@ -94,7 +94,7 @@ export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorSt
               and redirects, so nobody can end up on a dead-end form. */}
           <Link
             href={ambassadorEntryHref(myStatus)}
-            className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+            className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
           >
             {t(ambassadorEntryLabelKey(myStatus, "ambassadors.hero.ctaPrimary"))}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

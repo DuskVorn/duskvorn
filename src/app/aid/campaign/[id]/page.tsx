@@ -125,7 +125,7 @@ export default function CampaignDetailPage() {
         {t("help.backToAid")}
       </Link>
 
-      <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
         {campaign.imageUrls[0] && <img src={campaign.imageUrls[0]} alt={campaign.title} className="w-full aspect-video object-cover" />}
 
         <div className="p-6">

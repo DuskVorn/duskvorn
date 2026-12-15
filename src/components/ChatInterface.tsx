@@ -1605,7 +1605,7 @@ export default function ChatInterface({
           items-center
           justify-center
           bg-white
-          dark:bg-zrp-deepBlack
+          dark:bg-duskvorn-deepBlack
         "
       >
         <div
@@ -1646,7 +1646,7 @@ export default function ChatInterface({
         bg-white
         shadow-sm
         dark:border-gray-700
-        dark:bg-zrp-deepBlack
+        dark:bg-duskvorn-deepBlack
         sm:rounded-xl
       "
       style={{
@@ -1674,7 +1674,7 @@ export default function ChatInterface({
           px-3
           py-2
           dark:border-gray-700
-          dark:bg-zrp-deepBlack
+          dark:bg-duskvorn-deepBlack
           sm:min-h-[68px]
           sm:px-4
         "
@@ -3050,7 +3050,7 @@ export default function ChatInterface({
             px-3
             py-2
             dark:border-gray-700
-            dark:bg-zrp-deepBlack
+            dark:bg-duskvorn-deepBlack
             sm:px-4
           "
         >
@@ -3116,7 +3116,7 @@ export default function ChatInterface({
           border-gray-200
           bg-white
           dark:border-gray-700
-          dark:bg-zrp-deepBlack
+          dark:bg-duskvorn-deepBlack
         "
       >
         {isRecording ? (
@@ -3199,7 +3199,7 @@ export default function ChatInterface({
                 text-white
                 shadow-sm
                 transition
-                hover:bg-zrp-darkRed
+                hover:bg-duskvorn-darkRed
               "
               title={t(
                 "chat.sendVoiceMessage"
@@ -3630,7 +3630,7 @@ export default function ChatInterface({
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-zrp-darkRed
+                  hover:bg-duskvorn-darkRed
                   disabled:cursor-not-allowed
                   disabled:opacity-50
                 "
@@ -3663,7 +3663,7 @@ export default function ChatInterface({
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-zrp-darkRed
+                  hover:bg-duskvorn-darkRed
                   disabled:opacity-50
                 "
                 title={t(
@@ -3693,7 +3693,7 @@ export default function ChatInterface({
             role="dialog"
             aria-modal="true"
             aria-label={t("chat.attachMenu")}
-            className="w-full rounded-t-2xl bg-white shadow-2xl dark:bg-zrp-deepBlack"
+            className="w-full rounded-t-2xl bg-white shadow-2xl dark:bg-duskvorn-deepBlack"
             style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
             onClick={(event) => event.stopPropagation()}
           >
@@ -3768,7 +3768,7 @@ export default function ChatInterface({
               rounded-t-2xl
               bg-white
               shadow-2xl
-              dark:bg-zrp-deepBlack
+              dark:bg-duskvorn-deepBlack
               sm:rounded-2xl
             "
             style={{
@@ -3935,7 +3935,7 @@ export default function ChatInterface({
                 text-white
                 shadow-lg
                 transition
-                hover:bg-zrp-darkRed
+                hover:bg-duskvorn-darkRed
                 sm:bottom-4
                 sm:right-2
               "

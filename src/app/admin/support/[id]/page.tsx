@@ -167,14 +167,14 @@ export default function AdminTicketDetailPage() {
       </div>
 
       {/* Admin Controls */}
-      <div className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl mb-6 border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+      <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl mb-6 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
         <div className="flex flex-wrap gap-4">
           <div>
             <label className="text-xs text-duskvorn-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.statusFieldLabel')}</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="px-3 py-1 border border-zrp-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
+              className="px-3 py-1 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             >
               <option value="OPEN">{t('support.tickets.statusOpen')}</option>
               <option value="IN_PROGRESS">{t('support.tickets.statusInProgress')}</option>
@@ -188,7 +188,7 @@ export default function AdminTicketDetailPage() {
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="px-3 py-1 border border-zrp-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
+              className="px-3 py-1 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             >
               <option value="LOW">{t('support.ticketDetail.priorityLow')}</option>
               <option value="NORMAL">{t('support.ticketDetail.priorityNormal')}</option>
@@ -203,12 +203,12 @@ export default function AdminTicketDetailPage() {
               value={assignedTo}
               onChange={(e) => setAssignedTo(e.target.value)}
               placeholder={t('adminTicket.adminIdPlaceholder')}
-              className="px-3 py-1 border border-zrp-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
+              className="px-3 py-1 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             />
           </div>
           <button
             onClick={updateTicket}
-            className="self-end px-4 py-1 bg-duskvorn-red text-white rounded-lg hover:bg-zrp-darkRed transition"
+            className="self-end px-4 py-1 bg-duskvorn-red text-white rounded-lg hover:bg-duskvorn-darkRed transition"
           >
             {t('adminTicket.update')}
           </button>
@@ -216,7 +216,7 @@ export default function AdminTicketDetailPage() {
       </div>
 
       {/* Original Message */}
-      <div className="bg-white dark:bg-duskvorn-charcoal/50 p-4 rounded-xl mb-4 border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+      <div className="bg-white dark:bg-duskvorn-charcoal/50 p-4 rounded-xl mb-4 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
         <div className="flex items-center gap-3 mb-2">
           <div className="w-8 h-8 rounded-full bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red font-bold">
             {ticket.user.username[0].toUpperCase()}
@@ -232,7 +232,7 @@ export default function AdminTicketDetailPage() {
         {ticket.replies.map((reply) => (
           <div
             key={reply.id}
-            className={`p-4 rounded-xl border ${reply.isInternal ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-300 dark:border-yellow-700' : 'bg-white dark:bg-duskvorn-charcoal/50 border-zrp-silver/30 dark:border-duskvorn-charcoal'}`}
+            className={`p-4 rounded-xl border ${reply.isInternal ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-300 dark:border-yellow-700' : 'bg-white dark:bg-duskvorn-charcoal/50 border-duskvorn-silver/30 dark:border-duskvorn-charcoal'}`}
           >
             <div className="flex items-center gap-3 mb-2">
               <div className="w-8 h-8 rounded-full bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red font-bold text-sm">
@@ -249,12 +249,12 @@ export default function AdminTicketDetailPage() {
       </div>
 
       {/* Reply Form */}
-      <div className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
+      <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
         <textarea
           value={replyMessage}
           onChange={(e) => setReplyMessage(e.target.value)}
           placeholder={t('support.ticketDetail.replyPlaceholder')}
-          className="w-full p-3 rounded-lg border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white resize-none min-h-[100px]"
+          className="w-full p-3 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white resize-none min-h-[100px]"
         />
         <div className="flex justify-between items-center mt-3">
           <label className="flex items-center gap-2 text-sm text-duskvorn-charcoal/60 dark:text-white/60">
@@ -268,7 +268,7 @@ export default function AdminTicketDetailPage() {
           <button
             onClick={sendReply}
             disabled={!replyMessage.trim()}
-            className="px-6 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-zrp-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-duskvorn-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {t('support.ticketDetail.sendReply')}
           </button>

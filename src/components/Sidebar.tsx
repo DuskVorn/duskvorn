@@ -688,7 +688,7 @@ export default function Sidebar() {
       <Link
         href="/"
         aria-label={t("sidebar.postButton")}
-        className="mt-4 bg-duskvorn-red text-white text-center py-3 rounded-full font-bold hover:bg-zrp-darkRed transition flex items-center justify-center gap-2"
+        className="mt-4 bg-duskvorn-red text-white text-center py-3 rounded-full font-bold hover:bg-duskvorn-darkRed transition flex items-center justify-center gap-2"
       >
         <PenSquare className="w-5 h-5 flex-shrink-0" />
         <span className="hidden lg:inline">{t("sidebar.postButton")}</span>

@@ -64,7 +64,7 @@ export default function OpponentSearch({ value, onChange, excludeUserId }: Oppon
         />
       </div>
       {(loading || results.length > 0) && query.trim().length >= 2 && (
-        <div className="absolute z-10 mt-1 w-full bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg max-h-64 overflow-y-auto">
+        <div className="absolute z-10 mt-1 w-full bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg max-h-64 overflow-y-auto">
           {results.map((user) => (
             <button
               key={user.id}

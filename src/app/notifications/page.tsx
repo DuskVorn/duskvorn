@@ -410,7 +410,7 @@ export default function NotificationsPage() {
               const linkKind = classifyAnnouncementActionUrl(ann.actionUrl);
               const isInternalLink = linkKind === "internal";
               const isExternalLink = linkKind === "external";
-              const cardClasses = `bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-4 border transition ${
+              const cardClasses = `bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border transition ${
                 g.read
                   ? "border-gray-200 dark:border-gray-800"
                   : "border-blue-200 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-900/10"
@@ -481,7 +481,7 @@ export default function NotificationsPage() {
             return (
               <div
                 key={g.key}
-                className={`bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-4 border transition ${
+                className={`bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border transition ${
                   g.read
                     ? "border-gray-200 dark:border-gray-800"
                     : "border-blue-200 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-900/10"
@@ -505,7 +505,7 @@ export default function NotificationsPage() {
                         {g.users.slice(0, 3).map((u, i) => (
                           <div
                             key={u.id}
-                            className="w-9 h-9 rounded-full bg-gray-200 dark:bg-gray-700 border-2 border-white dark:border-zrp-deepBlack flex items-center justify-center overflow-hidden"
+                            className="w-9 h-9 rounded-full bg-gray-200 dark:bg-gray-700 border-2 border-white dark:border-duskvorn-deepBlack flex items-center justify-center overflow-hidden"
                             style={{ zIndex: 3 - i }}
                           >
                             {u.avatarUrl ? (
@@ -556,7 +556,7 @@ export default function NotificationsPage() {
                         className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition ${
                           followState === "done"
                             ? "bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 cursor-default"
-                            : "bg-duskvorn-red text-white hover:bg-zrp-darkRed disabled:opacity-60"
+                            : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
                         }`}
                       >
                         {followState === "loading" && <Loader2 className="w-3 h-3 animate-spin" />}

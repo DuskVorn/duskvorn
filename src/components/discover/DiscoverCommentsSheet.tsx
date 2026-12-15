@@ -64,7 +64,7 @@ export default function DiscoverCommentsSheet({
       {/* Sheet: full-width, bottom-anchored, capped height on mobile;
           a fixed-width right-docked panel from sm and up. */}
       <div
-        className="relative w-full sm:w-[420px] sm:h-full max-h-[85vh] sm:max-h-none bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-none shadow-xl flex flex-col overflow-hidden"
+        className="relative w-full sm:w-[420px] sm:h-full max-h-[85vh] sm:max-h-none bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-none shadow-xl flex flex-col overflow-hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         onClick={(e) => e.stopPropagation()}
       >

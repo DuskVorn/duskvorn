@@ -654,7 +654,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
                 type="button"
                 onClick={saveEdit}
                 disabled={savingEdit}
-                className="rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+                className="rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
               >
                 {t("action.save")}
               </button>

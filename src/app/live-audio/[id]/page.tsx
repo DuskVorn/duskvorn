@@ -335,7 +335,7 @@ export default function LiveAudioRoomPage() {
         <button
           type="button"
           onClick={leaveRoom}
-          className="mt-6 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-zrp-darkRed transition text-sm"
+          className="mt-6 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-duskvorn-darkRed transition text-sm"
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           {t("liveAudio.backToLiveAudio")}
@@ -475,7 +475,7 @@ export default function LiveAudioRoomPage() {
                     onClick={() => resolveRequest(userId, true)}
                     disabled={actionBusyId === userId}
                     aria-label={t("liveAudio.approve")}
-                    className="p-1.5 rounded-full bg-duskvorn-red text-white hover:bg-zrp-darkRed transition disabled:opacity-50"
+                    className="p-1.5 rounded-full bg-duskvorn-red text-white hover:bg-duskvorn-darkRed transition disabled:opacity-50"
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -514,7 +514,7 @@ export default function LiveAudioRoomPage() {
                           src={p.user.avatarUrl}
                           alt=""
                           name={p.user.name || p.user.username}
-                          className={`w-14 h-14 ${isSpeakingNow ? "ring-2 ring-duskvorn-red ring-offset-2 dark:ring-offset-zrp-deepBlack" : ""}`}
+                          className={`w-14 h-14 ${isSpeakingNow ? "ring-2 ring-duskvorn-red ring-offset-2 dark:ring-offset-duskvorn-deepBlack" : ""}`}
                         />
                         {p.isMuted && (
                           <span className="absolute -bottom-1 -right-1 p-1 rounded-full bg-gray-700 text-white">
@@ -556,7 +556,7 @@ export default function LiveAudioRoomPage() {
         />
       )}
 
-      <div className="fixed bottom-0 inset-x-0 lg:left-64 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className="fixed bottom-0 inset-x-0 lg:left-64 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         {showLivePanels && (
           <div className="max-w-2xl mx-auto flex items-center gap-2 mb-2">
             <LiveReactionButton
@@ -592,7 +592,7 @@ export default function LiveAudioRoomPage() {
               className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full font-semibold text-sm transition disabled:opacity-50 ${
                 micEnabled
                   ? "bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900"
-                  : "bg-duskvorn-red text-white hover:bg-zrp-darkRed"
+                  : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
               }`}
             >
               {micEnabled ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}

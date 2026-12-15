@@ -665,7 +665,7 @@ export default function ShortUploadModal({
               !file ||
               uploading
             }
-            className="w-full bg-duskvorn-red text-white py-2.5 rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
+            className="w-full bg-duskvorn-red text-white py-2.5 rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
           >
 
             {uploading ? (

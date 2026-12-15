@@ -1861,7 +1861,7 @@ export default function FAQPage() {
                         isOpen
                           ? "border-duskvorn-red/40 shadow-sm"
                           : "border-gray-200 dark:border-gray-700"
-                      } bg-white dark:bg-zrp-deepBlack`}
+                      } bg-white dark:bg-duskvorn-deepBlack`}
                     >
                       <button
                         type="button"
@@ -1920,7 +1920,7 @@ export default function FAQPage() {
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           href="/terms"
-          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack hover:border-duskvorn-red/40 transition"
+          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-deepBlack hover:border-duskvorn-red/40 transition"
         >
           <div className="flex items-center gap-3">
             <FileText className="w-5 h-5 text-duskvorn-red" />
@@ -1939,7 +1939,7 @@ export default function FAQPage() {
 
         <Link
           href="/privacy"
-          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack hover:border-duskvorn-red/40 transition"
+          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-deepBlack hover:border-duskvorn-red/40 transition"
         >
           <div className="flex items-center gap-3">
             <Lock className="w-5 h-5 text-duskvorn-red" />
@@ -1976,7 +1976,7 @@ export default function FAQPage() {
         <div className="flex flex-wrap justify-center gap-3 mt-5">
           <Link
             href="/support"
-            className="px-5 py-2.5 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed transition"
+            className="px-5 py-2.5 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed transition"
           >
             {t("faq.ctaSubmitTicket")}
           </Link>
