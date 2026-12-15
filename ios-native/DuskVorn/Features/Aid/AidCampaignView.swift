@@ -59,7 +59,7 @@ final class AidCampaignViewModel: ObservableObject {
 ///
 /// **There is no contribute button, and that is deliberate.**
 /// `POST /api/help/{id}/contribute` calls `rejectNativePayment()` and
-/// refuses any request carrying `x-zrp-native-app` - which every request
+/// refuses any request carrying `x-duskvorn-native-app` - which every request
 /// from this app does - because taking money for a cause outside Apple's
 /// purchase system is App Store rule 3.1.1. A button here could only ever
 /// produce that refusal. Offering supplies, skills or time is a different

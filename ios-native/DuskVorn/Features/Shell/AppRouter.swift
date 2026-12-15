@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The four primary tabs, with Create between them.
 ///
-/// The same five controls, in the same order, as the ZRP design
+/// The same five controls, in the same order, as the DuskVorn design
 /// reference and the Android bottom bar: Home, Search, Create, Messages,
 /// Profile.
 ///
