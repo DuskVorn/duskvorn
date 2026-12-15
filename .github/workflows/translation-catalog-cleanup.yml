@@ -6,6 +6,8 @@ on:
     paths:
       - "scripts/clean-translation-catalog.py"
       - "src/lib/translations.ts"
+      - "src/contexts/LanguageContext.tsx"
+      - "scripts/audit-brand-references.py"
       - "ios-native/Tools/generate-localizations.py"
       - "ios-native/Tools/test_localization_brand_normalization.py"
       - ".github/workflows/translation-catalog-cleanup.yml"
@@ -40,6 +42,9 @@ jobs:
       - name: Verify source cleanup is idempotent
         run: python3 scripts/clean-translation-catalog.py --check
 
+      - name: Audit all tracked source for retired brand references
+        run: python3 scripts/audit-brand-references.py
+
       - name: Verify email-safe localization normalization
         run: python3 ios-native/Tools/test_localization_brand_normalization.py
 
@@ -72,6 +77,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/lib/translations.ts
+          git add src/lib/translations.ts src/contexts/LanguageContext.tsx ios-native/Tools/generate-localizations.py
           git commit -m "Clean legacy brand wording from all translation source values"
           git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
