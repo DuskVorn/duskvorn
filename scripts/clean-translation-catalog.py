@@ -84,7 +84,7 @@ def transform(source: str) -> tuple[str, dict[str, int], int]:
     if object_start < 0 or export_end < 0:
         raise ValueError("translation object boundaries could not be located")
     region = source[object_start:export_end]
-    locale_codes = re.findall(r"^  ([a-z]{2}): \\{$", region, re.MULTILINE)
+    locale_codes = re.findall(r"^  ([a-z]{2}): \{$", region, re.MULTILINE)
     if len(locale_codes) != 49 or len(set(locale_codes)) != 49:
         raise ValueError(
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
