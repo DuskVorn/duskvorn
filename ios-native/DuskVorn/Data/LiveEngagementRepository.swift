@@ -15,7 +15,7 @@ import Foundation
 ///
 /// Coin top-ups (`POST /api/wallet/coins/purchase`) are intentionally
 /// absent: that route takes a real-money on-chain payment and refuses any
-/// request carrying `x-zrp-native-app` (`rejectNativePayment`), for the
+/// request carrying `x-duskvorn-native-app` (`rejectNativePayment`), for the
 /// same App Store rule 3.1.1 reason tips and plan upgrades are absent
 /// from this app. Only spending an existing balance is offered here.
 protocol LiveEngagementRepositoryProtocol: Sendable {
