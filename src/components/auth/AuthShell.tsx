@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 /**
  * The shell every authentication screen sits in - and, because
  * middleware.ts does not list "/" as a public path, the first thing a
- * brand-new visitor to zrp.one actually sees.
+ * brand-new visitor to duskvorn.com actually sees.
  *
  * Two problems it exists to solve:
  *
@@ -13,7 +13,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
  *    desktop brand panel and the mobile hero. Two copies of the same
  *    block drift; one component cannot.
  *
- * 2. Neither copy told a visitor anything about ZRP. On desktop the
+ * 2. Neither copy told a visitor anything about DuskVorn. On desktop the
  *    panel was a gradient with a dot pattern and a headline; on mobile
  *    (where social traffic actually is) it was cut entirely, so the
  *    first screen was a bare sign-in form with no product story at all.
@@ -30,11 +30,11 @@ type ValueItem = {
 };
 
 /**
- * The three ZRP values, as a numbered index rather than a card grid.
+ * The three DuskVorn values, as a numbered index rather than a card grid.
  *
  * Cards would read as the generic "hero + three feature boxes" landing
  * page that every product ships; a numbered index with hairline rules is
- * International Typographic Style, which is both distinctly ZRP (Swiss
+ * International Typographic Style, which is both distinctly DuskVorn (Swiss
  * platform, Swiss design lineage) and something no major social network
  * uses as its visual signature.
  */
@@ -65,7 +65,7 @@ function ValueIndex({
           <span
             aria-hidden="true"
             className={`shrink-0 pt-0.5 font-orbitron text-sm tabular-nums ${
-              onBrand ? "text-white/70" : "text-zrp-red"
+              onBrand ? "text-white/70" : "text-duskvorn-red"
             }`}
           >
             {String(index + 1).padStart(2, "0")}
@@ -128,9 +128,9 @@ export default function AuthShell({
     <div className="flex w-full flex-col lg:min-h-[calc(100dvh-64px)] lg:flex-row">
       {/* ─── Brand panel · lg and up ──────────────────────────────────
           No logo here: Header renders on every route, signed in or not,
-          and already shows the ZRP mark. The previous version repeated
+          and already shows the DuskVorn mark. The previous version repeated
           it a second time a few hundred pixels below the first. */}
-      <aside className="relative hidden overflow-hidden bg-zrp-darkRed lg:flex lg:w-[46%] xl:w-1/2">
+      <aside className="relative hidden overflow-hidden bg-duskvorn-darkRed lg:flex lg:w-[46%] xl:w-1/2">
         {/* A fine vertical rule field, not a gradient or a dot pattern.
             Structure rather than decoration - it reads as a grid the
             content is set on. */}
@@ -174,7 +174,7 @@ export default function AuthShell({
           <div className="mb-8 sm:mb-10">
             {/* The eyebrow only appears where the brand panel doesn't,
                 so the brand name is stated exactly once per viewport. */}
-            <p className="font-orbitron text-xs uppercase tracking-[0.25em] text-zrp-red lg:hidden">
+            <p className="font-orbitron text-xs uppercase tracking-[0.25em] text-duskvorn-red lg:hidden">
               {t("auth.welcomeTitle")}
             </p>
 
@@ -191,12 +191,12 @@ export default function AuthShell({
           {children}
 
           {/* ─── Mobile / tablet story ──────────────────────────────────
-              The desktop panel is the only place ZRP explained itself,
+              The desktop panel is the only place DuskVorn explained itself,
               and it was hidden below lg. Repeating it here - after the
               form, so a returning user still lands straight on sign-in -
               means a first-time visitor on a phone finally gets the same
               answer to "what is this?" that a desktop visitor gets. */}
-          <section className="mt-14 lg:hidden" aria-labelledby="zrp-values-heading">
+          <section className="mt-14 lg:hidden" aria-labelledby="duskvorn-values-heading">
             {/* Deliberately the same three blocks, in the same order, as
                 the desktop panel - headline, supporting line, value
                 index - so the two layouts read as one design rather
@@ -204,7 +204,7 @@ export default function AuthShell({
                 wide-tracked uppercase label, which at this size wrapped
                 to two lines and was hard to read. */}
             <h2
-              id="zrp-values-heading"
+              id="duskvorn-values-heading"
               className="font-orbitron text-xl font-bold leading-tight text-gray-900 dark:text-white sm:text-2xl"
             >
               {t("about.subtitle")}

@@ -12,7 +12,7 @@ import { OPPORTUNITY_TYPES, TYPE_META, type OpportunityType, type OpportunitySum
 // not a typo in the description, not a wrong External Application URL
 // (see the validation added in the API routes for the specific mistake
 // that motivated this page: a listing whose "external" URL pointed
-// straight back at zrp.one, so "Apply Externally" opened the ZRP
+// straight back at duskvorn.com, so "Apply Externally" opened the DuskVorn
 // homepage with no form on it). The PUT endpoint this posts to already
 // existed and was already fully authorized/validated - there was just
 // no UI in front of it.
@@ -125,7 +125,7 @@ export default function EditOpportunityListingPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -134,7 +134,7 @@ export default function EditOpportunityListingPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center text-gray-500 dark:text-gray-400">
         <p>{t("opportunity.errNotAllowedToEdit")}</p>
-        <Link href="/opportunity" className="inline-block mt-4 text-zrp-red font-semibold hover:underline">
+        <Link href="/opportunity" className="inline-block mt-4 text-duskvorn-red font-semibold hover:underline">
           {t("opportunity.backToOpportunity")}
         </Link>
       </div>
@@ -145,7 +145,7 @@ export default function EditOpportunityListingPage() {
     <div className="max-w-2xl mx-auto px-4 py-6">
       <Link
         href={`/opportunity/listing/${params.id}`}
-        className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4"
+        className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4"
       >
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("opportunity.backToOpportunity")}
@@ -162,7 +162,7 @@ export default function EditOpportunityListingPage() {
           <select
             value={type}
             onChange={(e) => setType(e.target.value as OpportunityType)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           >
             {OPPORTUNITY_TYPES.map((tp) => (
               <option key={tp} value={tp}>
@@ -178,7 +178,7 @@ export default function EditOpportunityListingPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             maxLength={150}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -188,7 +188,7 @@ export default function EditOpportunityListingPage() {
             value={organizationName}
             onChange={(e) => setOrganizationName(e.target.value)}
             maxLength={150}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -199,7 +199,7 @@ export default function EditOpportunityListingPage() {
             onChange={(e) => setDescription(e.target.value)}
             rows={6}
             maxLength={8000}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
           />
         </div>
 
@@ -210,7 +210,7 @@ export default function EditOpportunityListingPage() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               maxLength={150}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
           <div>
@@ -219,7 +219,7 @@ export default function EditOpportunityListingPage() {
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
         </div>
@@ -242,7 +242,7 @@ export default function EditOpportunityListingPage() {
             onChange={(e) => setCompensationInfo(e.target.value)}
             placeholder={t("opportunity.compensationPlaceholder")}
             maxLength={200}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -259,7 +259,7 @@ export default function EditOpportunityListingPage() {
                 }
               }}
               placeholder={t("opportunity.skillsPlaceholder")}
-              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
             <button type="button" onClick={addSkill} className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-300">
               {t("opportunity.addSkill")}
@@ -285,7 +285,7 @@ export default function EditOpportunityListingPage() {
             value={externalUrl}
             onChange={(e) => setExternalUrl(e.target.value)}
             placeholder={t("opportunity.externalUrlPlaceholder")}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
           <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{t("opportunity.externalUrlHint")}</p>
         </div>
@@ -296,7 +296,7 @@ export default function EditOpportunityListingPage() {
           type="button"
           disabled={submitting}
           onClick={save}
-          className="px-5 py-3 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
+          className="px-5 py-3 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
         >
           {submitting ? t("opportunity.saving") : t("opportunity.saveChanges")}
         </button>

@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for `DiscoverViewModel` (the vertical video feed, `GET
 /// /api/discover`) - pagination, optimistic like/repost/save/follow, and
@@ -45,7 +45,7 @@ final class DiscoverViewModelTests: XCTestCase {
         DiscoverItem(
             id: id,
             author: DiscoverAuthor(id: authorId, username: "leonidas", name: "Leonidas", avatarUrl: nil, badgeType: nil),
-            media: DiscoverMedia(url: "https://cdn.zrp.one/video.mp4", type: "video"),
+            media: DiscoverMedia(url: "https://cdn.duskvorn.com/video.mp4", type: "video"),
             caption: "Hello Discover",
             stats: DiscoverStats(likes: likes, comments: 0, reposts: reposts, saves: 0, views: 0),
             viewerState: DiscoverViewerState(liked: liked, saved: saved, reposted: reposted, followsAuthor: false),

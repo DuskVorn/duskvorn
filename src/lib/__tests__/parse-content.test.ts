@@ -3,7 +3,7 @@ import { parseContent, getInternalPath } from "../parse-content";
 
 describe("parseContent", () => {
   it("linkifies a bare URL - the exact Google Play URL from the user report", () => {
-    const url = "https://play.google.com/store/apps/details?id=one.zrp.social";
+    const url = "https://play.google.com/store/apps/details?id=one.duskvorn.social";
     const parts = parseContent(`Check out the app: ${url}`);
     expect(parts).toContainEqual({ type: "url", value: url });
   });
@@ -48,10 +48,10 @@ describe("parseContent", () => {
   });
 
   it("still detects mentions and hashtags alongside a URL", () => {
-    const parts = parseContent("@alice check #zrp https://zrp.one/post/1");
+    const parts = parseContent("@alice check #duskvorn https://duskvorn.com/post/1");
     expect(parts).toContainEqual({ type: "mention", value: "@alice" });
-    expect(parts).toContainEqual({ type: "hashtag", value: "#zrp" });
-    expect(parts).toContainEqual({ type: "url", value: "https://zrp.one/post/1" });
+    expect(parts).toContainEqual({ type: "hashtag", value: "#duskvorn" });
+    expect(parts).toContainEqual({ type: "url", value: "https://duskvorn.com/post/1" });
   });
 
   it("handles a URL on its own line surrounded by other text", () => {
@@ -61,16 +61,16 @@ describe("parseContent", () => {
 });
 
 describe("getInternalPath", () => {
-  it("recognizes zrp.one as an internal route", () => {
-    expect(getInternalPath("https://zrp.one/profile/alice")).toBe("/profile/alice");
+  it("recognizes duskvorn.com as an internal route", () => {
+    expect(getInternalPath("https://duskvorn.com/profile/alice")).toBe("/profile/alice");
   });
 
   it("preserves query and hash on an internal path", () => {
-    expect(getInternalPath("https://zrp.one/post/123?x=1#c")).toBe("/post/123?x=1#c");
+    expect(getInternalPath("https://duskvorn.com/post/123?x=1#c")).toBe("/post/123?x=1#c");
   });
 
   it("returns null for an external URL - the Google Play URL must stay external", () => {
-    expect(getInternalPath("https://play.google.com/store/apps/details?id=one.zrp.social")).toBeNull();
+    expect(getInternalPath("https://play.google.com/store/apps/details?id=one.duskvorn.social")).toBeNull();
   });
 
   it("returns null for an unrelated external domain", () => {

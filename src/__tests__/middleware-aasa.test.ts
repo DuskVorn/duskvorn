@@ -5,7 +5,7 @@ import { NextRequest } from "next/server";
 
 /**
  * Regression guard for the Universal Links handshake: Apple's CDN fetches
- * https://zrp.one/.well-known/apple-app-site-association unauthenticated
+ * https://duskvorn.com/.well-known/apple-app-site-association unauthenticated
  * and treats any redirect as a failed fetch (see
  * src/app/.well-known/apple-app-site-association/route.ts's own doc
  * comment). Before PUBLIC_INFRA_PATHS listed this path, a request with no
@@ -39,7 +39,7 @@ describe("middleware() on /.well-known/apple-app-site-association (no session, l
   it("passes the request through instead of redirecting to /login", async () => {
     const { middleware } = await import("../middleware");
     const req = new NextRequest(
-      new Request("https://zrp.one/.well-known/apple-app-site-association")
+      new Request("https://duskvorn.com/.well-known/apple-app-site-association")
     );
 
     const res = await middleware(req);
@@ -51,7 +51,7 @@ describe("middleware() on /.well-known/apple-app-site-association (no session, l
 
   it("still redirects an ordinary unauthenticated page request to /login (control case)", async () => {
     const { middleware } = await import("../middleware");
-    const req = new NextRequest(new Request("https://zrp.one/settings"));
+    const req = new NextRequest(new Request("https://duskvorn.com/settings"));
 
     const res = await middleware(req);
 
