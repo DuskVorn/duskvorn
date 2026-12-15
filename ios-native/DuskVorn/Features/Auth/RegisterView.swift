@@ -18,7 +18,7 @@ import SwiftUI
 /// required outright for this app. A free function (not a
 /// `RegisterViewModel` method) so it is testable without constructing
 /// the view model.
-let zrpMinimumRegistrationAge = 16
+let duskvornMinimumRegistrationAge = 16
 
 /// Age in whole years, using `Calendar`'s own largest-whole-unit date
 /// component diff - the standard, leap-year-correct way to compute this,
@@ -83,11 +83,11 @@ final class RegisterViewModel: ObservableObject {
     /// under-16 selection in the first place, rather than only catching
     /// one after the fact.
     var latestAllowedBirthdate: Date {
-        Calendar.current.date(byAdding: .year, value: -zrpMinimumRegistrationAge, to: Date()) ?? Date()
+        Calendar.current.date(byAdding: .year, value: -duskvornMinimumRegistrationAge, to: Date()) ?? Date()
     }
 
     var isOldEnough: Bool {
-        ageInYears(birthdate: birthdate, asOf: Date()) >= zrpMinimumRegistrationAge
+        ageInYears(birthdate: birthdate, asOf: Date()) >= duskvornMinimumRegistrationAge
     }
 
     /// The route's own rules, checked here so the button is only enabled
@@ -200,7 +200,7 @@ struct RegisterView: View {
                     .autocorrectionDisabled()
 
                 VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
-                    ZrpSecureField(
+                    DuskVornSecureField(
                         prompt: L10n.string(.authCreatePassword),
                         text: $viewModel.password,
                         contentType: .newPassword

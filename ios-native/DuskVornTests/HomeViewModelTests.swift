@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for `HomeViewModel`'s paging/refresh/error-handling behavior
 /// (Task #3, Discover/Explore parity audit: this ViewModel - the app's

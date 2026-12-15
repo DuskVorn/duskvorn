@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for `SessionController`'s push-token-unregistration hook
 /// (Task #6): `signOut()` must unregister this device's push tokens
