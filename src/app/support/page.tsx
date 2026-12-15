@@ -53,13 +53,13 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter py-8 px-4">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter py-8 px-4">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-orbitron text-zrp-charcoal dark:text-white mb-6">
+        <h1 className="text-3xl font-orbitron text-duskvorn-charcoal dark:text-white mb-6">
           {t('support.pageTitle')}
         </h1>
 
-        <p className="text-zrp-charcoal/70 dark:text-white/70 mb-6">
+        <p className="text-duskvorn-charcoal/70 dark:text-white/70 mb-6">
           {t('support.pageSubtitle')}
         </p>
 
@@ -71,8 +71,8 @@ export default function SupportPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-zrp-charcoal dark:text-white/80 mb-1">
-              {t('support.subjectLabel')} <span className="text-zrp-red">*</span>
+            <label className="block text-sm font-medium text-duskvorn-charcoal dark:text-white/80 mb-1">
+              {t('support.subjectLabel')} <span className="text-duskvorn-red">*</span>
             </label>
 
             <input
@@ -82,13 +82,13 @@ export default function SupportPage() {
               onChange={(e) =>
                 setForm({ ...form, subject: e.target.value })
               }
-              className="w-full px-4 py-2 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-zrp-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
               placeholder={t('support.subjectPlaceholder')}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zrp-charcoal dark:text-white/80 mb-1">
+            <label className="block text-sm font-medium text-duskvorn-charcoal dark:text-white/80 mb-1">
               {t('support.categoryLabel')}
             </label>
 
@@ -97,7 +97,7 @@ export default function SupportPage() {
               onChange={(e) =>
                 setForm({ ...form, category: e.target.value })
               }
-              className="w-full px-4 py-2 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-zrp-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             >
               <option value="GENERAL">{t('support.categoryGeneral')}</option>
               <option value="ACCOUNT">{t('support.categoryAccount')}</option>
@@ -114,8 +114,8 @@ export default function SupportPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zrp-charcoal dark:text-white/80 mb-1">
-              {t('support.messageLabel')} <span className="text-zrp-red">*</span>
+            <label className="block text-sm font-medium text-duskvorn-charcoal dark:text-white/80 mb-1">
+              {t('support.messageLabel')} <span className="text-duskvorn-red">*</span>
             </label>
 
             <textarea
@@ -125,7 +125,7 @@ export default function SupportPage() {
               onChange={(e) =>
                 setForm({ ...form, message: e.target.value })
               }
-              className="w-full px-4 py-2 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-zrp-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+              className="w-full px-4 py-2 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
               placeholder={t('support.messagePlaceholder')}
             />
           </div>
@@ -133,17 +133,17 @@ export default function SupportPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-zrp-red text-white font-semibold rounded-lg hover:bg-zrp-darkRed transition disabled:opacity-50"
+            className="w-full py-3 bg-duskvorn-red text-white font-semibold rounded-lg hover:bg-duskvorn-darkRed transition disabled:opacity-50"
           >
             {loading ? t('support.submitting') : t('support.submitTicket')}
           </button>
         </form>
 
-        <p className="mt-4 text-sm text-zrp-charcoal/50 dark:text-white/50 text-center">
+        <p className="mt-4 text-sm text-duskvorn-charcoal/50 dark:text-white/50 text-center">
           {t('support.footerNoteP1')}{' '}
           <Link
             href="/support/tickets"
-            className="text-zrp-red hover:underline"
+            className="text-duskvorn-red hover:underline"
           >
             {t('support.footerNoteLink')}
           </Link>{' '}

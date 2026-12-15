@@ -214,7 +214,7 @@ export default function SignupPage() {
       ? "border-green-500 focus:ring-green-500"
       : usernameStatus === "taken" || usernameStatus === "invalid"
       ? "border-red-400 focus:ring-red-400"
-      : "border-gray-300 dark:border-gray-600 focus:ring-zrp-red";
+      : "border-gray-300 dark:border-gray-600 focus:ring-duskvorn-red";
 
   return (
     <AuthShell heading={t("auth.joinCommunity")}>
@@ -234,7 +234,7 @@ export default function SignupPage() {
                 type="button"
                 onClick={handleResendVerification}
                 disabled={resendLoading}
-                className="text-zrp-red dark:text-zrp-red underline text-sm hover:text-zrp-darkRed dark:hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed mt-4"
+                className="text-duskvorn-red dark:text-duskvorn-red underline text-sm hover:text-duskvorn-darkRed dark:hover:text-red-300 disabled:opacity-50 disabled:cursor-not-allowed mt-4"
               >
                 {resendLoading ? t("auth.resendVerificationSending") : t("auth.resendVerification")}
               </button>
@@ -251,7 +251,7 @@ export default function SignupPage() {
               )}
 
               <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
-                <Link href="/login" className="text-zrp-darkRed dark:text-zrp-red hover:underline font-medium">
+                <Link href="/login" className="text-duskvorn-darkRed dark:text-duskvorn-red hover:underline font-medium">
                   {t("auth.signIn")}
                 </Link>
               </p>
@@ -311,7 +311,7 @@ export default function SignupPage() {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-3.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base"
+                    className="w-full px-4 py-3.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base"
                     placeholder="John Doe"
                     required
                   />
@@ -367,7 +367,7 @@ export default function SignupPage() {
                               key={s}
                               type="button"
                               onClick={() => setUsername(s)}
-                              className="text-xs px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-zrp-red hover:text-white transition"
+                              className="text-xs px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-duskvorn-red hover:text-white transition"
                             >
                               {s}
                             </button>
@@ -392,7 +392,7 @@ export default function SignupPage() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base"
+                    className="w-full px-4 py-3.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base"
                     placeholder="you@example.com"
                     required
                   />
@@ -417,7 +417,7 @@ export default function SignupPage() {
                 <button
                   type="submit"
                   disabled={loading || usernameStatus === "checking"}
-                  className="w-full bg-zrp-darkRed hover:bg-zrp-red text-white py-3.5 sm:py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm text-base"
+                  className="w-full bg-duskvorn-darkRed hover:bg-duskvorn-red text-white py-3.5 sm:py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm text-base"
                 >
                   {loading ? t("auth.creatingAccount") : t("auth.createAccount")}
                 </button>
@@ -425,7 +425,7 @@ export default function SignupPage() {
 
               <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
                 {t("auth.alreadyHaveAccount")}{" "}
-                <Link href="/login" className="text-zrp-darkRed dark:text-zrp-red hover:underline font-medium">
+                <Link href="/login" className="text-duskvorn-darkRed dark:text-duskvorn-red hover:underline font-medium">
                   {t("auth.signIn")}
                 </Link>
               </p>

@@ -20,11 +20,11 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
   const iconSize = variant === "header" ? "w-12 h-12" : "w-8 h-8";
 
   const icon = variant === "header" ? (
-    <div className={`${iconSize} bg-zrp-red rounded-full flex items-center justify-center flex-shrink-0`}>
+    <div className={`${iconSize} bg-duskvorn-red rounded-full flex items-center justify-center flex-shrink-0`}>
       <Image src="/logo.png" alt="DuskVorn" width={48} height={48} className="object-contain" />
     </div>
   ) : (
-    <div className={`${iconSize} bg-zrp-red rounded-full flex items-center justify-center flex-shrink-0`}>
+    <div className={`${iconSize} bg-duskvorn-red rounded-full flex items-center justify-center flex-shrink-0`}>
       <Image src="/logo.png" alt="DuskVorn" width={size} height={size} className="object-contain" />
     </div>
   );
@@ -36,7 +36,7 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
   if (variant === "wordmark") {
     return (
       <div className={className}>
-        <span className="font-orbitron font-bold text-2xl text-zrp-red">DuskVorn</span>
+        <span className="font-orbitron font-bold text-2xl text-duskvorn-red">DuskVorn</span>
       </div>
     );
   }
@@ -45,7 +45,7 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
     return (
       <Link href="/" className={`flex items-center gap-3 ${className}`}>
         {icon}
-        <span className="font-orbitron font-bold text-3xl text-zrp-red">DuskVorn</span>
+        <span className="font-orbitron font-bold text-3xl text-duskvorn-red">DuskVorn</span>
       </Link>
     );
   }
@@ -54,7 +54,7 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
     return (
       <Link href="/" className={`flex items-center gap-2 ${className}`}>
         {icon}
-        <span className="font-orbitron font-bold text-xl text-zrp-red">DuskVorn</span>
+        <span className="font-orbitron font-bold text-xl text-duskvorn-red">DuskVorn</span>
       </Link>
     );
   }
@@ -64,9 +64,9 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
       <Link href="/" className={`flex flex-col items-center ${className}`}>
         <div className="flex items-center gap-2">
           {icon}
-          <span className="font-orbitron font-bold text-2xl text-zrp-red">DuskVorn</span>
+          <span className="font-orbitron font-bold text-2xl text-duskvorn-red">DuskVorn</span>
         </div>
-        <span className="text-[10px] text-zrp-charcoal dark:text-zrp-silver font-inter tracking-wider">
+        <span className="text-[10px] text-duskvorn-charcoal dark:text-duskvorn-silver font-inter tracking-wider">
           LAUNCH · BUILD · CONNECT
         </span>
       </Link>
@@ -77,8 +77,8 @@ export default function Logo({ variant = "horizontal", className = "" }: LogoPro
   return (
     <Link href="/" className={`flex items-center gap-2 ${className}`}>
       {icon}
-      <span className="font-orbitron font-bold text-xl text-zrp-red">DuskVorn</span>
-      <span className="text-xs text-zrp-charcoal dark:text-zrp-silver font-inter hidden sm:inline">
+      <span className="font-orbitron font-bold text-xl text-duskvorn-red">DuskVorn</span>
+      <span className="text-xs text-duskvorn-charcoal dark:text-duskvorn-silver font-inter hidden sm:inline">
         LAUNCH · BUILD · CONNECT
       </span>
     </Link>

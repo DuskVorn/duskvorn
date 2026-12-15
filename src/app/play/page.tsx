@@ -59,7 +59,7 @@ export default function PlayHomePage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -67,7 +67,7 @@ export default function PlayHomePage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack rounded-2xl px-6 py-10 text-center mb-8">
+      <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack rounded-2xl px-6 py-10 text-center mb-8">
         <div className="flex items-center justify-center gap-2">
           <Gamepad2 className="w-8 h-8 text-white" />
           <h1 className="text-3xl sm:text-4xl font-extrabold font-orbitron text-white">{t("play.heroTitle")}</h1>
@@ -89,7 +89,7 @@ export default function PlayHomePage() {
           {session?.user && (
             <Link
               href="/play/create"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-zrp-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-duskvorn-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
             >
               <Plus className="w-4 h-4" />
               {t("play.createChallenge")}
@@ -142,13 +142,13 @@ export default function PlayHomePage() {
       {/* Today's Challenge */}
       <section className="mb-8">
         <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-zrp-red" />
+          <Sparkles className="w-5 h-5 text-duskvorn-red" />
           {t("play.todaysChallenge")}
         </h2>
         {data?.dailyChallenge ? (
-          <div className="bg-gradient-to-br from-zrp-red/10 to-transparent rounded-2xl border border-zrp-red/30 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="bg-gradient-to-br from-duskvorn-red/10 to-transparent rounded-2xl border border-duskvorn-red/30 p-5 flex flex-col sm:flex-row sm:items-center gap-4">
             <div className="flex-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-zrp-red mb-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-duskvorn-red mb-1">
                 {t(TYPE_LABEL_KEYS[data.dailyChallenge.type])}
               </p>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white">{data.dailyChallenge.title}</h3>
@@ -158,7 +158,7 @@ export default function PlayHomePage() {
             </div>
             <Link
               href={`/play/challenge/${data.dailyChallenge.id}`}
-              className="flex-shrink-0 px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition text-center"
+              className="flex-shrink-0 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition text-center"
             >
               {data.dailyChallenge.alreadyPlayed ? t("play.played") : t("play.playNow")}
             </Link>
@@ -173,7 +173,7 @@ export default function PlayHomePage() {
         <section className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("play.activeDuels")}</h2>
-            <Link href="/play/duels" className="text-sm font-semibold text-zrp-red hover:underline">
+            <Link href="/play/duels" className="text-sm font-semibold text-duskvorn-red hover:underline">
               {t("play.viewDuels")}
             </Link>
           </div>
@@ -203,7 +203,7 @@ export default function PlayHomePage() {
       <section>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("play.leaderboard")}</h2>
-          <Link href="/play/leaderboard" className="text-sm font-semibold text-zrp-red hover:underline">
+          <Link href="/play/leaderboard" className="text-sm font-semibold text-duskvorn-red hover:underline">
             {t("play.viewLeaderboard")}
           </Link>
         </div>
@@ -213,7 +213,7 @@ export default function PlayHomePage() {
               <Link
                 key={entry.userId}
                 href={`/play/profile/${entry.user.username}`}
-                className="flex items-center gap-3 p-3 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-zrp-red transition"
+                className="flex items-center gap-3 p-3 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red transition"
               >
                 <span className="w-6 text-center font-bold text-sm text-gray-500 dark:text-gray-400">{entry.rank}</span>
                 <img
@@ -225,7 +225,7 @@ export default function PlayHomePage() {
                   <span className="truncate"><bdi>@{entry.user.username}</bdi></span>
                   <VerifiedBadge badgeType={entry.user.badgeType} />
                 </span>
-                <span className="text-sm font-bold text-zrp-red">{t("play.xp", { n: entry.totalXp })}</span>
+                <span className="text-sm font-bold text-duskvorn-red">{t("play.xp", { n: entry.totalXp })}</span>
               </Link>
             ))}
           </div>
