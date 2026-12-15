@@ -27,10 +27,8 @@ on:
       - "scripts/**"
       - "android-native/**"
       - "ios-native/**"
-      - "scripts/**"
       - "docs/**"
       - "public/**"
-      - "docs/**"
       - "CLAUDE.md"
       - "README.md"
       - "tailwind.config.js"
@@ -49,6 +47,9 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "scripts/**"
+      - "docs/**"
+      - "public/**"
       - "prisma/**"
       - "prisma.config.ts"
       - "server.js"
