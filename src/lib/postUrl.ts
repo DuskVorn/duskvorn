@@ -11,6 +11,6 @@
  */
 export function getPostUrl(postId: string): string {
   const origin =
-    typeof window !== "undefined" ? window.location.origin : "https://zrp.one";
+    typeof window !== "undefined" ? window.location.origin : "https://www.duskvorn.com";
   return `${origin}/post/${postId}`;
 }
