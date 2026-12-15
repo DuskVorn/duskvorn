@@ -22,20 +22,20 @@ HEADER_ONE = "X-" + LEGACY.title() + "-Platform"
 HEADER_TWO = "x-" + LEGACY + "-native-app"
 
 PROTECTED = re.compile(
-    r"\\{[^{}]*\\}"
-    r"|[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}"
+    r"\{[^{}]*\}"
+    r"|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"
     r"|" + re.escape(HEADER_ONE) + r"|" + re.escape(HEADER_TWO),
     re.IGNORECASE,
 )
 VALUE_LINE = re.compile(
-    r'^(?P<prefix>\\s*"[^"]+"\\s*:\\s*")'
-    r'(?P<value>(?:[^"\\\\]|\\\\.)*)'
-    r'(?P<suffix>"\\s*,?\\s*(?://.*)?\\s*)$',
+    r'^(?P<prefix>\s*"[^"]+"\s*:\s*")'
+    r'(?P<value>(?:[^"\\]|\\.)*)'
+    r'(?P<suffix>"\s*,?\s*(?://.*)?\s*)$',
     re.MULTILINE,
 )
-URL = re.compile(r"(?i)https?://(?:www\\.)?" + re.escape(LEGACY) + r"\\.one")
+URL = re.compile(r"(?i)https?://(?:www\.)?" + re.escape(LEGACY) + r"\.one")
 BARE_DOMAIN = re.compile(
-    r"(?i)(?<![A-Z0-9._%+@-])(?:www\\.)?" + re.escape(LEGACY) + r"\\.one(?=/|\\b)"
+    r"(?i)(?<![A-Z0-9._%+@-])(?:www\.)?" + re.escape(LEGACY) + r"\.one(?=/|\b)"
 )
 BRAND = re.compile(
     r"(?i)(?<![A-Z0-9._%+@-])" + re.escape(LEGACY) + r"(?![A-Z0-9._%+@-])"
@@ -88,12 +88,12 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     if start < 0:
         raise ValueError("translation declaration not found")
     object_start = source.find("{", start)
-    export_end = source.find("\\nexport type { TranslationKey }", object_start)
+    export_end = source.find("\nexport type { TranslationKey }", object_start)
     if object_start < 0 or export_end < 0:
         raise ValueError("translation object boundaries could not be located")
 
     region = source[object_start:export_end]
-    locale_codes = re.findall(r"^  ([a-z]{2}): \\{$", region, re.MULTILINE)
+    locale_codes = re.findall(r"^  ([a-z]{2}): \{$", region, re.MULTILINE)
     if len(locale_codes) != 49 or len(set(locale_codes)) != 49:
         raise ValueError(
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
@@ -140,8 +140,8 @@ def remove_ios_fallback(source: str) -> str:
         raise ValueError("iOS generator normalizer boundaries not found")
     source = source[:start] + source[end:]
     source = source.replace(
-        "normalize_brand(json.loads(f'\\"{raw_value}\\"'))",
-        "json.loads(f'\\"{raw_value}\\"')",
+        "normalize_brand(json.loads(f'\"{raw_value}\"'))",
+        "json.loads(f'\"{raw_value}\"')",
     )
     if "normalize_brand(" in source:
         raise ValueError("unexpected iOS normalizer reference remains")
