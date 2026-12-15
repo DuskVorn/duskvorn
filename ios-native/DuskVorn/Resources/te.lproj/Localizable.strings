@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "పోస్టులతో సహాయం పొందండి, DuskVorn గురించి తెలుసుకోండి, లేదా ఊరికే చాట్ చేయండి!";
 "ai.chat.newChat" = "కొత్త చాట్";
 "ai.chat.inputPlaceholder" = "DuskVorn AIని ఏదైనా అడగండి...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn అంటే ఏమిటి?";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn అంటే ఏమిటి?";
 "ai.chat.suggestionWriteCharity" = "చారిటీ గురించి రాయండి";
 "ai.chat.charityFooter" = "🧡 DuskVorn AI రెవెన్యూలో 35% చారిటీకి వెళుతుంది.";
 "ai.chat.poweredByDeepseek" = "DeepSeek ద్వారా పవర్ చేయబడింది";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "మీరు మళ్ళీ చూడాలనుకునే పోస్ట్‌లు మరియు కామెంట్‌లను బుక్‌మార్క్ ఐకాన్‌పై క్లిక్ చేసి సేవ్ చేయండి.";
 "bookmarks.replyingTo" = "దీనికి రిప్లై";
 "nav.more" = "మరిన్ని";
-"nav.aboutZrp" = "DuskVorn గురించి";
+"nav.aboutDuskVorn" = "DuskVorn గురించి";
 "footer.legalHeading" = "లీగల్";
 "footer.termsOfService" = "టర్మ్స్ ఆఫ్ సర్వీస్";
 "footer.privacyPolicy" = "ప్రైవసీ పాలసీ";
@@ -396,7 +396,7 @@
 "search.noMusic" = "మ్యూజిక్ కనుగొనబడలేదు.";
 "search.noOpportunities" = "అవకాశాలు కనుగొనబడలేదు.";
 "search.noMarketplace" = "లిస్టింగ్‌లు కనుగొనబడలేదు.";
-"home.trendingOnZrp" = "DuskVornలో ట్రెండింగ్";
+"home.trendingOnDuskVorn" = "DuskVornలో ట్రెండింగ్";
 "explore.postCount" = "{n} పోస్ట్‌లు";
 "explore.title" = "ఎక్స్‌ప్లోర్";
 "footer.contactSupport" = "సపోర్ట్‌ని సంప్రదించండి";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "అందుబాటులో ఉన్న DuskVorn ట్రస్ట్ సిగ్నల్స్ నుండి స్కోర్ ఆటోమేటిక్‌గా కాలిక్యులేట్ చేయబడుతుంది.";
 "trust.statPosts" = "పోస్ట్‌లు";
 "trust.statFollowers" = "ఫాలోవర్లు";
-"trust.statOnZrp" = "DuskVornలో";
+"trust.statOnDuskVorn" = "DuskVornలో";
 "trust.accountHistoryTitle" = "ఖాతా చరిత్ర";
 "trust.joinedIn" = "{date}లో DuskVornలో చేరారు.";
 "trust.accountAgeLabel" = "ఖాతా వయస్సు:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "వివరణ తప్పనిసరి.";
 "profile.impact" = "ప్రభావం: చారిటీకి ${amount} కంట్రిబ్యూట్ చేశారు";
 "profile.charityNote" = "లాభాల్లో {pct}% చారిటీకి వెళ్తుంది";
-"profile.milestoneYearsOnZRP" = "{n}yr DuskVornలో";
+"profile.milestoneYearsOnDuskVorn" = "{n}yr DuskVornలో";
 "profile.milestoneSixMonths" = "DuskVornలో 6 నెలలు";
 "profile.milestoneNewMember" = "కొత్త సభ్యుడు";
 "profile.milestonePosts500" = "500+ పోస్టులు";
