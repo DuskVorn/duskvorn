@@ -8,7 +8,7 @@ import { safeFetch } from "@/lib/ssrf-guard";
  * Top cryptocurrencies by market cap, from CoinGecko's public markets
  * endpoint - no API key required, which is why it is the default here
  * rather than a paid provider. Swap PROVIDER_URL for a different one
- * (CoinMarketCap, CoinCap, an exchange's own API) if ZRP later wants a
+ * (CoinMarketCap, CoinCap, an exchange's own API) if DuskVorn later wants a
  * paid tier; nothing else in this file assumes CoinGecko's specific
  * shape beyond the mapping in `toMarketRow`.
  *
@@ -113,7 +113,7 @@ export async function fetchCryptoMarketData(
       maxBytes: MAX_RESPONSE_BYTES,
       headers: {
         Accept: "application/json",
-        "User-Agent": "ZRPNewsBot/1.0 (+https://zrp.one/about; crypto market data)",
+        "User-Agent": "DuskVornNewsBot/1.0 (+https://duskvorn.com/about; crypto market data)",
       },
     });
   } catch (error) {

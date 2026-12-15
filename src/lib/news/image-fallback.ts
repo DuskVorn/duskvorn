@@ -11,7 +11,7 @@ import { parseHtmlMetadata } from "@/lib/link-preview-parse";
  * to share it. Most sources aren't - so most stories published no
  * image at all, on either the main feed post or the /news bridge.
  *
- * This is the same fallback ZRP already relies on everywhere else a
+ * This is the same fallback DuskVorn already relies on everywhere else a
  * pasted link needs a photo: fetch the linked article page and read
  * its own og:image - the exact mechanism src/app/api/link-preview
  * uses for any post containing a URL. It is never a substitute for a
@@ -27,7 +27,7 @@ export interface FallbackImageOptions {
 }
 
 const FALLBACK_IMAGE_USER_AGENT =
-  "Mozilla/5.0 (compatible; ZRPNewsImageFallback/1.0; +https://zrp.one/about)";
+  "Mozilla/5.0 (compatible; DuskVornNewsImageFallback/1.0; +https://duskvorn.com/about)";
 
 /**
  * Best-effort og:image for a source article. Never throws: a network

@@ -31,7 +31,7 @@ import type { RawFeedItem } from "./types";
  */
 
 const USER_AGENT =
-  "ZRPNewsBot/1.0 (+https://zrp.one/about; ZRP News Network editorial feed reader)";
+  "DuskVornNewsBot/1.0 (+https://duskvorn.com/about; DuskVorn News Network editorial feed reader)";
 
 const MAX_FEED_BYTES = 2_000_000;
 const FETCH_TIMEOUT_MS = 10_000;
@@ -501,7 +501,7 @@ export async function ingestItem(
     if (message.includes("Unique constraint")) {
       return { outcome: "duplicate", storyId: null };
     }
-    console.error("ZRP News: failed to ingest item", item.link, error);
+    console.error("DuskVorn News: failed to ingest item", item.link, error);
     return { outcome: "skipped", storyId: null };
   }
 }

@@ -47,7 +47,7 @@ export function getNotificationHref(n: {
     case "help_campaign_rejected":
     case "help_campaign_removed":
     case "help_new_offer":
-      // ZRP HELP campaign pages live under /aid (/help is the FAQ page).
+      // DuskVorn HELP campaign pages live under /aid (/help is the FAQ page).
       return "/aid/my-campaigns";
     case "music_artist_verified":
       return "/music";
@@ -71,20 +71,20 @@ export const NOTIFICATION_FALLBACK_ACTION: Record<string, string> = {
   ticket_resolved: "resolved your support ticket",
   ticket_closed: "closed your support ticket",
   ticket_created: "created a new support ticket",
-  play_duel_challenge: "challenged you to a ZRP PLAY duel",
-  play_duel_accepted: "accepted your ZRP PLAY duel",
-  play_duel_result: "finished your ZRP PLAY duel",
-  opportunity_listing_approved: "approved your ZRP OPPORTUNITY listing",
-  opportunity_listing_rejected: "didn't approve your ZRP OPPORTUNITY listing",
-  opportunity_listing_removed: "removed your ZRP OPPORTUNITY listing",
-  opportunity_new_application: "applied to your ZRP OPPORTUNITY listing",
-  opportunity_application_accepted: "accepted your ZRP OPPORTUNITY application",
-  opportunity_application_rejected: "didn't move forward with your ZRP OPPORTUNITY application",
-  help_campaign_approved: "approved your ZRP HELP campaign",
-  help_campaign_rejected: "didn't approve your ZRP HELP campaign",
-  help_campaign_removed: "removed your ZRP HELP campaign",
-  help_new_offer: "offered to help with your ZRP HELP campaign",
-  music_artist_verified: "verified your ZRP Music Artist profile",
+  play_duel_challenge: "challenged you to a DuskVorn PLAY duel",
+  play_duel_accepted: "accepted your DuskVorn PLAY duel",
+  play_duel_result: "finished your DuskVorn PLAY duel",
+  opportunity_listing_approved: "approved your DuskVorn OPPORTUNITY listing",
+  opportunity_listing_rejected: "didn't approve your DuskVorn OPPORTUNITY listing",
+  opportunity_listing_removed: "removed your DuskVorn OPPORTUNITY listing",
+  opportunity_new_application: "applied to your DuskVorn OPPORTUNITY listing",
+  opportunity_application_accepted: "accepted your DuskVorn OPPORTUNITY application",
+  opportunity_application_rejected: "didn't move forward with your DuskVorn OPPORTUNITY application",
+  help_campaign_approved: "approved your DuskVorn HELP campaign",
+  help_campaign_rejected: "didn't approve your DuskVorn HELP campaign",
+  help_campaign_removed: "removed your DuskVorn HELP campaign",
+  help_new_offer: "offered to help with your DuskVorn HELP campaign",
+  music_artist_verified: "verified your DuskVorn Music Artist profile",
   TIP: "sent you a tip",
   PURCHASE: "unlocked your premium post",
 };
