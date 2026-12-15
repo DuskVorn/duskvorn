@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Obtén ayuda con publicaciones, aprende sobre DuskVorn o simplemente conversa.";
 "ai.chat.newChat" = "Nueva conversación";
 "ai.chat.inputPlaceholder" = "Pregúntale lo que quieras a DuskVorn AI...";
-"ai.chat.suggestionWhatIsZrp" = "¿Qué es DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "¿Qué es DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Escribir sobre caridad";
 "ai.chat.charityFooter" = "🧡 El 35% de los ingresos de DuskVorn AI se destina a obras benéficas.";
 "ai.chat.poweredByDeepseek" = "Desarrollado con DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Guarda publicaciones y comentarios que quieras volver a ver haciendo clic en el icono de marcador.";
 "bookmarks.replyingTo" = "En respuesta a";
 "nav.more" = "Más";
-"nav.aboutZrp" = "Acerca de DuskVorn";
+"nav.aboutDuskVorn" = "Acerca de DuskVorn";
 "footer.legalHeading" = "Legal";
 "footer.termsOfService" = "Términos de servicio";
 "footer.privacyPolicy" = "Política de privacidad";
@@ -396,7 +396,7 @@
 "search.noMusic" = "No se encontró música.";
 "search.noOpportunities" = "No se encontraron oportunidades.";
 "search.noMarketplace" = "No se encontraron anuncios.";
-"home.trendingOnZrp" = "Tendencias en DuskVorn";
+"home.trendingOnDuskVorn" = "Tendencias en DuskVorn";
 "explore.postCount" = "{n} publicaciones";
 "explore.title" = "Explorar";
 "footer.contactSupport" = "Contactar con soporte";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "La puntuación se calcula automáticamente a partir de las señales de confianza de DuskVorn disponibles.";
 "trust.statPosts" = "Publicaciones";
 "trust.statFollowers" = "Seguidores";
-"trust.statOnZrp" = "En DuskVorn";
+"trust.statOnDuskVorn" = "En DuskVorn";
 "trust.accountHistoryTitle" = "Historial de la cuenta";
 "trust.joinedIn" = "Se unió a DuskVorn en {date}.";
 "trust.accountAgeLabel" = "Antigüedad de la cuenta:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Se requiere una descripción.";
 "profile.impact" = "Impacto: {amount} $ donados a caridad";
 "profile.charityNote" = "{pct}% de los beneficios van a caridad";
-"profile.milestoneYearsOnZRP" = "{n} años en DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} años en DuskVorn";
 "profile.milestoneSixMonths" = "6 meses en DuskVorn";
 "profile.milestoneNewMember" = "Nuevo miembro";
 "profile.milestonePosts500" = "500+ publicaciones";

@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Saa apua julkaisuihin, opi DuskVorn:stä tai jutustele vain!";
 "ai.chat.newChat" = "Uusi keskustelu";
 "ai.chat.inputPlaceholder" = "Kysy DuskVorn AI:lta mitä vain...";
-"ai.chat.suggestionWhatIsZrp" = "Mikä on DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Mikä on DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Kirjoita hyväntekeväisyydestä";
 "ai.chat.charityFooter" = "🧡 35 % DuskVorn AI:n tuloista menee hyväntekeväisyyteen.";
 "ai.chat.poweredByDeepseek" = "Käyttövoimana DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Tallenna julkaisuja ja kommentteja, joihin haluat palata, klikkaamalla kirjanmerkkikuvaketta.";
 "bookmarks.replyingTo" = "Vastauksena käyttäjälle";
 "nav.more" = "Lisää";
-"nav.aboutZrp" = "Tietoa DuskVorn:stä";
+"nav.aboutDuskVorn" = "Tietoa DuskVorn:stä";
 "footer.legalHeading" = "Lakiasiat";
 "footer.termsOfService" = "Käyttöehdot";
 "footer.privacyPolicy" = "Tietosuojakäytäntö";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Musiikkia ei löytynyt.";
 "search.noOpportunities" = "Mahdollisuuksia ei löytynyt.";
 "search.noMarketplace" = "Ilmoituksia ei löytynyt.";
-"home.trendingOnZrp" = "Nousussa DuskVorn:ssä";
+"home.trendingOnDuskVorn" = "Nousussa DuskVorn:ssä";
 "explore.postCount" = "{n} julkaisua";
 "explore.title" = "Tutustu";
 "footer.contactSupport" = "Ota yhteyttä tukeen";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Pisteytys lasketaan automaattisesti käytettävissä olevista DuskVorn-luottamussignaaleista.";
 "trust.statPosts" = "Julkaisut";
 "trust.statFollowers" = "Seuraajat";
-"trust.statOnZrp" = "DuskVorn:ssä";
+"trust.statOnDuskVorn" = "DuskVorn:ssä";
 "trust.accountHistoryTitle" = "Tilihistoria";
 "trust.joinedIn" = "Liittyi DuskVorn:hen {date}.";
 "trust.accountAgeLabel" = "Tilin ikä:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Kuvaus vaaditaan.";
 "profile.impact" = "Vaikutus: ${amount} lahjoitettu hyväntekeväisyyteen";
 "profile.charityNote" = "{pct} % voitoista menee hyväntekeväisyyteen";
-"profile.milestoneYearsOnZRP" = "{n} v DuskVorn:ssä";
+"profile.milestoneYearsOnDuskVorn" = "{n} v DuskVorn:ssä";
 "profile.milestoneSixMonths" = "6 kuukautta DuskVorn:ssä";
 "profile.milestoneNewMember" = "Uusi jäsen";
 "profile.milestonePosts500" = "500+ julkaisua";
