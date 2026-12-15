@@ -83,7 +83,7 @@ export default function GifPicker({ onSelect, onClose }: GifPickerProps) {
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
       <div
         ref={modalRef}
-        className="bg-white dark:bg-zrp-deepBlack rounded-lg shadow-xl max-w-lg w-full max-h-[80vh] overflow-hidden"
+        className="bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-xl max-w-lg w-full max-h-[80vh] overflow-hidden"
       >
         <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("gifPicker.title")}</h2>
@@ -105,13 +105,13 @@ export default function GifPicker({ onSelect, onClose }: GifPickerProps) {
               onKeyDown={handleKeyDown}
               placeholder={t("gifPicker.searchPlaceholder")}
               aria-label={t("gifPicker.searchPlaceholder")}
-              className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
             <button
               onClick={searchGifs}
               disabled={query.length < 2}
               aria-label={t("nav.search")}
-              className="bg-zrp-red text-white px-4 py-2 rounded-lg hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+              className="bg-duskvorn-red text-white px-4 py-2 rounded-lg hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
             >
               <Search className="w-5 h-5" />
             </button>

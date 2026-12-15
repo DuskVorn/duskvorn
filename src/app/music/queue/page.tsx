@@ -22,7 +22,7 @@ export default function MusicQueuePage() {
             <button
               type="button"
               onClick={clearQueue}
-              className="ml-auto text-sm text-gray-500 hover:text-zrp-red flex items-center gap-1.5"
+              className="ml-auto text-sm text-gray-500 hover:text-duskvorn-red flex items-center gap-1.5"
             >
               <Trash2 className="w-4 h-4" /> {t("music.queue.clearQueue")}
             </button>
@@ -33,8 +33,8 @@ export default function MusicQueuePage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         {current && (
           <section>
-            <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold mb-3">{t("music.queue.nowPlaying")}</div>
-            <div className="flex items-center gap-3 p-3 rounded-2xl border border-zrp-red/30 bg-zrp-red/5">
+            <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold mb-3">{t("music.queue.nowPlaying")}</div>
+            <div className="flex items-center gap-3 p-3 rounded-2xl border border-duskvorn-red/30 bg-duskvorn-red/5">
               <img
                 src={current.coverUrl || current.album?.coverUrl || "/logo.png"}
                 alt=""
@@ -47,7 +47,7 @@ export default function MusicQueuePage() {
               <button
                 type="button"
                 onClick={() => (playing ? pause() : play())}
-                className="w-11 h-11 rounded-full bg-zrp-red text-white flex items-center justify-center shrink-0"
+                className="w-11 h-11 rounded-full bg-duskvorn-red text-white flex items-center justify-center shrink-0"
                 aria-label={playing ? t("music.common.pause") : t("music.common.play")}
               >
                 {playing ? <Pause className="w-5 h-5 fill-white" /> : <Play className="w-5 h-5 fill-white ml-0.5" />}
@@ -57,7 +57,7 @@ export default function MusicQueuePage() {
         )}
 
         <section>
-          <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold mb-3">
+          <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold mb-3">
             {t("music.queue.upNext", { count: queue.length })}
           </div>
 

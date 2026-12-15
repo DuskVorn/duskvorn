@@ -36,7 +36,7 @@ export default function MarketplaceHomePage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
       {/* Hero */}
-      <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack rounded-2xl px-6 py-12 text-center mb-8">
+      <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack rounded-2xl px-6 py-12 text-center mb-8">
         <h1 className="text-3xl sm:text-4xl font-extrabold font-orbitron text-white">
           {t("marketplace.heroTitle")}
         </h1>
@@ -55,12 +55,12 @@ export default function MarketplaceHomePage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("marketplace.searchPlaceholder")}
               aria-label={t("marketplace.searchPlaceholder")}
-              className="w-full pl-9 pr-3 py-2.5 rounded-full bg-white/95 text-gray-900 focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full pl-9 pr-3 py-2.5 rounded-full bg-white/95 text-gray-900 focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 bg-zrp-red text-white rounded-full font-semibold hover:bg-red-600 transition"
+            className="px-5 py-2.5 bg-duskvorn-red text-white rounded-full font-semibold hover:bg-red-600 transition"
           >
             {t("marketplace.search")}
           </button>
@@ -69,7 +69,7 @@ export default function MarketplaceHomePage() {
           {session?.user && (
             <Link
               href="/marketplace/new"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-zrp-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-duskvorn-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
             >
               <Plus className="w-4 h-4" />
               {t("marketplace.createListing")}
@@ -108,9 +108,9 @@ export default function MarketplaceHomePage() {
               <Link
                 key={category}
                 href={`/marketplace/category/${category}`}
-                className="flex flex-col items-center gap-2 p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-zrp-red hover:shadow-md transition text-center"
+                className="flex flex-col items-center gap-2 p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red hover:shadow-md transition text-center"
               >
-                <meta.icon className="w-7 h-7 text-zrp-red" />
+                <meta.icon className="w-7 h-7 text-duskvorn-red" />
                 <span className="text-sm font-medium text-gray-800 dark:text-gray-200">
                   {t(meta.labelKey)}
                 </span>
@@ -127,7 +127,7 @@ export default function MarketplaceHomePage() {
         </h2>
         {loading ? (
           <div className="flex justify-center py-16">
-            <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
           </div>
         ) : listingsError ? (
           <div className="rounded-2xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-6 text-center">

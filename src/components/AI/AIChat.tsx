@@ -160,15 +160,15 @@ export default function AIChat() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-zrp-deepBlack rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+    <div className="flex flex-col h-full bg-white dark:bg-duskvorn-deepBlack rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-zrp-red/10 rounded-full">
-            <Sparkles className="w-5 h-5 text-zrp-red" />
+          <div className="p-2 bg-duskvorn-red/10 rounded-full">
+            <Sparkles className="w-5 h-5 text-duskvorn-red" />
           </div>
           <div>
-            <h2 className="font-bold text-gray-900 dark:text-white">ZRP AI</h2>
+            <h2 className="font-bold text-gray-900 dark:text-white">DuskVorn AI</h2>
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {t("ai.chat.poweredByDeepseek")}
               {remaining !== null && ` · ${t("ai.chat.remainingToday", { n: remaining })}`}
@@ -197,10 +197,10 @@ export default function AIChat() {
             </p>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
               <button
-                onClick={() => setInput("What is ZRP Social?")}
+                onClick={() => setInput("What is DuskVorn Social?")}
                 className="px-3 py-1.5 text-xs bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
               >
-                {t("ai.chat.suggestionWhatIsZrp")}
+                {t("ai.chat.suggestionWhatIsDuskVorn")}
               </button>
               <button
                 onClick={() => setInput("Write a post about charity")}
@@ -227,7 +227,7 @@ export default function AIChat() {
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
                   msg.role === "user"
-                    ? "bg-zrp-red text-white"
+                    ? "bg-duskvorn-red text-white"
                     : "bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300"
                 }`}
               >
@@ -240,7 +240,7 @@ export default function AIChat() {
               <div
                 className={`max-w-[80%] rounded-lg px-4 py-2 ${
                   msg.role === "user"
-                    ? "bg-zrp-red text-white"
+                    ? "bg-duskvorn-red text-white"
                     : "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white"
                 }`}
               >
@@ -271,13 +271,13 @@ export default function AIChat() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
             placeholder={t("ai.chat.inputPlaceholder")}
-            className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+            className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             disabled={loading}
           />
           <button
             onClick={sendMessage}
             disabled={!input.trim() || loading}
-            className="px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-zrp-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <Loader2 className="w-5 h-5 animate-spin" />

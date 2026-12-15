@@ -6,7 +6,7 @@
 // breaks ties among equally-good text matches (see ranking.ts) - a
 // worse text match never outranks a better one just because it's more
 // popular. This directly satisfies the "leonidas" -> exact username
-// match, "#zrp" -> hashtag examples in the Advanced Search brief.
+// match, "#duskvorn" -> hashtag examples in the Advanced Search brief.
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

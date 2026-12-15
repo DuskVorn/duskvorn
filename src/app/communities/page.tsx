@@ -152,7 +152,7 @@ export default function CommunitiesPage() {
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="ml-auto h-9 px-4 rounded-full bg-zrp-red text-white text-sm font-bold flex items-center gap-1.5 shrink-0"
+            className="ml-auto h-9 px-4 rounded-full bg-duskvorn-red text-white text-sm font-bold flex items-center gap-1.5 shrink-0"
           >
             <Plus className="w-4 h-4" /> {t("communities.createButton")}
           </button>
@@ -167,7 +167,7 @@ export default function CommunitiesPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("communities.searchPlaceholder")}
             aria-label={t("communities.searchPlaceholder")}
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none text-sm"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none text-sm"
           />
         </form>
 
@@ -177,7 +177,7 @@ export default function CommunitiesPage() {
             onClick={() => setCategory(null)}
             className={`shrink-0 px-3.5 py-1.5 rounded-full text-sm font-semibold border ${
               category === null
-                ? "bg-zrp-red text-white border-zrp-red"
+                ? "bg-duskvorn-red text-white border-duskvorn-red"
                 : "border-gray-300 dark:border-white/15 text-gray-700 dark:text-white/70"
             }`}
           >
@@ -190,7 +190,7 @@ export default function CommunitiesPage() {
               onClick={() => setCategory(c)}
               className={`shrink-0 px-3.5 py-1.5 rounded-full text-sm font-semibold border ${
                 category === c
-                  ? "bg-zrp-red text-white border-zrp-red"
+                  ? "bg-duskvorn-red text-white border-duskvorn-red"
                   : "border-gray-300 dark:border-white/15 text-gray-700 dark:text-white/70"
               }`}
             >
@@ -217,7 +217,7 @@ export default function CommunitiesPage() {
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                 placeholder={t("communities.create.namePlaceholder")}
-                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none"
+                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none"
               />
             </div>
             <div>
@@ -230,7 +230,7 @@ export default function CommunitiesPage() {
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder={t("communities.create.descriptionPlaceholder")}
                 rows={3}
-                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none resize-none"
+                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none resize-none"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -242,7 +242,7 @@ export default function CommunitiesPage() {
                   id="community-category"
                   value={form.category}
                   onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
-                  className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none"
+                  className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -255,7 +255,7 @@ export default function CommunitiesPage() {
                 <label htmlFor="community-hashtag" className="text-xs font-semibold text-gray-500 dark:text-white/50">
                   {t("communities.create.hashtagLabel")}
                 </label>
-                <div className="flex items-center mt-1 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus-within:border-zrp-red/40">
+                <div className="flex items-center mt-1 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus-within:border-duskvorn-red/40">
                   <span className="pl-3 text-gray-400">#</span>
                   <input
                     id="community-hashtag"
@@ -273,7 +273,7 @@ export default function CommunitiesPage() {
                 type="button"
                 disabled={busy || form.name.trim().length < 3 || form.description.trim().length < 10 || !form.hashtag.trim()}
                 onClick={createCommunity}
-                className="h-10 px-4 rounded-full bg-zrp-red text-white font-bold disabled:opacity-40"
+                className="h-10 px-4 rounded-full bg-duskvorn-red text-white font-bold disabled:opacity-40"
               >
                 {busy ? t("communities.create.submitting") : t("communities.create.submit")}
               </button>
@@ -291,7 +291,7 @@ export default function CommunitiesPage() {
 
         {loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : !communities.length ? (
           <div className="rounded-[24px] border border-dashed border-gray-300 dark:border-white/10 py-20 text-center">
@@ -315,7 +315,7 @@ export default function CommunitiesPage() {
                   {c.myRole === "OWNER" ? (
                     // The owner can't leave (see POST /api/communities/[id]/leave) -
                     // no toggle here; managing/deleting lives on the detail page.
-                    <span className="shrink-0 h-8 px-3.5 inline-flex items-center rounded-full bg-zrp-red/10 text-zrp-red text-xs font-bold">
+                    <span className="shrink-0 h-8 px-3.5 inline-flex items-center rounded-full bg-duskvorn-red/10 text-duskvorn-red text-xs font-bold">
                       {t("communities.detail.ownerBadge")}
                     </span>
                   ) : (
@@ -327,7 +327,7 @@ export default function CommunitiesPage() {
                       className={`shrink-0 h-8 px-3.5 rounded-full text-sm font-bold ${
                         c.isMember
                           ? "border border-gray-300 dark:border-white/15 text-gray-700 dark:text-white/70"
-                          : "bg-zrp-red text-white"
+                          : "bg-duskvorn-red text-white"
                       }`}
                     >
                       {c.isMember ? t("communities.joined") : t("communities.join")}

@@ -54,7 +54,7 @@ export default function MusicLikedPage() {
 
           {tracks.length > 0 && (
             <div className="ml-auto flex gap-2">
-              <button type="button" onClick={() => playAll(false)} className="h-9 px-4 rounded-full bg-zrp-red text-white text-sm font-bold flex items-center gap-1.5">
+              <button type="button" onClick={() => playAll(false)} className="h-9 px-4 rounded-full bg-duskvorn-red text-white text-sm font-bold flex items-center gap-1.5">
                 <Play className="w-3.5 h-3.5 fill-current" /> {t("music.common.playAll")}
               </button>
               <button type="button" onClick={() => playAll(true)} className="h-9 px-4 rounded-full bg-gray-100 dark:bg-white/10 text-sm font-bold flex items-center gap-1.5">
@@ -68,7 +68,7 @@ export default function MusicLikedPage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : (
           <TrackList
