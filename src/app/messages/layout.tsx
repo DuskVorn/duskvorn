@@ -58,7 +58,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
           <button
             type="button"
             onClick={() => setShowNewGroup(true)}
-            className="p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-zrp-red dark:text-gray-400 dark:hover:bg-gray-800 transition"
+            className="p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-duskvorn-red dark:text-gray-400 dark:hover:bg-gray-800 transition"
             title={t("group.new")}
             aria-label={t("group.new")}
           >
@@ -68,7 +68,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
 
         {loading ? (
           <div className="flex justify-center py-8">
-            <Loader2 className="w-5 h-5 animate-spin text-zrp-red" />
+            <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
           </div>
         ) : conversations.length === 0 ? (
           <div className="text-center py-8 px-4 text-gray-500">
@@ -94,7 +94,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
                     key={conv.key}
                     href={conv.href}
                     className={`flex items-center gap-3 p-2.5 rounded-lg transition ${
-                      isActive ? "bg-zrp-red/10" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                      isActive ? "bg-duskvorn-red/10" : "hover:bg-gray-100 dark:hover:bg-gray-800"
                     }`}
                   >
                     {/* Same split as the conversation list: the circular
@@ -117,7 +117,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
                       </div>
                       {isOnline(partner.id) && (
                         <span
-                          className="absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white dark:border-zrp-deepBlack"
+                          className="absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full bg-green-500 border-2 border-white dark:border-duskvorn-deepBlack"
                           aria-hidden="true"
                         />
                       )}
@@ -140,7 +140,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
                       </p>
                     </div>
                     {conv.unreadCount > 0 && (
-                      <span className="bg-zrp-red text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center flex-shrink-0">
+                      <span className="bg-duskvorn-red text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center flex-shrink-0">
                         {conv.unreadCount > 9 ? "9+" : conv.unreadCount}
                       </span>
                     )}
@@ -175,14 +175,14 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
                   key={conv.key}
                   href={conv.href}
                   className={`flex items-center gap-3 p-2.5 rounded-lg transition ${
-                    isActive ? "bg-zrp-red/10" : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                    isActive ? "bg-duskvorn-red/10" : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   }`}
                 >
-                  <div className="relative w-10 h-10 rounded-full bg-zrp-red/10 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                  <div className="relative w-10 h-10 rounded-full bg-duskvorn-red/10 overflow-hidden flex-shrink-0 flex items-center justify-center">
                     {conv.avatarUrl ? (
                       <img src={conv.avatarUrl} alt={conv.name || ""} className="w-full h-full object-cover" />
                     ) : (
-                      <Users className="w-5 h-5 text-zrp-red" />
+                      <Users className="w-5 h-5 text-duskvorn-red" />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -210,7 +210,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
                     </p>
                   </div>
                   {conv.unreadCount > 0 && (
-                    <span className="bg-zrp-red text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center flex-shrink-0">
+                    <span className="bg-duskvorn-red text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center flex-shrink-0">
                       {conv.unreadCount > 9 ? "9+" : conv.unreadCount}
                     </span>
                   )}

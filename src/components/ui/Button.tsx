@@ -20,7 +20,7 @@ export interface ButtonProps
 }
 
 /**
- * The one button in the ZRP web app.
+ * The one button in the DuskVorn web app.
  *
  * There was no shared button before this: the same red primary action
  * was written out by hand at every call site, which is why it currently

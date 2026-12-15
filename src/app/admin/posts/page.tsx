@@ -72,13 +72,13 @@ export default function AdminPosts() {
         <button
           type="button"
           onClick={() => setSelectedPost(null)}
-          className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-zrp-red hover:underline"
+          className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-duskvorn-red hover:underline"
         >
           <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
           {t("adminPosts.title")}
         </button>
 
-        <div className="bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-4 border border-gray-200 dark:border-gray-700">
+        <div className="bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border border-gray-200 dark:border-gray-700">
           <p className="whitespace-pre-wrap break-words text-gray-900 dark:text-white">
             {selectedPost.content}
           </p>
@@ -137,7 +137,7 @@ export default function AdminPosts() {
           placeholder={t("adminPosts.searchPlaceholder")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red"
+          className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red"
         />
       </div>
 
@@ -148,7 +148,7 @@ export default function AdminPosts() {
           </div>
         ) : (
         posts.map((post) => (
-          <div key={post.id} className="bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-4 border border-gray-200 dark:border-gray-700">
+          <div key={post.id} className="bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border border-gray-200 dark:border-gray-700">
             <div className="flex justify-between items-start">
               {/* Was a Link to /post/[id] with target="_blank": clicking
                   a post threw the administrator out of the dashboard into

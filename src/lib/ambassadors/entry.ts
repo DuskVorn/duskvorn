@@ -17,7 +17,7 @@ export function canApplyWithStatus(status: MyAmbassadorStatus | null | undefined
 }
 
 /**
- * Where every "Become a ZRP Ambassador" entry point (hero CTA, country
+ * Where every "Become a DuskVorn Ambassador" entry point (hero CTA, country
  * panel CTA) should send the signed-in viewer, given their REAL
  * profile status from GET /api/ambassadors/me (a fresh DB read -
  * ambassador status is never a JWT/session claim).
@@ -26,7 +26,7 @@ export function canApplyWithStatus(status: MyAmbassadorStatus | null | undefined
  * sent to /ambassadors/dashboard, which renders that state, instead of
  * to the application form the server would refuse anyway. This is the
  * root-cause fix for an approved ambassador still being offered the
- * "Become a ZRP Ambassador" form from the landing page.
+ * "Become a DuskVorn Ambassador" form from the landing page.
  */
 export function ambassadorEntryHref(
   status: MyAmbassadorStatus | null | undefined,

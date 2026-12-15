@@ -1,5 +1,5 @@
 /**
- * Class resolvers for the ZRP UI primitives.
+ * Class resolvers for the DuskVorn UI primitives.
  *
  * These live apart from the components so the variant logic is a pure
  * function that can be unit-tested: vitest runs here with
@@ -30,8 +30,8 @@ export type ButtonSize = "sm" | "md" | "lg";
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
   "whitespace-nowrap transition select-none " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-white dark:focus-visible:ring-offset-zrp-deepBlack " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 " +
+  "focus-visible:ring-offset-white dark:focus-visible:ring-offset-duskvorn-deepBlack " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
 /**
@@ -48,11 +48,11 @@ const BUTTON_SIZE: Record<ButtonSize, string> = {
 };
 
 /**
- * Primary is `zrp-darkRed`, not `zrp-red`, and that is a correction.
+ * Primary is `duskvorn-darkRed`, not `duskvorn-red`, and that is a correction.
  *
- * White on #FF2D2D (zrp-red) is 3.71:1 - it fails WCAG AA for normal
- * text - yet `bg-zrp-red text-white` is the dominant primary button in
- * the codebase today. White on #B10000 (zrp-darkRed) is 7.32:1 and
+ * White on #FF2D2D (duskvorn-red) is 3.71:1 - it fails WCAG AA for normal
+ * text - yet `bg-duskvorn-red text-white` is the dominant primary button in
+ * the codebase today. White on #B10000 (duskvorn-darkRed) is 7.32:1 and
  * passes comfortably, in both themes, because the label's contrast is
  * against the button's own fill rather than the page.
  *
@@ -65,7 +65,7 @@ const BUTTON_SIZE: Record<ButtonSize, string> = {
  */
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   primary:
-    "bg-zrp-darkRed text-white shadow-sm hover:bg-zrp-red " +
+    "bg-duskvorn-darkRed text-white shadow-sm hover:bg-duskvorn-red " +
     "dark:ring-1 dark:ring-inset dark:ring-white/15",
   secondary:
     "border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 " +
@@ -106,7 +106,7 @@ export function buttonClasses(opts?: {
 export const FIELD_CONTROL_CLASS =
   "w-full rounded-xl border bg-white px-4 py-3 text-base text-gray-900 transition " +
   "placeholder:text-gray-500 " +
-  "focus:border-transparent focus:outline-none focus:ring-2 focus:ring-zrp-red " +
+  "focus:border-transparent focus:outline-none focus:ring-2 focus:ring-duskvorn-red " +
   "disabled:cursor-not-allowed disabled:opacity-60 " +
   "dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-400";
 

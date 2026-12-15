@@ -18,7 +18,7 @@ const schema = "prisma/schema.prisma";
 let s = read(schema);
 if (!s.includes("model MusicArtist")) {
   insertOnce(schema, "model User {", `
-  // ─── ZRP MUSIC ─────────────────────────────────────────────────
+  // ─── DuskVorn MUSIC ─────────────────────────────────────────────────
   musicArtist       MusicArtist?
   musicPlaylists    MusicPlaylist[]
   musicLikes        MusicLike[]
@@ -155,7 +155,7 @@ const upload = "src/lib/uploadthing.ts";
 let u = read(upload);
 if (!u.includes("musicTrack: f({")) {
   const marker = "} satisfies FileRouter;";
-  const block = `  // ─── ZRP MUSIC ────────────────────────────────────────────────
+  const block = `  // ─── DuskVorn MUSIC ────────────────────────────────────────────────
   musicTrack: f({
     audio: { maxFileSize: "500MB", maxFileCount: 1 },
     image: { maxFileSize: "8MB", maxFileCount: 1 },
@@ -176,5 +176,5 @@ if (!u.includes("musicTrack: f({")) {
   write(upload,u);
 }
 
-console.log("ZRP Music integration files installed.");
+console.log("DuskVorn Music integration files installed.");
 console.log("Next: npx prisma migrate deploy && npx prisma generate && npm run build");
