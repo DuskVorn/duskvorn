@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// `DeepLink.swift` had no test coverage at all before this (Task #5,
 /// iOS parity audit) despite being a from-scratch URL parser with real
@@ -12,7 +12,7 @@ import XCTest
 final class DeepLinkTests: XCTestCase {
 
     private func target(_ path: String) -> DeepLinkTarget? {
-        DeepLink.target(for: URL(string: "https://zrp.one\(path)")!)
+        DeepLink.target(for: URL(string: "https://duskvorn.com\(path)")!)
     }
 
     /// A scheduled-live reminder push carries `/live-audio/{id}` or
@@ -55,24 +55,24 @@ final class DeepLinkTests: XCTestCase {
 }
 
 /// The security property `Task #5`'s Auth/Profile/Session audit cluster
-/// verified by reading the source: only `https` on the real ZRP domain is
+/// verified by reading the source: only `https` on the real DuskVorn domain is
 /// ever claimed, so a malicious or malformed link can never make this
 /// parser hand back a route inside the app. Covered here as a real test
 /// rather than left as a read-the-code-only finding.
 final class DeepLinkSecurityTests: XCTestCase {
 
     func testHttpSchemeIsNeverClaimedEvenOnTheRealDomain() {
-        let url = URL(string: "http://zrp.one/post/abc")!
+        let url = URL(string: "http://duskvorn.com/post/abc")!
         XCTAssertNil(DeepLink.target(for: url))
     }
 
     func testALookalikeHostIsNeverClaimed() {
-        let url = URL(string: "https://zrp.one.evil.example/post/abc")!
+        let url = URL(string: "https://duskvorn.com.evil.example/post/abc")!
         XCTAssertNil(DeepLink.target(for: url))
     }
 
     func testWwwSubdomainOfTheRealDomainIsClaimed() {
-        let url = URL(string: "https://www.zrp.one/play")!
+        let url = URL(string: "https://www.duskvorn.com/play")!
         XCTAssertEqual(DeepLink.target(for: url), DeepLinkTarget(.home, .play))
     }
 

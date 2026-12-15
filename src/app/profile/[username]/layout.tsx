@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { buildProfileMetadata } from "@/lib/seo/profileMetadata";
 import { prisma } from "@/lib/db";
 
-const SITE_URL = "https://zrp.one";
+const SITE_URL = "https://duskvorn.com";
 
 // This route reads the DB at request time (via generateMetadata below and
 // the JSON-LD lookup in the layout body) - force dynamic rendering so
