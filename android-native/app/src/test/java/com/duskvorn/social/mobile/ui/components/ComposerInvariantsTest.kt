@@ -13,7 +13,7 @@ import java.io.File
  *
  *  1. Every free-text composer the app ships (DM 1:1, DM group, comment
  *     on the comments screen and on post detail, post composer, Shorts
- *     caption) renders through [ZrpComposerField], which sets the typed
+ *     caption) renders through [DuskVornComposerField], which sets the typed
  *     text colour, cursor and placeholder explicitly instead of
  *     inheriting whatever content colour is in scope. "I'm typing but I
  *     can't see the text" must not come back via a stray
@@ -26,7 +26,7 @@ import java.io.File
  *     and every message bubble routes the text's long-press to its
  *     actions menu.
  *  4. Composer screens never add navigationBarsPadding() on top of the
- *     Scaffold inset ZrpNavHost already applies (design-system trap 2).
+ *     Scaffold inset DuskVornNavHost already applies (design-system trap 2).
  */
 class ComposerInvariantsTest {
 
@@ -34,14 +34,14 @@ class ComposerInvariantsTest {
         var dir = File(System.getProperty("user.dir") ?: ".").absoluteFile
         var found: File? = null
         repeat(6) {
-            val candidate = File(dir, "src/main/java/one/zrp/social/mobile/ui")
-            if (File(candidate, "components/ZrpComposer.kt").exists()) {
+            val candidate = File(dir, "src/main/java/one/duskvorn/social/mobile/ui")
+            if (File(candidate, "components/DuskVornComposer.kt").exists()) {
                 found = candidate
             }
             dir = dir.parentFile ?: dir
         }
         found ?: throw IllegalStateException(
-            "Could not locate src/main/java/one/zrp/social/mobile/ui from working directory " +
+            "Could not locate src/main/java/one/duskvorn/social/mobile/ui from working directory " +
                 (System.getProperty("user.dir") ?: "?")
         )
     }
@@ -65,11 +65,11 @@ class ComposerInvariantsTest {
     fun everyComposerUsesTheSharedFieldWithExplicitColours() {
         composerScreens.forEach { path ->
             val src = source(path)
-            assertTrue("$path must render its composer through ZrpComposerField", src.contains("ZrpComposerField("))
+            assertTrue("$path must render its composer through DuskVornComposerField", src.contains("DuskVornComposerField("))
         }
-        val field = source("components/ZrpComposer.kt")
-        assertTrue("ZrpComposerField must set the typed text colour explicitly", field.contains("textStyle.copy(color ="))
-        assertTrue("ZrpComposerField must set an explicit cursor brush", field.contains("cursorBrush = SolidColor(ZrpRed)"))
+        val field = source("components/DuskVornComposer.kt")
+        assertTrue("DuskVornComposerField must set the typed text colour explicitly", field.contains("textStyle.copy(color ="))
+        assertTrue("DuskVornComposerField must set an explicit cursor brush", field.contains("cursorBrush = SolidColor(DuskVornRed)"))
     }
 
     @Test
@@ -91,7 +91,7 @@ class ComposerInvariantsTest {
     fun postComposerScrollsAndIsNotAWeightedField() {
         val src = source("create/CreatePostScreen.kt")
         assertTrue("CreatePostScreen root column must scroll", src.contains(".verticalScroll(rememberScrollState())"))
-        val fieldStart = src.indexOf("ZrpComposerField(")
+        val fieldStart = src.indexOf("DuskVornComposerField(")
         assertTrue(fieldStart >= 0)
         val fieldBlock = src.substring(fieldStart, src.indexOf("\n        )\n", fieldStart))
         assertFalse("The post text field must not be a weight(1f) child (it collapsed under the keyboard)", fieldBlock.contains(".weight("))
