@@ -209,7 +209,7 @@ export async function GET(_request: Request, props: RouteContext) {
       hasReposts: activitySignals.hasReposts ? 2 : 0,
       hasFollowers: activitySignals.hasFollowers ? 3 : 0,
 
-      zrpVerification: user.badgeType ? 8 : 0,
+      platformVerification: user.badgeType ? 8 : 0,
     };
 
     /*
@@ -235,7 +235,7 @@ export async function GET(_request: Request, props: RouteContext) {
       scorePoints.hasLikes +
       scorePoints.hasReposts +
       scorePoints.hasFollowers +
-      scorePoints.zrpVerification;
+      scorePoints.platformVerification;
 
     // Hard cap
     score = Math.min(score, 100);
@@ -269,7 +269,7 @@ export async function GET(_request: Request, props: RouteContext) {
       profile: { titleKey: "trust.categoryProfile", descriptionKey: "trust.categoryProfileDesc" },
       history: { titleKey: "trust.categoryHistory", descriptionKey: "trust.categoryHistoryDesc" },
       community: { titleKey: "trust.categoryCommunity", descriptionKey: "trust.categoryCommunityDesc" },
-      zrp: { titleKey: "trust.categoryZrp", descriptionKey: "trust.categoryZrpDesc" },
+      platform: { titleKey: "trust.categoryPlatform", descriptionKey: "trust.categoryPlatformDesc" },
     };
 
     const SIGNAL_KEYS: Record<string, { titleKey: string; descriptionKey: string }> = {
@@ -295,7 +295,7 @@ export async function GET(_request: Request, props: RouteContext) {
       bioAdded: "bio",
       locationAdded: "location",
       websiteAdded: "website",
-      zrpVerification: "verified",
+      platformVerification: "verified",
     };
 
     const accountAgeEstablished = accountAgeMonths >= 12;
@@ -499,18 +499,18 @@ export async function GET(_request: Request, props: RouteContext) {
       },
 
       {
-        key: "zrp",
+        key: "platform",
         title: "DuskVorn",
         description: "DuskVorn platform verification signals.",
-        ...CATEGORY_KEYS.zrp,
-        points: scorePoints.zrpVerification,
+        ...CATEGORY_KEYS.platform,
+        points: scorePoints.platformVerification,
         maxPoints: 8,
         signals: [
           {
-            key: "zrpVerification",
+            key: "platformVerification",
             title: "DuskVorn verification",
-            titleKey: SIGNAL_KEYS[BREAKDOWN_SIGNAL_KEY_ALIAS.zrpVerification].titleKey,
-            points: scorePoints.zrpVerification,
+            titleKey: SIGNAL_KEYS[BREAKDOWN_SIGNAL_KEY_ALIAS.platformVerification].titleKey,
+            points: scorePoints.platformVerification,
             maxPoints: 8,
             verified: Boolean(user.badgeType),
           },
@@ -708,9 +708,9 @@ export async function GET(_request: Request, props: RouteContext) {
           "This account currently has a DuskVorn verification badge.",
         ...SIGNAL_KEYS.verified,
         verified: Boolean(user.badgeType),
-        category: "ZRP",
-        categoryTitleKey: CATEGORY_KEYS.zrp.titleKey,
-        points: scorePoints.zrpVerification,
+        category: "PLATFORM",
+        categoryTitleKey: CATEGORY_KEYS.platform.titleKey,
+        points: scorePoints.platformVerification,
         maxPoints: 8,
       },
     ];
