@@ -24,6 +24,7 @@ source_path_hits = 0
 historical_hits = 0
 historical_path_hits = 0
 preserved_contract_hits = 0
+preserved_email_hits = 0
 
 result = subprocess.run(
     ["git", "ls-files", "-z"],
@@ -54,7 +55,10 @@ for raw_path in tracked_paths:
             for number, line in enumerate(handle, 1):
                 if "\x00" in line:
                     break
-                if not LEGACY_WORD.search(line):
+                scan_line = EMAIL.sub("", line)
+                if EMAIL.search(line):
+                    preserved_email_hits += 1
+                if not LEGACY_WORD.search(scan_line):
                     continue
 
                 if historical:
@@ -77,7 +81,8 @@ print(
     f"{source_hits} source text hits; {source_path_hits} source path hits; "
     f"{historical_hits} preserved migration text hits; "
     f"{historical_path_hits} preserved migration path hits; "
-    f"{preserved_contract_hits} preserved API contract hits."
+    f"{preserved_contract_hits} preserved API contract hits; "
+    f"{preserved_email_hits} lines with preserved email addresses."
 )
 if source_hits or source_path_hits:
     print(
