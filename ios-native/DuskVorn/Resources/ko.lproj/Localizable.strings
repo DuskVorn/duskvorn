@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "게시물 작성 도움을 받거나, DuskVorn에 대해 알아보거나, 편하게 대화해 보세요!";
 "ai.chat.newChat" = "새 대화";
 "ai.chat.inputPlaceholder" = "DuskVorn AI에게 무엇이든 물어보세요...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn란 무엇인가요?";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn란 무엇인가요?";
 "ai.chat.suggestionWriteCharity" = "자선 활동에 대해 써줘";
 "ai.chat.charityFooter" = "🧡 DuskVorn AI 수익의 35%는 자선단체에 기부됩니다.";
 "ai.chat.poweredByDeepseek" = "DeepSeek 기반";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "북마크 아이콘을 클릭해 나중에 다시 볼 게시물과 댓글을 저장하세요.";
 "bookmarks.replyingTo" = "답글 대상";
 "nav.more" = "더 보기";
-"nav.aboutZrp" = "DuskVorn 소개";
+"nav.aboutDuskVorn" = "DuskVorn 소개";
 "footer.legalHeading" = "법적 고지";
 "footer.termsOfService" = "서비스 이용약관";
 "footer.privacyPolicy" = "개인정보 처리방침";
@@ -396,7 +396,7 @@
 "search.noMusic" = "음악을 찾을 수 없습니다.";
 "search.noOpportunities" = "기회를 찾을 수 없습니다.";
 "search.noMarketplace" = "등록된 상품이 없습니다.";
-"home.trendingOnZrp" = "DuskVorn 인기 트렌드";
+"home.trendingOnDuskVorn" = "DuskVorn 인기 트렌드";
 "explore.postCount" = "게시물 {n}개";
 "explore.title" = "탐색";
 "footer.contactSupport" = "고객센터 문의";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "점수는 이용 가능한 DuskVorn 신뢰 지표를 바탕으로 자동 산출됩니다.";
 "trust.statPosts" = "게시물";
 "trust.statFollowers" = "팔로워";
-"trust.statOnZrp" = "DuskVorn 이용 기간";
+"trust.statOnDuskVorn" = "DuskVorn 이용 기간";
 "trust.accountHistoryTitle" = "계정 이력";
 "trust.joinedIn" = "{date}에 DuskVorn에 가입했습니다.";
 "trust.accountAgeLabel" = "계정 이용 기간:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "설명을 입력해야 해요.";
 "profile.impact" = "임팩트: 자선단체에 ${amount} 기부";
 "profile.charityNote" = "수익의 {pct}%가 자선단체에 기부됩니다";
-"profile.milestoneYearsOnZRP" = "DuskVorn 이용 {n}년";
+"profile.milestoneYearsOnDuskVorn" = "DuskVorn 이용 {n}년";
 "profile.milestoneSixMonths" = "DuskVorn 이용 6개월";
 "profile.milestoneNewMember" = "신규 회원";
 "profile.milestonePosts500" = "게시물 500개 이상";
