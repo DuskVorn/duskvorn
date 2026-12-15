@@ -27,6 +27,8 @@ on:
       - "scripts/**"
       - "android-native/**"
       - "ios-native/**"
+      - "scripts/**"
+      - "docs/**"
       - "public/**"
       - "docs/**"
       - "CLAUDE.md"
