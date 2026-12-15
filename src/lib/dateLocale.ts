@@ -1,7 +1,7 @@
 import type { Language } from "@/lib/translations";
 
 /**
- * Maps ZRP's own language codes to a real BCP-47 locale tag for
+ * Maps DuskVorn's own language codes to a real BCP-47 locale tag for
  * `Date.prototype.toLocaleDateString`/`toLocaleTimeString`/`toLocaleString`.
  *
  * Found via a real bug report: a profile's "Joined <month> <year>" date
@@ -40,9 +40,9 @@ const DATE_LOCALE_MAP: Record<Language, string> = {
   bg: "bg-BG",
   el: "el-GR",
   // Norwegian ships as the "no" macrolanguage code (matching every other
-  // ZRP language being a bare top-level code), but "no-NO" itself has
+  // DuskVorn language being a bare top-level code), but "no-NO" itself has
   // inconsistent ICU/CLDR month-name coverage across runtimes - "nb-NO"
-  // (Bokmål, the variant ZRP actually translates) formats dates reliably
+  // (Bokmål, the variant DuskVorn actually translates) formats dates reliably
   // everywhere and is the standard fallback for a bare "no" tag.
   no: "nb-NO",
   // Serbian ships Latin script only (see SUPPORTED_LANGUAGES) - "sr-Latn-RS"
@@ -68,7 +68,7 @@ const DATE_LOCALE_MAP: Record<Language, string> = {
   mr: "mr-IN",
   te: "te-IN",
   // ICU defaults bare "fa-IR" to the Persian/Jalali calendar (years like
-  // ۱۴۰۵), not Gregorian - every other ZRP locale renders Gregorian
+  // ۱۴۰۵), not Gregorian - every other DuskVorn locale renders Gregorian
   // dates, so this would be the one locale silently showing a different
   // era. The "-u-ca-gregory" extension forces Gregorian while keeping
   // real Persian month/weekday names and digit shapes.
@@ -77,7 +77,7 @@ const DATE_LOCALE_MAP: Record<Language, string> = {
   // Same issue as fa-IR above: bare "th-TH" defaults to the Thai Buddhist
   // calendar (year 2569 instead of 2026) in ICU.
   th: "th-TH-u-ca-gregory",
-  // ZRP's code is the ISO 639-1 "tl" (Tagalog), matching SUPPORTED_LANGUAGES'
+  // DuskVorn's code is the ISO 639-1 "tl" (Tagalog), matching SUPPORTED_LANGUAGES'
   // "Filipino" label, but the standard BCP-47 tag Intl implementations
   // recognize for that locale is "fil", not "tl" - same bare-code-vs-real-tag
   // gap "no" already has above.
