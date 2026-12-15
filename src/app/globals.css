@@ -247,13 +247,13 @@ summary:focus-visible,
    (used solely for the tooltip's text) does. The reduced-motion block
    above already collapses this transition's duration for anyone who
    asked for less motion. */
-.zrp-world-map .rsm-geography[data-resolvable="true"] {
+.duskvorn-world-map .rsm-geography[data-resolvable="true"] {
   transition: fill 150ms ease;
 }
-.zrp-world-map .rsm-geography[data-resolvable="true"]:hover {
+.duskvorn-world-map .rsm-geography[data-resolvable="true"]:hover {
   fill: #FF2D2D !important;
 }
-.zrp-world-map .rsm-geography[data-resolvable="true"]:focus-visible {
+.duskvorn-world-map .rsm-geography[data-resolvable="true"]:focus-visible {
   outline: 2px solid #FF2D2D;
   outline-offset: 1px;
 }
