@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Получи помощ с публикации, научи повече за DuskVorn или просто си побъбри!";
 "ai.chat.newChat" = "Нов разговор";
 "ai.chat.inputPlaceholder" = "Питай DuskVorn AI каквото искаш...";
-"ai.chat.suggestionWhatIsZrp" = "Какво е DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Какво е DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Напиши за благотворителността";
 "ai.chat.charityFooter" = "🧡 35% от приходите на DuskVorn AI отиват за благотворителност.";
 "ai.chat.poweredByDeepseek" = "Задвижвано от DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Запазвай публикации и коментари, към които искаш да се върнеш, като натиснеш иконата за отметка.";
 "bookmarks.replyingTo" = "В отговор на";
 "nav.more" = "Още";
-"nav.aboutZrp" = "За DuskVorn";
+"nav.aboutDuskVorn" = "За DuskVorn";
 "footer.legalHeading" = "Правна информация";
 "footer.termsOfService" = "Условия за ползване";
 "footer.privacyPolicy" = "Политика за поверителност";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Не е намерена музика.";
 "search.noOpportunities" = "Не са намерени възможности.";
 "search.noMarketplace" = "Не са намерени обяви.";
-"home.trendingOnZrp" = "Актуално в DuskVorn";
+"home.trendingOnDuskVorn" = "Актуално в DuskVorn";
 "explore.postCount" = "{n} публикации";
 "explore.title" = "Разглеждане";
 "footer.contactSupport" = "Свържи се с поддръжката";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Резултатът се изчислява автоматично въз основа на наличните сигнали за доверие на DuskVorn.";
 "trust.statPosts" = "Публикации";
 "trust.statFollowers" = "Последователи";
-"trust.statOnZrp" = "В DuskVorn";
+"trust.statOnDuskVorn" = "В DuskVorn";
 "trust.accountHistoryTitle" = "История на акаунта";
 "trust.joinedIn" = "Присъедини се към DuskVorn през {date}.";
 "trust.accountAgeLabel" = "Възраст на акаунта:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Описанието е задължително.";
 "profile.impact" = "Принос: {amount}$ дарени за благотворителност";
 "profile.charityNote" = "{pct}% от печалбата отиват за благотворителност";
-"profile.milestoneYearsOnZRP" = "{n}г. в DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n}г. в DuskVorn";
 "profile.milestoneSixMonths" = "6 месеца в DuskVorn";
 "profile.milestoneNewMember" = "Нов член";
 "profile.milestonePosts500" = "500+ публикации";

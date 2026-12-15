@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Λάβε βοήθεια με αναρτήσεις, μάθε για το DuskVorn, ή απλώς συνομίλησε!";
 "ai.chat.newChat" = "Νέα συνομιλία";
 "ai.chat.inputPlaceholder" = "Ρώτα οτιδήποτε το DuskVorn AI...";
-"ai.chat.suggestionWhatIsZrp" = "Τι είναι το DuskVorn;";
+"ai.chat.suggestionWhatIsDuskVorn" = "Τι είναι το DuskVorn;";
 "ai.chat.suggestionWriteCharity" = "Γράψε για τη φιλανθρωπία";
 "ai.chat.charityFooter" = "🧡 Το 35% των εσόδων του DuskVorn AI διατίθεται σε φιλανθρωπία.";
 "ai.chat.poweredByDeepseek" = "Με την υποστήριξη του DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Αποθήκευσε αναρτήσεις και σχόλια που θέλεις να ξαναδείς πατώντας το εικονίδιο σελιδοδείκτη.";
 "bookmarks.replyingTo" = "Απάντηση προς";
 "nav.more" = "Περισσότερα";
-"nav.aboutZrp" = "Σχετικά με το DuskVorn";
+"nav.aboutDuskVorn" = "Σχετικά με το DuskVorn";
 "footer.legalHeading" = "Νομικά";
 "footer.termsOfService" = "Όροι Χρήσης";
 "footer.privacyPolicy" = "Πολιτική Απορρήτου";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Δεν βρέθηκε μουσική.";
 "search.noOpportunities" = "Δεν βρέθηκαν ευκαιρίες.";
 "search.noMarketplace" = "Δεν βρέθηκαν αγγελίες.";
-"home.trendingOnZrp" = "Δημοφιλή στο DuskVorn";
+"home.trendingOnDuskVorn" = "Δημοφιλή στο DuskVorn";
 "explore.postCount" = "{n} αναρτήσεις";
 "explore.title" = "Εξερεύνηση";
 "footer.contactSupport" = "Επικοινωνία με την Υποστήριξη";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Η βαθμολογία υπολογίζεται αυτόματα από τα διαθέσιμα σήματα εμπιστοσύνης του DuskVorn.";
 "trust.statPosts" = "Αναρτήσεις";
 "trust.statFollowers" = "Ακόλουθοι";
-"trust.statOnZrp" = "Στο DuskVorn";
+"trust.statOnDuskVorn" = "Στο DuskVorn";
 "trust.accountHistoryTitle" = "Ιστορικό λογαριασμού";
 "trust.joinedIn" = "Εγγράφηκε στο DuskVorn τον {date}.";
 "trust.accountAgeLabel" = "Ηλικία λογαριασμού:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Η περιγραφή είναι υποχρεωτική.";
 "profile.impact" = "Επίδραση: ${amount} διατέθηκαν σε φιλανθρωπία";
 "profile.charityNote" = "Το {pct}% των κερδών διατίθεται σε φιλανθρωπικούς σκοπούς";
-"profile.milestoneYearsOnZRP" = "{n} έτη στο DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} έτη στο DuskVorn";
 "profile.milestoneSixMonths" = "6 μήνες στο DuskVorn";
 "profile.milestoneNewMember" = "Νέο μέλος";
 "profile.milestonePosts500" = "500+ αναρτήσεις";

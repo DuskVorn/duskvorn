@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Добиј помош со објавите, дознај за DuskVorn или едноставно разговарај!";
 "ai.chat.newChat" = "Нов разговор";
 "ai.chat.inputPlaceholder" = "Прашај го DuskVorn AI што било...";
-"ai.chat.suggestionWhatIsZrp" = "Што е DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Што е DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Напиши за добротворноста";
 "ai.chat.charityFooter" = "🧡 35% од приходот на DuskVorn AI оди во добротворни цели.";
 "ai.chat.poweredByDeepseek" = "Овозможено од DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Зачувувај ги објавите и коментарите на кои сакаш да се вратиш со клик на иконата за обележување.";
 "bookmarks.replyingTo" = "Одговор на";
 "nav.more" = "Повеќе";
-"nav.aboutZrp" = "За DuskVorn";
+"nav.aboutDuskVorn" = "За DuskVorn";
 "footer.legalHeading" = "Правни информации";
 "footer.termsOfService" = "Услови за користење";
 "footer.privacyPolicy" = "Политика за приватност";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Не е пронајдена музика.";
 "search.noOpportunities" = "Не се пронајдени можности.";
 "search.noMarketplace" = "Не се пронајдени огласи.";
-"home.trendingOnZrp" = "Популарно на DuskVorn";
+"home.trendingOnDuskVorn" = "Популарно на DuskVorn";
 "explore.postCount" = "{n} објави";
 "explore.title" = "Истражи";
 "footer.contactSupport" = "Контактирај ја поддршката";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Оценката се пресметува автоматски од достапните сигнали за доверба на DuskVorn.";
 "trust.statPosts" = "Објави";
 "trust.statFollowers" = "Следбеници";
-"trust.statOnZrp" = "На DuskVorn";
+"trust.statOnDuskVorn" = "На DuskVorn";
 "trust.accountHistoryTitle" = "Историја на профилот";
 "trust.joinedIn" = "Се приклучи на DuskVorn во {date}.";
 "trust.accountAgeLabel" = "Старост на профилот:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Потребен е опис.";
 "profile.impact" = "Влијание: ${amount} донирани во добротворни цели";
 "profile.charityNote" = "{pct}% од профитот оди во добротворни цели";
-"profile.milestoneYearsOnZRP" = "{n} год. на DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} год. на DuskVorn";
 "profile.milestoneSixMonths" = "6 месеци на DuskVorn";
 "profile.milestoneNewMember" = "Нов член";
 "profile.milestonePosts500" = "500+ објави";
