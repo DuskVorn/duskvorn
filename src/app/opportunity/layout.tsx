@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { buildSocialMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
-  title: "ZRP OPPORTUNITY",
+  title: "DuskVorn OPPORTUNITY",
   description:
-    "ZRP OPPORTUNITY connects creators, developers, students, employees, businesses and organizations with jobs, internships, scholarships, mentorship, freelance projects and more.",
+    "DuskVorn OPPORTUNITY connects creators, developers, students, employees, businesses and organizations with jobs, internships, scholarships, mentorship, freelance projects and more.",
   alternates: { canonical: "/opportunity" },
 
   ...buildSocialMetadata({
-    title: "ZRP OPPORTUNITY | Jobs, Internships & Collaboration",
-    description: "Find jobs, remote work, internships, scholarships, mentorship, freelance projects, sponsorships and hackathons on ZRP.",
+    title: "DuskVorn OPPORTUNITY | Jobs, Internships & Collaboration",
+    description: "Find jobs, remote work, internships, scholarships, mentorship, freelance projects, sponsorships and hackathons on DuskVorn.",
     path: "/opportunity",
   }),
 };

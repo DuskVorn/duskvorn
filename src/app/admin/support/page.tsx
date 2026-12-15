@@ -21,7 +21,7 @@ interface Ticket {
 }
 
 const statusColors = {
-  OPEN: 'bg-zrp-red/10 text-zrp-red border-zrp-red/20',
+  OPEN: 'bg-duskvorn-red/10 text-duskvorn-red border-duskvorn-red/20',
   IN_PROGRESS: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
   AWAITING_REPLY: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20',
   RESOLVED: 'bg-green-500/10 text-green-500 border-green-500/20',
@@ -32,7 +32,7 @@ const priorityColors = {
   LOW: 'text-gray-400',
   NORMAL: 'text-blue-400',
   HIGH: 'text-orange-400',
-  URGENT: 'text-zrp-red font-bold',
+  URGENT: 'text-duskvorn-red font-bold',
 };
 
 const STATUS_LABEL_KEYS: Record<string, TranslationKey> = {
@@ -91,10 +91,10 @@ export default function AdminSupportPage() {
   return (
     <div className="p-6 max-w-7xl mx-auto">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-orbitron text-zrp-charcoal dark:text-white">{t('adminSupport.title')}</h1>
+        <h1 className="text-3xl font-orbitron text-duskvorn-charcoal dark:text-white">{t('adminSupport.title')}</h1>
         <div className="flex gap-2">
           <select
-            className="px-3 py-2 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-sm"
+            className="px-3 py-2 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             value={filters.status}
             onChange={(e) => setFilters({ ...filters, status: e.target.value })}
           >
@@ -106,7 +106,7 @@ export default function AdminSupportPage() {
             <option value="CLOSED">{t('support.tickets.statusClosed')}</option>
           </select>
           <select
-            className="px-3 py-2 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-sm"
+            className="px-3 py-2 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             value={filters.priority}
             onChange={(e) => setFilters({ ...filters, priority: e.target.value })}
           >
@@ -122,11 +122,11 @@ export default function AdminSupportPage() {
       {loading ? (
         <div className="text-center py-12">{t('support.loading')}</div>
       ) : tickets.length === 0 ? (
-        <div className="text-center py-12 text-zrp-charcoal/50 dark:text-white/50">{t('adminSupport.noTicketsFound')}</div>
+        <div className="text-center py-12 text-duskvorn-charcoal/50 dark:text-white/50">{t('adminSupport.noTicketsFound')}</div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-zrp-charcoal/60 dark:text-white/60 border-b border-zrp-silver/30 dark:border-zrp-charcoal">
+            <thead className="text-left text-duskvorn-charcoal/60 dark:text-white/60 border-b border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
               <tr>
                 <th className="py-3 px-4">{t('adminSupport.colTicket')}</th>
                 <th className="py-3 px-4">{t('adminSupport.colUser')}</th>
@@ -140,15 +140,15 @@ export default function AdminSupportPage() {
             </thead>
             <tbody>
               {tickets.map((ticket) => (
-                <tr key={ticket.id} className="border-b border-zrp-silver/20 dark:border-zrp-charcoal/50 hover:bg-zrp-silver/10 dark:hover:bg-zrp-charcoal/30 transition">
+                <tr key={ticket.id} className="border-b border-duskvorn-silver/20 dark:border-duskvorn-charcoal/50 hover:bg-duskvorn-silver/10 dark:hover:bg-duskvorn-charcoal/30 transition">
                   <td className="py-3 px-4">
-                    <Link href={`/admin/support/${ticket.id}`} className="text-zrp-red hover:underline font-medium">
+                    <Link href={`/admin/support/${ticket.id}`} className="text-duskvorn-red hover:underline font-medium">
                       {ticket.subject.length > 40 ? ticket.subject.slice(0, 40) + '...' : ticket.subject}
                     </Link>
                   </td>
                   <td className="py-3 px-4">
                     <div className="font-medium">{ticket.user.username}</div>
-                    <div className="text-xs text-zrp-charcoal/50 dark:text-white/50">{ticket.user.plan}</div>
+                    <div className="text-xs text-duskvorn-charcoal/50 dark:text-white/50">{ticket.user.plan}</div>
                   </td>
                   <td className="py-3 px-4">{t(CATEGORY_LABEL_KEYS[ticket.category] ?? 'support.categoryOther')}</td>
                   <td className={`py-3 px-4 ${priorityColors[ticket.priority as keyof typeof priorityColors]}`}>
@@ -161,7 +161,7 @@ export default function AdminSupportPage() {
                   </td>
                   <td className="py-3 px-4 text-center">{ticket._count.replies}</td>
                   <td className="py-3 px-4">{ticket.assignedAdmin?.username || '-'}</td>
-                  <td className="py-3 px-4 text-zrp-charcoal/50 dark:text-white/50 text-xs">
+                  <td className="py-3 px-4 text-duskvorn-charcoal/50 dark:text-white/50 text-xs">
                     {new Date(ticket.createdAt).toLocaleDateString(getDateLocale(language))}
                   </td>
                 </tr>

@@ -9,7 +9,7 @@ interface Props {
   onClick: () => void;
   storyPreview?: string | null;
   storyPreviewType?: string | null; // "image" | "video"
-  // ZRP red stays the primary "you have something new to see" signal.
+  // DuskVorn red stays the primary "you have something new to see" signal.
   // A story tray showing dozens of identical red rings back-to-back
   // reads as noisy rather than premium, so alternating a subset with
   // the secondary blue accent (purely cosmetic, no semantic meaning)
@@ -47,8 +47,8 @@ export default function StoryCircle({ user, hasUnseen, onClick, storyPreview, st
         className={`w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full p-[2px] ${
           hasUnseen
             ? ringAccent === "blue"
-              ? "bg-gradient-to-tr from-zrp-blue to-blue-300"
-              : "bg-gradient-to-tr from-zrp-red to-red-400"
+              ? "bg-gradient-to-tr from-duskvorn-blue to-blue-300"
+              : "bg-gradient-to-tr from-duskvorn-red to-red-400"
             : "bg-gray-300 dark:bg-gray-600"
         }`}
       >

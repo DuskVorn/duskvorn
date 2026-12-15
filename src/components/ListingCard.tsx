@@ -27,7 +27,7 @@ export default function ListingCard({ listing, favorited, onToggleFavorite, show
   const meta = CATEGORY_META[listing.category];
 
   return (
-    <div className="group relative bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg transition">
+    <div className="group relative bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg transition">
       <Link href={`/marketplace/listing/${listing.id}`} className="block">
         <div className="relative aspect-[4/3] bg-gray-100 dark:bg-gray-800">
           {coverImage ? (
@@ -59,13 +59,13 @@ export default function ListingCard({ listing, favorited, onToggleFavorite, show
           aria-label={t("marketplace.favorite")}
         >
           <Heart
-            className={`w-4 h-4 ${favorited ? "fill-zrp-red text-zrp-red" : "text-gray-500"}`}
+            className={`w-4 h-4 ${favorited ? "fill-duskvorn-red text-duskvorn-red" : "text-gray-500"}`}
           />
         </button>
       )}
 
       <div className="p-3">
-        <p className="text-[11px] uppercase tracking-wide text-zrp-red font-semibold">
+        <p className="text-[11px] uppercase tracking-wide text-duskvorn-red font-semibold">
           {t(meta.labelKey)}
         </p>
         <Link href={`/marketplace/listing/${listing.id}`}>

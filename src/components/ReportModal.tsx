@@ -49,7 +49,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit }: ReportModalPr
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
-      <div className="focus:outline-none bg-white dark:bg-zrp-deepBlack rounded-lg shadow-xl max-w-md w-full p-6" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+      <div className="focus:outline-none bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-xl max-w-md w-full p-6" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <div className="flex items-center justify-between mb-4">
           <h2 id={titleId} className="text-xl font-bold text-gray-900 dark:text-white">{t("report.modalTitle")}</h2>
           <button
@@ -70,7 +70,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit }: ReportModalPr
               <select
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red"
+                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red"
                 required
               >
                 <option value="">{t("report.selectReasonPlaceholder")}</option>
@@ -90,7 +90,7 @@ export default function ReportModal({ isOpen, onClose, onSubmit }: ReportModalPr
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red resize-none"
+                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red resize-none"
                 placeholder={t("report.detailsPlaceholder")}
               />
             </div>
