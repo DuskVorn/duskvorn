@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for `VoipPushPayloadParser` - the exact payload
 /// `sendApnsVoip` (`src/lib/apns.ts`) sends over PushKit's `voip` APNs

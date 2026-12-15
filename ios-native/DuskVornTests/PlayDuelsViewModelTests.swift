@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for `PlayDuelsViewModel`'s incoming/active/history grouping -
 /// the same three-way split `PlayDuelsScreen.kt` filters
