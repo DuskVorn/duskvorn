@@ -8,13 +8,13 @@ const SUPPORTED_LANG_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 // Same fallback LanguageContext.tsx's t() uses: requested language, then
 // English, then the raw key. Mirrors investors/layout.tsx so the
 // crawlable title/description match whatever language this visitor's
-// zrp-lang cookie already resolved the rest of the page to.
+// duskvorn-lang cookie already resolved the rest of the page to.
 function resolve(lang: Language, key: "about.title" | "about.subtitle"): string {
   return translations[lang]?.[key] ?? translations.en[key] ?? key;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const cookieLang = (await cookies()).get("zrp-lang")?.value as Language | undefined;
+  const cookieLang = (await cookies()).get("duskvorn-lang")?.value as Language | undefined;
   const lang: Language = cookieLang && SUPPORTED_LANG_CODES.includes(cookieLang) ? cookieLang : "en";
 
   const title = resolve(lang, "about.title");
@@ -40,7 +40,7 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "@id": `${SITE_URL}/about#aboutpage`,
-  name: "About ZRP Social",
+  name: "About DuskVorn Social",
   description: translations.en["about.subtitle"],
   url: `${SITE_URL}/about`,
   isPartOf: { "@id": `${SITE_URL}/#website` },

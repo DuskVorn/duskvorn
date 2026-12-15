@@ -65,7 +65,7 @@ export default function GlobalError({
 
           <button
             onClick={reset}
-            className="px-6 py-2 bg-zrp-red text-white rounded-full font-medium hover:bg-zrp-darkRed transition"
+            className="px-6 py-2 bg-duskvorn-red text-white rounded-full font-medium hover:bg-duskvorn-darkRed transition"
           >
             Try again
           </button>

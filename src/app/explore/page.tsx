@@ -147,7 +147,7 @@ export default function ExplorePage() {
             onClick={() => setTab(tb.key)}
             className={`flex-1 py-3 text-sm font-bold border-b-2 transition ${
               tab === tb.key
-                ? "border-zrp-red text-gray-950 dark:text-white"
+                ? "border-duskvorn-red text-gray-950 dark:text-white"
                 : "border-transparent text-gray-500 dark:text-white/50"
             }`}
           >
@@ -165,7 +165,7 @@ export default function ExplorePage() {
       {(tab === "forYou" || tab === "trending") && (
         loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : posts.length === 0 ? (
           <EmptyState icon={tab === "trending" ? TrendingUp : Sparkles} title={t("explore.noTrending")} />
@@ -187,12 +187,12 @@ export default function ExplorePage() {
               onChange={(e) => setPeopleQuery(e.target.value)}
               placeholder={t("explore.people.searchPlaceholder")}
               aria-label={t("explore.people.searchPlaceholder")}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none text-sm"
             />
           </form>
           {loading ? (
             <div className="py-16 flex justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
             </div>
           ) : people.length === 0 ? (
             <EmptyState
@@ -223,7 +223,7 @@ export default function ExplorePage() {
       {tab === "communities" && (
         loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : communities.length === 0 ? (
           <EmptyState icon={Users} title={t("communities.emptyTitle")} body={t("communities.emptyBody")} />
@@ -234,7 +234,7 @@ export default function ExplorePage() {
                 <Link
                   key={c.id}
                   href={`/communities/${c.id}`}
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-zrp-red/30 transition"
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-duskvorn-red/30 transition"
                 >
                   <div className="min-w-0">
                     <div className="font-bold truncate">{c.name}</div>
@@ -246,7 +246,7 @@ export default function ExplorePage() {
                 </Link>
               ))}
             </div>
-            <Link href="/communities" className="text-sm font-bold text-zrp-red">
+            <Link href="/communities" className="text-sm font-bold text-duskvorn-red">
               {t("communities.title")} →
             </Link>
           </div>

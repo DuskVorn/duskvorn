@@ -43,7 +43,7 @@ function getLogoDataUrl(): string | null {
 
 // Truncates at the last whole word inside the limit, with an ellipsis -
 // a hard character cut (the original approach) produced words sliced
-// mid-letter ("...how ZRP generat"), which reads as broken rather than
+// mid-letter ("...how DuskVorn generat"), which reads as broken rather than
 // intentionally shortened.
 function truncateAtWord(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;
@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
   const rawTitle = searchParams.get("title")?.trim();
   const rawSubtitle = searchParams.get("subtitle")?.trim();
 
-  const title = truncateAtWord(rawTitle || "ZRP Social", MAX_TITLE_LENGTH);
+  const title = truncateAtWord(rawTitle || "DuskVorn Social", MAX_TITLE_LENGTH);
   const subtitle = rawSubtitle ? truncateAtWord(rawSubtitle, MAX_SUBTITLE_LENGTH) : null;
   const logoDataUrl = getLogoDataUrl();
 
@@ -139,7 +139,7 @@ export async function GET(req: NextRequest) {
             color: "#FF2D2D",
           }}
         >
-          ZRP Social
+          DuskVorn Social
         </div>
       </div>
     ),
