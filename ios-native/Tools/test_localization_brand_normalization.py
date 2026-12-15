@@ -53,7 +53,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
                 "  },",
             ])
         lines.extend(["};", "", "export type { TranslationKey };", ""])
-        cleaned, counts, values = MODULE.transform_catalog("\\n".join(lines))
+        cleaned, counts, values = MODULE.transform_catalog("\n".join(lines))
         self.assertEqual(values, 98)
         self.assertEqual(len(codes), 49)
         self.assertIn('"legacy.key": "Welcome DuskVorn {name}"', cleaned)
