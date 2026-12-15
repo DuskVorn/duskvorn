@@ -34,7 +34,7 @@ export default function GuidelinesPage() {
               href="/"
               className="inline-flex items-center gap-2 text-white/80 hover:text-white transition font-inter text-sm mb-10"
             >
-              ← {t("help.backToDuskVorn")}
+              ← {t("help.backToZrp")}
             </Link>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
