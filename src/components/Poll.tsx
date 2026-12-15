@@ -60,7 +60,7 @@ export default function Poll({ pollId, question, options, votes, userVote, expir
   const isExpired = expiresAt ? new Date(expiresAt) < new Date() : false;
 
   return (
-    <div className="mt-3 p-3 bg-gray-50 dark:bg-zrp-deepBlack rounded-lg border border-gray-200 dark:border-gray-700">
+    <div className="mt-3 p-3 bg-gray-50 dark:bg-duskvorn-deepBlack rounded-lg border border-gray-200 dark:border-gray-700">
       <p className="font-semibold text-gray-900 dark:text-white">{question}</p>
 
       <div className="space-y-2 mt-2">
@@ -77,14 +77,14 @@ export default function Poll({ pollId, question, options, votes, userVote, expir
               disabled={!canVote || submitting}
               className={`w-full text-left relative p-2 rounded-lg transition ${
                 isSelected
-                  ? "bg-red-50 dark:bg-zrp-red/10 border-2 border-zrp-red"
+                  ? "bg-red-50 dark:bg-duskvorn-red/10 border-2 border-duskvorn-red"
                   : canVote
                   ? "bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 border border-gray-300 dark:border-gray-600"
                   : "bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 cursor-default"
               }`}
             >
               <div
-                className="absolute left-0 top-0 h-full bg-red-50 dark:bg-zrp-red/10 rounded-lg transition-all duration-300"
+                className="absolute left-0 top-0 h-full bg-red-50 dark:bg-duskvorn-red/10 rounded-lg transition-all duration-300"
                 style={{ width: `${percentage}%` }}
               />
               <div className="relative flex items-center justify-between">

@@ -77,13 +77,13 @@ export default function NewAdCampaign() {
 
   return (
     <div className="max-w-2xl mx-auto py-4 px-4">
-      <Link href="/ads" className="inline-flex items-center gap-1 text-sm text-zrp-red hover:underline mb-4">
+      <Link href="/ads" className="inline-flex items-center gap-1 text-sm text-duskvorn-red hover:underline mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("ads.new.backToCampaigns")}
       </Link>
 
       <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-        <Megaphone className="w-5 h-5 text-zrp-red" />
+        <Megaphone className="w-5 h-5 text-duskvorn-red" />
         {t("ads.new.title")}
       </h1>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
@@ -131,7 +131,7 @@ export default function NewAdCampaign() {
                   onClick={() => setSelectedPostId(post.id)}
                   className={`w-full text-left p-3 rounded-lg border transition ${
                     selectedPostId === post.id
-                      ? "border-zrp-red bg-zrp-red/5"
+                      ? "border-duskvorn-red bg-duskvorn-red/5"
                       : "border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
                   }`}
                 >
@@ -215,7 +215,7 @@ export default function NewAdCampaign() {
         <button
           type="submit"
           disabled={submitting || !selectedPostId}
-          className="w-full bg-zrp-red text-white py-2.5 rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+          className="w-full bg-duskvorn-red text-white py-2.5 rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
         >
           {submitting ? t("ads.new.submitting") : t("ads.new.submitForReview")}
         </button>
