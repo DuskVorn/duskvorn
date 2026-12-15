@@ -69,6 +69,7 @@ def normalize_brand(value: str) -> str:
     # Do not match the ZRP segment of an email address or a domain.
     return re.sub(r"(?i)(?<![@A-Z0-9._%+-])\bZRP\b", "DuskVorn", value)
 
+
 def parse_translations() -> tuple[list[str], dict[str, dict[str, str]]]:
     """Return (ordered language codes, {lang: {key: value}})."""
     with open(TRANSLATIONS_TS, encoding="utf-8") as handle:
