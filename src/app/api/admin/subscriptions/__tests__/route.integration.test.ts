@@ -55,12 +55,12 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
 
   it("rejects every route for a non-admin", async () => {
     requireAdmin.mockResolvedValueOnce(unauthorized());
-    const listRes = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions"));
+    const listRes = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions"));
     expect(listRes.status).toBe(403);
 
     requireAdmin.mockResolvedValueOnce(unauthorized());
     const grantRes = await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", { method: "POST", body: "{}" }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", { method: "POST", body: "{}" }),
       { params: Promise.resolve({ userId: "x" }) }
     );
     expect(grantRes.status).toBe(403);
@@ -70,7 +70,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     const user = await createUser("grantee");
 
     const grantRes = await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", {
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", {
         method: "POST",
         body: JSON.stringify({ plan: "pro", billingInterval: "monthly" }),
       }),
@@ -78,7 +78,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     );
     expect(grantRes.status).toBe(200);
 
-    const detailRes = await detailGET(new NextRequest("https://zrp.one/api/admin/subscriptions/x"), {
+    const detailRes = await detailGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions/x"), {
       params: Promise.resolve({ userId: user.id }),
     });
     const detail = await detailRes.json();
@@ -90,7 +90,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     const auditRows = await prisma.auditLog.findMany({ where: { targetId: user.id, action: "subscription.grant" } });
     expect(auditRows).toHaveLength(1);
 
-    const listRes = await listGET(new NextRequest(`https://zrp.one/api/admin/subscriptions?search=${user.username}`));
+    const listRes = await listGET(new NextRequest(`https://duskvorn.com/api/admin/subscriptions?search=${user.username}`));
     const list = await listRes.json();
     expect(list.subscriptions.some((s: { userId: string }) => s.userId === user.id)).toBe(true);
   });
@@ -98,7 +98,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
   it("admin cancel then restore round-trips and is audited both ways", async () => {
     const user = await createUser("cancelee");
     await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", {
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", {
         method: "POST",
         body: JSON.stringify({ plan: "business", billingInterval: "monthly" }),
       }),
@@ -106,7 +106,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     );
 
     const cancelRes = await cancelPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/cancel", { method: "POST", body: "{}" }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/cancel", { method: "POST", body: "{}" }),
       { params: Promise.resolve({ userId: user.id }) }
     );
     expect(cancelRes.status).toBe(200);
@@ -115,13 +115,13 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
 
     // Canceling again is a safe no-op (409), never a second cancellation event.
     const secondCancel = await cancelPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/cancel", { method: "POST", body: "{}" }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/cancel", { method: "POST", body: "{}" }),
       { params: Promise.resolve({ userId: user.id }) }
     );
     expect(secondCancel.status).toBe(409);
 
     const restoreRes = await restorePOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/restore", { method: "POST" }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/restore", { method: "POST" }),
       { params: Promise.resolve({ userId: user.id }) }
     );
     expect(restoreRes.status).toBe(200);
@@ -135,7 +135,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
   it("rejects an invalid plan on grant (server-side validation, not trusting client input)", async () => {
     const user = await createUser("badplan");
     const res = await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", {
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", {
         method: "POST",
         body: JSON.stringify({ plan: "super-ultra-plan" }),
       }),
@@ -154,7 +154,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
   it("a plain free user (no Subscription row) is found by search and counted correctly", async () => {
     const user = await createUser("plainfree");
 
-    const listRes = await listGET(new NextRequest(`https://zrp.one/api/admin/subscriptions?search=${user.username}`));
+    const listRes = await listGET(new NextRequest(`https://duskvorn.com/api/admin/subscriptions?search=${user.username}`));
     const list = await listRes.json();
     const found = list.subscriptions.find((s: { userId: string }) => s.userId === user.id);
     expect(found).toBeTruthy();
@@ -168,7 +168,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     });
     userIds.push(user.id);
 
-    const noSubRes = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?status=NO_SUBSCRIPTION"));
+    const noSubRes = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?status=NO_SUBSCRIPTION"));
     const noSubList = await noSubRes.json();
     const found = noSubList.subscriptions.find((s: { userId: string }) => s.userId === user.id);
     expect(found).toBeTruthy();
@@ -177,7 +177,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
 
     // Must never be misclassified as genuinely free - they still have
     // full plan access via User.plan (see CLAUDE.md "source of truth").
-    const freeRes = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?status=FREE"));
+    const freeRes = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?status=FREE"));
     const freeList = await freeRes.json();
     expect(freeList.subscriptions.some((s: { userId: string }) => s.userId === user.id)).toBe(false);
 
@@ -191,7 +191,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     });
     userIds.push(user.id);
 
-    const res = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?plan=business"));
+    const res = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?plan=business"));
     const list = await res.json();
     expect(list.subscriptions.some((s: { userId: string }) => s.userId === user.id)).toBe(true);
   });
@@ -210,13 +210,13 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     });
     userIds.push(paidUser.id);
 
-    const res = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?status=PAID&limit=100"));
+    const res = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?status=PAID&limit=100"));
     const data = await res.json();
     expect(data.pagination.total).toBe(data.overview.paidUsers);
   });
 
   it("FREE KPI count equals the total returned by filtering to status=FREE", async () => {
-    const res = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?status=FREE&limit=100"));
+    const res = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?status=FREE&limit=100"));
     const data = await res.json();
     expect(data.pagination.total).toBe(data.overview.freeUsers);
   });
@@ -224,14 +224,14 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
   it("ACTIVE KPI count equals the total returned by filtering to status=ACTIVE", async () => {
     const user = await createUser("activecount");
     await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", {
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", {
         method: "POST",
         body: JSON.stringify({ plan: "pro", billingInterval: "monthly" }),
       }),
       { params: Promise.resolve({ userId: user.id }) }
     );
 
-    const res = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?status=ACTIVE&limit=100"));
+    const res = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?status=ACTIVE&limit=100"));
     const data = await res.json();
     expect(data.pagination.total).toBe(data.overview.active);
     expect(data.subscriptions.some((s: { userId: string }) => s.userId === user.id)).toBe(true);
@@ -242,7 +242,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
   it("combining plan + status + search applies every constraint simultaneously", async () => {
     const target = await createUser("combofind");
     await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", {
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", {
         method: "POST",
         body: JSON.stringify({ plan: "business", billingInterval: "yearly" }),
       }),
@@ -251,19 +251,19 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     // A decoy on the same plan but a different status must be excluded.
     const decoy = await createUser("combodecoy");
     await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", {
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", {
         method: "POST",
         body: JSON.stringify({ plan: "business", billingInterval: "monthly" }),
       }),
       { params: Promise.resolve({ userId: decoy.id }) }
     );
     await cancelPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/cancel", { method: "POST", body: "{}" }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/cancel", { method: "POST", body: "{}" }),
       { params: Promise.resolve({ userId: decoy.id }) }
     );
 
     const res = await listGET(
-      new NextRequest(`https://zrp.one/api/admin/subscriptions?plan=business&status=ACTIVE&search=combo`)
+      new NextRequest(`https://duskvorn.com/api/admin/subscriptions?plan=business&status=ACTIVE&search=combo`)
     );
     const list = await res.json();
     const ids = list.subscriptions.map((s: { userId: string }) => s.userId);
@@ -275,7 +275,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
 
   it("an empty result set for a query with zero matches is still a 200 with an empty array, not an error", async () => {
     const res = await listGET(
-      new NextRequest(`https://zrp.one/api/admin/subscriptions?search=definitely-nonexistent-${suffix}`)
+      new NextRequest(`https://duskvorn.com/api/admin/subscriptions?search=definitely-nonexistent-${suffix}`)
     );
     expect(res.status).toBe(200);
     const list = await res.json();
@@ -286,12 +286,12 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
   it("expiringWithin=30 only returns subscriptions whose period actually ends within 30 days", async () => {
     const soon = await createUser("expiringsoon");
     await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", { method: "POST", body: JSON.stringify({ plan: "pro", billingInterval: "monthly" }) }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", { method: "POST", body: JSON.stringify({ plan: "pro", billingInterval: "monthly" }) }),
       { params: Promise.resolve({ userId: soon.id }) }
     );
     const farOut = await createUser("expiringfar");
     await grantPOST(
-      new NextRequest("https://zrp.one/api/admin/subscriptions/x/grant", { method: "POST", body: JSON.stringify({ plan: "pro", billingInterval: "yearly" }) }),
+      new NextRequest("https://duskvorn.com/api/admin/subscriptions/x/grant", { method: "POST", body: JSON.stringify({ plan: "pro", billingInterval: "yearly" }) }),
       { params: Promise.resolve({ userId: farOut.id }) }
     );
 
@@ -301,7 +301,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     // 30-day window would flake every time "now" falls in a 31-day month
     // (7 of the 12). 32 reliably covers any monthly grant while still
     // excluding the yearly "farOut" one.
-    const res = await listGET(new NextRequest("https://zrp.one/api/admin/subscriptions?expiringWithin=32&limit=200"));
+    const res = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?expiringWithin=32&limit=200"));
     const list = await res.json();
     const ids = list.subscriptions.map((s: { userId: string }) => s.userId);
     expect(ids).toContain(soon.id);

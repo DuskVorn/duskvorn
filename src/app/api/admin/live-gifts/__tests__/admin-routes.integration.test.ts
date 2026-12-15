@@ -73,25 +73,25 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
 
   it("rejects every route when requireAdmin says unauthorized", async () => {
     asUnauthorized();
-    const res1 = await createGiftRoute(jsonReq("https://zrp.one/api/admin/live-gifts", { key: "x", priceCoins: 1 }));
+    const res1 = await createGiftRoute(jsonReq("https://duskvorn.com/api/admin/live-gifts", { key: "x", priceCoins: 1 }));
     expect(res1.status).toBe(403);
 
-    const res2 = await listWalletsRoute(new NextRequest("https://zrp.one/api/admin/live-gifts/coin-wallets"));
+    const res2 = await listWalletsRoute(new NextRequest("https://duskvorn.com/api/admin/live-gifts/coin-wallets"));
     expect(res2.status).toBe(403);
   });
 
   it("validates key format, price, and icon/animation URLs on gift creation", async () => {
     asAdmin();
-    const badKey = await createGiftRoute(jsonReq("https://zrp.one/api/admin/live-gifts", { key: "Not Valid!", priceCoins: 10 }));
+    const badKey = await createGiftRoute(jsonReq("https://duskvorn.com/api/admin/live-gifts", { key: "Not Valid!", priceCoins: 10 }));
     expect(badKey.status).toBe(400);
 
     const badPrice = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", { key: `gift-${suffix}-a`, priceCoins: 0 })
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", { key: `gift-${suffix}-a`, priceCoins: 0 })
     );
     expect(badPrice.status).toBe(400);
 
     const badUrl = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", { key: `gift-${suffix}-b`, priceCoins: 10, iconUrl: "javascript:alert(1)" })
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", { key: `gift-${suffix}-b`, priceCoins: 10, iconUrl: "javascript:alert(1)" })
     );
     expect(badUrl.status).toBe(400);
   });
@@ -100,26 +100,26 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
     asAdmin();
     const base = { key: `gift-${suffix}-rarity`, priceCoins: 10 };
 
-    const badRarity = await createGiftRoute(jsonReq("https://zrp.one/api/admin/live-gifts", { ...base, rarity: "MYTHIC" }));
+    const badRarity = await createGiftRoute(jsonReq("https://duskvorn.com/api/admin/live-gifts", { ...base, rarity: "MYTHIC" }));
     expect(badRarity.status).toBe(400);
 
     const badSoundUrl = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", { ...base, soundUrl: "javascript:alert(1)" })
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", { ...base, soundUrl: "javascript:alert(1)" })
     );
     expect(badSoundUrl.status).toBe(400);
 
     const badCategory = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", { ...base, category: "x".repeat(41) })
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", { ...base, category: "x".repeat(41) })
     );
     expect(badCategory.status).toBe(400);
 
     const badMinTier = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", { ...base, minTier: "ultra" })
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", { ...base, minTier: "ultra" })
     );
     expect(badMinTier.status).toBe(400);
 
     const badWindow = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", {
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", {
         ...base,
         availableFrom: "2030-01-01T00:00:00Z",
         availableTo: "2020-01-01T00:00:00Z",
@@ -130,7 +130,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
     for (const rarity of ["COMMON", "RARE", "EPIC", "LEGENDARY"]) {
       const key = `gift-${suffix}-rarity-${rarity.toLowerCase()}`;
       giftKeys.push(key);
-      const res = await createGiftRoute(jsonReq("https://zrp.one/api/admin/live-gifts", { key, priceCoins: 10, rarity }));
+      const res = await createGiftRoute(jsonReq("https://duskvorn.com/api/admin/live-gifts", { key, priceCoins: 10, rarity }));
       expect(res.status).toBe(201);
       const body = await res.json();
       expect(body.gift.rarity).toBe(rarity);
@@ -142,7 +142,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
     const key = `gift-${suffix}-patchwindow`;
     giftKeys.push(key);
     const created = await createGiftRoute(
-      jsonReq("https://zrp.one/api/admin/live-gifts", {
+      jsonReq("https://duskvorn.com/api/admin/live-gifts", {
         key,
         priceCoins: 10,
         availableFrom: "2020-01-01T00:00:00Z",
@@ -154,25 +154,25 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
 
     // availableFrom alone, now AFTER the persisted availableTo - invalid against the stored other bound.
     const badPartial = await patchGiftRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/${gift.id}`, { availableFrom: "2031-01-01T00:00:00Z" }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/${gift.id}`, { availableFrom: "2031-01-01T00:00:00Z" }, "PATCH"),
       { params: Promise.resolve({ id: gift.id }) }
     );
     expect(badPartial.status).toBe(400);
 
     const badRarity = await patchGiftRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/${gift.id}`, { rarity: "NOT_A_RARITY" }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/${gift.id}`, { rarity: "NOT_A_RARITY" }, "PATCH"),
       { params: Promise.resolve({ id: gift.id }) }
     );
     expect(badRarity.status).toBe(400);
 
     const badMinTier = await patchGiftRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/${gift.id}`, { minTier: "super" }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/${gift.id}`, { minTier: "super" }, "PATCH"),
       { params: Promise.resolve({ id: gift.id }) }
     );
     expect(badMinTier.status).toBe(400);
 
     const ok = await patchGiftRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/${gift.id}`, { rarity: "EPIC", minTier: "business", category: "Luxury" }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/${gift.id}`, { rarity: "EPIC", minTier: "business", category: "Luxury" }, "PATCH"),
       { params: Promise.resolve({ id: gift.id }) }
     );
     expect(ok.status).toBe(200);
@@ -186,15 +186,15 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
     asAdmin();
     const key = `gift-${suffix}-dup`;
     giftKeys.push(key);
-    const created = await createGiftRoute(jsonReq("https://zrp.one/api/admin/live-gifts", { key, priceCoins: 25 }));
+    const created = await createGiftRoute(jsonReq("https://duskvorn.com/api/admin/live-gifts", { key, priceCoins: 25 }));
     expect(created.status).toBe(201);
     const giftBody = await created.json();
 
-    const dup = await createGiftRoute(jsonReq("https://zrp.one/api/admin/live-gifts", { key, priceCoins: 25 }));
+    const dup = await createGiftRoute(jsonReq("https://duskvorn.com/api/admin/live-gifts", { key, priceCoins: 25 }));
     expect(dup.status).toBe(409);
 
     const disabled = await patchGiftRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/${giftBody.gift.id}`, { enabled: false }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/${giftBody.gift.id}`, { enabled: false }, "PATCH"),
       { params: Promise.resolve({ id: giftBody.gift.id }) }
     );
     expect(disabled.status).toBe(200);
@@ -224,7 +224,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
 
     requireAdmin.mockResolvedValue({ authorized: true, session: { user: { id: admin.id, username: "eligadmin" } } });
     const restrictRes = await patchEligibilityRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/eligibility/${sender.id}`, { canSendGifts: false, reason: "test restriction" }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/eligibility/${sender.id}`, { canSendGifts: false, reason: "test restriction" }, "PATCH"),
       { params: Promise.resolve({ userId: sender.id }) }
     );
     expect(restrictRes.status).toBe(200);
@@ -233,7 +233,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
       sendGift({ senderId: sender.id, roomType: "AUDIO", roomId: room.id, giftKey: gift.key, quantity: 1, idempotencyKey: randomUUID() })
     ).rejects.toMatchObject({ code: "gift_restricted" });
 
-    const getRes = await getEligibilityRoute(new NextRequest(`https://zrp.one/api/admin/live-gifts/eligibility/${sender.id}`), {
+    const getRes = await getEligibilityRoute(new NextRequest(`https://duskvorn.com/api/admin/live-gifts/eligibility/${sender.id}`), {
       params: Promise.resolve({ userId: sender.id }),
     });
     const getBody = await getRes.json();
@@ -241,7 +241,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
     expect(getBody.eligible).toBe(false);
 
     const unrestrictRes = await patchEligibilityRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/eligibility/${sender.id}`, { canSendGifts: true }, "PATCH"),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/eligibility/${sender.id}`, { canSendGifts: true }, "PATCH"),
       { params: Promise.resolve({ userId: sender.id }) }
     );
     expect(unrestrictRes.status).toBe(200);
@@ -264,13 +264,13 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
 
     requireAdmin.mockResolvedValue({ authorized: true, session: { user: { id: admin.id, username: "adjrouteadmin" } } });
 
-    const noReason = await adjustRoute(jsonReq(`https://zrp.one/api/admin/live-gifts/coin-wallets/${user.id}/adjust`, { delta: 10, reason: "" }), {
+    const noReason = await adjustRoute(jsonReq(`https://duskvorn.com/api/admin/live-gifts/coin-wallets/${user.id}/adjust`, { delta: 10, reason: "" }), {
       params: Promise.resolve({ userId: user.id }),
     });
     expect(noReason.status).toBe(400);
 
     const ok = await adjustRoute(
-      jsonReq(`https://zrp.one/api/admin/live-gifts/coin-wallets/${user.id}/adjust`, { delta: 30, reason: "test: support credit" }),
+      jsonReq(`https://duskvorn.com/api/admin/live-gifts/coin-wallets/${user.id}/adjust`, { delta: 30, reason: "test: support credit" }),
       { params: Promise.resolve({ userId: user.id }) }
     );
     expect(ok.status).toBe(200);
@@ -290,7 +290,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
     const user = await createUser("walletlistuser");
     await prisma.coinWallet.create({ data: { userId: user.id, balance: 0 } });
 
-    const res = await listWalletsRoute(new NextRequest(`https://zrp.one/api/admin/live-gifts/coin-wallets?status=ZERO&search=${user.username}`));
+    const res = await listWalletsRoute(new NextRequest(`https://duskvorn.com/api/admin/live-gifts/coin-wallets?status=ZERO&search=${user.username}`));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.wallets.some((w: { userId: string }) => w.userId === user.id)).toBe(true);
@@ -298,12 +298,12 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Live Gifts routes (integration, real
 
   it("lists gift transactions filtered by room type, and coin purchases filtered by status", async () => {
     asAdmin();
-    const txRes = await listTransactionsRoute(new NextRequest("https://zrp.one/api/admin/live-gifts/transactions?roomType=AUDIO&limit=5"));
+    const txRes = await listTransactionsRoute(new NextRequest("https://duskvorn.com/api/admin/live-gifts/transactions?roomType=AUDIO&limit=5"));
     expect(txRes.status).toBe(200);
     const txBody = await txRes.json();
     expect(Array.isArray(txBody.transactions)).toBe(true);
 
-    const purchaseRes = await listPurchasesRoute(new NextRequest("https://zrp.one/api/admin/live-gifts/purchases?status=COMPLETED&limit=5"));
+    const purchaseRes = await listPurchasesRoute(new NextRequest("https://duskvorn.com/api/admin/live-gifts/purchases?status=COMPLETED&limit=5"));
     expect(purchaseRes.status).toBe(200);
     const purchaseBody = await purchaseRes.json();
     expect(Array.isArray(purchaseBody.purchases)).toBe(true);

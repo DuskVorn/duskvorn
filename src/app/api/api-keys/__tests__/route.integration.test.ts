@@ -21,7 +21,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function postRequest(body: unknown) {
-  return new NextRequest("https://zrp.one/api/api-keys", {
+  return new NextRequest("https://duskvorn.com/api/api-keys", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -29,7 +29,7 @@ function postRequest(body: unknown) {
 }
 
 function getRequest() {
-  return new NextRequest("https://zrp.one/api/api-keys", { method: "GET" });
+  return new NextRequest("https://duskvorn.com/api/api-keys", { method: "GET" });
 }
 
 // The active-key cap (MAX_ACTIVE_KEYS_PER_USER = 10) used to be enforced

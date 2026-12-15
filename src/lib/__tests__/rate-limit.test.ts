@@ -59,7 +59,7 @@ describe("rateLimitByIpAndUser (local fallback, no Redis configured)", () => {
   });
 
   function req(ip: string) {
-    return new NextRequest("https://zrp.one/api/whatever", {
+    return new NextRequest("https://duskvorn.com/api/whatever", {
       headers: { "x-forwarded-for": ip },
     });
   }

@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function reqWithIds(ids: string) {
-  return new NextRequest(`https://zrp.one/api/users/notify-posts?ids=${encodeURIComponent(ids)}`);
+  return new NextRequest(`https://duskvorn.com/api/users/notify-posts?ids=${encodeURIComponent(ids)}`);
 }
 
 function sessionFor(user: { id: string; username: string; name?: string | null }) {
@@ -74,7 +74,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const viewer = await createUser("batchviewer2");
       getServerSession.mockResolvedValue(sessionFor(viewer));
 
-      const res = await GET(new NextRequest("https://zrp.one/api/users/notify-posts"));
+      const res = await GET(new NextRequest("https://duskvorn.com/api/users/notify-posts"));
       expect(res.status).toBe(400);
     });
   }

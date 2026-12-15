@@ -48,7 +48,7 @@ describe.skipIf(!hasRealDatabaseUrl)("admin journalist routes never touch a staf
 
   it("refuses to grant journalist status to an admin (would strip ADMIN)", async () => {
     const res = await grant(
-      new NextRequest("https://zrp.one/api/admin/journalists", {
+      new NextRequest("https://duskvorn.com/api/admin/journalists", {
         method: "POST",
         body: JSON.stringify({ userId: ids.admin }),
       })
@@ -59,7 +59,7 @@ describe.skipIf(!hasRealDatabaseUrl)("admin journalist routes never touch a staf
 
   it("refuses to approve a staff member's application", async () => {
     const res = await PATCH(
-      new NextRequest(`https://zrp.one/api/admin/journalists/${ids.mod}`, {
+      new NextRequest(`https://duskvorn.com/api/admin/journalists/${ids.mod}`, {
         method: "PATCH",
         body: JSON.stringify({ action: "approve" }),
       }),
@@ -71,7 +71,7 @@ describe.skipIf(!hasRealDatabaseUrl)("admin journalist routes never touch a staf
 
   it("removing a staff member's application leaves their staff role alone", async () => {
     const res = await PATCH(
-      new NextRequest(`https://zrp.one/api/admin/journalists/${ids.mod}`, {
+      new NextRequest(`https://duskvorn.com/api/admin/journalists/${ids.mod}`, {
         method: "PATCH",
         body: JSON.stringify({ action: "remove" }),
       }),

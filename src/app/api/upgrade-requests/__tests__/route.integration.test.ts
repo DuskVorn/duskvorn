@@ -29,7 +29,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function postReq(body: unknown) {
-  return new NextRequest("https://zrp.one/api/upgrade-requests", {
+  return new NextRequest("https://duskvorn.com/api/upgrade-requests", {
     method: "POST",
     body: JSON.stringify(body),
   });
@@ -37,8 +37,8 @@ function postReq(body: unknown) {
 
 function getReq(status?: string) {
   const url = status
-    ? `https://zrp.one/api/upgrade-requests?status=${status}`
-    : "https://zrp.one/api/upgrade-requests";
+    ? `https://duskvorn.com/api/upgrade-requests?status=${status}`
+    : "https://duskvorn.com/api/upgrade-requests";
   return new NextRequest(url);
 }
 
