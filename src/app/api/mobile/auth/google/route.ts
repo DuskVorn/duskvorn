@@ -27,7 +27,7 @@ function secureCookieName(): string {
 // can't take it as-is. This endpoint instead verifies that ID token
 // itself, then hands account linking/creation to the exact same
 // findOrCreateOAuthUser NextAuth's own signIn callback uses, so a user
-// who already has a ZRP account (created via web's Google login, or
+// who already has a DuskVorn account (created via web's Google login, or
 // any other method) links to it instead of getting a duplicate.
 //
 // Two separate accepted audiences, not one - confirmed the hard way
