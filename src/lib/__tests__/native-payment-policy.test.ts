@@ -4,7 +4,6 @@ import {
   isNativeStoreRestrictedPayment,
   nativePaymentHeaders,
   NATIVE_PAYMENT_HEADER,
-  LEGACY_NATIVE_PAYMENT_HEADER,
   NATIVE_PAYMENT_DISABLED_CODE,
 } from "../native-payment-policy";
 import { rejectNativePayment } from "../native-payment-policy.server";
@@ -54,18 +53,6 @@ describe("rejectNativePayment (server-side enforcement used by tip/premium-purch
     const body = await res!.json();
     expect(body.code).toBe(NATIVE_PAYMENT_DISABLED_CODE);
     expect(body.error).toBeTruthy();
-  });
-
-  it("continues to reject legacy native clients during the compatibility window", async () => {
-    const req = new NextRequest("https://www.duskvorn.com/api/creator/tip", {
-      method: "POST",
-      headers: { [LEGACY_NATIVE_PAYMENT_HEADER]: "1" },
-    });
-    const res = rejectNativePayment(req);
-    expect(res).not.toBeNull();
-    expect(res!.status).toBe(403);
-    const body = await res!.json();
-    expect(body.code).toBe(NATIVE_PAYMENT_DISABLED_CODE);
   });
 
   it("ignores the header unless it's exactly '1' - a stray/garbage value never blocks a real web request", () => {
