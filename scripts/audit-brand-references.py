@@ -69,7 +69,6 @@ print(
     f"{source_hits} source text hits; {source_path_hits} source path hits; "
     f"{historical_hits} preserved migration text hits; "
     f"{historical_path_hits} preserved migration path hits; "
-    f"{preserved_contract_hits} preserved API contract hits; "
     f"{preserved_email_hits} lines with preserved email addresses."
 )
 if source_hits or source_path_hits:
