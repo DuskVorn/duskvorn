@@ -9,7 +9,7 @@ import { CURRENT_CODE_OF_CONDUCT_VERSION } from "@/lib/ambassadors/codeOfConduct
 /**
  * POST /api/ambassadors/apply
  *
- * Lets a signed-in user apply to become a ZRP Global Ambassador.
+ * Lets a signed-in user apply to become a DuskVorn Global Ambassador.
  *
  * This only ever creates a PENDING application. Nothing here grants
  * ambassador status, a badge, or any privilege - approval happens
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     if (existing && existing.status !== "REJECTED") {
       const messages: Record<string, string> = {
         PENDING: "Your ambassador application is already pending review.",
-        APPROVED: "You are already a ZRP Ambassador.",
+        APPROVED: "You are already a DuskVorn Ambassador.",
         SUSPENDED: "Your ambassador status is suspended. Contact an admin.",
       };
       return NextResponse.json(

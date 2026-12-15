@@ -16,7 +16,7 @@ export const maxDuration = 900;
 /**
  * GET /api/cron/news-pipeline
  *
- * Runs one ZRP News Network editorial cycle: publish what is due, poll
+ * Runs one DuskVorn News Network editorial cycle: publish what is due, poll
  * due sources, summarise, then plan the next window.
  *
  * Same fail-closed CRON_SECRET auth as the other cron routes: a missing
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("ZRP News pipeline cycle failed:", error);
+    console.error("DuskVorn News pipeline cycle failed:", error);
     return NextResponse.json(
       { success: false, error: "News pipeline cycle failed" },
       { status: 500 }

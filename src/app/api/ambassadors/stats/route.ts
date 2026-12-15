@@ -8,7 +8,7 @@ import { prisma } from "@/lib/db";
  * - total approved ambassadors and how many distinct countries have at
  * least one. Both are plain COUNT/groupBy queries against
  * AmbassadorProfile; neither is estimated, rounded up for effect, or
- * backed by a trend/growth figure ZRP has no historical baseline to
+ * backed by a trend/growth figure DuskVorn has no historical baseline to
  * compute honestly.
  */
 export async function GET() {

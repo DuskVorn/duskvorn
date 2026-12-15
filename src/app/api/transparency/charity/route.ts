@@ -7,12 +7,12 @@ import { Prisma } from "@prisma/client";
 //
 // - "committed": automatically computed from the real charityAmount
 //   already recorded on completed Tip/PremiumPurchase transactions
-//   (35% of ZRP's platform fee on each, per CHARITY_PERCENTAGE in
+//   (35% of DuskVorn's platform fee on each, per CHARITY_PERCENTAGE in
 //   src/app/api/creator/tip and .../premium-purchase). This is what the
 //   35% policy owes so far - not proof it has been paid out.
 //
 // - "disbursed": the sum of real CharityDisbursement records an admin
-//   has entered after ZRP actually sent money to a beneficiary. Empty
+//   has entered after DuskVorn actually sent money to a beneficiary. Empty
 //   until a real disbursement is recorded - never estimated or backfilled.
 //
 // force-dynamic: this sandbox's build has no DB connection (only
@@ -70,7 +70,7 @@ export async function GET() {
       committed: {
         amount: committedUsdc.toNumber(),
         currency: "USDC",
-        note: "Computed automatically from completed tips and premium content purchases (35% of ZRP's platform fee on each). Reflects what the charity commitment owes so far, not a confirmed payout.",
+        note: "Computed automatically from completed tips and premium content purchases (35% of DuskVorn's platform fee on each). Reflects what the charity commitment owes so far, not a confirmed payout.",
       },
       disbursed: {
         total: disbursedTotal,
