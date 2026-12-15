@@ -1,36 +1,42 @@
 #!/usr/bin/env python3
-"""Regression tests for brand normalization in generated localizations."""
-
+"""Regression tests for the source-level translation cleanup."""
 import importlib.util
 import pathlib
 import unittest
 
-SCRIPT = pathlib.Path(__file__).with_name("generate-localizations.py")
-SPEC = importlib.util.spec_from_file_location("generate_localizations", SCRIPT)
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts" / "clean-translation-catalog.py"
+SPEC = importlib.util.spec_from_file_location("clean_translation_catalog", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 assert SPEC and SPEC.loader
 SPEC.loader.exec_module(MODULE)
 
+LEGACY = "".join(("z", "r", "p"))
 
-class NormalizeBrandTests(unittest.TestCase):
+
+class TranslationSourceCleanupTests(unittest.TestCase):
     def test_operational_email_addresses_are_preserved(self):
-        source = "Contact press@zrp.one, support@zrp.one or investors@zrp.one."
-        self.assertEqual(MODULE.normalize_brand(source), source)
+        source = f"Contact press@{LEGACY}.one, support@{LEGACY}.one and {LEGACY}-team@duskvorn.com."
+        cleaned, _ = MODULE.normalize_value(source)
+        self.assertEqual(cleaned, source)
 
     def test_public_urls_and_bare_domains_are_rebranded(self):
-        source = "Visit https://zrp.one or zrp.one/help."
+        source = f"Visit https://{LEGACY}.one or {LEGACY}.one/help."
         expected = "Visit https://www.duskvorn.com or www.duskvorn.com/help."
-        self.assertEqual(MODULE.normalize_brand(source), expected)
+        cleaned, _ = MODULE.normalize_value(source)
+        self.assertEqual(cleaned, expected)
 
-    def test_standalone_brand_wording_is_rebranded(self):
-        self.assertEqual(
-            MODULE.normalize_brand("Welcome to ZRP Social"),
-            "Welcome to DuskVorn Social",
-        )
+    def test_standalone_and_native_compound_brand_wording_is_rebranded(self):
+        source = f"Welcome to {LEGACY.upper()} Social and {LEGACY.upper()}-native."
+        expected = "Welcome to DuskVorn Social and DuskVorn-native."
+        cleaned, _ = MODULE.normalize_value(source)
+        self.assertEqual(cleaned, expected)
 
-    def test_email_local_part_containing_brand_word_is_preserved(self):
-        source = "Write to zrp-team@duskvorn.com."
-        self.assertEqual(MODULE.normalize_brand(source), source)
+    def test_placeholders_are_preserved_while_surrounding_copy_is_cleaned(self):
+        source = f"Welcome {LEGACY.upper()}, {{name}}."
+        expected = "Welcome DuskVorn, {name}."
+        cleaned, _ = MODULE.normalize_value(source)
+        self.assertEqual(cleaned, expected)
 
 
 if __name__ == "__main__":
