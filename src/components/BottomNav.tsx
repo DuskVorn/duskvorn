@@ -80,7 +80,7 @@ export default function BottomNav() {
 
   return createPortal(
     <nav
-      className="md:hidden fixed left-0 right-0 bottom-0 z-[9999] w-full bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800"
+      className="md:hidden fixed left-0 right-0 bottom-0 z-[9999] w-full bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800"
       style={{
         paddingBottom: "env(safe-area-inset-bottom)",
         position: "fixed",
@@ -108,14 +108,14 @@ export default function BottomNav() {
               <item.icon
                 className={`w-6 h-6 transition ${
                   active
-                    ? "text-zrp-red"
+                    ? "text-duskvorn-red"
                     : "text-gray-500 dark:text-gray-400"
                 }`}
                 strokeWidth={active ? 2.5 : 2}
               />
 
               {item.badge !== undefined && item.badge > 0 && (
-                <span className="absolute top-2 left-1/2 translate-x-2 rtl:-translate-x-2 bg-zrp-red text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center">
+                <span className="absolute top-2 left-1/2 translate-x-2 rtl:-translate-x-2 bg-duskvorn-red text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center">
                   {item.badge > 9 ? "9+" : item.badge}
                 </span>
               )}
@@ -133,7 +133,7 @@ export default function BottomNav() {
           <div
             className={`w-7 h-7 rounded-full overflow-hidden flex items-center justify-center transition ${
               profileActive
-                ? "ring-2 ring-zrp-red ring-offset-1 ring-offset-white dark:ring-offset-zrp-deepBlack"
+                ? "ring-2 ring-duskvorn-red ring-offset-1 ring-offset-white dark:ring-offset-duskvorn-deepBlack"
                 : "ring-1 ring-gray-300 dark:ring-gray-700"
             }`}
           >
@@ -147,7 +147,7 @@ export default function BottomNav() {
               <div
                 className={`w-full h-full flex items-center justify-center ${
                   profileActive
-                    ? "bg-zrp-red text-white"
+                    ? "bg-duskvorn-red text-white"
                     : "bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300"
                 }`}
               >

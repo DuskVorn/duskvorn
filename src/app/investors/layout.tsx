@@ -12,12 +12,12 @@ function resolve(lang: Language, key: "investors.meta.title" | "investors.meta.d
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Mirrors the same zrp-lang cookie read RootLayout already does for
+  // Mirrors the same duskvorn-lang cookie read RootLayout already does for
   // <html lang>/dir, so the crawlable title/description match whatever
   // language this visitor's cookie already resolved the rest of the page
   // to, instead of always shipping English metadata regardless of the
   // page's own rendered language.
-  const cookieLang = (await cookies()).get("zrp-lang")?.value as Language | undefined;
+  const cookieLang = (await cookies()).get("duskvorn-lang")?.value as Language | undefined;
   const lang: Language =
     cookieLang && SUPPORTED_LANG_CODES.includes(cookieLang) ? cookieLang : "en";
 
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: "/investors" },
     ...buildSocialMetadata({
-      title: `${title} | ZRP Social`,
+      title: `${title} | DuskVorn Social`,
       description,
       path: "/investors",
     }),
@@ -39,14 +39,14 @@ export async function generateMetadata(): Promise<Metadata> {
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "ZRP Social Investor Relations",
+  name: "DuskVorn Social Investor Relations",
   description: translations.en["investors.meta.description"],
-  url: "https://zrp.one/investors",
+  url: "https://duskvorn.com/investors",
   publisher: {
     "@type": "Organization",
-    name: "ZRP Social",
-    email: "investors@zrp.one",
-    url: "https://zrp.one",
+    name: "DuskVorn Social",
+    email: "investors@duskvorn.com",
+    url: "https://duskvorn.com",
   },
 };
 

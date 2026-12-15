@@ -15,7 +15,7 @@ export const LiveVideoErrors = {
   paidFeatureRequired: () =>
     new LiveAudioError(
       "live_video_paid_feature",
-      "Live Video is available only to paid ZRP accounts. Upgrade your plan to access Live Video.",
+      "Live Video is available only to paid DuskVorn accounts. Upgrade your plan to access Live Video.",
       403
     ),
 };

@@ -30,7 +30,7 @@ export default function OpportunityHomePage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
-      <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack rounded-2xl px-6 py-10 text-center mb-8">
+      <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack rounded-2xl px-6 py-10 text-center mb-8">
         <div className="flex items-center justify-center gap-2">
           <Briefcase className="w-8 h-8 text-white" />
           <h1 className="text-3xl sm:text-4xl font-extrabold font-orbitron text-white">{t("opportunity.heroTitle")}</h1>
@@ -41,7 +41,7 @@ export default function OpportunityHomePage() {
           {session?.user && (
             <Link
               href="/opportunity/create"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-zrp-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-duskvorn-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
             >
               <Plus className="w-4 h-4" />
               {t("opportunity.postOpportunity")}
@@ -73,7 +73,7 @@ export default function OpportunityHomePage() {
           type="button"
           onClick={() => setType("")}
           className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-            type === "" ? "bg-zrp-red text-white border-zrp-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+            type === "" ? "bg-duskvorn-red text-white border-duskvorn-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
           }`}
         >
           {t("opportunity.allTypes")}
@@ -84,7 +84,7 @@ export default function OpportunityHomePage() {
             type="button"
             onClick={() => setType(tp)}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-              type === tp ? "bg-zrp-red text-white border-zrp-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+              type === tp ? "bg-duskvorn-red text-white border-duskvorn-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
             }`}
           >
             {t(TYPE_META[tp].labelKey)}
@@ -94,7 +94,7 @@ export default function OpportunityHomePage() {
           type="button"
           onClick={() => setRemoteOnly((r) => !r)}
           className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-            remoteOnly ? "bg-zrp-red text-white border-zrp-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+            remoteOnly ? "bg-duskvorn-red text-white border-duskvorn-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
           }`}
         >
           {t("opportunity.remoteOnly")}
@@ -103,7 +103,7 @@ export default function OpportunityHomePage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : listings.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">{t("opportunity.noListingsYet")}</p>

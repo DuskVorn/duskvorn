@@ -1,5 +1,5 @@
 ---
-name: zrp-design
+name: duskvorn-design
 description: The design authority for the DuskVorn web frontend. Load before any web UI, UX, layout, styling, component, responsive, motion or accessibility work in this repository - including "just make it look better", a new page or component, a redesign of an existing surface, or a visual bug. Encodes DuskVorn's design language, brand protection rules, token system, responsive contract, accessibility floor, motion rules and the parallel-agent safety boundaries that web changes must respect.
 ---
 
@@ -36,12 +36,12 @@ not a brand change, and is allowed. Changing the asset is never allowed.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `zrp-red` | `#FF2D2D` | Primary brand + primary action |
-| `zrp-darkRed` | `#B10000` | Primary action (resting), hover on red |
-| `zrp-deepBlack` | `#050505` | Dark-mode page ground |
-| `zrp-charcoal` | `#0D0D0D` | Dark-mode raised surface |
-| `zrp-silver` | `#BDBDBD` | Muted metadata |
-| `zrp-blue.*` | `#3B82F6` … | **Secondary only**: trust/info surfaces, admin data viz. Never a primary action or a brand surface (profile activity graph, pinned-post frame, selected/active states are red) |
+| `duskvorn-red` | `#FF2D2D` | Primary brand + primary action |
+| `duskvorn-darkRed` | `#B10000` | Primary action (resting), hover on red |
+| `duskvorn-deepBlack` | `#050505` | Dark-mode page ground |
+| `duskvorn-charcoal` | `#0D0D0D` | Dark-mode raised surface |
+| `duskvorn-silver` | `#BDBDBD` | Muted metadata |
+| `duskvorn-blue.*` | `#3B82F6` … | **Secondary only**: trust/info surfaces, admin data viz. Never a primary action or a brand surface (profile activity graph, pinned-post frame, selected/active states are red) |
 
 `yellow`, `amber` and `orange` are deliberately remapped to neutral greys
 in `tailwind.config.js`. That is intentional: DuskVorn has no warm accent. Do
@@ -139,8 +139,8 @@ step the rhythm (`py-12 sm:py-16 lg:py-24`), don't scale it linearly.
 
 The codebase's honest defaults:
 
-- Page ground: `bg-white dark:bg-zrp-deepBlack`
-- Raised surface: `dark:bg-zrp-charcoal` / `dark:bg-white/5`
+- Page ground: `bg-white dark:bg-duskvorn-deepBlack`
+- Raised surface: `dark:bg-duskvorn-charcoal` / `dark:bg-white/5`
 - Hairline: `border-gray-200 dark:border-gray-800`
 
 Radius has three jobs and should stop there: `rounded-full` (pills,
@@ -229,7 +229,7 @@ Not optional, not a later pass.
 - Async controls: `aria-busy` while pending; keep the accessible name
   stable; never leave a spinner with no name.
 - Visible `:focus-visible` on everything reachable by keyboard. The global
-  ring uses `zrp-red`; do not remove outlines without replacing them.
+  ring uses `duskvorn-red`; do not remove outlines without replacing them.
 - Contrast: 4.5:1 body, 3:1 large text and UI boundaries. `text-gray-400`
   on white fails: `text-gray-500` is the floor for metadata on white.
 - Decorative imagery gets `aria-hidden="true"`; meaningful imagery gets a

@@ -6,7 +6,7 @@ The Railway production database was inspected on 2026-12-14. Its `public`
 schema contained exactly two tables: `MusicArtist` and
 `_prisma_migrations`. `MusicArtist` contained zero rows. The migration
 history contained exactly one unfinished migration:
-`20260902190000_zrp_music`. That migration fails because it references
+`20260902190000_duskvorn_music`. That migration fails because it references
 `User`, which does not exist.
 
 This runbook is deliberately limited to that exact empty-database state.
@@ -37,7 +37,7 @@ The script then:
 1. Verifies that the public schema contains only `MusicArtist` and
    `_prisma_migrations`.
 2. Verifies `MusicArtist` has zero rows and the only migration record is
-   the unfinished `20260902190000_zrp_music` entry.
+   the unfinished `20260902190000_duskvorn_music` entry.
 3. Runs `prisma db push` against the checked-in current schema. The
    destructive-change acknowledgement is confined to this guarded case,
    where the only application table has been proven empty.
