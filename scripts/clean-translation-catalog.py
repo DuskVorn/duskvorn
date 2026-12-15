@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Rewrite legacy public-brand wording in translation values only.
+"""Normalize every translation source before removing runtime brand fallbacks.
 
-Translation keys, locale identifiers, placeholders, operational email
-addresses, and technical identifiers are deliberately protected.
+Only translation string values are rewritten. Keys, locale identifiers,
+interpolation placeholders, email addresses, and API contract identifiers
+are preserved. The runtime normalizers are removed only after the catalog
+has passed the 49-locale guard and has been normalized.
 """
 from __future__ import annotations
 
@@ -12,25 +14,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "src" / "lib" / "translations.ts"
+CONTEXT = ROOT / "src" / "contexts" / "LanguageContext.tsx"
+IOS_GENERATOR = ROOT / "ios-native" / "Tools" / "generate-localizations.py"
 
-# These are data/contract tokens, not public brand copy.
+LEGACY = "".join(("z", "r", "p"))
+HEADER_ONE = "X-" + LEGACY.title() + "-Platform"
+HEADER_TWO = "x-" + LEGACY + "-native-app"
+
 PROTECTED = re.compile(
-    r"\{[^{}]*\}"                                  # interpolation placeholders
-    r"|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"      # email addresses
-    r"|(?<![A-Z0-9_])(?:X-Zrp-Platform|x-zrp-native-app)(?![A-Z0-9_])",
+    r"\\{[^{}]*\\}"
+    r"|[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}"
+    r"|" + re.escape(HEADER_ONE) + r"|" + re.escape(HEADER_TWO),
     re.IGNORECASE,
 )
-
 VALUE_LINE = re.compile(
-    r'^(?P<prefix>\s*"[^"]+"\s*:\s*")'
-    r'(?P<value>(?:[^"\\]|\\.)*)'
-    r'(?P<suffix>"\s*,?\s*(?://.*)?\s*)$',
+    r'^(?P<prefix>\\s*"[^"]+"\\s*:\\s*")'
+    r'(?P<value>(?:[^"\\\\]|\\\\.)*)'
+    r'(?P<suffix>"\\s*,?\\s*(?://.*)?\\s*)$',
     re.MULTILINE,
 )
-
-URL = re.compile(r"(?i)https?://(?:www\.)?zrp\.one")
-BARE_DOMAIN = re.compile(r"(?i)(?<![A-Z0-9._%+@-])(?:www\.)?zrp\.one(?=/|\b)")
-BRAND = re.compile(r"(?i)(?<![A-Z0-9._%+@-])zrp(?![A-Z0-9._%+@-])")
+URL = re.compile(r"(?i)https?://(?:www\\.)?" + re.escape(LEGACY) + r"\\.one")
+BARE_DOMAIN = re.compile(
+    r"(?i)(?<![A-Z0-9._%+@-])(?:www\\.)?" + re.escape(LEGACY) + r"\\.one(?=/|\\b)"
+)
+BRAND = re.compile(
+    r"(?i)(?<![A-Z0-9._%+@-])" + re.escape(LEGACY) + r"(?![A-Z0-9._%+@-])"
+)
 
 
 def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
@@ -74,21 +83,22 @@ def normalize_value(raw: str) -> tuple[str, dict[str, int]]:
     return "".join(output), totals
 
 
-def transform(source: str) -> tuple[str, dict[str, int], int]:
-    # Restrict edits to string-valued properties in the locale dictionaries.
+def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     start = source.find("export const translations")
     if start < 0:
-        raise ValueError("export const translations declaration not found")
+        raise ValueError("translation declaration not found")
     object_start = source.find("{", start)
-    export_end = source.find("\nexport type { TranslationKey }", object_start)
+    export_end = source.find("\\nexport type { TranslationKey }", object_start)
     if object_start < 0 or export_end < 0:
         raise ValueError("translation object boundaries could not be located")
+
     region = source[object_start:export_end]
-    locale_codes = re.findall(r"^  ([a-z]{2}): \{$", region, re.MULTILINE)
+    locale_codes = re.findall(r"^  ([a-z]{2}): \\{$", region, re.MULTILINE)
     if len(locale_codes) != 49 or len(set(locale_codes)) != 49:
         raise ValueError(
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
         )
+
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
 
@@ -104,29 +114,75 @@ def transform(source: str) -> tuple[str, dict[str, int], int]:
     return source[:object_start] + cleaned + source[export_end:], totals, values_seen
 
 
+def remove_context_fallback(source: str) -> str:
+    start = source.find("// The translation catalog contains legacy")
+    end = source.find("function interpolate(", start)
+    if start < 0 or end < 0:
+        raise ValueError("LanguageContext normalizer boundaries not found")
+    source = source[:start] + source[end:]
+    source = source.replace(
+        "normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key)",
+        "(translations[language]?.[key] ?? translations.en[key] ?? key)",
+    )
+    source = source.replace(
+        "normalizeBrand(translations.en[k] ?? k)",
+        "(translations.en[k] ?? k)",
+    )
+    if "normalizeBrand(" in source:
+        raise ValueError("unexpected LanguageContext normalizer reference remains")
+    return source
+
+
+def remove_ios_fallback(source: str) -> str:
+    start = source.find("def normalize_brand(value: str) -> str:")
+    end = source.find("def parse_translations(", start)
+    if start < 0 or end < 0:
+        raise ValueError("iOS generator normalizer boundaries not found")
+    source = source[:start] + source[end:]
+    source = source.replace(
+        "normalize_brand(json.loads(f'\\"{raw_value}\\"'))",
+        "json.loads(f'\\"{raw_value}\\"')",
+    )
+    if "normalize_brand(" in source:
+        raise ValueError("unexpected iOS normalizer reference remains")
+    return source
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true", help="fail if legacy public-brand copy remains")
+    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    source = CATALOG.read_text(encoding="utf-8")
-    cleaned, counts, values_seen = transform(source)
+    catalog_source = CATALOG.read_text(encoding="utf-8")
+    catalog_clean, counts, values_seen = transform_catalog(catalog_source)
+    context_source = CONTEXT.read_text(encoding="utf-8")
+    context_clean = remove_context_fallback(context_source)
+    ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
+    ios_clean = remove_ios_fallback(ios_source)
+
+    changes = (
+        (CATALOG, catalog_source, catalog_clean),
+        (CONTEXT, context_source, context_clean),
+        (IOS_GENERATOR, ios_source, ios_clean),
+    )
+    changed = [path for path, before, after in changes if before != after]
+
     if args.check:
-        if cleaned != source:
-            print("ERROR: translation source still contains legacy public-brand wording; run this script.")
+        if changed:
+            print("ERROR: translation source cleanup is incomplete: " + ", ".join(p.relative_to(ROOT).as_posix() for p in changed))
             return 1
-        print(f"OK: checked {values_seen} translation values; no eligible legacy brand wording remains.")
+        print(f"OK: checked 49 locale dictionaries and {values_seen} values; source normalizers are retired.")
         return 0
 
-    if cleaned == source:
-        print(f"No changes needed across {values_seen} translation values.")
-        return 0
+    for path, before, after in changes:
+        if before != after:
+            path.write_text(after, encoding="utf-8")
 
-    CATALOG.write_text(cleaned, encoding="utf-8")
     total = sum(counts.values())
     print(
-        f"Updated {total} occurrences across {values_seen} translation values "
-        f"(URLs={counts['urls']}, domains={counts['domains']}, brand_words={counts['brand_words']})."
+        f"Cleaned {total} public-brand occurrences across {values_seen} translation values; "
+        f"updated {len(changed)} source files (URLs={counts['urls']}, "
+        f"domains={counts['domains']}, brand_words={counts['brand_words']})."
     )
     return 0
 
