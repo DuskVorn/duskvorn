@@ -48,7 +48,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
         for code in codes:
             lines.extend([
                 f"  {code}: {{",
-                '    "legacy.key": "Welcome ZRP {name}",',
+                f'    "legacy.key": "Welcome {LEGACY.upper()} {{name}}",',
                 '    "contact.label": "Email support@zrp.one",',
                 "  },",
             ])
@@ -72,12 +72,14 @@ export type { TranslationKey };
             MODULE.transform_catalog(source)
 
     def test_web_and_ios_runtime_normalizers_are_removed_only_after_source_cleanup(self):
-        context = """// The translation catalog contains legacy ZRP brand wording
-function normalizeBrand(str: string) { return str; }
+        context = (
+            "// The translation catalog contains legacy " + LEGACY.upper() + " brand wording\\n"
+            + """function normalizeBrand(str: string) { return str; }
 function interpolate(str: string) { return str; }
 const raw = normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
 t: (k, p) => interpolate(normalizeBrand(translations.en[k] ?? k), p),
 """
+        )
         cleaned_context = MODULE.remove_context_fallback(context)
         self.assertNotIn("normalizeBrand", cleaned_context)
         self.assertIn("translations[language]?.[key]", cleaned_context)
