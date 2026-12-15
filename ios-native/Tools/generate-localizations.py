@@ -7,7 +7,7 @@ DuskVorn already ships 49 officially supported languages, with real human
 translations, in src/lib/translations.ts. Retyping any of that into iOS
 resources by hand would guarantee drift and risk quietly dropping a
 language. Instead this reads that exact file and emits, for every one of
-those 25 languages, a .lproj/Localizable.strings containing only the keys
+those 49 languages, a .lproj/Localizable.strings containing only the keys
 iOS actually uses (Tools/ios-string-keys.txt).
 
 It also emits Core/Localization/L10nKeys.swift, so every key is reachable
