@@ -10,7 +10,7 @@ const NONCE_TTL_MS = 10 * 60 * 1000; // 10 minutes
  * for one account being replayed to link the same wallet to another.
  */
 export function buildWalletLinkMessage(userId: string, nonce: string): string {
-  return `ZRP wallet verification\nAccount: ${userId}\nNonce: ${nonce}\nThis signature only proves wallet ownership and never authorizes a transaction.`;
+  return `DuskVorn wallet verification\nAccount: ${userId}\nNonce: ${nonce}\nThis signature only proves wallet ownership and never authorizes a transaction.`;
 }
 
 export function generateWalletLinkNonce(): { nonce: string; expiresAt: Date } {

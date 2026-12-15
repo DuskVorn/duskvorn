@@ -1,9 +1,9 @@
 import type { NewsRegion, NewsTopic, NewsConfidence } from "@prisma/client";
 
-// The four languages ZRP Travel News must always be available in. These
+// The four languages DuskVorn Travel News must always be available in. These
 // are all already members of the app-wide `Language` union in
 // src/lib/translations.ts - the `satisfies` below is what guarantees we
-// never ship a news language the rest of ZRP cannot render.
+// never ship a news language the rest of DuskVorn cannot render.
 export const TRAVEL_LANGUAGES = ["en", "fr", "de", "it"] as const;
 
 export type NewsLanguage = (typeof TRAVEL_LANGUAGES)[number];
