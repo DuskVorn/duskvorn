@@ -86,7 +86,7 @@ export default function ListsPage() {
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="ml-auto h-9 px-4 rounded-full bg-zrp-red text-white text-sm font-bold flex items-center gap-1.5 shrink-0"
+            className="ml-auto h-9 px-4 rounded-full bg-duskvorn-red text-white text-sm font-bold flex items-center gap-1.5 shrink-0"
           >
             <Plus className="w-4 h-4" /> {t("lists.createButton")}
           </button>
@@ -113,7 +113,7 @@ export default function ListsPage() {
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                 placeholder={t("lists.create.namePlaceholder")}
-                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none"
+                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none"
               />
             </div>
             <div>
@@ -126,7 +126,7 @@ export default function ListsPage() {
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder={t("lists.create.descriptionPlaceholder")}
                 rows={2}
-                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-zrp-red/40 outline-none resize-none"
+                className="w-full mt-1 p-2.5 rounded-xl bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none resize-none"
               />
             </div>
             <label className="flex items-center gap-2 text-sm">
@@ -143,7 +143,7 @@ export default function ListsPage() {
                 type="button"
                 disabled={busy || !form.name.trim()}
                 onClick={createList}
-                className="h-10 px-4 rounded-full bg-zrp-red text-white font-bold disabled:opacity-40"
+                className="h-10 px-4 rounded-full bg-duskvorn-red text-white font-bold disabled:opacity-40"
               >
                 {busy ? t("lists.create.submitting") : t("lists.create.submit")}
               </button>
@@ -161,7 +161,7 @@ export default function ListsPage() {
 
         {loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : !lists.length ? (
           <div className="rounded-[24px] border border-dashed border-gray-300 dark:border-white/10 py-20 text-center">
@@ -175,7 +175,7 @@ export default function ListsPage() {
               <Link
                 key={l.id}
                 href={`/lists/${l.id}`}
-                className="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-zrp-red/30 transition"
+                className="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-duskvorn-red/30 transition"
               >
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span className="font-bold truncate">{l.name}</span>

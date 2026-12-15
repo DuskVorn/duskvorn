@@ -8,15 +8,15 @@ import { SEARCH_ALIASES } from "@/lib/ambassadors/countries";
 // country - but a raw string comparison treats those as four different
 // values. This module derives the single canonical ISO 3166-1 alpha-2
 // code (`User.countryCode`) those variants all resolve to, reusing the
-// same i18n-iso-countries dataset and locale registrations the ZRP
-// Global Ambassadors feature already established as ZRP's one source of
+// same i18n-iso-countries dataset and locale registrations the DuskVorn
+// Global Ambassadors feature already established as DuskVorn's one source of
 // truth for country data (src/lib/ambassadors/countries.ts) - this
 // module doesn't register its own copy of the locales or maintain a
 // second alias list.
 //
 // Never guesses: an input that doesn't exactly match a known code, an
 // official name in one of the 32 languages in REGISTERED_LOCALES below
-// (a subset of ZRP's 49 supported languages - see the note above that
+// (a subset of DuskVorn's 49 supported languages - see the note above that
 // constant), or a listed alias returns null rather than a best-effort
 // partial match. A wrong
 // normalization (e.g. matching "Guinea" to the wrong one of four
@@ -37,7 +37,7 @@ function normalize(value: string): string {
 // the same documented gap rm (Romansh) already has; country names
 // resolve to English for those two rather than crashing or guessing.
 //
-// NOTE: this list is a 32-language subset of ZRP's 49 supported
+// NOTE: this list is a 32-language subset of DuskVorn's 49 supported
 // languages, not the full set - pt, ja, ko, hi, nl, pl, ro, cs, hu, sv,
 // da, hr, bg, and el are registered with i18n-iso-countries in
 // src/lib/ambassadors/countries.ts (so getAllCountries()/getCountryName()
