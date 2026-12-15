@@ -184,7 +184,7 @@ export default function AdminDashboard() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-zrp-red border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -446,7 +446,7 @@ export default function AdminDashboard() {
                 href="/admin/announcements"
                 className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm text-gray-700 transition hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700"
               >
-                <BellRing className="h-5 w-5 text-zrp-red" />
+                <BellRing className="h-5 w-5 text-duskvorn-red" />
 
                 <span>{t("adminDash.manageAnnouncements")}</span>
               </Link>
@@ -463,7 +463,7 @@ export default function AdminDashboard() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white">
-              <Radio className="h-5 w-5 text-zrp-red" aria-hidden="true" />
+              <Radio className="h-5 w-5 text-duskvorn-red" aria-hidden="true" />
               {t("adminLiveAudio.healthTitle")}
             </h2>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -476,7 +476,7 @@ export default function AdminDashboard() {
             onClick={checkLiveKitHealth}
             disabled={liveKitChecking}
             aria-busy={liveKitChecking}
-            className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
           >
             {liveKitChecking && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {liveKitChecking ? t("adminLiveAudio.checking") : t("adminLiveAudio.checkNow")}
@@ -484,7 +484,7 @@ export default function AdminDashboard() {
         </div>
 
         {liveKitCheckError && (
-          <p role="alert" className="mt-4 text-sm text-zrp-red">
+          <p role="alert" className="mt-4 text-sm text-duskvorn-red">
             {t("adminLiveAudio.checkFailed")}
           </p>
         )}
@@ -510,7 +510,7 @@ export default function AdminDashboard() {
       <div className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
         <div>
           <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-900 dark:text-white">
-            <Radio className="h-5 w-5 text-zrp-red" aria-hidden="true" />
+            <Radio className="h-5 w-5 text-duskvorn-red" aria-hidden="true" />
             {t("adminLiveAudio.liveRoomsTitle")}
           </h2>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -523,7 +523,7 @@ export default function AdminDashboard() {
             <Loader2 className="h-5 w-5 animate-spin text-gray-400" aria-hidden="true" />
           </div>
         ) : liveRoomsError ? (
-          <p role="alert" className="mt-4 text-sm text-zrp-red">
+          <p role="alert" className="mt-4 text-sm text-duskvorn-red">
             {t("adminLiveAudio.loadRoomsFailed")}
           </p>
         ) : liveRooms.length === 0 ? (
@@ -562,7 +562,7 @@ export default function AdminDashboard() {
                   onClick={() => handleForceEnd(room)}
                   disabled={endingRoomId === room.id}
                   aria-busy={endingRoomId === room.id}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zrp-red px-3 py-1.5 text-sm font-semibold text-zrp-red transition hover:bg-zrp-red hover:text-white disabled:opacity-50"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-duskvorn-red px-3 py-1.5 text-sm font-semibold text-duskvorn-red transition hover:bg-duskvorn-red hover:text-white disabled:opacity-50"
                 >
                   {endingRoomId === room.id && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {t("adminLiveAudio.forceEndButton")}
@@ -590,5 +590,5 @@ function LiveKitStatusIcon({ status }: { status: LiveKitHealthStatus }) {
   if (status === "not_configured") {
     return <HelpCircle className="h-5 w-5 shrink-0 text-gray-400" aria-hidden="true" />;
   }
-  return <XCircle className="h-5 w-5 shrink-0 text-zrp-red" aria-hidden="true" />;
+  return <XCircle className="h-5 w-5 shrink-0 text-duskvorn-red" aria-hidden="true" />;
 }

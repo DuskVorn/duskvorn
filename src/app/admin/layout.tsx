@@ -77,8 +77,8 @@ export default function AdminLayout({
   const isFullAdmin =
     session?.user?.isAdmin || session?.user?.role === "ADMIN";
 
-  // `label` carries a literal string for entries whose name is a ZRP
-  // product name rather than translatable copy ("ZRP News Network"),
+  // `label` carries a literal string for entries whose name is a DuskVorn
+  // product name rather than translatable copy ("DuskVorn News Network"),
   // the same way a product name is not translated anywhere else in the
   // app. Everything else keeps using the shared dictionary.
   const navItems: Array<{
@@ -109,7 +109,7 @@ export default function AdminLayout({
     },
     {
       href: "/admin/news-network",
-      label: "ZRP News Network",
+      label: "DuskVorn News Network",
       icon: Rss,
     },
     {
@@ -193,7 +193,7 @@ export default function AdminLayout({
             labelKey: "adminLaunchpad.title" as TranslationKey,
             icon: Rocket,
           },
-          // ZRP Live Gifts admin control center - gifts/coins are a real
+          // DuskVorn Live Gifts admin control center - gifts/coins are a real
           // money rail (CoinWallet funded by on-chain USDC, creator
           // payouts through the same platform-fee/charity split Tip
           // uses), same sensitivity bar as subscriptions/withdrawals
@@ -257,7 +257,7 @@ export default function AdminLayout({
       <div className="flex flex-col gap-6 md:flex-row">
         {/* Sidebar */}
         <aside className="flex-shrink-0 md:w-64">
-          <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-zrp-deepBlack">
+          <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-duskvorn-deepBlack">
             <h2 className="mb-4 text-lg font-bold text-gray-900 dark:text-white">
               {t("nav.admin")}
             </h2>
@@ -275,7 +275,7 @@ export default function AdminLayout({
                     href={item.href}
                     className={`flex items-center gap-3 rounded-lg px-3 py-2 transition ${
                       isActive
-                        ? "bg-zrp-red/10 text-zrp-red dark:bg-zrp-red/20 dark:text-zrp-red"
+                        ? "bg-duskvorn-red/10 text-duskvorn-red dark:bg-duskvorn-red/20 dark:text-duskvorn-red"
                         : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
                     }`}
                   >

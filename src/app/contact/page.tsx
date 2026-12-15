@@ -15,14 +15,14 @@ export default function ContactPage() {
     return parts.map((part, i) => {
       if (part === "{faq}") {
         return (
-          <Link key={i} href="/faq" className="text-zrp-red hover:underline">
+          <Link key={i} href="/faq" className="text-duskvorn-red hover:underline">
             {t("contact.faqLabel")}
           </Link>
         );
       }
       if (part === "{help}") {
         return (
-          <Link key={i} href="/help" className="text-zrp-red hover:underline">
+          <Link key={i} href="/help" className="text-duskvorn-red hover:underline">
             {t("contact.helpCenterLabel")}
           </Link>
         );
@@ -44,7 +44,7 @@ export default function ContactPage() {
             className="w-20 h-20 object-contain"
           />
         </div>
-        <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-zrp-red">
+        <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-duskvorn-red">
           {t("contact.title")}
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-400 mt-3">
@@ -63,7 +63,7 @@ export default function ContactPage() {
           </p>
           <a
             href="mailto:legal@duskvorn.com"
-            className="text-zrp-red hover:underline font-medium"
+            className="text-duskvorn-red hover:underline font-medium"
           >
             legal@duskvorn.com
           </a>
@@ -78,7 +78,7 @@ export default function ContactPage() {
           </p>
           <a
             href="mailto:legal@duskvorn.com"
-            className="text-zrp-red hover:underline font-medium"
+            className="text-duskvorn-red hover:underline font-medium"
           >
             legal@duskvorn.com
           </a>

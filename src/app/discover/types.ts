@@ -1,5 +1,5 @@
 /**
- * Client-side types for the ZRP Discover Vertical page
+ * Client-side types for the DuskVorn Discover Vertical page
  * (src/app/discover/page.tsx and src/components/discover/). Deliberately
  * separate from src/lib/discover/types.ts (the server-side DiscoverFeedItem
  * contract, imported by route handlers that also pull in `prisma`) -

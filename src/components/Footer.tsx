@@ -48,7 +48,7 @@ export default function Footer() {
   if (isImmersive) return null;
 
   const links: { href: string; label: string }[] = [
-    { href: "/about", label: t("nav.aboutZrp") },
+    { href: "/about", label: t("nav.aboutDuskVorn") },
     { href: "/help", label: t("footer.helpCenter") },
     { href: "/contact", label: t("footer.contact") },
     { href: "/charity", label: t("footer.charity") },
@@ -92,7 +92,7 @@ export default function Footer() {
                 */}
                 <Link
                   href={link.href}
-                  className="inline-flex items-center py-1 text-[13px] leading-5 text-gray-500 transition-colors hover:text-zrp-red dark:text-gray-500 dark:hover:text-zrp-red [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:py-0"
+                  className="inline-flex items-center py-1 text-[13px] leading-5 text-gray-500 transition-colors hover:text-duskvorn-red dark:text-gray-500 dark:hover:text-duskvorn-red [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:py-0"
                 >
                   {link.label}
                 </Link>
