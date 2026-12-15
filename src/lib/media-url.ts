@@ -12,7 +12,7 @@
  * controlled MP4 in the Shorts feed), and let arbitrary URLs be
  * labelled "video" so they surfaced in /api/videos.
  *
- * Every piece of media ZRP itself creates comes from exactly two
+ * Every piece of media DuskVorn itself creates comes from exactly two
  * places: UploadThing (all user uploads, via /api/uploadthing and
  * /api/upload) and GIPHY (the GIF picker, via /api/gifs/*). So that is
  * the allowlist for NEW posts. Existing rows are untouched - this is
@@ -77,7 +77,7 @@ export function parseMediaUrl(value: unknown): URL | null {
   return url;
 }
 
-/** True when the URL points at ZRP's own upload storage (UploadThing). */
+/** True when the URL points at DuskVorn's own upload storage (UploadThing). */
 export function isTrustedUploadUrl(value: unknown): boolean {
   const url = parseMediaUrl(value);
   if (!url) return false;
@@ -85,7 +85,7 @@ export function isTrustedUploadUrl(value: unknown): boolean {
   return UPLOAD_HOST_RULES.some((r) => matchesRule(host, r));
 }
 
-/** True when the URL is from any source ZRP itself hands out as media. */
+/** True when the URL is from any source DuskVorn itself hands out as media. */
 export function isAllowedMediaUrl(value: unknown): boolean {
   const url = parseMediaUrl(value);
   if (!url) return false;
@@ -99,10 +99,10 @@ export type MediaUrlValidation =
   | { ok: true }
   | { ok: false; error: string; url: string };
 
-export const UPLOAD_ONLY_ERROR = "Media must be uploaded through ZRP.";
+export const UPLOAD_ONLY_ERROR = "Media must be uploaded through DuskVorn.";
 
 /**
- * Validate URLs that may ONLY come from ZRP's own upload storage
+ * Validate URLs that may ONLY come from DuskVorn's own upload storage
  * (stories, music audio/covers/artist images, marketplace listing
  * media - none of which have a GIF picker). `allowExisting` lists the
  * values already stored on the row being edited: an update that merely
@@ -134,7 +134,7 @@ export function validateMediaUrls(urls: readonly unknown[]): MediaUrlValidation 
     if (!isAllowedMediaUrl(candidate)) {
       return {
         ok: false,
-        error: "Media must be uploaded through ZRP or chosen from the GIF picker.",
+        error: "Media must be uploaded through DuskVorn or chosen from the GIF picker.",
         url: typeof candidate === "string" ? candidate : String(candidate),
       };
     }
