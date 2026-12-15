@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Získajte pomoc s príspevkami, dozveďte sa viac o DuskVorn, alebo si len tak pokecajte!";
 "ai.chat.newChat" = "Nový chat";
 "ai.chat.inputPlaceholder" = "Spýtajte sa DuskVorn AI na čokoľvek...";
-"ai.chat.suggestionWhatIsZrp" = "Čo je DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Čo je DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Napíšte o charite";
 "ai.chat.charityFooter" = "🧡 35 % príjmov DuskVorn AI ide na charitu.";
 "ai.chat.poweredByDeepseek" = "Poháňané DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Uložte si príspevky a komentáre, ku ktorým sa chcete vrátiť, kliknutím na ikonu záložky.";
 "bookmarks.replyingTo" = "Odpoveď pre";
 "nav.more" = "Viac";
-"nav.aboutZrp" = "O DuskVorn";
+"nav.aboutDuskVorn" = "O DuskVorn";
 "footer.legalHeading" = "Právne informácie";
 "footer.termsOfService" = "Zmluvné podmienky";
 "footer.privacyPolicy" = "Zásady ochrany osobných údajov";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nebola nájdená žiadna hudba.";
 "search.noOpportunities" = "Neboli nájdené žiadne príležitosti.";
 "search.noMarketplace" = "Neboli nájdené žiadne ponuky.";
-"home.trendingOnZrp" = "Trenduje na DuskVorn";
+"home.trendingOnDuskVorn" = "Trenduje na DuskVorn";
 "explore.postCount" = "{n} príspevkov";
 "explore.title" = "Objaviť";
 "footer.contactSupport" = "Kontaktovať podporu";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Skóre sa automaticky počíta z dostupných signálov dôvery DuskVorn.";
 "trust.statPosts" = "Príspevky";
 "trust.statFollowers" = "Sledovatelia";
-"trust.statOnZrp" = "Na DuskVorn";
+"trust.statOnDuskVorn" = "Na DuskVorn";
 "trust.accountHistoryTitle" = "História účtu";
 "trust.joinedIn" = "Pripojil(a) sa k DuskVorn v {date}.";
 "trust.accountAgeLabel" = "Vek účtu:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Popis je povinný.";
 "profile.impact" = "Dosah: ${amount} venovaných na charitu";
 "profile.charityNote" = "{pct} % zisku ide na charitu";
-"profile.milestoneYearsOnZRP" = "{n}r na DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n}r na DuskVorn";
 "profile.milestoneSixMonths" = "6 mesiacov na DuskVorn";
 "profile.milestoneNewMember" = "Nový člen";
 "profile.milestonePosts500" = "500+ príspevkov";

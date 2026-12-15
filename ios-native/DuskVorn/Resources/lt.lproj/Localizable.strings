@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Gaukite pagalbos rašant įrašus, sužinokite apie DuskVorn arba tiesiog pasikalbėkite!";
 "ai.chat.newChat" = "Naujas pokalbis";
 "ai.chat.inputPlaceholder" = "Užduokite DuskVorn AI bet kokį klausimą...";
-"ai.chat.suggestionWhatIsZrp" = "Kas yra DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Kas yra DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Parašyk apie labdarą";
 "ai.chat.charityFooter" = "🧡 35 % DuskVorn AI pajamų skiriama labdarai.";
 "ai.chat.poweredByDeepseek" = "Veikia su DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Išsaugokite įrašus ir komentarus, prie kurių norite sugrįžti, paspausdami žymės piktogramą.";
 "bookmarks.replyingTo" = "Atsakoma";
 "nav.more" = "Daugiau";
-"nav.aboutZrp" = "Apie DuskVorn";
+"nav.aboutDuskVorn" = "Apie DuskVorn";
 "footer.legalHeading" = "Teisinė informacija";
 "footer.termsOfService" = "Naudojimo sąlygos";
 "footer.privacyPolicy" = "Privatumo politika";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Muzikos nerasta.";
 "search.noOpportunities" = "Galimybių nerasta.";
 "search.noMarketplace" = "Skelbimų nerasta.";
-"home.trendingOnZrp" = "Populiaru DuskVorn platformoje";
+"home.trendingOnDuskVorn" = "Populiaru DuskVorn platformoje";
 "explore.postCount" = "{n} įrašų";
 "explore.title" = "Atraskite";
 "footer.contactSupport" = "Susisiekti su pagalba";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Įvertis automatiškai skaičiuojamas iš prieinamų DuskVorn pasitikėjimo signalų.";
 "trust.statPosts" = "Įrašai";
 "trust.statFollowers" = "Sekėjai";
-"trust.statOnZrp" = "DuskVorn platformoje";
+"trust.statOnDuskVorn" = "DuskVorn platformoje";
 "trust.accountHistoryTitle" = "Paskyros istorija";
 "trust.joinedIn" = "Prisijungė prie DuskVorn {date}.";
 "trust.accountAgeLabel" = "Paskyros amžius:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Būtina nurodyti aprašymą.";
 "profile.impact" = "Poveikis: ${amount} paaukota labdarai";
 "profile.charityNote" = "{pct} % pelno skiriama labdarai";
-"profile.milestoneYearsOnZRP" = "{n} m. DuskVorn platformoje";
+"profile.milestoneYearsOnDuskVorn" = "{n} m. DuskVorn platformoje";
 "profile.milestoneSixMonths" = "6 mėnesiai DuskVorn platformoje";
 "profile.milestoneNewMember" = "Naujas narys";
 "profile.milestonePosts500" = "500+ įrašų";

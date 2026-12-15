@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Ikseb għajnuna bil-posts, tgħallem dwar DuskVorn, jew sempliċement iċċettja!";
 "ai.chat.newChat" = "Chat ġdida";
 "ai.chat.inputPlaceholder" = "Staqsi lil DuskVorn AI kwalunkwe ħaġa...";
-"ai.chat.suggestionWhatIsZrp" = "X'inhi DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "X'inhi DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Ikteb dwar il-karità";
 "ai.chat.charityFooter" = "🧡 35% tad-dħul ta' DuskVorn AI imur għall-karità.";
 "ai.chat.poweredByDeepseek" = "Imħaddma minn DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Salva posts u kummenti li tixtieq terġa' tara billi tikklikkja l-ikona tal-immarkar.";
 "bookmarks.replyingTo" = "Qed iwieġeb lil";
 "nav.more" = "Aktar";
-"nav.aboutZrp" = "Dwar DuskVorn";
+"nav.aboutDuskVorn" = "Dwar DuskVorn";
 "footer.legalHeading" = "Legali";
 "footer.termsOfService" = "Termini tas-Servizz";
 "footer.privacyPolicy" = "Politika tal-Privatezza";
@@ -396,7 +396,7 @@
 "search.noMusic" = "L-ebda mużika ma nstabet.";
 "search.noOpportunities" = "L-ebda opportunità ma nstabet.";
 "search.noMarketplace" = "L-ebda listing ma nstab.";
-"home.trendingOnZrp" = "Popolari fuq DuskVorn";
+"home.trendingOnDuskVorn" = "Popolari fuq DuskVorn";
 "explore.postCount" = "{n} pubblikazzjonijiet";
 "explore.title" = "Esplora";
 "footer.contactSupport" = "Ikkuntattja l-Appoġġ";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Il-punteġġ jiġi kkalkulat awtomatikament mis-sinjali disponibbli ta' fiduċja ta' DuskVorn.";
 "trust.statPosts" = "Pubblikazzjonijiet";
 "trust.statFollowers" = "Segwaċi";
-"trust.statOnZrp" = "Fuq DuskVorn";
+"trust.statOnDuskVorn" = "Fuq DuskVorn";
 "trust.accountHistoryTitle" = "Storja tal-kont";
 "trust.joinedIn" = "Ingħaqad ma' DuskVorn fi {date}.";
 "trust.accountAgeLabel" = "Età tal-kont:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Deskrizzjoni hija obbligatorja.";
 "profile.impact" = "Impatt: ${amount} ikkontribwiti għall-karità";
 "profile.charityNote" = "{pct}% tal-profitti jmorru għall-karità";
-"profile.milestoneYearsOnZRP" = "{n} sena/snin fuq DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} sena/snin fuq DuskVorn";
 "profile.milestoneSixMonths" = "6 xhur fuq DuskVorn";
 "profile.milestoneNewMember" = "Membru ġdid";
 "profile.milestonePosts500" = "500+ post";

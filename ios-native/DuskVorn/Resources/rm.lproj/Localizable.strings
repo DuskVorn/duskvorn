@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Survegni agid cun contribuziuns, emprendi davart DuskVorn, u simplamain discurri!";
 "ai.chat.newChat" = "Nov chat";
 "ai.chat.inputPlaceholder" = "Dumondai insatge a DuskVorn IA…";
-"ai.chat.suggestionWhatIsZrp" = "Tge è DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Tge è DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Scriver davart la chargità";
 "ai.chat.charityFooter" = "🧡 35 % dal retgav da DuskVorn IA van a la chargità.";
 "ai.chat.poweredByDeepseek" = "Basà sin DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Salvai contribuziuns e coments che Vus vulais reveder cliccond sin l'icona da favurit.";
 "bookmarks.replyingTo" = "En resposta a";
 "nav.more" = "Dapli";
-"nav.aboutZrp" = "Davart DuskVorn";
+"nav.aboutDuskVorn" = "Davart DuskVorn";
 "footer.legalHeading" = "Giuridic";
 "footer.termsOfService" = "Termins da servetsch";
 "footer.privacyPolicy" = "Directiva da protecziun da datas";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nagina musica chattada.";
 "search.noOpportunities" = "Naginas occasiuns chattadas.";
 "search.noMarketplace" = "Naginas annunzias chattadas.";
-"home.trendingOnZrp" = "En tendenza sin DuskVorn";
+"home.trendingOnDuskVorn" = "En tendenza sin DuskVorn";
 "explore.postCount" = "{n} contribuziuns";
 "explore.title" = "Explorar";
 "footer.contactSupport" = "Contactar il support";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Il score vegn calculà automaticamain dals segnals da fiducia da DuskVorn disponibels.";
 "trust.statPosts" = "Contribuziuns";
 "trust.statFollowers" = "Suandaders";
-"trust.statOnZrp" = "Sin DuskVorn";
+"trust.statOnDuskVorn" = "Sin DuskVorn";
 "trust.accountHistoryTitle" = "Istorgia dal conto";
 "trust.joinedIn" = "Participà a DuskVorn en {date}.";
 "trust.accountAgeLabel" = "Vegliadetgna dal conto:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Ina descripziun è obligatorica.";
 "profile.impact" = "Impact: ${amount} contribuì a la chargità";
 "profile.charityNote" = "{pct} % dal gudogn van a la chargità";
-"profile.milestoneYearsOnZRP" = "{n} onn(s) sin DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} onn(s) sin DuskVorn";
 "profile.milestoneSixMonths" = "6 mais sin DuskVorn";
 "profile.milestoneNewMember" = "Nov commember";
 "profile.milestonePosts500" = "500+ contribuziuns";
