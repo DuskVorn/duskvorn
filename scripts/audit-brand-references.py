@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 NEEDLE = "".join(("z", "r", "p"))
-LEGACY_WORD = re.compile(r"\\b" + re.escape(NEEDLE) + r"\\b", re.IGNORECASE)
+LEGACY_WORD = re.compile(r"\b" + re.escape(NEEDLE) + r"\b", re.IGNORECASE)
 SKIP = {
     ".git", "node_modules", ".next", "dist", "build", "target",
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
@@ -31,7 +31,7 @@ result = subprocess.run(
     check=True,
     stdout=subprocess.PIPE,
 )
-tracked_paths = (item for item in result.stdout.split(b"\\0") if item)
+tracked_paths = (item for item in result.stdout.split(b"\0") if item)
 
 for raw_path in tracked_paths:
     rel = raw_path.decode("utf-8", errors="surrogateescape")
@@ -52,7 +52,7 @@ for raw_path in tracked_paths:
     try:
         with path.open("r", encoding="utf-8", errors="strict") as handle:
             for number, line in enumerate(handle, 1):
-                if "\\x00" in line:
+                if "\x00" in line:
                     break
                 if not LEGACY_WORD.search(line):
                     continue
