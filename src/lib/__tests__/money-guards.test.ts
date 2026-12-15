@@ -63,8 +63,8 @@ describe("isAuthorizedCronRequest", () => {
 
 describe("validateApiKey plan enforcement", () => {
   function apiReq() {
-    return new NextRequest("https://zrp.one/api/external/me", {
-      headers: { authorization: "Bearer zrp_testkey" },
+    return new NextRequest("https://duskvorn.com/api/external/me", {
+      headers: { authorization: "Bearer duskvorn_testkey" },
     });
   }
 

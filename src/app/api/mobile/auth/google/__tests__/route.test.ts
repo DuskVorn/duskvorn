@@ -33,7 +33,7 @@ import type { NextResponse } from "next/server";
 const mockedEncode = vi.mocked(encode);
 
 function req(body: unknown) {
-  return new NextRequest("https://zrp.one/api/mobile/auth/google", {
+  return new NextRequest("https://duskvorn.com/api/mobile/auth/google", {
     method: "POST",
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
@@ -51,7 +51,7 @@ async function callPOST(request: NextRequest): Promise<NextResponse> {
 
 function payload(overrides: Partial<{ email: string; email_verified: boolean; name: string; picture: string }> = {}) {
   return {
-    email: "leo@zrp.one",
+    email: "leo@duskvorn.com",
     email_verified: true,
     name: "Leo",
     picture: "https://example.com/avatar.jpg",
@@ -61,7 +61,7 @@ function payload(overrides: Partial<{ email: string; email_verified: boolean; na
 
 const EXISTING_USER = {
   id: "user_1",
-  email: "leo@zrp.one",
+  email: "leo@duskvorn.com",
   name: "Leo",
   username: "leo",
   isAdmin: false,
@@ -77,7 +77,7 @@ const EXISTING_USER = {
 const NEW_USER = {
   ...EXISTING_USER,
   id: "user_2",
-  email: "brandnew@zrp.one",
+  email: "brandnew@duskvorn.com",
   username: "brandnew_a1b2",
   onboardingCompleted: false,
 };
@@ -88,7 +88,7 @@ describe("POST /api/mobile/auth/google", () => {
     findOrCreateOAuthUser.mockReset();
     mockedEncode.mockClear();
     process.env.NEXTAUTH_SECRET = "test-secret";
-    process.env.NEXTAUTH_URL = "https://zrp.one";
+    process.env.NEXTAUTH_URL = "https://duskvorn.com";
     process.env.GOOGLE_CLIENT_ID = "test-web-client-id";
     process.env.GOOGLE_MOBILE_CLIENT_ID = "test-mobile-client-id";
   });
@@ -100,7 +100,7 @@ describe("POST /api/mobile/auth/google", () => {
   });
 
   it("400s on an unparseable body", async () => {
-    const badReq = new NextRequest("https://zrp.one/api/mobile/auth/google", {
+    const badReq = new NextRequest("https://duskvorn.com/api/mobile/auth/google", {
       method: "POST",
       body: "not json",
     });
@@ -122,7 +122,7 @@ describe("POST /api/mobile/auth/google", () => {
     const body = await res.json();
     expect(body.user.id).toBe("user_1");
     expect(body.user.username).toBe("leo");
-    expect(findOrCreateOAuthUser).toHaveBeenCalledWith("leo@zrp.one", "Leo", "https://example.com/avatar.jpg");
+    expect(findOrCreateOAuthUser).toHaveBeenCalledWith("leo@duskvorn.com", "Leo", "https://example.com/avatar.jpg");
   });
 
   // Scenario: brand-new user - no existing account for this email,
@@ -130,7 +130,7 @@ describe("POST /api/mobile/auth/google", () => {
   // onboardingCompleted:false is what the client uses to route into
   // the onboarding flow instead of straight to Home.
   it("creates a new account for a first-time Google sign-in and flags onboarding as incomplete", async () => {
-    verifyIdToken.mockResolvedValueOnce({ getPayload: () => payload({ email: "brandnew@zrp.one" }) });
+    verifyIdToken.mockResolvedValueOnce({ getPayload: () => payload({ email: "brandnew@duskvorn.com" }) });
     findOrCreateOAuthUser.mockResolvedValueOnce(NEW_USER);
 
     const res = await callPOST(req({ idToken: "valid.token" }));

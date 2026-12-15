@@ -14,7 +14,7 @@ function ipFor(testIndex: number) {
 }
 
 function req(ip: string, body: unknown = { postId: "does-not-exist", eventType: "IMPRESSION" }) {
-  return new NextRequest("https://zrp.one/api/discover/events", {
+  return new NextRequest("https://duskvorn.com/api/discover/events", {
     method: "POST",
     headers: { "x-forwarded-for": ip, "content-type": "application/json" },
     body: JSON.stringify(body),

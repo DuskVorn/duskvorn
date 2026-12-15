@@ -55,9 +55,9 @@ function jsonReq(url: string, method: string, body: unknown) {
 }
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
 
-const GOOD_IMG = "https://zrp1abc.ufs.sh/f/LISTIMGKEYaaaaaaaaaaaaaaaaaa";
+const GOOD_IMG = "https://duskvorn1abc.ufs.sh/f/LISTIMGKEYaaaaaaaaaaaaaaaaaa";
 const GOOD_IMG2 = "https://utfs.io/f/LISTIMGKEYbbbbbbbbbbbbbbbbbb";
-const GOOD_VIDEO = "https://zrp1abc.ufs.sh/f/LISTVIDKEYcccccccccccccccccc";
+const GOOD_VIDEO = "https://duskvorn1abc.ufs.sh/f/LISTVIDKEYcccccccccccccccccc";
 const BAD_URLS = [
   "https://evil.example/car.jpg",
   "http://utfs.io/f/plain.jpg",
@@ -109,7 +109,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Marketplace listing media trust + storage 
   it("POST /api/listings accepts UploadThing photos and video", async () => {
     const user = await createUser();
     asUser(user.id);
-    const res = (await createListing(jsonReq("https://zrp.one/api/listings", "POST", { ...base, imageUrls: [GOOD_IMG, GOOD_IMG2], videoUrl: GOOD_VIDEO })))!;
+    const res = (await createListing(jsonReq("https://duskvorn.com/api/listings", "POST", { ...base, imageUrls: [GOOD_IMG, GOOD_IMG2], videoUrl: GOOD_VIDEO })))!;
     expect(res.status).toBe(201);
     const { listing } = await res.json();
     expect(listing.imageUrls).toEqual([GOOD_IMG, GOOD_IMG2]);
@@ -121,9 +121,9 @@ describe.skipIf(!hasRealDatabaseUrl)("Marketplace listing media trust + storage 
     const user = await createUser();
     asUser(user.id);
     for (const bad of BAD_URLS) {
-      const r1 = (await createListing(jsonReq("https://zrp.one/api/listings", "POST", { ...base, imageUrls: [GOOD_IMG, bad] })))!;
+      const r1 = (await createListing(jsonReq("https://duskvorn.com/api/listings", "POST", { ...base, imageUrls: [GOOD_IMG, bad] })))!;
       expect(r1.status, `image ${bad}`).toBe(400);
-      const r2 = (await createListing(jsonReq("https://zrp.one/api/listings", "POST", { ...base, imageUrls: [GOOD_IMG], videoUrl: bad })))!;
+      const r2 = (await createListing(jsonReq("https://duskvorn.com/api/listings", "POST", { ...base, imageUrls: [GOOD_IMG], videoUrl: bad })))!;
       expect(r2.status, `video ${bad}`).toBe(400);
     }
     expect(await prisma.listing.count({ where: { sellerId: user.id } })).toBe(0);
@@ -136,23 +136,23 @@ describe.skipIf(!hasRealDatabaseUrl)("Marketplace listing media trust + storage 
       data: { ...base, sellerId: user.id, category: "OTHER_LUXURY", imageUrls: ["https://legacy-cdn.example/old.jpg"], status: "PENDING_REVIEW" },
     });
     // Edit form re-sends the existing photo with a new title: must keep working.
-    const same = await updateListing(jsonReq("https://zrp.one/x", "PUT", { title: "Renamed", imageUrls: ["https://legacy-cdn.example/old.jpg"] }), params(legacy.id));
+    const same = await updateListing(jsonReq("https://duskvorn.com/x", "PUT", { title: "Renamed", imageUrls: ["https://legacy-cdn.example/old.jpg"] }), params(legacy.id));
     expect(same.status).toBe(200);
 
     for (const bad of BAD_URLS) {
-      const r = await updateListing(jsonReq("https://zrp.one/x", "PUT", { imageUrls: ["https://legacy-cdn.example/old.jpg", bad] }), params(legacy.id));
+      const r = await updateListing(jsonReq("https://duskvorn.com/x", "PUT", { imageUrls: ["https://legacy-cdn.example/old.jpg", bad] }), params(legacy.id));
       expect(r.status, `image ${bad}`).toBe(400);
-      const v = await updateListing(jsonReq("https://zrp.one/x", "PUT", { videoUrl: bad }), params(legacy.id));
+      const v = await updateListing(jsonReq("https://duskvorn.com/x", "PUT", { videoUrl: bad }), params(legacy.id));
       expect(v.status, `video ${bad}`).toBe(400);
     }
 
-    const good = await updateListing(jsonReq("https://zrp.one/x", "PUT", { imageUrls: [GOOD_IMG], videoUrl: GOOD_VIDEO }), params(legacy.id));
+    const good = await updateListing(jsonReq("https://duskvorn.com/x", "PUT", { imageUrls: [GOOD_IMG], videoUrl: GOOD_VIDEO }), params(legacy.id));
     expect(good.status).toBe(200);
     const { listing } = await good.json();
     expect(listing.imageUrls).toEqual([GOOD_IMG]);
     expect(listing.videoUrl).toBe(GOOD_VIDEO);
 
-    const cleared = await updateListing(jsonReq("https://zrp.one/x", "PUT", { videoUrl: null }), params(legacy.id));
+    const cleared = await updateListing(jsonReq("https://duskvorn.com/x", "PUT", { videoUrl: null }), params(legacy.id));
     expect(cleared.status).toBe(200);
     expect((await cleared.json()).listing.videoUrl).toBeNull();
   });
@@ -162,7 +162,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Marketplace listing media trust + storage 
     const listing = await prisma.listing.create({ data: { ...base, sellerId: owner.id, category: "OTHER_LUXURY", imageUrls: [GOOD_IMG], status: "ACTIVE" } });
     const other = await createUser("other");
     asUser(other.id);
-    const res = await updateListing(jsonReq("https://zrp.one/x", "PUT", { imageUrls: [GOOD_IMG2] }), params(listing.id));
+    const res = await updateListing(jsonReq("https://duskvorn.com/x", "PUT", { imageUrls: [GOOD_IMG2] }), params(listing.id));
     expect(res.status).toBe(403);
   });
 
@@ -176,11 +176,11 @@ describe.skipIf(!hasRealDatabaseUrl)("Marketplace listing media trust + storage 
     const listing = await prisma.listing.create({
       data: {
         ...base, sellerId: attacker.id, category: "OTHER_LUXURY", status: "ACTIVE",
-        imageUrls: [`https://zrp1abc.ufs.sh/f/${victimKey}`, `https://utfs.io/f/${ownKey}`],
+        imageUrls: [`https://duskvorn1abc.ufs.sh/f/${victimKey}`, `https://utfs.io/f/${ownKey}`],
       },
     });
     asUser(attacker.id);
-    const res = await deleteListing(new NextRequest("https://zrp.one/x", { method: "DELETE" }), params(listing.id));
+    const res = await deleteListing(new NextRequest("https://duskvorn.com/x", { method: "DELETE" }), params(listing.id));
     expect(res.status).toBe(200);
     const deleted = deleteUploadThingKeys.mock.calls.flatMap((c) => c[0] as string[]);
     expect(deleted).not.toContain(victimKey);

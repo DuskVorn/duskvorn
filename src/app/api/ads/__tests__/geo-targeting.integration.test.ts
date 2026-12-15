@@ -80,7 +80,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/ads/serve - country targeting (in
     const chCampaign = await makeCampaign(advertiser.id, ["CH"]);
 
     getVerifiedToken.mockResolvedValueOnce({ id: viewer.id });
-    const res = await GET(new NextRequest("https://zrp.one/api/ads/serve"));
+    const res = await GET(new NextRequest("https://duskvorn.com/api/ads/serve"));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ad).not.toBeNull();
@@ -106,7 +106,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/ads/serve - country targeting (in
     await makeCampaign(advertiser.id, ["DE"]);
 
     getVerifiedToken.mockResolvedValueOnce({ id: viewer.id });
-    const res = await GET(new NextRequest("https://zrp.one/api/ads/serve"));
+    const res = await GET(new NextRequest("https://duskvorn.com/api/ads/serve"));
     const body = await res.json();
     // Either null (no eligible ad) or, if some other untargeted campaign
     // exists from a prior test run, definitely not the DE-only one.
@@ -124,7 +124,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/ads/serve - country targeting (in
     const untargeted = await makeCampaign(advertiser.id, []);
 
     getVerifiedToken.mockResolvedValueOnce(null);
-    const res = await GET(new NextRequest("https://zrp.one/api/ads/serve"));
+    const res = await GET(new NextRequest("https://duskvorn.com/api/ads/serve"));
     const body = await res.json();
     expect(body.ad).not.toBeNull();
     expect(body.ad.campaignId).toBe(untargeted.id);

@@ -32,7 +32,7 @@ function jsonReq(url: string, method: string, body: unknown) {
 }
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
 
-const GOOD_AUDIO = "https://zrp1abc.ufs.sh/f/AUDIOKEYaaaaaaaaaaaaaaaaaaaa";
+const GOOD_AUDIO = "https://duskvorn1abc.ufs.sh/f/AUDIOKEYaaaaaaaaaaaaaaaaaaaa";
 const GOOD_COVER = "https://utfs.io/f/COVERKEYbbbbbbbbbbbbbbbbbbbb";
 const BAD_URLS = [
   "https://evil.example/song.mp3",
@@ -85,7 +85,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
     const { user, artist } = await createUserWithArtist();
     asUser(user.id);
     const res = await createTrack(
-      jsonReq("https://zrp.one/api/music/tracks", "POST", {
+      jsonReq("https://duskvorn.com/api/music/tracks", "POST", {
         title: "Song", artistId: artist.id, audioUrl: GOOD_AUDIO, coverUrl: GOOD_COVER,
         audioKey: "VICTIMS_AUDIO_KEY", coverKey: "VICTIMS_COVER_KEY", // must be ignored
       })
@@ -101,9 +101,9 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
     const { user, artist } = await createUserWithArtist();
     asUser(user.id);
     for (const bad of BAD_URLS) {
-      const r1 = await createTrack(jsonReq("https://zrp.one/api/music/tracks", "POST", { title: "x", artistId: artist.id, audioUrl: bad }));
+      const r1 = await createTrack(jsonReq("https://duskvorn.com/api/music/tracks", "POST", { title: "x", artistId: artist.id, audioUrl: bad }));
       expect(r1.status, `audio ${bad}`).toBe(400);
-      const r2 = await createTrack(jsonReq("https://zrp.one/api/music/tracks", "POST", { title: "x", artistId: artist.id, audioUrl: GOOD_AUDIO, coverUrl: bad }));
+      const r2 = await createTrack(jsonReq("https://duskvorn.com/api/music/tracks", "POST", { title: "x", artistId: artist.id, audioUrl: GOOD_AUDIO, coverUrl: bad }));
       expect(r2.status, `cover ${bad}`).toBe(400);
     }
     expect(await prisma.musicTrack.count({ where: { artistId: artist.id } })).toBe(0);
@@ -116,14 +116,14 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
       data: { title: "Legacy", artistId: artist.id, audioUrl: GOOD_AUDIO, coverUrl: "https://legacy-cdn.example/old.jpg", status: "PUBLISHED" },
     });
     // The edit form re-sends the existing cover with a title change: must keep working.
-    const same = await patchTrack(jsonReq("https://zrp.one/x", "PATCH", { title: "Renamed", coverUrl: "https://legacy-cdn.example/old.jpg" }), params(legacy.id));
+    const same = await patchTrack(jsonReq("https://duskvorn.com/x", "PATCH", { title: "Renamed", coverUrl: "https://legacy-cdn.example/old.jpg" }), params(legacy.id));
     expect(same.status).toBe(200);
     expect((await same.json()).title).toBe("Renamed");
 
-    const bad = await patchTrack(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: "https://evil.example/new.jpg", coverKey: "VICTIM" }), params(legacy.id));
+    const bad = await patchTrack(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: "https://evil.example/new.jpg", coverKey: "VICTIM" }), params(legacy.id));
     expect(bad.status).toBe(400);
 
-    const good = await patchTrack(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: GOOD_COVER, coverKey: "VICTIM_KEY_MUST_BE_IGNORED" }), params(legacy.id));
+    const good = await patchTrack(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: GOOD_COVER, coverKey: "VICTIM_KEY_MUST_BE_IGNORED" }), params(legacy.id));
     expect(good.status).toBe(200);
     const updated = await good.json();
     expect(updated.coverUrl).toBe(GOOD_COVER);
@@ -141,14 +141,14 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
     const track = await prisma.musicTrack.create({
       data: {
         title: "Stolen", artistId: artist.id, status: "PUBLISHED",
-        audioUrl: `https://zrp1abc.ufs.sh/f/${victimKey}`, audioKey: victimKey,
+        audioUrl: `https://duskvorn1abc.ufs.sh/f/${victimKey}`, audioKey: victimKey,
         coverUrl: `https://utfs.io/f/ONLYMINE${randomUUID().replace(/-/g, "")}`,
       },
     });
     const ownCoverKey = track.coverUrl!.split("/").pop()!;
 
     asUser(attacker.id);
-    const res = await deleteTrack(new NextRequest("https://zrp.one/x", { method: "DELETE" }), params(track.id));
+    const res = await deleteTrack(new NextRequest("https://duskvorn.com/x", { method: "DELETE" }), params(track.id));
     expect(res.status).toBe(200);
 
     const deletedKeys = deleteUploadThingKeys.mock.calls.flatMap((c) => c[0] as string[]);
@@ -160,20 +160,20 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
   it("POST/PATCH /api/music/albums enforce trusted covers and server-derived keys", async () => {
     const { user, artist } = await createUserWithArtist();
     asUser(user.id);
-    const bad = await createAlbum(jsonReq("https://zrp.one/api/music/albums", "POST", { artistId: artist.id, title: "A", coverUrl: "https://evil.example/c.jpg" }));
+    const bad = await createAlbum(jsonReq("https://duskvorn.com/api/music/albums", "POST", { artistId: artist.id, title: "A", coverUrl: "https://evil.example/c.jpg" }));
     expect(bad.status).toBe(400);
-    const good = await createAlbum(jsonReq("https://zrp.one/api/music/albums", "POST", { artistId: artist.id, title: "A", coverUrl: GOOD_COVER, coverKey: "VICTIM" }));
+    const good = await createAlbum(jsonReq("https://duskvorn.com/api/music/albums", "POST", { artistId: artist.id, title: "A", coverUrl: GOOD_COVER, coverKey: "VICTIM" }));
     expect(good.status).toBe(201);
     const album = await good.json();
     expect(album.coverKey).toBe("COVERKEYbbbbbbbbbbbbbbbbbbbb");
 
     for (const badUrl of BAD_URLS) {
-      const r = await patchAlbum(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: badUrl }), params(album.id));
+      const r = await patchAlbum(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: badUrl }), params(album.id));
       expect(r.status, badUrl).toBe(400);
     }
-    const resend = await patchAlbum(jsonReq("https://zrp.one/x", "PATCH", { title: "B", coverUrl: GOOD_COVER }), params(album.id));
+    const resend = await patchAlbum(jsonReq("https://duskvorn.com/x", "PATCH", { title: "B", coverUrl: GOOD_COVER }), params(album.id));
     expect(resend.status).toBe(200);
-    const cleared = await patchAlbum(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: null }), params(album.id));
+    const cleared = await patchAlbum(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: null }), params(album.id));
     expect(cleared.status).toBe(200);
     expect((await cleared.json()).coverUrl).toBeNull();
   });
@@ -185,7 +185,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
     const album = await prisma.musicAlbum.create({ data: { artistId: artist.id, title: "Shared", coverUrl: shared, coverKey: sharedKey } });
     await prisma.musicTrack.create({ data: { title: "T", artistId: artist.id, audioUrl: GOOD_AUDIO, coverUrl: shared, status: "PUBLISHED" } });
     asUser(user.id);
-    const res = await deleteAlbum(new Request("https://zrp.one/x", { method: "DELETE" }), params(album.id));
+    const res = await deleteAlbum(new Request("https://duskvorn.com/x", { method: "DELETE" }), params(album.id));
     expect(res.status).toBe(200);
     expect(deleteUploadThingKeys.mock.calls.flatMap((c) => c[0] as string[])).not.toContain(sharedKey);
   });
@@ -195,10 +195,10 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
     const { user } = await createUserWithArtist();
     asUser(user.id);
     const playlist = await prisma.musicPlaylist.create({ data: { userId: user.id, name: "P", coverUrl: "https://legacy-cdn.example/p.jpg" } });
-    expect((await patchPlaylist(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: "https://evil.example/p.jpg" }), params(playlist.id))).status).toBe(400);
-    expect((await patchPlaylist(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: "data:image/png;base64,AA" }), params(playlist.id))).status).toBe(400);
-    expect((await patchPlaylist(jsonReq("https://zrp.one/x", "PATCH", { name: "Q", coverUrl: "https://legacy-cdn.example/p.jpg" }), params(playlist.id))).status).toBe(200);
-    const ok = await patchPlaylist(jsonReq("https://zrp.one/x", "PATCH", { coverUrl: GOOD_COVER }), params(playlist.id));
+    expect((await patchPlaylist(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: "https://evil.example/p.jpg" }), params(playlist.id))).status).toBe(400);
+    expect((await patchPlaylist(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: "data:image/png;base64,AA" }), params(playlist.id))).status).toBe(400);
+    expect((await patchPlaylist(jsonReq("https://duskvorn.com/x", "PATCH", { name: "Q", coverUrl: "https://legacy-cdn.example/p.jpg" }), params(playlist.id))).status).toBe(200);
+    const ok = await patchPlaylist(jsonReq("https://duskvorn.com/x", "PATCH", { coverUrl: GOOD_COVER }), params(playlist.id));
     expect(ok.status).toBe(200);
     expect((await ok.json()).coverUrl).toBe(GOOD_COVER);
   });
@@ -208,13 +208,13 @@ describe.skipIf(!hasRealDatabaseUrl)("Music media trust + storage ownership (int
     const { user } = await createUserWithArtist();
     asUser(user.id);
     for (const bad of BAD_URLS) {
-      expect((await upsertArtist(jsonReq("https://zrp.one/api/music/artists", "POST", { avatarUrl: bad }))).status, bad).toBe(400);
-      expect((await upsertArtist(jsonReq("https://zrp.one/api/music/artists", "POST", { bannerUrl: bad }))).status, bad).toBe(400);
+      expect((await upsertArtist(jsonReq("https://duskvorn.com/api/music/artists", "POST", { avatarUrl: bad }))).status, bad).toBe(400);
+      expect((await upsertArtist(jsonReq("https://duskvorn.com/api/music/artists", "POST", { bannerUrl: bad }))).status, bad).toBe(400);
     }
-    const ok = await upsertArtist(jsonReq("https://zrp.one/api/music/artists", "POST", { avatarUrl: GOOD_COVER, bannerUrl: "https://zrp1abc.ufs.sh/f/BANNERKEY" }));
+    const ok = await upsertArtist(jsonReq("https://duskvorn.com/api/music/artists", "POST", { avatarUrl: GOOD_COVER, bannerUrl: "https://duskvorn1abc.ufs.sh/f/BANNERKEY" }));
     expect(ok.status).toBe(200);
     const body = await ok.json();
     expect(body.avatarUrl).toBe(GOOD_COVER);
-    expect(body.bannerUrl).toBe("https://zrp1abc.ufs.sh/f/BANNERKEY");
+    expect(body.bannerUrl).toBe("https://duskvorn1abc.ufs.sh/f/BANNERKEY");
   });
 });

@@ -10,7 +10,7 @@ import { getClientIpFromHeaders, getRequestIp } from "../rate-limit";
 // caller rotate a fake header value to escape every rate limit.
 
 function req(headers: Record<string, string>) {
-  return new NextRequest("https://zrp.one/api/anything", { headers });
+  return new NextRequest("https://duskvorn.com/api/anything", { headers });
 }
 
 describe("getClientIpFromHeaders / getRequestIp (trusted-proxy semantics)", () => {
