@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 /**
  * GET /api/discover
  * ============================================================
- * ZRP Discover's vertical-video feed - see docs/discover-backend.md for
+ * DuskVorn Discover's vertical-video feed - see docs/discover-backend.md for
  * the full contract. Supports anonymous browsing (same as the existing
  * GET /api/videos Shorts feed and GET /api/posts/explore): personalized
  * viewer state (liked/saved/reposted/followsAuthor) is only populated

@@ -12,7 +12,7 @@ type RouteContext = {
 /**
  * GET /api/news/[slug]
  *
- * Returns one published ZRP News article.
+ * Returns one published DuskVorn News article.
  *
  * Also increments the article view counter.
  */
@@ -96,7 +96,7 @@ export async function GET(
       },
     });
   } catch (error) {
-    console.error("ZRP News article GET error:", error);
+    console.error("DuskVorn News article GET error:", error);
 
     return NextResponse.json(
       {
