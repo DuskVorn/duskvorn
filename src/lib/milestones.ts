@@ -1,4 +1,4 @@
-// Real profile milestones ("years on ZRP", post-count and follower-count
+// Real profile milestones ("years on DuskVorn", post-count and follower-count
 // badges), computed once here from real account data instead of being
 // duplicated per client. This used to live only in
 // src/app/profile/[username]/page.tsx as a client-side function - not
@@ -29,7 +29,7 @@ export function computeMilestones(input: {
   const monthsSinceJoin = (Date.now() - joined.getTime()) / (1000 * 60 * 60 * 24 * 30.44);
 
   if (monthsSinceJoin >= 12) {
-    facts.push({ key: "years_on_zrp", icon: "🎂", params: { n: Math.floor(monthsSinceJoin / 12) } });
+    facts.push({ key: "years_on_duskvorn", icon: "🎂", params: { n: Math.floor(monthsSinceJoin / 12) } });
   } else if (monthsSinceJoin >= 6) {
     facts.push({ key: "six_months", icon: "🎉" });
   } else if (monthsSinceJoin >= 1) {

@@ -150,7 +150,7 @@ function parseBio(bio: string) {
 // has earned. Only the key -> localized label mapping stays client-side,
 // matching every key computeMilestones() can produce.
 const MILESTONE_TRANSLATION_KEYS: Record<string, TranslationKey> = {
-  years_on_zrp: "profile.milestoneYearsOnZRP",
+  years_on_duskvorn: "profile.milestoneYearsOnDuskVorn",
   six_months: "profile.milestoneSixMonths",
   new_member: "profile.milestoneNewMember",
   posts_500: "profile.milestonePosts500",
@@ -929,12 +929,12 @@ export default function ProfilePage(
             title: `${
               profile?.name ||
               profile?.username
-            } on ZRP Social`,
+            } on DuskVorn Social`,
 
             text: `Check out ${
               profile?.name ||
               profile?.username
-            }'s profile on ZRP Social!`,
+            }'s profile on DuskVorn Social!`,
 
             url,
           });
@@ -1122,7 +1122,7 @@ export default function ProfilePage(
     // (SkeletonProfileHeader) other loading states already use, just
     // never wired up on the profile page itself before this.
     return (
-      <div className="max-w-2xl mx-auto bg-white dark:bg-zrp-deepBlack min-h-screen">
+      <div className="max-w-2xl mx-auto bg-white dark:bg-duskvorn-deepBlack min-h-screen">
         <div className="h-48 bg-gray-100 dark:bg-gray-900" />
         <SkeletonProfileHeader />
         <div className="px-4 mt-2">
@@ -1356,7 +1356,7 @@ export default function ProfilePage(
                 )}{" "}
                 <Link
                   href={`/profile/${reply.replyTo.author.username}`}
-                  className="text-zrp-red hover:underline"
+                  className="text-duskvorn-red hover:underline"
                   onClick={(e) =>
                     e.stopPropagation()
                   }
@@ -1474,7 +1474,7 @@ export default function ProfilePage(
     "pending";
 
   return (
-    <div className="max-w-2xl mx-auto bg-white dark:bg-zrp-deepBlack min-h-screen">
+    <div className="max-w-2xl mx-auto bg-white dark:bg-duskvorn-deepBlack min-h-screen">
       {/* ───────────────────────────────────────────────────────────
           BANNER
       ─────────────────────────────────────────────────────────── */}
@@ -1496,7 +1496,7 @@ export default function ProfilePage(
             aria-label={t("profile.viewCoverAria", {
               name: profile.name || profile.username,
             })}
-            className="block w-full h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-zrp-red"
+            className="block w-full h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-duskvorn-red"
           >
             {/* Decorative: the button above already carries the name. */}
             <img
@@ -1560,10 +1560,10 @@ export default function ProfilePage(
         <div className="flex items-start justify-between gap-3">
           <div // The ring reads as a ring only when it is the ground colour behind
           // the page. It was gray-900 in dark mode while the page ground is
-          // zrp-deepBlack (#050505), so it drew as a visible grey band. The
+          // duskvorn-deepBlack (#050505), so it drew as a visible grey band. The
           // shadow goes with it: the ring already separates the avatar from
           // any cover.
-          className="relative w-20 h-20 -mt-10 sm:w-28 sm:h-28 sm:-mt-16 rounded-full border-4 border-white dark:border-zrp-deepBlack overflow-hidden flex-shrink-0 group bg-white dark:bg-zrp-deepBlack">
+          className="relative w-20 h-20 -mt-10 sm:w-28 sm:h-28 sm:-mt-16 rounded-full border-4 border-white dark:border-duskvorn-deepBlack overflow-hidden flex-shrink-0 group bg-white dark:bg-duskvorn-deepBlack">
             {profile.avatarUrl ? (
               // One tap target for everyone, own profile included - the
               // image itself opens the full-size viewer, matching the
@@ -1581,7 +1581,7 @@ export default function ProfilePage(
                 aria-label={t("profile.viewPhotoAria", {
                   name: profile.name || profile.username,
                 })}
-                className="w-full h-full block focus-visible:outline focus-visible:outline-2 focus-visible:outline-zrp-red"
+                className="w-full h-full block focus-visible:outline focus-visible:outline-2 focus-visible:outline-duskvorn-red"
               >
                 <img
                   src={profile.avatarUrl}
@@ -1614,7 +1614,7 @@ export default function ProfilePage(
                   disabled={
                     uploadingAvatar
                   }
-                  className="absolute bottom-0 end-0 flex items-center justify-center h-11 w-11 bg-black/50 text-white rounded-full hover:bg-black/70 transition border-2 border-white dark:border-zrp-deepBlack"
+                  className="absolute bottom-0 end-0 flex items-center justify-center h-11 w-11 bg-black/50 text-white rounded-full hover:bg-black/70 transition border-2 border-white dark:border-duskvorn-deepBlack"
                   aria-label={t(
                     "profile.changeAvatar"
                   )}
@@ -1713,7 +1713,7 @@ export default function ProfilePage(
                       ? "bg-gray-300 dark:bg-gray-600 text-gray-700 dark:text-gray-300 cursor-default"
                       : isFollowing
                       ? "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600"
-                      : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                      : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                   }`}
                 >
                   {followLoading ? (
@@ -1764,7 +1764,7 @@ export default function ProfilePage(
                   )}
                   className={`inline-flex items-center justify-center h-11 w-11 rounded-full border transition whitespace-nowrap ${
                     postNotificationsEnabled
-                      ? "bg-zrp-red/10 border-zrp-red text-zrp-red hover:bg-zrp-red/20"
+                      ? "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red hover:bg-duskvorn-red/20"
                       : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800"
                   }`}
                 >
@@ -2072,7 +2072,7 @@ export default function ProfilePage(
                           index
                         }
                         href={`/profile/${username}`}
-                        className="text-zrp-red hover:underline"
+                        className="text-duskvorn-red hover:underline"
                       >
                         {
                           part.value
@@ -2096,7 +2096,7 @@ export default function ProfilePage(
                           index
                         }
                         href={`/hashtag/${tag}`}
-                        className="text-zrp-red hover:underline"
+                        className="text-duskvorn-red hover:underline"
                       >
                         {
                           part.value
@@ -2126,7 +2126,7 @@ export default function ProfilePage(
                         }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-zrp-red hover:underline break-all"
+                        className="text-duskvorn-red hover:underline break-all"
                       >
                         {
                           part.value
@@ -2171,7 +2171,7 @@ export default function ProfilePage(
                 href={safeExternalHref(profile.website)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-zrp-red hover:underline"
+                className="flex items-center gap-1 text-duskvorn-red hover:underline"
               >
                 <LinkIcon className="w-4 h-4" />
 
@@ -2410,10 +2410,10 @@ export default function ProfilePage(
           the way X's profile tabs pin to the top while browsing a long
           post list - an explicit background is required since sticky
           content is otherwise transparent to whatever scrolls beneath it. */}
-      <div className="relative mt-4 sticky top-14 z-20 bg-white dark:bg-zrp-deepBlack">
+      <div className="relative mt-4 sticky top-14 z-20 bg-white dark:bg-duskvorn-deepBlack">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 end-0 z-10 w-10 bg-gradient-to-l rtl:bg-gradient-to-r from-white to-transparent dark:from-zrp-deepBlack lg:hidden"
+          className="pointer-events-none absolute inset-y-0 end-0 z-10 w-10 bg-gradient-to-l rtl:bg-gradient-to-r from-white to-transparent dark:from-duskvorn-deepBlack lg:hidden"
         />
 
         <div
@@ -2463,7 +2463,7 @@ export default function ProfilePage(
 
                 {activeTab ===
                   tab && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 bg-zrp-red rounded-full" />
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-1 bg-duskvorn-red rounded-full" />
                 )}
               </button>
             );
@@ -2533,8 +2533,8 @@ export default function ProfilePage(
               "posts" && (
               <>
                 {pinnedPost && (
-                  <div className="relative border border-zrp-red/30 dark:border-zrp-red/40 bg-zrp-red/5 dark:bg-zrp-red/10 rounded-xl p-3 mb-3">
-                    <div className="flex items-center gap-2 text-zrp-red text-xs font-medium mb-2">
+                  <div className="relative border border-duskvorn-red/30 dark:border-duskvorn-red/40 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 rounded-xl p-3 mb-3">
+                    <div className="flex items-center gap-2 text-duskvorn-red text-xs font-medium mb-2">
                       <Pin className="w-3.5 h-3.5" />
 
                       {t(
@@ -2717,7 +2717,7 @@ export default function ProfilePage(
                 <button
                   onClick={loadMorePosts}
                   disabled={loadingMore}
-                  className="text-sm text-zrp-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-sm text-duskvorn-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loadingMore ? t("feed.loadingMore") : t("feed.loadMore")}
                 </button>

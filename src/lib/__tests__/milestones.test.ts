@@ -10,7 +10,7 @@ describe("computeMilestones", () => {
 
   it("returns no join-date badge for an account under a month old", () => {
     const facts = computeMilestones({ createdAt: monthsAgo(0.5), postCount: 0, followerCount: 0 });
-    expect(facts.find((f) => ["new_member", "six_months", "years_on_zrp"].includes(f.key))).toBeUndefined();
+    expect(facts.find((f) => ["new_member", "six_months", "years_on_duskvorn"].includes(f.key))).toBeUndefined();
   });
 
   it("returns new_member between 1 and 6 months", () => {
@@ -24,9 +24,9 @@ describe("computeMilestones", () => {
     expect(facts.some((f) => f.key === "new_member")).toBe(false);
   });
 
-  it("returns years_on_zrp with the correct count at 12+ months, not six_months", () => {
+  it("returns years_on_duskvorn with the correct count at 12+ months, not six_months", () => {
     const facts = computeMilestones({ createdAt: monthsAgo(30), postCount: 0, followerCount: 0 });
-    expect(facts).toContainEqual({ key: "years_on_zrp", icon: "🎂", params: { n: 2 } });
+    expect(facts).toContainEqual({ key: "years_on_duskvorn", icon: "🎂", params: { n: 2 } });
     expect(facts.some((f) => f.key === "six_months")).toBe(false);
   });
 
@@ -59,7 +59,7 @@ describe("computeMilestones", () => {
 
   it("returns badges from all three categories at once, in a stable order", () => {
     const facts = computeMilestones({ createdAt: monthsAgo(24), postCount: 600, followerCount: 2000 });
-    expect(facts.map((f) => f.key)).toEqual(["years_on_zrp", "posts_500", "followers_1k"]);
+    expect(facts.map((f) => f.key)).toEqual(["years_on_duskvorn", "posts_500", "followers_1k"]);
   });
 
   it("returns an empty list for a brand-new account with no activity", () => {
