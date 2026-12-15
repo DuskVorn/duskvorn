@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// `ChatContactSheet`'s "Shared media" grid used to filter on `imageUrl`
 /// presence alone, which also matches voice notes, documents, and videos

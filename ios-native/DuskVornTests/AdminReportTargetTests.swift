@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// `AdminReport.target` is what every report row and the action sheet
 /// dispatch on to render the right polymorphic target - a bug here would

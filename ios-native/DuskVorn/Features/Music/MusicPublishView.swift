@@ -28,7 +28,7 @@ struct MusicPublishView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if viewModel.pendingUpload != nil {
                     pendingUploadNotice
                 }
@@ -40,9 +40,9 @@ struct MusicPublishView: View {
                 Toggle(isOn: $explicit) {
                     Text(.musicStudioExplicitLabel)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 audioPicker
                 coverPicker
@@ -50,13 +50,13 @@ struct MusicPublishView: View {
                 if let error = viewModel.publishError {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if case .uploading(let progress) = viewModel.publishStage {
                     ProgressView(value: progress)
-                        .tint(ZrpColor.red)
+                        .tint(DuskVornColor.red)
                 }
 
                 publishButton
@@ -71,18 +71,18 @@ struct MusicPublishView: View {
                         Text(.musicStudioCancel)
                             .font(.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     .buttonStyle(.plain)
                 }
 
                 Text(.musicShellUploadHint)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .fileImporter(
@@ -121,17 +121,17 @@ struct MusicPublishView: View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
             .textFieldStyle(.plain)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             .disabled(isBusy)
     }
 
     private var pendingUploadNotice: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.musicStudioUploadDoneRetryPublish)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
                 audio?.discard()
@@ -142,26 +142,26 @@ struct MusicPublishView: View {
             } label: {
                 Text(.musicStudioDiscardUpload)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             }
             .buttonStyle(.plain)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surfaceHighest)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+        .background(DuskVornColor.surfaceHighest)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     private var audioPicker: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(.musicShellAudioFileLabel)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Button {
                 isImportingAudio = true
             } label: {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Image(systemName: "waveform")
                     Text(verbatim: audio?.fileName ?? L10n.string(.musicShellAudioFileLabel))
                         .lineLimit(1)
@@ -169,15 +169,15 @@ struct MusicPublishView: View {
                     if let seconds = audio?.durationSec {
                         Text(verbatim: NowPlayingView.timeLabel(Double(seconds)))
                             .font(.caption.monospacedDigit())
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
-                .padding(ZrpSpacing.md)
-                .frame(maxWidth: .infinity, minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .foregroundStyle(DuskVornColor.onSurface)
+                .padding(DuskVornSpacing.md)
+                .frame(maxWidth: .infinity, minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(isBusy)
@@ -185,31 +185,31 @@ struct MusicPublishView: View {
             if isPreparingAudio {
                 Text(.musicStudioCheckingFileHint)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
     private var coverPicker: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(.musicShellCoverArtworkLabel)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             PhotosPicker(selection: $coverSelection, matching: .images) {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Image(systemName: "photo")
                     Text(verbatim: cover?.fileName ?? L10n.string(.musicStudioAddCover))
                         .lineLimit(1)
                     Spacer(minLength: 0)
                 }
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
-                .padding(ZrpSpacing.md)
-                .frame(maxWidth: .infinity, minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .foregroundStyle(DuskVornColor.onSurface)
+                .padding(DuskVornSpacing.md)
+                .frame(maxWidth: .infinity, minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .disabled(isBusy)
         }
@@ -230,10 +230,10 @@ struct MusicPublishView: View {
             Text(buttonLabel)
                 .font(.subheadline.weight(.bold))
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.red)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.red)
                 .foregroundStyle(.white)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
         }
         .buttonStyle(.plain)
         .disabled(isBusy || audio == nil || title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
