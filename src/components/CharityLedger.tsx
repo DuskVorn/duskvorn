@@ -57,14 +57,14 @@ export default function CharityLedger() {
   if (loading) {
     return (
       <div className="flex justify-center py-12">
-        <Loader2 className="w-6 h-6 text-zrp-red animate-spin" aria-hidden="true" />
+        <Loader2 className="w-6 h-6 text-duskvorn-red animate-spin" aria-hidden="true" />
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <p className="text-center text-zrp-charcoal/60 dark:text-white/60 font-inter py-12">
+      <p className="text-center text-duskvorn-charcoal/60 dark:text-white/60 font-inter py-12">
         {t("charity.errLoad")}
       </p>
     );
@@ -74,25 +74,25 @@ export default function CharityLedger() {
     <>
       {/* Committed vs. disbursed - two genuinely different numbers, kept separate */}
       <div className="grid md:grid-cols-2 gap-6 text-center">
-        <div className="bg-zrp-silver/20 dark:bg-zrp-charcoal/50 p-6 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
-          <div className="text-3xl sm:text-4xl font-bold text-zrp-red font-orbitron">
+        <div className="bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
+          <div className="text-3xl sm:text-4xl font-bold text-duskvorn-red font-orbitron">
             {formatMoney(data.committed.amount, data.committed.currency)}
           </div>
-          <p className="text-zrp-charcoal/70 dark:text-white/70 mt-2 font-inter font-medium">
+          <p className="text-duskvorn-charcoal/70 dark:text-white/70 mt-2 font-inter font-medium">
             {t("charity.committedLabel")}
           </p>
-          <p className="text-xs text-zrp-charcoal/50 dark:text-white/50 mt-1 font-inter">
+          <p className="text-xs text-duskvorn-charcoal/50 dark:text-white/50 mt-1 font-inter">
             {t("charity.committedNote")}
           </p>
         </div>
-        <div className="bg-zrp-silver/20 dark:bg-zrp-charcoal/50 p-6 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
-          <div className="text-3xl sm:text-4xl font-bold text-zrp-red font-orbitron">
+        <div className="bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
+          <div className="text-3xl sm:text-4xl font-bold text-duskvorn-red font-orbitron">
             {formatMoney(data.disbursed.total, "USD")}
           </div>
-          <p className="text-zrp-charcoal/70 dark:text-white/70 mt-2 font-inter font-medium">
+          <p className="text-duskvorn-charcoal/70 dark:text-white/70 mt-2 font-inter font-medium">
             {t("charity.disbursedLabel")}
           </p>
-          <p className="text-xs text-zrp-charcoal/50 dark:text-white/50 mt-1 font-inter">
+          <p className="text-xs text-duskvorn-charcoal/50 dark:text-white/50 mt-1 font-inter">
             {t("charity.disbursedNote")}
           </p>
         </div>
@@ -103,12 +103,12 @@ export default function CharityLedger() {
         {Object.entries(data.disbursed.byCause).map(([cause, amount]) => (
           <div
             key={cause}
-            className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal"
+            className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
           >
-            <p className="text-xl font-bold text-zrp-charcoal dark:text-white font-orbitron">
+            <p className="text-xl font-bold text-duskvorn-charcoal dark:text-white font-orbitron">
               {formatMoney(amount, "USD")}
             </p>
-            <p className="text-sm text-zrp-charcoal/60 dark:text-white/60 font-inter">
+            <p className="text-sm text-duskvorn-charcoal/60 dark:text-white/60 font-inter">
               {t(CAUSE_LABEL_KEYS[cause])}
             </p>
           </div>
@@ -117,12 +117,12 @@ export default function CharityLedger() {
 
       {/* Disbursement ledger - real, verifiable records */}
       <div className="mt-12">
-        <h3 className="text-xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-6">
+        <h3 className="text-xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-6">
           {t("charity.ledgerHeading")}
         </h3>
 
         {data.disbursed.records.length === 0 ? (
-          <p className="text-center text-zrp-charcoal/60 dark:text-white/60 font-inter max-w-xl mx-auto">
+          <p className="text-center text-duskvorn-charcoal/60 dark:text-white/60 font-inter max-w-xl mx-auto">
             {t("charity.noDisbursementsYet")}
           </p>
         ) : (
@@ -130,13 +130,13 @@ export default function CharityLedger() {
             {data.disbursed.records.map((r) => (
               <div
                 key={r.id}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white dark:bg-zrp-charcoal/50 p-4 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white dark:bg-duskvorn-charcoal/50 p-4 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
               >
                 <div>
-                  <p className="font-semibold text-zrp-charcoal dark:text-white font-inter">
+                  <p className="font-semibold text-duskvorn-charcoal dark:text-white font-inter">
                     {r.beneficiaryName}
                   </p>
-                  <p className="text-sm text-zrp-charcoal/60 dark:text-white/60 font-inter">
+                  <p className="text-sm text-duskvorn-charcoal/60 dark:text-white/60 font-inter">
                     {t(CAUSE_LABEL_KEYS[r.cause] ?? "charity.orphanagesLabel")} ·{" "}
                     {new Date(r.disbursedAt).toLocaleDateString(locale, {
                       year: "numeric",
@@ -145,13 +145,13 @@ export default function CharityLedger() {
                     })}
                   </p>
                   {r.note && (
-                    <p className="text-sm text-zrp-charcoal/50 dark:text-white/50 font-inter mt-1">
+                    <p className="text-sm text-duskvorn-charcoal/50 dark:text-white/50 font-inter mt-1">
                       {r.note}
                     </p>
                   )}
                 </div>
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="font-bold text-zrp-red font-orbitron">
+                  <span className="font-bold text-duskvorn-red font-orbitron">
                     {formatMoney(r.amount, r.currency)}
                   </span>
                   {r.proofUrl && (
@@ -159,7 +159,7 @@ export default function CharityLedger() {
                       href={r.proofUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-zrp-red hover:underline"
+                      className="inline-flex items-center gap-1 text-sm text-duskvorn-red hover:underline"
                     >
                       {t("charity.viewProof")}
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -172,7 +172,7 @@ export default function CharityLedger() {
         )}
       </div>
 
-      <div className="mt-8 text-center text-zrp-charcoal/50 dark:text-white/50 text-sm border-t border-zrp-silver/30 dark:border-zrp-charcoal pt-6 font-inter">
+      <div className="mt-8 text-center text-duskvorn-charcoal/50 dark:text-white/50 text-sm border-t border-duskvorn-silver/30 dark:border-duskvorn-charcoal pt-6 font-inter">
         {t("transparency.generatedNote", {
           date: new Date(data.generatedAt).toLocaleString(locale),
         })}

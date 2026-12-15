@@ -44,10 +44,10 @@ export default function CommunityCodePage() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
-      <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
+      <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-zrp-red/20 rounded-full blur-3xl" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
           <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />
         </div>
 
@@ -56,7 +56,7 @@ export default function CommunityCodePage() {
             href="/"
             className="inline-flex items-center gap-2 text-white/80 hover:text-white transition font-inter text-sm mb-10"
           >
-            ← {t("help.backToZrp")}
+            ← {t("help.backToDuskVorn")}
           </Link>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -92,14 +92,14 @@ export default function CommunityCodePage() {
         </div>
       </section>
 
-      <section className="py-8 px-4 border-b border-zrp-silver/30 dark:border-zrp-charcoal sticky top-0 z-10 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur-sm">
+      <section className="py-8 px-4 border-b border-duskvorn-silver/30 dark:border-duskvorn-charcoal sticky top-0 z-10 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur-sm">
         <nav aria-label={t("communityCode.tocLabel")} className="max-w-3xl mx-auto">
           <ul className="flex flex-wrap gap-2 text-sm">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-block px-3 py-1.5 rounded-full border border-zrp-silver/40 dark:border-zrp-charcoal text-zrp-charcoal/75 dark:text-white/70 hover:border-zrp-red hover:text-zrp-red dark:hover:text-zrp-red transition"
+                  className="inline-block px-3 py-1.5 rounded-full border border-duskvorn-silver/40 dark:border-duskvorn-charcoal text-duskvorn-charcoal/75 dark:text-white/70 hover:border-duskvorn-red hover:text-duskvorn-red dark:hover:text-duskvorn-red transition"
                 >
                   {t(s.key)}
                 </a>
@@ -111,7 +111,7 @@ export default function CommunityCodePage() {
 
       <section className="py-12 sm:py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <p className="text-sm text-zrp-charcoal/60 dark:text-white/50 mb-8">
+          <p className="text-sm text-duskvorn-charcoal/60 dark:text-white/50 mb-8">
             {t("communityCode.reviewNotice")}
           </p>
 
@@ -278,9 +278,9 @@ export default function CommunityCodePage() {
                 ].map((step, i) => (
                   <li
                     key={step}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zrp-red/10 dark:bg-zrp-red/15 text-zrp-charcoal/80 dark:text-white/80"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-duskvorn-red/10 dark:bg-duskvorn-red/15 text-duskvorn-charcoal/80 dark:text-white/80"
                   >
-                    <span className="font-orbitron font-bold text-zrp-red">{i + 1}</span>
+                    <span className="font-orbitron font-bold text-duskvorn-red">{i + 1}</span>
                     {step}
                   </li>
                 ))}
@@ -320,7 +320,7 @@ export default function CommunityCodePage() {
               />
               <Link
                 href="/settings/appeals"
-                className="inline-flex items-center mt-2 px-4 py-2.5 rounded-full bg-zrp-red text-white text-sm font-semibold hover:bg-zrp-darkRed transition"
+                className="inline-flex items-center mt-2 px-4 py-2.5 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-duskvorn-darkRed transition"
               >
                 {t("communityCode.g.cta")}
               </Link>
@@ -344,15 +344,15 @@ export default function CommunityCodePage() {
               <Callout>{t("communityCode.i.acceptanceStatement")}</Callout>
             </Card>
 
-            <div className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8 flex flex-wrap gap-x-2 gap-y-1 text-[15px] sm:text-base">
+            <div className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8 flex flex-wrap gap-x-2 gap-y-1 text-[15px] sm:text-base">
               <Link href="/guidelines" className="legal-link">{t("help.footer.guidelines")}</Link>
-              <span className="text-zrp-charcoal/40 dark:text-white/40">·</span>
+              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
               <Link href="/terms" className="legal-link">{t("footer.termsOfService")}</Link>
-              <span className="text-zrp-charcoal/40 dark:text-white/40">·</span>
+              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
               <Link href="/privacy" className="legal-link">{t("footer.privacyPolicy")}</Link>
-              <span className="text-zrp-charcoal/40 dark:text-white/40">·</span>
+              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
               <Link href="/ambassadors" className="legal-link">{t("ambassadors.navLabel")}</Link>
-              <span className="text-zrp-charcoal/40 dark:text-white/40">·</span>
+              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
               <Link href="/contact" className="legal-link">{t("footer.contact")}</Link>
             </div>
           </div>
@@ -366,7 +366,7 @@ function Card({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <section
       id={id}
-      className="scroll-mt-24 bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8"
+      className="scroll-mt-24 bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8"
     >
       {children}
     </section>
@@ -378,11 +378,11 @@ function SectionHeader({ number, title }: { number: string; title: string }) {
     <div className="flex items-start gap-4 mb-6">
       <span
         aria-hidden="true"
-        className="flex-shrink-0 w-9 h-9 rounded-xl bg-zrp-red/10 dark:bg-zrp-red/15 flex items-center justify-center font-orbitron font-bold text-zrp-red"
+        className="flex-shrink-0 w-9 h-9 rounded-xl bg-duskvorn-red/10 dark:bg-duskvorn-red/15 flex items-center justify-center font-orbitron font-bold text-duskvorn-red"
       >
         {number}
       </span>
-      <h2 className="font-orbitron font-bold text-lg text-zrp-charcoal dark:text-white pt-1">
+      <h2 className="font-orbitron font-bold text-lg text-duskvorn-charcoal dark:text-white pt-1">
         {title}
       </h2>
     </div>
@@ -391,7 +391,7 @@ function SectionHeader({ number, title }: { number: string; title: string }) {
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-orbitron font-semibold text-sm text-zrp-charcoal dark:text-white mt-6 mb-3">
+    <h3 className="font-orbitron font-semibold text-sm text-duskvorn-charcoal dark:text-white mt-6 mb-3">
       {children}
     </h3>
   );
@@ -399,7 +399,7 @@ function SubHeading({ children }: { children: React.ReactNode }) {
 
 function Text({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[15px] sm:text-base leading-7 text-zrp-charcoal/75 dark:text-white/70 mb-4">
+    <p className="text-[15px] sm:text-base leading-7 text-duskvorn-charcoal/75 dark:text-white/70 mb-4">
       {children}
     </p>
   );
@@ -407,7 +407,7 @@ function Text({ children }: { children: React.ReactNode }) {
 
 function Callout({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[15px] sm:text-base leading-7 text-zrp-charcoal dark:text-white bg-zrp-red/5 dark:bg-zrp-red/10 border-s-4 border-zrp-red rounded-e-lg px-4 py-3 mb-4 font-medium">
+    <p className="text-[15px] sm:text-base leading-7 text-duskvorn-charcoal dark:text-white bg-duskvorn-red/5 dark:bg-duskvorn-red/10 border-s-4 border-duskvorn-red rounded-e-lg px-4 py-3 mb-4 font-medium">
       {children}
     </p>
   );
@@ -419,10 +419,10 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
       {items.map((item, index) => (
         <li
           key={index}
-          className="flex items-start gap-3 text-[15px] sm:text-base leading-7 text-zrp-charcoal/75 dark:text-white/70"
+          className="flex items-start gap-3 text-[15px] sm:text-base leading-7 text-duskvorn-charcoal/75 dark:text-white/70"
         >
-          <span className="flex-shrink-0 w-5 h-5 mt-1 rounded-full bg-zrp-red/10 dark:bg-zrp-red/15 flex items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-zrp-red" />
+          <span className="flex-shrink-0 w-5 h-5 mt-1 rounded-full bg-duskvorn-red/10 dark:bg-duskvorn-red/15 flex items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-duskvorn-red" />
           </span>
           <span>{item}</span>
         </li>

@@ -27,7 +27,7 @@ export default function PlayDuelDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -43,13 +43,13 @@ export default function PlayDuelDetailPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/play/duels" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/play/duels" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("play.duelsTitle")}
       </Link>
 
-      <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zrp-red text-center">
+      <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-duskvorn-red text-center">
           {t(TYPE_LABEL_KEYS[duel.challenge.type])}
         </p>
         <h1 className="text-xl font-bold text-gray-900 dark:text-white text-center mt-1 mb-6">{duel.challenge.title}</h1>
@@ -83,7 +83,7 @@ export default function PlayDuelDetailPage() {
         <div className="text-center mt-6">
           {duel.status === "COMPLETED" ? (
             <>
-              <Trophy className="w-10 h-10 text-zrp-red mx-auto mb-2" />
+              <Trophy className="w-10 h-10 text-duskvorn-red mx-auto mb-2" />
               <p className="font-semibold text-gray-900 dark:text-white">
                 {!duel.winnerId ? t("play.tied") : duel.winnerId === myId ? t("play.youWon") : t("play.youLost")}
               </p>
@@ -91,7 +91,7 @@ export default function PlayDuelDetailPage() {
           ) : duel.status === "ACCEPTED" && !iHavePlayed ? (
             <Link
               href={`/play/challenge/${duel.challenge.id}?duelId=${duel.id}`}
-              className="inline-block px-6 py-3 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition"
+              className="inline-block px-6 py-3 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition"
             >
               {t("play.play")}
             </Link>

@@ -98,7 +98,7 @@ function MusicDiscoverPageInner() {
               }}
               placeholder={t("music.discover.searchPlaceholder")}
               aria-label={t("music.discover.searchPlaceholder")}
-              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-zrp-red/40 outline-none transition text-sm"
+              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
             />
           </div>
         </div>
@@ -107,13 +107,13 @@ function MusicDiscoverPageInner() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         {genres.length > 0 && (
           <section>
-            <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold mb-3">{t("music.discover.browseByGenre")}</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold mb-3">{t("music.discover.browseByGenre")}</div>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setActiveGenre(null)}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition ${
-                  !activeGenre ? "bg-zrp-red text-white" : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300"
+                  !activeGenre ? "bg-duskvorn-red text-white" : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300"
                 }`}
               >
                 {t("music.discover.all")}
@@ -127,7 +127,7 @@ function MusicDiscoverPageInner() {
                     setQ("");
                   }}
                   className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition ${
-                    activeGenre === g.genre ? "bg-zrp-red text-white" : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300"
+                    activeGenre === g.genre ? "bg-duskvorn-red text-white" : "bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {g.genre} <span className="opacity-60">({g.count})</span>
@@ -148,7 +148,7 @@ function MusicDiscoverPageInner() {
                 type="button"
                 onClick={() => playAll(false)}
                 disabled={!tracks.length}
-                className="h-9 px-4 rounded-full bg-zrp-red text-white text-sm font-bold flex items-center gap-1.5 disabled:opacity-40"
+                className="h-9 px-4 rounded-full bg-duskvorn-red text-white text-sm font-bold flex items-center gap-1.5 disabled:opacity-40"
               >
                 <Play className="w-3.5 h-3.5 fill-current" /> {t("music.common.playAll")}
               </button>
@@ -165,7 +165,7 @@ function MusicDiscoverPageInner() {
 
           {loading ? (
             <div className="py-16 flex justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
             </div>
           ) : (
             <TrackList

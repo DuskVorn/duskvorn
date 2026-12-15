@@ -40,14 +40,14 @@ export default function CookieConsent() {
     // first-time mobile visitor could never dismiss it. Lifted above
     // the nav on mobile, matching MusicMiniPlayer's own bottom-[64px]
     // lg:bottom-0 pattern for the same bar.
-    <div className="fixed bottom-[64px] md:bottom-0 left-0 right-0 z-50 bg-white dark:bg-zrp-deepBlack border-t border-gray-200 dark:border-gray-800 shadow-lg p-4 md:p-6">
+    <div className="fixed bottom-[64px] md:bottom-0 left-0 right-0 z-50 bg-white dark:bg-duskvorn-deepBlack border-t border-gray-200 dark:border-gray-800 shadow-lg p-4 md:p-6">
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-sm text-gray-700 dark:text-gray-300 text-center md:text-start">
           <p>
             {t("cookieConsent.message")}{" "}
             <Link
               href="/privacy"
-              className="text-zrp-darkRed dark:text-zrp-red hover:underline"
+              className="text-duskvorn-darkRed dark:text-duskvorn-red hover:underline"
             >
               {t("cookieConsent.learnMore")}
             </Link>
@@ -63,7 +63,7 @@ export default function CookieConsent() {
           </button>
           <button
             onClick={acceptCookies}
-            className="px-4 py-2 text-sm bg-zrp-darkRed text-white rounded-lg hover:bg-zrp-red transition"
+            className="px-4 py-2 text-sm bg-duskvorn-darkRed text-white rounded-lg hover:bg-duskvorn-red transition"
           >
             {t("cookieConsent.accept")}
           </button>

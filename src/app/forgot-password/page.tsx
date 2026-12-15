@@ -37,13 +37,13 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-zrp-deepBlack px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-duskvorn-deepBlack px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-10 sm:mb-12">
           <Link href="/" className="inline-block mb-6">
             <Image
               src="/logo.png"
-              alt="ZRP"
+              alt="DuskVorn"
               width={96}
               height={96}
               className="w-20 h-20 sm:w-24 sm:h-24 object-contain mx-auto"
@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base"
+              className="w-full px-4 py-3.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base"
               placeholder="you@example.com"
               required
             />
@@ -86,7 +86,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-zrp-red hover:bg-zrp-darkRed text-white py-3.5 sm:py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm text-base"
+            className="w-full bg-duskvorn-red hover:bg-duskvorn-darkRed text-white py-3.5 sm:py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition shadow-sm text-base"
           >
             {loading ? t("forgotPassword.sending") : t("forgotPassword.sendResetLink")}
           </button>
@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
 
         <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
           {t("forgotPassword.rememberPassword")}{" "}
-          <Link href="/login" className="text-zrp-red dark:text-zrp-red hover:underline font-medium">
+          <Link href="/login" className="text-duskvorn-red dark:text-duskvorn-red hover:underline font-medium">
             {t("auth.signIn")}
           </Link>
         </p>
