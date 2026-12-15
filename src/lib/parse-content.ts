@@ -61,17 +61,17 @@ export function parseContent(content: string): ContentPart[] {
   return parts;
 }
 
-// ZRP's own web hosts - a "url" part pointing at one of these (or at
+// DuskVorn's own web hosts - a "url" part pointing at one of these (or at
 // whatever origin the page is currently served from, which covers
 // localhost/preview/staging) should navigate inside the SPA instead of
 // leaving to an external browser tab. Every other URL is external.
-const KNOWN_APP_HOSTS = ["zrp.one", "www.zrp.one"];
+const KNOWN_APP_HOSTS = ["duskvorn.com", "www.duskvorn.com"];
 
 // Returns the internal path (e.g. "/profile/alice") a URL points to if
 // it names this app's own site, or null if it's a genuine external URL.
 // `raw` may be missing its scheme (the "www.example.com" match branch
 // above never includes one) - always try as given first, since a bare
-// "new URL('www.zrp.one')" throws.
+// "new URL('www.duskvorn.com')" throws.
 export function getInternalPath(raw: string): string | null {
   const href = raw.startsWith("http") ? raw : `https://${raw}`;
   let parsed: URL;

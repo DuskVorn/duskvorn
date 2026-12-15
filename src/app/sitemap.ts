@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 
-const baseUrl = "https://zrp.one";
+const baseUrl = "https://duskvorn.com";
 
 // Force this to run at request time, not during `next build` - the build
 // environment has no database access (only the production runtime does),

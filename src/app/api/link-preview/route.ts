@@ -105,7 +105,7 @@ async function fetchGenericPreview(url: string): Promise<GenericPreviewResult> {
         // decompresses it - means more real HTML content fits under
         // maxBytes than the same cap would hold uncompressed.
         "User-Agent":
-          "Mozilla/5.0 (compatible; ZRPLinkPreview/1.0; +https://zrp.one)",
+          "Mozilla/5.0 (compatible; DuskVornLinkPreview/1.0; +https://duskvorn.com)",
         Accept:
           "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": buildAcceptLanguage(url),
