@@ -27,7 +27,7 @@ result = subprocess.run(
 
 hits = 0
 path_hits = 0
-tracked_paths = (item for item in result.stdout.split(b"\\0") if item)
+tracked_paths = (item for item in result.stdout.split(b"\0") if item)
 
 for raw_path in tracked_paths:
     rel = raw_path.decode("utf-8", errors="surrogateescape")
@@ -42,7 +42,7 @@ for raw_path in tracked_paths:
     try:
         with path.open("r", encoding="utf-8", errors="strict") as handle:
             for number, line in enumerate(handle, 1):
-                if "\\x00" in line:
+                if "\0" in line:
                     break
                 if LEGACY_WORD.search(line):
                     print(f"CONTENT: {rel}:{number}: {line[:300].rstrip()}")
