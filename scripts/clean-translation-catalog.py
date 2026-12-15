@@ -38,7 +38,7 @@ BARE_DOMAIN = re.compile(
     r"(?i)(?<![A-Z0-9._%+@-])(?:www\.)?" + re.escape(LEGACY) + r"\.one(?=/|\b)"
 )
 BRAND = re.compile(
-    r"(?i)(?<![A-Z0-9._%+@-])" + re.escape(LEGACY) + r"(?=-native\\b|\\b)"
+    r"(?i)(?<![A-Z0-9._%+@-])" + re.escape(LEGACY) + r"(?=-native\b|\\b)"
 )
 
 
