@@ -1,7 +1,7 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
-/// ZRP platform policy: minimum age 16 (`zrpMinimumRegistrationAge`),
+/// DuskVorn platform policy: minimum age 16 (`duskvornMinimumRegistrationAge`),
 /// enforced server-side in `POST /api/auth/register` for any request
 /// that supplies a birthdate, required outright for iOS. These tests
 /// cover the client-side courtesy logic added alongside that gate:
@@ -33,13 +33,13 @@ final class RegisterViewModelTests: XCTestCase {
         let birthdate = utcDate(2010, 6, 15)
         let asOf = utcDate(2026, 6, 14)
         XCTAssertEqual(ageInYears(birthdate: birthdate, asOf: asOf, calendar: utcCalendar), 15)
-        XCTAssertLessThan(ageInYears(birthdate: birthdate, asOf: asOf, calendar: utcCalendar), zrpMinimumRegistrationAge)
+        XCTAssertLessThan(ageInYears(birthdate: birthdate, asOf: asOf, calendar: utcCalendar), duskvornMinimumRegistrationAge)
     }
 
     func testAgeInYearsAcceptsExactly16thBirthday() {
         let birthdate = utcDate(2010, 6, 15)
         let asOf = utcDate(2026, 6, 15)
-        XCTAssertEqual(ageInYears(birthdate: birthdate, asOf: asOf, calendar: utcCalendar), zrpMinimumRegistrationAge)
+        XCTAssertEqual(ageInYears(birthdate: birthdate, asOf: asOf, calendar: utcCalendar), duskvornMinimumRegistrationAge)
     }
 
     func testAgeInYearsAcceptsClearlyAdult() {
@@ -131,7 +131,7 @@ final class RegisterViewModelTests: XCTestCase {
     @MainActor
     func testLatestAllowedBirthdateIsExactlyMinimumAgeYearsAgo() {
         let viewModel = RegisterViewModel(repository: StubAuthRepository())
-        let expected = Calendar.current.date(byAdding: .year, value: -zrpMinimumRegistrationAge, to: Date())!
+        let expected = Calendar.current.date(byAdding: .year, value: -duskvornMinimumRegistrationAge, to: Date())!
         XCTAssertEqual(
             Calendar.current.dateComponents([.year, .month, .day], from: viewModel.latestAllowedBirthdate),
             Calendar.current.dateComponents([.year, .month, .day], from: expected)

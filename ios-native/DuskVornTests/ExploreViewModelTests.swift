@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for `ExploreViewModel`'s three independent sections
 /// (suggested people, trending hashtags, "people near you") - Task #3's
@@ -126,7 +126,7 @@ final class ExploreViewModelTests: XCTestCase {
     func testLoadPopulatesAllThreeSectionsOnSuccess() async {
         let search = StubSearchRepository()
         search.suggestedUsersResult = .success([Self.makeAuthor(id: "1")])
-        search.trendingHashtagsResult = .success([TrendingHashtag(tag: "zrp", count: 5)])
+        search.trendingHashtagsResult = .success([TrendingHashtag(tag: "duskvorn", count: 5)])
         let discover = StubDiscoverRepository()
         discover.nearbyPeopleResult = .success(NearbyPeoplePage(users: [Self.makeNearbyUser(id: "2")], nextCursor: nil, reason: nil))
         let viewModel = makeViewModel(search: search, discover: discover)
@@ -135,7 +135,7 @@ final class ExploreViewModelTests: XCTestCase {
 
         XCTAssertEqual(viewModel.phase, .loaded)
         XCTAssertEqual(viewModel.people.map(\.id), ["1"])
-        XCTAssertEqual(viewModel.hashtags.map(\.tag), ["zrp"])
+        XCTAssertEqual(viewModel.hashtags.map(\.tag), ["duskvorn"])
         XCTAssertEqual(viewModel.nearbyPeople.map(\.id), ["2"])
         XCTAssertFalse(viewModel.nearbyUnknownCountry)
     }
@@ -154,7 +154,7 @@ final class ExploreViewModelTests: XCTestCase {
     func testANearbyPeopleFailureDoesNotBlockOrBlankPeopleAndHashtags() async {
         let search = StubSearchRepository()
         search.suggestedUsersResult = .success([Self.makeAuthor(id: "1")])
-        search.trendingHashtagsResult = .success([TrendingHashtag(tag: "zrp", count: 5)])
+        search.trendingHashtagsResult = .success([TrendingHashtag(tag: "duskvorn", count: 5)])
         let discover = StubDiscoverRepository()
         discover.nearbyPeopleResult = .failure(ApiError.transport(underlying: "offline"))
         let viewModel = makeViewModel(search: search, discover: discover)
@@ -163,21 +163,21 @@ final class ExploreViewModelTests: XCTestCase {
 
         XCTAssertEqual(viewModel.phase, .loaded)
         XCTAssertEqual(viewModel.people.map(\.id), ["1"])
-        XCTAssertEqual(viewModel.hashtags.map(\.tag), ["zrp"])
+        XCTAssertEqual(viewModel.hashtags.map(\.tag), ["duskvorn"])
         XCTAssertTrue(viewModel.nearbyPeople.isEmpty)
     }
 
     func testAPeopleFailureAloneDoesNotHideAlreadySucceededHashtags() async {
         let search = StubSearchRepository()
         search.suggestedUsersResult = .failure(ApiError.transport(underlying: "offline"))
-        search.trendingHashtagsResult = .success([TrendingHashtag(tag: "zrp", count: 5)])
+        search.trendingHashtagsResult = .success([TrendingHashtag(tag: "duskvorn", count: 5)])
         let viewModel = makeViewModel(search: search)
 
         await viewModel.load()
 
         XCTAssertEqual(viewModel.phase, .loaded)
         XCTAssertTrue(viewModel.people.isEmpty)
-        XCTAssertEqual(viewModel.hashtags.map(\.tag), ["zrp"])
+        XCTAssertEqual(viewModel.hashtags.map(\.tag), ["duskvorn"])
     }
 
     func testBothPeopleAndHashtagsFailingWithNothingOnScreenBecomesTheFailedPhase() async {
