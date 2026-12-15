@@ -77,7 +77,7 @@ export async function PUT(req: NextRequest) {
   // the default registration link this one is passed in as an
   // explicit override, so sendVerificationEmail's own fallback never
   // gets a chance to catch it.
-  const baseUrl = (process.env.NEXTAUTH_URL || "https://zrp.one").replace(/\/$/, "");
+  const baseUrl = (process.env.NEXTAUTH_URL || "https://duskvorn.com").replace(/\/$/, "");
   const verifyUrl = `${baseUrl}/api/auth/verify-email?token=${token}`;
 
   // Send the email

@@ -18,7 +18,7 @@ import type { TranslationKey } from "@/lib/translations";
 // button and the submit button can't drift apart the way three
 // hand-written class strings did.
 const FIELD_CLASS =
-  "w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-base text-gray-900 transition focus:border-transparent focus:ring-2 focus:ring-zrp-red dark:border-gray-600 dark:bg-gray-800 dark:text-white sm:py-3";
+  "w-full rounded-xl border border-gray-300 bg-white px-4 py-3.5 text-base text-gray-900 transition focus:border-transparent focus:ring-2 focus:ring-duskvorn-red dark:border-gray-600 dark:bg-gray-800 dark:text-white sm:py-3";
 
 const SOCIAL_BUTTON_CLASS =
   "flex w-full items-center justify-center gap-3 rounded-full py-3.5 text-base font-medium shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 sm:py-3";
@@ -211,7 +211,7 @@ export default function LoginPage() {
                   onClick={handleResendVerification}
                   disabled={resendLoading}
                   aria-busy={resendLoading}
-                  className="text-sm font-medium text-zrp-darkRed underline hover:text-zrp-red disabled:cursor-not-allowed disabled:opacity-60 dark:text-zrp-red dark:hover:text-red-300"
+                  className="text-sm font-medium text-duskvorn-darkRed underline hover:text-duskvorn-red disabled:cursor-not-allowed disabled:opacity-60 dark:text-duskvorn-red dark:hover:text-red-300"
                 >
                   {resendLoading
                     ? t("auth.resendVerificationSending")
@@ -238,8 +238,8 @@ export default function LoginPage() {
             {isBannedError && (
               <div className="mt-2">
                 <a
-                  href="mailto:support@zrp.one?subject=Account%20Ban%20Appeal"
-                  className="text-sm font-medium text-zrp-darkRed underline hover:text-zrp-red dark:text-zrp-red dark:hover:text-red-300"
+                  href="mailto:support@duskvorn.com?subject=Account%20Ban%20Appeal"
+                  className="text-sm font-medium text-duskvorn-darkRed underline hover:text-duskvorn-red dark:text-duskvorn-red dark:hover:text-red-300"
                 >
                   {t("auth.contactSupport")}
                 </a>
@@ -293,7 +293,7 @@ export default function LoginPage() {
         <div className="-mt-2 flex justify-end">
           <Link
             href="/forgot-password"
-            className="rounded text-sm text-zrp-darkRed hover:underline dark:text-zrp-red"
+            className="rounded text-sm text-duskvorn-darkRed hover:underline dark:text-duskvorn-red"
           >
             {t("auth.forgotPassword")}
           </Link>
@@ -303,7 +303,7 @@ export default function LoginPage() {
           type="submit"
           disabled={loading}
           aria-busy={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-zrp-darkRed py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-zrp-red disabled:cursor-not-allowed disabled:opacity-60 sm:py-3"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-duskvorn-darkRed py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-duskvorn-red disabled:cursor-not-allowed disabled:opacity-60 sm:py-3"
         >
           {loading && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}
           {loading ? t("auth.signingIn") : t("auth.signIn")}
@@ -314,7 +314,7 @@ export default function LoginPage() {
         {t("auth.noAccount")}{" "}
         <Link
           href="/signup"
-          className="rounded font-medium text-zrp-darkRed hover:underline dark:text-zrp-red"
+          className="rounded font-medium text-duskvorn-darkRed hover:underline dark:text-duskvorn-red"
         >
           {t("auth.signUp")}
         </Link>

@@ -28,11 +28,11 @@ export async function GET(req: NextRequest) {
      * a page fetching it), so - unlike /api/auth/verify, which is
      * called from the /verify-email SPA page and expects JSON - it
      * needs to actually redirect somewhere.
-     * NEXTAUTH_URL should normally be https://zrp.one in production.
+     * NEXTAUTH_URL should normally be https://duskvorn.com in production.
      */
     const redirectUrl = new URL(
       "/login",
-      process.env.NEXTAUTH_URL || "https://zrp.one"
+      process.env.NEXTAUTH_URL || "https://duskvorn.com"
     );
     redirectUrl.searchParams.set("verified", "true");
     return NextResponse.redirect(redirectUrl.toString());
