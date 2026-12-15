@@ -13,8 +13,6 @@ SKIP = {
     ".git", "node_modules", ".next", "dist", "build", "target",
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
 }
-# Preserve these exact backend compatibility headers until the backend
-# contract is explicitly retired and verified across all native clients.
 source_hits = 0
 source_path_hits = 0
 historical_hits = 0
