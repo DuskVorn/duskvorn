@@ -32,30 +32,6 @@ module.exports = {
             surface: "#0B1830",
           },
         },
-        // Temporary compatibility namespace for existing utility classes.
-        // Migrate remaining duskvorn-* class usages before removing this alias.
-        duskvorn: {
-          red: "#FF2D2D",
-          darkRed: "#B10000",
-          white: "#FFFFFF",
-          silver: "#BDBDBD",
-          charcoal: "#0D0D0D",
-          deepBlack: "#050505",
-          // ─── SECONDARY PREMIUM ACCENT ──────────────────────────
-          // DuskVorn red stays the one primary brand/action color. This is
-          // a restrained cool-blue accent for secondary UI only:
-          // informational/trust surfaces, admin data visualization, links
-          // and subtle separators - never used to replace red as the
-          // primary action color, and never for brand surfaces such as the
-          // profile activity graph, the pinned-post frame, or selected /
-          // active states, which all carry the primary red utility.
-          blue: {
-            DEFAULT: "#3B82F6",
-            dark: "#1D4ED8",
-            deep: "#0B2A4A",
-            surface: "#0B1830",
-          },
-        },
         primary: {
           DEFAULT: "#FF2D2D",
           dark: "#B10000",
