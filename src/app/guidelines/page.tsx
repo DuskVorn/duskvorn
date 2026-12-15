@@ -21,11 +21,11 @@ export default function GuidelinesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
-        <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+        <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-zrp-red/20 rounded-full blur-3xl" />
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
             <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />
           </div>
 
@@ -34,7 +34,7 @@ export default function GuidelinesPage() {
               href="/"
               className="inline-flex items-center gap-2 text-white/80 hover:text-white transition font-inter text-sm mb-10"
             >
-              ← {t("help.backToZrp")}
+              ← {t("help.backToDuskVorn")}
             </Link>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -66,11 +66,11 @@ export default function GuidelinesPage() {
         <section className="py-12 sm:py-16 px-4">
           <div className="max-w-3xl mx-auto">
             <div className="space-y-8">
-              <div className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8">
+              <div className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8">
                 <Text>{t("guidelines.intro")}</Text>
               </div>
 
-              <section className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8">
+              <section className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8">
                 <SectionHeader title={t("terms.h.userConduct")} />
                 <Text>{t("terms.userConduct.intro")}</Text>
                 <BulletList
@@ -88,7 +88,7 @@ export default function GuidelinesPage() {
                 <Text>{t("terms.userConduct.outro")}</Text>
               </section>
 
-              <section className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8">
+              <section className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8">
                 <SectionHeader title={t("terms.h.content")} />
                 <Text>
                   <strong>{t("terms.content.p1Bold")}</strong> {t("terms.content.p1Suffix")}
@@ -98,12 +98,12 @@ export default function GuidelinesPage() {
                 <Text>{t("terms.content.p4")}</Text>
               </section>
 
-              <section className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8">
+              <section className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8">
                 <SectionHeader title={t("guidelines.reportTitle")} />
                 <Text>{t("guidelines.reportBody")}</Text>
               </section>
 
-              <section className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8">
+              <section className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8">
                 <SectionHeader title={t("terms.h.moderation")} />
                 <Text>{t("terms.moderation.p1")}</Text>
                 <Text>
@@ -121,11 +121,11 @@ export default function GuidelinesPage() {
                 <Text>{t("terms.moderation.outro")}</Text>
               </section>
 
-              <div className="bg-white dark:bg-zrp-charcoal/30 rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-6 sm:p-8 flex flex-wrap gap-x-2 gap-y-1 text-[15px] sm:text-base">
+              <div className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8 flex flex-wrap gap-x-2 gap-y-1 text-[15px] sm:text-base">
                 <Link href="/terms" className="legal-link">{t("footer.termsOfService")}</Link>
-                <span className="text-zrp-charcoal/40 dark:text-white/40">·</span>
+                <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
                 <Link href="/privacy" className="legal-link">{t("footer.privacyPolicy")}</Link>
-                <span className="text-zrp-charcoal/40 dark:text-white/40">·</span>
+                <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
                 <Link href="/contact" className="legal-link">{t("footer.contact")}</Link>
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function GuidelinesPage() {
 function SectionHeader({ title }: { title: string }) {
   return (
     <div className="flex items-start gap-4 mb-6">
-      <h2 className="font-orbitron font-bold text-lg text-zrp-charcoal dark:text-white">
+      <h2 className="font-orbitron font-bold text-lg text-duskvorn-charcoal dark:text-white">
         {title}
       </h2>
     </div>
@@ -148,7 +148,7 @@ function SectionHeader({ title }: { title: string }) {
 
 function Text({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-[15px] sm:text-base leading-7 text-zrp-charcoal/75 dark:text-white/70 mb-4">
+    <p className="text-[15px] sm:text-base leading-7 text-duskvorn-charcoal/75 dark:text-white/70 mb-4">
       {children}
     </p>
   );
@@ -160,10 +160,10 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
       {items.map((item, index) => (
         <li
           key={index}
-          className="flex items-start gap-3 text-[15px] sm:text-base leading-7 text-zrp-charcoal/75 dark:text-white/70"
+          className="flex items-start gap-3 text-[15px] sm:text-base leading-7 text-duskvorn-charcoal/75 dark:text-white/70"
         >
-          <span className="flex-shrink-0 w-5 h-5 mt-1 rounded-full bg-zrp-red/10 dark:bg-zrp-red/15 flex items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-zrp-red" />
+          <span className="flex-shrink-0 w-5 h-5 mt-1 rounded-full bg-duskvorn-red/10 dark:bg-duskvorn-red/15 flex items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-duskvorn-red" />
           </span>
           <span>{item}</span>
         </li>

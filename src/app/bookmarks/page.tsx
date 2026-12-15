@@ -181,7 +181,7 @@ export default function BookmarksPage() {
                 <Link
                   key={item.id}
                   href={`/post/${comment.postId}#comment-${comment.id}`}
-                  className="block bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition border-l-4 border-l-zrp-red"
+                  className="block bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition border-l-4 border-l-duskvorn-red"
                 >
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex-shrink-0">
@@ -214,7 +214,7 @@ export default function BookmarksPage() {
                       </p>
                       <div className="mt-1 text-xs text-gray-400">
                         {t("bookmarks.replyingTo")}{" "}
-                        <span className="text-zrp-red">
+                        <span className="text-duskvorn-red">
                           <bdi>@{comment.post.author.username}</bdi>
                         </span>
                       </div>
@@ -230,7 +230,7 @@ export default function BookmarksPage() {
               <button
                 onClick={loadMoreBookmarks}
                 disabled={loadingMore}
-                className="text-sm text-zrp-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                className="text-sm text-duskvorn-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loadingMore ? t("feed.loadingMore") : t("feed.loadMore")}
               </button>

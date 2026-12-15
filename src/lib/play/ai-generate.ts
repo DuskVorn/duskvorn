@@ -3,7 +3,7 @@ import type { PlayChallengeType } from "@prisma/client";
 import { validateChallengeContent } from "./scoring";
 import { getGame } from "./registry";
 
-// Same lazy-init pattern as src/app/api/ai/chat/route.ts (ZRP AI): the
+// Same lazy-init pattern as src/app/api/ai/chat/route.ts (DuskVorn AI): the
 // client must not be constructed at build time, only per-request, so a
 // missing DEEPSEEK_API_KEY at build time never breaks the production
 // build.
@@ -36,7 +36,7 @@ export async function generateChallengeContent(
 
   const deepseek = getDeepSeek();
 
-  const systemPrompt = `You are a game content generator for ZRP PLAY, a social entertainment hub. Generate a fun, family-friendly ${type.toLowerCase()} challenge at ${difficulty} difficulty about the given topic. ${game.aiInstructions} Respond with ONLY the JSON object, no other text. Never include real people's private information, hate speech, or explicit content.`;
+  const systemPrompt = `You are a game content generator for DuskVorn PLAY, a social entertainment hub. Generate a fun, family-friendly ${type.toLowerCase()} challenge at ${difficulty} difficulty about the given topic. ${game.aiInstructions} Respond with ONLY the JSON object, no other text. Never include real people's private information, hate speech, or explicit content.`;
 
   const response = await deepseek.chat.completions.create({
     model: "deepseek-v4-flash",

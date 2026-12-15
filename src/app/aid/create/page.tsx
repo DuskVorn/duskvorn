@@ -54,7 +54,7 @@ export default function CreateCampaignPage() {
   if (status === "loading") {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -63,7 +63,7 @@ export default function CreateCampaignPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center text-gray-500 dark:text-gray-400">
         <p>{t("help.orgOnlyNote")}</p>
-        <Link href="/aid" className="inline-block mt-4 text-zrp-red font-semibold hover:underline">
+        <Link href="/aid" className="inline-block mt-4 text-duskvorn-red font-semibold hover:underline">
           {t("help.backToAid")}
         </Link>
       </div>
@@ -116,7 +116,7 @@ export default function CreateCampaignPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/aid" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/aid" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("help.backToAid")}
       </Link>
@@ -132,7 +132,7 @@ export default function CreateCampaignPage() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as HelpCategory)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           >
             {HELP_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -153,7 +153,7 @@ export default function CreateCampaignPage() {
                   type="button"
                   onClick={() => toggleNeedType(need)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-                    needTypes.includes(need) ? "border-zrp-red bg-zrp-red/10 text-zrp-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                    needTypes.includes(need) ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   <meta.icon className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export default function CreateCampaignPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             maxLength={150}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -181,7 +181,7 @@ export default function CreateCampaignPage() {
             onChange={(e) => setDescription(e.target.value)}
             rows={6}
             maxLength={8000}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function CreateCampaignPage() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               maxLength={150}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
           {needTypes.includes("MONEY") && (
@@ -204,7 +204,7 @@ export default function CreateCampaignPage() {
                 step="0.01"
                 value={goalAmount}
                 onChange={(e) => setGoalAmount(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
               />
             </div>
           )}
@@ -228,7 +228,7 @@ export default function CreateCampaignPage() {
               ))}
             </div>
           )}
-          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 text-sm text-gray-500 dark:text-gray-400 cursor-pointer hover:border-zrp-red transition">
+          <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 text-sm text-gray-500 dark:text-gray-400 cursor-pointer hover:border-duskvorn-red transition">
             {uploading && <Loader2 className="w-4 h-4 animate-spin" />}
             {uploading ? t("opportunity.uploading") : t("help.addImages")}
             {/* No accept restriction, deliberately - a cloud storage
@@ -249,7 +249,7 @@ export default function CreateCampaignPage() {
           type="button"
           disabled={submitting}
           onClick={publish}
-          className="px-5 py-3 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
+          className="px-5 py-3 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
         >
           {submitting ? t("help.publishing") : t("help.publish")}
         </button>

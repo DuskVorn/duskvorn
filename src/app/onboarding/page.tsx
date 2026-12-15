@@ -201,7 +201,7 @@ export default function OnboardingPage() {
   if (status === "loading") {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-6 h-6 animate-spin text-zrp-red" />
+        <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -209,10 +209,10 @@ export default function OnboardingPage() {
   const steps = [t("onboarding.stepProfile"), t("onboarding.stepFollow"), t("onboarding.stepDone")];
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-zrp-deepBlack px-4 py-8">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-duskvorn-deepBlack px-4 py-8">
       <div className="max-w-2xl w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 md:p-8">
         <div className="flex justify-center mb-6">
-          <div className="w-12 h-12 bg-zrp-red rounded-full flex items-center justify-center text-white font-bold text-2xl">
+          <div className="w-12 h-12 bg-duskvorn-red rounded-full flex items-center justify-center text-white font-bold text-2xl">
             Z
           </div>
         </div>
@@ -223,7 +223,7 @@ export default function OnboardingPage() {
               <div
                 className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
                   idx <= step
-                    ? "bg-zrp-red text-white"
+                    ? "bg-duskvorn-red text-white"
                     : "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
                 }`}
               >
@@ -233,7 +233,7 @@ export default function OnboardingPage() {
                 <div
                   className={`flex-1 h-1 rounded ${
                     idx < step
-                      ? "bg-zrp-red"
+                      ? "bg-duskvorn-red"
                       : "bg-gray-200 dark:bg-gray-700"
                   }`}
                 />
@@ -285,7 +285,7 @@ export default function OnboardingPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t("onboarding.displayNamePlaceholder")}
-                    className="w-full mt-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                    className="w-full mt-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                     maxLength={50}
                   />
                 </div>
@@ -296,7 +296,7 @@ export default function OnboardingPage() {
                     onChange={(e) => setBio(e.target.value)}
                     rows={3}
                     placeholder={t("onboarding.bioPlaceholder")}
-                    className="w-full mt-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent resize-none"
+                    className="w-full mt-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent resize-none"
                     maxLength={160}
                   />
                   <p className="text-xs text-gray-400 mt-1">{bio.length}/160</p>
@@ -317,7 +317,7 @@ export default function OnboardingPage() {
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}
                       placeholder={t("onboarding.websitePlaceholder")}
-                      className="w-full mt-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                      className="w-full mt-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -367,7 +367,7 @@ export default function OnboardingPage() {
                           className={`shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition ${
                             isFollowing
                               ? "bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600"
-                              : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                              : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                           }`}
                         >
                           {isFollowing ? t("action.following") : t("action.follow")}
@@ -410,7 +410,7 @@ export default function OnboardingPage() {
               <button
                 onClick={step === 0 ? handleNext : handleNext}
                 disabled={step === 0 ? saving : loading}
-                className="px-6 py-2 bg-zrp-red text-white rounded-full font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+                className="px-6 py-2 bg-duskvorn-red text-white rounded-full font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
               >
                 {saving || loading ? (
                   <Loader2 className="w-4 h-4 animate-spin inline mr-1" />
@@ -424,7 +424,7 @@ export default function OnboardingPage() {
             {step === 2 && (
               <button
                 onClick={() => router.push("/")}
-                className="px-6 py-2 bg-zrp-red text-white rounded-full font-medium hover:bg-zrp-darkRed transition"
+                className="px-6 py-2 bg-duskvorn-red text-white rounded-full font-medium hover:bg-duskvorn-darkRed transition"
               >
                 {t("onboarding.goToHome")}
               </button>

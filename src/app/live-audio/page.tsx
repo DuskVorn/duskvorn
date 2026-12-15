@@ -49,7 +49,7 @@ export default function LiveAudioDiscoveryPage() {
     <div className="max-w-2xl mx-auto px-4 py-6">
       <div className="flex items-center justify-between gap-3 mb-2">
         <div className="flex items-center gap-2 min-w-0">
-          <Radio className="w-6 h-6 text-zrp-red shrink-0" aria-hidden="true" />
+          <Radio className="w-6 h-6 text-duskvorn-red shrink-0" aria-hidden="true" />
           <h1 className="text-2xl font-orbitron font-extrabold text-gray-900 dark:text-white truncate">
             {t("liveAudio.pageTitle")}
           </h1>
@@ -58,7 +58,7 @@ export default function LiveAudioDiscoveryPage() {
           <button
             type="button"
             onClick={() => setShowCreate(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-zrp-red text-white rounded-full font-semibold hover:bg-zrp-darkRed transition text-sm shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-duskvorn-red text-white rounded-full font-semibold hover:bg-duskvorn-darkRed transition text-sm shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             {t("liveAudio.goLive")}
@@ -81,7 +81,7 @@ export default function LiveAudioDiscoveryPage() {
       {rooms !== null && error && rooms.length === 0 && (
         <div className="text-center py-16">
           <p className="text-gray-600 dark:text-gray-300 mb-3">{error}</p>
-          <button type="button" onClick={load} className="text-sm font-semibold text-zrp-red hover:underline">
+          <button type="button" onClick={load} className="text-sm font-semibold text-duskvorn-red hover:underline">
             {t("action.retry")}
           </button>
         </div>
@@ -101,7 +101,7 @@ export default function LiveAudioDiscoveryPage() {
             <li key={room.id}>
               <Link
                 href={`/live-audio/${room.id}`}
-                className="flex items-center gap-3 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-zrp-red transition bg-white dark:bg-zrp-charcoal"
+                className="flex items-center gap-3 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-duskvorn-red transition bg-white dark:bg-duskvorn-charcoal"
               >
                 <Avatar
                   src={room.host.avatarUrl}
@@ -111,8 +111,8 @@ export default function LiveAudioDiscoveryPage() {
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-zrp-red">
-                      <span className="w-1.5 h-1.5 rounded-full bg-zrp-red animate-pulse" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-duskvorn-red">
+                      <span className="w-1.5 h-1.5 rounded-full bg-duskvorn-red animate-pulse" aria-hidden="true" />
                       {t("liveAudio.liveNow")}
                     </span>
                     {room.community && (
