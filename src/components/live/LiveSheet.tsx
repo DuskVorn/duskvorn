@@ -70,7 +70,7 @@ export default function LiveSheet({
       tabIndex={-1}
       aria-labelledby={titleId}
       hidden={!open}
-      className={`${open ? "flex" : "hidden"} fixed z-[10000] inset-x-0 bottom-0 flex-col rounded-t-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-zrp-charcoal shadow-2xl pb-[env(safe-area-inset-bottom)] focus:outline-none md:inset-x-auto md:end-4 md:bottom-4 md:w-96 md:rounded-2xl md:pb-0 ${
+      className={`${open ? "flex" : "hidden"} fixed z-[10000] inset-x-0 bottom-0 flex-col rounded-t-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-duskvorn-charcoal shadow-2xl pb-[env(safe-area-inset-bottom)] focus:outline-none md:inset-x-auto md:end-4 md:bottom-4 md:w-96 md:rounded-2xl md:pb-0 ${
         variant === "fill" ? "h-[75dvh] md:h-[min(36rem,80dvh)]" : "max-h-[75dvh] md:max-h-[min(36rem,80dvh)]"
       }`}
     >

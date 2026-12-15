@@ -22,7 +22,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
   return (
     <Link
       href={`/aid/campaign/${campaign.id}`}
-      className="group flex flex-col bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-zrp-red hover:shadow-md transition"
+      className="group flex flex-col bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:border-duskvorn-red hover:shadow-md transition"
     >
       <div className="relative aspect-[16/9] bg-gray-100 dark:bg-gray-800">
         {coverImage ? (
@@ -49,7 +49,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
         {needsMoney && campaign.goalAmount ? (
           <div>
             <div className="h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
-              <div className="h-full rounded-full bg-zrp-red transition-all" style={{ width: `${progress * 100}%` }} />
+              <div className="h-full rounded-full bg-duskvorn-red transition-all" style={{ width: `${progress * 100}%` }} />
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               {formatCampaignAmount(campaign.raisedAmount, campaign.currency, locale)} {t("help.raisedOf")}{" "}

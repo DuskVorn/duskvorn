@@ -237,17 +237,17 @@ export default function NotificationsPage() {
       case "comment_repost":
         return <Repeat className="w-4 h-4 text-green-500" />;
       case "message":
-        return <Mail className="w-4 h-4 text-zrp-red" />;
+        return <Mail className="w-4 h-4 text-duskvorn-red" />;
       case "post_from_subscription":
-        return <Bell className="w-4 h-4 text-zrp-red" />;
+        return <Bell className="w-4 h-4 text-duskvorn-red" />;
       case "appeal_resolved":
-        return <Scale className="w-4 h-4 text-zrp-red" />;
+        return <Scale className="w-4 h-4 text-duskvorn-red" />;
       case "listing_approved":
       case "listing_rejected":
       case "listing_removed":
-        return <Store className="w-4 h-4 text-zrp-red" />;
+        return <Store className="w-4 h-4 text-duskvorn-red" />;
       case "announcement":
-        return <Megaphone className="w-4 h-4 text-zrp-red" />;
+        return <Megaphone className="w-4 h-4 text-duskvorn-red" />;
       default:
         return null;
     }
@@ -341,7 +341,7 @@ export default function NotificationsPage() {
           <button
             type="button"
             onClick={markAllAsRead}
-            className="text-sm font-medium text-zrp-red hover:underline"
+            className="text-sm font-medium text-duskvorn-red hover:underline"
           >
             {t("notifications.markAllRead")}
           </button>
@@ -363,7 +363,7 @@ export default function NotificationsPage() {
             {tab.id === "verified" && <BadgeCheck className="w-4 h-4" />}
             {tab.label}
             {activeTab === tab.id && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 bg-zrp-red rounded-full" />
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 bg-duskvorn-red rounded-full" />
             )}
           </button>
         ))}
@@ -417,7 +417,7 @@ export default function NotificationsPage() {
               }`;
               const content = (
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-zrp-red/10 text-zrp-red">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-duskvorn-red/10 text-duskvorn-red">
                     <Megaphone className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -556,7 +556,7 @@ export default function NotificationsPage() {
                         className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition ${
                           followState === "done"
                             ? "bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 cursor-default"
-                            : "bg-zrp-red text-white hover:bg-zrp-darkRed disabled:opacity-60"
+                            : "bg-duskvorn-red text-white hover:bg-zrp-darkRed disabled:opacity-60"
                         }`}
                       >
                         {followState === "loading" && <Loader2 className="w-3 h-3 animate-spin" />}

@@ -110,7 +110,7 @@ export default function AdminAdsReview() {
   return (
     <div>
       <h1 className="text-xl font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
-        <Megaphone className="w-5 h-5 text-zrp-red" />
+        <Megaphone className="w-5 h-5 text-duskvorn-red" />
         {t("adminAds.title")}
       </h1>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
@@ -124,7 +124,7 @@ export default function AdminAdsReview() {
             onClick={() => setStatusFilter(s)}
             className={`px-3 py-1.5 rounded-full text-sm font-medium border transition ${
               statusFilter === s
-                ? "bg-zrp-red text-white border-zrp-red"
+                ? "bg-duskvorn-red text-white border-duskvorn-red"
                 : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
             }`}
           >
@@ -135,7 +135,7 @@ export default function AdminAdsReview() {
 
       {loading ? (
         <div className="flex justify-center py-8">
-          <div className="w-6 h-6 border-2 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : campaigns.length === 0 ? (
         <p className="text-gray-400 text-center py-8">{t("adminAds.noCampaignsHere")}</p>
@@ -151,7 +151,7 @@ export default function AdminAdsReview() {
                   <p className="font-semibold text-gray-900 dark:text-white">{c.name}</p>
                   <Link
                     href={`/profile/${c.advertiser.username}`}
-                    className="text-sm text-zrp-red hover:underline"
+                    className="text-sm text-duskvorn-red hover:underline"
                   >
                     <bdi>@{c.advertiser.username}</bdi>
                   </Link>

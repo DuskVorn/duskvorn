@@ -45,8 +45,8 @@ export default function LogicPlayer({ content, onSubmit, submitting }: LogicPlay
                 onClick={() => setSelected(optIndex)}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl border text-left transition ${
                   isSelected
-                    ? "border-zrp-red bg-zrp-red/10 text-zrp-red font-semibold"
-                    : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 hover:border-zrp-red/50"
+                    ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red font-semibold"
+                    : "border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 hover:border-duskvorn-red/50"
                 }`}
               >
                 {option}
@@ -60,7 +60,7 @@ export default function LogicPlayer({ content, onSubmit, submitting }: LogicPlay
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={t("play.yourAnswer")}
-          className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+          className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
         />
       )}
 
@@ -69,7 +69,7 @@ export default function LogicPlayer({ content, onSubmit, submitting }: LogicPlay
           type="button"
           disabled={!canSubmit || submitting}
           onClick={finish}
-          className="px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-40"
+          className="px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-40"
         >
           {submitting ? t("play.submitting") : t("play.finish")}
         </button>

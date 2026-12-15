@@ -85,7 +85,7 @@ export default function MemoryPlayer({ content, onSubmit, submitting }: MemoryPl
                 isFlipped
                   ? matched.has(card.pairKey)
                     ? "bg-green-500/10 border-green-500 text-green-600 dark:text-green-400"
-                    : "bg-zrp-red/10 border-zrp-red text-zrp-red"
+                    : "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red"
                   : "bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-transparent"
               }`}
             >

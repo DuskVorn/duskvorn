@@ -382,7 +382,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
               />
               <div
                 role="menu"
-                className="absolute end-0 top-full mt-1 z-40 w-48 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-zrp-charcoal"
+                className="absolute end-0 top-full mt-1 z-40 w-48 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg dark:border-gray-700 dark:bg-duskvorn-charcoal"
               >
                 <button
                   type="button"
@@ -397,7 +397,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
                   type="button"
                   role="menuitem"
                   onClick={requestDelete}
-                  className="flex w-full items-center gap-2.5 px-4 py-3 text-sm font-medium text-zrp-red hover:bg-gray-50 dark:hover:bg-gray-800"
+                  className="flex w-full items-center gap-2.5 px-4 py-3 text-sm font-medium text-duskvorn-red hover:bg-gray-50 dark:hover:bg-gray-800"
                 >
                   <Trash2 className="w-4 h-4" />
                   {t("action.delete")}
@@ -487,7 +487,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
             className={burstKey > 0 ? "story-heart-burst" : "hidden"}
             aria-hidden="true"
           >
-            <Heart className="w-24 h-24 text-white fill-zrp-red text-zrp-red drop-shadow-lg" />
+            <Heart className="w-24 h-24 text-white fill-duskvorn-red text-duskvorn-red drop-shadow-lg" />
           </div>
         </div>
 
@@ -594,7 +594,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
         >
           <Heart
             className={`w-8 h-8 transition-transform active:scale-90 ${
-              liked ? "fill-zrp-red text-zrp-red" : "text-white"
+              liked ? "fill-duskvorn-red text-duskvorn-red" : "text-white"
             }`}
           />
           <span className="text-xs font-medium drop-shadow-md">{likeCount}</span>
@@ -654,7 +654,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
                 type="button"
                 onClick={saveEdit}
                 disabled={savingEdit}
-                className="rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+                className="rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
               >
                 {t("action.save")}
               </button>

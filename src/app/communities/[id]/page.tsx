@@ -176,7 +176,7 @@ export default function CommunityDetailPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 text-center">
         <div className="font-bold text-lg">{t("communities.detail.notFound")}</div>
-        <Link href="/communities" className="text-zrp-red font-semibold">
+        <Link href="/communities" className="text-duskvorn-red font-semibold">
           {t("communities.title")}
         </Link>
       </div>
@@ -213,7 +213,7 @@ export default function CommunityDetailPage() {
               <Hash className="w-4 h-4" /> {community.hashtag}
             </span>
             {myRole === "OWNER" && (
-              <span className="px-2 py-0.5 rounded-full bg-zrp-red/10 text-zrp-red text-xs font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-duskvorn-red/10 text-duskvorn-red text-xs font-bold">
                 {t("communities.detail.ownerBadge")}
               </span>
             )}
@@ -225,7 +225,7 @@ export default function CommunityDetailPage() {
                 onClick={() => setShowDeleteConfirm(true)}
                 aria-label={t("communities.detail.deleteButton")}
                 title={t("communities.detail.deleteButton")}
-                className="h-9 w-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-zrp-red dark:text-white/50 dark:hover:bg-white/10"
+                className="h-9 w-9 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-100 hover:text-duskvorn-red dark:text-white/50 dark:hover:bg-white/10"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -234,7 +234,7 @@ export default function CommunityDetailPage() {
               <button
                 type="button"
                 onClick={joinCommunity}
-                className="h-9 px-4 rounded-full text-sm font-bold bg-zrp-red text-white"
+                className="h-9 px-4 rounded-full text-sm font-bold bg-duskvorn-red text-white"
               >
                 {t("communities.join")}
               </button>
@@ -262,7 +262,7 @@ export default function CommunityDetailPage() {
         )}
 
         {(deleteError || membershipError) && (
-          <p role="alert" className="mt-3 text-sm text-zrp-red">
+          <p role="alert" className="mt-3 text-sm text-duskvorn-red">
             {deleteError || membershipError}
           </p>
         )}
@@ -270,7 +270,7 @@ export default function CommunityDetailPage() {
         <div className="mt-8 border-t border-gray-200 dark:border-white/10 pt-6">
           {feedLoading ? (
             <div className="py-12 flex justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
             </div>
           ) : feedError ? (
             <div className="text-center py-12 text-gray-500 dark:text-white/50">

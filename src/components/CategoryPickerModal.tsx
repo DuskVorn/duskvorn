@@ -76,7 +76,7 @@ export default function CategoryPickerModal({
               placeholder={t("categoryPicker.searchPlaceholder")}
               aria-label={t("categoryPicker.searchPlaceholder")}
               autoFocus
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-100 dark:bg-gray-800 rounded-full text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-100 dark:bg-gray-800 rounded-full text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function CategoryPickerModal({
                 <span
                   className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                     selected === category
-                      ? "border-zrp-red bg-zrp-red"
+                      ? "border-duskvorn-red bg-duskvorn-red"
                       : "border-gray-300 dark:border-gray-600"
                   }`}
                 >
@@ -122,7 +122,7 @@ export default function CategoryPickerModal({
           <button
             onClick={handleSave}
             disabled={!selected}
-            className="w-full bg-zrp-red text-white font-semibold py-3 rounded-full hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="w-full bg-duskvorn-red text-white font-semibold py-3 rounded-full hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             {t("categoryPicker.save")}
           </button>

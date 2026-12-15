@@ -113,7 +113,7 @@ export default function AppealsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-8 h-8 animate-spin text-zrp-red" />
+        <Loader2 className="w-8 h-8 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -160,14 +160,14 @@ export default function AppealsPage() {
                     rows={4}
                     maxLength={2000}
                     placeholder={t("appeals.messagePlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                   />
                   {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
                   <div className="flex gap-2">
                     <button
                       onClick={() => submitAppeal(r.id)}
                       disabled={submitting || !message.trim()}
-                      className="px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition flex items-center gap-1"
+                      className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition flex items-center gap-1"
                     >
                       {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       {t("appeals.submit")}
@@ -213,7 +213,7 @@ export default function AppealsPage() {
               </div>
               <p className="text-sm text-gray-700 dark:text-gray-300 mt-2">{a.message}</p>
               {a.resolutionNote && (
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 border-l-2 border-zrp-red pl-2">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 border-l-2 border-duskvorn-red pl-2">
                   {a.resolutionNote}
                 </p>
               )}

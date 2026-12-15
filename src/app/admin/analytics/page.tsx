@@ -119,7 +119,7 @@ export default function AnalyticsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -168,7 +168,7 @@ export default function AnalyticsPage() {
               aria-pressed={range === option}
               className={`px-3 py-1.5 text-sm font-medium transition-colors ${
                 range === option
-                  ? "bg-zrp-red text-white"
+                  ? "bg-duskvorn-red text-white"
                   : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               }`}
             >
@@ -280,7 +280,7 @@ export default function AnalyticsPage() {
                     <span>🔄 {post._count.reposts}</span>
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-zrp-red">{post.engagement}</span>
+                <span className="text-xs font-semibold text-duskvorn-red">{post.engagement}</span>
               </div>
             ))}
           </div>
@@ -291,7 +291,7 @@ export default function AnalyticsPage() {
       {geo && (
         <>
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-            <Globe className="w-5 h-5 text-zrp-red" />
+            <Globe className="w-5 h-5 text-duskvorn-red" />
             {t("analytics.geographyTitle")}
           </h2>
 
@@ -328,7 +328,7 @@ export default function AnalyticsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
               <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-zrp-red" />
+                <TrendingUp className="w-4 h-4 text-duskvorn-red" />
                 {t("analytics.acquisitionTitle")}
               </h3>
               <BucketList
@@ -339,7 +339,7 @@ export default function AnalyticsPage() {
 
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
               <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-zrp-red" />
+                <Smartphone className="w-4 h-4 text-duskvorn-red" />
                 {t("analytics.platformTitle")}
               </h3>
               <BucketList
@@ -350,7 +350,7 @@ export default function AnalyticsPage() {
 
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">
               <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2">
-                <Languages className="w-4 h-4 text-zrp-red" />
+                <Languages className="w-4 h-4 text-duskvorn-red" />
                 {t("analytics.languageTitle")}
               </h3>
               <BucketList
@@ -422,7 +422,7 @@ function BucketList({
           </span>
           <div className="flex-1 h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
             <div
-              className="h-full rounded-full bg-zrp-red"
+              className="h-full rounded-full bg-duskvorn-red"
               style={{ width: `${Math.max(4, (bucket.count / max) * 100)}%` }}
             />
           </div>

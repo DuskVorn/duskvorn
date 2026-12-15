@@ -41,7 +41,7 @@ export default function NativePaymentNotice({ messageKey, onClose }: Props) {
 
         <button
           onClick={onClose}
-          className="w-full mt-5 bg-zrp-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed transition"
+          className="w-full mt-5 bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed transition"
         >
           {t("action.cancel")}
         </button>

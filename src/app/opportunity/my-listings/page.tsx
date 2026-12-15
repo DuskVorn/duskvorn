@@ -47,7 +47,7 @@ export default function MyOpportunityListingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("opportunity.backToOpportunity")}
       </Link>
@@ -56,7 +56,7 @@ export default function MyOpportunityListingsPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : listings.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">{t("opportunity.noOwnListings")}</p>
@@ -68,11 +68,11 @@ export default function MyOpportunityListingsPage() {
               <div key={listing.id} className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-zrp-red">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-duskvorn-red">
                       <meta.icon className="w-3.5 h-3.5" />
                       {t(meta.labelKey)}
                     </span>
-                    <Link href={`/opportunity/listing/${listing.id}`} className="block font-semibold text-gray-900 dark:text-white hover:text-zrp-red transition truncate">
+                    <Link href={`/opportunity/listing/${listing.id}`} className="block font-semibold text-gray-900 dark:text-white hover:text-duskvorn-red transition truncate">
                       {listing.title}
                     </Link>
                   </div>
@@ -92,14 +92,14 @@ export default function MyOpportunityListingsPage() {
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2">
                   <Link
                     href={`/opportunity/listing/${listing.id}/applicants`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-zrp-red hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-duskvorn-red hover:underline"
                   >
                     <Users className="w-3.5 h-3.5" />
                     {t("opportunity.viewApplicants", { n: listing._count?.applications ?? 0 })}
                   </Link>
                   <Link
                     href={`/opportunity/edit/${listing.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-zrp-red hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-duskvorn-red hover:underline"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     {t("opportunity.editListing")}

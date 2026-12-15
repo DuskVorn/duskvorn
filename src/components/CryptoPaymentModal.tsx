@@ -108,7 +108,7 @@ export default function CryptoPaymentModal({ plan, amount, onClose, onSuccess }:
               value={transactionId}
               onChange={(e) => setTransactionId(e.target.value)}
               placeholder={t("cryptoPayment.transactionSignaturePlaceholder")}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
             <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
               {t("cryptoPayment.transactionSignatureHelp")}
@@ -120,7 +120,7 @@ export default function CryptoPaymentModal({ plan, amount, onClose, onSuccess }:
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="w-full bg-zrp-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+            className="w-full bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
           >
             {submitting ? t("cryptoPayment.submitting") : t("cryptoPayment.submitButton")}
           </button>

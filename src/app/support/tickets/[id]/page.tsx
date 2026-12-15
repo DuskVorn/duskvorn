@@ -32,7 +32,7 @@ interface Ticket {
 }
 
 const statusColors: Record<string, string> = {
-  OPEN: 'bg-zrp-red/10 text-zrp-red border-zrp-red/20',
+  OPEN: 'bg-duskvorn-red/10 text-duskvorn-red border-duskvorn-red/20',
   IN_PROGRESS: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
   AWAITING_REPLY: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20',
   RESOLVED: 'bg-green-500/10 text-green-500 border-green-500/20',
@@ -139,17 +139,17 @@ export default function TicketDetailPage() {
     <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Back link */}
-        <Link href="/support/tickets" className="text-zrp-red hover:underline mb-4 inline-block">
+        <Link href="/support/tickets" className="text-duskvorn-red hover:underline mb-4 inline-block">
           ← {t('support.ticketDetail.backToTickets')}
         </Link>
 
         {/* Ticket header */}
         <div className="flex justify-between items-start mb-4">
           <div>
-            <h1 className="text-2xl font-orbitron text-zrp-charcoal dark:text-white">
+            <h1 className="text-2xl font-orbitron text-duskvorn-charcoal dark:text-white">
               {ticket.subject}
             </h1>
-            <div className="flex flex-wrap gap-3 mt-2 text-sm text-zrp-charcoal/60 dark:text-white/60">
+            <div className="flex flex-wrap gap-3 mt-2 text-sm text-duskvorn-charcoal/60 dark:text-white/60">
               <span>{t('support.ticketDetail.statusLabel')} <span className={`px-2 py-0.5 rounded-full text-xs font-medium border ${statusColors[ticket.status]}`}>{statusLabels[ticket.status] || ticket.status}</span></span>
               <span>{t('support.ticketDetail.priorityLabel')} {priorityLabels[ticket.priority] || ticket.priority}</span>
               <span>{t('support.ticketDetail.categoryLabel')} {categoryLabel(ticket.category)}</span>
@@ -159,15 +159,15 @@ export default function TicketDetailPage() {
         </div>
 
         {/* Original message */}
-        <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-xl mb-6 border border-zrp-silver/30 dark:border-zrp-charcoal">
+        <div className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl mb-6 border border-zrp-silver/30 dark:border-duskvorn-charcoal">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-8 h-8 rounded-full bg-zrp-red/20 flex items-center justify-center text-zrp-red font-bold text-sm">
+            <div className="w-8 h-8 rounded-full bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red font-bold text-sm">
               {ticket.user.username[0].toUpperCase()}
             </div>
             <span className="font-medium">{ticket.user.username}</span>
-            <span className="text-xs text-zrp-charcoal/50 dark:text-white/50">{new Date(ticket.createdAt).toLocaleString(getDateLocale(language))}</span>
+            <span className="text-xs text-duskvorn-charcoal/50 dark:text-white/50">{new Date(ticket.createdAt).toLocaleString(getDateLocale(language))}</span>
           </div>
-          <p className="text-zrp-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{ticket.message}</p>
+          <p className="text-duskvorn-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{ticket.message}</p>
         </div>
 
         {/* Replies */}
@@ -175,36 +175,36 @@ export default function TicketDetailPage() {
           {ticket.replies.map((reply) => (
             <div
               key={reply.id}
-              className={`p-4 rounded-xl border ${reply.isInternal ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-300 dark:border-yellow-700' : 'bg-white dark:bg-zrp-charcoal/50 border-zrp-silver/30 dark:border-zrp-charcoal'}`}
+              className={`p-4 rounded-xl border ${reply.isInternal ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-300 dark:border-yellow-700' : 'bg-white dark:bg-duskvorn-charcoal/50 border-zrp-silver/30 dark:border-duskvorn-charcoal'}`}
             >
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 rounded-full bg-zrp-red/20 flex items-center justify-center text-zrp-red font-bold text-sm">
+                <div className="w-8 h-8 rounded-full bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red font-bold text-sm">
                   {reply.user.username[0].toUpperCase()}
                 </div>
                 <span className="font-medium">{reply.user.username}</span>
-                {reply.user.role === 'ADMIN' && <span className="text-xs text-zrp-red font-medium">({t('support.ticketDetail.supportBadge')})</span>}
+                {reply.user.role === 'ADMIN' && <span className="text-xs text-duskvorn-red font-medium">({t('support.ticketDetail.supportBadge')})</span>}
                 {reply.isInternal && <span className="text-xs bg-yellow-200 dark:bg-yellow-800 px-2 py-0.5 rounded">{t('support.ticketDetail.internalNote')}</span>}
-                <span className="text-xs text-zrp-charcoal/50 dark:text-white/50">{new Date(reply.createdAt).toLocaleString(getDateLocale(language))}</span>
+                <span className="text-xs text-duskvorn-charcoal/50 dark:text-white/50">{new Date(reply.createdAt).toLocaleString(getDateLocale(language))}</span>
               </div>
-              <p className="text-zrp-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{reply.message}</p>
+              <p className="text-duskvorn-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{reply.message}</p>
             </div>
           ))}
         </div>
 
         {/* Reply form, only if ticket is not closed/resolved (or always for admins) */}
         {ticket.status !== 'CLOSED' && ticket.status !== 'RESOLVED' && (
-          <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
+          <div className="bg-zrp-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal">
             <textarea
               value={replyMessage}
               onChange={(e) => setReplyMessage(e.target.value)}
               placeholder={t('support.ticketDetail.replyPlaceholder')}
-              className="w-full p-3 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal bg-white dark:bg-zrp-charcoal/50 text-zrp-charcoal dark:text-white resize-none min-h-[100px]"
+              className="w-full p-3 rounded-lg border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white resize-none min-h-[100px]"
             />
             <div className="flex justify-end mt-3">
               <button
                 onClick={sendReply}
                 disabled={!replyMessage.trim() || submitting}
-                className="px-6 py-2 bg-zrp-red text-white rounded-lg hover:bg-zrp-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-zrp-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? t('support.ticketDetail.sending') : t('support.ticketDetail.sendReply')}
               </button>

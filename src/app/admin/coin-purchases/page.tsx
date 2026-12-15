@@ -70,7 +70,7 @@ export default function AdminCoinPurchasesPage() {
   return (
     <div>
       <div className="mb-6 flex items-center gap-2">
-        <CreditCard className="h-6 w-6 text-zrp-red" />
+        <CreditCard className="h-6 w-6 text-duskvorn-red" />
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("adminLiveGifts.purchasesTitle")}</h1>
       </div>
 
@@ -98,7 +98,7 @@ export default function AdminCoinPurchasesPage() {
             }}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
               status === s
-                ? "bg-zrp-red text-white"
+                ? "bg-duskvorn-red text-white"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
             }`}
           >
@@ -115,7 +115,7 @@ export default function AdminCoinPurchasesPage() {
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-zrp-red" />
+          <Loader2 className="h-8 w-8 animate-spin text-duskvorn-red" />
         </div>
       ) : error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-900/40 dark:bg-red-900/10 dark:text-red-400">

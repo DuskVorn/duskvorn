@@ -55,12 +55,12 @@ export default function AmbassadorLevels() {
           return (
             <li
               key={level.nameKey}
-              className="relative rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-zrp-charcoal"
+              className="relative rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-duskvorn-charcoal"
             >
               <span className="text-xs font-semibold text-gray-400 dark:text-gray-600">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div className="mt-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zrp-red/10 text-zrp-red">
+              <div className="mt-3 flex h-11 w-11 items-center justify-center rounded-xl bg-duskvorn-red/10 text-duskvorn-red">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-orbitron text-base font-bold text-gray-900 dark:text-white">

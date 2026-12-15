@@ -89,7 +89,7 @@ export default function EditPostModal({ post, isOpen, onClose, onUpdate }: EditP
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 focus:ring-2 focus:ring-zrp-red focus:border-transparent resize-none min-h-[120px] bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+            className="w-full border border-gray-300 dark:border-gray-600 rounded-lg p-3 focus:ring-2 focus:ring-duskvorn-red focus:border-transparent resize-none min-h-[120px] bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
             placeholder={t("editPost.contentPlaceholder")}
             maxLength={limits.postLength}
           />
@@ -106,7 +106,7 @@ export default function EditPostModal({ post, isOpen, onClose, onUpdate }: EditP
               <button
                 type="submit"
                 disabled={!content.trim() || loading}
-                className="bg-zrp-red text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+                className="bg-duskvorn-red text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
               >
                 {loading ? t("settings.saving") : t("action.save")}
               </button>

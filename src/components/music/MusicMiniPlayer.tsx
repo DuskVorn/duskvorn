@@ -105,7 +105,7 @@ export default function MusicMiniPlayer() {
             {/* Artwork */}
             <div className="flex-1 flex flex-col justify-center px-6 py-6">
               <div className="relative mx-auto w-full max-w-[430px] aspect-square">
-                <div className="absolute inset-4 rounded-[32px] bg-zrp-red/20 blur-3xl" />
+                <div className="absolute inset-4 rounded-[32px] bg-duskvorn-red/20 blur-3xl" />
 
                 <img
                   src={cover}
@@ -172,7 +172,7 @@ export default function MusicMiniPlayer() {
                     onChange={(event) =>
                       seek(Number(event.target.value))
                     }
-                    className="w-full accent-zrp-red"
+                    className="w-full accent-duskvorn-red"
                   />
 
                   <div className="flex justify-between text-xs text-white/40 mt-2">
@@ -188,7 +188,7 @@ export default function MusicMiniPlayer() {
                     onClick={toggleShuffle}
                     className={`w-11 h-11 rounded-full flex items-center justify-center transition ${
                       shuffle
-                        ? "text-zrp-red bg-zrp-red/10"
+                        ? "text-duskvorn-red bg-duskvorn-red/10"
                         : "text-white/60"
                     }`}
                     aria-label={t("music.common.shuffle")}
@@ -210,7 +210,7 @@ export default function MusicMiniPlayer() {
                     onClick={() =>
                       playing ? pause() : play()
                     }
-                    className="relative w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-zrp-red flex items-center justify-center shadow-[0_0_45px_rgba(220,38,38,0.35)] active:scale-95 transition"
+                    className="relative w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-duskvorn-red flex items-center justify-center shadow-[0_0_45px_rgba(220,38,38,0.35)] active:scale-95 transition"
                     aria-label={playing ? t("music.common.pause") : t("music.common.play")}
                     aria-busy={buffering}
                   >
@@ -238,7 +238,7 @@ export default function MusicMiniPlayer() {
                     onClick={cycleRepeat}
                     className={`w-11 h-11 rounded-full flex items-center justify-center transition ${
                       repeat !== "off"
-                        ? "text-zrp-red bg-zrp-red/10"
+                        ? "text-duskvorn-red bg-duskvorn-red/10"
                         : "text-white/60"
                     }`}
                     aria-label={t("music.common.repeat")}
@@ -276,7 +276,7 @@ export default function MusicMiniPlayer() {
                     onChange={(event) =>
                       setVolume(Number(event.target.value))
                     }
-                    className="flex-1 accent-zrp-red"
+                    className="flex-1 accent-duskvorn-red"
                   />
 
                   <span className="text-xs text-white/40 w-8 text-end">
@@ -345,7 +345,7 @@ export default function MusicMiniPlayer() {
               {/* Progress line */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-white/10">
                 <div
-                  className="h-full w-full origin-left rtl:origin-right bg-zrp-red transition-transform duration-200"
+                  className="h-full w-full origin-left rtl:origin-right bg-duskvorn-red transition-transform duration-200"
                   style={{
                     transform: `scaleX(${
                       duration ? Math.min(1, progress / duration) : 0
@@ -390,7 +390,7 @@ export default function MusicMiniPlayer() {
                   onClick={toggleShuffle}
                   className={`hidden md:flex w-9 h-9 items-center justify-center ${
                     shuffle
-                      ? "text-zrp-red"
+                      ? "text-duskvorn-red"
                       : "text-white/50"
                   }`}
                   aria-label={t("music.common.shuffle")}
@@ -414,7 +414,7 @@ export default function MusicMiniPlayer() {
                   onClick={() =>
                     playing ? pause() : play()
                   }
-                  className="relative shrink-0 w-11 h-11 rounded-full bg-zrp-red text-white flex items-center justify-center active:scale-95 transition"
+                  className="relative shrink-0 w-11 h-11 rounded-full bg-duskvorn-red text-white flex items-center justify-center active:scale-95 transition"
                   aria-label={playing ? t("music.common.pause") : t("music.common.play")}
                   aria-busy={buffering}
                 >
@@ -462,7 +462,7 @@ export default function MusicMiniPlayer() {
                   onChange={(event) =>
                     setVolume(Number(event.target.value))
                   }
-                  className="hidden lg:block w-20 accent-zrp-red"
+                  className="hidden lg:block w-20 accent-duskvorn-red"
                 />
 
                 {/* Expand */}
@@ -500,7 +500,7 @@ export default function MusicMiniPlayer() {
                   onChange={(event) =>
                     seek(Number(event.target.value))
                   }
-                  className="w-full h-1 accent-zrp-red"
+                  className="w-full h-1 accent-duskvorn-red"
                 />
               </div>
             </div>

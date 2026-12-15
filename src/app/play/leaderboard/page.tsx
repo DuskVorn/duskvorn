@@ -30,7 +30,7 @@ export default function PlayLeaderboardPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("play.backToPlay")}
       </Link>
@@ -47,7 +47,7 @@ export default function PlayLeaderboardPage() {
             type="button"
             onClick={() => setScope(s)}
             className={`flex-1 py-2 rounded-full text-sm font-semibold border transition ${
-              scope === s ? "bg-zrp-red text-white border-zrp-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+              scope === s ? "bg-duskvorn-red text-white border-duskvorn-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
             }`}
           >
             {t(s === "global" ? "play.scopeGlobal" : s === "country" ? "play.scopeCountry" : "play.scopeFriends")}
@@ -57,7 +57,7 @@ export default function PlayLeaderboardPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : entries.length === 0 ? (
         <div className="text-center py-16 text-gray-500 dark:text-gray-400">

@@ -11,7 +11,7 @@ export default function ArticleEditorHeader({ mode }: { mode: "create" | "edit" 
     <>
       <Link
         href="/journalist"
-        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-zrp-red dark:text-gray-400"
+        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-duskvorn-red dark:text-gray-400"
       >
         <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
         {t("journalist.editor.backToDashboard")}

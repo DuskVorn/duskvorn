@@ -528,7 +528,7 @@ export default function ShortUploadModal({
   return (
     <div className="fixed inset-0 z-[110] bg-black/70 flex items-center justify-center px-4">
 
-      <div className="bg-white dark:bg-zrp-charcoal rounded-2xl w-full max-w-md overflow-hidden">
+      <div className="bg-white dark:bg-duskvorn-charcoal rounded-2xl w-full max-w-md overflow-hidden">
 
         {/* HEADER */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
@@ -591,7 +591,7 @@ export default function ShortUploadModal({
               disabled={
                 uploading
               }
-              className="w-full aspect-[9/16] max-h-[50vh] mx-auto flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl text-gray-500 dark:text-gray-400 hover:border-zrp-red hover:text-zrp-red transition disabled:opacity-50"
+              className="w-full aspect-[9/16] max-h-[50vh] mx-auto flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl text-gray-500 dark:text-gray-400 hover:border-duskvorn-red hover:text-duskvorn-red transition disabled:opacity-50"
             >
 
               <Upload className="w-8 h-8" />
@@ -644,7 +644,7 @@ export default function ShortUploadModal({
             disabled={
               uploading
             }
-            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-zrp-red disabled:opacity-60"
+            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none focus:outline-none focus:ring-2 focus:ring-duskvorn-red disabled:opacity-60"
           />
 
           {/* ERROR */}
@@ -665,7 +665,7 @@ export default function ShortUploadModal({
               !file ||
               uploading
             }
-            className="w-full bg-zrp-red text-white py-2.5 rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
+            className="w-full bg-duskvorn-red text-white py-2.5 rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center justify-center gap-2"
           >
 
             {uploading ? (

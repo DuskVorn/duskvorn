@@ -131,7 +131,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -140,7 +140,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
         <p className="text-gray-500 dark:text-gray-400">{t("marketplace.listingNotFound")}</p>
-        <Link href="/marketplace" className="text-zrp-red font-medium mt-4 inline-block">
+        <Link href="/marketplace" className="text-duskvorn-red font-medium mt-4 inline-block">
           {t("marketplace.backToMarketplace")}
         </Link>
       </div>
@@ -193,7 +193,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
                   key={i}
                   onClick={() => setActiveImage(i)}
                   className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 ${
-                    i === activeImage ? "border-zrp-red" : "border-transparent"
+                    i === activeImage ? "border-duskvorn-red" : "border-transparent"
                   }`}
                 >
                   <img src={url} alt="" className="w-full h-full object-cover" />
@@ -217,7 +217,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
 
         {/* Details / seller / actions */}
         <div className="md:col-span-2">
-          <p className="text-xs uppercase tracking-wide text-zrp-red font-semibold">
+          <p className="text-xs uppercase tracking-wide text-duskvorn-red font-semibold">
             {t(meta.labelKey)}
           </p>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{listing.title}</h1>
@@ -243,11 +243,11 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
               onClick={toggleFavorite}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-lg border text-sm font-medium transition ${
                 favorited
-                  ? "bg-zrp-red/10 border-zrp-red text-zrp-red"
+                  ? "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red"
                   : "border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
               }`}
             >
-              <Heart className={`w-4 h-4 ${favorited ? "fill-zrp-red" : ""}`} />
+              <Heart className={`w-4 h-4 ${favorited ? "fill-duskvorn-red" : ""}`} />
               {t(favorited ? "marketplace.favorited" : "marketplace.favorite")}
               {" · "}
               {listing._count.favorites}
@@ -295,7 +295,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
             )}
             <Link
               href={`/trust/${listing.seller.username}`}
-              className="text-xs text-zrp-red hover:underline mt-1 inline-block"
+              className="text-xs text-duskvorn-red hover:underline mt-1 inline-block"
             >
               {t("marketplace.viewTrustPassport")}
             </Link>
@@ -303,7 +303,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
             {!isOwner && (
               <Link
                 href={`/messages/${listing.seller.username}?listing=${listing.id}`}
-                className="mt-4 flex items-center justify-center gap-2 w-full bg-zrp-red text-white py-2.5 rounded-lg font-semibold hover:bg-red-600 transition"
+                className="mt-4 flex items-center justify-center gap-2 w-full bg-duskvorn-red text-white py-2.5 rounded-lg font-semibold hover:bg-red-600 transition"
               >
                 <MessageCircle className="w-4 h-4" />
                 {t("marketplace.contactSeller")}
@@ -312,7 +312,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
             {isOwner && (
               <Link
                 href={`/marketplace/edit/${listing.id}`}
-                className="mt-4 flex items-center justify-center gap-2 w-full border border-zrp-red text-zrp-red py-2.5 rounded-lg font-semibold hover:bg-zrp-red/10 transition"
+                className="mt-4 flex items-center justify-center gap-2 w-full border border-duskvorn-red text-duskvorn-red py-2.5 rounded-lg font-semibold hover:bg-duskvorn-red/10 transition"
               >
                 {t("marketplace.editListing")}
               </Link>

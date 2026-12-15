@@ -132,7 +132,7 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
 
         <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4">
           {error && (
-            <p role="alert" aria-live="polite" className="text-sm text-zrp-red">
+            <p role="alert" aria-live="polite" className="text-sm text-duskvorn-red">
               {error}
             </p>
           )}
@@ -149,7 +149,7 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
               placeholder={t("liveAudio.titlePlaceholder")}
               maxLength={200}
               required
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
             />
             {!title.trim() && (
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t("liveAudio.titleRequired")}</p>
@@ -166,7 +166,7 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
               onChange={(e) => setDescription(e.target.value)}
               maxLength={2000}
               rows={2}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red resize-none"
             />
           </div>
 
@@ -180,7 +180,7 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               maxLength={60}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
             />
           </div>
 
@@ -197,8 +197,8 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
                   aria-pressed={visibility === opt.value}
                   className={`flex-1 px-3 py-2 rounded-xl text-sm font-semibold border transition ${
                     visibility === opt.value
-                      ? "bg-zrp-red text-white border-zrp-red"
-                      : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-zrp-red"
+                      ? "bg-duskvorn-red text-white border-duskvorn-red"
+                      : "border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-duskvorn-red"
                   }`}
                 >
                   {opt.label}
@@ -225,7 +225,7 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
                   value={communityId}
                   onChange={(e) => setCommunityId(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-charcoal text-gray-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
                 >
                   <option value="" disabled>
                     {t("liveAudio.selectCommunityPlaceholder")}
@@ -252,7 +252,7 @@ export default function CreateLiveAudioModal({ onClose, onCreated }: CreateLiveA
             <button
               type="submit"
               disabled={!canSubmit}
-              className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold text-white bg-zrp-red hover:bg-zrp-darkRed transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold text-white bg-duskvorn-red hover:bg-zrp-darkRed transition disabled:opacity-50"
             >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
               {t("liveAudio.createSubmit")}

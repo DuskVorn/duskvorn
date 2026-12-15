@@ -281,20 +281,20 @@ export default function Sidebar() {
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-zrp-red"
+                  className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-duskvorn-red"
                 />
               )}
 
               <span className="relative inline-flex flex-shrink-0">
                 <item.icon
                   className={`w-6 h-6 ${
-                    active ? "text-zrp-red" : ""
+                    active ? "text-duskvorn-red" : ""
                   }`}
                   strokeWidth={active ? 2.5 : 2}
                 />
 
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="absolute -end-1.5 -top-1 bg-zrp-red text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">
+                  <span className="absolute -end-1.5 -top-1 bg-duskvorn-red text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">
                     {item.badge > 9 ? "9+" : item.badge}
                   </span>
                 )}
@@ -330,13 +330,13 @@ export default function Sidebar() {
             {isActive("/admin") && (
               <span
                 aria-hidden="true"
-                className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-zrp-red"
+                className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-duskvorn-red"
               />
             )}
 
             <LayoutDashboard
               className={`w-6 h-6 flex-shrink-0 ${
-                isActive("/admin") ? "text-zrp-red" : ""
+                isActive("/admin") ? "text-duskvorn-red" : ""
               }`}
               strokeWidth={isActive("/admin") ? 2.5 : 2}
             />
@@ -360,13 +360,13 @@ export default function Sidebar() {
             {isActive("/journalist") && (
               <span
                 aria-hidden="true"
-                className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-zrp-red"
+                className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-duskvorn-red"
               />
             )}
 
             <Newspaper
               className={`w-6 h-6 flex-shrink-0 ${
-                isActive("/journalist") ? "text-zrp-red" : ""
+                isActive("/journalist") ? "text-duskvorn-red" : ""
               }`}
               strokeWidth={isActive("/journalist") ? 2.5 : 2}
             />
@@ -688,7 +688,7 @@ export default function Sidebar() {
       <Link
         href="/"
         aria-label={t("sidebar.postButton")}
-        className="mt-4 bg-zrp-red text-white text-center py-3 rounded-full font-bold hover:bg-zrp-darkRed transition flex items-center justify-center gap-2"
+        className="mt-4 bg-duskvorn-red text-white text-center py-3 rounded-full font-bold hover:bg-zrp-darkRed transition flex items-center justify-center gap-2"
       >
         <PenSquare className="w-5 h-5 flex-shrink-0" />
         <span className="hidden lg:inline">{t("sidebar.postButton")}</span>
@@ -701,7 +701,7 @@ export default function Sidebar() {
           aria-label={session.user.name || session.user.username || undefined}
           className="mt-4 flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition"
         >
-          <div className="w-9 h-9 rounded-full bg-zrp-red/10 flex items-center justify-center text-zrp-red font-semibold flex-shrink-0 overflow-hidden">
+          <div className="w-9 h-9 rounded-full bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-semibold flex-shrink-0 overflow-hidden">
             {session.user.avatarUrl ? (
               <img
                 src={session.user.avatarUrl}

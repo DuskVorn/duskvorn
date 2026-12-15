@@ -128,7 +128,7 @@ export default function RightPanel() {
 
         {loadingTrending ? (
           <div className="flex justify-center py-6">
-            <Loader2 className="w-5 h-5 animate-spin text-zrp-red" />
+            <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
           </div>
         ) : trending.length === 0 ? (
           <p className="text-sm text-gray-400">
@@ -165,7 +165,7 @@ export default function RightPanel() {
 
         {loadingSuggestions ? (
           <div className="flex justify-center py-6">
-            <Loader2 className="w-5 h-5 animate-spin text-zrp-red" />
+            <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
           </div>
         ) : suggestions.length === 0 ? (
           <p className="text-sm text-gray-400">
@@ -231,7 +231,7 @@ export default function RightPanel() {
                     className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition ${
                       alreadyFollowing
                         ? "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
-                        : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                        : "bg-duskvorn-red text-white hover:bg-zrp-darkRed"
                     } disabled:opacity-50`}
                   >
                     {followLoading === user.id ? (

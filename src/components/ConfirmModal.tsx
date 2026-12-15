@@ -54,7 +54,7 @@ export default function ConfirmModal({
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-body"
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-700 dark:bg-zrp-charcoal"
+        className="w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-700 dark:bg-duskvorn-charcoal"
       >
         <h2
           id="confirm-modal-title"
@@ -79,7 +79,7 @@ export default function ConfirmModal({
             onClick={onConfirm}
             disabled={busy}
             className={`rounded-full px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-60 ${
-              destructive ? "bg-zrp-red hover:bg-zrp-darkRed" : "bg-gray-900 hover:bg-gray-800"
+              destructive ? "bg-duskvorn-red hover:bg-zrp-darkRed" : "bg-gray-900 hover:bg-gray-800"
             }`}
           >
             {confirmLabel}

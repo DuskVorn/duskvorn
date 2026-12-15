@@ -203,7 +203,7 @@ export default function HelpPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             <PlanCard
               icon={User}
-              iconClass="text-zrp-charcoal dark:text-white"
+              iconClass="text-duskvorn-charcoal dark:text-white"
               accent="border-white/10"
               title={t("help.plan.free")}
               price="$0"
@@ -218,8 +218,8 @@ export default function HelpPage() {
 
             <PlanCard
               icon={Star}
-              iconClass="text-zrp-red"
-              accent="border-zrp-red/50"
+              iconClass="text-duskvorn-red"
+              accent="border-duskvorn-red/50"
               featured
               title={t("help.plan.pro")}
               price="$9.99"
@@ -234,8 +234,8 @@ export default function HelpPage() {
 
             <PlanCard
               icon={Building2}
-              iconClass="text-zrp-charcoal dark:text-white"
-              accent="border-zrp-red/20"
+              iconClass="text-duskvorn-charcoal dark:text-white"
+              accent="border-duskvorn-red/20"
               title={t("help.plan.business")}
               price="$49.99"
               period={t("help.plan.perMonth")}
@@ -249,8 +249,8 @@ export default function HelpPage() {
 
             <PlanCard
               icon={Crown}
-              iconClass="text-zrp-red"
-              accent="border-zrp-red/20"
+              iconClass="text-duskvorn-red"
+              accent="border-duskvorn-red/20"
               title={t("help.plan.enterprise")}
               price={t("help.plan.enterprisePrice")}
               period=""
@@ -263,7 +263,7 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-zrp-red to-zrp-darkRed p-6 text-white">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-duskvorn-red to-zrp-darkRed p-6 text-white">
             <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
 
             <div className="relative flex items-start gap-4">
@@ -349,10 +349,10 @@ export default function HelpPage() {
             {t("help.accountLimits.intro")}
           </p>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/10 dark:border-zrp-charcoal">
+          <div className="overflow-x-auto rounded-2xl border border-white/10 dark:border-duskvorn-charcoal">
             <table className="w-full text-sm min-w-[720px]">
               <thead>
-                <tr className="bg-zrp-charcoal text-white">
+                <tr className="bg-duskvorn-charcoal text-white">
                   <th className="px-4 py-4 text-left font-orbitron">
                     {t("help.accountLimits.tableFeature")}
                   </th>
@@ -361,7 +361,7 @@ export default function HelpPage() {
                     {t("help.plan.free")}
                   </th>
 
-                  <th className="px-4 py-4 text-center font-orbitron text-zrp-red">
+                  <th className="px-4 py-4 text-center font-orbitron text-duskvorn-red">
                     {t("help.plan.pro")}
                   </th>
 
@@ -382,10 +382,10 @@ export default function HelpPage() {
                     className={
                       index % 2 === 0
                         ? "bg-white dark:bg-zrp-deepBlack"
-                        : "bg-zrp-silver/10 dark:bg-zrp-charcoal/40"
+                        : "bg-zrp-silver/10 dark:bg-duskvorn-charcoal/40"
                     }
                   >
-                    <td className="px-4 py-3 font-medium text-zrp-charcoal dark:text-white">
+                    <td className="px-4 py-3 font-medium text-duskvorn-charcoal dark:text-white">
                       {feature.name}
                     </td>
 
@@ -402,11 +402,11 @@ export default function HelpPage() {
             </table>
           </div>
 
-          <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4">
+          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4">
             <div className="flex items-start gap-3">
-              <Zap className="w-5 h-5 text-zrp-red flex-shrink-0" />
+              <Zap className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
 
-              <p className="text-sm text-zrp-charcoal/75 dark:text-white/70">
+              <p className="text-sm text-duskvorn-charcoal/75 dark:text-white/70">
                 {t("help.accountLimits.note")}
               </p>
             </div>
@@ -453,9 +453,9 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="rounded-2xl bg-zrp-charcoal text-white p-6">
+          <div className="rounded-2xl bg-duskvorn-charcoal text-white p-6">
             <div className="flex items-start gap-4">
-              <CreditCard className="w-6 h-6 text-zrp-red flex-shrink-0" />
+              <CreditCard className="w-6 h-6 text-duskvorn-red flex-shrink-0" />
 
               <div>
                 <h3 className="font-orbitron font-bold">
@@ -468,7 +468,7 @@ export default function HelpPage() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 mt-4 text-sm text-zrp-red hover:text-white transition"
+                  className="inline-flex items-center gap-2 mt-4 text-sm text-duskvorn-red hover:text-white transition"
                 >
                   {t("help.upgrade.contactSupport")}
                   <ArrowRight className="w-4 h-4" />
@@ -518,16 +518,16 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="rounded-2xl border border-zrp-red/20 bg-gradient-to-br from-zrp-red/5 to-transparent p-6">
+          <div className="rounded-2xl border border-duskvorn-red/20 bg-gradient-to-br from-duskvorn-red/5 to-transparent p-6">
             <div className="flex items-start gap-4">
-              <Sparkles className="w-6 h-6 text-zrp-red flex-shrink-0" />
+              <Sparkles className="w-6 h-6 text-duskvorn-red flex-shrink-0" />
 
               <div>
-                <h3 className="font-orbitron font-bold text-zrp-charcoal dark:text-white">
+                <h3 className="font-orbitron font-bold text-duskvorn-charcoal dark:text-white">
                   {t("help.creatorEconomy.web3Title")}
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+                <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
                   {t("help.creatorEconomy.web3Desc")}
                 </p>
               </div>
@@ -560,14 +560,14 @@ export default function HelpPage() {
             <ChecklistItem text={t("help.corporateAccounts.c8")} />
           </div>
 
-          <div className="rounded-xl bg-zrp-red/5 border border-zrp-red/20 p-5">
-            <p className="text-sm text-zrp-charcoal/75 dark:text-white/70">
+          <div className="rounded-xl bg-duskvorn-red/5 border border-duskvorn-red/20 p-5">
+            <p className="text-sm text-duskvorn-charcoal/75 dark:text-white/70">
               {t("help.corporateAccounts.enterpriseQuestion")}
             </p>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 mt-2 text-zrp-red font-semibold text-sm hover:underline"
+              className="inline-flex items-center gap-2 mt-2 text-duskvorn-red font-semibold text-sm hover:underline"
             >
               {t("help.corporateAccounts.talkToZrp")}
               <ArrowRight className="w-4 h-4" />
@@ -612,7 +612,7 @@ export default function HelpPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/support"
-              className="inline-flex items-center gap-2 rounded-full bg-zrp-red px-5 py-2.5 text-sm font-semibold text-white hover:bg-zrp-darkRed transition"
+              className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white hover:bg-zrp-darkRed transition"
             >
               <Ticket className="w-4 h-4" />
               {t("help.support.openSupportBtn")}
@@ -620,7 +620,7 @@ export default function HelpPage() {
 
             <a
               href="mailto:support@duskvorn.com"
-              className="inline-flex items-center gap-2 rounded-full border border-zrp-silver/40 dark:border-zrp-charcoal px-5 py-2.5 text-sm font-semibold text-zrp-charcoal dark:text-white hover:border-zrp-red hover:text-zrp-red transition"
+              className="inline-flex items-center gap-2 rounded-full border border-zrp-silver/40 dark:border-duskvorn-charcoal px-5 py-2.5 text-sm font-semibold text-duskvorn-charcoal dark:text-white hover:border-duskvorn-red hover:text-duskvorn-red transition"
             >
               <Mail className="w-4 h-4" />
               support@duskvorn.com
@@ -668,11 +668,11 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4">
+          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4">
             <div className="flex items-start gap-3">
-              <Shield className="w-5 h-5 text-zrp-red flex-shrink-0" />
+              <Shield className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
 
-              <p className="text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70">
+              <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">
                 {t("help.reporting.note")}
               </p>
             </div>
@@ -724,15 +724,15 @@ export default function HelpPage() {
               <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
 
               <div>
-                <h3 className="font-semibold text-zrp-charcoal dark:text-white">
+                <h3 className="font-semibold text-duskvorn-charcoal dark:text-white">
                   {t("help.deletion.importantTitle")}
                 </h3>
 
-                <p className="mt-1 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+                <p className="mt-1 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
                   {t("help.deletion.importantPrefix")}{" "}
                   <Link
                     href="/privacy"
-                    className="text-zrp-red hover:underline"
+                    className="text-duskvorn-red hover:underline"
                   >
                     {t("help.deletion.importantLink")}
                   </Link>{" "}
@@ -785,7 +785,7 @@ export default function HelpPage() {
 
           <div className="rounded-2xl bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack p-6 text-white">
             <div className="flex items-start gap-4">
-              <Scale className="w-7 h-7 text-zrp-red flex-shrink-0" />
+              <Scale className="w-7 h-7 text-duskvorn-red flex-shrink-0" />
 
               <div>
                 <h3 className="font-orbitron font-bold text-lg">
@@ -842,7 +842,7 @@ export default function HelpPage() {
 
           <Link
             href="/privacy"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-zrp-red hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline"
           >
             {t("help.privacySection.readFullPolicy")}
             <ArrowRight className="w-4 h-4" />
@@ -859,18 +859,18 @@ export default function HelpPage() {
       icon: ShieldCheck,
       content: (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-zrp-red/20 bg-gradient-to-br from-zrp-red/10 via-transparent to-transparent p-6">
+          <div className="rounded-2xl border border-duskvorn-red/20 bg-gradient-to-br from-duskvorn-red/10 via-transparent to-transparent p-6">
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-zrp-red/10 flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6 text-zrp-red" />
+              <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-duskvorn-red/10 flex items-center justify-center">
+                <ShieldCheck className="w-6 h-6 text-duskvorn-red" />
               </div>
 
               <div>
-                <h3 className="font-orbitron font-bold text-lg text-zrp-charcoal dark:text-white">
+                <h3 className="font-orbitron font-bold text-lg text-duskvorn-charcoal dark:text-white">
                   {t("help.trustPassport.introTitle")}
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+                <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
                   {t("help.trustPassport.introDesc")}
                 </p>
               </div>
@@ -884,7 +884,7 @@ export default function HelpPage() {
           </p>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.trustPassport.contributeHeading")}
             </h3>
 
@@ -928,7 +928,7 @@ export default function HelpPage() {
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.trustPassport.levelsHeading")}
             </h3>
 
@@ -957,13 +957,13 @@ export default function HelpPage() {
               ].map((level) => (
                 <div
                   key={level.score}
-                  className="rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 p-4"
+                  className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-4"
                 >
-                  <div className="text-lg font-orbitron font-bold text-zrp-red">
+                  <div className="text-lg font-orbitron font-bold text-duskvorn-red">
                     {level.score}
                   </div>
 
-                  <div className="mt-1 text-xs font-semibold text-zrp-charcoal dark:text-white">
+                  <div className="mt-1 text-xs font-semibold text-duskvorn-charcoal dark:text-white">
                     {level.label}
                   </div>
                 </div>
@@ -971,9 +971,9 @@ export default function HelpPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-zrp-charcoal dark:bg-black border border-white/10 p-6 text-white">
+          <div className="rounded-2xl bg-duskvorn-charcoal dark:bg-black border border-white/10 p-6 text-white">
             <div className="flex items-start gap-4">
-              <Lock className="w-6 h-6 text-zrp-red flex-shrink-0" />
+              <Lock className="w-6 h-6 text-duskvorn-red flex-shrink-0" />
 
               <div>
                 <h3 className="font-orbitron font-bold">
@@ -994,54 +994,54 @@ export default function HelpPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-5">
+          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-5">
             <div className="flex items-start gap-3">
-              <Shield className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <Shield className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div>
-                <h3 className="font-semibold text-sm text-zrp-charcoal dark:text-white">
+                <h3 className="font-semibold text-sm text-duskvorn-charcoal dark:text-white">
                   {t("help.trustPassport.privacyByDesignTitle")}
                 </h3>
 
-                <p className="mt-1 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+                <p className="mt-1 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
                   {t("help.trustPassport.privacyByDesignText")}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-5">
+          <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-5">
             <div className="flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <Sparkles className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div>
-                <h3 className="font-orbitron font-bold text-sm text-zrp-charcoal dark:text-white">
+                <h3 className="font-orbitron font-bold text-sm text-duskvorn-charcoal dark:text-white">
                   {t("help.trustPassport.scoreCanChangeTitle")}
                 </h3>
 
-                <p className="mt-1 text-sm leading-6 text-zrp-charcoal/65 dark:text-white/60">
+                <p className="mt-1 text-sm leading-6 text-duskvorn-charcoal/65 dark:text-white/60">
                   {t("help.trustPassport.scoreCanChangeText")}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zrp-red/20 bg-zrp-red/5 p-5">
+          <div className="rounded-2xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-5">
             <div className="flex items-start gap-3">
-              <Eye className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <Eye className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div>
-                <h3 className="font-orbitron font-bold text-sm text-zrp-charcoal dark:text-white">
+                <h3 className="font-orbitron font-bold text-sm text-duskvorn-charcoal dark:text-white">
                   {t("help.trustPassport.whereFindTitle")}
                 </h3>
 
-                <p className="mt-1 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+                <p className="mt-1 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
                   {t("help.trustPassport.whereFindPrefix")}{" "}
                   <strong>{t("help.trustPassport.whereFindBold")}</strong>{" "}
                   {t("help.trustPassport.whereFindSuffix")}
                 </p>
 
-                <p className="mt-2 text-xs text-zrp-charcoal/50 dark:text-white/45">
+                <p className="mt-2 text-xs text-duskvorn-charcoal/50 dark:text-white/45">
                   {t("help.trustPassport.whereFindNote")}
                 </p>
               </div>
@@ -1089,11 +1089,11 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4">
+          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4">
             <div className="flex items-start gap-3">
-              <Shield className="w-5 h-5 text-zrp-red flex-shrink-0" />
+              <Shield className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
 
-              <p className="text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70">
+              <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">
                 {t("help.marketplace.note")}
               </p>
             </div>
@@ -1101,7 +1101,7 @@ export default function HelpPage() {
 
           <Link
             href="/marketplace"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-zrp-red hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline"
           >
             {t("help.marketplace.browseLink")}
             <ArrowRight className="w-4 h-4" />
@@ -1121,7 +1121,7 @@ export default function HelpPage() {
           <p className="help-text">{t("help.music.intro")}</p>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.music.listeningHeading")}
             </h3>
             <p className="help-text mb-4">{t("help.music.listeningIntro")}</p>
@@ -1134,13 +1134,13 @@ export default function HelpPage() {
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.music.publishingHeading")}
             </h3>
-            <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4 mb-4">
+            <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4 mb-4">
               <div className="flex items-start gap-3">
-                <Lock className="w-5 h-5 text-zrp-red flex-shrink-0" />
-                <p className="text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70">{t("help.music.publishingIntro")}</p>
+                <Lock className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
+                <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">{t("help.music.publishingIntro")}</p>
               </div>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
@@ -1150,7 +1150,7 @@ export default function HelpPage() {
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.music.studioHeading")}
             </h3>
             <p className="help-text mb-4">{t("help.music.studioIntro")}</p>
@@ -1162,11 +1162,11 @@ export default function HelpPage() {
               <ChecklistItem text={t("help.music.studioC5")} />
               <ChecklistItem text={t("help.music.studioC6")} />
             </div>
-            <p className="text-xs text-zrp-charcoal/50 dark:text-white/45 mt-3">{t("help.music.albumNote")}</p>
+            <p className="text-xs text-duskvorn-charcoal/50 dark:text-white/45 mt-3">{t("help.music.albumNote")}</p>
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.music.uploaderPolicyHeading")}
             </h3>
             <p className="help-text mb-4">{t("help.music.uploaderPolicyIntro")}</p>
@@ -1176,15 +1176,15 @@ export default function HelpPage() {
               <InfoCard icon={Image} title={t("help.music.artworkTitle")} text={t("help.music.artworkText")} />
               <InfoCard icon={AlertTriangle} title={t("help.music.prohibitedTitle")} text={t("help.music.prohibitedText")} />
             </div>
-            <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4 mt-4">
+            <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4 mt-4">
               <div className="flex items-start gap-3">
-                <Flag className="w-5 h-5 text-zrp-red flex-shrink-0" />
-                <p className="text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70">{t("help.music.reportText")}</p>
+                <Flag className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
+                <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">{t("help.music.reportText")}</p>
               </div>
             </div>
           </div>
 
-          <Link href="/music" className="inline-flex items-center gap-2 text-sm font-semibold text-zrp-red hover:underline">
+          <Link href="/music" className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline">
             {t("help.music.browseLink")}
             <ArrowRight className="w-4 h-4" />
           </Link>
@@ -1203,7 +1203,7 @@ export default function HelpPage() {
           <p className="help-text">{t("help.opportunity.intro")}</p>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.opportunity.postingHeading")}
             </h3>
             <div className="grid md:grid-cols-2 gap-4">
@@ -1214,7 +1214,7 @@ export default function HelpPage() {
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.opportunity.applyingHeading")}
             </h3>
             <p className="help-text mb-4">{t("help.opportunity.applyIntro")}</p>
@@ -1227,13 +1227,13 @@ export default function HelpPage() {
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.opportunity.countryManagerHeading")}
             </h3>
             <p className="help-text">{t("help.opportunity.countryManagerIntro")}</p>
           </div>
 
-          <Link href="/opportunity" className="inline-flex items-center gap-2 text-sm font-semibold text-zrp-red hover:underline">
+          <Link href="/opportunity" className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline">
             {t("help.opportunity.browseLink")}
             <ArrowRight className="w-4 h-4" />
           </Link>
@@ -1253,20 +1253,20 @@ export default function HelpPage() {
           <p className="help-text">{t("help.aid.categoriesIntro")}</p>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.aid.publishingHeading")}
             </h3>
-            <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4 mb-4">
+            <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4 mb-4">
               <div className="flex items-start gap-3">
-                <UserCheck className="w-5 h-5 text-zrp-red flex-shrink-0" />
-                <p className="text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70">{t("help.aid.publishingIntro")}</p>
+                <UserCheck className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
+                <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">{t("help.aid.publishingIntro")}</p>
               </div>
             </div>
             <InfoCard icon={Mail} title={t("help.aid.verifiedHowTitle")} text={t("help.aid.verifiedHowText")} />
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.aid.campaignHeading")}
             </h3>
             <div className="grid md:grid-cols-2 gap-3">
@@ -1278,20 +1278,20 @@ export default function HelpPage() {
           </div>
 
           <div>
-            <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
               {t("help.aid.supportingHeading")}
             </h3>
             <p className="help-text">{t("help.aid.supportingIntro")}</p>
           </div>
 
-          <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 p-4">
+          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4">
             <div className="flex items-start gap-3">
-              <Flag className="w-5 h-5 text-zrp-red flex-shrink-0" />
-              <p className="text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70">{t("help.aid.reportIntro")}</p>
+              <Flag className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
+              <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">{t("help.aid.reportIntro")}</p>
             </div>
           </div>
 
-          <Link href="/aid" className="inline-flex items-center gap-2 text-sm font-semibold text-zrp-red hover:underline">
+          <Link href="/aid" className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline">
             {t("help.aid.browseLink")}
             <ArrowRight className="w-4 h-4" />
           </Link>
@@ -1417,7 +1417,7 @@ export default function HelpPage() {
     : sections;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter text-zrp-charcoal dark:text-white">
+    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter text-duskvorn-charcoal dark:text-white">
       {/* HERO */}
 
       <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed via-zrp-deepBlack to-black py-16 sm:py-24 px-4">
@@ -1430,9 +1430,9 @@ export default function HelpPage() {
           }}
         />
 
-        <div className="absolute -top-32 -right-32 w-96 h-96 bg-zrp-red/20 rounded-full blur-3xl" />
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-duskvorn-red/20 rounded-full blur-3xl" />
 
-        <div className="absolute -bottom-40 -left-32 w-[28rem] h-[28rem] bg-zrp-red/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-32 w-[28rem] h-[28rem] bg-duskvorn-red/10 rounded-full blur-3xl" />
 
         <div className="relative max-w-6xl mx-auto">
           <Link
@@ -1445,13 +1445,13 @@ export default function HelpPage() {
           <div className="grid lg:grid-cols-[1.4fr_0.6fr] gap-12 items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-sm px-4 py-2 text-xs font-semibold text-white/85 mb-6">
-                <span className="w-2 h-2 rounded-full bg-zrp-red animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-duskvorn-red animate-pulse" />
                 DuskVorn SOCIAL · HELP CENTER
               </div>
 
               <h1 className="font-orbitron text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
                 {t("help.hero.titleLine1")}
-                <span className="block text-zrp-red mt-2">
+                <span className="block text-duskvorn-red mt-2">
                   DuskVorn Social.
                 </span>
               </h1>
@@ -1469,7 +1469,7 @@ export default function HelpPage() {
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder={t("help.hero.searchPlaceholder")}
                   aria-label={t("help.hero.searchPlaceholder")}
-                  className="w-full rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl pl-14 pr-5 py-4 text-white placeholder:text-white/40 outline-none focus:border-zrp-red/70 focus:ring-2 focus:ring-zrp-red/20 transition"
+                  className="w-full rounded-2xl border border-white/10 bg-white/10 backdrop-blur-xl pl-14 pr-5 py-4 text-white placeholder:text-white/40 outline-none focus:border-duskvorn-red/70 focus:ring-2 focus:ring-duskvorn-red/20 transition"
                 />
               </div>
 
@@ -1495,12 +1495,12 @@ export default function HelpPage() {
 
             <div className="hidden lg:block">
               <div className="relative">
-                <div className="absolute inset-0 bg-zrp-red/20 blur-3xl rounded-full" />
+                <div className="absolute inset-0 bg-duskvorn-red/20 blur-3xl rounded-full" />
 
                 <div className="relative rounded-3xl border border-white/10 bg-white/[0.06] backdrop-blur-xl p-7 shadow-2xl">
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-xl bg-zrp-red flex items-center justify-center shadow-lg shadow-red-900/30">
+                      <div className="w-11 h-11 rounded-xl bg-duskvorn-red flex items-center justify-center shadow-lg shadow-red-900/30">
                         <Sparkles className="w-5 h-5 text-white" />
                       </div>
 
@@ -1515,7 +1515,7 @@ export default function HelpPage() {
                       </div>
                     </div>
 
-                    <div className="text-xs text-zrp-red font-mono">
+                    <div className="text-xs text-duskvorn-red font-mono">
                       {t("help.hero.cardStatus")}
                     </div>
                   </div>
@@ -1564,10 +1564,10 @@ export default function HelpPage() {
 
       {/* QUICK NAV */}
 
-      <section className="border-b border-zrp-silver/20 dark:border-zrp-charcoal bg-white dark:bg-zrp-deepBlack">
+      <section className="border-b border-zrp-silver/20 dark:border-duskvorn-charcoal bg-white dark:bg-zrp-deepBlack">
         <div className="max-w-6xl mx-auto px-4 py-5">
           <div className="flex items-center gap-3 overflow-x-auto scrollbar-hide">
-            <span className="flex-shrink-0 text-xs font-orbitron uppercase tracking-wider text-zrp-charcoal/40 dark:text-white/40">
+            <span className="flex-shrink-0 text-xs font-orbitron uppercase tracking-wider text-duskvorn-charcoal/40 dark:text-white/40">
               {t("help.nav.explore")}
             </span>
 
@@ -1575,7 +1575,7 @@ export default function HelpPage() {
               <a
                 key={section.id}
                 href={`#help-${section.id}`}
-                className="flex-shrink-0 rounded-full border border-zrp-silver/30 dark:border-zrp-charcoal px-4 py-2 text-xs font-medium text-zrp-charcoal/65 dark:text-white/60 hover:border-zrp-red hover:text-zrp-red transition"
+                className="flex-shrink-0 rounded-full border border-zrp-silver/30 dark:border-duskvorn-charcoal px-4 py-2 text-xs font-medium text-duskvorn-charcoal/65 dark:text-white/60 hover:border-duskvorn-red hover:text-duskvorn-red transition"
               >
                 {section.title}
               </a>
@@ -1608,9 +1608,9 @@ export default function HelpPage() {
         </div>
 
         {searchQuery && (
-          <div className="mb-6 text-sm text-zrp-charcoal/50 dark:text-white/50">
+          <div className="mb-6 text-sm text-duskvorn-charcoal/50 dark:text-white/50">
             {t("help.search.showingPrefix")}{" "}
-            <strong className="text-zrp-charcoal dark:text-white">
+            <strong className="text-duskvorn-charcoal dark:text-white">
               {filteredSections.length}
             </strong>{" "}
             {filteredSections.length === 1
@@ -1632,8 +1632,8 @@ export default function HelpPage() {
                 id={`help-${section.id}`}
                 className={`group overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
-                    ? "border-zrp-red/30 shadow-lg shadow-red-950/5"
-                    : "border-zrp-silver/30 dark:border-zrp-charcoal"
+                    ? "border-duskvorn-red/30 shadow-lg shadow-red-950/5"
+                    : "border-zrp-silver/30 dark:border-duskvorn-charcoal"
                 } bg-white dark:bg-zrp-deepBlack`}
               >
                 <button
@@ -1645,8 +1645,8 @@ export default function HelpPage() {
                   <div
                     className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition ${
                       isOpen
-                        ? "bg-zrp-red text-white shadow-lg shadow-red-900/20"
-                        : "bg-zrp-red/10 text-zrp-red"
+                        ? "bg-duskvorn-red text-white shadow-lg shadow-red-900/20"
+                        : "bg-duskvorn-red/10 text-duskvorn-red"
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -1654,32 +1654,32 @@ export default function HelpPage() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[10px] text-zrp-red/60">
+                      <span className="font-mono text-[10px] text-duskvorn-red/60">
                         {section.number}
                       </span>
 
-                      <h2 className="font-orbitron font-bold text-base sm:text-lg text-zrp-charcoal dark:text-white">
+                      <h2 className="font-orbitron font-bold text-base sm:text-lg text-duskvorn-charcoal dark:text-white">
                         {section.title}
                       </h2>
                     </div>
 
-                    <p className="mt-1 text-xs sm:text-sm text-zrp-charcoal/50 dark:text-white/45">
+                    <p className="mt-1 text-xs sm:text-sm text-duskvorn-charcoal/50 dark:text-white/45">
                       {section.subtitle}
                     </p>
                   </div>
 
                   <div className="flex-shrink-0">
                     {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-zrp-red" />
+                      <ChevronUp className="w-5 h-5 text-duskvorn-red" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-zrp-charcoal/30 dark:text-white/30 group-hover:text-zrp-red transition" />
+                      <ChevronDown className="w-5 h-5 text-duskvorn-charcoal/30 dark:text-white/30 group-hover:text-duskvorn-red transition" />
                     )}
                   </div>
                 </button>
 
                 {isOpen && (
                   <div className="px-5 sm:px-6 pb-6">
-                    <div className="border-t border-zrp-silver/20 dark:border-zrp-charcoal pt-6">
+                    <div className="border-t border-zrp-silver/20 dark:border-duskvorn-charcoal pt-6">
                       {section.content}
                     </div>
                   </div>
@@ -1689,20 +1689,20 @@ export default function HelpPage() {
           })}
 
           {filteredSections.length === 0 && (
-            <div className="rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-12 text-center">
-              <Search className="w-10 h-10 mx-auto text-zrp-red/50" />
+            <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-12 text-center">
+              <Search className="w-10 h-10 mx-auto text-duskvorn-red/50" />
 
               <h3 className="mt-4 font-orbitron font-bold text-lg">
                 {t("help.noResults.title")}
               </h3>
 
-              <p className="mt-2 text-sm text-zrp-charcoal/50 dark:text-white/50">
+              <p className="mt-2 text-sm text-duskvorn-charcoal/50 dark:text-white/50">
                 {t("help.noResults.desc")}
               </p>
 
               <button
                 onClick={() => setSearchQuery("")}
-                className="mt-5 text-sm font-semibold text-zrp-red hover:underline"
+                className="mt-5 text-sm font-semibold text-duskvorn-red hover:underline"
               >
                 {t("help.noResults.clear")}
               </button>
@@ -1724,12 +1724,12 @@ export default function HelpPage() {
             />
           </div>
 
-          <div className="absolute -right-24 -bottom-24 w-80 h-80 bg-zrp-red/20 rounded-full blur-3xl" />
+          <div className="absolute -right-24 -bottom-24 w-80 h-80 bg-duskvorn-red/20 rounded-full blur-3xl" />
 
           <div className="relative grid md:grid-cols-[1fr_auto] gap-8 items-center">
             <div>
               <div className="inline-flex items-center gap-2 text-xs text-white/50 font-mono mb-4">
-                <span className="w-2 h-2 rounded-full bg-zrp-red" />
+                <span className="w-2 h-2 rounded-full bg-duskvorn-red" />
                 {t("help.cta.badge")}
               </div>
 
@@ -1762,38 +1762,38 @@ export default function HelpPage() {
           </div>
         </section>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-zrp-charcoal/45 dark:text-white/40">
+        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-duskvorn-charcoal/45 dark:text-white/40">
           <Link
             href="/privacy"
-            className="hover:text-zrp-red transition"
+            className="hover:text-duskvorn-red transition"
           >
             {t("footer.privacyPolicy")}
           </Link>
 
           <Link
             href="/terms"
-            className="hover:text-zrp-red transition"
+            className="hover:text-duskvorn-red transition"
           >
             {t("footer.termsOfService")}
           </Link>
 
           <Link
             href="/guidelines"
-            className="hover:text-zrp-red transition"
+            className="hover:text-duskvorn-red transition"
           >
             {t("help.footer.guidelines")}
           </Link>
 
           <Link
             href="/contact"
-            className="hover:text-zrp-red transition"
+            className="hover:text-duskvorn-red transition"
           >
             {t("footer.contact")}
           </Link>
 
           <Link
             href="/"
-            className="hover:text-zrp-red transition"
+            className="hover:text-duskvorn-red transition"
           >
             DuskVorn Social
           </Link>
@@ -1832,33 +1832,33 @@ function PlanCard({
     <div
       className={`relative rounded-2xl border ${accent} ${
         featured
-          ? "bg-gradient-to-b from-zrp-red/10 to-transparent"
-          : "bg-zrp-silver/10 dark:bg-zrp-charcoal/50"
+          ? "bg-gradient-to-b from-duskvorn-red/10 to-transparent"
+          : "bg-zrp-silver/10 dark:bg-duskvorn-charcoal/50"
       } p-5`}
     >
       {featured && (
-        <div className="absolute -top-3 right-4 rounded-full bg-zrp-red px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
+        <div className="absolute -top-3 right-4 rounded-full bg-duskvorn-red px-3 py-1 text-[10px] font-bold text-white uppercase tracking-wider">
           {t("help.plan.popular")}
         </div>
       )}
 
       <Icon className={`w-6 h-6 ${iconClass}`} />
 
-      <h3 className="mt-4 font-orbitron font-bold text-lg text-zrp-charcoal dark:text-white">
+      <h3 className="mt-4 font-orbitron font-bold text-lg text-duskvorn-charcoal dark:text-white">
         {title}
       </h3>
 
       <div className="mt-2">
-        <span className="font-orbitron font-bold text-2xl text-zrp-charcoal dark:text-white">
+        <span className="font-orbitron font-bold text-2xl text-duskvorn-charcoal dark:text-white">
           {price}
         </span>
 
-        <span className="text-xs text-zrp-charcoal/50 dark:text-white/40">
+        <span className="text-xs text-duskvorn-charcoal/50 dark:text-white/40">
           {period}
         </span>
       </div>
 
-      <p className="mt-1 text-xs text-zrp-charcoal/50 dark:text-white/40">
+      <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/40">
         {description}
       </p>
 
@@ -1866,9 +1866,9 @@ function PlanCard({
         {features.map((feature) => (
           <li
             key={feature}
-            className="flex items-start gap-2 text-xs text-zrp-charcoal/70 dark:text-white/65"
+            className="flex items-start gap-2 text-xs text-duskvorn-charcoal/70 dark:text-white/65"
           >
-            <CheckCircle className="w-3.5 h-3.5 text-zrp-red flex-shrink-0 mt-0.5" />
+            <CheckCircle className="w-3.5 h-3.5 text-duskvorn-red flex-shrink-0 mt-0.5" />
             {feature}
           </li>
         ))}
@@ -1887,16 +1887,16 @@ function FeatureCard({
   description: string;
 }) {
   return (
-    <div className="group rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 p-5 hover:border-zrp-red/30 transition">
-      <div className="w-10 h-10 rounded-xl bg-zrp-red/10 flex items-center justify-center text-zrp-red group-hover:bg-zrp-red group-hover:text-white transition">
+    <div className="group rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5 hover:border-duskvorn-red/30 transition">
+      <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red group-hover:bg-duskvorn-red group-hover:text-white transition">
         <Icon className="w-5 h-5" />
       </div>
 
-      <h3 className="mt-4 font-orbitron font-bold text-sm text-zrp-charcoal dark:text-white">
+      <h3 className="mt-4 font-orbitron font-bold text-sm text-duskvorn-charcoal dark:text-white">
         {title}
       </h3>
 
-      <p className="mt-2 text-sm leading-6 text-zrp-charcoal/65 dark:text-white/60">
+      <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/65 dark:text-white/60">
         {description}
       </p>
     </div>
@@ -1913,12 +1913,12 @@ function StepCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 p-4">
-      <div className="font-mono text-xs text-zrp-red">{number}</div>
+    <div className="rounded-xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-4">
+      <div className="font-mono text-xs text-duskvorn-red">{number}</div>
 
       <h3 className="mt-3 font-orbitron font-bold text-sm">{title}</h3>
 
-      <p className="mt-1 text-xs leading-5 text-zrp-charcoal/55 dark:text-white/50">
+      <p className="mt-1 text-xs leading-5 text-duskvorn-charcoal/55 dark:text-white/50">
         {text}
       </p>
     </div>
@@ -1938,10 +1938,10 @@ function PlanValue({
     <td
       className={`px-4 py-3 text-center ${
         highlighted
-          ? "text-zrp-red font-semibold"
+          ? "text-duskvorn-red font-semibold"
           : isDash
-            ? "text-zrp-charcoal/25 dark:text-white/20"
-            : "text-zrp-charcoal/60 dark:text-white/60"
+            ? "text-duskvorn-charcoal/25 dark:text-white/20"
+            : "text-duskvorn-charcoal/60 dark:text-white/60"
       }`}
     >
       {value === "✓" || value === "✅" ? (
@@ -1963,9 +1963,9 @@ function ActionGuide({
   steps: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal p-5">
+    <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal p-5">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-zrp-red/10 flex items-center justify-center text-zrp-red">
+        <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red">
           <Icon className="w-5 h-5" />
         </div>
 
@@ -1976,9 +1976,9 @@ function ActionGuide({
         {steps.map((step, index) => (
           <li
             key={step}
-            className="flex items-start gap-3 text-sm text-zrp-charcoal/65 dark:text-white/60"
+            className="flex items-start gap-3 text-sm text-duskvorn-charcoal/65 dark:text-white/60"
           >
-            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-zrp-silver/20 dark:bg-zrp-charcoal flex items-center justify-center text-[10px] font-mono text-zrp-red">
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-zrp-silver/20 dark:bg-duskvorn-charcoal flex items-center justify-center text-[10px] font-mono text-duskvorn-red">
               {index + 1}
             </span>
 
@@ -1992,10 +1992,10 @@ function ActionGuide({
 
 function ChecklistItem({ text }: { text: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-zrp-silver/25 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 px-4 py-3">
-      <CheckCircle className="w-4 h-4 text-zrp-red flex-shrink-0" />
+    <div className="flex items-center gap-3 rounded-xl border border-zrp-silver/25 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 px-4 py-3">
+      <CheckCircle className="w-4 h-4 text-duskvorn-red flex-shrink-0" />
 
-      <span className="text-sm text-zrp-charcoal/70 dark:text-white/65">
+      <span className="text-sm text-duskvorn-charcoal/70 dark:text-white/65">
         {text}
       </span>
     </div>
@@ -2012,12 +2012,12 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/25 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 p-5">
-      <Icon className="w-5 h-5 text-zrp-red" />
+    <div className="rounded-xl border border-zrp-silver/25 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
+      <Icon className="w-5 h-5 text-duskvorn-red" />
 
       <h3 className="mt-3 font-orbitron font-bold text-sm">{title}</h3>
 
-      <p className="mt-2 text-sm leading-6 text-zrp-charcoal/60 dark:text-white/55">
+      <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/60 dark:text-white/55">
         {text}
       </p>
     </div>
@@ -2032,12 +2032,12 @@ function FaqItem({
   answer: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/25 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 p-5">
-      <h3 className="font-semibold text-sm text-zrp-charcoal dark:text-white">
+    <div className="rounded-xl border border-zrp-silver/25 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
+      <h3 className="font-semibold text-sm text-duskvorn-charcoal dark:text-white">
         {question}
       </h3>
 
-      <p className="mt-2 text-sm leading-6 text-zrp-charcoal/60 dark:text-white/55">
+      <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/60 dark:text-white/55">
         {answer}
       </p>
     </div>
@@ -2054,16 +2054,16 @@ function QuickCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/5 dark:bg-zrp-charcoal/30 p-5">
+    <div className="rounded-2xl border border-zrp-silver/30 dark:border-duskvorn-charcoal bg-zrp-silver/5 dark:bg-duskvorn-charcoal/30 p-5">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-zrp-red/10 flex items-center justify-center text-zrp-red">
+        <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red">
           <Icon className="w-5 h-5" />
         </div>
 
         <h3 className="font-orbitron font-bold text-sm">{title}</h3>
       </div>
 
-      <p className="mt-3 text-sm leading-6 text-zrp-charcoal/60 dark:text-white/55">
+      <p className="mt-3 text-sm leading-6 text-duskvorn-charcoal/60 dark:text-white/55">
         {description}
       </p>
     </div>
@@ -2082,7 +2082,7 @@ function GlassStat({
   return (
     <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3">
       <div className="flex items-center gap-3">
-        <Icon className="w-4 h-4 text-zrp-red" />
+        <Icon className="w-4 h-4 text-duskvorn-red" />
 
         <span className="text-sm text-white/55">{label}</span>
       </div>

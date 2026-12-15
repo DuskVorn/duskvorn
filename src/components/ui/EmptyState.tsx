@@ -56,9 +56,9 @@ export default function EmptyState({
           words, so announcing it twice adds nothing. */}
       <div
         aria-hidden="true"
-        className="flex h-16 w-16 items-center justify-center rounded-full bg-zrp-red/10"
+        className="flex h-16 w-16 items-center justify-center rounded-full bg-duskvorn-red/10"
       >
-        <Icon className="h-7 w-7 text-zrp-red" />
+        <Icon className="h-7 w-7 text-duskvorn-red" />
       </div>
 
       <h2 className="mt-5 font-orbitron text-lg font-bold text-gray-900 dark:text-white">

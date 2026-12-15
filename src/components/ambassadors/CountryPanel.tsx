@@ -39,8 +39,8 @@ export default function CountryPanel({ country, onClose, variant = "overlay", my
     <div
       className={
         variant === "overlay"
-          ? "w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-800 dark:bg-zrp-charcoal"
-          : "w-full rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-zrp-charcoal"
+          ? "w-full max-w-sm rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-800 dark:bg-duskvorn-charcoal"
+          : "w-full rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-duskvorn-charcoal"
       }
     >
       <div className="flex items-start justify-between gap-3">
@@ -69,7 +69,7 @@ export default function CountryPanel({ country, onClose, variant = "overlay", my
           <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
             {t("ambassadors.map.labelAmbassadors")}
           </dt>
-          <dd className="mt-1 text-xl font-bold tabular-nums text-zrp-red">{country.ambassadors}</dd>
+          <dd className="mt-1 text-xl font-bold tabular-nums text-duskvorn-red">{country.ambassadors}</dd>
         </div>
         <div>
           <dt className="text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">
@@ -97,7 +97,7 @@ export default function CountryPanel({ country, onClose, variant = "overlay", my
 
       <Link
         href={ambassadorEntryHref(myStatus, country.code)}
-        className="mt-4 flex w-full items-center justify-center rounded-full bg-zrp-red px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+        className="mt-4 flex w-full items-center justify-center rounded-full bg-duskvorn-red px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
       >
         {t(ambassadorEntryLabelKey(myStatus, "ambassadors.map.becomeCta"))}
       </Link>

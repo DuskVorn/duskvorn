@@ -354,7 +354,7 @@ export default function LiveChatPanel({
             </p>
           )}
           {sendError && (
-            <p role="alert" aria-live="polite" className="text-xs text-zrp-red px-1">
+            <p role="alert" aria-live="polite" className="text-xs text-duskvorn-red px-1">
               {sendError}
             </p>
           )}
@@ -378,13 +378,13 @@ export default function LiveChatPanel({
               disabled={inputDisabled || !trimmed}
               aria-label={t("chat.sendMessageAria")}
               aria-busy={sending}
-              className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-zrp-red text-white hover:bg-zrp-darkRed transition disabled:opacity-50"
+              className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-duskvorn-red text-white hover:bg-zrp-darkRed transition disabled:opacity-50"
             >
               {sending ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />}
             </button>
           </div>
           {draft.length >= MAX_LENGTH - 100 && (
-            <p className={`text-[11px] tabular-nums text-end px-1 ${draft.length >= MAX_LENGTH ? "text-zrp-red" : "text-gray-500 dark:text-gray-400"}`}>
+            <p className={`text-[11px] tabular-nums text-end px-1 ${draft.length >= MAX_LENGTH ? "text-duskvorn-red" : "text-gray-500 dark:text-gray-400"}`}>
               {draft.length}/{MAX_LENGTH}
             </p>
           )}
@@ -404,7 +404,7 @@ export default function LiveChatPanel({
         <MessageCircle className="w-5 h-5" aria-hidden="true" />
         <span className="sr-only sm:not-sr-only">{t("liveChat.title")}</span>
         {unread > 0 && (
-          <span className="absolute -top-1 -end-1 min-w-5 h-5 px-1 rounded-full bg-zrp-red text-white text-[11px] font-bold leading-5 text-center tabular-nums">
+          <span className="absolute -top-1 -end-1 min-w-5 h-5 px-1 rounded-full bg-duskvorn-red text-white text-[11px] font-bold leading-5 text-center tabular-nums">
             {unread > 99 ? "99+" : unread}
           </span>
         )}
@@ -413,7 +413,7 @@ export default function LiveChatPanel({
       <LiveSheet open={open} title={t("liveChat.title")} onClose={() => setOpen(false)} footer={composer} keepMounted variant="fill">
         {slowModeBar}
         {actionError && (
-          <p role="alert" aria-live="polite" className="px-4 py-2 text-xs text-zrp-red">
+          <p role="alert" aria-live="polite" className="px-4 py-2 text-xs text-duskvorn-red">
             {actionError}
           </p>
         )}
@@ -431,7 +431,7 @@ export default function LiveChatPanel({
             <p role="alert" className="text-sm text-gray-600 dark:text-gray-300 mb-3">
               {t("liveAudio.genericError")}
             </p>
-            <button type="button" onClick={() => void backfill()} className="min-h-11 px-4 text-sm font-semibold text-zrp-red hover:underline">
+            <button type="button" onClick={() => void backfill()} className="min-h-11 px-4 text-sm font-semibold text-duskvorn-red hover:underline">
               {t("action.retry")}
             </button>
           </div>
@@ -458,7 +458,7 @@ export default function LiveChatPanel({
                   type="button"
                   onClick={() => void loadEarlier()}
                   disabled={loadingMore}
-                  className="min-h-11 px-4 text-xs font-semibold text-zrp-red hover:underline disabled:opacity-50"
+                  className="min-h-11 px-4 text-xs font-semibold text-duskvorn-red hover:underline disabled:opacity-50"
                 >
                   {t("feed.loadMore")}
                 </button>
@@ -514,7 +514,7 @@ export default function LiveChatPanel({
                           type="button"
                           onClick={() => void deleteMessage(m.id)}
                           disabled={busyId === m.id}
-                          className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full text-xs font-semibold text-zrp-red hover:bg-zrp-red/10 transition disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full text-xs font-semibold text-duskvorn-red hover:bg-duskvorn-red/10 transition disabled:opacity-50"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                           {t("chat.deleteMessage")}

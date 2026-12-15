@@ -55,7 +55,7 @@ export default function CampaignOffersPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href={`/aid/campaign/${params.id}`} className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href={`/aid/campaign/${params.id}`} className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("help.backToCampaign")}
       </Link>
@@ -64,7 +64,7 @@ export default function CampaignOffersPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : offers.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">{t("help.noOffersYet")}</p>
@@ -78,7 +78,7 @@ export default function CampaignOffersPage() {
                   <div className="flex items-center gap-2 min-w-0">
                     <img src={offer.offerer.avatarUrl || "/default-avatar.png"} alt={offer.offerer.username} className="w-9 h-9 rounded-full object-cover flex-shrink-0" />
                     <div className="min-w-0">
-                      <Link href={`/profile/${offer.offerer.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-zrp-red transition">
+                      <Link href={`/profile/${offer.offerer.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-duskvorn-red transition">
                         <span className="truncate"><bdi>@{offer.offerer.username}</bdi></span>
                         <VerifiedBadge badgeType={offer.offerer.badgeType} className="flex-shrink-0" />
                       </Link>

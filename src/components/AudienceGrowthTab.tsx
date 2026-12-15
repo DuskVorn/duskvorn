@@ -50,7 +50,7 @@ export default function AudienceGrowthTab({ totalFollowers, newFollowersInWindow
             <polyline
               fill="none"
               stroke="currentColor"
-              className="text-zrp-red"
+              className="text-duskvorn-red"
               strokeWidth="2"
               vectorEffect="non-scaling-stroke"
               points={trend
@@ -77,7 +77,7 @@ export default function AudienceGrowthTab({ totalFollowers, newFollowersInWindow
             return (
               <div
                 key={d.date}
-                className="flex-1 bg-zrp-red/70 hover:bg-zrp-red rounded-t transition"
+                className="flex-1 bg-duskvorn-red/70 hover:bg-duskvorn-red rounded-t transition"
                 style={{ height: `${d.newFollowers === 0 ? 2 : Math.max(4, (d.newFollowers / maxNew) * 100)}%` }}
                 title={`${d.date}: +${d.newFollowers}`}
               />

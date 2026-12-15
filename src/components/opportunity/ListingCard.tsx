@@ -17,10 +17,10 @@ export default function ListingCard({ listing }: ListingCardProps) {
   return (
     <Link
       href={`/opportunity/listing/${listing.id}`}
-      className="group flex flex-col gap-2 p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-zrp-red hover:shadow-md transition"
+      className="group flex flex-col gap-2 p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red hover:shadow-md transition"
     >
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-zrp-red">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-duskvorn-red">
           <meta.icon className="w-3.5 h-3.5" />
           {t(meta.labelKey)}
         </span>

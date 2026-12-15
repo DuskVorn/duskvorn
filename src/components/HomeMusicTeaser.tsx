@@ -45,7 +45,7 @@ export default function HomeMusicTeaser() {
     return (
       <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
         <div className="flex justify-center py-4">
-          <Loader2 className="w-5 h-5 animate-spin text-zrp-red" />
+          <Loader2 className="w-5 h-5 animate-spin text-duskvorn-red" />
         </div>
       </div>
     );
@@ -57,13 +57,13 @@ export default function HomeMusicTeaser() {
     <div className="bg-white dark:bg-zrp-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
       <div className="flex items-center justify-between mb-3">
         <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white">
-          <Music2 className="w-4 h-4 text-zrp-red" />
+          <Music2 className="w-4 h-4 text-duskvorn-red" />
           {t("home.discoverMusic")}
         </h2>
 
         <Link
           href="/music"
-          className="text-xs font-semibold text-zrp-red hover:underline"
+          className="text-xs font-semibold text-duskvorn-red hover:underline"
         >
           {t("home.openZrpMusic")}
         </Link>
@@ -90,7 +90,7 @@ export default function HomeMusicTeaser() {
               )}
 
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/30">
-                <div className="bg-zrp-red rounded-full p-2.5">
+                <div className="bg-duskvorn-red rounded-full p-2.5">
                   <Play className="w-4 h-4 text-white fill-white" />
                 </div>
               </div>

@@ -226,13 +226,13 @@ export default function AdminCoinWalletsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center gap-2">
-        <WalletIcon className="h-6 w-6 text-zrp-red" />
+        <WalletIcon className="h-6 w-6 text-duskvorn-red" />
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("adminLiveGifts.walletsTitle")}</h1>
       </div>
 
       <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
         <div className="mb-1 flex items-center gap-2">
-          <Zap className="h-4 w-4 text-zrp-red" />
+          <Zap className="h-4 w-4 text-duskvorn-red" />
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">{t("adminLiveGifts.quickGrantTitle")}</h2>
         </div>
         <p className="mb-3 text-xs text-gray-500 dark:text-gray-400">{t("adminLiveGifts.quickGrantDescription")}</p>
@@ -251,7 +251,7 @@ export default function AdminCoinWalletsPage() {
               <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800">
                 {quickSearching ? (
                   <div className="flex items-center justify-center p-3">
-                    <Loader2 className="h-4 w-4 animate-spin text-zrp-red" />
+                    <Loader2 className="h-4 w-4 animate-spin text-duskvorn-red" />
                   </div>
                 ) : quickResults.length === 0 ? (
                   <p className="p-3 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -304,7 +304,7 @@ export default function AdminCoinWalletsPage() {
                   onClick={() => setQuickAmount(String(chip))}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                     quickAmount === String(chip)
-                      ? "bg-zrp-red text-white"
+                      ? "bg-duskvorn-red text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-700"
                   }`}
                 >
@@ -352,7 +352,7 @@ export default function AdminCoinWalletsPage() {
                 type="button"
                 disabled={quickSaving}
                 onClick={submitQuickGrant}
-                className="flex items-center gap-1.5 rounded-lg bg-zrp-red px-4 py-2 text-sm font-medium text-white hover:bg-zrp-red/90 disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-lg bg-duskvorn-red px-4 py-2 text-sm font-medium text-white hover:bg-duskvorn-red/90 disabled:opacity-50"
               >
                 {quickSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                 {t("adminLiveGifts.quickGrantApply")}
@@ -387,7 +387,7 @@ export default function AdminCoinWalletsPage() {
               }}
               className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
                 status === s
-                  ? "bg-zrp-red text-white"
+                  ? "bg-duskvorn-red text-white"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
               }`}
             >
@@ -409,7 +409,7 @@ export default function AdminCoinWalletsPage() {
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-zrp-red" />
+          <Loader2 className="h-8 w-8 animate-spin text-duskvorn-red" />
         </div>
       ) : error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-900/40 dark:bg-red-900/10 dark:text-red-400">
@@ -546,7 +546,7 @@ export default function AdminCoinWalletsPage() {
                 type="button"
                 disabled={adjustSaving}
                 onClick={submitAdjustment}
-                className="flex items-center gap-1.5 rounded-lg bg-zrp-red px-4 py-2 text-sm font-medium text-white hover:bg-zrp-red/90 disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-lg bg-duskvorn-red px-4 py-2 text-sm font-medium text-white hover:bg-duskvorn-red/90 disabled:opacity-50"
               >
                 {adjustSaving && <Loader2 className="h-4 w-4 animate-spin" />}
                 {t("adminLiveGifts.confirm")}

@@ -104,11 +104,11 @@ export default function AmbassadorDashboardPage() {
     );
   } else if (!session) {
     content = (
-      <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center dark:border-gray-800 dark:bg-zrp-charcoal">
+      <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center dark:border-gray-800 dark:bg-duskvorn-charcoal">
         <p className="text-sm text-gray-600 dark:text-gray-400">{t("ambassadors.apply.requireLogin")}</p>
         <Link
           href={`/login?callbackUrl=${encodeURIComponent("/ambassadors/dashboard")}`}
-          className="mt-4 inline-flex items-center justify-center rounded-full bg-zrp-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+          className="mt-4 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
         >
           {t("nav.login")}
         </Link>
@@ -126,7 +126,7 @@ export default function AmbassadorDashboardPage() {
         </p>
         <Link
           href="/ambassadors/apply"
-          className="mt-5 inline-flex items-center justify-center rounded-full bg-zrp-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+          className="mt-5 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
         >
           {t("ambassadors.dashboard.notAppliedCta")}
         </Link>
@@ -156,7 +156,7 @@ export default function AmbassadorDashboardPage() {
                 type="button"
                 onClick={acceptCurrentCode}
                 disabled={acceptingCode}
-                className="inline-flex items-center justify-center rounded-full bg-zrp-red px-4 py-2 text-xs font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-duskvorn-red px-4 py-2 text-xs font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
               >
                 {acceptingCode ? t("ambassadors.dashboard.codeAccepting") : t("ambassadors.dashboard.codeReviewCta")}
               </button>
@@ -256,7 +256,7 @@ export default function AmbassadorDashboardPage() {
 
 function DashboardCard({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-zrp-charcoal">
+    <div className="rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-duskvorn-charcoal">
       <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</p>
       <div className="mt-2">{children}</div>
     </div>
@@ -278,7 +278,7 @@ function StatusBanner({
 }) {
   const toneClass = {
     pending: "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-900/40 dark:bg-yellow-900/10 dark:text-yellow-400",
-    rejected: "border-gray-200 bg-gray-50 text-gray-700 dark:border-gray-800 dark:bg-zrp-charcoal dark:text-gray-300",
+    rejected: "border-gray-200 bg-gray-50 text-gray-700 dark:border-gray-800 dark:bg-duskvorn-charcoal dark:text-gray-300",
     suspended: "border-red-200 bg-red-50 text-red-700 dark:border-red-900/40 dark:bg-red-900/10 dark:text-red-400",
   }[tone];
 

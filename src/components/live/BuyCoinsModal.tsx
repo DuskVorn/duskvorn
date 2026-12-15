@@ -195,7 +195,7 @@ export default function BuyCoinsModal({ isOpen, onClose, onPurchased }: BuyCoins
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="flex-shrink-0 text-gray-500 hover:text-zrp-red transition"
+                  className="flex-shrink-0 text-gray-500 hover:text-duskvorn-red transition"
                   title={t("tipModal.copyAddress")}
                 >
                   {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
@@ -207,7 +207,7 @@ export default function BuyCoinsModal({ isOpen, onClose, onPurchased }: BuyCoins
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{t("buyCoins.choosePackage")}</label>
               {packagesError ? (
-                <p className="text-sm text-zrp-red">{packagesError}</p>
+                <p className="text-sm text-duskvorn-red">{packagesError}</p>
               ) : packages === null ? (
                 <div className="grid grid-cols-2 gap-2" aria-busy="true">
                   {[0, 1].map((i) => (
@@ -229,12 +229,12 @@ export default function BuyCoinsModal({ isOpen, onClose, onPurchased }: BuyCoins
                         disabled={loading}
                         className={`flex flex-col items-start gap-0.5 rounded-md border p-3 text-left transition ${
                           isSelected
-                            ? "border-zrp-red bg-zrp-red/5"
-                            : "border-gray-200 dark:border-gray-700 hover:border-zrp-red/50"
+                            ? "border-duskvorn-red bg-duskvorn-red/5"
+                            : "border-gray-200 dark:border-gray-700 hover:border-duskvorn-red/50"
                         }`}
                       >
                         <span className="flex items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white">
-                          <Coins className="h-3.5 w-3.5 text-zrp-red" aria-hidden="true" />
+                          <Coins className="h-3.5 w-3.5 text-duskvorn-red" aria-hidden="true" />
                           {packageDisplayName(pkg.key)}
                         </span>
                         <span className="text-xs text-gray-600 dark:text-gray-300 tabular-nums">

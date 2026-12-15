@@ -101,8 +101,8 @@ export default function FAQPage() {
             {t("faq.whatIsZrp.p3")}
           </p>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">{t("faq.whatIsZrp.noteBold")}</strong>{" "}
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">{t("faq.whatIsZrp.noteBold")}</strong>{" "}
             {t("faq.whatIsZrp.noteText")}
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function FAQPage() {
               {t("faq.howToRegister.step1Prefix")}{" "}
               <Link
                 href="/signup"
-                className="text-zrp-red hover:underline"
+                className="text-duskvorn-red hover:underline"
               >
                 {t("faq.howToRegister.step1Link")}
               </Link>{" "}
@@ -157,7 +157,7 @@ export default function FAQPage() {
               {t("faq.howToLogin.step1Prefix")}{" "}
               <Link
                 href="/login"
-                className="text-zrp-red hover:underline"
+                className="text-duskvorn-red hover:underline"
               >
                 {t("faq.howToLogin.step1Link")}
               </Link>{" "}
@@ -189,7 +189,7 @@ export default function FAQPage() {
               {t("faq.passwordReset.step1Prefix")}{" "}
               <Link
                 href="/login"
-                className="text-zrp-red hover:underline"
+                className="text-duskvorn-red hover:underline"
               >
                 {t("faq.passwordReset.step1Link")}
               </Link>{" "}
@@ -444,8 +444,8 @@ export default function FAQPage() {
 
           <p className="text-sm">
             {t("faq.hashtagsMentions.exampleLabel")}{" "}
-            <span className="text-zrp-red font-medium">#DuskVorn</span> or{" "}
-            <span className="text-zrp-red font-medium">#Web3</span>
+            <span className="text-duskvorn-red font-medium">#DuskVorn</span> or{" "}
+            <span className="text-duskvorn-red font-medium">#Web3</span>
           </p>
 
           <p>
@@ -454,7 +454,7 @@ export default function FAQPage() {
 
           <p className="text-sm">
             {t("faq.hashtagsMentions.exampleLabel")}{" "}
-            <span className="text-zrp-red font-medium">@username</span>
+            <span className="text-duskvorn-red font-medium">@username</span>
           </p>
 
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -577,7 +577,7 @@ export default function FAQPage() {
             {t("faq.privacyPolicyFaq.readMore")}{" "}
             <Link
               href="/privacy"
-              className="text-zrp-red hover:underline"
+              className="text-duskvorn-red hover:underline"
             >
               {t("faq.privacyPolicyFaq.readMoreLink")}
             </Link>
@@ -647,7 +647,7 @@ export default function FAQPage() {
               {t("faq.deleteAccountFaq.step1Prefix")}{" "}
               <Link
                 href="/settings"
-                className="text-zrp-red hover:underline"
+                className="text-duskvorn-red hover:underline"
               >
                 {t("faq.deleteAccountFaq.step1Link")}
               </Link>
@@ -667,7 +667,7 @@ export default function FAQPage() {
             {t("faq.deleteAccountFaq.seeMorePrefix")}{" "}
             <Link
               href="/privacy"
-              className="text-zrp-red hover:underline"
+              className="text-duskvorn-red hover:underline"
             >
               {t("faq.deleteAccountFaq.seeMoreLink")}
             </Link>{" "}
@@ -695,12 +695,12 @@ export default function FAQPage() {
             {t("faq.whatIsTrustPassport.p2Prefix")} <strong>{t("faq.whatIsTrustPassport.p2Bold")}</strong> {t("faq.whatIsTrustPassport.p2")}
           </p>
 
-          <div className="p-4 rounded-xl bg-zrp-red/5 border border-zrp-red/20">
+          <div className="p-4 rounded-xl bg-duskvorn-red/5 border border-duskvorn-red/20">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <ShieldCheck className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div>
-                <strong className="text-zrp-red">
+                <strong className="text-duskvorn-red">
                   {t("faq.whatIsTrustPassport.calloutBold")}
                 </strong>
 
@@ -760,7 +760,7 @@ export default function FAQPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-              <strong className="text-zrp-red">0-34</strong>
+              <strong className="text-duskvorn-red">0-34</strong>
               <p className="mt-1 text-sm font-medium">
                 {t("faq.trustLevels.level1Name")}
               </p>
@@ -770,7 +770,7 @@ export default function FAQPage() {
             </div>
 
             <div className="p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-              <strong className="text-zrp-red">35-54</strong>
+              <strong className="text-duskvorn-red">35-54</strong>
               <p className="mt-1 text-sm font-medium">
                 {t("faq.trustLevels.level2Name")}
               </p>
@@ -780,7 +780,7 @@ export default function FAQPage() {
             </div>
 
             <div className="p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-              <strong className="text-zrp-red">55-74</strong>
+              <strong className="text-duskvorn-red">55-74</strong>
               <p className="mt-1 text-sm font-medium">
                 {t("faq.trustLevels.level3Name")}
               </p>
@@ -790,7 +790,7 @@ export default function FAQPage() {
             </div>
 
             <div className="p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-              <strong className="text-zrp-red">75-89</strong>
+              <strong className="text-duskvorn-red">75-89</strong>
               <p className="mt-1 text-sm font-medium">
                 {t("faq.trustLevels.level4Name")}
               </p>
@@ -799,8 +799,8 @@ export default function FAQPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-zrp-red/30 bg-zrp-red/5 sm:col-span-2">
-              <strong className="text-zrp-red">90-100</strong>
+            <div className="p-4 rounded-xl border border-duskvorn-red/30 bg-duskvorn-red/5 sm:col-span-2">
+              <strong className="text-duskvorn-red">90-100</strong>
               <p className="mt-1 text-sm font-medium">
                 {t("faq.trustLevels.level5Name")}
               </p>
@@ -960,8 +960,8 @@ export default function FAQPage() {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-zrp-red/20 bg-zrp-red/5">
-              <ShieldCheck className="w-5 h-5 text-zrp-red" />
+            <div className="p-4 rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5">
+              <ShieldCheck className="w-5 h-5 text-duskvorn-red" />
 
               <h3 className="mt-3 font-semibold">
                 {t("faq.trustVerification.passportCardTitle")}
@@ -1013,8 +1013,8 @@ export default function FAQPage() {
             {t("faq.trustGuarantee.p2")}
           </p>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">
               {t("faq.trustGuarantee.calloutText")}
             </strong>
           </div>
@@ -1046,8 +1046,8 @@ export default function FAQPage() {
             <li>{t("faq.charityModel.item4")}</li>
           </ul>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">
               {t("faq.charityModel.calloutBold")}
             </strong>{" "}
             {t("faq.charityModel.calloutText")}
@@ -1206,8 +1206,8 @@ export default function FAQPage() {
             {t("faq.web3Zrp.p3")}
           </p>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">
               {t("faq.web3Zrp.calloutBold")}
             </strong>{" "}
             {t("faq.web3Zrp.calloutText")}
@@ -1352,8 +1352,8 @@ export default function FAQPage() {
             {t("faq.zrpToken.p2")}
           </p>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">
               {t("faq.zrpToken.calloutBold")}
             </strong>{" "}
             {t("faq.zrpToken.calloutText")}
@@ -1377,7 +1377,7 @@ export default function FAQPage() {
             {t("faq.launchpadWhat.p2")}
           </p>
 
-          <p className="text-sm text-zrp-charcoal/60 dark:text-white/55">
+          <p className="text-sm text-duskvorn-charcoal/60 dark:text-white/55">
             {t("faq.launchpadWhat.note")}
           </p>
         </div>
@@ -1399,8 +1399,8 @@ export default function FAQPage() {
             {t("faq.launchpadSafety.p2")}
           </p>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">
               {t("faq.launchpadSafety.warningBold")}
             </strong>{" "}
             {t("faq.launchpadSafety.warningText")}
@@ -1479,8 +1479,8 @@ export default function FAQPage() {
             </li>
           </ul>
 
-          <div className="p-3 rounded-lg bg-zrp-red/5 border border-zrp-red/20 text-sm">
-            <strong className="text-zrp-red">
+          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
+            <strong className="text-duskvorn-red">
               {t("faq.verifiedBadge.calloutBold")}
             </strong>{" "}
             {t("faq.verifiedBadge.calloutText")}
@@ -1535,7 +1535,7 @@ export default function FAQPage() {
               {t("faq.supportTickets.step1Prefix")}{" "}
               <Link
                 href="/support"
-                className="text-zrp-red hover:underline"
+                className="text-duskvorn-red hover:underline"
               >
                 {t("faq.supportTickets.step1Link")}
               </Link>{" "}
@@ -1566,7 +1566,7 @@ export default function FAQPage() {
               {t("faq.trackTickets.step1Prefix")}{" "}
               <Link
                 href="/support/tickets"
-                className="text-zrp-red hover:underline"
+                className="text-duskvorn-red hover:underline"
               >
                 {t("faq.trackTickets.step1Link")}
               </Link>
@@ -1616,7 +1616,7 @@ export default function FAQPage() {
         <div className="space-y-3">
           <ul className="list-disc list-inside space-y-2 text-sm">
             <li>
-              <strong className="text-zrp-red">OPEN</strong>: {t("faq.ticketStatuses.openDesc")}
+              <strong className="text-duskvorn-red">OPEN</strong>: {t("faq.ticketStatuses.openDesc")}
             </li>
 
             <li>
@@ -1665,7 +1665,7 @@ export default function FAQPage() {
             {t("faq.termsFaq.p1Prefix")}{" "}
             <Link
               href="/terms"
-              className="text-zrp-red hover:underline"
+              className="text-duskvorn-red hover:underline"
             >
               {t("faq.termsFaq.p1Link")}
             </Link>
@@ -1776,11 +1776,11 @@ export default function FAQPage() {
           HEADER
       ======================================================== */}
       <div className="text-center mb-10">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-zrp-red/10 text-zrp-red mb-4">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-duskvorn-red/10 text-duskvorn-red mb-4">
           <HelpCircle className="w-8 h-8" />
         </div>
 
-        <p className="text-xs uppercase tracking-[0.25em] text-zrp-red font-semibold mb-2">
+        <p className="text-xs uppercase tracking-[0.25em] text-duskvorn-red font-semibold mb-2">
           DuskVorn SOCIAL
         </p>
 
@@ -1793,7 +1793,7 @@ export default function FAQPage() {
         </p>
 
         <div className="flex flex-wrap justify-center gap-2 mt-5">
-          <span className="px-3 py-1 rounded-full text-xs bg-zrp-red/10 text-zrp-red border border-zrp-red/20">
+          <span className="px-3 py-1 rounded-full text-xs bg-duskvorn-red/10 text-duskvorn-red border border-duskvorn-red/20">
             {faqs.length} {t("faq.questionsCount")}
           </span>
 
@@ -1819,7 +1819,7 @@ export default function FAQPage() {
                 .replace(/\s+/g, "-")
                 .replace(/&/g, "and")
                 .toLowerCase()}`}
-              className="px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-zrp-red hover:text-white hover:border-zrp-red transition"
+              className="px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-duskvorn-red hover:text-white hover:border-duskvorn-red transition"
             >
               {categoryLabel(category)}
             </a>
@@ -1859,7 +1859,7 @@ export default function FAQPage() {
                       key={faq.id}
                       className={`border rounded-xl overflow-hidden transition ${
                         isOpen
-                          ? "border-zrp-red/40 shadow-sm"
+                          ? "border-duskvorn-red/40 shadow-sm"
                           : "border-gray-200 dark:border-gray-700"
                       } bg-white dark:bg-zrp-deepBlack`}
                     >
@@ -1873,7 +1873,7 @@ export default function FAQPage() {
                         <div
                           className={`flex-shrink-0 mt-0.5 ${
                             isOpen
-                              ? "text-zrp-red"
+                              ? "text-duskvorn-red"
                               : "text-gray-400 dark:text-gray-500"
                           }`}
                         >
@@ -1888,7 +1888,7 @@ export default function FAQPage() {
 
                         <div className="flex-shrink-0 mt-0.5">
                           {isOpen ? (
-                            <ChevronUp className="w-5 h-5 text-zrp-red" />
+                            <ChevronUp className="w-5 h-5 text-duskvorn-red" />
                           ) : (
                             <ChevronDown className="w-5 h-5 text-gray-400" />
                           )}
@@ -1920,10 +1920,10 @@ export default function FAQPage() {
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           href="/terms"
-          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack hover:border-zrp-red/40 transition"
+          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack hover:border-duskvorn-red/40 transition"
         >
           <div className="flex items-center gap-3">
-            <FileText className="w-5 h-5 text-zrp-red" />
+            <FileText className="w-5 h-5 text-duskvorn-red" />
 
             <div>
               <h3 className="font-semibold text-gray-900 dark:text-white">
@@ -1939,10 +1939,10 @@ export default function FAQPage() {
 
         <Link
           href="/privacy"
-          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack hover:border-zrp-red/40 transition"
+          className="group p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-deepBlack hover:border-duskvorn-red/40 transition"
         >
           <div className="flex items-center gap-3">
-            <Lock className="w-5 h-5 text-zrp-red" />
+            <Lock className="w-5 h-5 text-duskvorn-red" />
 
             <div>
               <h3 className="font-semibold text-gray-900 dark:text-white">
@@ -1960,8 +1960,8 @@ export default function FAQPage() {
       {/* ========================================================
           SUPPORT CTA
       ======================================================== */}
-      <div className="mt-10 p-6 sm:p-8 bg-gradient-to-br from-zrp-red/10 via-gray-50 to-gray-50 dark:from-zrp-red/10 dark:via-gray-800 dark:to-gray-800 rounded-2xl text-center border border-zrp-red/20">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-zrp-red/10 text-zrp-red mb-3">
+      <div className="mt-10 p-6 sm:p-8 bg-gradient-to-br from-duskvorn-red/10 via-gray-50 to-gray-50 dark:from-duskvorn-red/10 dark:via-gray-800 dark:to-gray-800 rounded-2xl text-center border border-duskvorn-red/20">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-duskvorn-red/10 text-duskvorn-red mb-3">
           <MessageSquare className="w-6 h-6" />
         </div>
 
@@ -1976,7 +1976,7 @@ export default function FAQPage() {
         <div className="flex flex-wrap justify-center gap-3 mt-5">
           <Link
             href="/support"
-            className="px-5 py-2.5 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed transition"
+            className="px-5 py-2.5 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed transition"
           >
             {t("faq.ctaSubmitTicket")}
           </Link>

@@ -86,7 +86,7 @@ export default function OpportunityListingPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -95,7 +95,7 @@ export default function OpportunityListingPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center text-gray-500 dark:text-gray-400">
         <p>{error || t("opportunity.errLoadFailed")}</p>
-        <Link href="/opportunity" className="inline-block mt-4 text-zrp-red font-semibold hover:underline">
+        <Link href="/opportunity" className="inline-block mt-4 text-duskvorn-red font-semibold hover:underline">
           {t("opportunity.backToOpportunity")}
         </Link>
       </div>
@@ -107,7 +107,7 @@ export default function OpportunityListingPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("opportunity.backToOpportunity")}
       </Link>
@@ -115,7 +115,7 @@ export default function OpportunityListingPage() {
       <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-zrp-red">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-duskvorn-red">
               <meta.icon className="w-4 h-4" />
               {t(meta.labelKey)}
             </span>
@@ -125,7 +125,7 @@ export default function OpportunityListingPage() {
           {session?.user && !isOwner && (
             <div className="flex items-center gap-3 flex-shrink-0">
               <button type="button" onClick={toggleSave} aria-label={t("opportunity.save")}>
-                {saved ? <BookMarked className="w-5 h-5 text-zrp-red" /> : <Bookmark className="w-5 h-5 text-gray-400" />}
+                {saved ? <BookMarked className="w-5 h-5 text-duskvorn-red" /> : <Bookmark className="w-5 h-5 text-gray-400" />}
               </button>
               {!reportSent && (
                 <button
@@ -133,7 +133,7 @@ export default function OpportunityListingPage() {
                   onClick={() => setShowReportModal(true)}
                   aria-label={t("report.modalTitle")}
                 >
-                  <Flag className="w-5 h-5 text-gray-400 hover:text-zrp-red transition" />
+                  <Flag className="w-5 h-5 text-gray-400 hover:text-duskvorn-red transition" />
                 </button>
               )}
             </div>
@@ -182,7 +182,7 @@ export default function OpportunityListingPage() {
         {listing.poster && (
           <div className="flex min-w-0 items-center gap-2 mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
             <img src={listing.poster.avatarUrl || "/default-avatar.png"} alt={listing.poster.username} className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-            <Link href={`/profile/${listing.poster.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-zrp-red transition">
+            <Link href={`/profile/${listing.poster.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-duskvorn-red transition">
               <span className="truncate"><bdi>@{listing.poster.username}</bdi></span>
               <VerifiedBadge badgeType={listing.poster.badgeType} className="flex-shrink-0" />
             </Link>
@@ -194,21 +194,21 @@ export default function OpportunityListingPage() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`/opportunity/listing/${listing.id}/applicants`}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition"
               >
                 <Users className="w-4 h-4" />
                 {t("opportunity.viewApplicants", { n: listing._count?.applications ?? 0 })}
               </Link>
               <Link
                 href={`/opportunity/edit/${listing.id}`}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:border-zrp-red hover:text-zrp-red transition"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:border-duskvorn-red hover:text-duskvorn-red transition"
               >
                 <Pencil className="w-4 h-4" />
                 {t("opportunity.editListing")}
               </Link>
             </div>
           ) : !session?.user ? (
-            <Link href="/login" className="inline-block px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition">
+            <Link href="/login" className="inline-block px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition">
               {t("opportunity.loginToApply")}
             </Link>
           ) : listing.externalUrl ? (
@@ -216,7 +216,7 @@ export default function OpportunityListingPage() {
               href={listing.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition"
             >
               <ExternalLink className="w-4 h-4" />
               {t("opportunity.applyExternally")}
@@ -229,7 +229,7 @@ export default function OpportunityListingPage() {
             <button
               type="button"
               onClick={() => setShowApply(true)}
-              className="px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition"
+              className="px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition"
             >
               {t("opportunity.apply")}
             </button>

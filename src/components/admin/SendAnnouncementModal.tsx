@@ -56,10 +56,10 @@ export default function SendAnnouncementModal({
         aria-labelledby="send-announcement-title"
         aria-describedby="send-announcement-body"
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-700 dark:bg-zrp-charcoal"
+        className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl dark:border-gray-700 dark:bg-duskvorn-charcoal"
       >
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-zrp-red/10 text-zrp-red">
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-duskvorn-red/10 text-duskvorn-red">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -84,7 +84,7 @@ export default function SendAnnouncementModal({
           </p>
         </div>
 
-        <p className="mt-3 text-sm text-zrp-red" role="alert">
+        <p className="mt-3 text-sm text-duskvorn-red" role="alert">
           {t("adminAnnouncements.sendConfirmWarning")}
         </p>
 
@@ -103,7 +103,7 @@ export default function SendAnnouncementModal({
             onClick={onConfirm}
             disabled={busy}
             aria-busy={busy}
-            className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
           >
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {busy ? t("adminAnnouncements.sending") : t("adminAnnouncements.sendConfirmButton")}

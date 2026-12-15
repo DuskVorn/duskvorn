@@ -337,7 +337,7 @@ export default function SearchPage() {
             else params.delete("q");
             router.push(`/search?${params.toString()}`);
           }}
-          className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+          className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
           autoFocus
         />
       </div>
@@ -356,8 +356,8 @@ export default function SearchPage() {
                   onClick={() => setCategory(c.value)}
                   className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium border transition ${
                     active
-                      ? "bg-zrp-red text-white border-zrp-red"
-                      : "border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-zrp-red/50"
+                      ? "bg-duskvorn-red text-white border-duskvorn-red"
+                      : "border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-duskvorn-red/50"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -391,7 +391,7 @@ export default function SearchPage() {
               aria-expanded={showFilters}
               className={`inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border transition ${
                 filtersActive
-                  ? "border-zrp-red text-zrp-red bg-zrp-red/5"
+                  ? "border-duskvorn-red text-duskvorn-red bg-duskvorn-red/5"
                   : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
               }`}
             >
@@ -403,7 +403,7 @@ export default function SearchPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-zrp-red"
+                className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-duskvorn-red"
               >
                 <X className="w-3 h-3" aria-hidden="true" />
                 {t("search.clearFilters")}
@@ -522,7 +522,7 @@ export default function SearchPage() {
                       type="checkbox"
                       checked={filters[key]}
                       onChange={(e) => setFilters((f) => ({ ...f, [key]: e.target.checked }))}
-                      className="rounded border-gray-300 dark:border-gray-600 text-zrp-red focus:ring-zrp-red"
+                      className="rounded border-gray-300 dark:border-gray-600 text-duskvorn-red focus:ring-duskvorn-red"
                     />
                     {t(labelKey)}
                   </label>
@@ -533,7 +533,7 @@ export default function SearchPage() {
 
           {loading && (
             <div className="flex justify-center py-8" aria-busy="true">
-              <Loader2 className="w-6 h-6 animate-spin text-zrp-red" aria-hidden="true" />
+              <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" aria-hidden="true" />
             </div>
           )}
 
@@ -568,7 +568,7 @@ export default function SearchPage() {
                     onClick={loadMore}
                     disabled={loadingMore}
                     aria-busy={loadingMore}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:border-zrp-red hover:text-zrp-red disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:border-duskvorn-red hover:text-duskvorn-red disabled:opacity-50"
                   >
                     {loadingMore && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                     {t("feed.loadMore")}
@@ -661,7 +661,7 @@ function HashtagRow({ hashtag, t }: { hashtag: HashtagResult; t: (k: Translation
       className="flex items-center justify-between gap-3 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition"
     >
       <div className="flex items-center gap-2 min-w-0">
-        <span className="w-9 h-9 rounded-full bg-zrp-red/10 text-zrp-red flex items-center justify-center flex-shrink-0">
+        <span className="w-9 h-9 rounded-full bg-duskvorn-red/10 text-duskvorn-red flex items-center justify-center flex-shrink-0">
           <Hash className="w-4 h-4" aria-hidden="true" />
         </span>
         <span className="font-semibold text-gray-900 dark:text-white truncate">#{hashtag.tag}</span>
@@ -675,7 +675,7 @@ function CommunityRow({ community, t }: { community: CommunityResult; t: (k: Tra
   return (
     <Link
       href={`/communities/${community.id}`}
-      className="block p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-zrp-red/50 transition"
+      className="block p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-duskvorn-red/50 transition"
     >
       <div className="font-semibold text-gray-900 dark:text-white truncate">{community.name}</div>
       <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
@@ -695,7 +695,7 @@ function NewsRow({ article }: { article: NewsResult }) {
   return (
     <Link
       href={`/news/${article.slug}`}
-      className="flex gap-3 p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-zrp-red/50 transition"
+      className="flex gap-3 p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-duskvorn-red/50 transition"
     >
       <div className="w-16 h-16 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden flex-shrink-0">
         {article.coverImage ? (
@@ -802,7 +802,7 @@ function MusicRow({ item }: { item: MusicResult }) {
         </span>
       </button>
       <div className="min-w-0 flex-1">
-        <div className={`font-semibold truncate ${isCurrent ? "text-zrp-red" : "text-gray-900 dark:text-white"}`}>{item.title}</div>
+        <div className={`font-semibold truncate ${isCurrent ? "text-duskvorn-red" : "text-gray-900 dark:text-white"}`}>{item.title}</div>
         <div className="text-xs text-gray-500 dark:text-gray-400 truncate">{item.artist.displayName}</div>
       </div>
     </div>
@@ -921,7 +921,7 @@ function AllModeSections({
               <button
                 type="button"
                 onClick={() => setCategory(s.key)}
-                className="text-xs font-semibold text-zrp-red hover:underline"
+                className="text-xs font-semibold text-duskvorn-red hover:underline"
               >
                 {t("search.seeAll")}
               </button>

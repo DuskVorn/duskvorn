@@ -43,12 +43,12 @@ export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorSt
       };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-zrp-deepBlack via-zrp-charcoal to-zrp-deepBlack px-4 py-20 text-center sm:py-28">
+    <section className="relative overflow-hidden bg-gradient-to-b from-zrp-deepBlack via-duskvorn-charcoal to-zrp-deepBlack px-4 py-20 text-center sm:py-28">
       {/* A single, static radial glow behind the headline - depth, not
           decoration; no particles, no loop. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-zrp-red/10 blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-duskvorn-red/10 blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-3xl">
@@ -70,7 +70,7 @@ export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorSt
           <br />
           {t("ambassadors.hero.title2")}
           <br />
-          <span className="text-zrp-red">{t("ambassadors.hero.title3")}</span>
+          <span className="text-duskvorn-red">{t("ambassadors.hero.title3")}</span>
         </motion.h1>
 
         <motion.p
@@ -94,7 +94,7 @@ export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorSt
               and redirects, so nobody can end up on a dead-end form. */}
           <Link
             href={ambassadorEntryHref(myStatus)}
-            className="inline-flex items-center gap-2 rounded-full bg-zrp-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+            className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
           >
             {t(ambassadorEntryLabelKey(myStatus, "ambassadors.hero.ctaPrimary"))}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

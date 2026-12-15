@@ -237,7 +237,7 @@ export default function AdminUsers() {
             placeholder={t("adminUsers.searchPlaceholder")}
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            className="pl-9 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+            className="pl-9 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
           />
         </div>
       </div>
@@ -286,7 +286,7 @@ export default function AdminUsers() {
         <select
           value={roleFilter}
           onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
-          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
         >
           <option value="ALL">{t("adminUsers.allRoles")}</option>
           <option value="USER">{t("adminUsers.roleUser")}</option>
@@ -298,7 +298,7 @@ export default function AdminUsers() {
         <select
           value={badgeFilter}
           onChange={(e) => { setBadgeFilter(e.target.value); setPage(1); }}
-          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
         >
           <option value="ALL">{t("adminUsers.allBadges")}</option>
           <option value="NONE">{t("adminUsers.badgeNone")}</option>
@@ -311,7 +311,7 @@ export default function AdminUsers() {
         <select
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
         >
           {STATUS_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -347,7 +347,7 @@ export default function AdminUsers() {
                   <td colSpan={8} className="px-4 py-8">
                     <div className="flex items-center justify-center">
                       <div
-                        className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent"
+                        className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent"
                         role="status"
                         aria-label={t("action.loading")}
                       />
@@ -411,7 +411,7 @@ export default function AdminUsers() {
                             <select
                               value={user.role}
                               onChange={(e) => updateRole(user.id, e.target.value)}
-                              className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                              className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                             >
                               {ROLE_OPTIONS.map((opt) => (
                                 <option key={opt.value} value={opt.value}>
@@ -435,7 +435,7 @@ export default function AdminUsers() {
                           <select
                             value={user.badgeType || ""}
                             onChange={(e) => setBadge(user.id, e.target.value)}
-                            className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                            className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                           >
                             {BADGE_OPTIONS.map((opt) => (
                               <option key={opt.value} value={opt.value}>
@@ -450,7 +450,7 @@ export default function AdminUsers() {
                         <select
                           value={user.plan || "free"}
                           onChange={(e) => updatePlan(user.id, e.target.value)}
-                          className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                          className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                         >
                           {PLAN_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>

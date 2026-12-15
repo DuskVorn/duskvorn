@@ -65,7 +65,7 @@ export default function PageHeader({
       )}
 
       {Icon && (
-        <Icon className="h-5 w-5 shrink-0 text-zrp-red" aria-hidden="true" />
+        <Icon className="h-5 w-5 shrink-0 text-duskvorn-red" aria-hidden="true" />
       )}
 
       {/* min-w-0 + truncate so a long or long-translated title

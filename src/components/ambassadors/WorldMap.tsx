@@ -105,7 +105,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
   return (
     <div className="relative">
       <div
-        className="zrp-world-map overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-zrp-charcoal/40"
+        className="zrp-world-map overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/40"
         onMouseLeave={handleLeave}
       >
         <ComposableMap
@@ -167,7 +167,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
       {/* Zoom controls - the only chrome the map needs; panning is
           native pinch/drag via ZoomableGroup. Keyboard users reach
           every country through the Explorer below instead. */}
-      <div className="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-700 dark:bg-zrp-charcoal/90">
+      <div className="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-700 dark:bg-duskvorn-charcoal/90">
         <button
           type="button"
           onClick={() => setZoom((z) => Math.min(6, z + 1))}
@@ -191,7 +191,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
           straight to the full CountryPanel below instead. */}
       {hoveredCountry && tooltipPos && (
         <div
-          className="pointer-events-none fixed z-40 hidden -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm shadow-xl dark:border-gray-700 dark:bg-zrp-charcoal sm:block"
+          className="pointer-events-none fixed z-40 hidden -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm shadow-xl dark:border-gray-700 dark:bg-duskvorn-charcoal sm:block"
           style={{ left: tooltipPos.x, top: tooltipPos.y }}
         >
           <p className="font-semibold text-gray-900 dark:text-white">{hoveredCountry.name}</p>

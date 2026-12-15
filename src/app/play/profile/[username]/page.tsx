@@ -46,7 +46,7 @@ export default function PlayProfilePage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -62,7 +62,7 @@ export default function PlayProfilePage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("play.backToPlay")}
       </Link>
@@ -122,10 +122,10 @@ export default function PlayProfilePage() {
               <Link
                 key={attempt.id}
                 href={`/play/challenge/${attempt.challenge.id}`}
-                className="flex items-center justify-between p-3 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-zrp-red transition"
+                className="flex items-center justify-between p-3 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red transition"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-zrp-red">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-duskvorn-red">
                     {t(TYPE_LABEL_KEYS[attempt.challenge.type])}
                   </p>
                   <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{attempt.challenge.title}</p>

@@ -60,7 +60,7 @@ export default function MyListingsPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -73,7 +73,7 @@ export default function MyListingsPage() {
         </h1>
         <Link
           href="/marketplace/new"
-          className="flex items-center gap-1.5 px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-red-600 transition text-sm"
+          className="flex items-center gap-1.5 px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-red-600 transition text-sm"
         >
           <Plus className="w-4 h-4" />
           {t("marketplace.createListing")}
@@ -114,7 +114,7 @@ export default function MyListingsPage() {
                         {t(STATUS_LABEL_KEYS[listing.status])}
                       </span>
                     )}
-                    <span className="text-[11px] uppercase text-zrp-red font-semibold">
+                    <span className="text-[11px] uppercase text-duskvorn-red font-semibold">
                       {t(meta.labelKey)}
                     </span>
                   </div>
