@@ -3553,7 +3553,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
     "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
-  // The 1-language 38->39 expansion (Romansh / Rumantsch Grischun).
+  // The 11-language 38->49 expansion (Bangla, Urdu, Vietnamese, Marathi, Telugu, Persian, Swahili, Thai, Tagalog, Amharic, and Romansh / Rumantsch Grischun).
   // Reviewed against French and German precedent for each key: genuine
   // cross-language cognates/technical terms (Spam, CTR, Album, Hashtag,
   // Favicon, an email address, a numeric "/ 100" format, a single-letter
