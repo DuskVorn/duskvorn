@@ -30,7 +30,7 @@ struct TransparencyRepository: TransparencyRepositoryProtocol {
     /// Public for the same checked reason as the charity route - no
     /// `getServerSession`, no `getToken`, no viewer identity read - and
     /// for a stronger one: it exists so that anybody, signed in or not,
-    /// can check how ZRP moderates. It returns aggregate counts only and
+    /// can check how DuskVorn moderates. It returns aggregate counts only and
     /// never a reporter, a reported user, or any content.
     func moderation() async throws -> ModerationTransparency {
         try await client.send(Endpoint.get("transparency/moderation", requiresAuth: false))

@@ -19,7 +19,7 @@ struct TrustPassportView: View {
     /// The five groups the website uses, in its order. A category the
     /// backend adds later is not silently dropped - it falls into the
     /// ungrouped section below.
-    private static let categories = ["SECURITY", "PROFILE", "HISTORY", "COMMUNITY", "ZRP"]
+    private static let categories = ["SECURITY", "PROFILE", "HISTORY", "COMMUNITY", "DuskVorn"]
 
     var body: some View {
         Group {
@@ -134,7 +134,7 @@ struct TrustPassportView: View {
         HStack(spacing: DuskVornSpacing.xl) {
             stat(.trustStatPosts, value: passport.counts.posts)
             stat(.trustStatFollowers, value: passport.counts.followers)
-            stat(.trustStatOnZrp, value: passport.user.accountAgeMonths)
+            stat(.trustStatOnDuskVorn, value: passport.user.accountAgeMonths)
         }
     }
 
@@ -192,7 +192,7 @@ struct TrustPassportView: View {
                         // The category name is the backend's constant,
                         // not a label - shown as it comes rather than
                         // invented wording for it.
-                        Text(verbatim: category == "ZRP" ? "DuskVorn" : category.capitalized)
+                        Text(verbatim: category == "DuskVorn" ? "DuskVorn" : category.capitalized)
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         ForEach(matching) { signal in

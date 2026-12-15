@@ -174,7 +174,7 @@ ai.chat.askAnything
 ai.chat.getHelpChat
 ai.chat.newChat
 ai.chat.inputPlaceholder
-ai.chat.suggestionWhatIsZrp
+ai.chat.suggestionWhatIsDuskVorn
 ai.chat.suggestionWriteCharity
 ai.chat.charityFooter
 ai.chat.poweredByDeepseek
@@ -231,7 +231,7 @@ bookmarks.empty
 bookmarks.emptyDesc
 bookmarks.replyingTo
 nav.more
-nav.aboutZrp
+nav.aboutDuskVorn
 footer.legalHeading
 footer.termsOfService
 footer.privacyPolicy
@@ -432,7 +432,7 @@ search.noNews
 search.noMusic
 search.noOpportunities
 search.noMarketplace
-home.trendingOnZrp
+home.trendingOnDuskVorn
 explore.postCount
 explore.title
 footer.contactSupport
@@ -917,7 +917,7 @@ trust.outOf100
 trust.scoreFootnote
 trust.statPosts
 trust.statFollowers
-trust.statOnZrp
+trust.statOnDuskVorn
 trust.accountHistoryTitle
 trust.joinedIn
 trust.accountAgeLabel
@@ -998,7 +998,7 @@ opportunity.errTitleRequired
 opportunity.errDescriptionRequired
 profile.impact
 profile.charityNote
-profile.milestoneYearsOnZRP
+profile.milestoneYearsOnDuskVorn
 profile.milestoneSixMonths
 profile.milestoneNewMember
 profile.milestonePosts500
@@ -1091,7 +1091,7 @@ adminReports.actionBanUser
 adminReports.actionMuteUser
 adminReports.actionDeleteComment
 
-# ZRP Global Ambassadors.
+# DuskVorn Global Ambassadors.
 ambassadors.apply.addLanguage
 ambassadors.apply.addLink
 ambassadors.apply.codeOfConductCheckbox
@@ -1172,7 +1172,7 @@ ambassadors.region.southAmerica
 # The category the iOS enum was missing.
 newsCategory.gaming
 
-# ZRP Journalist: dashboard, application, article editor.
+# DuskVorn Journalist: dashboard, application, article editor.
 journalist.editor.category
 journalist.editor.content
 journalist.editor.contentPlaceholder
@@ -1314,7 +1314,7 @@ footer.myTickets
 footer.transparency
 footer.charity
 
-# The brand line under the mark on the welcome screen. ZRP's own words
+# The brand line under the mark on the welcome screen. DuskVorn's own words
 # about itself, taken from the About page rather than written fresh, so
 # the first screen of the app says what the website says.
 about.subtitle
