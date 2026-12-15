@@ -7,7 +7,7 @@ import SwiftUI
 /// post revenue, withdrawal requests), and it is excluded from this app
 /// for the same App Store rule 3.1.1 reason as every other money route:
 /// `/api/creator/tip` and `/api/creator/withdraw` both refuse a request
-/// carrying `x-zrp-native-app`, which every request from this app does.
+/// carrying `x-duskvorn-native-app`, which every request from this app does.
 /// A tab that could only ever show a refusal is worse than an absent
 /// tab, and PARITY.md records the decision rather than leaving the gap
 /// unexplained.
