@@ -1,5 +1,5 @@
 import Foundation
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// A scriptable stand-in for `AdminRepository`, used by the admin
 /// ViewModel tests so they exercise paging/mutation/error-handling logic

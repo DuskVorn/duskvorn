@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Coverage for the composer's RECRUITMENT/ARTICLE gating - the iOS
 /// analogue of Android's `isCreatePostSubmitBlocked`/`resolveCreatePostContent`
