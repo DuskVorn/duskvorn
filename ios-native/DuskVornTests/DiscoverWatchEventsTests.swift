@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVornSocial
 
 /// Regression coverage for `DiscoverWatchEvents` - a direct Swift port of
 /// `src/lib/discover-watch-client.ts`'s own pure logic (same thresholds,

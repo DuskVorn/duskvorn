@@ -86,7 +86,7 @@ struct AdminPaymentsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Payments"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadIfNeeded() }
@@ -152,65 +152,65 @@ struct AdminPaymentsView: View {
     }
 
     private func row(_ payment: AdminPaymentRequest) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: "\(payment.currency) \(CountFormatting.exact(Int(payment.amount)))")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 Text(verbatim: payment.plan.capitalized)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(ZrpColor.amber)
-                    .padding(.horizontal, ZrpSpacing.sm)
+                    .foregroundStyle(DuskVornColor.amber)
+                    .padding(.horizontal, DuskVornSpacing.sm)
                     .padding(.vertical, 2)
-                    .background(ZrpColor.amber.opacity(0.12), in: Capsule())
+                    .background(DuskVornColor.amber.opacity(0.12), in: Capsule())
             }
             Text(verbatim: "@\(payment.user.username)")
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             if let name = payment.user.name, !name.isEmpty {
                 Text(verbatim: name)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if let email = payment.user.email {
                 Text(verbatim: email)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if let interval = payment.billingInterval, !interval.isEmpty {
                 Text(verbatim: "Billing: \(interval.capitalized)")
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if let txId = payment.transactionId, !txId.isEmpty {
                 Text(verbatim: "Tx: \(txId)")
                     .font(.caption2.monospaced())
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
             Text(verbatim: RelativeTime.compact(from: payment.createdAt))
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Button {
                 confirmingPayment = payment
             } label: {
                 Text(verbatim: "Verify")
                     .font(.caption.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .padding(.vertical, ZrpSpacing.xs)
-                    .background(ZrpColor.green, in: Capsule())
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .padding(.vertical, DuskVornSpacing.xs)
+                    .background(DuskVornColor.green, in: Capsule())
                     .foregroundStyle(.white)
             }
             .disabled(viewModel.isWorking)
             .padding(.top, 2)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }
