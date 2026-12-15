@@ -21,7 +21,7 @@ function ipFor(testIndex: number) {
 }
 
 function req(ip: string) {
-  return new NextRequest("https://zrp.one/api/discover", {
+  return new NextRequest("https://duskvorn.com/api/discover", {
     headers: { "x-forwarded-for": ip },
   });
 }

@@ -116,13 +116,13 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
 
     asUser(payer.id);
     const planRes = await submitPlanPayment(
-      req("https://zrp.one/api/payment/crypto", "POST", { plan: "pro", transactionId: txId })
+      req("https://duskvorn.com/api/payment/crypto", "POST", { plan: "pro", transactionId: txId })
     );
     expect(planRes.status).toBe(200);
 
     verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 9.99, from: "" });
     const tipRes = await tip(
-      req("https://zrp.one/api/creator/tip", "POST", { recipientId: alt.id, amount: 9.99, transactionId: txId })
+      req("https://duskvorn.com/api/creator/tip", "POST", { recipientId: alt.id, amount: 9.99, transactionId: txId })
     );
     expect(tipRes.status).toBe(409);
     expect(await prisma.tip.findUnique({ where: { transactionId: txId } })).toBeNull();
@@ -136,12 +136,12 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 9.99, from: "" });
     asUser(payer.id);
     const tipRes = await tip(
-      req("https://zrp.one/api/creator/tip", "POST", { recipientId: creator.id, amount: 9.99, transactionId: txId })
+      req("https://duskvorn.com/api/creator/tip", "POST", { recipientId: creator.id, amount: 9.99, transactionId: txId })
     );
     expect(tipRes.status).toBe(200);
 
     const planRes = await submitPlanPayment(
-      req("https://zrp.one/api/payment/crypto", "POST", { plan: "pro", transactionId: txId })
+      req("https://duskvorn.com/api/payment/crypto", "POST", { plan: "pro", transactionId: txId })
     );
     expect(planRes.status).toBe(409);
     expect(await prisma.paymentRequest.count({ where: { transactionId: txId } })).toBe(0);
@@ -154,14 +154,14 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
 
     asUser(a.id);
     expect(
-      (await submitPlanPayment(req("https://zrp.one/api/payment/crypto", "POST", { plan: "pro", transactionId: txId })))
+      (await submitPlanPayment(req("https://duskvorn.com/api/payment/crypto", "POST", { plan: "pro", transactionId: txId })))
         .status
     ).toBe(200);
     asUser(b.id);
     expect(
       (
         await submitPlanPayment(
-          req("https://zrp.one/api/payment/crypto", "POST", { plan: "business", transactionId: txId })
+          req("https://duskvorn.com/api/payment/crypto", "POST", { plan: "business", transactionId: txId })
         )
       ).status
     ).toBe(409);
@@ -172,7 +172,7 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     const u = await createUser("planbad1");
     asUser(u.id);
     const res = await submitPlanPayment(
-      req("https://zrp.one/api/payment/crypto", "POST", { plan: "pro", transactionId: { $ne: null } })
+      req("https://duskvorn.com/api/payment/crypto", "POST", { plan: "pro", transactionId: { $ne: null } })
     );
     expect(res.status).toBe(400);
   });
@@ -189,7 +189,7 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 10, from: victimWallet });
     asUser(thief.id);
     const res = await tip(
-      req("https://zrp.one/api/creator/tip", "POST", { recipientId: thiefAlt.id, amount: 10, transactionId: txId })
+      req("https://duskvorn.com/api/creator/tip", "POST", { recipientId: thiefAlt.id, amount: 10, transactionId: txId })
     );
     expect(res.status).toBe(400);
     expect(await prisma.tip.findUnique({ where: { transactionId: txId } })).toBeNull();
@@ -217,7 +217,7 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 10, from: victimWallet });
     asUser(thief.id);
     const res = await contributeToHelp(
-      req(`https://zrp.one/api/help/${campaign.id}/contribute`, "POST", { amount: 10, transactionId: txId }),
+      req(`https://duskvorn.com/api/help/${campaign.id}/contribute`, "POST", { amount: 10, transactionId: txId }),
       { params: Promise.resolve({ id: campaign.id }) }
     );
     expect(res.status).toBe(400);
@@ -240,7 +240,7 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 10, from: victimWallet });
     asUser(thief.id);
     const res = await premiumPurchase(
-      req("https://zrp.one/api/creator/premium-purchase", "POST", { premiumPostId: pp.id, transactionId: txId })
+      req("https://duskvorn.com/api/creator/premium-purchase", "POST", { premiumPostId: pp.id, transactionId: txId })
     );
     expect(res.status).toBe(400);
     expect(await prisma.premiumPurchase.count({ where: { premiumPostId: pp.id } })).toBe(0);
@@ -255,7 +255,7 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 10, from: wallet });
     asUser(owner.id);
     const res = await tip(
-      req("https://zrp.one/api/creator/tip", "POST", { recipientId: creator.id, amount: 10, transactionId: txId })
+      req("https://duskvorn.com/api/creator/tip", "POST", { recipientId: creator.id, amount: 10, transactionId: txId })
     );
     expect(res.status).toBe(200);
   });
@@ -275,7 +275,7 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     premiumPostIds.push(pp.id);
 
     asLoggedOut();
-    const anon = await getPremiumPost(req(`https://zrp.one/api/creator/premium-post?postId=${post.id}`, "GET"));
+    const anon = await getPremiumPost(req(`https://duskvorn.com/api/creator/premium-post?postId=${post.id}`, "GET"));
     const anonText = await anon.text();
     expect(anon.status).toBe(200);
     expect(anonText).not.toContain(secret);
@@ -284,13 +284,13 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     const stranger = await createUser("ppstranger1");
     asUser(stranger.id);
     const strangerText = await (
-      await getPremiumPost(req(`https://zrp.one/api/creator/premium-post?postId=${post.id}`, "GET"))
+      await getPremiumPost(req(`https://duskvorn.com/api/creator/premium-post?postId=${post.id}`, "GET"))
     ).text();
     expect(strangerText).not.toContain(secret);
 
     asUser(creator.id);
     const ownerBody = await (
-      await getPremiumPost(req(`https://zrp.one/api/creator/premium-post?postId=${post.id}`, "GET"))
+      await getPremiumPost(req(`https://duskvorn.com/api/creator/premium-post?postId=${post.id}`, "GET"))
     ).json();
     expect(ownerBody.premiumPost.fullContent).toBe(secret);
   });

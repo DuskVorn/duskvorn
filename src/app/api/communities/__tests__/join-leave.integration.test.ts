@@ -20,18 +20,18 @@ function sessionFor(userId: string) {
 
 function callJoin(id: string) {
   return join(
-    new NextRequest(`https://zrp.one/api/communities/${id}/join`, { method: "POST" }),
+    new NextRequest(`https://duskvorn.com/api/communities/${id}/join`, { method: "POST" }),
     { params: Promise.resolve({ id }) },
   );
 }
 function callLeave(id: string) {
   return leave(
-    new NextRequest(`https://zrp.one/api/communities/${id}/leave`, { method: "POST" }),
+    new NextRequest(`https://duskvorn.com/api/communities/${id}/leave`, { method: "POST" }),
     { params: Promise.resolve({ id }) },
   );
 }
 function callDetail(id: string) {
-  return detail(new NextRequest(`https://zrp.one/api/communities/${id}`), {
+  return detail(new NextRequest(`https://duskvorn.com/api/communities/${id}`), {
     params: Promise.resolve({ id }),
   });
 }
@@ -75,7 +75,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Community join/leave (integration, real Po
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
 
     const res = await createCommunity(
-      new NextRequest("https://zrp.one/api/communities", {
+      new NextRequest("https://duskvorn.com/api/communities", {
         method: "POST",
         body: JSON.stringify({
           name: `Test Travel ${suffix}`,

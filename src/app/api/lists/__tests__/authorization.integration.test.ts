@@ -19,24 +19,24 @@ function sessionFor(userId: string) {
 }
 
 function callGet(id: string) {
-  return getList(new NextRequest(`https://zrp.one/api/lists/${id}`), {
+  return getList(new NextRequest(`https://duskvorn.com/api/lists/${id}`), {
     params: Promise.resolve({ id }),
   });
 }
 function callPatch(id: string, data: Record<string, unknown>) {
   return patchList(
-    new NextRequest(`https://zrp.one/api/lists/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+    new NextRequest(`https://duskvorn.com/api/lists/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
     { params: Promise.resolve({ id }) },
   );
 }
 function callDelete(id: string) {
-  return deleteList(new NextRequest(`https://zrp.one/api/lists/${id}`, { method: "DELETE" }), {
+  return deleteList(new NextRequest(`https://duskvorn.com/api/lists/${id}`, { method: "DELETE" }), {
     params: Promise.resolve({ id }),
   });
 }
 function callAddMember(id: string, username: string) {
   return addMember(
-    new NextRequest(`https://zrp.one/api/lists/${id}/members`, {
+    new NextRequest(`https://duskvorn.com/api/lists/${id}/members`, {
       method: "POST",
       body: JSON.stringify({ username }),
     }),
@@ -45,7 +45,7 @@ function callAddMember(id: string, username: string) {
 }
 function callRemoveMember(id: string, userId: string) {
   return removeMember(
-    new NextRequest(`https://zrp.one/api/lists/${id}/members/${userId}`, { method: "DELETE" }),
+    new NextRequest(`https://duskvorn.com/api/lists/${id}/members/${userId}`, { method: "DELETE" }),
     { params: Promise.resolve({ id, userId }) },
   );
 }
@@ -87,7 +87,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Lists ownership + privacy (integration, re
     getServerSession.mockResolvedValueOnce(sessionFor(ownerId));
 
     const res = await createList(
-      new NextRequest("https://zrp.one/api/lists", {
+      new NextRequest("https://duskvorn.com/api/lists", {
         method: "POST",
         body: JSON.stringify({ name: `Close Friends ${suffix}`, isPrivate: true }),
       }),

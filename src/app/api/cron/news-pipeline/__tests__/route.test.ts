@@ -9,7 +9,7 @@ import { GET } from "../route";
 function call(authorization?: string) {
   const headers = new Headers();
   if (authorization !== undefined) headers.set("authorization", authorization);
-  return GET(new NextRequest("https://zrp.one/api/cron/news-pipeline", { headers }));
+  return GET(new NextRequest("https://duskvorn.com/api/cron/news-pipeline", { headers }));
 }
 
 describe("GET /api/cron/news-pipeline authorization", () => {

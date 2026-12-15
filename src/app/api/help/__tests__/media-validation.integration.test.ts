@@ -48,7 +48,7 @@ const BAD_URLS = [
   "javascript:alert(1)",
 ];
 
-const MEDIA_ERROR = "Media must be uploaded through ZRP or chosen from the GIF picker.";
+const MEDIA_ERROR = "Media must be uploaded through DuskVorn or chosen from the GIF picker.";
 
 // needTypes includes MONEY, which POST /api/help requires a goalAmount for -
 // that check runs before the media validation being tested here, so every
@@ -101,12 +101,12 @@ describe.skipIf(!hasRealDatabaseUrl)(
       getVerifiedToken.mockResolvedValue({ id: user.id });
       for (const bad of BAD_URLS) {
         const res = await createCampaign(
-          req("https://zrp.one/api/help", "POST", { ...base, imageUrls: [bad] })
+          req("https://duskvorn.com/api/help", "POST", { ...base, imageUrls: [bad] })
         );
         expect(res.status, `imageUrls ${bad}`).toBe(400);
         expect((await res.json()).error, `imageUrls ${bad}`).toBe(MEDIA_ERROR);
         const res2 = await createCampaign(
-          req("https://zrp.one/api/help", "POST", { ...base, proofUrls: [bad] })
+          req("https://duskvorn.com/api/help", "POST", { ...base, proofUrls: [bad] })
         );
         expect(res2.status, `proofUrls ${bad}`).toBe(400);
         expect((await res2.json()).error, `proofUrls ${bad}`).toBe(MEDIA_ERROR);
@@ -118,7 +118,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const user = await createUser();
       getVerifiedToken.mockResolvedValue({ id: user.id });
       const res = await createCampaign(
-        req("https://zrp.one/api/help", "POST", { ...base, imageUrls: [GOOD_UPLOAD], proofUrls: [GOOD_UPLOAD] })
+        req("https://duskvorn.com/api/help", "POST", { ...base, imageUrls: [GOOD_UPLOAD], proofUrls: [GOOD_UPLOAD] })
       );
       expect(res.status).toBe(201);
       const body = await res.json();
@@ -136,7 +136,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
       for (const bad of BAD_URLS) {
         const res = await updateCampaign(
-          req("https://zrp.one/x", "PUT", { imageUrls: [bad] }),
+          req("https://duskvorn.com/x", "PUT", { imageUrls: [bad] }),
           params(campaign.id)
         );
         expect(res.status, `imageUrls ${bad}`).toBe(400);
@@ -155,7 +155,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       getServerSession.mockResolvedValue({ user: { id: user.id } });
 
       const res = await updateCampaign(
-        req("https://zrp.one/x", "PUT", { title: "Renamed", imageUrls: [GOOD_UPLOAD] }),
+        req("https://duskvorn.com/x", "PUT", { title: "Renamed", imageUrls: [GOOD_UPLOAD] }),
         params(campaign.id)
       );
       expect(res.status).toBe(200);
@@ -172,7 +172,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       getServerSession.mockResolvedValue({ user: { id: user.id } });
 
       const res = await updateCampaign(
-        req("https://zrp.one/x", "PUT", { imageUrls: [GOOD_UPLOAD] }),
+        req("https://duskvorn.com/x", "PUT", { imageUrls: [GOOD_UPLOAD] }),
         params(campaign.id)
       );
       expect(res.status).toBe(200);

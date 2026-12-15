@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { parseSearchCategory, parseSearchFilters, parseSearchSort, resolveDateFilter } from "../params";
 
 function req(query: Record<string, string> = {}) {
-  const url = new URL("https://zrp.one/api/search");
+  const url = new URL("https://duskvorn.com/api/search");
   for (const [k, v] of Object.entries(query)) url.searchParams.set(k, v);
   return new NextRequest(url);
 }
