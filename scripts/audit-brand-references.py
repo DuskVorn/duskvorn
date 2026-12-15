@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 NEEDLE = "".join(("z", "r", "p"))
 LEGACY_WORD = re.compile(r"\b" + re.escape(NEEDLE) + r"\b", re.IGNORECASE)
+EMAIL = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.IGNORECASE)
 SKIP = {
     ".git", "node_modules", ".next", "dist", "build", "target",
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
