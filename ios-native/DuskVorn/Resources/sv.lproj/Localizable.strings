@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Få hjälp med inlägg, lär dig om DuskVorn, eller chatta bara!";
 "ai.chat.newChat" = "Ny chatt";
 "ai.chat.inputPlaceholder" = "Fråga DuskVorn AI vad som helst...";
-"ai.chat.suggestionWhatIsZrp" = "Vad är DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Vad är DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Skriv om välgörenhet";
 "ai.chat.charityFooter" = "🧡 35 % av DuskVorn AI:s intäkter går till välgörenhet.";
 "ai.chat.poweredByDeepseek" = "Drivs av DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Spara inlägg och kommentarer du vill återkomma till genom att klicka på bokmärkesikonen.";
 "bookmarks.replyingTo" = "Svarar på";
 "nav.more" = "Mer";
-"nav.aboutZrp" = "Om DuskVorn";
+"nav.aboutDuskVorn" = "Om DuskVorn";
 "footer.legalHeading" = "Juridik";
 "footer.termsOfService" = "Användarvillkor";
 "footer.privacyPolicy" = "Integritetspolicy";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Ingen musik hittades.";
 "search.noOpportunities" = "Inga möjligheter hittades.";
 "search.noMarketplace" = "Inga annonser hittades.";
-"home.trendingOnZrp" = "Trendar på DuskVorn";
+"home.trendingOnDuskVorn" = "Trendar på DuskVorn";
 "explore.postCount" = "{n} inlägg";
 "explore.title" = "Utforska";
 "footer.contactSupport" = "Kontakta support";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Poängen beräknas automatiskt utifrån tillgängliga DuskVorn-förtroendesignaler.";
 "trust.statPosts" = "Inlägg";
 "trust.statFollowers" = "Följare";
-"trust.statOnZrp" = "På DuskVorn";
+"trust.statOnDuskVorn" = "På DuskVorn";
 "trust.accountHistoryTitle" = "Kontohistorik";
 "trust.joinedIn" = "Gick med i DuskVorn {date}.";
 "trust.accountAgeLabel" = "Kontots ålder:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "En beskrivning krävs.";
 "profile.impact" = "Effekt: {amount} $ bidraget till välgörenhet";
 "profile.charityNote" = "{pct}% av vinsten går till välgörenhet";
-"profile.milestoneYearsOnZRP" = "{n} år på DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} år på DuskVorn";
 "profile.milestoneSixMonths" = "6 månader på DuskVorn";
 "profile.milestoneNewMember" = "Ny medlem";
 "profile.milestonePosts500" = "500+ inlägg";

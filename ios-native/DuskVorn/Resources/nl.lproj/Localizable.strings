@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Krijg hulp bij posts, leer meer over DuskVorn, of chat gewoon wat!";
 "ai.chat.newChat" = "Nieuwe chat";
 "ai.chat.inputPlaceholder" = "Vraag DuskVorn AI wat dan ook...";
-"ai.chat.suggestionWhatIsZrp" = "Wat is DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Wat is DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Schrijf over het goede doel";
 "ai.chat.charityFooter" = "🧡 35% van de inkomsten van DuskVorn AI gaat naar het goede doel.";
 "ai.chat.poweredByDeepseek" = "Mogelijk gemaakt door DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Sla posts en reacties op die je later nog eens wilt bekijken door op het bladwijzericoon te klikken.";
 "bookmarks.replyingTo" = "Antwoord aan";
 "nav.more" = "Meer";
-"nav.aboutZrp" = "Over DuskVorn";
+"nav.aboutDuskVorn" = "Over DuskVorn";
 "footer.legalHeading" = "Juridisch";
 "footer.termsOfService" = "Gebruiksvoorwaarden";
 "footer.privacyPolicy" = "Privacybeleid";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Geen muziek gevonden.";
 "search.noOpportunities" = "Geen kansen gevonden.";
 "search.noMarketplace" = "Geen advertenties gevonden.";
-"home.trendingOnZrp" = "Trending op DuskVorn";
+"home.trendingOnDuskVorn" = "Trending op DuskVorn";
 "explore.postCount" = "{n} posts";
 "explore.title" = "Ontdekken";
 "footer.contactSupport" = "Neem contact op met support";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "De score wordt automatisch berekend op basis van beschikbare DuskVorn-vertrouwenssignalen.";
 "trust.statPosts" = "Posts";
 "trust.statFollowers" = "Volgers";
-"trust.statOnZrp" = "Op DuskVorn";
+"trust.statOnDuskVorn" = "Op DuskVorn";
 "trust.accountHistoryTitle" = "Accountgeschiedenis";
 "trust.joinedIn" = "Lid geworden van DuskVorn in {date}.";
 "trust.accountAgeLabel" = "Accountleeftijd:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Een beschrijving is verplicht.";
 "profile.impact" = "Impact: ${amount} bijgedragen aan het goede doel";
 "profile.charityNote" = "{pct}% van de winst gaat naar het goede doel";
-"profile.milestoneYearsOnZRP" = "{n} jr op DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} jr op DuskVorn";
 "profile.milestoneSixMonths" = "6 maanden op DuskVorn";
 "profile.milestoneNewMember" = "Nieuw lid";
 "profile.milestonePosts500" = "500+ posts";
