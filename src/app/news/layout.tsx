@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { buildSocialMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
-  title: "ZRP News",
+  title: "DuskVorn News",
   description:
-    "ZRP News brings you the latest stories from Switzerland, Europe and around the world.",
+    "DuskVorn News brings you the latest stories from Switzerland, Europe and around the world.",
   alternates: { canonical: "/news" },
 
   ...buildSocialMetadata({
-    title: "ZRP News",
-    description: "ZRP News brings you the latest stories from Switzerland, Europe and around the world.",
+    title: "DuskVorn News",
+    description: "DuskVorn News brings you the latest stories from Switzerland, Europe and around the world.",
     path: "/news",
   }),
 };

@@ -10,8 +10,8 @@ import MusicShell from "@/components/music/MusicShell";
 // indexable by search engines despite requiring a login it would then
 // redirect a crawler-following visitor away from.
 export const metadata = {
-  title: "ZRP Music",
-  description: "Music inside ZRP Social.",
+  title: "DuskVorn Music",
+  description: "Music inside DuskVorn Social.",
   robots: { index: false, follow: false },
 };
 

@@ -4,12 +4,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Answers to common questions about creating a ZRP Social account, posting, messaging, privacy, plans, and more.",
+    "Answers to common questions about creating a DuskVorn Social account, posting, messaging, privacy, plans, and more.",
   alternates: { canonical: "/faq" },
 
   ...buildSocialMetadata({
-    title: "FAQ | ZRP Social",
-    description: "Answers to common questions about creating a ZRP Social account, posting, messaging, privacy, plans, and more.",
+    title: "FAQ | DuskVorn Social",
+    description: "Answers to common questions about creating a DuskVorn Social account, posting, messaging, privacy, plans, and more.",
     path: "/faq",
   }),
 };
