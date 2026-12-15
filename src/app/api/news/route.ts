@@ -10,7 +10,7 @@ const ALLOWED_CATEGORIES = Object.values(NewsArticleCategory);
 /**
  * GET /api/news
  *
- * Public ZRP News feed.
+ * Public DuskVorn News feed.
  *
  * Supported query parameters:
  * ?category=WORLD
@@ -182,7 +182,7 @@ export async function GET(request: NextRequest) {
       }
     );
   } catch (error) {
-    console.error("ZRP News GET error:", error);
+    console.error("DuskVorn News GET error:", error);
 
     return NextResponse.json(
       {

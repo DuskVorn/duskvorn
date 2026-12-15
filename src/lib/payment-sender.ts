@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 
 /**
  * ⚠️ SECURITY: binds the on-chain sender of a verified USDC payment to
- * the ZRP account claiming it. Returns an error message to send back
+ * the DuskVorn account claiming it. Returns an error message to send back
  * (HTTP 400) when the claim must be refused, or null when it may proceed.
  *
  * Two independent checks:

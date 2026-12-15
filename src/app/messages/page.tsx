@@ -88,7 +88,7 @@ export default function MessagesIndexPage() {
         min-h-0
         h-full
         bg-white
-        dark:bg-zrp-deepBlack
+        dark:bg-duskvorn-deepBlack
       "
       style={{
         paddingBottom: "env(safe-area-inset-bottom)",
@@ -131,7 +131,7 @@ export default function MessagesIndexPage() {
           <button
             type="button"
             onClick={() => setShowNewGroup(true)}
-            className="p-2.5 rounded-full text-gray-500 hover:bg-gray-100 hover:text-zrp-red dark:text-gray-400 dark:hover:bg-gray-800 transition flex-shrink-0"
+            className="p-2.5 rounded-full text-gray-500 hover:bg-gray-100 hover:text-duskvorn-red dark:text-gray-400 dark:hover:bg-gray-800 transition flex-shrink-0"
             title={t("group.new")}
             aria-label={t("group.new")}
           >
@@ -156,7 +156,7 @@ export default function MessagesIndexPage() {
           {loading ? (
             <div className="flex items-center justify-center py-16">
               <Loader2
-                className="w-6 h-6 animate-spin text-zrp-red"
+                className="w-6 h-6 animate-spin text-duskvorn-red"
                 aria-label={t("messages.title")}
               />
             </div>
@@ -223,7 +223,7 @@ export default function MessagesIndexPage() {
                         dark:hover:bg-gray-800/70
                         focus:outline-none
                         focus-visible:ring-2
-                        focus-visible:ring-zrp-red
+                        focus-visible:ring-duskvorn-red
                       "
                     >
                       {/* Two boxes, not one. The clipping container has
@@ -258,7 +258,7 @@ export default function MessagesIndexPage() {
                             the row's edge and won't collide with an
                             avatar-corner dot. */}
                         {isOnline(partner.id) && (
-                          <span className="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-green-500 border-2 border-white dark:border-zrp-deepBlack" aria-hidden="true" />
+                          <span className="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-green-500 border-2 border-white dark:border-duskvorn-deepBlack" aria-hidden="true" />
                         )}
                       </div>
 
@@ -289,7 +289,7 @@ export default function MessagesIndexPage() {
                       </div>
 
                       {conv.unreadCount > 0 && (
-                        <span className="flex-shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-zrp-red text-white text-[10px] font-bold flex items-center justify-center">
+                        <span className="flex-shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-duskvorn-red text-white text-[10px] font-bold flex items-center justify-center">
                           {conv.unreadCount > 99 ? "99+" : conv.unreadCount}
                         </span>
                       )}
@@ -333,18 +333,18 @@ export default function MessagesIndexPage() {
                       dark:hover:bg-gray-800/70
                       focus:outline-none
                       focus-visible:ring-2
-                      focus-visible:ring-zrp-red
+                      focus-visible:ring-duskvorn-red
                     "
                   >
-                    <div className="relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-zrp-red/10 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                    <div className="relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-duskvorn-red/10 overflow-hidden flex-shrink-0 flex items-center justify-center">
                       {conv.avatarUrl ? (
                         <Image src={conv.avatarUrl} alt={conv.name || ""} fill sizes="52px" className="object-cover" />
                       ) : (
-                        <Users className="w-6 h-6 text-zrp-red" />
+                        <Users className="w-6 h-6 text-duskvorn-red" />
                       )}
 
                       {conv.unreadCount > 0 && (
-                        <span className="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-zrp-red border-2 border-white dark:border-zrp-deepBlack" />
+                        <span className="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-duskvorn-red border-2 border-white dark:border-duskvorn-deepBlack" />
                       )}
                     </div>
 
@@ -382,7 +382,7 @@ export default function MessagesIndexPage() {
                     </div>
 
                     {conv.unreadCount > 0 && (
-                      <span className="flex-shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-zrp-red text-white text-[10px] font-bold flex items-center justify-center">
+                      <span className="flex-shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-duskvorn-red text-white text-[10px] font-bold flex items-center justify-center">
                         {conv.unreadCount > 99 ? "99+" : conv.unreadCount}
                       </span>
                     )}

@@ -2,7 +2,7 @@
  * An ad's click-through destination. AdCard navigates the viewer's own
  * tab to it (`window.location.href`), so anything but an absolute
  * http(s) URL - notably `javascript:`/`data:` - would execute in the
- * viewer's ZRP session. Returns the normalized URL, or null if unsafe.
+ * viewer's DuskVorn session. Returns the normalized URL, or null if unsafe.
  */
 export function parseAdTargetUrl(value: unknown): string | null {
   if (typeof value !== "string") return null;
