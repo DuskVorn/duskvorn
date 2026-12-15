@@ -38,27 +38,27 @@ struct LiveScheduledRoomView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Label { Text(.settingsScheduled) } icon: { Image(systemName: "calendar") }
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
 
                 Text(verbatim: room.title)
                     .font(.title2.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 if let description = room.description, !description.isEmpty {
                     Text(verbatim: description)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 if let host {
-                    HStack(spacing: ZrpSpacing.sm) {
-                        AvatarView(url: host.avatarUrl, displayName: host.displayName, size: ZrpMetrics.avatarSmall)
+                    HStack(spacing: DuskVornSpacing.sm) {
+                        AvatarView(url: host.avatarUrl, displayName: host.displayName, size: DuskVornMetrics.avatarSmall)
                         Text(.liveAudioHostedBy, ["name": host.displayName])
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                     }
                 }
@@ -70,7 +70,7 @@ struct LiveScheduledRoomView: View {
                         Image(systemName: "clock")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 }
 
                 if isHost {
@@ -82,20 +82,20 @@ struct LiveScheduledRoomView: View {
                 if let error = actionError ?? engagement.reminderError {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
 
                 if let url = kind.webURL(roomId: room.id) {
                     ShareLink(item: url) {
                         Label { Text(.profileShare) } icon: { Image(systemName: "square.and.arrow.up") }
                             .font(.subheadline.weight(.semibold))
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     }
-                    .tint(ZrpColor.onSurface)
+                    .tint(DuskVornColor.onSurface)
                 }
             }
-            .padding(ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await onRefresh() }
@@ -113,7 +113,7 @@ struct LiveScheduledRoomView: View {
     }
 
     private var hostActions: some View {
-        VStack(spacing: ZrpSpacing.sm) {
+        VStack(spacing: DuskVornSpacing.sm) {
             Button(action: onStart) {
                 Group {
                     if isBusy {
@@ -123,8 +123,8 @@ struct LiveScheduledRoomView: View {
                     }
                 }
                 .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity, minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.red, in: Capsule())
+                .frame(maxWidth: .infinity, minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.red, in: Capsule())
                 .foregroundStyle(.white)
             }
             .disabled(isBusy)
@@ -134,7 +134,7 @@ struct LiveScheduledRoomView: View {
             } label: {
                 Text(.iosLiveCancelScheduled)
                     .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: ZrpMetrics.minTouchTarget)
+                    .frame(maxWidth: .infinity, minHeight: DuskVornMetrics.minTouchTarget)
             }
             .buttonStyle(.bordered)
             .disabled(isBusy)
@@ -142,32 +142,32 @@ struct LiveScheduledRoomView: View {
     }
 
     private var reminderAction: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Button {
                 engagement.toggleReminder()
             } label: {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     if engagement.isReminderBusy {
-                        ProgressView().tint(engagement.reminderSet ? ZrpColor.onSurface : .white)
+                        ProgressView().tint(engagement.reminderSet ? DuskVornColor.onSurface : .white)
                     } else {
                         Image(systemName: engagement.reminderSet ? "bell.fill" : "bell")
                     }
                     Text(engagement.reminderSet ? L10nKey.iosLiveReminderSet : L10nKey.iosLiveRemindMe)
                 }
                 .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity, minHeight: ZrpMetrics.minTouchTarget)
+                .frame(maxWidth: .infinity, minHeight: DuskVornMetrics.minTouchTarget)
                 .background(
-                    engagement.reminderSet ? ZrpColor.surfaceElevated : ZrpColor.red,
+                    engagement.reminderSet ? DuskVornColor.surfaceElevated : DuskVornColor.red,
                     in: Capsule()
                 )
-                .foregroundStyle(engagement.reminderSet ? ZrpColor.onSurface : Color.white)
+                .foregroundStyle(engagement.reminderSet ? DuskVornColor.onSurface : Color.white)
             }
             .disabled(engagement.isReminderBusy)
             .accessibilityHint(engagement.reminderSet ? Text(.iosLiveRemoveReminder) : Text(.iosLiveReminderHint))
 
             Text(.iosLiveReminderHint)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 }
@@ -198,10 +198,10 @@ struct LiveEndedRoomView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: ZrpSpacing.lg) {
+            VStack(spacing: DuskVornSpacing.lg) {
                 Image(systemName: kind == .video ? "video.slash" : "mic.slash")
                     .font(.largeTitle)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .accessibilityHidden(true)
 
                 Text(titleKey)
@@ -211,19 +211,19 @@ struct LiveEndedRoomView: View {
                 Button(action: onBack) {
                     Text(kind == .video ? L10nKey.liveVideoBackToLiveVideo : L10nKey.liveAudioBackToLiveAudio)
                         .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, ZrpSpacing.xl)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.red, in: Capsule())
+                        .padding(.horizontal, DuskVornSpacing.xl)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.red, in: Capsule())
                         .foregroundStyle(.white)
                 }
 
                 if reason == .ended {
                     LiveReplayList(engagement: engagement, canDelete: false)
-                        .padding(.top, ZrpSpacing.lg)
+                        .padding(.top, DuskVornSpacing.lg)
                 }
             }
-            .padding(ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .task {
@@ -255,33 +255,33 @@ struct LiveReplayList: View {
     @State private var pendingDelete: LiveRecording?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.iosLiveReplayTitle)
                 .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             switch engagement.recordingsPhase {
             case .idle, .loading:
-                ProgressView().tint(ZrpColor.red)
+                ProgressView().tint(DuskVornColor.red)
             case .failed(let message):
                 HStack {
                     Text(verbatim: message)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Spacer()
                     Button {
                         Task { await engagement.loadRecordings() }
                     } label: {
                         Text(.actionRetry)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     }
-                    .tint(ZrpColor.red)
+                    .tint(DuskVornColor.red)
                 }
             case .loaded:
                 if engagement.recordings.isEmpty {
                     Text(.iosLiveReplayEmpty)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     ForEach(engagement.recordings) { recording in
@@ -310,29 +310,29 @@ struct LiveReplayList: View {
     }
 
     private func row(_ recording: LiveRecording) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button {
                 playing = recording
             } label: {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     Image(systemName: "play.circle.fill")
                         .font(.title2)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                     VStack(alignment: .leading, spacing: 2) {
                         if let startedAt = recording.startedAt {
                             Text(verbatim: liveFormattedDate(startedAt))
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                         }
                         if let seconds = recording.durationSeconds, let duration = liveFormattedDuration(seconds) {
                             Text(verbatim: duration)
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
                     Spacer(minLength: 0)
                 }
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
             }
             .buttonStyle(.plain)
             .disabled(playableURL(recording) == nil)
@@ -346,14 +346,14 @@ struct LiveReplayList: View {
                         pendingDelete = recording
                     } label: {
                         Image(systemName: "trash")
-                            .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                            .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     }
                     .accessibilityLabel(Text(.actionDelete))
                 }
             }
         }
-        .padding(.horizontal, ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(.horizontal, DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 
     /// Egress writes whatever location the storage provider reports;
@@ -464,9 +464,9 @@ struct LiveRecordingChip: View {
         Label { Text(.iosLiveReplayRecording) } icon: { Image(systemName: "record.circle.fill") }
             .font(.caption2.weight(.bold))
             .foregroundStyle(.white)
-            .padding(.horizontal, ZrpSpacing.sm)
-            .padding(.vertical, ZrpSpacing.xs)
-            .background(ZrpColor.red, in: Capsule())
+            .padding(.horizontal, DuskVornSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.xs)
+            .background(DuskVornColor.red, in: Capsule())
     }
 }
 
@@ -549,7 +549,7 @@ struct LiveNoticeBanner: View {
     let onDismiss: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: ZrpSpacing.sm) {
+        HStack(alignment: .top, spacing: DuskVornSpacing.sm) {
             Image(systemName: "info.circle")
                 .accessibilityHidden(true)
             Text(verbatim: text)
@@ -558,15 +558,15 @@ struct LiveNoticeBanner: View {
             Button(action: onDismiss) {
                 Image(systemName: "xmark")
                     .font(.caption)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
             }
             .accessibilityLabel(Text(.chatDismiss))
         }
-        .foregroundStyle(onVideo ? Color.white : ZrpColor.onSurface)
-        .padding(.leading, ZrpSpacing.md)
+        .foregroundStyle(onVideo ? Color.white : DuskVornColor.onSurface)
+        .padding(.leading, DuskVornSpacing.md)
         .background(
-            onVideo ? Color.black.opacity(0.6) : ZrpColor.surfaceElevated,
-            in: RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
+            onVideo ? Color.black.opacity(0.6) : DuskVornColor.surfaceElevated,
+            in: RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
         )
         .accessibilityElement(children: .contain)
     }

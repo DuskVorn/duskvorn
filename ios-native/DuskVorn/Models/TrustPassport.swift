@@ -1,6 +1,6 @@
 import Foundation
 
-/// `GET /api/users/{username}/trust` - the ZRP Trust Passport.
+/// `GET /api/users/{username}/trust` - the DuskVorn Trust Passport.
 ///
 /// The score and every point value are computed server-side; the route's
 /// own comment is explicit that a client must never calculate them. So
@@ -92,7 +92,7 @@ struct TrustUser: Decodable, Equatable {
 }
 
 /// One signal. `category` is one of `SECURITY`, `PROFILE`, `HISTORY`,
-/// `COMMUNITY`, `ZRP` - the five the website groups by. A category the
+/// `COMMUNITY`, and the legacy platform wire category (displayed as DuskVorn) - the five the website groups by. A category the
 /// backend adds later would simply not be grouped, rather than being
 /// dropped.
 struct TrustSignal: Decodable, Identifiable, Equatable {

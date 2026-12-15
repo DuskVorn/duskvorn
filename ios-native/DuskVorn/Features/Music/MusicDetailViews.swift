@@ -32,7 +32,7 @@ struct MusicArtistDetailView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: detail?.displayName ?? ""))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -51,7 +51,7 @@ struct MusicArtistDetailView: View {
 
     private func body(for detail: MusicArtistDetail) -> some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 header(detail)
 
                 if detail.tracks.isEmpty {
@@ -64,8 +64,8 @@ struct MusicArtistDetailView: View {
                 } else {
                     Text(.musicArtistDetailTracksHeading)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .foregroundStyle(DuskVornColor.onSurface)
+                        .padding(.horizontal, DuskVornSpacing.lg)
 
                     ForEach(Array(detail.tracks.enumerated()), id: \.element.id) { index, track in
                         TrackRowView(
@@ -82,20 +82,20 @@ struct MusicArtistDetailView: View {
                 if !detail.albums.isEmpty {
                     Text(.musicArtistDetailAlbumsHeading)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .foregroundStyle(DuskVornColor.onSurface)
+                        .padding(.horizontal, DuskVornSpacing.lg)
 
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(alignment: .top, spacing: ZrpSpacing.md) {
+                        HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                             ForEach(detail.albums) { album in
                                 Button {
                                     navigator.push(.musicAlbum(id: album.id))
                                 } label: {
-                                    VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                                    VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                                         TrackArtworkView(url: album.coverUrl, side: 132)
                                         Text(verbatim: album.title)
                                             .font(.footnote.weight(.semibold))
-                                            .foregroundStyle(ZrpColor.onSurface)
+                                            .foregroundStyle(DuskVornColor.onSurface)
                                             .lineLimit(1)
                                     }
                                     .frame(width: 132)
@@ -103,37 +103,37 @@ struct MusicArtistDetailView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .padding(.horizontal, DuskVornSpacing.lg)
                     }
                 }
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
     }
 
     private func header(_ detail: MusicArtistDetail) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             AvatarView(url: detail.avatarUrl, displayName: detail.displayName, size: 110)
 
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(verbatim: detail.displayName)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if detail.verified {
                     Image(systemName: "checkmark.seal.fill")
-                        .foregroundStyle(ZrpColor.blue)
+                        .foregroundStyle(DuskVornColor.blue)
                 }
             }
 
             if let bio = detail.bio, !bio.isEmpty {
                 Text(verbatim: bio)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, ZrpSpacing.lg)
+                    .padding(.horizontal, DuskVornSpacing.lg)
             }
 
             // The artist's own page shows no follow button - the route
@@ -144,7 +144,7 @@ struct MusicArtistDetailView: View {
                 } label: {
                     Group {
                         if isTogglingFollow {
-                            ProgressView().tint(detail.isFollowing ? ZrpColor.onSurface : .white)
+                            ProgressView().tint(detail.isFollowing ? DuskVornColor.onSurface : .white)
                         } else {
                             Text(detail.isFollowing
                                 ? L10nKey.musicArtistDetailFollowing
@@ -153,10 +153,10 @@ struct MusicArtistDetailView: View {
                         }
                     }
                     .frame(minWidth: 120)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .background(detail.isFollowing ? ZrpColor.surfaceHighest : ZrpColor.red)
-                    .foregroundStyle(detail.isFollowing ? ZrpColor.onSurface : .white)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .background(detail.isFollowing ? DuskVornColor.surfaceHighest : DuskVornColor.red)
+                    .foregroundStyle(detail.isFollowing ? DuskVornColor.onSurface : .white)
                     .clipShape(Capsule())
                 }
                 .disabled(isTogglingFollow)
@@ -206,7 +206,7 @@ struct MusicAlbumDetailView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: detail?.title ?? ""))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -225,16 +225,16 @@ struct MusicAlbumDetailView: View {
 
     private func body(for detail: MusicAlbumDetail) -> some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: ZrpSpacing.lg) {
-                VStack(spacing: ZrpSpacing.md) {
-                    TrackArtworkView(url: detail.coverUrl, side: 200, cornerRadius: ZrpRadius.md)
+            LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
+                VStack(spacing: DuskVornSpacing.md) {
+                    TrackArtworkView(url: detail.coverUrl, side: 200, cornerRadius: DuskVornRadius.md)
                     Text(verbatim: detail.title)
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.center)
                     Text(verbatim: detail.artist?.displayName ?? "")
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                     if !detail.tracks.isEmpty {
                         Button {
@@ -242,9 +242,9 @@ struct MusicAlbumDetailView: View {
                         } label: {
                             Label { Text(.musicCommonPlayAll) } icon: { Image(systemName: "play.fill") }
                                 .font(.subheadline.weight(.semibold))
-                                .padding(.horizontal, ZrpSpacing.xl)
-                                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                                .background(ZrpColor.red)
+                                .padding(.horizontal, DuskVornSpacing.xl)
+                                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                                .background(DuskVornColor.red)
                                 .foregroundStyle(.white)
                                 .clipShape(Capsule())
                         }
@@ -272,8 +272,8 @@ struct MusicAlbumDetailView: View {
                     }
                 }
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }

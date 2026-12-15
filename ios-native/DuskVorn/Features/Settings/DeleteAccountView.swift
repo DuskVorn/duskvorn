@@ -44,7 +44,7 @@ struct DeleteAccountView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.deleteAccountTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -72,7 +72,7 @@ struct DeleteAccountView: View {
 
     private func content(_ status: AccountDeletionStatus) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if let scheduledFor = status.scheduledFor {
                     scheduled(scheduledFor)
                 } else {
@@ -80,19 +80,19 @@ struct DeleteAccountView: View {
                     scheduleSection
                 }
 
-                Divider().overlay(ZrpColor.outline)
+                Divider().overlay(DuskVornColor.outline)
 
                 immediateSection
 
                 if let message {
                     Text(verbatim: message.text)
                         .font(.footnote)
-                        .foregroundStyle(message.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(message.isError ? DuskVornColor.red : DuskVornColor.green)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
@@ -100,10 +100,10 @@ struct DeleteAccountView: View {
     /// What deletion actually does, in the site's own words - said before
     /// the button, not after it.
     private var consequences: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.deleteAccountDeletingWillIntro)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             ForEach(
                 [L10nKey.deleteAccountBullet1, .deleteAccountBullet2, .deleteAccountBullet3,
@@ -117,31 +117,31 @@ struct DeleteAccountView: View {
                         .accessibilityHidden(true)
                 }
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             Text(.deleteAccountPermanentWarning)
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var scheduleSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.deleteAccountScheduleHintPre)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Button { toggleSchedule() } label: {
                 Text(.deleteAccountRequestAccountDeletion)
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceHighest)
-                    .foregroundStyle(ZrpColor.red)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceHighest)
+                    .foregroundStyle(DuskVornColor.red)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(isWorking)
@@ -149,25 +149,25 @@ struct DeleteAccountView: View {
     }
 
     private func scheduled(_ date: Date) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.deleteAccountScheduledMessage, ["date": ModerationDateFormat.day(date)])
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text(.deleteAccountCancelAnytimeHint)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Button { toggleSchedule() } label: {
                 Text(.deleteAccountCancelDeletionRequest)
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(isWorking)
@@ -175,10 +175,10 @@ struct DeleteAccountView: View {
     }
 
     private var immediateSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.deleteAccountConfirmDeletionTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             TextField(
                 text: $confirmationText,
@@ -188,9 +188,9 @@ struct DeleteAccountView: View {
             .labelsHidden()
             .textInputAutocapitalization(.characters)
             .autocorrectionDisabled()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
             Button {
                 showsFinalConfirmation = true
@@ -198,10 +198,10 @@ struct DeleteAccountView: View {
                 Text(isWorking ? L10nKey.deleteAccountDeleting : L10nKey.deleteAccountPermanentlyDeleteAccount)
                     .font(.subheadline.weight(.bold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(canDeleteNow ? ZrpColor.red : ZrpColor.surfaceHighest)
-                    .foregroundStyle(canDeleteNow ? .white : ZrpColor.onSurfaceMuted)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(canDeleteNow ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                    .foregroundStyle(canDeleteNow ? .white : DuskVornColor.onSurfaceMuted)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
             .disabled(!canDeleteNow)

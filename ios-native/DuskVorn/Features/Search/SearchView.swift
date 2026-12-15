@@ -11,7 +11,7 @@ struct SearchView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.navSearch))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -70,13 +70,13 @@ struct SearchView: View {
 
     private var categoryTabs: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 ForEach(SearchCategory.allCases) { category in
                     categoryChip(category)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
     }
 
@@ -87,10 +87,10 @@ struct SearchView: View {
         } label: {
             Text(category.titleKey)
                 .font(.subheadline.weight(selected ? .semibold : .regular))
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.sm)
-                .background(selected ? ZrpColor.red : ZrpColor.surfaceHighest)
-                .foregroundStyle(selected ? Color.white : ZrpColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.sm)
+                .background(selected ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                .foregroundStyle(selected ? Color.white : DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -119,7 +119,7 @@ struct SearchView: View {
                         .font(.caption2)
                 }
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             }
 
             Spacer(minLength: 0)
@@ -132,11 +132,11 @@ struct SearchView: View {
                     Text(.searchFilters)
                 }
                 .font(.subheadline.weight(viewModel.filters.isActive ? .semibold : .regular))
-                .foregroundStyle(viewModel.filters.isActive ? ZrpColor.red : ZrpColor.onSurface)
+                .foregroundStyle(viewModel.filters.isActive ? DuskVornColor.red : DuskVornColor.onSurface)
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.xs)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.xs)
     }
 
     private var showsMediaFilter: Bool { viewModel.category == .all || viewModel.category == .posts }
@@ -145,13 +145,13 @@ struct SearchView: View {
     }
 
     private var filtersPanel: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.searchDateRange)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     ForEach(SearchDateRangeOption.allCases) { option in
                         filterChoiceChip(
                             title: option.titleKey,
@@ -164,7 +164,7 @@ struct SearchView: View {
             }
 
             if viewModel.filters.dateRange == .custom {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     TextField(L10n.string(.searchDateFrom), text: Binding(
                         get: { viewModel.filters.dateFrom ?? "" },
                         set: { viewModel.filters.dateFrom = $0.isEmpty ? nil : $0 }
@@ -181,11 +181,11 @@ struct SearchView: View {
             if showsMediaFilter {
                 Text(.searchMedia)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .padding(.top, ZrpSpacing.xs)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .padding(.top, DuskVornSpacing.xs)
 
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         filterChoiceChip(title: .searchMediaAll, selected: viewModel.filters.media == nil) {
                             viewModel.filters.media = nil
                         }
@@ -199,7 +199,7 @@ struct SearchView: View {
             }
 
             if showsPersonFilters {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     TextField(L10n.string(.navLanguage), text: Binding(
                         get: { viewModel.filters.language ?? "" },
                         set: { viewModel.filters.language = $0.isEmpty ? nil : $0 }
@@ -211,7 +211,7 @@ struct SearchView: View {
                     ))
                     .textFieldStyle(.roundedBorder)
                 }
-                .padding(.top, ZrpSpacing.xs)
+                .padding(.top, DuskVornSpacing.xs)
 
                 Toggle(isOn: $viewModel.filters.verified) { Text(.searchVerified) }
                 Toggle(isOn: $viewModel.filters.professional) { Text(.searchProfessional) }
@@ -225,21 +225,21 @@ struct SearchView: View {
                     Text(.searchClearFilters)
                         .font(.footnote.weight(.semibold))
                 }
-                .padding(.top, ZrpSpacing.xs)
+                .padding(.top, DuskVornSpacing.xs)
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.sm)
     }
 
     private func filterChoiceChip(title: L10nKey, selected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(.caption.weight(selected ? .semibold : .regular))
-                .padding(.horizontal, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.sm)
                 .padding(.vertical, 6)
-                .background(selected ? ZrpColor.red.opacity(0.15) : ZrpColor.surfaceHighest)
-                .foregroundStyle(selected ? ZrpColor.red : ZrpColor.onSurface)
+                .background(selected ? DuskVornColor.red.opacity(0.15) : DuskVornColor.surfaceHighest)
+                .foregroundStyle(selected ? DuskVornColor.red : DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -280,7 +280,7 @@ struct SearchView: View {
                 TimelineStateView.empty(systemImage: "magnifyingglass", title: .iosSearchNoResults, subtitle: nil)
             } else {
                 ScrollView {
-                    LazyVStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+                    LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                         if !viewModel.results.users.isEmpty {
                             sectionHeader(.searchPeopleTab) { viewModel.category = .people }
                             ForEach(viewModel.results.users) { userRow($0) }
@@ -314,7 +314,7 @@ struct SearchView: View {
                                     OpportunityRow(listing: listing)
                                 }
                                 .buttonStyle(.plain)
-                                .padding(.horizontal, ZrpSpacing.lg)
+                                .padding(.horizontal, DuskVornSpacing.lg)
                             }
                         }
                         if !viewModel.results.marketplace.isEmpty {
@@ -326,12 +326,12 @@ struct SearchView: View {
                                     ListingCardView(listing: listing)
                                 }
                                 .buttonStyle(.plain)
-                                .padding(.horizontal, ZrpSpacing.lg)
+                                .padding(.horizontal, DuskVornSpacing.lg)
                             }
                         }
                     }
-                    .padding(.vertical, ZrpSpacing.lg)
-                    .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                    .padding(.vertical, DuskVornSpacing.lg)
+                    .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                     .frame(maxWidth: .infinity)
                 }
             }
@@ -342,14 +342,14 @@ struct SearchView: View {
         HStack {
             Text(titleKey)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Spacer(minLength: 0)
             Button(action: onSeeAll) {
                 Text(.searchSeeAll)
                     .font(.subheadline)
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 
     // MARK: - Single-category paginated results
@@ -428,8 +428,8 @@ struct SearchView: View {
                                 OpportunityRow(listing: listing)
                             }
                             .buttonStyle(.plain)
-                            .padding(.horizontal, ZrpSpacing.lg)
-                            .padding(.vertical, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.lg)
+                            .padding(.vertical, DuskVornSpacing.sm)
                             .onAppear { loadMoreIfLast(listing.id, viewModel.results.opportunities) }
                         }
                     }
@@ -444,8 +444,8 @@ struct SearchView: View {
                                 ListingCardView(listing: listing)
                             }
                             .buttonStyle(.plain)
-                            .padding(.horizontal, ZrpSpacing.lg)
-                            .padding(.vertical, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.lg)
+                            .padding(.vertical, DuskVornSpacing.sm)
                             .onAppear { loadMoreIfLast(listing.id, viewModel.results.marketplace) }
                         }
                     }
@@ -453,11 +453,11 @@ struct SearchView: View {
 
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -500,11 +500,11 @@ struct SearchView: View {
 
                     if viewModel.isLoadingMoreHashtags {
                         ProgressView()
-                            .tint(ZrpColor.onSurfaceMuted)
-                            .padding(ZrpSpacing.lg)
+                            .tint(DuskVornColor.onSurfaceMuted)
+                            .padding(DuskVornSpacing.lg)
                     }
                 }
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
         }
@@ -514,7 +514,7 @@ struct SearchView: View {
 
     private var discover: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if !viewModel.trending.isEmpty {
                     section(title: .homeTrendingOnZrp) {
                         ForEach(viewModel.trending) { hashtag in
@@ -525,17 +525,17 @@ struct SearchView: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(verbatim: "#\(hashtag.tag)")
                                             .font(.subheadline.weight(.semibold))
-                                            .foregroundStyle(ZrpColor.onSurface)
+                                            .foregroundStyle(DuskVornColor.onSurface)
                                         Text(.explorePostCount, [
                                             "n": CountFormatting.exact(hashtag.count),
                                         ])
                                         .font(.caption)
-                                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                     }
                                     Spacer(minLength: 0)
                                 }
-                                .padding(.horizontal, ZrpSpacing.lg)
-                                .frame(minHeight: ZrpMetrics.minTouchTarget)
+                                .padding(.horizontal, DuskVornSpacing.lg)
+                                .frame(minHeight: DuskVornMetrics.minTouchTarget)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -551,8 +551,8 @@ struct SearchView: View {
                     }
                 }
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.loadDiscover() }
@@ -563,11 +563,11 @@ struct SearchView: View {
         title: L10nKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
-                .padding(.horizontal, ZrpSpacing.lg)
+                .foregroundStyle(DuskVornColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.lg)
             content()
         }
     }
@@ -578,28 +578,28 @@ struct SearchView: View {
         Button {
             navigator.push(.profile(username: user.username))
         } label: {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 AvatarView(
                     url: user.avatarUrl,
                     displayName: user.displayName,
-                    size: ZrpMetrics.avatarMedium
+                    size: DuskVornMetrics.avatarMedium
                 )
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: user.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         VerifiedBadge(badgeType: user.badgeType, size: 12)
                     }
                     Text(verbatim: user.handle)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
@@ -613,15 +613,15 @@ struct SearchView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: "#\(hashtag.tag)")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Text(.explorePostCount, ["n": CountFormatting.exact(hashtag.count)])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .frame(minHeight: ZrpMetrics.minTouchTarget)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .frame(minHeight: DuskVornMetrics.minTouchTarget)
         .contentShape(Rectangle())
         .onTapGesture { navigator.push(.hashtag(tag: hashtag.tag)) }
     }
@@ -630,22 +630,22 @@ struct SearchView: View {
         Button {
             navigator.push(.communityDetail(id: community.id))
         } label: {
-            HStack(spacing: ZrpSpacing.md) {
-                AvatarView(url: community.iconUrl, displayName: community.name, size: ZrpMetrics.avatarMedium)
+            HStack(spacing: DuskVornSpacing.md) {
+                AvatarView(url: community.iconUrl, displayName: community.name, size: DuskVornMetrics.avatarMedium)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: community.name)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Text(verbatim: community.description)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
@@ -656,24 +656,24 @@ struct SearchView: View {
         Button {
             navigator.push(.newsArticle(slug: article.slug))
         } label: {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 Image(systemName: "newspaper")
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: article.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(2)
                     if let sourceName = article.sourceName, !sourceName.isEmpty {
                         Text(verbatim: sourceName)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
@@ -696,13 +696,13 @@ struct SearchView: View {
             default: break
             }
         } label: {
-            HStack(spacing: ZrpSpacing.md) {
-                AvatarView(url: item.avatarUrl ?? item.coverUrl ?? item.artist?.avatarUrl, displayName: item.displayTitle, size: ZrpMetrics.avatarMedium)
+            HStack(spacing: DuskVornSpacing.md) {
+                AvatarView(url: item.avatarUrl ?? item.coverUrl ?? item.artist?.avatarUrl, displayName: item.displayTitle, size: DuskVornMetrics.avatarMedium)
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: item.displayTitle)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         if item.verified {
                             VerifiedBadge(badgeType: "verified", size: 12)
@@ -711,14 +711,14 @@ struct SearchView: View {
                     if let subtitle, !subtitle.isEmpty {
                         Text(verbatim: subtitle)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }

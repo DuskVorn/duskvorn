@@ -1,6 +1,6 @@
 import Foundation
 
-/// A ZRP OPPORTUNITY listing, as `GET /api/opportunity` and
+/// A DuskVorn OPPORTUNITY listing, as `GET /api/opportunity` and
 /// `GET /api/opportunity/{id}` return it.
 struct Opportunity: Decodable, Identifiable, Equatable {
     let id: String
@@ -14,7 +14,7 @@ struct Opportunity: Decodable, Identifiable, Equatable {
     let isPaid: Bool?
     let compensationInfo: String?
     /// When set, applying happens on somebody else's site rather than
-    /// through ZRP - see `OpportunityDetailView`.
+    /// through DuskVorn - see `OpportunityDetailView`.
     let externalUrl: String?
     let deadline: Date?
     let views: Int?

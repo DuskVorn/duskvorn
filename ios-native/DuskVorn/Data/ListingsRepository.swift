@@ -1,6 +1,6 @@
 import Foundation
 
-/// ZRP Market Plus.
+/// DuskVorn Market Plus.
 ///
 /// Every method maps to a route the website already uses, with the same
 /// method, path, parameters and response shape. Nothing is invented.
@@ -8,7 +8,7 @@ import Foundation
 /// Worth stating plainly, because it decides what this feature may do:
 /// **the marketplace has no checkout.** There is no order, payment or
 /// escrow route anywhere in the backend - a buyer contacts the seller
-/// through ZRP's own messaging, and any transaction happens off-platform
+/// through DuskVorn's own messaging, and any transaction happens off-platform
 /// between two people. The iOS app therefore takes no payment and links
 /// to none, which is also what keeps it clear of App Store rule 3.1.1.
 protocol ListingsRepositoryProtocol: Sendable {

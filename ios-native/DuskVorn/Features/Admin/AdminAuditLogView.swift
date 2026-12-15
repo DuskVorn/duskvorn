@@ -108,7 +108,7 @@ struct AdminAuditLogView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Audit log"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.actionFilter, prompt: Text(verbatim: "Filter by action, e.g. user.ban"))
@@ -142,7 +142,7 @@ struct AdminAuditLogView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentEntry: entry) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -153,11 +153,11 @@ struct AdminAuditLogView: View {
         Button {
             selectedEntry = entry
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Text(verbatim: entry.action)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
-                HStack(spacing: ZrpSpacing.xs) {
+                    .foregroundStyle(DuskVornColor.onSurface)
+                HStack(spacing: DuskVornSpacing.xs) {
                     if let actor = entry.actorUsername {
                         Text(verbatim: "@\(actor)")
                     }
@@ -166,18 +166,18 @@ struct AdminAuditLogView: View {
                     }
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 Text(verbatim: RelativeTime.compact(from: entry.createdAt))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

@@ -57,7 +57,7 @@ export async function GET(_request: Request, props: RouteContext) {
 
     /*
      * ---------------------------------------------------------------
-     * ZRP TRUST PASSPORT
+     * DUSKVORN TRUST PASSPORT
      * ---------------------------------------------------------------
      *
      * This score is intentionally based on existing authoritative
@@ -69,7 +69,7 @@ export async function GET(_request: Request, props: RouteContext) {
      * - a financial score
      * - a moderation punishment score
      *
-     * It represents positive trust signals available on ZRP.
+     * It represents positive trust signals available on DuskVorn.
      *
      * IMPORTANT:
      * The scoring formula below remains unchanged.
@@ -181,11 +181,11 @@ export async function GET(_request: Request, props: RouteContext) {
      * PROFILE    = 30
      * HISTORY    = 25
      * COMMUNITY  = 17
-     * ZRP        = 8
+     * DuskVorn    = 8
      *
      * TOTAL      = 100
      *
-     * This is the SAME scoring formula already used by ZRP.
+     * This is the SAME scoring formula already used by DuskVorn.
      */
 
     const scorePoints = {
@@ -209,7 +209,7 @@ export async function GET(_request: Request, props: RouteContext) {
       hasReposts: activitySignals.hasReposts ? 2 : 0,
       hasFollowers: activitySignals.hasFollowers ? 3 : 0,
 
-      zrpVerification: user.badgeType ? 8 : 0,
+      platformVerification: user.badgeType ? 8 : 0,
     };
 
     /*
@@ -235,7 +235,7 @@ export async function GET(_request: Request, props: RouteContext) {
       scorePoints.hasLikes +
       scorePoints.hasReposts +
       scorePoints.hasFollowers +
-      scorePoints.zrpVerification;
+      scorePoints.platformVerification;
 
     // Hard cap
     score = Math.min(score, 100);
@@ -269,7 +269,7 @@ export async function GET(_request: Request, props: RouteContext) {
       profile: { titleKey: "trust.categoryProfile", descriptionKey: "trust.categoryProfileDesc" },
       history: { titleKey: "trust.categoryHistory", descriptionKey: "trust.categoryHistoryDesc" },
       community: { titleKey: "trust.categoryCommunity", descriptionKey: "trust.categoryCommunityDesc" },
-      zrp: { titleKey: "trust.categoryZrp", descriptionKey: "trust.categoryZrpDesc" },
+      platform: { titleKey: "trust.categoryPlatform", descriptionKey: "trust.categoryPlatformDesc" },
     };
 
     const SIGNAL_KEYS: Record<string, { titleKey: string; descriptionKey: string }> = {
@@ -295,7 +295,7 @@ export async function GET(_request: Request, props: RouteContext) {
       bioAdded: "bio",
       locationAdded: "location",
       websiteAdded: "website",
-      zrpVerification: "verified",
+      platformVerification: "verified",
     };
 
     const accountAgeEstablished = accountAgeMonths >= 12;
@@ -499,18 +499,18 @@ export async function GET(_request: Request, props: RouteContext) {
       },
 
       {
-        key: "zrp",
-        title: "ZRP",
-        description: "ZRP platform verification signals.",
-        ...CATEGORY_KEYS.zrp,
-        points: scorePoints.zrpVerification,
+        key: "platform",
+        title: "DuskVorn",
+        description: "DuskVorn platform verification signals.",
+        ...CATEGORY_KEYS.platform,
+        points: scorePoints.platformVerification,
         maxPoints: 8,
         signals: [
           {
-            key: "zrpVerification",
-            title: "ZRP verification",
-            titleKey: SIGNAL_KEYS[BREAKDOWN_SIGNAL_KEY_ALIAS.zrpVerification].titleKey,
-            points: scorePoints.zrpVerification,
+            key: "platformVerification",
+            title: "DuskVorn verification",
+            titleKey: SIGNAL_KEYS[BREAKDOWN_SIGNAL_KEY_ALIAS.platformVerification].titleKey,
+            points: scorePoints.platformVerification,
             maxPoints: 8,
             verified: Boolean(user.badgeType),
           },
@@ -649,8 +649,8 @@ export async function GET(_request: Request, props: RouteContext) {
             : "Account history",
         description:
           accountAgeMonths >= 12
-            ? "This account has been active on ZRP for at least one year."
-            : `This account has been on ZRP for ${accountAgeMonths} month${
+            ? "This account has been active on DuskVorn for at least one year."
+            : `This account has been on DuskVorn for ${accountAgeMonths} month${
                 accountAgeMonths === 1 ? "" : "s"
               }.`,
         titleKey: accountAgeTitleKey,
@@ -671,7 +671,7 @@ export async function GET(_request: Request, props: RouteContext) {
         key: "community",
         title: "Community activity",
         description:
-          "The account has participated in the ZRP community.",
+          "The account has participated in the DuskVorn community.",
         ...SIGNAL_KEYS.community,
         verified:
           activitySignals.hasPosts ||
@@ -692,7 +692,7 @@ export async function GET(_request: Request, props: RouteContext) {
         key: "followers",
         title: "Community connections",
         description:
-          "The account has established connections with other ZRP users.",
+          "The account has established connections with other DuskVorn users.",
         ...SIGNAL_KEYS.followers,
         verified: activitySignals.hasFollowers,
         category: "COMMUNITY",
@@ -703,14 +703,14 @@ export async function GET(_request: Request, props: RouteContext) {
 
       {
         key: "verified",
-        title: "ZRP verification",
+        title: "DuskVorn verification",
         description:
-          "This account currently has a ZRP verification badge.",
+          "This account currently has a DuskVorn verification badge.",
         ...SIGNAL_KEYS.verified,
         verified: Boolean(user.badgeType),
-        category: "ZRP",
-        categoryTitleKey: CATEGORY_KEYS.zrp.titleKey,
-        points: scorePoints.zrpVerification,
+        category: "PLATFORM",
+        categoryTitleKey: CATEGORY_KEYS.platform.titleKey,
+        points: scorePoints.platformVerification,
         maxPoints: 8,
       },
     ];
@@ -796,7 +796,7 @@ export async function GET(_request: Request, props: RouteContext) {
       },
     });
   } catch (error) {
-    console.error("ZRP Trust Passport error:", error);
+    console.error("DuskVorn Trust Passport error:", error);
 
     return NextResponse.json(
       {

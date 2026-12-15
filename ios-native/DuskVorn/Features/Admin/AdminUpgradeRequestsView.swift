@@ -112,7 +112,7 @@ struct AdminUpgradeRequestsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Upgrade requests"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -192,42 +192,42 @@ struct AdminUpgradeRequestsView: View {
     }
 
     private func row(_ request: AdminUpgradeRequest) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: "@\(request.user.username)")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 statusChip(request.status)
             }
             Text(verbatim: "Requesting: \(request.requestedPlan.capitalized)")
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             if let method = request.paymentMethod, !method.isEmpty {
                 Text(verbatim: "Payment method: \(method)")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if let message = request.message, !message.isEmpty {
                 Text(verbatim: message)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(4)
             }
             Text(verbatim: RelativeTime.compact(from: request.createdAt))
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if request.status == "pending" {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     Button {
                         approvingRequest = request
                     } label: {
                         Text(verbatim: "Approve")
                             .font(.caption.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.md)
-                            .padding(.vertical, ZrpSpacing.xs)
-                            .background(ZrpColor.green, in: Capsule())
+                            .padding(.horizontal, DuskVornSpacing.md)
+                            .padding(.vertical, DuskVornSpacing.xs)
+                            .background(DuskVornColor.green, in: Capsule())
                             .foregroundStyle(.white)
                     }
                     Button(role: .destructive) {
@@ -235,10 +235,10 @@ struct AdminUpgradeRequestsView: View {
                     } label: {
                         Text(verbatim: "Deny")
                             .font(.caption.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.md)
-                            .padding(.vertical, ZrpSpacing.xs)
-                            .background(ZrpColor.surfaceHighest, in: Capsule())
-                            .foregroundStyle(ZrpColor.red)
+                            .padding(.horizontal, DuskVornSpacing.md)
+                            .padding(.vertical, DuskVornSpacing.xs)
+                            .background(DuskVornColor.surfaceHighest, in: Capsule())
+                            .foregroundStyle(DuskVornColor.red)
                     }
                 }
                 .disabled(viewModel.isWorking)
@@ -246,29 +246,29 @@ struct AdminUpgradeRequestsView: View {
             } else if let approvedBy = request.approvedBy {
                 Text(verbatim: "\(request.status == "approved" ? "Approved" : "Denied") by \(approvedBy)\(request.approvedAt.map { " \u{00B7} \(RelativeTime.compact(from: $0))" } ?? "")")
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 
     private func statusChip(_ status: String) -> some View {
         let tint: Color = {
             switch status {
-            case "pending": return ZrpColor.amber
-            case "approved": return ZrpColor.green
-            case "denied": return ZrpColor.red
-            default: return ZrpColor.onSurfaceMuted
+            case "pending": return DuskVornColor.amber
+            case "approved": return DuskVornColor.green
+            case "denied": return DuskVornColor.red
+            default: return DuskVornColor.onSurfaceMuted
             }
         }()
         return Text(verbatim: status.capitalized)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(tint)
-            .padding(.horizontal, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.sm)
             .padding(.vertical, 2)
             .background(tint.opacity(0.12), in: Capsule())
     }
@@ -301,7 +301,7 @@ struct AdminUpgradeApproveSheet: View {
                     if let message = request.message, !message.isEmpty {
                         Text(verbatim: message)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 } header: {
                     Text(verbatim: "Request")

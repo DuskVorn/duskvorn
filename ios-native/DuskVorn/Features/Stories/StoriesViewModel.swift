@@ -41,7 +41,7 @@ final class StoriesViewModel: ObservableObject {
             // the timeline with it, so this is recorded and the rail
             // simply does not render.
             loadError = error
-            ZrpLog.debug("Stories rail failed to load")
+            DuskVornLog.debug("Stories rail failed to load")
         } catch {
             loadError = .transport(underlying: "\(error)")
         }

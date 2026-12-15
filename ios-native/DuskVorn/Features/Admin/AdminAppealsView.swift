@@ -110,7 +110,7 @@ struct AdminAppealsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Appeals"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -170,7 +170,7 @@ struct AdminAppealsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentAppeal: appeal) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -185,53 +185,53 @@ struct AdminAppealsView: View {
             guard appeal.status == "pending" else { return }
             selectedAppeal = appeal
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: "@\(appeal.user.username)")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Spacer(minLength: 0)
                     statusChip(appeal.status)
                 }
                 Text(verbatim: appeal.message)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(3)
                 Text(verbatim: "Appealing: \(appeal.report.reason)")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 if let note = appeal.resolutionNote, !note.isEmpty {
                     Text(verbatim: "Resolution: \(note)")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Text(verbatim: RelativeTime.compact(from: appeal.createdAt))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 
     private func statusChip(_ status: String) -> some View {
         let tint: Color = {
             switch status {
-            case "pending": return ZrpColor.amber
-            case "upheld": return ZrpColor.onSurfaceMuted
-            case "overturned": return ZrpColor.green
-            default: return ZrpColor.onSurfaceMuted
+            case "pending": return DuskVornColor.amber
+            case "upheld": return DuskVornColor.onSurfaceMuted
+            case "overturned": return DuskVornColor.green
+            default: return DuskVornColor.onSurfaceMuted
             }
         }()
         return Text(verbatim: status.capitalized)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(tint)
-            .padding(.horizontal, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.sm)
             .padding(.vertical, 2)
             .background(tint.opacity(0.12), in: Capsule())
     }
@@ -264,7 +264,7 @@ struct AdminAppealResolveSheet: View {
                     LabeledContent { Text(verbatim: "@\(appeal.user.username)") } label: { Text(verbatim: "Appealed by") }
                     Text(verbatim: appeal.message)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 } header: {
                     Text(verbatim: "Appeal")
                 }
@@ -281,7 +281,7 @@ struct AdminAppealResolveSheet: View {
                     if let note = appeal.report.actionNote, !note.isEmpty {
                         Text(verbatim: note)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 } header: {
                     Text(verbatim: "The action being appealed")

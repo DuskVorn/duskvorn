@@ -145,7 +145,7 @@ struct AdminMusicArtistsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Music artists"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search artist name"))
@@ -202,7 +202,7 @@ struct AdminMusicArtistsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentArtist: artist) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -213,35 +213,35 @@ struct AdminMusicArtistsView: View {
         Button {
             selectedArtist = artist
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
-                AvatarView(url: artist.avatarUrl, displayName: artist.displayName, size: ZrpMetrics.avatarMedium)
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
+                AvatarView(url: artist.avatarUrl, displayName: artist.displayName, size: DuskVornMetrics.avatarMedium)
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: artist.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         if artist.verified {
                             Image(systemName: "checkmark.seal.fill")
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.blue)
+                                .foregroundStyle(DuskVornColor.blue)
                         }
                     }
                     Text(verbatim: "@\(artist.user.username)")
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(verbatim: "\(CountFormatting.exact(artist.counts.tracks)) tracks \u{00B7} \(CountFormatting.exact(artist.counts.followers)) followers")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }
@@ -264,7 +264,7 @@ struct AdminMusicArtistActionSheet: View {
                     if let bio = artist.bio, !bio.isEmpty {
                         Text(verbatim: bio)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
 

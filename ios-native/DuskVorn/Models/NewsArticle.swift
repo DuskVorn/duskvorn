@@ -1,6 +1,6 @@
 import Foundation
 
-/// One ZRP News article, as `GET /api/news` and `GET /api/news/{slug}`
+/// One DuskVorn News article, as `GET /api/news` and `GET /api/news/{slug}`
 /// return it.
 ///
 /// Only published articles ever reach either route, so there is no draft

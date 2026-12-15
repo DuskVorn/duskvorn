@@ -59,7 +59,7 @@ struct CameraCapture: UIViewControllerRepresentable {
             // system-owned sandbox is gone the moment its transfer
             // closure returns.
             let source = FileManager.default.temporaryDirectory
-                .appendingPathComponent("zrp-camera-\(UUID().uuidString)")
+                .appendingPathComponent("duskvorn-camera-\(UUID().uuidString)")
                 .appendingPathExtension("jpg")
             do {
                 try data.write(to: source)

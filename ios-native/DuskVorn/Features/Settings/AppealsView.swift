@@ -25,7 +25,7 @@ struct AppealsView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.appealsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -38,10 +38,10 @@ struct AppealsView: View {
 
     private func content(_ page: AppealsPage) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.appealsExplanation)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 section(.appealsEligibleHeading) {
                     if page.eligibleReports.isEmpty {
@@ -63,8 +63,8 @@ struct AppealsView: View {
                     }
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .refreshable { await load() }
@@ -75,10 +75,10 @@ struct AppealsView: View {
         _ title: L10nKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             content()
         }
     }
@@ -86,74 +86,74 @@ struct AppealsView: View {
     private func emptyLine(_ key: L10nKey) -> some View {
         Text(key)
             .font(.footnote)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
     }
 
     private func eligibleRow(_ action: AppealableAction) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(verbatim: Self.actionLabel(action.actionType))
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             if let reason = action.reason, !reason.isEmpty {
                 Text(verbatim: reason)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if let note = action.actionNote, !note.isEmpty {
                 Text(verbatim: note)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             if let date = action.actionedAt {
                 Text(verbatim: date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             Button { appealing = action } label: {
                 Text(.appealsFileAppeal)
                     .font(.subheadline.weight(.medium))
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .foregroundStyle(ZrpColor.red)
+            .foregroundStyle(DuskVornColor.red)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
     private func appealRow(_ appeal: Appeal) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: Self.actionLabel(appeal.report?.actionType))
                     .font(.subheadline.weight(.medium))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 statusBadge(appeal.status)
             }
             Text(verbatim: appeal.message)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
             if let note = appeal.resolutionNote, !note.isEmpty {
                 Text(verbatim: note)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
             }
             Text(verbatim: (appeal.resolvedAt ?? appeal.createdAt)
                 .formatted(date: .abbreviated, time: .shortened))
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -172,10 +172,10 @@ struct AppealsView: View {
             if let key { Text(key) } else { Text(verbatim: status) }
         }
         .font(.caption.weight(.medium))
-        .padding(.horizontal, ZrpSpacing.sm)
-        .padding(.vertical, ZrpSpacing.xs)
-        .background(ZrpColor.surfaceHighest)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
+        .padding(.horizontal, DuskVornSpacing.sm)
+        .padding(.vertical, DuskVornSpacing.xs)
+        .background(DuskVornColor.surfaceHighest)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
         .clipShape(Capsule())
     }
 
@@ -232,7 +232,7 @@ private struct AppealComposerView: View {
                     if let note = action.actionNote, !note.isEmpty {
                         Text(verbatim: note)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
 
@@ -246,14 +246,14 @@ private struct AppealComposerView: View {
                 } footer: {
                     Text(verbatim: "\(trimmed.count)/2000")
                         .monospacedDigit()
-                        .foregroundStyle(trimmed.count > 2000 ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(trimmed.count > 2000 ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
                 }
 
                 if let errorMessage {
                     Section {
                         Text(verbatim: errorMessage)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                 }
             }
@@ -266,7 +266,7 @@ private struct AppealComposerView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if isSubmitting {
-                        ProgressView().tint(ZrpColor.red)
+                        ProgressView().tint(DuskVornColor.red)
                     } else {
                         Button { Task { await submit() } } label: { Text(.appealsSubmit) }
                             .disabled(!canSubmit)

@@ -72,7 +72,7 @@ final class AdminCharityDisbursementsViewModel: ObservableObject {
 
 /// Charity disbursement records - the native answer to a route that has
 /// **no web UI at all** (`GET/POST /api/admin/charity-disbursements`).
-/// Full-admin only: every record here becomes part of ZRP's public
+/// Full-admin only: every record here becomes part of DuskVorn's public
 /// charity ledger (`/transparency`, and `moderationTransparency`'s
 /// sibling `charityTransparency` screen this app already has).
 struct AdminCharityDisbursementsView: View {
@@ -212,7 +212,7 @@ struct AdminRecordDisbursementSheet: View {
                 } header: {
                     Text(verbatim: "Disbursement")
                 } footer: {
-                    Text(verbatim: "This becomes part of ZRP's public charity ledger immediately.")
+                    Text(verbatim: "This becomes part of DuskVorn's public charity ledger immediately.")
                 }
 
                 Section {

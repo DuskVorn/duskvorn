@@ -73,7 +73,7 @@ final class SearchViewModel: ObservableObject {
     /// Distinct from the Hashtags CATEGORY above, which hits
     /// `GET /api/search?type=hashtags` and only exact-matches a hashtag
     /// already typed out in full (see that route's own doc comment).
-    /// Not built on any ZRP client before this.
+    /// Not built on any DuskVorn client before this.
     @Published private(set) var hashtagMatches: [TrendingHashtag] = []
     @Published private(set) var isSearchingHashtags = false
     @Published private(set) var isLoadingMoreHashtags = false

@@ -110,7 +110,7 @@ struct TeamView: View {
                 list(roster)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.teamTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -153,17 +153,17 @@ struct TeamView: View {
     }
 
     private func upgradeNotice(_ message: String) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: "person.3")
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(.teamUpgradeRequired)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             // The route's own sentence, not a paraphrase.
             Text(verbatim: message)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -173,11 +173,11 @@ struct TeamView: View {
             // button; this says what is needed and stops there.
             Text(.teamUpgradeBusinessDesc)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -195,7 +195,7 @@ struct TeamView: View {
                 if roster.members.isEmpty {
                     Text(.teamNoMembers)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } else {
                     ForEach(roster.members) { member in
                         memberRow(member)
@@ -204,7 +204,7 @@ struct TeamView: View {
             } header: {
                 HStack {
                     Text(.teamTeamMembers)
-                    Spacer(minLength: ZrpSpacing.sm)
+                    Spacer(minLength: DuskVornSpacing.sm)
                     Text(verbatim: CountFormatting.exact(roster.members.count))
                 }
             }
@@ -214,7 +214,7 @@ struct TeamView: View {
                     if let description = role.descriptionKey {
                         Text(description)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -237,45 +237,45 @@ struct TeamView: View {
     }
 
     private func ownerRow(_ owner: TeamOwner) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             AvatarView(
                 url: owner.avatarUrl,
                 displayName: owner.displayName,
-                size: ZrpMetrics.avatarSmall
+                size: DuskVornMetrics.avatarSmall
             )
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: owner.displayName)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if let email = owner.email {
                     Text(verbatim: email)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
             Spacer(minLength: 0)
             Text(.teamRoleOwner)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .accessibilityElement(children: .combine)
     }
 
     private func memberRow(_ member: TeamMember) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             AvatarView(
                 url: member.user?.avatarUrl,
                 displayName: member.user?.displayName ?? "",
-                size: ZrpMetrics.avatarSmall
+                size: DuskVornMetrics.avatarSmall
             )
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: member.user?.displayName ?? "")
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if let email = member.user?.email {
                     Text(verbatim: email)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
             Spacer(minLength: 0)
@@ -316,7 +316,7 @@ struct TeamView: View {
 /// Adding somebody by email.
 ///
 /// The route looks the address up and refuses one that belongs to
-/// nobody - it cannot invite a stranger, only add an existing ZRP
+/// nobody - it cannot invite a stranger, only add an existing DuskVorn
 /// account - so its wording ("They need to sign up first") is what gets
 /// shown rather than a generic failure.
 struct AddTeamMemberSheet: View {
@@ -357,7 +357,7 @@ struct AddTeamMemberSheet: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.teamAddDialogTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

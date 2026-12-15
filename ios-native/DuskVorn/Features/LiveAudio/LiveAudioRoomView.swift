@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// ZRP Live Audio's room screen - ported from `src/app/live-audio/[id]/
+/// DuskVorn Live Audio's room screen - ported from `src/app/live-audio/[id]/
 /// page.tsx`. See `LiveAudioRoomViewModel`'s own doc comment for why
 /// participant state comes entirely from `live-audio:*` Socket.IO events
 /// rather than the LiveKit `Room` itself, and why `leave()` (called here
@@ -62,7 +62,7 @@ struct LiveAudioRoomView: View {
                 connectedContent
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(viewModel.phase == .connected)
         .toolbar {
@@ -154,32 +154,32 @@ struct LiveAudioRoomView: View {
     }
 
     private var connectingState: some View {
-        VStack(spacing: ZrpSpacing.md) {
-            ProgressView().tint(ZrpColor.red)
+        VStack(spacing: DuskVornSpacing.md) {
+            ProgressView().tint(DuskVornColor.red)
             Text(.liveAudioConnecting)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var errorState: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(verbatim: viewModel.error ?? L10n.string(.liveAudioJoinError))
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
             Button {
                 Task { await viewModel.start(currentUserId: session.currentUser?.id) }
             } label: {
                 Text(.feedTryAgain)
                     .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.xl)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .padding(.horizontal, DuskVornSpacing.xl)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
                     .clipShape(Capsule())
             }
@@ -188,11 +188,11 @@ struct LiveAudioRoomView: View {
             } label: {
                 Text(.liveAudioBackToLiveAudio)
                     .font(.subheadline.weight(.semibold))
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
             }
-            .tint(ZrpColor.onSurface)
+            .tint(DuskVornColor.onSurface)
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -212,11 +212,11 @@ struct LiveAudioRoomView: View {
         VStack(spacing: 0) {
             if let actionError = viewModel.actionError {
                 LiveNoticeBanner(text: actionError) { viewModel.dismissActionError() }
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.vertical, ZrpSpacing.xs)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.xs)
             }
             LiveReplayNotice(engagement: viewModel.engagement)
-                .padding(.horizontal, ZrpSpacing.lg)
+                .padding(.horizontal, DuskVornSpacing.lg)
 
             if amAuthority, !viewModel.pendingSpeakerRequestUserIds.isEmpty {
                 PendingSpeakerRequestsPanel(
@@ -230,8 +230,8 @@ struct LiveAudioRoomView: View {
 
             ZStack(alignment: .bottom) {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
-                        HStack(spacing: ZrpSpacing.sm) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
+                        HStack(spacing: DuskVornSpacing.sm) {
                             Text(.liveAudioSpeakersHeading)
                                 .font(.subheadline.weight(.bold))
                             Spacer()
@@ -251,7 +251,7 @@ struct LiveAudioRoomView: View {
                         )
 
                         if !listeners.isEmpty {
-                            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                                 Text(.liveAudioListenersHeading)
                                     .font(.subheadline.weight(.bold))
                                 ParticipantGrid(
@@ -269,32 +269,32 @@ struct LiveAudioRoomView: View {
                             }
                         }
                     }
-                    .padding(ZrpSpacing.lg)
+                    .padding(DuskVornSpacing.lg)
                     // Room to scroll the last row of the grid out from
                     // under the chat panel.
-                    .padding(.bottom, showChat ? 300 : ZrpSpacing.xl)
+                    .padding(.bottom, showChat ? 300 : DuskVornSpacing.xl)
                 }
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                     LiveGiftBannerLayer(engagement: viewModel.engagement)
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .padding(.horizontal, DuskVornSpacing.lg)
                     if showChat {
                         LiveChatOverlay(engagement: viewModel.engagement, style: .overSurface)
                             .frame(maxHeight: 280, alignment: .bottom)
-                            .padding(ZrpSpacing.md)
+                            .padding(DuskVornSpacing.md)
                             .background(
-                                ZrpColor.surface.opacity(0.96),
-                                in: UnevenRoundedRectangle(topLeadingRadius: ZrpRadius.lg, topTrailingRadius: ZrpRadius.lg, style: .continuous)
+                                DuskVornColor.surface.opacity(0.96),
+                                in: UnevenRoundedRectangle(topLeadingRadius: DuskVornRadius.lg, topTrailingRadius: DuskVornRadius.lg, style: .continuous)
                             )
                             .overlay(alignment: .top) {
-                                Rectangle().fill(ZrpColor.outline).frame(height: 0.5)
+                                Rectangle().fill(DuskVornColor.outline).frame(height: 0.5)
                             }
                     }
                 }
 
                 LiveReactionLayerHost(engagement: viewModel.engagement)
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .padding(.trailing, ZrpSpacing.md)
+                    .padding(.trailing, DuskVornSpacing.md)
             }
 
             LiveAudioControlBar(
@@ -327,14 +327,14 @@ private struct PendingSpeakerRequestsPanel: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.liveAudioPendingRequests, ["n": "\(userIds.count)"])
                 .font(.subheadline.weight(.bold))
 
             ForEach(userIds, id: \.self) { userId in
                 let user = participant(for: userId)?.user
-                HStack(spacing: ZrpSpacing.sm) {
-                    AvatarView(url: user?.avatarUrl, displayName: user?.displayName ?? userId, size: ZrpMetrics.avatarSmall)
+                HStack(spacing: DuskVornSpacing.sm) {
+                    AvatarView(url: user?.avatarUrl, displayName: user?.displayName ?? userId, size: DuskVornMetrics.avatarSmall)
                     Text(verbatim: user?.displayName ?? userId)
                         .font(.subheadline)
                         .lineLimit(1)
@@ -345,20 +345,20 @@ private struct PendingSpeakerRequestsPanel: View {
                     } else {
                         Button { onApprove(userId) } label: {
                             Image(systemName: "checkmark")
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                         }
                         .accessibilityLabel(Text(.liveAudioApprove))
                         Button { onReject(userId) } label: {
                             Image(systemName: "xmark")
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                         }
                         .accessibilityLabel(Text(.liveAudioDecline))
                     }
                 }
             }
         }
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surfaceElevated)
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surfaceElevated)
     }
 }
 
@@ -375,10 +375,10 @@ private struct ParticipantGrid: View {
     let onUnmute: (String) -> Void
     let onRequestRemove: (String) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 72), spacing: ZrpSpacing.md)]
+    private let columns = [GridItem(.adaptive(minimum: 72), spacing: DuskVornSpacing.md)]
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: ZrpSpacing.md) {
+        LazyVGrid(columns: columns, spacing: DuskVornSpacing.md) {
             ForEach(participants, id: \.user.id) { participant in
                 ParticipantTile(
                     participant: participant,
@@ -457,28 +457,28 @@ private struct ParticipantTile: View {
             ZStack(alignment: .bottomTrailing) {
                 AvatarView(url: participant.user.avatarUrl, displayName: participant.user.displayName, size: 56)
                     .overlay(
-                        Circle().strokeBorder(isSpeaking ? ZrpColor.red : .clear, lineWidth: 2)
+                        Circle().strokeBorder(isSpeaking ? DuskVornColor.red : .clear, lineWidth: 2)
                     )
                 if participant.isMuted {
                     Image(systemName: "mic.slash.fill")
                         .font(.system(size: 10))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .padding(4)
-                        .background(ZrpColor.surface, in: Circle())
+                        .background(DuskVornColor.surface, in: Circle())
                 }
             }
             Text(verbatim: participant.user.displayName)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .lineLimit(1)
             if participant.role == "HOST" {
                 Text(.liveAudioHostBadge)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             } else if participant.role == "MODERATOR" {
                 Text(.liveAudioModeratorBadge)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             }
         }
         .frame(width: 72)
@@ -500,13 +500,13 @@ private struct LiveAudioControlBar: View {
     let onGift: () -> Void
 
     var body: some View {
-        HStack(alignment: .center, spacing: ZrpSpacing.md) {
+        HStack(alignment: .center, spacing: DuskVornSpacing.md) {
             Button(action: onToggleChat) {
                 Image(systemName: isChatShown ? "bubble.left.fill" : "bubble.left")
                     .font(.title3)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated, in: Circle())
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated, in: Circle())
             }
             .accessibilityLabel(Text(.iosLiveChatTitle))
             .accessibilityAddTraits(isChatShown ? .isSelected : [])
@@ -520,11 +520,11 @@ private struct LiveAudioControlBar: View {
                             ProgressView().tint(.white)
                         } else {
                             Image(systemName: isMicOn ? "mic.fill" : "mic.slash.fill")
-                                .foregroundStyle(isMicOn ? ZrpColor.onSurface : .white)
+                                .foregroundStyle(isMicOn ? DuskVornColor.onSurface : .white)
                         }
                     }
                     .frame(width: 56, height: 56)
-                    .background(isMicOn ? ZrpColor.surfaceElevated : ZrpColor.red, in: Circle())
+                    .background(isMicOn ? DuskVornColor.surfaceElevated : DuskVornColor.red, in: Circle())
                 }
                 .disabled(isMicBusy)
                 .accessibilityLabel(Text(isMicOn ? L10nKey.liveAudioMuteSelf : L10nKey.liveAudioUnmuteSelf))
@@ -537,8 +537,8 @@ private struct LiveAudioControlBar: View {
                     } icon: {
                         Image(systemName: "hand.raised")
                     }
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
                 }
                 .buttonStyle(.bordered)
                 .disabled(speakRequestSent)
@@ -552,15 +552,15 @@ private struct LiveAudioControlBar: View {
                 Button(action: onGift) {
                     Image(systemName: "gift.fill")
                         .font(.title3)
-                        .foregroundStyle(ZrpColor.red)
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.surfaceElevated, in: Circle())
+                        .foregroundStyle(DuskVornColor.red)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.surfaceElevated, in: Circle())
                 }
                 .accessibilityLabel(Text(.iosLiveGiftTitle))
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
-        .background(ZrpColor.background)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
+        .background(DuskVornColor.background)
     }
 }

@@ -68,7 +68,7 @@ final class AmbassadorsViewModel: ObservableObject {
     }
 }
 
-/// ZRP Global Ambassadors.
+/// DuskVorn Global Ambassadors.
 ///
 /// The web page centres on an interactive world map. This shows the same
 /// dataset - the route behind that map, every country and its real
@@ -92,7 +92,7 @@ struct AmbassadorsView: View {
                 content
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.ambassadorsNavLabel))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -100,13 +100,13 @@ struct AmbassadorsView: View {
 
     private var content: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 hero
                 levels
                 explorer
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -115,10 +115,10 @@ struct AmbassadorsView: View {
     // MARK: - Hero
 
     private var hero: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Text(.ambassadorsHeroBadge)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
 
             VStack(alignment: .leading, spacing: 0) {
                 Text(.ambassadorsHeroTitle1)
@@ -126,12 +126,12 @@ struct AmbassadorsView: View {
                 Text(.ambassadorsHeroTitle3)
             }
             .font(.title2.weight(.bold))
-            .foregroundStyle(ZrpColor.onSurface)
+            .foregroundStyle(DuskVornColor.onSurface)
             .fixedSize(horizontal: false, vertical: true)
 
             Text(.ambassadorsHeroSubtitle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
             // Only the two figures the route actually publishes. It says
@@ -139,7 +139,7 @@ struct AmbassadorsView: View {
             // there is no honest growth figure to pair them with, so no
             // third number is invented here to fill the row.
             if let stats = viewModel.stats {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     figure(
                         CountFormatting.exact(stats.totalAmbassadors),
                         .ambassadorsHeroStatAmbassadors
@@ -150,37 +150,37 @@ struct AmbassadorsView: View {
                     )
                 }
             } else if viewModel.isLoading {
-                ProgressView().tint(ZrpColor.red)
+                ProgressView().tint(DuskVornColor.red)
             }
 
             Button { navigator.push(.ambassadorDashboard) } label: {
                 Text(.ambassadorsHeroCtaPrimary)
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.md)
-                    .background(ZrpColor.red)
+                    .padding(.vertical, DuskVornSpacing.md)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
             .buttonStyle(.plain)
         }
     }
 
     private func figure(_ value: String, _ label: L10nKey) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(verbatim: value)
                 .font(.title.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .monospacedDigit()
             Text(label)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
         .accessibilityElement(children: .combine)
     }
@@ -188,31 +188,31 @@ struct AmbassadorsView: View {
     // MARK: - Levels
 
     private var levels: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Text(.ambassadorsLevelsSectionTitle)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.ambassadorsLevelsSectionSubtitle)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(AmbassadorLevel.ladder, id: \.rawValue) { level in
                 if let title = level.titleKey, let description = level.descriptionKey {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                         Text(title)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         Text(description)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(ZrpSpacing.md)
+                    .padding(DuskVornSpacing.md)
                     .overlay(
-                        RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                            .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                        RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                            .strokeBorder(DuskVornColor.outline, lineWidth: 1)
                     )
                     .accessibilityElement(children: .combine)
                 }
@@ -223,13 +223,13 @@ struct AmbassadorsView: View {
     // MARK: - Country explorer
 
     private var explorer: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Text(.ambassadorsMapSectionTitle)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.ambassadorsMapSectionSubtitle)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             TextField(
                 text: $viewModel.query,
@@ -238,12 +238,12 @@ struct AmbassadorsView: View {
             )
             .labelsHidden()
             .autocorrectionDisabled()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
             ScrollView(.horizontal) {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     regionChip(nil, label: .ambassadorsMapAllRegions)
                     ForEach(viewModel.regions, id: \.self) { region in
                         regionChip(region, label: nil)
@@ -254,15 +254,15 @@ struct AmbassadorsView: View {
 
             if viewModel.isLoading {
                 ProgressView()
-                    .tint(ZrpColor.red)
+                    .tint(DuskVornColor.red)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.xl)
+                    .padding(.vertical, DuskVornSpacing.xl)
             } else if viewModel.visible.isEmpty {
                 Text(.ambassadorsMapNoResults)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.xl)
+                    .padding(.vertical, DuskVornSpacing.xl)
             } else {
                 LazyVStack(spacing: 0) {
                     ForEach(viewModel.visible) { country in
@@ -290,10 +290,10 @@ struct AmbassadorsView: View {
                 }
             }
             .font(.caption.weight(.medium))
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.xs)
-            .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated)
-            .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.xs)
+            .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+            .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
             .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -301,7 +301,7 @@ struct AmbassadorsView: View {
     }
 
     private func countryRow(_ country: AmbassadorCountry) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             if let flag = country.flag {
                 Text(verbatim: flag)
                     .font(.title3)
@@ -311,11 +311,11 @@ struct AmbassadorsView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: country.name)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if let regionKey = country.regionKey {
                     Text(regionKey)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
 
@@ -329,21 +329,21 @@ struct AmbassadorsView: View {
                 VStack(alignment: .trailing, spacing: 0) {
                     Text(verbatim: CountFormatting.exact(country.ambassadors))
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .monospacedDigit()
                     Text(.ambassadorsMapLabelAmbassadors)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             } else {
                 Text(.ambassadorsMapNoAmbassadorsYet, ["country": country.name])
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.trailing)
                     .frame(maxWidth: 150)
             }
         }
-        .padding(.vertical, ZrpSpacing.sm)
+        .padding(.vertical, DuskVornSpacing.sm)
         .accessibilityElement(children: .combine)
     }
 }

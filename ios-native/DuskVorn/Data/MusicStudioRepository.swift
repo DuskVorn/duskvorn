@@ -2,7 +2,7 @@ import Foundation
 
 /// The Music Studio's data layer.
 ///
-/// Every call here maps to a route the ZRP website already uses, with the
+/// Every call here maps to a route the DuskVorn website already uses, with the
 /// same method, path, body shape and expected response. Nothing in this
 /// file invents an endpoint, a parameter or a status code.
 ///

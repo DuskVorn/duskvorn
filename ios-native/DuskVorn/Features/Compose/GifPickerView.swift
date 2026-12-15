@@ -78,7 +78,7 @@ final class GifPickerViewModel: ObservableObject {
     }
 }
 
-/// GIF search, proxied through the ZRP backend to Giphy - the same route
+/// GIF search, proxied through the DuskVorn backend to Giphy - the same route
 /// the website's own picker uses. The client never talks to Giphy
 /// directly and never holds a Giphy key.
 struct GifPickerView: View {
@@ -89,7 +89,7 @@ struct GifPickerView: View {
     @StateObject private var viewModel = GifPickerViewModel()
 
     private let columns = [
-        GridItem(.adaptive(minimum: 110), spacing: ZrpSpacing.sm)
+        GridItem(.adaptive(minimum: 110), spacing: DuskVornSpacing.sm)
     ]
 
     var body: some View {
@@ -98,22 +98,22 @@ struct GifPickerView: View {
                 if viewModel.isLoading && viewModel.gifs.isEmpty {
                     TimelineStateView.loading()
                 } else if let error = viewModel.errorMessage, viewModel.gifs.isEmpty {
-                    VStack(spacing: ZrpSpacing.md) {
+                    VStack(spacing: DuskVornSpacing.md) {
                         Image(systemName: "photo.badge.exclamationmark")
                             .font(.largeTitle)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         Text(verbatim: error)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .multilineTextAlignment(.center)
                     }
-                    .padding(ZrpSpacing.xl)
+                    .padding(DuskVornSpacing.xl)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     grid
                 }
             }
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.composerAddGif))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -135,7 +135,7 @@ struct GifPickerView: View {
 
     private var grid: some View {
         ScrollView {
-            LazyVGrid(columns: columns, spacing: ZrpSpacing.sm) {
+            LazyVGrid(columns: columns, spacing: DuskVornSpacing.sm) {
                 ForEach(viewModel.gifs) { gif in
                     Button {
                         onSelect(gif)
@@ -145,19 +145,19 @@ struct GifPickerView: View {
                             if case .success(let image) = phase {
                                 image.resizable().scaledToFill()
                             } else {
-                                ZrpColor.surfaceElevated
+                                DuskVornColor.surfaceElevated
                             }
                         }
                         .frame(height: 110)
                         .frame(maxWidth: .infinity)
                         .clipped()
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(verbatim: gif.title ?? gif.id))
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
         }
     }
 }

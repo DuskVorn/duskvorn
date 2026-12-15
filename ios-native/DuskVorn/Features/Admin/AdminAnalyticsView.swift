@@ -72,7 +72,7 @@ struct AdminAnalyticsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Analytics"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -100,7 +100,7 @@ struct AdminAnalyticsView: View {
         case .loaded:
             if let analytics = viewModel.analytics {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                         summaryGrid(analytics.summary)
                         engagementSection(analytics.engagement)
                         topPostsSection(analytics.topPosts)
@@ -108,7 +108,7 @@ struct AdminAnalyticsView: View {
                             geographySection(geography)
                         }
                     }
-                    .padding(ZrpSpacing.lg)
+                    .padding(DuskVornSpacing.lg)
                 }
                 .refreshable { await viewModel.load() }
             }
@@ -123,40 +123,40 @@ struct AdminAnalyticsView: View {
             ("Likes", summary.likes),
             ("Reposts", summary.reposts),
         ]
-        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: ZrpSpacing.md) {
+        return LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: DuskVornSpacing.md) {
             ForEach(cards, id: \.0) { label, value in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: CountFormatting.exact(value))
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                     Text(verbatim: label)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
             }
         }
     }
 
     private func engagementSection(_ engagement: AdminAnalyticsEngagement) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(verbatim: "Engagement")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .textCase(.uppercase)
             Text(verbatim: "\(String(format: "%.1f", engagement.avgLikesPerPost)) avg likes/post \u{00B7} \(String(format: "%.1f", engagement.avgCommentsPerPost)) avg comments/post")
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
         }
     }
 
     private func topPostsSection(_ posts: [AdminAnalyticsTopPost]) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(verbatim: "Top posts by engagement")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .textCase(.uppercase)
 
             VStack(spacing: 0) {
@@ -164,20 +164,20 @@ struct AdminAnalyticsView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(verbatim: post.content)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(2)
                         Text(verbatim: "@\(post.author.username) \u{00B7} \(CountFormatting.exact(post.counts.likes)) likes \u{00B7} \(CountFormatting.exact(post.counts.comments)) comments \u{00B7} \(CountFormatting.exact(post.counts.reposts)) reposts")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
-                    .padding(ZrpSpacing.md)
+                    .padding(DuskVornSpacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .overlay(alignment: .bottom) {
-                        Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+                        Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
                     }
                 }
             }
-            .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+            .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
         }
     }
 
@@ -188,10 +188,10 @@ struct AdminAnalyticsView: View {
     /// response but, matching both of those references exactly, is not
     /// rendered by any of the three clients today.
     private func geographySection(_ geo: AdminAnalyticsGeographyResponse) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Text(verbatim: "Geography & Acquisition")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .textCase(.uppercase)
 
             breakdownCard(title: "Users by Country") {
@@ -199,7 +199,7 @@ struct AdminAnalyticsView: View {
                 if geo.geography.unknownCountryCount > 0 {
                     Text(verbatim: "\(geo.geography.unknownCountryCount) users have no known country")
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .padding(.top, 2)
                 }
             }
@@ -226,15 +226,15 @@ struct AdminAnalyticsView: View {
     /// language breakdown - the same `surfaceElevated` card shape every
     /// other section on this screen already uses.
     private func breakdownCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(verbatim: title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             content()
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+        .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
     }
 }
 
@@ -251,30 +251,30 @@ private struct BucketBarList: View {
         if buckets.isEmpty {
             Text(verbatim: "-")
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         } else {
             let maxCount = max(buckets.map(\.count).max() ?? 1, 1)
-            VStack(spacing: ZrpSpacing.xs) {
+            VStack(spacing: DuskVornSpacing.xs) {
                 ForEach(buckets.prefix(10)) { bucket in
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         Text(verbatim: labelFor(bucket.key))
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                             .frame(width: 104, alignment: .leading)
                         GeometryReader { proxy in
                             ZStack(alignment: .leading) {
                                 RoundedRectangle(cornerRadius: 4)
-                                    .fill(ZrpColor.outlineFaint)
+                                    .fill(DuskVornColor.outlineFaint)
                                 RoundedRectangle(cornerRadius: 4)
-                                    .fill(ZrpColor.red)
+                                    .fill(DuskVornColor.red)
                                     .frame(width: max(proxy.size.width * CGFloat(bucket.count) / CGFloat(maxCount), 4))
                             }
                         }
                         .frame(height: 8)
                         Text(verbatim: "\(bucket.count)")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .frame(width: 32, alignment: .trailing)
                     }
                 }

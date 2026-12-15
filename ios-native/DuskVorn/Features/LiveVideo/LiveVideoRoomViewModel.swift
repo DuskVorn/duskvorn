@@ -36,7 +36,7 @@ func liveVideoStageOrder(_ participants: [LiveVideoParticipant]) -> [LiveVideoPa
 ///
 /// - **Camera tiles.** Every on-camera participant's subscribed camera
 ///   track is collected into `videoTracks` (keyed by LiveKit identity,
-///   which the server mints as the ZRP user id). A tile shows video only
+///   which the server mints as the DuskVorn user id). A tile shows video only
 ///   when a track exists *and* the database's moderator flag
 ///   `isCameraOff` is false; otherwise it falls back to the avatar.
 /// - **An independent camera toggle** alongside the mic, and a
@@ -78,7 +78,7 @@ final class LiveVideoRoomViewModel: NSObject, ObservableObject {
 
     private let roomId: String
     private let repository: LiveVideoRepositoryProtocol
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
     private var connectToken: UUID?
     private var liveKitRoom: LiveKit.Room?
@@ -93,7 +93,7 @@ final class LiveVideoRoomViewModel: NSObject, ObservableObject {
         roomId: String,
         repository: LiveVideoRepositoryProtocol = LiveVideoRepository(),
         engagementRepository: LiveEngagementRepositoryProtocol = LiveEngagementRepository(),
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.roomId = roomId
         self.repository = repository
@@ -288,7 +288,7 @@ final class LiveVideoRoomViewModel: NSObject, ObservableObject {
         socketToken = socket.subscribe { [weak self] event in
             self?.handle(event)
         }
-        // `ZrpSocket.emit` is a no-op until the socket is connected, and
+        // `DuskVornSocket.emit` is a no-op until the socket is connected, and
         // a reconnect starts a fresh server-side socket that is in no
         // room at all - so the join is (re)sent on every connect, then
         // the detail is re-read to catch up on anything missed.

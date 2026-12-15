@@ -38,7 +38,7 @@ struct SponsoredPostCard: View {
     static let feedSlotIndex = 4
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Label {
                 Text(.iosAdsSponsored)
                     .font(.caption2)
@@ -46,39 +46,39 @@ struct SponsoredPostCard: View {
                 Image(systemName: "megaphone")
                     .font(.caption2)
             }
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 Button {
                     navigator.push(.profile(username: ad.post.author.username))
                 } label: {
                     AvatarView(
                         url: ad.post.author.avatarUrl,
                         displayName: ad.post.author.displayName,
-                        size: ZrpMetrics.avatarMedium
+                        size: DuskVornMetrics.avatarMedium
                     )
                 }
                 .buttonStyle(.plain)
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     Button {
                         navigator.push(.profile(username: ad.post.author.username))
                     } label: {
-                        HStack(spacing: ZrpSpacing.xs) {
+                        HStack(spacing: DuskVornSpacing.xs) {
                             Text(verbatim: ad.post.author.displayName)
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                             VerifiedBadge(badgeType: ad.post.author.badgeType)
                         }
                     }
                     .buttonStyle(.plain)
 
                     Button(action: handleClick) {
-                        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                             if !ad.post.content.isEmpty {
                                 Text(verbatim: ad.post.content)
                                     .font(.subheadline)
-                                    .foregroundStyle(ZrpColor.onSurface)
+                                    .foregroundStyle(DuskVornColor.onSurface)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
@@ -102,12 +102,12 @@ struct SponsoredPostCard: View {
                 }
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
             Rectangle()
-                .fill(ZrpColor.outline)
+                .fill(DuskVornColor.outline)
                 .frame(height: 1)
         }
         .accessibilityElement(children: .contain)
@@ -146,7 +146,7 @@ struct SponsoredPostCard: View {
             return
         }
 
-        // A relative path is one of ZRP's own - the route returns
+        // A relative path is one of DuskVorn's own - the route returns
         // "/post/{id}" for an advertiser who set no external URL - and
         // belongs in the app, not in a browser.
         if destination.hasPrefix("/") {

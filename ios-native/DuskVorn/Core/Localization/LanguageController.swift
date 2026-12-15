@@ -27,7 +27,7 @@ final class LanguageController: ObservableObject {
     /// Not in the Keychain: a language preference is not a secret, and
     /// it must be readable before any session exists so the sign-in
     /// screen is already in the right language.
-    private static let defaultsKey = "zrp.language.override"
+    private static let defaultsKey = "duskvorn.language.override"
 
     private let defaults: UserDefaults
 

@@ -66,7 +66,7 @@ struct ListingComposerView: View {
                 form
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(isEditing ? L10nKey.marketplaceEditListing : L10nKey.marketplaceCreateListing))
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -84,10 +84,10 @@ struct ListingComposerView: View {
 
     private var form: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(isEditing ? L10nKey.marketplaceEditListingNote : L10nKey.marketplaceCreateListingNote)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Picker(selection: $category) {
@@ -99,7 +99,7 @@ struct ListingComposerView: View {
                     Text(.marketplaceCategory)
                 }
                 .pickerStyle(.menu)
-                .tint(ZrpColor.onSurface)
+                .tint(DuskVornColor.onSurface)
 
                 field(.marketplaceListingTitle, text: $title)
 
@@ -111,19 +111,19 @@ struct ListingComposerView: View {
                 )
                 .labelsHidden()
                 .lineLimit(4...10)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                 Toggle(isOn: $priceOnRequest) {
                     Text(.marketplacePriceOnRequestLabel)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 if !priceOnRequest {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         TextField(
                             text: $price,
                             prompt: Text(.marketplacePrice),
@@ -131,9 +131,9 @@ struct ListingComposerView: View {
                         )
                         .labelsHidden()
                         .keyboardType(.decimalPad)
-                        .padding(ZrpSpacing.md)
-                        .background(ZrpColor.surfaceElevated)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .padding(DuskVornSpacing.md)
+                        .background(DuskVornColor.surfaceElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                         TextField(
                             text: $currency,
@@ -144,9 +144,9 @@ struct ListingComposerView: View {
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
                         .frame(width: 90)
-                        .padding(ZrpSpacing.md)
-                        .background(ZrpColor.surfaceElevated)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .padding(DuskVornSpacing.md)
+                        .background(DuskVornColor.surfaceElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                     }
                 }
 
@@ -157,7 +157,7 @@ struct ListingComposerView: View {
                 if let error {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -165,23 +165,23 @@ struct ListingComposerView: View {
                 // the listing will not be live immediately.
                 Text(.marketplaceModerationNote)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button { save() } label: {
                     Text(saveLabel)
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(canSave ? ZrpColor.red : ZrpColor.surfaceHighest)
-                        .foregroundStyle(canSave ? .white : ZrpColor.onSurfaceMuted)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(canSave ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                        .foregroundStyle(canSave ? .white : DuskVornColor.onSurfaceMuted)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(!canSave)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
@@ -194,31 +194,31 @@ struct ListingComposerView: View {
     private func field(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 
     private var photosSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             HStack {
                 Text(.marketplacePhotos)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 Spacer(minLength: 0)
                 if uploadingCount > 0 {
-                    ProgressView().tint(ZrpColor.red)
+                    ProgressView().tint(DuskVornColor.red)
                 }
             }
 
             if !imageUrls.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         ForEach(Array(imageUrls.enumerated()), id: \.offset) { index, url in
                             ZStack(alignment: .topTrailing) {
                                 ListingImageView(url: url, height: 96)
                                     .frame(width: 120)
-                                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm))
+                                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm))
                                 Button {
                                     imageUrls.remove(at: index)
                                 } label: {
@@ -245,10 +245,10 @@ struct ListingComposerView: View {
                 Label { Text(.marketplacePhotos) } icon: { Image(systemName: "photo.badge.plus") }
                     .font(.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .disabled(uploadingCount > 0)
 
@@ -258,12 +258,12 @@ struct ListingComposerView: View {
             // uploader's middleware - which is why its refusal message is
             // shown verbatim rather than a guess at the limit.
             if let videoUrl, !videoUrl.isEmpty {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     Image(systemName: "film")
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(.iosMarketplaceVideoAttached)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Spacer(minLength: 0)
                     Button {
                         // Cleared locally and then written as an explicit
@@ -272,10 +272,10 @@ struct ListingComposerView: View {
                         self.videoUrl = nil
                     } label: {
                         Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .frame(
-                                width: ZrpMetrics.minTouchTarget,
-                                height: ZrpMetrics.minTouchTarget
+                                width: DuskVornMetrics.minTouchTarget,
+                                height: DuskVornMetrics.minTouchTarget
                             )
                             .contentShape(Rectangle())
                     }
@@ -295,10 +295,10 @@ struct ListingComposerView: View {
                     }
                     .font(.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .disabled(uploadingCount > 0)
             }

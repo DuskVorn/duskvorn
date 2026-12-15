@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// ZRP Market Plus browse.
+/// DuskVorn Market Plus browse.
 ///
 /// `GET /api/listings` returns only `ACTIVE`, non-expired listings and is
 /// the one listings route that pages, so this is the only marketplace
@@ -100,7 +100,7 @@ struct MarketplaceView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.marketplaceHeroTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
@@ -172,7 +172,7 @@ struct MarketplaceView: View {
 
     private var list: some View {
         ScrollView {
-            LazyVStack(spacing: ZrpSpacing.lg) {
+            LazyVStack(spacing: DuskVornSpacing.lg) {
                 categoryRow
 
                 ForEach(viewModel.listings) { listing in
@@ -190,11 +190,11 @@ struct MarketplaceView: View {
                 }
 
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.red).padding(.vertical, ZrpSpacing.md)
+                    ProgressView().tint(DuskVornColor.red).padding(.vertical, DuskVornSpacing.md)
                 }
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.reload() }
@@ -202,7 +202,7 @@ struct MarketplaceView: View {
 
     private var categoryRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 categoryChip(nil, label: L10n.string(.marketplaceAllCategories), systemImage: "square.grid.2x2")
                 ForEach(ListingCategory.allCases) { category in
                     categoryChip(
@@ -212,7 +212,7 @@ struct MarketplaceView: View {
                     )
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
+            .padding(.horizontal, DuskVornSpacing.lg)
         }
     }
 
@@ -225,10 +225,10 @@ struct MarketplaceView: View {
         } label: {
             Label { Text(verbatim: label) } icon: { Image(systemName: systemImage) }
                 .font(.footnote.weight(.medium))
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceHighest)
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -243,38 +243,38 @@ struct ListingCardView: View {
     var showsStatus: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             ZStack(alignment: .topTrailing) {
                 ListingImageView(url: listing.coverImageUrl, height: 200)
 
                 if showsStatus, let status = listing.status {
                     Text(status.titleKey)
                         .font(.caption2.weight(.bold))
-                        .padding(.horizontal, ZrpSpacing.sm)
+                        .padding(.horizontal, DuskVornSpacing.sm)
                         .padding(.vertical, 4)
                         .background(.black.opacity(0.65))
                         .foregroundStyle(.white)
                         .clipShape(Capsule())
-                        .padding(ZrpSpacing.sm)
+                        .padding(DuskVornSpacing.sm)
                 }
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: listing.priceLabel)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 Text(verbatim: listing.title)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
 
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     if let category = listing.category {
                         Text(category.titleKey)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     if let location = listing.location, !location.isEmpty {
                         // A pin rather than a separator glyph: it says
@@ -284,12 +284,12 @@ struct ListingCardView: View {
                             Image(systemName: "mappin.and.ellipse")
                         }
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                     }
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
+            .padding(.horizontal, DuskVornSpacing.lg)
         }
         .accessibilityElement(children: .combine)
     }
@@ -312,14 +312,14 @@ struct ListingImageView: View {
         .frame(maxWidth: .infinity)
         .frame(height: height)
         .clipped()
-        .background(ZrpColor.surfaceHighest)
+        .background(DuskVornColor.surfaceHighest)
     }
 
     private var placeholder: some View {
-        ZrpColor.surfaceHighest.overlay(
+        DuskVornColor.surfaceHighest.overlay(
             Image(systemName: "photo")
                 .font(.title2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         )
     }
 }

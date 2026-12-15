@@ -12,7 +12,7 @@ struct GroupAvatarView: View {
 
     let url: String?
     let name: String?
-    var size: CGFloat = ZrpMetrics.avatarMedium
+    var size: CGFloat = DuskVornMetrics.avatarMedium
 
     var body: some View {
         // `RemoteImage` resolves a nil or empty URL to its placeholder
@@ -28,16 +28,16 @@ struct GroupAvatarView: View {
 
     private var placeholder: some View {
         Circle()
-            .fill(ZrpColor.surfaceElevated)
+            .fill(DuskVornColor.surfaceElevated)
             .overlay {
                 if let initials, !initials.isEmpty {
                     Text(verbatim: initials)
                         .font(.system(size: size * 0.4, weight: .semibold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } else {
                     Image(systemName: "person.2.fill")
                         .font(.system(size: size * 0.4))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
     }

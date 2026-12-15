@@ -1,6 +1,6 @@
 import Foundation
 
-/// ZRP Live Video - the camera-tile sibling of Live Audio, served by
+/// DuskVorn Live Video - the camera-tile sibling of Live Audio, served by
 /// `src/lib/live-video/room-service.ts`, which is a direct structural
 /// mirror of the Live Audio state machine: the same HOST/MODERATOR/
 /// SPEAKER/LISTENER roles, the same SCHEDULED -> LIVE -> ENDED/CANCELLED
@@ -17,7 +17,7 @@ import Foundation
 /// community summaries, the create request/response, and the join/token
 /// responses.
 ///
-/// Real-time state arrives over the app-wide `ZrpSocket` as
+/// Real-time state arrives over the app-wide `DuskVornSocket` as
 /// `live-video:*` events once the `live-video:{roomId}` channel is joined
 /// (`join-live-video-room`, `server.js`) - see `LiveVideoRoomViewModel`.
 

@@ -28,11 +28,11 @@ struct AnimatedImage: View {
                 // Not animated, or unreadable: the ordinary downsampling
                 // loader handles it, cache and all.
                 RemoteImage(url: url, targetSize: fallbackTargetSize) {
-                    Rectangle().fill(ZrpColor.surfaceHighest)
+                    Rectangle().fill(DuskVornColor.surfaceHighest)
                 }
                 .scaledToFill()
             } else {
-                Rectangle().fill(ZrpColor.surfaceHighest)
+                Rectangle().fill(DuskVornColor.surfaceHighest)
             }
         }
         .task(id: url) {
@@ -95,10 +95,10 @@ final class AnimatedImageLoader {
         configuration.urlCache = URLCache(
             memoryCapacity: 8 * 1024 * 1024,
             diskCapacity: 64 * 1024 * 1024,
-            diskPath: "zrp-gifs"
+            diskPath: "duskvorn-gifs"
         )
         configuration.requestCachePolicy = .returnCacheDataElseLoad
-        // GIFs come from Giphy or UploadThing, never from zrp.one, so the
+        // GIFs come from Giphy or UploadThing, never from www.duskvorn.com, so the
         // session cookie must not travel with them.
         configuration.httpCookieAcceptPolicy = .never
         configuration.httpShouldSetCookies = false

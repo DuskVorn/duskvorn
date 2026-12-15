@@ -126,7 +126,7 @@ struct AdminPostsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Posts"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search post content"))
@@ -188,7 +188,7 @@ struct AdminPostsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentPost: post) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -196,45 +196,45 @@ struct AdminPostsView: View {
     }
 
     private func row(_ post: AdminPost) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: "@\(post.author.username)")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if post.type != "POST" {
                     Text(verbatim: post.type.capitalized)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.blue)
-                        .padding(.horizontal, ZrpSpacing.sm)
+                        .foregroundStyle(DuskVornColor.blue)
+                        .padding(.horizontal, DuskVornSpacing.sm)
                         .padding(.vertical, 2)
-                        .background(ZrpColor.blue.opacity(0.12), in: Capsule())
+                        .background(DuskVornColor.blue.opacity(0.12), in: Capsule())
                 }
                 Spacer(minLength: 0)
                 Text(verbatim: RelativeTime.compact(from: post.createdAt))
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             if !post.content.isEmpty {
                 Text(verbatim: post.content)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(4)
             }
 
             if !post.imageUrls.isEmpty {
                 Text(verbatim: "\(post.imageUrls.count) attachment\(post.imageUrls.count == 1 ? "" : "s")")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 Text(verbatim: "\(CountFormatting.exact(post.counts.likes)) likes")
                 Text(verbatim: "\(CountFormatting.exact(post.counts.comments)) comments")
                 Text(verbatim: "\(CountFormatting.exact(post.counts.reposts)) reposts")
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Button(role: .destructive) {
                 confirmingDeleteId = post.id
@@ -245,10 +245,10 @@ struct AdminPostsView: View {
             .disabled(viewModel.isDeleting)
             .padding(.top, 2)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

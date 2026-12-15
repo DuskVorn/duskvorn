@@ -48,7 +48,7 @@ struct NotificationSettingsView: View {
         case .authorized, .provisional:
             statusRow(
                 systemImage: "bell.badge.fill",
-                tint: ZrpColor.red,
+                tint: DuskVornColor.red,
                 title: .iosNotificationsStatusEnabledTitle,
                 description: .iosNotificationsStatusEnabledDesc
             )
@@ -56,7 +56,7 @@ struct NotificationSettingsView: View {
         case .notDetermined:
             statusRow(
                 systemImage: "bell",
-                tint: ZrpColor.onSurfaceMuted,
+                tint: DuskVornColor.onSurfaceMuted,
                 title: .iosNotificationsStatusNotDeterminedTitle,
                 description: .iosNotificationsStatusNotDeterminedDesc
             )
@@ -69,7 +69,7 @@ struct NotificationSettingsView: View {
         case .denied:
             statusRow(
                 systemImage: "bell.slash",
-                tint: ZrpColor.onSurfaceMuted,
+                tint: DuskVornColor.onSurfaceMuted,
                 title: .iosNotificationsStatusDeniedTitle,
                 description: .iosNotificationsStatusDeniedDesc
             )
@@ -78,19 +78,19 @@ struct NotificationSettingsView: View {
     }
 
     private func statusRow(systemImage: String, tint: Color, title: L10nKey, description: L10nKey) -> some View {
-        HStack(alignment: .top, spacing: ZrpSpacing.md) {
+        HStack(alignment: .top, spacing: DuskVornSpacing.md) {
             Image(systemName: systemImage)
                 .foregroundStyle(tint)
                 .frame(width: 28)
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 Text(title)
                     .font(.body.weight(.semibold))
                 Text(description)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .padding(.vertical, ZrpSpacing.xs)
+        .padding(.vertical, DuskVornSpacing.xs)
     }
 
     private var openSettingsButton: some View {

@@ -2,7 +2,7 @@ import Foundation
 
 // Pure state machines behind the live engagement layer, kept free of
 // SwiftUI, networking and timers so each one is unit-tested directly
-// (`ZRPSocialTests/LiveEngagementLogicTests.swift`). The view model owns
+// (`DuskVornTests/LiveEngagementLogicTests.swift`). The view model owns
 // the clocks and the I/O; these own the rules.
 
 // MARK: - Reactions

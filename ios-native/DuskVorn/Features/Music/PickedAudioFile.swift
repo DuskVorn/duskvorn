@@ -39,7 +39,7 @@ struct PickedAudioFile: Identifiable, Equatable {
         case empty
     }
 
-    /// Audio types the ZRP uploader accepts, matching `AUDIO_EXTENSIONS`
+    /// Audio types the DuskVorn uploader accepts, matching `AUDIO_EXTENSIONS`
     /// in `src/lib/uploadthing.ts`. Declared as UTTypes so the Files
     /// browser greys out anything the server would reject, rather than
     /// letting someone pick a file that fails after a long upload.
@@ -61,7 +61,7 @@ struct PickedAudioFile: Identifiable, Equatable {
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
 
         let destination = FileManager.default.temporaryDirectory
-            .appendingPathComponent("zrp-audio-\(UUID().uuidString)")
+            .appendingPathComponent("duskvorn-audio-\(UUID().uuidString)")
             .appendingPathExtension(source.pathExtension)
 
         var coordinatorError: NSError?

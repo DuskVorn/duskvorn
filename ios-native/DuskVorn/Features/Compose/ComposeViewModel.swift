@@ -39,7 +39,7 @@ struct Attachment: Identifiable, Equatable {
         id = UUID()
         media = nil
         remoteURL = gif.url
-        // A GIF from the picker is a third-party URL ZRP never
+        // A GIF from the picker is a third-party URL DuskVorn never
         // stored, so it genuinely has no UploadThing key. Passing
         // `nil` explicitly says that, rather than relying on a
         // default: a `let` optional gets no default in the

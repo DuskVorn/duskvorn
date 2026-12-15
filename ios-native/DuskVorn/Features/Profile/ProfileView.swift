@@ -16,12 +16,12 @@ struct ProfileView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: viewModel.profile?.displayName ?? viewModel.username))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if let profile = viewModel.profile,
-                   let url = URL(string: "https://zrp.one/profile/\(profile.username)") {
+                   let url = URL(string: "https://www.duskvorn.com/profile/\(profile.username)") {
                     ToolbarItem(placement: .topBarTrailing) {
                         ShareLink(item: url) {
                             Image(systemName: "square.and.arrow.up")
@@ -167,7 +167,7 @@ struct ProfileView: View {
                         title: .profileProtectedAccount,
                         subtitle: .profileProtectedMessage
                     )
-                    .padding(.top, ZrpSpacing.xxl)
+                    .padding(.top, DuskVornSpacing.xxl)
                 }
             }
         }
@@ -202,8 +202,8 @@ struct ProfileView: View {
         switch state.phase {
         case .idle, .loading:
             ProgressView()
-                .tint(ZrpColor.onSurfaceMuted)
-                .padding(.top, ZrpSpacing.xxl)
+                .tint(DuskVornColor.onSurfaceMuted)
+                .padding(.top, DuskVornSpacing.xxl)
         case .failed(let error):
             TimelineStateView.error(error) {
                 Task { await viewModel.refresh() }
@@ -217,7 +217,7 @@ struct ProfileView: View {
                     title: viewModel.selectedTab.emptyKey,
                     subtitle: nil
                 )
-                .padding(.top, ZrpSpacing.xxl)
+                .padding(.top, DuskVornSpacing.xxl)
             }
         }
     }
@@ -230,8 +230,8 @@ struct ProfileView: View {
             switch viewModel.postStatsPhase {
             case .idle, .loading:
                 ProgressView()
-                    .tint(ZrpColor.onSurfaceMuted)
-                    .padding(.top, ZrpSpacing.xxl)
+                    .tint(DuskVornColor.onSurfaceMuted)
+                    .padding(.top, DuskVornSpacing.xxl)
             case .failed(let error):
                 TimelineStateView.error(error) {
                     Task { await viewModel.selectTab(.analytics) }
@@ -245,24 +245,24 @@ struct ProfileView: View {
                         title: .iosProfileAnalyticsEmpty,
                         subtitle: nil
                     )
-                    .padding(.top, ZrpSpacing.xxl)
+                    .padding(.top, DuskVornSpacing.xxl)
                 }
             }
         }
     }
 
     private func analytics(_ stats: PostStats) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
             // The route sums over the 20 newest posts, not the account's
             // whole history, so the scope is stated rather than letting
             // these read as lifetime figures.
             Text(.iosProfileAnalyticsScope)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             LazyVGrid(
                 columns: [GridItem(.flexible()), GridItem(.flexible())],
-                spacing: ZrpSpacing.md
+                spacing: DuskVornSpacing.md
             ) {
                 statCard(.iosProfileAnalyticsViews, value: stats.totals.views, systemImage: "eye")
                 statCard(.iosProfileAnalyticsLikes, value: stats.totals.likes, systemImage: "heart")
@@ -280,19 +280,19 @@ struct ProfileView: View {
 
             Text(.iosProfileAnalyticsRecent)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             ForEach(stats.posts) { row in
                 Button {
                     navigator.push(.postDetail(postId: row.id, preloaded: nil, targetCommentId: nil))
                 } label: {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                         Text(verbatim: row.content)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
-                        HStack(spacing: ZrpSpacing.md) {
+                        HStack(spacing: DuskVornSpacing.md) {
                             metric("eye", row.views)
                             metric("heart", row.counts.likes)
                             metric("bubble.left", row.counts.comments)
@@ -300,14 +300,14 @@ struct ProfileView: View {
                             Spacer(minLength: 0)
                             Text(verbatim: RelativeTime.compact(from: row.createdAt))
                                 .font(.caption2)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
-                    .padding(ZrpSpacing.md)
+                    .padding(DuskVornSpacing.md)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .overlay(
-                        RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                            .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                        RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                            .strokeBorder(DuskVornColor.outline, lineWidth: 1)
                     )
                     .contentShape(Rectangle())
                 }
@@ -315,22 +315,22 @@ struct ProfileView: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
     }
 
     private func statCard(_ title: L10nKey, value: Int, systemImage: String) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Label { Text(title) } icon: { Image(systemName: systemImage) }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(verbatim: CountFormatting.exact(value))
                 .font(.title3.weight(.bold).monospacedDigit())
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surfaceHighest)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surfaceHighest)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -341,7 +341,7 @@ struct ProfileView: View {
                 .monospacedDigit()
         }
         .font(.caption2)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
     }
 
     /// Pinning is author-only and enforced server-side with a 403, so
@@ -355,16 +355,16 @@ struct ProfileView: View {
 
     /// The pinned post, labelled, above the timeline.
     private func pinnedSection(_ post: Post, isOwnProfile: Bool) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Image(systemName: "pin.fill")
                     .font(.caption2)
                 Text(.profilePinned)
                     .font(.caption.weight(.medium))
             }
-            .foregroundStyle(ZrpColor.red)
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.top, ZrpSpacing.md)
+            .foregroundStyle(DuskVornColor.red)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.top, DuskVornSpacing.md)
 
             // Rendered through the shared list rather than a bare card:
             // quoting and editing are presented from sheets the list
@@ -392,15 +392,15 @@ struct ProfileView: View {
             }
             if state.isLoadingMore {
                 ProgressView()
-                    .tint(ZrpColor.onSurfaceMuted)
-                    .padding(ZrpSpacing.lg)
+                    .tint(DuskVornColor.onSurfaceMuted)
+                    .padding(DuskVornSpacing.lg)
             }
         }
         switch state.phase {
         case .idle, .loading:
             ProgressView()
-                .tint(ZrpColor.onSurfaceMuted)
-                .padding(.top, ZrpSpacing.xxl)
+                .tint(DuskVornColor.onSurfaceMuted)
+                .padding(.top, DuskVornSpacing.xxl)
         case .failed(let error):
             TimelineStateView.error(error) {
                 Task { await viewModel.refresh() }
@@ -412,7 +412,7 @@ struct ProfileView: View {
                     title: .profileNoReplies,
                     subtitle: nil
                 )
-                .padding(.top, ZrpSpacing.xxl)
+                .padding(.top, DuskVornSpacing.xxl)
             }
         }
     }
@@ -445,33 +445,33 @@ struct ProfileView: View {
             return tab != .likes || isOwnProfile || profile.publicLikes
         }
         return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.lg) {
+            HStack(spacing: DuskVornSpacing.lg) {
                 ForEach(tabs, id: \.self) { tab in
                     let isSelected = viewModel.selectedTab == tab
                     Button {
                         Task { await viewModel.selectTab(tab) }
                     } label: {
-                        VStack(spacing: ZrpSpacing.xs) {
+                        VStack(spacing: DuskVornSpacing.xs) {
                             Text(tab.titleKey)
                                 .font(.subheadline.weight(isSelected ? .semibold : .regular))
                                 .foregroundStyle(
-                                    isSelected ? ZrpColor.onSurface : ZrpColor.onSurfaceMuted
+                                    isSelected ? DuskVornColor.onSurface : DuskVornColor.onSurfaceMuted
                                 )
                             Rectangle()
-                                .fill(isSelected ? ZrpColor.red : Color.clear)
+                                .fill(isSelected ? DuskVornColor.red : Color.clear)
                                 .frame(height: 2)
                         }
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
+            .padding(.horizontal, DuskVornSpacing.lg)
         }
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 

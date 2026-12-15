@@ -17,7 +17,7 @@ enum LiveRoomKind: String, Equatable, Sendable {
     /// `/live-video/{id}` - `notifyReminderSubscribers`).
     func webURL(roomId: String) -> URL? {
         let section = self == .audio ? "live-audio" : "live-video"
-        return URL(string: "https://zrp.one/\(section)/\(Endpoint.segment(roomId))")
+        return URL(string: "https://www.duskvorn.com/\(section)/\(Endpoint.segment(roomId))")
     }
 }
 

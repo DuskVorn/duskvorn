@@ -161,7 +161,7 @@ final class PlayCreateChallengeViewModel: ObservableObject {
             apply(generated.content, to: type)
         } catch let error as ApiError {
             // The route's own refusals are worth reading as written - a
-            // daily AI-quota limit shared with ZRP AI chat, in
+            // daily AI-quota limit shared with DuskVorn AI chat, in
             // particular, is not what a generic "failed" would convey.
             errorMessage = error.userFacingMessage
         } catch {
@@ -277,17 +277,17 @@ struct PlayCreateChallengeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.playCreateSubtitle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 tabPicker
 
                 if let errorMessage = viewModel.errorMessage {
                     Text(verbatim: errorMessage)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
 
                 typePicker
@@ -299,11 +299,11 @@ struct PlayCreateChallengeView: View {
                     manualSection
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle(Text(.playCreateTitle))
         .navigationBarTitleDisplayMode(.inline)
@@ -316,7 +316,7 @@ struct PlayCreateChallengeView: View {
     // MARK: - Tab / type / difficulty pickers
 
     private var tabPicker: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             tabButton(.playManualTab, isSelected: viewModel.tab == .manual) { viewModel.tab = .manual }
             tabButton(.playAiTab, isSelected: viewModel.tab == .ai) { viewModel.tab = .ai }
         }
@@ -327,19 +327,19 @@ struct PlayCreateChallengeView: View {
             Text(key)
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, ZrpSpacing.sm)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated)
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(.vertical, DuskVornSpacing.sm)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
     }
 
     private var typePicker: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             sectionLabel(.playChallengeType)
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 ForEach(PlayCreateChallengeViewModel.GameType.allCases) { type in
                     chip(L10n.string(type.labelKey), isSelected: viewModel.type == type) {
                         viewModel.type = type
@@ -350,9 +350,9 @@ struct PlayCreateChallengeView: View {
     }
 
     private var difficultyPicker: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             sectionLabel(.playDifficultyLabel)
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 ForEach(PlayCreateChallengeViewModel.Difficulty.allCases) { difficulty in
                     chip(L10n.string(difficulty.labelKey), isSelected: viewModel.difficulty == difficulty) {
                         viewModel.difficulty = difficulty
@@ -365,7 +365,7 @@ struct PlayCreateChallengeView: View {
     private func sectionLabel(_ key: L10nKey) -> some View {
         Text(key)
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(ZrpColor.onSurface)
+            .foregroundStyle(DuskVornColor.onSurface)
     }
 
     private func chip(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
@@ -373,9 +373,9 @@ struct PlayCreateChallengeView: View {
             Text(verbatim: title)
                 .font(.footnote.weight(.semibold))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, ZrpSpacing.xs)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated)
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
+                .padding(.vertical, DuskVornSpacing.xs)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -385,7 +385,7 @@ struct PlayCreateChallengeView: View {
     // MARK: - AI tab
 
     private var aiSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             sectionLabel(.playAiTopicLabel)
             TextField(L10n.string(.playAiTopicPlaceholder), text: $viewModel.aiTopic)
                 .textFieldStyle(.roundedBorder)
@@ -393,7 +393,7 @@ struct PlayCreateChallengeView: View {
             Button {
                 Task { await viewModel.generate() }
             } label: {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     if viewModel.isGenerating {
                         ProgressView().tint(.white)
                     } else {
@@ -403,10 +403,10 @@ struct PlayCreateChallengeView: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, ZrpSpacing.sm)
+                .padding(.vertical, DuskVornSpacing.sm)
             }
             .buttonStyle(.borderedProminent)
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
             .disabled(
                 viewModel.aiTopic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                     || viewModel.isGenerating
@@ -418,20 +418,20 @@ struct PlayCreateChallengeView: View {
 
     @ViewBuilder
     private var manualSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
             if viewModel.isAiGenerated {
                 Text(.playAiGeneratedNote)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 sectionLabel(.playTitleLabel)
                 TextField(L10n.string(.playTitlePlaceholder), text: $viewModel.title)
                     .textFieldStyle(.roundedBorder)
             }
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 sectionLabel(.playDescriptionLabel)
                 TextField(
                     L10n.string(.playDescriptionPlaceholder),
@@ -459,9 +459,9 @@ struct PlayCreateChallengeView: View {
             }
             .font(.subheadline.weight(.semibold))
             .frame(maxWidth: .infinity)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.sm)
             .buttonStyle(.borderedProminent)
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
             .disabled(viewModel.isPublishing)
         }
     }
@@ -469,7 +469,7 @@ struct PlayCreateChallengeView: View {
     // MARK: Trivia
 
     private var triviaBuilder: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             sectionLabel(.playQuestionsLabel)
 
             ForEach(Array(viewModel.questions.indices), id: \.self) { qIndex in
@@ -484,7 +484,7 @@ struct PlayCreateChallengeView: View {
                 } label: {
                     Label { Text(.playAddQuestion) } icon: { Image(systemName: "plus.circle") }
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 .buttonStyle(.plain)
             }
@@ -492,8 +492,8 @@ struct PlayCreateChallengeView: View {
     }
 
     private func questionCard(_ qIndex: Int) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 TextField(L10n.string(.playQuestionPlaceholder), text: questionTextBinding(qIndex))
                     .textFieldStyle(.roundedBorder)
 
@@ -502,8 +502,8 @@ struct PlayCreateChallengeView: View {
                         viewModel.removeQuestion(at: qIndex)
                     } label: {
                         Image(systemName: "trash")
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
-                            .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                            .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                             .contentShape(Rectangle())
                     }
                     .accessibilityLabel(Text(.actionDelete))
@@ -523,25 +523,25 @@ struct PlayCreateChallengeView: View {
                 } label: {
                     Text(.playAddOption)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 
     private func optionRow(_ qIndex: Int, _ optIndex: Int) -> some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             let isCorrect = viewModel.questions[qIndex].correctIndex == optIndex
             Button {
                 viewModel.questions[qIndex].correctIndex = optIndex
             } label: {
                 Image(systemName: isCorrect ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isCorrect ? ZrpColor.green : ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(isCorrect ? DuskVornColor.green : DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -586,11 +586,11 @@ struct PlayCreateChallengeView: View {
     // MARK: Memory
 
     private var memoryBuilder: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             sectionLabel(.playMemoryPairsLabel)
 
             let columns = [GridItem(.flexible()), GridItem(.flexible())]
-            LazyVGrid(columns: columns, spacing: ZrpSpacing.sm) {
+            LazyVGrid(columns: columns, spacing: DuskVornSpacing.sm) {
                 ForEach(Array(viewModel.pairs.indices), id: \.self) { index in
                     if viewModel.pairs.indices.contains(index) {
                         TextField(
@@ -608,7 +608,7 @@ struct PlayCreateChallengeView: View {
                 } label: {
                     Label { Text(.playAddPair) } icon: { Image(systemName: "plus.circle") }
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 .buttonStyle(.plain)
             }
@@ -628,7 +628,7 @@ struct PlayCreateChallengeView: View {
     // MARK: Logic
 
     private var logicBuilder: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             sectionLabel(.playLogicPromptLabel)
             TextField(
                 L10n.string(.playLogicPromptPlaceholder),
@@ -638,7 +638,7 @@ struct PlayCreateChallengeView: View {
             .textFieldStyle(.roundedBorder)
             .lineLimit(1...3)
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 chip(
                     L10n.string(.playLogicAnswerTypeChoice),
                     isSelected: viewModel.logicAnswerType == .choice
@@ -650,7 +650,7 @@ struct PlayCreateChallengeView: View {
             }
 
             if viewModel.logicAnswerType == .choice {
-                VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                     ForEach(Array(viewModel.logicOptions.indices), id: \.self) { index in
                         if viewModel.logicOptions.indices.contains(index) {
                             logicOptionRow(index)
@@ -662,13 +662,13 @@ struct PlayCreateChallengeView: View {
                         } label: {
                             Text(.playAddOption)
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(ZrpColor.red)
+                                .foregroundStyle(DuskVornColor.red)
                         }
                         .buttonStyle(.plain)
                     }
                 }
             } else {
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     sectionLabel(.playLogicFreeTextAnswer)
                     TextField("", text: $viewModel.logicAnswer)
                         .textFieldStyle(.roundedBorder)
@@ -678,14 +678,14 @@ struct PlayCreateChallengeView: View {
     }
 
     private func logicOptionRow(_ index: Int) -> some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             let isCorrect = viewModel.logicCorrectIndex == index
             Button {
                 viewModel.logicCorrectIndex = index
             } label: {
                 Image(systemName: isCorrect ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isCorrect ? ZrpColor.green : ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(isCorrect ? DuskVornColor.green : DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

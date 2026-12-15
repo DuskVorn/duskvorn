@@ -194,7 +194,7 @@ struct SettingsView: View {
             Section {
                 NavigationLink(value: Route.deleteAccount) {
                     Label { Text(.settingsDeleteAccount) } icon: { Image(systemName: "trash") }
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
             } header: {
                 Text(.settingsDangerZone)
@@ -203,7 +203,7 @@ struct SettingsView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.settingsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $openPage) { page in
@@ -237,7 +237,7 @@ struct PrivacySettingsView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.settingsPrivacySettings))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -301,7 +301,7 @@ struct PrivacySettingsView: View {
             } footer: {
                 if let message {
                     Text(verbatim: message.text)
-                        .foregroundStyle(message.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(message.isError ? DuskVornColor.red : DuskVornColor.green)
                 }
             }
         }
@@ -320,10 +320,10 @@ struct PrivacySettingsView: View {
                 Text(title).font(.subheadline)
                 Text(description)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
-        .tint(ZrpColor.red)
+        .tint(DuskVornColor.red)
     }
 
     /// Saves the whole set, and keeps the server's answer rather than the
@@ -399,7 +399,7 @@ struct ChangePasswordView: View {
             } footer: {
                 if let message {
                     Text(verbatim: message.text)
-                        .foregroundStyle(message.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(message.isError ? DuskVornColor.red : DuskVornColor.green)
                 }
             }
 
@@ -412,7 +412,7 @@ struct ChangePasswordView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.settingsChangePasswordTitle))
         .navigationBarTitleDisplayMode(.inline)
     }

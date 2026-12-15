@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Which notifications ZRP may email about.
+/// Which notifications DuskVorn may email about.
 ///
 /// `GET`/`PUT /api/user/email-preferences` is a real, enforced setting -
 /// `src/lib/notifications.ts` reads it before sending any notification
@@ -30,7 +30,7 @@ struct EmailPreferencesView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.iosEmailPrefsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -68,11 +68,11 @@ struct EmailPreferencesView: View {
                         Text(.actionSave)
                         if isSaving {
                             Spacer()
-                            ProgressView().tint(ZrpColor.onSurfaceMuted)
+                            ProgressView().tint(DuskVornColor.onSurfaceMuted)
                         } else if didSave {
                             Spacer()
                             Image(systemName: "checkmark")
-                                .foregroundStyle(ZrpColor.green)
+                                .foregroundStyle(DuskVornColor.green)
                         }
                     }
                 }
@@ -97,7 +97,7 @@ struct EmailPreferencesView: View {
         )) {
             Text(title)
         }
-        .tint(ZrpColor.red)
+        .tint(DuskVornColor.red)
     }
 
     private func load() async {

@@ -52,11 +52,11 @@ struct InlineVideoView: View {
         }
         .frame(maxWidth: .infinity)
         .aspectRatio(videoAspectRatio, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(alignment: .bottomTrailing) {
             if isActive {
                 Button {
-                    // Unmuting a feed video while ZRP's own music is
+                    // Unmuting a feed video while DuskVorn's own music is
                     // playing would put two things through the speaker
                     // at once. The video is the thing being looked at,
                     // so the music yields - and only on a deliberate
@@ -67,11 +67,11 @@ struct InlineVideoView: View {
                     Image(systemName: videos.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
                         .font(.footnote)
                         .foregroundStyle(.white)
-                        .padding(ZrpSpacing.sm)
+                        .padding(DuskVornSpacing.sm)
                         .background(.black.opacity(0.55), in: Circle())
                 }
                 .buttonStyle(.plain)
-                .padding(ZrpSpacing.md)
+                .padding(DuskVornSpacing.md)
                 .accessibilityLabel(
                     Text(videos.isMuted ? L10nKey.iosA11yUnmute : L10nKey.iosA11yMute)
                 )

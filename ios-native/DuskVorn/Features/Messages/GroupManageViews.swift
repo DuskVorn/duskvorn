@@ -34,7 +34,7 @@ struct GroupManageSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.groupThreadInfo))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -101,16 +101,16 @@ struct GroupManageSheet: View {
     @ViewBuilder
     private var identity: some View {
         Section {
-            VStack(spacing: ZrpSpacing.md) {
+            VStack(spacing: DuskVornSpacing.md) {
                 ZStack(alignment: .bottomTrailing) {
                     GroupAvatarView(
                         url: viewModel.detail?.avatarUrl,
                         name: viewModel.detail?.name,
-                        size: ZrpMetrics.avatarLarge
+                        size: DuskVornMetrics.avatarLarge
                     )
                     if isUploadingAvatar {
                         ProgressView()
-                            .tint(ZrpColor.red)
+                            .tint(DuskVornColor.red)
                     } else if isOwner {
                         // Only an owner may PATCH, so only an owner is
                         // offered the camera badge.
@@ -121,9 +121,9 @@ struct GroupManageSheet: View {
                         ) {
                             Image(systemName: "camera.fill")
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.onSurface)
-                                .padding(ZrpSpacing.sm)
-                                .background(ZrpColor.surfaceElevated, in: Circle())
+                                .foregroundStyle(DuskVornColor.onSurface)
+                                .padding(DuskVornSpacing.sm)
+                                .background(DuskVornColor.surfaceElevated, in: Circle())
                         }
                         .accessibilityLabel(Text(.groupInfoChangePhoto))
                     }
@@ -131,7 +131,7 @@ struct GroupManageSheet: View {
 
                 Text(verbatim: viewModel.detail?.name ?? L10n.string(.iosGroupUntitled))
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .multilineTextAlignment(.center)
 
                 Text(
@@ -139,10 +139,10 @@ struct GroupManageSheet: View {
                     ["count": CountFormatting.exact(viewModel.participantIds.count)]
                 )
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.vertical, DuskVornSpacing.md)
             .listRowBackground(Color.clear)
         }
 
@@ -199,30 +199,30 @@ struct GroupManageSheet: View {
         // and its own navigation.
         let isRemovable = isOwner && !isSelf && participant.role != .owner
 
-        return HStack(spacing: ZrpSpacing.md) {
+        return HStack(spacing: DuskVornSpacing.md) {
             AvatarView(
                 url: participant.user?.avatarUrl,
                 displayName: participant.user?.displayName ?? "",
-                size: ZrpMetrics.avatarSmall
+                size: DuskVornMetrics.avatarSmall
             )
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 2) {
                     Text(verbatim: participant.user?.displayName ?? "")
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     VerifiedBadge(badgeType: participant.user?.badgeType, size: 12)
                 }
                 if let username = participant.user?.username {
                     Text(verbatim: "@" + username)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
             Spacer(minLength: 0)
             if participant.role == .owner {
                 Text(.groupInfoOwner)
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
         .contentShape(Rectangle())
@@ -267,7 +267,7 @@ struct GroupManageSheet: View {
     /// Uploads through `chatImage`, the same router entry the website's
     /// own group panel uses. That matters beyond consistency: the PATCH
     /// route runs `isAllowedMediaUrl` on whatever it is given, so a
-    /// group picture has to come from ZRP's own upload storage or be
+    /// group picture has to come from DuskVorn's own upload storage or be
     /// refused.
     private func uploadAvatar(_ item: PhotosPickerItem) async {
         pickedAvatar = nil
@@ -324,7 +324,7 @@ struct AddGroupMembersSheet: View {
     var body: some View {
         NavigationStack {
             PeoplePickerView(viewModel: picker)
-                .background(ZrpColor.background.ignoresSafeArea())
+                .background(DuskVornColor.background.ignoresSafeArea())
                 .navigationTitle(Text(.groupInfoAddMembers))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

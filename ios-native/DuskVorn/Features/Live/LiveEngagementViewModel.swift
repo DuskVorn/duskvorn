@@ -20,7 +20,7 @@ struct LiveReactionBurst: Identifiable, Equatable {
 /// in the room) every time their own state refreshes, and start/stop it
 /// with the room connection.
 ///
-/// It listens on the app-wide `ZrpSocket` for the engagement events the
+/// It listens on the app-wide `DuskVornSocket` for the engagement events the
 /// server broadcasts to the room channel the room view model joined:
 ///
 ///   live-chat:message            {id, authorId, body, createdAt}
@@ -53,7 +53,7 @@ final class LiveEngagementViewModel: ObservableObject {
     let roomId: String
 
     private let repository: LiveEngagementRepositoryProtocol
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
     private var isStarted = false
 
@@ -143,7 +143,7 @@ final class LiveEngagementViewModel: ObservableObject {
         kind: LiveRoomKind,
         roomId: String,
         repository: LiveEngagementRepositoryProtocol = LiveEngagementRepository(),
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.kind = kind
         self.roomId = roomId

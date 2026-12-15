@@ -129,7 +129,7 @@ struct AdminSubscriptionsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Subscriptions"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search username, name, email"))
@@ -157,7 +157,7 @@ struct AdminSubscriptionsView: View {
 
     private var filterBar: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Picker(selection: $viewModel.planFilter) {
                     ForEach(planOptions, id: \.self) { plan in
                         Text(verbatim: plan == "ALL" ? "All plans" : plan.capitalized).tag(plan)
@@ -179,22 +179,22 @@ struct AdminSubscriptionsView: View {
                 if let overview = viewModel.overview {
                     Text(verbatim: "\(CountFormatting.exact(overview.paidUsers)) paid \u{00B7} \(CountFormatting.exact(overview.needsReconciliation)) need reconciliation")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        .padding(.leading, ZrpSpacing.sm)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        .padding(.leading, DuskVornSpacing.sm)
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
     }
 
     private func chip(_ title: String) -> some View {
         Text(verbatim: title)
             .font(.caption.weight(.semibold))
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.sm)
-            .background(ZrpColor.surfaceHighest, in: Capsule())
-            .foregroundStyle(ZrpColor.onSurface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.sm)
+            .background(DuskVornColor.surfaceHighest, in: Capsule())
+            .foregroundStyle(DuskVornColor.onSurface)
     }
 
     private var list: some View {
@@ -205,7 +205,7 @@ struct AdminSubscriptionsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentRow: row) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -216,38 +216,38 @@ struct AdminSubscriptionsView: View {
         Button {
             navigator.push(.adminSubscriptionDetail(userId: row.userId))
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
-                AvatarView(url: row.user.avatarUrl, displayName: row.user.username, size: ZrpMetrics.avatarMedium)
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
+                AvatarView(url: row.user.avatarUrl, displayName: row.user.username, size: DuskVornMetrics.avatarMedium)
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: row.user.name?.isEmpty == false ? row.user.name! : row.user.username)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         Spacer(minLength: 0)
                         AdminStatusChip(status: row.status)
                     }
                     Text(verbatim: "@\(row.user.username) \u{00B7} \(row.plan.capitalized)")
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     if let days = row.daysRemaining {
                         Text(verbatim: "\(CountFormatting.exact(days)) days remaining")
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     if row.needsReconciliation {
                         Text(verbatim: "Needs reconciliation")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.amber)
+                            .foregroundStyle(DuskVornColor.amber)
                     }
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

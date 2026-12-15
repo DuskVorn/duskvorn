@@ -185,7 +185,7 @@ struct PlayRepository: PlayRepositoryProtocol {
     }
 
     /// `POST /api/play/challenges/generate` - shares the daily AI quota
-    /// with ZRP AI chat (`reserveAiMessage`), so a 429 here is the same
+    /// with DuskVorn AI chat (`reserveAiMessage`), so a 429 here is the same
     /// "today's AI limit" refusal chat would give.
     func generateChallenge(topic: String, type: String, difficulty: String) async throws -> GeneratedChallenge {
         struct Body: Encodable {

@@ -94,7 +94,7 @@ struct HashtagView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: "#\(viewModel.tag)"))
         .navigationBarTitleDisplayMode(.inline)
         .task {

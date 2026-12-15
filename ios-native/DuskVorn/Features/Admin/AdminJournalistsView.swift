@@ -148,7 +148,7 @@ struct AdminJournalistsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Journalists"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search username, name, email"))
@@ -212,7 +212,7 @@ struct AdminJournalistsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentProfile: profile) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -223,33 +223,33 @@ struct AdminJournalistsView: View {
         Button {
             selectedProfile = profile
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: profile.user.displayName)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Spacer(minLength: 0)
                     AdminStatusChip(status: profile.status)
                 }
                 Text(verbatim: "@\(profile.user.username)")
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 if let outlet = profile.outlet, !outlet.isEmpty {
                     Text(verbatim: outlet)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Text(verbatim: RelativeTime.compact(from: profile.appliedAt))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }
@@ -278,7 +278,7 @@ struct AdminJournalistActionSheet: View {
                     if let pitch = profile.pitch, !pitch.isEmpty {
                         Text(verbatim: pitch)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 } header: {
                     Text(verbatim: "Application")
@@ -312,7 +312,7 @@ struct AdminJournalistActionSheet: View {
                 } else {
                     Section {
                         Text(verbatim: "No status action is available for this application.")
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
             }
@@ -367,7 +367,7 @@ struct AdminGrantJournalistSheet: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                 } footer: {
-                    Text(verbatim: "Grants VERIFIED journalist status directly, without an application. The account must already exist on ZRP.")
+                    Text(verbatim: "Grants VERIFIED journalist status directly, without an application. The account must already exist on DuskVorn.")
                 }
             }
             .navigationTitle(Text(verbatim: "Grant journalist status"))

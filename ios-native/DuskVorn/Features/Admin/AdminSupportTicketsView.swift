@@ -124,7 +124,7 @@ struct AdminSupportTicketsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Support tickets"))
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $viewModel.searchText, prompt: Text(verbatim: "Search subject, message, user"))
@@ -191,15 +191,15 @@ struct AdminSupportTicketsView: View {
 
     private func statBar(_ stats: AdminSupportTicketStats) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.md) {
-                statPill("Open", stats.open, ZrpColor.amber)
-                statPill("In progress", stats.inProgress, ZrpColor.blue)
-                statPill("Awaiting reply", stats.awaitingReply, ZrpColor.onSurfaceMuted)
-                statPill("Resolved", stats.resolved, ZrpColor.green)
-                statPill("Total", stats.total, ZrpColor.onSurface)
+            HStack(spacing: DuskVornSpacing.md) {
+                statPill("Open", stats.open, DuskVornColor.amber)
+                statPill("In progress", stats.inProgress, DuskVornColor.blue)
+                statPill("Awaiting reply", stats.awaitingReply, DuskVornColor.onSurfaceMuted)
+                statPill("Resolved", stats.resolved, DuskVornColor.green)
+                statPill("Total", stats.total, DuskVornColor.onSurface)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
     }
 
@@ -210,11 +210,11 @@ struct AdminSupportTicketsView: View {
                 .foregroundStyle(tint)
             Text(verbatim: label)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(.horizontal, ZrpSpacing.md)
-        .padding(.vertical, ZrpSpacing.xs)
-        .background(ZrpColor.surfaceHighest, in: Capsule())
+        .padding(.horizontal, DuskVornSpacing.md)
+        .padding(.vertical, DuskVornSpacing.xs)
+        .background(DuskVornColor.surfaceHighest, in: Capsule())
     }
 
     private var list: some View {
@@ -225,7 +225,7 @@ struct AdminSupportTicketsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentTicket: ticket) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -236,20 +236,20 @@ struct AdminSupportTicketsView: View {
         Button {
             navigator.push(.adminSupportTicket(id: ticket.id))
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: ticket.subject)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     AdminStatusChip(status: ticket.status)
                 }
                 Text(verbatim: ticket.message)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(2)
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: "@\(ticket.user.username)")
                     Text(verbatim: "\u{00B7}")
                     Text(verbatim: ticket.category.capitalized)
@@ -259,15 +259,15 @@ struct AdminSupportTicketsView: View {
                     Text(verbatim: RelativeTime.compact(from: ticket.createdAt))
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .contextMenu {
             Button(role: .destructive) {

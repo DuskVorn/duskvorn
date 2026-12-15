@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// ZRP Opportunity review queue - the native answer to `/admin/opportunity`.
+/// DuskVorn Opportunity review queue - the native answer to `/admin/opportunity`.
 struct AdminOpportunityView: View {
 
     let repository: AdminRepositoryProtocol

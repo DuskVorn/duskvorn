@@ -15,7 +15,7 @@ struct LiveGiftBannerLayer: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             ForEach(engagement.giftQueue.visible) { banner in
                 LiveGiftBannerView(
                     banner: banner,
@@ -48,7 +48,7 @@ private struct LiveGiftBannerView: View {
     private var senderName: String { sender?.displayName ?? L10n.string(.iosLiveSomeone) }
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             AvatarView(url: sender?.avatarUrl, displayName: senderName, size: 32)
             Text(.iosLiveGiftBanner, ["name": senderName, "gift": giftName])
                 .font(.footnote.weight(.semibold))
@@ -64,12 +64,12 @@ private struct LiveGiftBannerView: View {
             .foregroundStyle(.white)
             .scaleEffect(pop ? 1.25 : 1)
         }
-        .padding(.vertical, ZrpSpacing.xs)
-        .padding(.leading, ZrpSpacing.xs)
-        .padding(.trailing, ZrpSpacing.md)
+        .padding(.vertical, DuskVornSpacing.xs)
+        .padding(.leading, DuskVornSpacing.xs)
+        .padding(.trailing, DuskVornSpacing.md)
         .background(
             LinearGradient(
-                colors: [ZrpColor.darkRed.opacity(0.92), Color.black.opacity(0.55)],
+                colors: [DuskVornColor.darkRed.opacity(0.92), Color.black.opacity(0.55)],
                 startPoint: .leading,
                 endPoint: .trailing
             ),
@@ -92,7 +92,7 @@ private struct LiveGiftBannerView: View {
         if !reduceMotion, let url = gift?.animationUrl, !url.isEmpty {
             AnimatedImage(url: url, fallbackTargetSize: 40)
                 .frame(width: 40, height: 40)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
                 .accessibilityHidden(true)
         } else {
             LiveGiftIcon(gift: gift, size: 36)
@@ -134,7 +134,7 @@ private struct LiveReactionBurstView: View {
             ForEach(0..<burst.particles, id: \.self) { index in
                 Image(systemName: "heart.fill")
                     .font(.title2)
-                    .foregroundStyle(index.isMultiple(of: 3) ? ZrpColor.darkRed : ZrpColor.red)
+                    .foregroundStyle(index.isMultiple(of: 3) ? DuskVornColor.darkRed : DuskVornColor.red)
                     .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
                     .offset(
                         x: reduceMotion || !launched ? 0 : drift(index),
@@ -151,8 +151,8 @@ private struct LiveReactionBurstView: View {
                 Text(verbatim: "+\(burst.overflow)")
                     .font(.caption.weight(.heavy).monospacedDigit())
                     .foregroundStyle(.white)
-                    .padding(.horizontal, ZrpSpacing.xs)
-                    .background(ZrpColor.red, in: Capsule())
+                    .padding(.horizontal, DuskVornSpacing.xs)
+                    .background(DuskVornColor.red, in: Capsule())
                     .offset(y: launched && !reduceMotion ? -110 : -20)
                     .opacity(launched ? 0 : 1)
                     .animation(.easeOut(duration: 1.6), value: launched)
@@ -183,13 +183,13 @@ struct LiveReactionButton: View {
             VStack(spacing: 2) {
                 Image(systemName: "heart.fill")
                     .font(.title3)
-                    .foregroundStyle(ZrpColor.red)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
-                    .background(onVideo ? Color.black.opacity(0.45) : ZrpColor.surfaceElevated, in: Circle())
+                    .foregroundStyle(DuskVornColor.red)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
+                    .background(onVideo ? Color.black.opacity(0.45) : DuskVornColor.surfaceElevated, in: Circle())
                 if let compact = CountFormatting.compact(engagement.roomReactionCount) {
                     Text(verbatim: compact)
                         .font(.caption2.weight(.semibold).monospacedDigit())
-                        .foregroundStyle(onVideo ? Color.white : ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(onVideo ? Color.white : DuskVornColor.onSurfaceMuted)
                 }
             }
         }

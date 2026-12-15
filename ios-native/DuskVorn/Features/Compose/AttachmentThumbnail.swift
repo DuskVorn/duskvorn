@@ -41,16 +41,16 @@ struct AttachmentThumbnail: View {
         }
         .frame(width: side, height: side)
         .clipped()
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
         .accessibilityHidden(true)
         .task(id: fileURL) { await loadThumbnail() }
     }
 
     private var placeholder: some View {
         ZStack {
-            ZrpColor.surfaceHighest
+            DuskVornColor.surfaceHighest
             Image(systemName: isVideo ? "film" : "photo")
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 

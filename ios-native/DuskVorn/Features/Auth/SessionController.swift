@@ -85,7 +85,7 @@ final class SessionController: ObservableObject {
             // user out - their token is probably still perfectly good. Fall
             // back to signed-out for this launch without discarding
             // anything; the next launch retries.
-            ZrpLog.debug("Session restore failed (non-auth); staying signed out this launch")
+            DuskVornLog.debug("Session restore failed (non-auth); staying signed out this launch")
             state = .signedOut
         }
     }

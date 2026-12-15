@@ -119,7 +119,7 @@ final class LiveVideoListViewModel: ObservableObject {
     }
 }
 
-/// ZRP Live Video's discovery / "Go live" screen - ported from
+/// DuskVorn Live Video's discovery / "Go live" screen - ported from
 /// `src/app/live-video/page.tsx`. The list is server-ranked
 /// (`rankAndPaginate`) and works signed-out for PUBLIC rooms; creating a
 /// room is paid-gated server-side and never re-implemented here.
@@ -134,13 +134,13 @@ struct LiveVideoListView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(.liveVideoSubtitle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.vertical, ZrpSpacing.sm)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.sm)
 
             content
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.liveVideoPageTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -206,7 +206,7 @@ struct LiveVideoListView: View {
 
     private var list: some View {
         ScrollView {
-            LazyVStack(spacing: ZrpSpacing.sm) {
+            LazyVStack(spacing: DuskVornSpacing.sm) {
                 ForEach(viewModel.rooms) { room in
                     Button {
                         navigator.push(.liveVideoRoom(id: room.id))
@@ -221,11 +221,11 @@ struct LiveVideoListView: View {
 
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
         }
         .refreshable { await viewModel.reload() }
     }
@@ -236,41 +236,41 @@ private struct LiveVideoRoomRow: View {
     let room: LiveVideoRoomSummary
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             ZStack(alignment: .bottomTrailing) {
-                AvatarView(url: room.host.avatarUrl, displayName: room.host.displayName, size: ZrpMetrics.avatarMedium)
+                AvatarView(url: room.host.avatarUrl, displayName: room.host.displayName, size: DuskVornMetrics.avatarMedium)
                 Image(systemName: "video.fill")
                     .font(.system(size: 9, weight: .bold))
                     .foregroundStyle(.white)
                     .padding(4)
-                    .background(ZrpColor.red, in: Circle())
+                    .background(DuskVornColor.red, in: Circle())
                     .accessibilityHidden(true)
             }
 
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: ZrpSpacing.xs) {
-                    Circle().fill(ZrpColor.red).frame(width: 6, height: 6)
+                HStack(spacing: DuskVornSpacing.xs) {
+                    Circle().fill(DuskVornColor.red).frame(width: 6, height: 6)
                     Text(.liveAudioLiveNow)
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                     if let community = room.community {
                         Text(verbatim: community.name)
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                     }
                 }
                 Text(verbatim: room.title)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(1)
                 Text(.liveAudioHostedBy, ["name": room.host.displayName])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
 
-            Spacer(minLength: ZrpSpacing.sm)
+            Spacer(minLength: DuskVornSpacing.sm)
 
             HStack(spacing: 4) {
                 Image(systemName: "eye")
@@ -279,12 +279,12 @@ private struct LiveVideoRoomRow: View {
                     .font(.caption)
                     .lineLimit(1)
             }
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
             .layoutPriority(1)
         }
-        .padding(ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }

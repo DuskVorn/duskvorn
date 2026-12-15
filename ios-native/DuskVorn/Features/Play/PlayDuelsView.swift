@@ -91,7 +91,7 @@ struct PlayDuelsView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.playDuelsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadIfNeeded() }
@@ -99,17 +99,17 @@ struct PlayDuelsView: View {
 
     private var list: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 Text(.playDuelsSubtitle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 section(.playIncomingDuels, duels: viewModel.incoming, respondable: true)
                 section(.playActiveDuels, duels: viewModel.active, respondable: false)
                 section(.playDuelHistory, duels: viewModel.history, respondable: false)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -118,10 +118,10 @@ struct PlayDuelsView: View {
     @ViewBuilder
     private func section(_ titleKey: L10nKey, duels: [PlayDuel], respondable: Bool) -> some View {
         if !duels.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Text(titleKey)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 ForEach(duels) { duel in
                     DuelCard(
@@ -193,32 +193,32 @@ private struct DuelCard: View {
     }
 
     private var row: some View {
-        HStack(spacing: ZrpSpacing.md) {
-            AvatarView(url: opponent.avatarUrl, displayName: opponent.displayName, size: ZrpMetrics.avatarMedium)
+        HStack(spacing: DuskVornSpacing.md) {
+            AvatarView(url: opponent.avatarUrl, displayName: opponent.displayName, size: DuskVornMetrics.avatarMedium)
 
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: opponent.handle)
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     VerifiedBadge(badgeType: opponent.badgeType)
                 }
                 if let typeKey = duel.challenge.type.titleKey {
                     Text(verbatim: "\(L10n.string(typeKey)) - \(duel.challenge.title)")
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                 } else {
                     Text(verbatim: duel.challenge.title)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                 }
                 if duel.status == .completed, let outcomeKey {
                     Text(outcomeKey)
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(outcomeKey == .playYouWon ? ZrpColor.green : ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(outcomeKey == .playYouWon ? DuskVornColor.green : DuskVornColor.onSurfaceMuted)
                 }
             }
 
@@ -226,9 +226,9 @@ private struct DuelCard: View {
 
             trailing
         }
-        .padding(ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture {
             if canPlay { onOpen() }
@@ -244,7 +244,7 @@ private struct DuelCard: View {
     @ViewBuilder
     private var trailing: some View {
         if canRespond {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Button {
                     onDecline?()
                 } label: {
@@ -261,24 +261,24 @@ private struct DuelCard: View {
                         .font(.caption.weight(.semibold))
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
                 .disabled(busy)
             }
         } else if canPlay {
             Text(.playPlay)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.white)
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.xs)
-                .background(ZrpColor.red)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.xs)
+                .background(DuskVornColor.red)
                 .clipShape(Capsule())
         } else if let key = duel.status.titleKey {
             Text(key)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .padding(.horizontal, ZrpSpacing.sm)
-                .padding(.vertical, ZrpSpacing.xs)
-                .background(ZrpColor.background)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .padding(.horizontal, DuskVornSpacing.sm)
+                .padding(.vertical, DuskVornSpacing.xs)
+                .background(DuskVornColor.background)
                 .clipShape(Capsule())
         }
     }
@@ -343,7 +343,7 @@ struct PlayDuelDetailView: View {
                 content(duel)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.playDuelsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -359,27 +359,27 @@ struct PlayDuelDetailView: View {
         let iHavePlayed = myScore != nil
 
         return ScrollView {
-            VStack(spacing: ZrpSpacing.xl) {
-                VStack(spacing: ZrpSpacing.xs) {
+            VStack(spacing: DuskVornSpacing.xl) {
+                VStack(spacing: DuskVornSpacing.xs) {
                     if let typeKey = duel.challenge.type.titleKey {
                         Text(typeKey)
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                     Text(verbatim: duel.challenge.title)
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.center)
                 }
 
-                HStack(spacing: ZrpSpacing.xl) {
+                HStack(spacing: DuskVornSpacing.xl) {
                     participant(
                         me,
                         score: duel.status == .completed ? myScore : nil
                     )
                     Text(.playVs)
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     participant(
                         opponent,
                         score: duel.status == .completed ? opponentScore : nil
@@ -388,8 +388,8 @@ struct PlayDuelDetailView: View {
 
                 outcome(duel, myId: myId, iHavePlayed: iHavePlayed)
             }
-            .padding(ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -398,19 +398,19 @@ struct PlayDuelDetailView: View {
         Button {
             navigator.push(.profile(username: user.username))
         } label: {
-            VStack(spacing: ZrpSpacing.xs) {
-                AvatarView(url: user.avatarUrl, displayName: user.displayName, size: ZrpMetrics.avatarLarge)
+            VStack(spacing: DuskVornSpacing.xs) {
+                AvatarView(url: user.avatarUrl, displayName: user.displayName, size: DuskVornMetrics.avatarLarge)
                 HStack(spacing: 2) {
                     Text(verbatim: user.handle)
                         .font(.subheadline.weight(.bold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     VerifiedBadge(badgeType: user.badgeType)
                 }
                 if let score {
                     Text(verbatim: CountFormatting.exact(score))
                         .font(.title2.weight(.heavy))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
             }
         }
@@ -421,12 +421,12 @@ struct PlayDuelDetailView: View {
     private func outcome(_ duel: PlayDuelDetail, myId: String?, iHavePlayed: Bool) -> some View {
         switch duel.status {
         case .completed:
-            VStack(spacing: ZrpSpacing.xs) {
+            VStack(spacing: DuskVornSpacing.xs) {
                 Image(systemName: "trophy.fill")
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                 Text(completedOutcomeKey(duel, myId: myId))
                     .font(.headline.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
             }
         case .accepted where !iHavePlayed:
             Button {
@@ -436,23 +436,23 @@ struct PlayDuelDetailView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
             .buttonStyle(.plain)
         case .accepted:
             Text(.playWaitingForOpponent)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         default:
             if let key = duel.status.titleKey {
                 Text(key)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .padding(.vertical, ZrpSpacing.sm)
-                    .background(ZrpColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .padding(.vertical, DuskVornSpacing.sm)
+                    .background(DuskVornColor.surfaceElevated)
                     .clipShape(Capsule())
             }
         }

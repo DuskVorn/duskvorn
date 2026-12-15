@@ -58,7 +58,7 @@ final class MusicHomeViewModel: ObservableObject {
     }
 }
 
-/// ZRP Music's home screen.
+/// DuskVorn Music's home screen.
 struct MusicHomeView: View {
 
     @EnvironmentObject private var player: MusicPlayer
@@ -68,7 +68,7 @@ struct MusicHomeView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.navMusic))
             .navigationBarTitleDisplayMode(.inline)
             // Only offered when there is a queue to look at - an empty
@@ -114,7 +114,7 @@ struct MusicHomeView: View {
 
     private func sections(_ home: MusicHome) -> some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            LazyVStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 browseRow
                 trackSection(.iosMusicTrending, tracks: home.trending, seeAll: .musicDiscover)
                 trackSection(.iosMusicNewReleases, tracks: home.newReleases, seeAll: .musicDiscover)
@@ -123,8 +123,8 @@ struct MusicHomeView: View {
                 albumSection(home.latestAlbums)
                 artistSection(home.popularArtists)
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -132,14 +132,14 @@ struct MusicHomeView: View {
 
     // MARK: - Sections
 
-    /// Every browsable surface of ZRP Music, reachable from its home.
+    /// Every browsable surface of DuskVorn Music, reachable from its home.
     ///
     /// A row of destinations rather than a tab bar: the music section is
     /// one destination inside the app's own navigation stack, and giving
     /// it a second tab bar would put two of them on screen at once.
     private var browseRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 browseChip(.musicNavDiscoverTitle, systemImage: "sparkles", route: .musicDiscover)
                 browseChip(.musicArtistsTitle, systemImage: "music.mic", route: .musicArtists)
                 browseChip(.musicAlbumsTitle, systemImage: "square.stack", route: .musicAlbums)
@@ -151,7 +151,7 @@ struct MusicHomeView: View {
                 // and how to apply, which is the point of opening it.
                 browseChip(.musicShellStudioLabel, systemImage: "slider.horizontal.3", route: .musicStudio)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
+            .padding(.horizontal, DuskVornSpacing.lg)
         }
     }
 
@@ -161,10 +161,10 @@ struct MusicHomeView: View {
         } label: {
             Label { Text(title) } icon: { Image(systemName: systemImage) }
                 .font(.footnote.weight(.medium))
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.surfaceHighest)
-                .foregroundStyle(ZrpColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.surfaceHighest)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -173,7 +173,7 @@ struct MusicHomeView: View {
     @ViewBuilder
     private func trackSection(_ title: L10nKey, tracks: [MusicTrack], seeAll: Route?) -> some View {
         if !tracks.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 header(title, seeAll: seeAll)
                 ForEach(Array(tracks.enumerated()), id: \.element.id) { index, track in
                     TrackRowView(
@@ -196,23 +196,23 @@ struct MusicHomeView: View {
     @ViewBuilder
     private func albumSection(_ albums: [MusicAlbum]) -> some View {
         if !albums.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 header(.iosMusicLatestAlbums, seeAll: .musicAlbums)
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top, spacing: ZrpSpacing.md) {
+                    HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                         ForEach(albums) { album in
                             Button {
                                 navigator.push(.musicAlbum(id: album.id))
                             } label: {
-                                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                                     TrackArtworkView(url: album.coverUrl, side: 132)
                                     Text(verbatim: album.title)
                                         .font(.footnote.weight(.semibold))
-                                        .foregroundStyle(ZrpColor.onSurface)
+                                        .foregroundStyle(DuskVornColor.onSurface)
                                         .lineLimit(1)
                                     Text(verbatim: album.artist?.displayName ?? "")
                                         .font(.caption2)
-                                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                         .lineLimit(1)
                                 }
                                 .frame(width: 132)
@@ -222,7 +222,7 @@ struct MusicHomeView: View {
                             .accessibilityElement(children: .combine)
                         }
                     }
-                    .padding(.horizontal, ZrpSpacing.lg)
+                    .padding(.horizontal, DuskVornSpacing.lg)
                 }
             }
         }
@@ -231,15 +231,15 @@ struct MusicHomeView: View {
     @ViewBuilder
     private func artistSection(_ artists: [MusicArtist]) -> some View {
         if !artists.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 header(.iosMusicPopularArtists, seeAll: .musicArtists)
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top, spacing: ZrpSpacing.md) {
+                    HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                         ForEach(artists) { artist in
                             Button {
                                 navigator.push(.musicArtist(id: artist.id))
                             } label: {
-                                VStack(spacing: ZrpSpacing.xs) {
+                                VStack(spacing: DuskVornSpacing.xs) {
                                     AvatarView(
                                         url: artist.avatarUrl,
                                         displayName: artist.displayName,
@@ -248,12 +248,12 @@ struct MusicHomeView: View {
                                     HStack(spacing: 2) {
                                         Text(verbatim: artist.displayName)
                                             .font(.caption.weight(.medium))
-                                            .foregroundStyle(ZrpColor.onSurface)
+                                            .foregroundStyle(DuskVornColor.onSurface)
                                             .lineLimit(1)
                                         if artist.verified {
                                             Image(systemName: "checkmark.seal.fill")
                                                 .font(.caption2)
-                                                .foregroundStyle(ZrpColor.blue)
+                                                .foregroundStyle(DuskVornColor.blue)
                                         }
                                     }
                                 }
@@ -264,7 +264,7 @@ struct MusicHomeView: View {
                             .accessibilityElement(children: .combine)
                         }
                     }
-                    .padding(.horizontal, ZrpSpacing.lg)
+                    .padding(.horizontal, DuskVornSpacing.lg)
                 }
             }
         }
@@ -274,20 +274,20 @@ struct MusicHomeView: View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
-            Spacer(minLength: ZrpSpacing.md)
+                .foregroundStyle(DuskVornColor.onSurface)
+            Spacer(minLength: DuskVornSpacing.md)
             if let seeAll {
                 Button {
                     navigator.push(seeAll)
                 } label: {
                     Text(.musicShellSeeAll)
                         .font(.footnote.weight(.medium))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 }
 
@@ -303,9 +303,9 @@ struct TrackRowView: View {
     var onToggleLike: () -> Void
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button(action: onPlay) {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     ZStack {
                         TrackArtworkView(url: track.artworkURL, side: 48)
                         if isCurrent {
@@ -320,12 +320,12 @@ struct TrackRowView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: track.title)
                             .font(.subheadline.weight(isCurrent ? .semibold : .regular))
-                            .foregroundStyle(isCurrent ? ZrpColor.red : ZrpColor.onSurface)
+                            .foregroundStyle(isCurrent ? DuskVornColor.red : DuskVornColor.onSurface)
                             .lineLimit(1)
-                        HStack(spacing: ZrpSpacing.xs) {
+                        HStack(spacing: DuskVornSpacing.xs) {
                             Text(verbatim: track.artistName)
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .lineLimit(1)
                             if track.explicit {
                                 Text(verbatim: "E")
@@ -334,8 +334,8 @@ struct TrackRowView: View {
                                     // accessibility text size.
                                     .font(.caption2.weight(.bold))
                                     .padding(.horizontal, 3)
-                                    .background(ZrpColor.surfaceHighest)
-                                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                    .background(DuskVornColor.surfaceHighest)
+                                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                     .clipShape(RoundedRectangle(cornerRadius: 2))
                                     .accessibilityLabel(Text(.iosMusicExplicit))
                             }
@@ -346,7 +346,7 @@ struct TrackRowView: View {
 
                     Text(verbatim: NowPlayingView.timeLabel(Double(track.durationSec ?? 0)))
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .contentShape(Rectangle())
             }
@@ -358,8 +358,8 @@ struct TrackRowView: View {
             Button(action: onToggleLike) {
                 Image(systemName: isLiked ? "heart.fill" : "heart")
                     .font(.subheadline)
-                    .foregroundStyle(isLiked ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(isLiked ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -367,6 +367,6 @@ struct TrackRowView: View {
                 Text(isLiked ? L10nKey.iosA11yUnlikeTrack : L10nKey.iosA11yLikeTrack)
             )
         }
-        .padding(.horizontal, ZrpSpacing.lg)
+        .padding(.horizontal, DuskVornSpacing.lg)
     }
 }

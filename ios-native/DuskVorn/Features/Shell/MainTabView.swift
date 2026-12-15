@@ -203,7 +203,7 @@ private struct CurrentUserProfileView: View {
             ProfileView(username: username)
         } else {
             TimelineStateView.loading()
-                .background(ZrpColor.background.ignoresSafeArea())
+                .background(DuskVornColor.background.ignoresSafeArea())
         }
     }
 }

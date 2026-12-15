@@ -36,7 +36,7 @@ struct PostDetailView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.iosPostDetailTitle))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) { composer }
@@ -103,14 +103,14 @@ struct PostDetailView: View {
                     // feed card: each post costs its own request for the
                     // rows, which a timeline should not pay per card.
                     PostReactionsView(postId: post.id, viewerId: session.currentUser?.id)
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .padding(.bottom, ZrpSpacing.md)
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .padding(.bottom, DuskVornSpacing.md)
 
                     engagementLinks(for: post)
 
                     commentsSection
                 }
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
             .refreshable { await viewModel.refresh() }
@@ -158,16 +158,16 @@ struct PostDetailView: View {
             // what separates "closed" from "none yet".
             Text(.postDetailCommentsDisabled)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .frame(maxWidth: .infinity)
-                .padding(ZrpSpacing.xl)
+                .padding(DuskVornSpacing.xl)
         } else {
             switch viewModel.commentsPhase {
             case .idle, .loading:
                 ProgressView()
-                    .tint(ZrpColor.onSurfaceMuted)
+                    .tint(DuskVornColor.onSurfaceMuted)
                     .frame(maxWidth: .infinity)
-                    .padding(ZrpSpacing.xl)
+                    .padding(DuskVornSpacing.xl)
 
             case .failed(let error):
                 TimelineStateView.error(error) {
@@ -246,28 +246,28 @@ struct PostDetailView: View {
         Button {
             navigator.push(route)
         } label: {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 Image(systemName: systemImage)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 Text(title)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 Text(verbatim: CountFormatting.exact(count))
                     .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 Image(systemName: "chevron.forward")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
     }
@@ -280,8 +280,8 @@ struct PostDetailView: View {
 
             if viewModel.isLoadingMoreComments {
                 ProgressView()
-                    .tint(ZrpColor.onSurfaceMuted)
-                    .padding(ZrpSpacing.lg)
+                    .tint(DuskVornColor.onSurfaceMuted)
+                    .padding(DuskVornSpacing.lg)
             }
         }
     }
@@ -328,25 +328,25 @@ struct PostDetailView: View {
         if viewModel.areCommentsEnabled {
             VStack(spacing: 0) {
                 if let target = viewModel.replyTarget {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         Text(.iosCommentReplyingTo, ["name": target.author.displayName])
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                         Spacer(minLength: 0)
                         Button {
                             viewModel.cancelReply()
                         } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                         .accessibilityLabel(Text(.iosCommentCancelReply))
                     }
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.top, ZrpSpacing.sm)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.top, DuskVornSpacing.sm)
                 }
 
-                HStack(alignment: .bottom, spacing: ZrpSpacing.md) {
+                HStack(alignment: .bottom, spacing: DuskVornSpacing.md) {
                     TextField(
                         L10n.string(
                             viewModel.replyTarget == nil
@@ -361,18 +361,18 @@ struct PostDetailView: View {
                     // Same treatment as the chat composer: explicit text
                     // colour on the elevated surface, brand caret, a
                     // focus ring, and a 44pt minimum height.
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .tint(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .tint(DuskVornColor.red)
                     .lineLimit(1...5)
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .padding(.vertical, ZrpSpacing.sm)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .padding(.vertical, DuskVornSpacing.sm)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous)
+                        RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous)
                             .strokeBorder(
-                                isComposerFocused ? ZrpColor.red : ZrpColor.outline,
+                                isComposerFocused ? DuskVornColor.red : DuskVornColor.outline,
                                 lineWidth: 1
                             )
                     )
@@ -381,13 +381,13 @@ struct PostDetailView: View {
                         Task { await viewModel.submit() }
                     } label: {
                         if viewModel.isSubmitting {
-                            ProgressView().tint(ZrpColor.red)
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                            ProgressView().tint(DuskVornColor.red)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                         } else {
                             Image(systemName: "arrow.up.circle.fill")
                                 .font(.title2)
-                                .foregroundStyle(canSubmitComment ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .foregroundStyle(canSubmitComment ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                                 .contentShape(Rectangle())
                         }
                     }
@@ -395,8 +395,8 @@ struct PostDetailView: View {
                     .disabled(viewModel.isSubmitting || !canSubmitComment)
                     .accessibilityLabel(Text(.postDetailReply))
                 }
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.vertical, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.sm)
             }
             .background(.bar)
         }
@@ -408,7 +408,7 @@ struct PostDetailView: View {
 
     private func editSheet(for comment: Comment) -> some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 TextField(
                     L10n.string(.postDetailCommentPlaceholder),
                     text: $editDraft,
@@ -416,13 +416,13 @@ struct PostDetailView: View {
                 )
                 .font(.body)
                 .lineLimit(3...10)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                 Spacer()
             }
-            .padding(ZrpSpacing.lg)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .padding(DuskVornSpacing.lg)
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.iosCommentEditTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

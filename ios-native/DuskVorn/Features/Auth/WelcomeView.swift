@@ -20,15 +20,15 @@ struct WelcomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: ZrpSpacing.xl) {
-                Spacer(minLength: ZrpSpacing.xxl)
+            VStack(spacing: DuskVornSpacing.xl) {
+                Spacer(minLength: DuskVornSpacing.xxl)
                 hero
-                Spacer(minLength: ZrpSpacing.lg)
+                Spacer(minLength: DuskVornSpacing.lg)
                 actions
-                Spacer(minLength: ZrpSpacing.lg)
+                Spacer(minLength: DuskVornSpacing.lg)
             }
-            .padding(.horizontal, ZrpSpacing.xl)
-            .padding(.vertical, ZrpSpacing.xxl)
+            .padding(.horizontal, DuskVornSpacing.xl)
+            .padding(.vertical, DuskVornSpacing.xxl)
             // The same reading width the sign-in form uses, so the two
             // do not jump in size as one replaces the other.
             .frame(maxWidth: 420)
@@ -38,7 +38,7 @@ struct WelcomeView: View {
             // top of a tall display.
             .frame(minHeight: minimumContentHeight)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .scrollBounceBehavior(.basedOnSize)
         .sheet(isPresented: $isSigningIn) {
             NavigationStack {
@@ -91,7 +91,7 @@ struct WelcomeView: View {
     // MARK: - Hero
 
     private var hero: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             // The official DuskVorn mark, used exactly as the project ships
             // it - not recoloured, cropped or redrawn.
             Image("DuskVornLogo")
@@ -100,15 +100,15 @@ struct WelcomeView: View {
                 .frame(width: 120, height: 120)
                 .accessibilityHidden(true)
 
-            VStack(spacing: ZrpSpacing.sm) {
+            VStack(spacing: DuskVornSpacing.sm) {
                 Text(.authWelcomeTitle)
                     .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .multilineTextAlignment(.center)
 
                 Text(.aboutSubtitle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -119,17 +119,17 @@ struct WelcomeView: View {
     // MARK: - Actions
 
     private var actions: some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Button {
                 isRegistering = true
             } label: {
                 Text(.authCreateAccount)
                     .font(.headline)
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget + 4)
-                    .background(ZrpColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget + 4)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
             .buttonStyle(.plain)
 
@@ -139,13 +139,13 @@ struct WelcomeView: View {
                 Text(.authSignIn)
                     .font(.headline)
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget + 4)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget + 4)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                            .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                        RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                            .strokeBorder(DuskVornColor.outline, lineWidth: 1)
                     )
             }
             .buttonStyle(.plain)
@@ -159,20 +159,20 @@ struct WelcomeView: View {
     /// The "or" rule the website's own login page draws between the form
     /// and the third-party buttons.
     private var divider: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             line
             Text(.authOr)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             line
         }
-        .padding(.vertical, ZrpSpacing.xs)
+        .padding(.vertical, DuskVornSpacing.xs)
         .accessibilityHidden(true)
     }
 
     private var line: some View {
         Rectangle()
-            .fill(ZrpColor.outline)
+            .fill(DuskVornColor.outline)
             .frame(height: 1)
             .frame(maxWidth: .infinity)
     }

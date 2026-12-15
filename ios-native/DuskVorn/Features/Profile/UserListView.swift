@@ -118,7 +118,7 @@ struct UserListView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(source.titleKey))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadIfNeeded() }
@@ -133,11 +133,11 @@ struct UserListView: View {
                 }
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.refresh() }
@@ -147,27 +147,27 @@ struct UserListView: View {
         Button {
             navigator.push(.profile(username: user.username))
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 AvatarView(
                     url: user.avatarUrl,
                     displayName: user.displayName,
-                    size: ZrpMetrics.avatarMedium
+                    size: DuskVornMetrics.avatarMedium
                 )
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: user.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         VerifiedBadge(badgeType: user.badgeType, size: 12)
                     }
                     Text(verbatim: user.handle)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     if let bio = user.bio, !bio.isEmpty {
                         Text(verbatim: bio)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(2)
                             .padding(.top, 2)
                     }
@@ -184,20 +184,20 @@ struct UserListView: View {
                 if user.isFollowing {
                     Text(.iosA11yFollowingState)
                         .font(.caption.weight(.medium))
-                        .padding(.horizontal, ZrpSpacing.sm)
-                        .padding(.vertical, ZrpSpacing.xs)
-                        .background(ZrpColor.surfaceHighest)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .padding(.horizontal, DuskVornSpacing.sm)
+                        .padding(.vertical, DuskVornSpacing.xs)
+                        .background(DuskVornColor.surfaceHighest)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .clipShape(Capsule())
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(.iosA11yOpenProfile, ["name": user.displayName]))

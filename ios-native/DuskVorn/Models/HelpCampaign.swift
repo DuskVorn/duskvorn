@@ -1,6 +1,6 @@
 import Foundation
 
-/// A ZRP HELP campaign, as `GET /api/help` and `GET /api/help/{id}`
+/// A DuskVorn HELP campaign, as `GET /api/help` and `GET /api/help/{id}`
 /// return it.
 ///
 /// Money amounts arrive as strings because the columns are Prisma

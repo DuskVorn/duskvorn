@@ -97,7 +97,7 @@ struct ModerationListView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(kind.titleKey))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -119,50 +119,50 @@ struct ModerationListView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 Text(kind.explanationKey)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.vertical, ZrpSpacing.md)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.md)
 
                 if let actionError {
                     Text(verbatim: actionError)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .padding(.bottom, ZrpSpacing.sm)
+                        .foregroundStyle(DuskVornColor.red)
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .padding(.bottom, DuskVornSpacing.sm)
                 }
 
                 ForEach(users) { user in
                     row(user)
-                    Divider().overlay(ZrpColor.outlineFaint)
+                    Divider().overlay(DuskVornColor.outlineFaint)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
     }
 
     private func row(_ user: ModeratedUser) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             Button {
                 navigator.push(.profile(username: user.username))
             } label: {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     AvatarView(
                         url: user.avatarUrl,
                         displayName: user.displayName,
-                        size: ZrpMetrics.avatarMedium
+                        size: DuskVornMetrics.avatarMedium
                     )
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: user.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         if let since = user.since {
                             Text(kind.sinceKey, ["date": ModerationDateFormat.day(since)])
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
                     Spacer(minLength: 0)
@@ -176,17 +176,17 @@ struct ModerationListView: View {
             } label: {
                 Text(kind.undoKey)
                     .font(.footnote.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceHighest)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceHighest)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .clipShape(Capsule())
             }
             .buttonStyle(.plain)
             .disabled(working.contains(user.id))
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
     }
 
     /// Both routes are toggles, so undoing is the same call that created

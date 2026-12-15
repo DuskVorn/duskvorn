@@ -73,7 +73,7 @@ struct SupportTicketsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.supportTicketsPageTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -138,7 +138,7 @@ struct SupportTicketsView: View {
     }
 
     private var empty: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             TimelineStateView.empty(
                 systemImage: "lifepreserver",
                 title: .supportTicketsNoTickets,
@@ -147,13 +147,13 @@ struct SupportTicketsView: View {
             Button { isComposing = true } label: {
                 Text(.supportTicketsCreateFirst)
                     .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.xl)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.red)
+                    .padding(.horizontal, DuskVornSpacing.xl)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.red)
                     .foregroundStyle(.white)
                     .clipShape(Capsule())
             }
-            .padding(.bottom, ZrpSpacing.xxl)
+            .padding(.bottom, DuskVornSpacing.xxl)
         }
     }
 
@@ -164,7 +164,7 @@ struct SupportTicketsView: View {
                     row(ticket)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -174,11 +174,11 @@ struct SupportTicketsView: View {
         Button {
             navigator.push(.supportTicket(id: ticket.id))
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: ticket.subject)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.leading)
                         .lineLimit(2)
                     Spacer(minLength: 0)
@@ -187,31 +187,31 @@ struct SupportTicketsView: View {
 
                 // Separated by spacing rather than punctuation, so
                 // nothing here is a user-facing string this app invented.
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     if let key = ticket.category.titleKey {
-                        HStack(spacing: ZrpSpacing.xs) {
+                        HStack(spacing: DuskVornSpacing.xs) {
                             Text(.supportTicketsCategoryPrefix)
                             Text(key)
                         }
                     }
                     Text(verbatim: RelativeTime.compact(from: ticket.createdAt))
                     if ticket.replyCount > 0 {
-                        HStack(spacing: ZrpSpacing.xs) {
+                        HStack(spacing: DuskVornSpacing.xs) {
                             Text(verbatim: CountFormatting.exact(ticket.replyCount))
                             Text(.supportTicketsRepliesSuffix)
                         }
                     }
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         // A context menu rather than a swipe action: swipe actions only
         // exist inside a `List`, and this is a `LazyVStack`, so one here
@@ -242,11 +242,11 @@ struct StatusChip: View {
 
     private var tint: Color {
         switch status {
-        case .open: return ZrpColor.red
-        case .inProgress: return ZrpColor.blue
-        case .awaitingReply: return ZrpColor.amber
-        case .resolved: return ZrpColor.green
-        case .closed, .unknown: return ZrpColor.onSurfaceMuted
+        case .open: return DuskVornColor.red
+        case .inProgress: return DuskVornColor.blue
+        case .awaitingReply: return DuskVornColor.amber
+        case .resolved: return DuskVornColor.green
+        case .closed, .unknown: return DuskVornColor.onSurfaceMuted
         }
     }
 
@@ -255,7 +255,7 @@ struct StatusChip: View {
             Text(key)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(tint)
-                .padding(.horizontal, ZrpSpacing.sm)
+                .padding(.horizontal, DuskVornSpacing.sm)
                 .padding(.vertical, 2)
                 .background(tint.opacity(0.12), in: Capsule())
                 .overlay(Capsule().strokeBorder(tint.opacity(0.25), lineWidth: 1))

@@ -1,6 +1,6 @@
 import Foundation
 
-/// ZRP Market Plus categories.
+/// DuskVorn Market Plus categories.
 ///
 /// A fixed server-side enum (`CATEGORIES` in `src/app/api/listings/route.ts`)
 /// with no endpoint to fetch it, so the website hardcodes the same seven

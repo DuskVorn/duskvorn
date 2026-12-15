@@ -124,7 +124,7 @@ struct NotificationsView: View {
                 } else {
                     VStack(spacing: 0) {
                         filterChips
-                        Divider().overlay(ZrpColor.outline)
+                        Divider().overlay(DuskVornColor.outline)
                         if viewModel.visible.isEmpty {
                             // The inbox has notifications; this filter
                             // has none. Saying "no notifications yet"
@@ -142,7 +142,7 @@ struct NotificationsView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.notificationsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -157,7 +157,7 @@ struct NotificationsView: View {
     /// undifferentiated list.
     private var filterChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 ForEach(NotificationFilter.allCases) { option in
                     let selected = viewModel.filter == option
 
@@ -168,13 +168,13 @@ struct NotificationsView: View {
                     } label: {
                         Text(option.titleKey)
                             .font(.subheadline.weight(selected ? .semibold : .regular))
-                            .foregroundStyle(selected ? .white : ZrpColor.onSurfaceMuted)
-                            .padding(.horizontal, ZrpSpacing.lg)
-                            .padding(.vertical, ZrpSpacing.sm)
-                            .frame(minHeight: ZrpMetrics.minTouchTarget)
+                            .foregroundStyle(selected ? .white : DuskVornColor.onSurfaceMuted)
+                            .padding(.horizontal, DuskVornSpacing.lg)
+                            .padding(.vertical, DuskVornSpacing.sm)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
                             .background(
                                 Capsule().fill(
-                                    selected ? ZrpColor.red : ZrpColor.surfaceElevated
+                                    selected ? DuskVornColor.red : DuskVornColor.surfaceElevated
                                 )
                             )
                             .contentShape(Capsule())
@@ -185,10 +185,10 @@ struct NotificationsView: View {
                     )
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
-        .background(ZrpColor.background)
+        .background(DuskVornColor.background)
     }
 
     private var list: some View {
@@ -198,7 +198,7 @@ struct NotificationsView: View {
                     row(notification)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -211,7 +211,7 @@ struct NotificationsView: View {
         Button {
             if let destination { navigator.push(destination) }
         } label: {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 Image(systemName: notification.kind.systemImage)
                     .font(.subheadline)
                     .foregroundStyle(tint(for: notification.kind))
@@ -228,7 +228,7 @@ struct NotificationsView: View {
                         AvatarView(
                             url: author.avatarUrl,
                             displayName: author.displayName,
-                            size: ZrpMetrics.avatarSmall
+                            size: DuskVornMetrics.avatarSmall
                         )
                     }
                     .buttonStyle(.plain)
@@ -245,21 +245,21 @@ struct NotificationsView: View {
                     if let post = notification.post, !post.content.isEmpty {
                         Text(verbatim: post.content)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(2)
                     }
                     Text(verbatim: RelativeTime.compact(from: notification.createdAt))
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             // Unread rows get a faint wash, the same signal the website
             // uses, and it persists for this viewing even though the
             // route has already marked them read.
-            .background(notification.read ? ZrpColor.background : ZrpColor.surfaceElevated)
+            .background(notification.read ? DuskVornColor.background : DuskVornColor.surfaceElevated)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -269,7 +269,7 @@ struct NotificationsView: View {
         // tapped would be worse than one that plainly is not tappable.
         .disabled(destination == nil)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
     }
@@ -283,21 +283,21 @@ struct NotificationsView: View {
                     + Text(verbatim: " ")
                     + Text(actionKey).font(.subheadline)
             )
-            .foregroundStyle(ZrpColor.onSurface)
+            .foregroundStyle(DuskVornColor.onSurface)
         } else {
             // No action phrase for this type, exactly as on web.
             Text(verbatim: name)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
         }
     }
 
     private func tint(for kind: NotificationKind) -> Color {
         switch kind {
-        case .like: return ZrpColor.red
-        case .comment, .reply: return ZrpColor.blue
-        case .follow, .followBack, .followRequest, .repost: return ZrpColor.green
-        default: return ZrpColor.onSurfaceMuted
+        case .like: return DuskVornColor.red
+        case .comment, .reply: return DuskVornColor.blue
+        case .follow, .followBack, .followRequest, .repost: return DuskVornColor.green
+        default: return DuskVornColor.onSurfaceMuted
         }
     }
 

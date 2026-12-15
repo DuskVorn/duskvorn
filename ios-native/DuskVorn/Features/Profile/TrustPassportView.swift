@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The ZRP Trust Passport for one account.
+/// The DuskVorn Trust Passport for one account.
 ///
 /// Every number on this screen comes from the route. The backend's own
 /// comment is explicit that a client must never calculate the score, so
@@ -39,7 +39,7 @@ struct TrustPassportView: View {
                 TimelineStateView.loading()
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.trustHeaderTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -47,7 +47,7 @@ struct TrustPassportView: View {
 
     private func content(_ passport: TrustPassport) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 header(passport)
                 scoreRing(passport.passport)
                 stats(passport)
@@ -55,54 +55,54 @@ struct TrustPassportView: View {
                 signalSections(passport)
                 footnotes
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .refreshable { await load() }
     }
 
     private func header(_ passport: TrustPassport) -> some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             AvatarView(
                 url: passport.user.avatarUrl,
                 displayName: passport.user.displayName,
-                size: ZrpMetrics.avatarMedium
+                size: DuskVornMetrics.avatarMedium
             )
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(verbatim: passport.user.displayName)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     VerifiedBadge(badgeType: passport.user.badgeType, size: 14)
                 }
                 Text(.trustHeaderSubtitle)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             Spacer(minLength: 0)
         }
     }
 
     private func scoreRing(_ score: TrustScore) -> some View {
-        HStack(spacing: ZrpSpacing.xl) {
+        HStack(spacing: DuskVornSpacing.xl) {
             ZStack {
                 Circle()
-                    .stroke(ZrpColor.surfaceHighest, lineWidth: 10)
+                    .stroke(DuskVornColor.surfaceHighest, lineWidth: 10)
                 Circle()
                     .trim(from: 0, to: score.fraction)
                     .stroke(
-                        ZrpColor.red,
+                        DuskVornColor.red,
                         style: StrokeStyle(lineWidth: 10, lineCap: .round)
                     )
                     .rotationEffect(.degrees(-90))
                 VStack(spacing: 0) {
                     Text(verbatim: CountFormatting.exact(score.score))
                         .font(.title.weight(.bold).monospacedDigit())
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(.trustOutOf100)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
             .frame(width: 120, height: 120)
@@ -112,7 +112,7 @@ struct TrustPassportView: View {
                 Text(verbatim: "\(CountFormatting.exact(score.score)) / \(CountFormatting.exact(score.maxScore))")
             )
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 if !score.levelLabel.isEmpty {
                     // The level's name is the backend's, in English -
                     // there is no dictionary of them to translate
@@ -120,18 +120,18 @@ struct TrustPassportView: View {
                     // values it can add to.
                     Text(verbatim: score.levelLabel)
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
                 Text(.trustScoreFootnote)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             Spacer(minLength: 0)
         }
     }
 
     private func stats(_ passport: TrustPassport) -> some View {
-        HStack(spacing: ZrpSpacing.xl) {
+        HStack(spacing: DuskVornSpacing.xl) {
             stat(.trustStatPosts, value: passport.counts.posts)
             stat(.trustStatFollowers, value: passport.counts.followers)
             stat(.trustStatOnZrp, value: passport.user.accountAgeMonths)
@@ -142,59 +142,59 @@ struct TrustPassportView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: CountFormatting.compact(value) ?? "0")
                 .font(.headline.monospacedDigit())
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(title)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
     private func accountHistory(_ user: TrustUser) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(.trustAccountHistoryTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             if let createdAt = user.createdAt {
                 Text(.trustJoinedIn, [
                     "date": createdAt.formatted(date: .abbreviated, time: .omitted),
                 ])
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(.trustAccountAgeLabel)
                 Text(.trustDaysSuffix, ["days": CountFormatting.exact(user.accountAgeDays)])
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(.trustAccountAgeFootnote)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 
     @ViewBuilder
     private func signalSections(_ passport: TrustPassport) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
             Text(.trustTrustSignalsTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.trustTrustSignalsSubtitle)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             ForEach(Self.categories, id: \.self) { category in
                 let matching = passport.signals.filter { $0.category == category }
                 if !matching.isEmpty {
-                    VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+                    VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                         // The category name is the backend's constant,
                         // not a label - shown as it comes rather than
                         // invented wording for it.
-                        Text(verbatim: category.capitalized)
+                        Text(verbatim: category == "ZRP" ? "DuskVorn" : category.capitalized)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         ForEach(matching) { signal in
                             signalRow(signal)
                         }
@@ -216,10 +216,10 @@ struct TrustPassportView: View {
             if !passport.additionalSignals.isEmpty {
                 Text(.trustAdditionalSignalsHeading)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Text(.trustAdditionalSignalsNote)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 ForEach(passport.additionalSignals) { signal in
                     signalRow(signal)
                 }
@@ -228,43 +228,43 @@ struct TrustPassportView: View {
     }
 
     private func signalRow(_ signal: TrustSignal) -> some View {
-        HStack(alignment: .top, spacing: ZrpSpacing.md) {
+        HStack(alignment: .top, spacing: DuskVornSpacing.md) {
             Image(systemName: signal.verified ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(signal.verified ? ZrpColor.green : ZrpColor.onSurfaceMuted)
+                .foregroundStyle(signal.verified ? DuskVornColor.green : DuskVornColor.onSurfaceMuted)
             VStack(alignment: .leading, spacing: 2) {
                 // Server-provided English: the route hardcodes these
                 // titles, so they are not translated here and are not
                 // rewritten either.
                 Text(verbatim: signal.title)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 if let description = signal.description, !description.isEmpty {
                     Text(verbatim: description)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
             Spacer(minLength: 0)
             if signal.maxPoints > 0 {
                 Text(verbatim: "\(signal.points)/\(signal.maxPoints)")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
         }
         .accessibilityElement(children: .combine)
     }
 
     private var footnotes: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.trustWhatItMeansTitle)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(.trustWhatItMeansDesc)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(.trustTransparencyNotice)
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 

@@ -20,23 +20,23 @@ struct MiniPlayerView: View {
                     // is where it is changed.
                     GeometryReader { geometry in
                         Rectangle()
-                            .fill(ZrpColor.red)
+                            .fill(DuskVornColor.red)
                             .frame(width: geometry.size.width * progressFraction)
                     }
                     .frame(height: 2)
-                    .background(ZrpColor.outline)
+                    .background(DuskVornColor.outline)
 
-                    HStack(spacing: ZrpSpacing.md) {
+                    HStack(spacing: DuskVornSpacing.md) {
                         TrackArtworkView(url: track.artworkURL, side: 40)
 
                         VStack(alignment: .leading, spacing: 1) {
                             Text(verbatim: track.title)
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .lineLimit(1)
                             Text(verbatim: track.artistName)
                                 .font(.caption2)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .lineLimit(1)
                         }
 
@@ -47,10 +47,10 @@ struct MiniPlayerView: View {
                         } label: {
                             Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
                                 .font(.title3)
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .frame(
-                                    width: ZrpMetrics.minTouchTarget,
-                                    height: ZrpMetrics.minTouchTarget
+                                    width: DuskVornMetrics.minTouchTarget,
+                                    height: DuskVornMetrics.minTouchTarget
                                 )
                                 .contentShape(Rectangle())
                         }
@@ -64,10 +64,10 @@ struct MiniPlayerView: View {
                         } label: {
                             Image(systemName: "forward.fill")
                                 .font(.subheadline)
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .frame(
-                                    width: ZrpMetrics.minTouchTarget,
-                                    height: ZrpMetrics.minTouchTarget
+                                    width: DuskVornMetrics.minTouchTarget,
+                                    height: DuskVornMetrics.minTouchTarget
                                 )
                                 .contentShape(Rectangle())
                         }
@@ -84,18 +84,18 @@ struct MiniPlayerView: View {
                         } label: {
                             Image(systemName: "xmark")
                                 .font(.subheadline)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .frame(
-                                    width: ZrpMetrics.minTouchTarget,
-                                    height: ZrpMetrics.minTouchTarget
+                                    width: DuskVornMetrics.minTouchTarget,
+                                    height: DuskVornMetrics.minTouchTarget
                                 )
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(Text(.musicPlayerDismissAria))
                     }
-                    .padding(.horizontal, ZrpSpacing.md)
-                    .padding(.vertical, ZrpSpacing.sm)
+                    .padding(.horizontal, DuskVornSpacing.md)
+                    .padding(.vertical, DuskVornSpacing.sm)
                 }
                 .background(.bar)
                 .contentShape(Rectangle())
@@ -116,7 +116,7 @@ struct TrackArtworkView: View {
 
     let url: String?
     var side: CGFloat = 56
-    var cornerRadius: CGFloat = ZrpRadius.sm
+    var cornerRadius: CGFloat = DuskVornRadius.sm
 
     var body: some View {
         Group {
@@ -131,10 +131,10 @@ struct TrackArtworkView: View {
 
     private var placeholder: some View {
         ZStack {
-            ZrpColor.surfaceHighest
+            DuskVornColor.surfaceHighest
             Image(systemName: "music.note")
                 .font(.system(size: side * 0.35))
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 }

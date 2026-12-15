@@ -13,7 +13,7 @@ import SwiftUI
 ///    `verifyCredentials`). Pretending otherwise would send someone to a
 ///    sign-in that cannot succeed yet.
 
-/// ZRP platform policy: minimum age 16, enforced server-side in
+/// DuskVorn platform policy: minimum age 16, enforced server-side in
 /// `POST /api/auth/register` for any request that supplies a birthdate -
 /// required outright for this app. A free function (not a
 /// `RegisterViewModel` method) so it is testable without constructing
@@ -166,7 +166,7 @@ struct RegisterView: View {
                 form
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.authCreateAccount))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -183,10 +183,10 @@ struct RegisterView: View {
 
     private var form: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(.authJoinCommunity)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 field(.authFullName, text: $viewModel.name)
                     .textContentType(.name)
@@ -199,22 +199,22 @@ struct RegisterView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     ZrpSecureField(
                         prompt: L10n.string(.authCreatePassword),
                         text: $viewModel.password,
                         contentType: .newPassword
                     )
-                    .padding(.leading, ZrpSpacing.md)
-                    .padding(.trailing, ZrpSpacing.xs)
-                    .padding(.vertical, ZrpSpacing.xs)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .padding(.leading, DuskVornSpacing.md)
+                    .padding(.trailing, DuskVornSpacing.xs)
+                    .padding(.vertical, DuskVornSpacing.xs)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
                     Text(.authPasswordMinLength)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 birthdateField
@@ -224,7 +224,7 @@ struct RegisterView: View {
                 if let errorText = viewModel.errorText {
                     Text(verbatim: errorText)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -234,10 +234,10 @@ struct RegisterView: View {
                     Text(viewModel.isSubmitting ? L10nKey.authCreatingAccount : L10nKey.authCreateAccount)
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(viewModel.canSubmit ? ZrpColor.red : ZrpColor.surfaceHighest)
-                        .foregroundStyle(viewModel.canSubmit ? .white : ZrpColor.onSurfaceMuted)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(viewModel.canSubmit ? DuskVornColor.red : DuskVornColor.surfaceHighest)
+                        .foregroundStyle(viewModel.canSubmit ? .white : DuskVornColor.onSurfaceMuted)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(!viewModel.canSubmit)
@@ -245,43 +245,43 @@ struct RegisterView: View {
                 Button { dismiss() } label: {
                     Text(.authAlreadyHaveAccount)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .buttonStyle(.plain)
                 .frame(maxWidth: .infinity)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
 
     private var usernameField: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             HStack {
                 field(.authUsername, text: $viewModel.username)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .onChange(of: viewModel.username) { _, _ in viewModel.usernameChanged() }
                 if viewModel.isCheckingUsername {
-                    ProgressView().tint(ZrpColor.red)
+                    ProgressView().tint(DuskVornColor.red)
                 }
             }
 
             if let availability = viewModel.availability {
                 if availability.invalid {
-                    status(.iosAuthUsernameInvalid, color: ZrpColor.onSurfaceMuted)
+                    status(.iosAuthUsernameInvalid, color: DuskVornColor.onSurfaceMuted)
                 } else if availability.available {
-                    status(.iosAuthUsernameAvailable, color: ZrpColor.green)
+                    status(.iosAuthUsernameAvailable, color: DuskVornColor.green)
                 } else {
-                    status(.iosAuthUsernameTaken, color: ZrpColor.red)
+                    status(.iosAuthUsernameTaken, color: DuskVornColor.red)
                     // The route has already checked these are free, so
                     // tapping one cannot land on another collision.
                     if !availability.suggestions.isEmpty {
                         Text(.iosAuthUsernameSuggestions)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        HStack(spacing: ZrpSpacing.sm) {
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        HStack(spacing: DuskVornSpacing.sm) {
                             ForEach(availability.suggestions, id: \.self) { suggestion in
                                 Button {
                                     viewModel.username = suggestion
@@ -289,10 +289,10 @@ struct RegisterView: View {
                                 } label: {
                                     Text(verbatim: suggestion)
                                         .font(.caption.weight(.medium))
-                                        .padding(.horizontal, ZrpSpacing.md)
-                                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                                        .background(ZrpColor.surfaceHighest)
-                                        .foregroundStyle(ZrpColor.onSurface)
+                                        .padding(.horizontal, DuskVornSpacing.md)
+                                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                                        .background(DuskVornColor.surfaceHighest)
+                                        .foregroundStyle(DuskVornColor.onSurface)
                                         .clipShape(Capsule())
                                 }
                                 .buttonStyle(.plain)
@@ -311,7 +311,7 @@ struct RegisterView: View {
     /// to an old-enough date and then actually used the wheel, which
     /// `DatePicker` always permits down to its range's edge.
     private var birthdateField: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             DatePicker(
                 selection: $viewModel.birthdate,
                 in: ...viewModel.latestAllowedBirthdate,
@@ -319,32 +319,32 @@ struct RegisterView: View {
             ) {
                 Text(.iosAuthDateOfBirth)
             }
-            .padding(.horizontal, ZrpSpacing.md)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(.horizontal, DuskVornSpacing.md)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
 
             if !viewModel.isOldEnough {
-                status(.iosAuthAgeTooYoung, color: ZrpColor.red)
+                status(.iosAuthAgeTooYoung, color: DuskVornColor.red)
             }
         }
     }
 
     private var termsToggle: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Toggle(isOn: $viewModel.termsAccepted) {
                 Text(.iosAuthAgeTermsAgree)
                     .font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .toggleStyle(.switch)
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
 
             Button { showTerms = true } label: {
                 Text(.footerTermsOfService)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(ZrpColor.red)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget, alignment: .leading)
+                    .foregroundStyle(DuskVornColor.red)
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget, alignment: .leading)
             }
             .buttonStyle(.plain)
         }
@@ -360,9 +360,9 @@ struct RegisterView: View {
     private func field(_ key: L10nKey, text: Binding<String>) -> some View {
         TextField(text: text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 }
 
@@ -381,35 +381,35 @@ struct VerificationSentView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Image(systemName: "envelope.badge")
                     .font(.largeTitle)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                     .accessibilityHidden(true)
 
                 Text(.authSignupSuccessTitle)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 Text(.authSignupSuccessBody, ["email": email])
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(.iosAuthVerifyOnWebNote)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(.authCheckSpam)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let message {
                     Text(verbatim: message.text)
                         .font(.footnote)
-                        .foregroundStyle(message.isError ? ZrpColor.red : ZrpColor.green)
+                        .foregroundStyle(message.isError ? DuskVornColor.red : DuskVornColor.green)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -417,16 +417,16 @@ struct VerificationSentView: View {
                     Text(isResending ? L10nKey.authResendVerificationSending : L10nKey.authResendVerification)
                         .font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.surfaceHighest)
-                        .foregroundStyle(ZrpColor.onSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.surfaceHighest)
+                        .foregroundStyle(DuskVornColor.onSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(isResending)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }

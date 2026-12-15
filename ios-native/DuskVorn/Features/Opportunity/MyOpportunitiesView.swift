@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The poster's side of ZRP OPPORTUNITY: listings you posted, and
+/// The poster's side of DuskVorn OPPORTUNITY: listings you posted, and
 /// applications you sent.
 ///
 /// Two routes behind one screen because they are two halves of the same
@@ -58,14 +58,14 @@ struct MyOpportunitiesView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
 
             switch tab {
             case .listings: listingsList
             case .applications: applicationsList
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.opportunityMyListings))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -151,20 +151,20 @@ struct MyOpportunitiesView: View {
                 )
             } else {
                 ScrollView {
-                    LazyVStack(spacing: ZrpSpacing.md) {
+                    LazyVStack(spacing: DuskVornSpacing.md) {
                         ForEach(listings) { listing in
                             listingRow(listing)
                         }
                         if listingsCursor != nil {
                             ProgressView()
-                                .tint(ZrpColor.red)
-                                .padding(ZrpSpacing.lg)
+                                .tint(DuskVornColor.red)
+                                .padding(DuskVornSpacing.lg)
                                 .task { await pageListings() }
                         }
                     }
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.bottom, ZrpSpacing.lg)
-                    .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.bottom, DuskVornSpacing.lg)
+                    .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                     .frame(maxWidth: .infinity)
                 }
                 .refreshable { await loadListings() }
@@ -173,17 +173,17 @@ struct MyOpportunitiesView: View {
     }
 
     private func listingRow(_ listing: MyOpportunityListing) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(alignment: .top, spacing: ZrpSpacing.sm) {
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.sm) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     if let typeKey = listing.type.titleKey {
                         Text(typeKey)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     Text(verbatim: listing.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
@@ -196,11 +196,11 @@ struct MyOpportunitiesView: View {
             if let reason = listing.rejectionReason, !reason.isEmpty {
                 Text(verbatim: reason)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 Button {
                     navigator.push(.opportunityApplicants(listingId: listing.id))
                 } label: {
@@ -212,11 +212,11 @@ struct MyOpportunitiesView: View {
                     .font(.caption)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
 
                 Text(verbatim: CountFormatting.exact(listing.applicationCount))
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 Spacer(minLength: 0)
 
@@ -227,7 +227,7 @@ struct MyOpportunitiesView: View {
                         .font(.caption)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
 
                 // Offered only while the route would honour it: it
                 // accepts CLOSED from the owner only on an ACTIVE
@@ -240,29 +240,29 @@ struct MyOpportunitiesView: View {
                             .font(.caption)
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
                 // Unconditional, unlike Close: the route places no status
                 // restriction on who may delete their own listing.
                 if deletingId == listing.id {
                     ProgressView()
-                        .tint(ZrpColor.red)
+                        .tint(DuskVornColor.red)
                 } else {
                     Button(role: .destructive) { pendingDelete = listing } label: {
                         Text(.actionDelete)
                             .font(.caption)
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                 }
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -284,20 +284,20 @@ struct MyOpportunitiesView: View {
                 )
             } else {
                 ScrollView {
-                    LazyVStack(spacing: ZrpSpacing.md) {
+                    LazyVStack(spacing: DuskVornSpacing.md) {
                         ForEach(applications) { application in
                             applicationRow(application)
                         }
                         if applicationsCursor != nil {
                             ProgressView()
-                                .tint(ZrpColor.red)
-                                .padding(ZrpSpacing.lg)
+                                .tint(DuskVornColor.red)
+                                .padding(DuskVornSpacing.lg)
                                 .task { await pageApplications() }
                         }
                     }
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.bottom, ZrpSpacing.lg)
-                    .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.bottom, DuskVornSpacing.lg)
+                    .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                     .frame(maxWidth: .infinity)
                 }
                 .refreshable { await loadApplications() }
@@ -306,18 +306,18 @@ struct MyOpportunitiesView: View {
     }
 
     private func applicationRow(_ application: MyOpportunityApplication) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(alignment: .top, spacing: ZrpSpacing.sm) {
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.sm) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     Text(verbatim: application.listing.title)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.leading)
                     if let organization = application.listing.organizationName,
                        !organization.isEmpty {
                         Text(verbatim: organization)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                 }
                 Spacer(minLength: 0)
@@ -327,12 +327,12 @@ struct MyOpportunitiesView: View {
             if let note = application.coverNote, !note.isEmpty {
                 Text(verbatim: note)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 Button {
                     navigator.push(.opportunityDetail(id: application.listing.id))
                 } label: {
@@ -340,7 +340,7 @@ struct MyOpportunitiesView: View {
                         .font(.caption)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
 
                 Spacer(minLength: 0)
 
@@ -354,15 +354,15 @@ struct MyOpportunitiesView: View {
                             .font(.caption)
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -385,8 +385,8 @@ struct MyOpportunitiesView: View {
     private func chip(_ key: L10nKey, tint: Color) -> some View {
         Text(key)
             .font(.caption2.weight(.semibold))
-            .padding(.horizontal, ZrpSpacing.sm)
-            .padding(.vertical, ZrpSpacing.xs)
+            .padding(.horizontal, DuskVornSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.xs)
             .background(tint.opacity(0.15))
             .foregroundStyle(tint)
             .clipShape(Capsule())
@@ -397,21 +397,21 @@ struct MyOpportunitiesView: View {
     /// over - rather than a new colour language invented here.
     private func statusTint(_ status: OpportunityStatus) -> Color {
         switch status {
-        case .pendingReview: return ZrpColor.amber
-        case .active: return ZrpColor.green
-        case .rejected, .removed: return ZrpColor.red
-        case .closed: return ZrpColor.blue
-        case .expired, .unknown: return ZrpColor.onSurfaceMuted
+        case .pendingReview: return DuskVornColor.amber
+        case .active: return DuskVornColor.green
+        case .rejected, .removed: return DuskVornColor.red
+        case .closed: return DuskVornColor.blue
+        case .expired, .unknown: return DuskVornColor.onSurfaceMuted
         }
     }
 
     private func applicationStatusTint(_ status: OpportunityApplicationStatus) -> Color {
         switch status {
-        case .pending: return ZrpColor.amber
-        case .reviewed: return ZrpColor.blue
-        case .accepted: return ZrpColor.green
-        case .rejected: return ZrpColor.red
-        case .withdrawn, .unknown: return ZrpColor.onSurfaceMuted
+        case .pending: return DuskVornColor.amber
+        case .reviewed: return DuskVornColor.blue
+        case .accepted: return DuskVornColor.green
+        case .rejected: return DuskVornColor.red
+        case .withdrawn, .unknown: return DuskVornColor.onSurfaceMuted
         }
     }
 

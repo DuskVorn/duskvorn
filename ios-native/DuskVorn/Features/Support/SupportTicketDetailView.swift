@@ -79,7 +79,7 @@ struct SupportTicketDetailView: View {
                 thread(ticket)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.supportTicketsPageTitle))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -99,7 +99,7 @@ struct SupportTicketDetailView: View {
     @ViewBuilder
     private func thread(_ ticket: SupportTicket) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 header(ticket)
 
                 if let message = ticket.message, !message.isEmpty {
@@ -122,8 +122,8 @@ struct SupportTicketDetailView: View {
 
                 closedNotice(ticket)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .safeAreaInset(edge: .bottom) {
@@ -134,44 +134,44 @@ struct SupportTicketDetailView: View {
     }
 
     private func header(_ ticket: SupportTicket) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(verbatim: ticket.subject)
                 .font(.title3.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(.supportTicketDetailStatusLabel)
                 StatusChip(status: ticket.status)
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if let key = ticket.category.titleKey {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(.supportTicketDetailCategoryLabel)
                     Text(key)
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             // Set by the server from the opener's plan, never chosen here.
             if let key = ticket.priority.titleKey {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(.supportTicketDetailPriorityLabel)
                     Text(key)
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(.supportTicketDetailCreatedLabel)
                 Text(verbatim: RelativeTime.compact(from: ticket.createdAt))
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -182,39 +182,39 @@ struct SupportTicketDetailView: View {
         fromSupport: Bool,
         isInternal: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 if fromSupport {
                     Text(.supportTicketDetailSupportBadge)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
                 if isInternal {
                     // Only ever returned to staff by the route; shown as
                     // what it is if it ever appears.
                     Text(.supportTicketDetailInternalNote)
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.amber)
+                        .foregroundStyle(DuskVornColor.amber)
                 }
                 Spacer(minLength: 0)
                 Text(verbatim: RelativeTime.compact(from: date))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
 
             Text(verbatim: message)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(fromSupport ? ZrpColor.surfaceElevated : ZrpColor.surface)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(fromSupport ? DuskVornColor.surfaceElevated : DuskVornColor.surface)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outlineFaint, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outlineFaint, lineWidth: 1)
         )
     }
 
@@ -233,15 +233,15 @@ struct SupportTicketDetailView: View {
     private func notice(_ key: L10nKey) -> some View {
         Text(key)
             .font(.footnote)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 
     private var composer: some View {
-        HStack(alignment: .bottom, spacing: ZrpSpacing.sm) {
+        HStack(alignment: .bottom, spacing: DuskVornSpacing.sm) {
             TextField(
                 L10n.string(.supportTicketDetailReplyPlaceholder),
                 text: $viewModel.draft,
@@ -249,28 +249,28 @@ struct SupportTicketDetailView: View {
             )
             .font(.subheadline)
             .lineLimit(1...5)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
 
             Button {
                 Task { await viewModel.send() }
             } label: {
                 if viewModel.isSending {
                     ProgressView()
-                        .tint(ZrpColor.red)
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .tint(DuskVornColor.red)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 } else {
                     Image(systemName: "paperplane.fill")
-                        .foregroundStyle(viewModel.canSend ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .foregroundStyle(viewModel.canSend ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 }
             }
             .disabled(!viewModel.canSend)
             .accessibilityLabel(Text(.supportTicketDetailSendReply))
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.sm)
         .background(.bar)
     }
 }

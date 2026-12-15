@@ -12,11 +12,11 @@ struct LinkPreviewCard: View {
     let url: String
 
     /// Called instead of opening the browser when the unfurled link is
-    /// a zrp.one page this app has a screen for. Leaving the app to read
-    /// a ZRP post in Safari - signed out - is not what anyone tapping a
-    /// ZRP link inside ZRP wants. Hosts without a navigator pass
+    /// a www.duskvorn.com page this app has a screen for. Leaving the app to read
+    /// a DuskVorn post in Safari - signed out - is not what anyone tapping a
+    /// DuskVorn link inside DuskVorn wants. Hosts without a navigator pass
     /// nothing and every link opens externally.
-    var onZrpLink: ((Route) -> Void)?
+    var onDuskVornLink: ((Route) -> Void)?
 
     @State private var phase: Phase = .loading
     @Environment(\.openURL) private var openURL
@@ -59,12 +59,12 @@ struct LinkPreviewCard: View {
 
     private func open(_ preview: LinkPreview) {
         guard let target = URL(string: preview.url) else { return }
-        // A ZRP page opens in-app when the app has that screen; any
+        // A DuskVorn page opens in-app when the app has that screen; any
         // other link - including App Store links, which the system
         // hands to the App Store - opens outside, so the address stays
         // visible to the reader.
-        if let onZrpLink, let route = DeepLink.target(for: target)?.route {
-            onZrpLink(route)
+        if let onDuskVornLink, let route = DeepLink.target(for: target)?.route {
+            onDuskVornLink(route)
             return
         }
         openURL(target)
@@ -73,25 +73,25 @@ struct LinkPreviewCard: View {
     /// The card's own proportions in grey. Announced as loading, not
     /// left as unlabelled shapes.
     private var skeleton: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             RoundedRectangle(cornerRadius: 4)
-                .fill(ZrpColor.surfaceHighest)
+                .fill(DuskVornColor.surfaceHighest)
                 .frame(width: 96, height: 10)
             RoundedRectangle(cornerRadius: 4)
-                .fill(ZrpColor.surfaceHighest)
+                .fill(DuskVornColor.surfaceHighest)
                 .frame(maxWidth: .infinity)
                 .frame(height: 14)
             RoundedRectangle(cornerRadius: 4)
-                .fill(ZrpColor.surfaceHighest)
+                .fill(DuskVornColor.surfaceHighest)
                 .frame(width: 180, height: 12)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
         .accessibilityLabel(Text(.actionLoading))
     }
@@ -103,7 +103,7 @@ struct LinkPreviewCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 if let image = preview.image, !image.isEmpty {
                     RemoteImage(url: image, targetSize: 640) {
-                        Rectangle().fill(ZrpColor.surfaceHighest)
+                        Rectangle().fill(DuskVornColor.surfaceHighest)
                     }
                     .aspectRatio(contentMode: .fill)
                     .frame(maxWidth: .infinity)
@@ -119,35 +119,35 @@ struct LinkPreviewCard: View {
                         }
                 }
 
-                VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                     if !preview.domain.isEmpty {
                         Text(verbatim: preview.domain)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     if let title = preview.title, !title.isEmpty {
                         Text(verbatim: title)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
                     }
                     if let description = preview.description, !description.isEmpty {
                         Text(verbatim: description)
                             .font(.footnote)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
                     }
                 }
-                .padding(ZrpSpacing.md)
+                .padding(DuskVornSpacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(ZrpColor.surfaceHighest)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .background(DuskVornColor.surfaceHighest)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                    .strokeBorder(ZrpColor.outline, lineWidth: 1)
+                RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                    .strokeBorder(DuskVornColor.outline, lineWidth: 1)
             )
             .contentShape(Rectangle())
         }

@@ -77,7 +77,7 @@ struct AmbassadorProfile: Decodable, Equatable {
     let audienceSize: Int?
 
     /// Stable per-profile referral code. The dashboard turns it into
-    /// `https://zrp.one/signup?ref=<code>`.
+    /// `https://www.duskvorn.com/signup?ref=<code>`.
     let invitationCode: String
 
     let appliedAt: Date
@@ -122,7 +122,7 @@ struct AmbassadorProfile: Decodable, Equatable {
 ///
 /// Two plain counts. The route's own comment is worth honouring: neither
 /// is estimated, rounded up for effect, or paired with a growth figure
-/// ZRP has no baseline to compute honestly - so this screen shows
+/// DuskVorn has no baseline to compute honestly - so this screen shows
 /// exactly these two numbers and invents no third.
 struct AmbassadorStats: Decodable, Equatable {
     let totalAmbassadors: Int
@@ -143,7 +143,7 @@ struct AmbassadorCountry: Decodable, Equatable, Identifiable {
     let ambassadors: Int
 
     /// Always 0 today. There is no Community model and no reliable
-    /// per-country membership signal in ZRP yet; the route returns real
+    /// per-country membership signal in DuskVorn yet; the route returns real
     /// zeros rather than invented placeholders, and this app does not
     /// display them for exactly that reason - a row of zeros labelled
     /// "Active Members" reads as a measurement, not as an absence.

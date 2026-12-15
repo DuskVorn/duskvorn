@@ -85,10 +85,10 @@ final class AidViewModel: ObservableObject {
     }
 }
 
-/// ZRP HELP: humanitarian campaigns.
+/// DuskVorn HELP: humanitarian campaigns.
 ///
 /// Browsing is public - `GET /api/help` serves it without a session,
-/// exactly as zrp.one/aid does.
+/// exactly as www.duskvorn.com/aid does.
 ///
 /// **Creating a campaign is not offered here.** The route allows it only
 /// for accounts carrying the `organization` badge, and getting that badge
@@ -103,10 +103,10 @@ struct AidView: View {
     var body: some View {
         VStack(spacing: 0) {
             categories
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             content
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navHelp))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadIfNeeded() }
@@ -114,7 +114,7 @@ struct AidView: View {
 
     private var categories: some View {
         ScrollView(.horizontal) {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 chip(nil, title: Text(.helpAllCategories))
                 ForEach(HelpCategory.selectable) { category in
                     if let key = category.titleKey {
@@ -122,8 +122,8 @@ struct AidView: View {
                     }
                 }
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.sm)
         }
         .scrollIndicators(.hidden)
     }
@@ -135,10 +135,10 @@ struct AidView: View {
         } label: {
             title
                 .font(.footnote.weight(isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
-                .padding(.horizontal, ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget - 8)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated, in: Capsule())
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget - 8)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated, in: Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
@@ -182,11 +182,11 @@ struct AidView: View {
                 }
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.reload() }
@@ -199,19 +199,19 @@ struct AidCampaignRow: View {
     let campaign: HelpCampaign
 
     var body: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             if let cover = campaign.imageUrls?.first {
                 RemoteImage(url: cover, targetSize: 400) {
-                    Rectangle().fill(ZrpColor.surfaceElevated)
+                    Rectangle().fill(DuskVornColor.surfaceElevated)
                 }
                 .scaledToFill()
                 .frame(maxWidth: .infinity)
                 .aspectRatio(16.0 / 9.0, contentMode: .fill)
                 .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             }
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 if let key = campaign.category.titleKey {
                     Label {
                         Text(key)
@@ -219,26 +219,26 @@ struct AidCampaignRow: View {
                         Image(systemName: campaign.category.systemImage)
                     }
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
                 }
                 if let location = campaign.location, !location.isEmpty {
                     Text(verbatim: location)
                         .font(.caption2)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
                 }
             }
 
             Text(verbatim: campaign.title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let description = campaign.description, !description.isEmpty {
                 Text(verbatim: description)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.leading)
                     .lineLimit(3)
             }
@@ -246,11 +246,11 @@ struct AidCampaignRow: View {
             AidNeedBadges(needTypes: campaign.needTypes)
             AidProgress(campaign: campaign)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
         .accessibilityElement(children: .combine)
     }
@@ -262,7 +262,7 @@ struct AidNeedBadges: View {
     let needTypes: [HelpNeedType]
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.sm) {
+        HStack(spacing: DuskVornSpacing.sm) {
             ForEach(needTypes) { need in
                 if let key = need.titleKey {
                     Label {
@@ -271,10 +271,10 @@ struct AidNeedBadges: View {
                         Image(systemName: need.systemImage)
                     }
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
-                    .padding(.horizontal, ZrpSpacing.sm)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                    .padding(.horizontal, DuskVornSpacing.sm)
                     .padding(.vertical, 2)
-                    .background(ZrpColor.surfaceElevated, in: Capsule())
+                    .background(DuskVornColor.surfaceElevated, in: Capsule())
                 }
             }
         }
@@ -294,11 +294,11 @@ struct AidProgress: View {
         if campaign.needTypes.contains(.money),
            let raised = campaign.raisedAmount,
            let goal = campaign.goalAmount {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 // The amounts are the strings the route sent, which are
                 // already correct for the campaign's own currency. They
                 // are not re-parsed into a float on the way to a label.
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Text(.helpRaised)
                     Text(verbatim: raised)
                     Text(.helpRaisedOf)
@@ -308,10 +308,10 @@ struct AidProgress: View {
                     }
                 }
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 ProgressView(value: fraction)
-                    .tint(ZrpColor.red)
+                    .tint(DuskVornColor.red)
             }
             .accessibilityElement(children: .combine)
         }

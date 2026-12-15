@@ -324,7 +324,7 @@ struct PlayChallengeView: View {
                 PlayResultView(result: result, ownUserId: session.currentUser?.id)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.navPlay))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -366,10 +366,10 @@ struct PlayChallengeView: View {
     @ViewBuilder
     private func board(_ challenge: PlayChallenge) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 Text(verbatim: challenge.title)
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if session.currentUser == nil {
@@ -377,7 +377,7 @@ struct PlayChallengeView: View {
                     // readable, which is what the route allows.
                     Text(.opportunityLoginToApply)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } else if !viewModel.isDuelPlay && challenge.type != .unknown {
                     // Sending a duel for a type this build cannot render
                     // would put both sides on a challenge neither of them
@@ -402,11 +402,11 @@ struct PlayChallengeView: View {
                     // reads as a bug rather than "not built yet."
                     Text(.iosPlayChallengeUnsupported)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -419,7 +419,7 @@ struct PlayChallengeView: View {
             let index = min(viewModel.questionIndex, questions.count - 1)
             let question = questions[index]
 
-            VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
                 Text(
                     .playQuestion,
                     [
@@ -428,11 +428,11 @@ struct PlayChallengeView: View {
                     ]
                 )
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 Text(verbatim: question.q)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(Array(question.options.enumerated()), id: \.offset) { offset, option in
@@ -461,11 +461,11 @@ struct PlayChallengeView: View {
 
     @ViewBuilder
     private func logic(_ challenge: PlayChallenge) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             if let prompt = challenge.content?.prompt {
                 Text(verbatim: prompt)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -485,9 +485,9 @@ struct PlayChallengeView: View {
                     text: $viewModel.logicAnswerText
                 )
                 .font(.body)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
 
                 submitButton(challenge)
                     .disabled(
@@ -503,8 +503,8 @@ struct PlayChallengeView: View {
 
     @ViewBuilder
     private func memoryBoard(_ challenge: PlayChallenge) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
-            HStack(spacing: ZrpSpacing.lg) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
+            HStack(spacing: DuskVornSpacing.lg) {
                 Text(.playMoves, ["n": CountFormatting.exact(viewModel.memory.moves)])
                 Text(
                     .playMatched,
@@ -515,14 +515,14 @@ struct PlayChallengeView: View {
                 )
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             LazyVGrid(
                 columns: Array(
-                    repeating: GridItem(.flexible(), spacing: ZrpSpacing.sm),
+                    repeating: GridItem(.flexible(), spacing: DuskVornSpacing.sm),
                     count: 4
                 ),
-                spacing: ZrpSpacing.sm
+                spacing: DuskVornSpacing.sm
             ) {
                 ForEach(viewModel.memory.cards) { card in
                     Button {
@@ -532,18 +532,18 @@ struct PlayChallengeView: View {
                     } label: {
                         Text(verbatim: card.isFaceUp || card.isMatched ? card.face : "")
                             .font(.headline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                             .minimumScaleFactor(0.5)
                             .frame(maxWidth: .infinity)
                             .aspectRatio(1, contentMode: .fit)
                             .background(
                                 card.isMatched
-                                    ? ZrpColor.green.opacity(0.2)
-                                    : ZrpColor.surfaceElevated
+                                    ? DuskVornColor.green.opacity(0.2)
+                                    : DuskVornColor.surfaceElevated
                             )
                             .clipShape(
-                                RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous)
+                                RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous)
                             )
                     }
                     .buttonStyle(.plain)
@@ -565,13 +565,13 @@ struct PlayChallengeView: View {
         Button(action: action) {
             Text(verbatim: text)
                 .font(.subheadline)
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(ZrpSpacing.md)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .padding(DuskVornSpacing.md)
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
@@ -590,9 +590,9 @@ struct PlayChallengeView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.red)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.red)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -607,24 +607,24 @@ struct PlayChallengeView: View {
         if viewModel.duelSent {
             Text(.playDuelSent)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ZrpColor.green)
+                .foregroundStyle(DuskVornColor.green)
         } else if !viewModel.showDuelPanel {
             Button {
                 viewModel.openDuelPanel()
             } label: {
-                HStack(spacing: ZrpSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.xs) {
                     Image(systemName: "flag.2.crossed")
                     Text(.playChallengeFriend)
                         .font(.subheadline.weight(.semibold))
                 }
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
             }
             .buttonStyle(.plain)
         } else {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Text(.playSelectOpponent)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 opponentSearchField
 
@@ -639,25 +639,25 @@ struct PlayChallengeView: View {
                 }
                 .font(.footnote.weight(.semibold))
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, ZrpSpacing.sm)
+                .padding(.vertical, DuskVornSpacing.sm)
                 .buttonStyle(.borderedProminent)
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
                 .disabled(viewModel.selectedOpponent == nil || viewModel.isSendingDuel)
             }
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         }
     }
 
     @ViewBuilder
     private var opponentSearchField: some View {
         if let opponent = viewModel.selectedOpponent {
-            HStack(spacing: ZrpSpacing.sm) {
-                AvatarView(url: opponent.avatarUrl, displayName: opponent.displayName, size: ZrpMetrics.avatarSmall)
+            HStack(spacing: DuskVornSpacing.sm) {
+                AvatarView(url: opponent.avatarUrl, displayName: opponent.displayName, size: DuskVornMetrics.avatarSmall)
                 Text(verbatim: opponent.handle)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(1)
                 VerifiedBadge(badgeType: opponent.badgeType)
                 Spacer(minLength: 0)
@@ -665,15 +665,15 @@ struct PlayChallengeView: View {
                     viewModel.selectedOpponent = nil
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .accessibilityLabel(Text(.playSelectOpponent))
             }
-            .padding(ZrpSpacing.sm)
-            .background(ZrpColor.background)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+            .padding(DuskVornSpacing.sm)
+            .background(DuskVornColor.background)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
         } else {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                 TextField(L10n.string(.playSearchUsers), text: $viewModel.opponentQuery)
                     .textFieldStyle(.roundedBorder)
                     .onChange(of: viewModel.opponentQuery) { _, _ in
@@ -683,34 +683,34 @@ struct PlayChallengeView: View {
                 if viewModel.isSearchingOpponents {
                     ProgressView()
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, ZrpSpacing.sm)
+                        .padding(.vertical, DuskVornSpacing.sm)
                 } else if !viewModel.opponentResults.isEmpty {
                     VStack(spacing: 0) {
                         ForEach(viewModel.opponentResults) { user in
                             Button {
                                 viewModel.chooseOpponent(user)
                             } label: {
-                                HStack(spacing: ZrpSpacing.sm) {
+                                HStack(spacing: DuskVornSpacing.sm) {
                                     AvatarView(
                                         url: user.avatarUrl,
                                         displayName: user.displayName,
-                                        size: ZrpMetrics.avatarSmall
+                                        size: DuskVornMetrics.avatarSmall
                                     )
                                     Text(verbatim: user.handle)
                                         .font(.subheadline)
-                                        .foregroundStyle(ZrpColor.onSurface)
+                                        .foregroundStyle(DuskVornColor.onSurface)
                                         .lineLimit(1)
                                     VerifiedBadge(badgeType: user.badgeType)
                                     Spacer(minLength: 0)
                                 }
-                                .padding(ZrpSpacing.sm)
+                                .padding(DuskVornSpacing.sm)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
                     }
-                    .background(ZrpColor.background)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.sm, style: .continuous))
+                    .background(DuskVornColor.background)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.sm, style: .continuous))
                 }
             }
         }
@@ -730,14 +730,14 @@ private struct PlayResultView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: ZrpSpacing.lg) {
+            VStack(spacing: DuskVornSpacing.lg) {
                 Text(.playYourScore)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
                 Text(verbatim: scoreText)
                     .font(.largeTitle.weight(.bold))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
 
                 if let duelOutcomeKey {
                     Label {
@@ -746,11 +746,11 @@ private struct PlayResultView: View {
                         Image(systemName: "trophy.fill")
                     }
                     .font(.headline.weight(.bold))
-                    .foregroundStyle(duelOutcomeKey == .playYouWon ? ZrpColor.green : ZrpColor.onSurface)
+                    .foregroundStyle(duelOutcomeKey == .playYouWon ? DuskVornColor.green : DuskVornColor.onSurface)
                 } else if result.waitingForOpponent == true {
                     Text(.playWaitingForOpponent)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .multilineTextAlignment(.center)
                 }
 
@@ -760,12 +760,12 @@ private struct PlayResultView: View {
                     } label: {
                         Text(.playDuelsTitle)
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                     .buttonStyle(.plain)
                 }
 
-                HStack(spacing: ZrpSpacing.xl) {
+                HStack(spacing: DuskVornSpacing.xl) {
                     if let xp = result.xpEarned {
                         figure(.playXpEarned, value: xp)
                     }
@@ -779,8 +779,8 @@ private struct PlayResultView: View {
 
                 achievements
             }
-            .padding(ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -805,10 +805,10 @@ private struct PlayResultView: View {
         VStack(spacing: 2) {
             Text(verbatim: CountFormatting.exact(value))
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             Text(key, ["n": CountFormatting.exact(value)])
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
         }
     }
@@ -816,10 +816,10 @@ private struct PlayResultView: View {
     @ViewBuilder
     private var achievements: some View {
         if let unlocked = result.unlockedAchievements, !unlocked.isEmpty {
-            VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                 Text(.playNewAchievement)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 ForEach(unlocked) { achievement in
                     // The name and description are written by the server
@@ -828,17 +828,17 @@ private struct PlayResultView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: achievement.name)
                             .font(.footnote.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                         if let description = achievement.description {
                             Text(verbatim: description)
                                 .font(.caption2)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(ZrpSpacing.md)
-                    .background(ZrpColor.surfaceElevated)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                    .padding(DuskVornSpacing.md)
+                    .background(DuskVornColor.surfaceElevated)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
                 }
             }
         }

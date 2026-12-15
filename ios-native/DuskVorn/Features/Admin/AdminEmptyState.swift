@@ -16,21 +16,21 @@ struct AdminEmptyState: View {
     var subtitle: String? = nil
 
     var body: some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: systemImage)
                 .font(.largeTitle)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(verbatim: title)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             if let subtitle {
                 Text(verbatim: subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.center)
             }
         }
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

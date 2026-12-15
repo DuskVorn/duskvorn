@@ -110,7 +110,7 @@ struct AdminAdsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Ads"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -166,7 +166,7 @@ struct AdminAdsView: View {
                         .task { await viewModel.loadMoreIfNeeded(currentCampaign: campaign) }
                 }
                 if viewModel.isLoadingMore {
-                    ProgressView().tint(ZrpColor.onSurfaceMuted).padding(ZrpSpacing.lg)
+                    ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(DuskVornSpacing.lg)
                 }
             }
         }
@@ -177,33 +177,33 @@ struct AdminAdsView: View {
         Button {
             selectedCampaign = campaign
         } label: {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-                HStack(spacing: ZrpSpacing.sm) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     Text(verbatim: campaign.name)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     AdminStatusChip(status: campaign.status)
                 }
                 Text(verbatim: campaign.post.content)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(2)
                 Text(verbatim: "\(campaign.bidType) \u{00B7} Spent \(CountFormatting.exact(Int(campaign.budgetSpent))) of \(CountFormatting.exact(Int(campaign.budgetTotal)))")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 Text(verbatim: "@\(campaign.advertiser.username) \u{00B7} \(RelativeTime.compact(from: campaign.createdAt))")
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }
@@ -238,7 +238,7 @@ struct AdminAdActionSheet: View {
                     }
                     Text(verbatim: campaign.post.content)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 } header: {
                     Text(verbatim: "Campaign")
                 }

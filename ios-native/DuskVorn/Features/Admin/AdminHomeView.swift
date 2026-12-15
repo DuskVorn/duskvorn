@@ -63,14 +63,14 @@ struct AdminHomeView: View {
                 NavigationLink(value: Route.adminReports) {
                     HStack {
                         Label { Text(verbatim: "Reports") } icon: { Image(systemName: "flag") }
-                        Spacer(minLength: ZrpSpacing.sm)
+                        Spacer(minLength: DuskVornSpacing.sm)
                         if let pending = viewModel.stats?.pendingReports, pending > 0 {
                             Text(verbatim: CountFormatting.badge(pending))
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(Capsule().fill(ZrpColor.red))
+                                .background(Capsule().fill(DuskVornColor.red))
                         }
                     }
                 }
@@ -175,7 +175,7 @@ struct AdminHomeView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: "Admin Console"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -194,23 +194,23 @@ struct AdminHomeView: View {
         ]
         return LazyVGrid(
             columns: [GridItem(.flexible()), GridItem(.flexible())],
-            spacing: ZrpSpacing.md
+            spacing: DuskVornSpacing.md
         ) {
             ForEach(cards, id: \.0) { label, value in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: CountFormatting.exact(value))
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                     Text(verbatim: label)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(ZrpSpacing.md)
-                .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
+                .padding(DuskVornSpacing.md)
+                .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 16))
             }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.md)
     }
 }

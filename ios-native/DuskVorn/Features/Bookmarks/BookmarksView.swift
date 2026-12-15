@@ -142,7 +142,7 @@ struct BookmarksView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.bookmarksTitle))
         .navigationBarTitleDisplayMode(.inline)
         .postSheets(sheets)
@@ -181,7 +181,7 @@ struct BookmarksView: View {
                 }
                 footer
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.refresh() }
@@ -203,20 +203,20 @@ struct BookmarksView: View {
     @ViewBuilder
     private var footer: some View {
         if viewModel.isLoadingMore {
-            HStack(spacing: ZrpSpacing.sm) {
-                ProgressView().tint(ZrpColor.onSurfaceMuted)
+            HStack(spacing: DuskVornSpacing.sm) {
+                ProgressView().tint(DuskVornColor.onSurfaceMuted)
                 Text(.feedLoadingMore)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .frame(maxWidth: .infinity)
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
         } else if !viewModel.hasMore {
             Text(.feedEndOfFeed)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .frame(maxWidth: .infinity)
-                .padding(ZrpSpacing.xl)
+                .padding(DuskVornSpacing.xl)
         }
     }
 }
@@ -235,70 +235,70 @@ private struct BookmarkedCommentRow: View {
 
     var body: some View {
         Button(action: onOpen) {
-            HStack(alignment: .top, spacing: ZrpSpacing.md) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.md) {
                 // The red leading edge is how the website marks a saved
                 // comment apart from a saved post in the same list.
                 Rectangle()
-                    .fill(ZrpColor.red)
+                    .fill(DuskVornColor.red)
                     .frame(width: 3)
 
                 AvatarView(
                     url: comment.author.avatarUrl,
                     displayName: comment.author.displayName,
-                    size: ZrpMetrics.avatarSmall
+                    size: DuskVornMetrics.avatarSmall
                 )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(verbatim: comment.author.displayName)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         Text(verbatim: comment.author.handle)
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                         Text(verbatim: RelativeTime.compact(from: comment.createdAt))
                             .font(.caption)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
 
                     Text(verbatim: comment.content)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    HStack(spacing: ZrpSpacing.xs) {
+                    HStack(spacing: DuskVornSpacing.xs) {
                         Text(.bookmarksReplyingTo)
                         Text(verbatim: "@\(comment.post.author.username)")
-                            .foregroundStyle(ZrpColor.red)
+                            .foregroundStyle(DuskVornColor.red)
                     }
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 Button(action: onUnbookmark) {
                     Image(systemName: "bookmark.fill")
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .frame(
-                            minWidth: ZrpMetrics.minTouchTarget,
-                            minHeight: ZrpMetrics.minTouchTarget
+                            minWidth: DuskVornMetrics.minTouchTarget,
+                            minHeight: DuskVornMetrics.minTouchTarget
                         )
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(.iosA11yRemoveBookmark))
             }
-            .padding(.vertical, ZrpSpacing.md)
-            .padding(.trailing, ZrpSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
+            .padding(.trailing, DuskVornSpacing.lg)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

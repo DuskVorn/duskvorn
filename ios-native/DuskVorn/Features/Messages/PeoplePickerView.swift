@@ -115,32 +115,32 @@ struct PeoplePickerView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
             list
         }
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             if !viewModel.selected.isEmpty {
                 ScrollView(.horizontal) {
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         ForEach(viewModel.selected) { user in
                             Button { viewModel.toggle(user) } label: {
-                                HStack(spacing: ZrpSpacing.xs) {
+                                HStack(spacing: DuskVornSpacing.xs) {
                                     Text(verbatim: user.displayName)
                                         .font(.caption)
                                         .lineLimit(1)
                                     Image(systemName: "xmark")
                                         .font(.caption2)
                                 }
-                                .padding(.horizontal, ZrpSpacing.sm)
-                                .padding(.vertical, ZrpSpacing.xs)
-                                .background(ZrpColor.surfaceElevated)
+                                .padding(.horizontal, DuskVornSpacing.sm)
+                                .padding(.vertical, DuskVornSpacing.xs)
+                                .background(DuskVornColor.surfaceElevated)
                                 .clipShape(Capsule())
                             }
                             .buttonStyle(.plain)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .accessibilityLabel(Text(.groupInfoRemove))
                             .accessibilityValue(Text(verbatim: user.displayName))
                         }
@@ -157,13 +157,13 @@ struct PeoplePickerView: View {
             .labelsHidden()
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             .onChange(of: viewModel.query) { _, _ in viewModel.searchDebounced() }
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.md)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.md)
     }
 
     @ViewBuilder
@@ -172,21 +172,21 @@ struct PeoplePickerView: View {
             LazyVStack(spacing: 0) {
                 if viewModel.isSearching {
                     ProgressView()
-                        .tint(ZrpColor.red)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.red)
+                        .padding(DuskVornSpacing.lg)
                 } else if viewModel.visible.isEmpty {
                     Text(.searchNoUsers)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        .padding(.vertical, ZrpSpacing.xxl)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        .padding(.vertical, DuskVornSpacing.xxl)
                 } else {
                     if viewModel.isShowingSuggestions {
                         Text(.iosGroupSuggested)
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, ZrpSpacing.lg)
-                            .padding(.top, ZrpSpacing.sm)
+                            .padding(.horizontal, DuskVornSpacing.lg)
+                            .padding(.top, DuskVornSpacing.sm)
                     }
 
                     ForEach(viewModel.visible) { user in
@@ -194,7 +194,7 @@ struct PeoplePickerView: View {
                     }
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -208,26 +208,26 @@ struct PeoplePickerView: View {
         let isReachable = isSelected || viewModel.canSelectMore
 
         return Button { viewModel.toggle(user) } label: {
-            HStack(spacing: ZrpSpacing.md) {
+            HStack(spacing: DuskVornSpacing.md) {
                 AvatarView(
                     url: user.avatarUrl,
                     displayName: user.displayName,
-                    size: ZrpMetrics.avatarSmall
+                    size: DuskVornMetrics.avatarSmall
                 )
                 VStack(alignment: .leading, spacing: 0) {
                     Text(verbatim: user.displayName)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                     Text(verbatim: "@" + user.username)
                         .font(.caption)
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(isSelected ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
             }
-            .padding(.horizontal, ZrpSpacing.lg)
-            .padding(.vertical, ZrpSpacing.md)
+            .padding(.horizontal, DuskVornSpacing.lg)
+            .padding(.vertical, DuskVornSpacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }

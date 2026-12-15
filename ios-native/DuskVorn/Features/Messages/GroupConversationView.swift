@@ -33,7 +33,7 @@ final class GroupConversationViewModel: ObservableObject {
 
     private let repository: ConversationsRepositoryProtocol
     private let uploads: UploadThingClient
-    private let socket: ZrpSocket
+    private let socket: DuskVornSocket
     private var socketToken: UUID?
     private var connectToken: UUID?
     private var pollTask: Task<Void, Never>?
@@ -62,14 +62,14 @@ final class GroupConversationViewModel: ObservableObject {
         viewerId: String?,
         repository: ConversationsRepositoryProtocol = ConversationsRepository(),
         uploads: UploadThingClient = UploadThingClient(),
-        socket: ZrpSocket? = nil
+        socket: DuskVornSocket? = nil
     ) {
         self.conversationId = conversationId
         self.viewerId = viewerId
         self.repository = repository
         self.uploads = uploads
         // Not a default argument: a default is evaluated outside the
-        // actor, and `ZrpSocket.shared` is main-actor isolated.
+        // actor, and `DuskVornSocket.shared` is main-actor isolated.
         self.socket = socket ?? .shared
     }
 
@@ -444,7 +444,7 @@ final class GroupConversationViewModel: ObservableObject {
     /// `.some(url)` sets it and `.some(nil)` clears it; the repository's
     /// double optional is what keeps those two distinguishable from
     /// "don't touch the avatar". Passing a URL that did not come from
-    /// ZRP's own upload storage is refused server-side, which is why the
+    /// DuskVorn's own upload storage is refused server-side, which is why the
     /// caller uploads first and sends back what the uploader returned.
     func setAvatar(_ url: String?) async -> Bool {
         guard viewerRole == .owner else { return false }
@@ -550,7 +550,7 @@ struct GroupConversationView: View {
             }
             composer
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(verbatim: viewModel.title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -642,7 +642,7 @@ struct GroupConversationView: View {
     private var thread: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: ZrpSpacing.sm) {
+                LazyVStack(spacing: DuskVornSpacing.sm) {
                     loadOlderControl(proxy)
 
                     ForEach(viewModel.messages) { message in
@@ -662,9 +662,9 @@ struct GroupConversationView: View {
                         .id(message.id)
                     }
                 }
-                .padding(.horizontal, ZrpSpacing.md)
-                .padding(.vertical, ZrpSpacing.md)
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .padding(.horizontal, DuskVornSpacing.md)
+                .padding(.vertical, DuskVornSpacing.md)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -688,14 +688,14 @@ struct GroupConversationView: View {
     @ViewBuilder
     private func loadOlderControl(_ proxy: ScrollViewProxy) -> some View {
         if viewModel.isLoadingOlder {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 ProgressView()
                 Text(.feedLoadingMore)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, ZrpSpacing.sm)
+            .padding(.vertical, DuskVornSpacing.sm)
         } else if viewModel.canLoadOlder {
             Button {
                 let anchor = viewModel.messages.first?.id
@@ -708,43 +708,43 @@ struct GroupConversationView: View {
                 Text(.feedLoadMore)
                     .font(.footnote.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, ZrpSpacing.sm)
+                    .padding(.vertical, DuskVornSpacing.sm)
             }
             .buttonStyle(.plain)
-            .foregroundStyle(ZrpColor.red)
+            .foregroundStyle(DuskVornColor.red)
         }
     }
 
     @ViewBuilder
     private var composer: some View {
         if let target = viewModel.replyTarget {
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(.iosChatReplyingTo, [
                     "name": target.sender?.displayName ?? "",
                 ])
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .lineLimit(1)
                 Spacer(minLength: 0)
                 Button { viewModel.replyTarget = nil } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
-                        .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                        .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel(Text(.iosCommentCancelReply))
             }
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.top, ZrpSpacing.xs)
-            .background(ZrpColor.surface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.top, DuskVornSpacing.xs)
+            .background(DuskVornColor.surface)
         }
 
         // Uploading a 32MB video over a slow connection takes long
         // enough that a composer with no feedback reads as frozen.
         if let progress = viewModel.uploadProgress {
             ProgressView(value: progress)
-                .tint(ZrpColor.red)
-                .padding(.horizontal, ZrpSpacing.md)
+                .tint(DuskVornColor.red)
+                .padding(.horizontal, DuskVornSpacing.md)
                 .accessibilityLabel(Text(.composerUploading))
         }
 
@@ -756,16 +756,16 @@ struct GroupConversationView: View {
                 },
                 isBusy: viewModel.isSending
             )
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.sm)
-            .background(ZrpColor.surface)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.sm)
+            .background(DuskVornColor.surface)
         } else {
             textComposer
         }
     }
 
     private var textComposer: some View {
-        HStack(alignment: .bottom, spacing: ZrpSpacing.sm) {
+        HStack(alignment: .bottom, spacing: DuskVornSpacing.sm) {
             // Camera, photo library, GIF, video and document all live
             // behind one "+" - the same menu the 1:1 composer uses.
             // Five separate 44pt icons plus the microphone and the send
@@ -795,20 +795,20 @@ struct GroupConversationView: View {
             )
             .labelsHidden()
             .font(.subheadline)
-            .foregroundStyle(ZrpColor.onSurface)
-            .tint(ZrpColor.red)
+            .foregroundStyle(DuskVornColor.onSurface)
+            .tint(DuskVornColor.red)
             .lineLimit(1...5)
             .focused($isComposerFocused)
-            .padding(.horizontal, ZrpSpacing.md)
-            .padding(.vertical, ZrpSpacing.sm)
-            .frame(minHeight: ZrpMetrics.minTouchTarget)
+            .padding(.horizontal, DuskVornSpacing.md)
+            .padding(.vertical, DuskVornSpacing.sm)
+            .frame(minHeight: DuskVornMetrics.minTouchTarget)
             .frame(maxWidth: .infinity)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous)
+                RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous)
                     .strokeBorder(
-                        isComposerFocused ? ZrpColor.red : ZrpColor.outline,
+                        isComposerFocused ? DuskVornColor.red : DuskVornColor.outline,
                         lineWidth: 1
                     )
             )
@@ -826,31 +826,31 @@ struct GroupConversationView: View {
             } label: {
                 if viewModel.isSending {
                     ProgressView()
-                        .tint(ZrpColor.red)
+                        .tint(DuskVornColor.red)
                         .frame(
-                            width: ZrpMetrics.minTouchTarget,
-                            height: ZrpMetrics.minTouchTarget
+                            width: DuskVornMetrics.minTouchTarget,
+                            height: DuskVornMetrics.minTouchTarget
                         )
                 } else {
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.title2)
                         .frame(
-                            width: ZrpMetrics.minTouchTarget,
-                            height: ZrpMetrics.minTouchTarget
+                            width: DuskVornMetrics.minTouchTarget,
+                            height: DuskVornMetrics.minTouchTarget
                         )
                         .contentShape(Rectangle())
                 }
             }
             .buttonStyle(.plain)
-            .foregroundStyle(viewModel.canSend ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+            .foregroundStyle(viewModel.canSend ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
             .disabled(!viewModel.canSend || viewModel.isSending)
             .accessibilityLabel(Text(.iosA11ySendMessage))
         }
-        .padding(.horizontal, ZrpSpacing.md)
-        .padding(.vertical, ZrpSpacing.sm)
-        .background(ZrpColor.surface)
+        .padding(.horizontal, DuskVornSpacing.md)
+        .padding(.vertical, DuskVornSpacing.sm)
+        .background(DuskVornColor.surface)
         .overlay(alignment: .top) {
-            Rectangle().fill(ZrpColor.outline).frame(height: 1)
+            Rectangle().fill(DuskVornColor.outline).frame(height: 1)
         }
     }
 }
@@ -871,7 +871,7 @@ private struct GroupMessageBubble: View {
 
     var body: some View {
         HStack {
-            if isOwn { Spacer(minLength: ZrpSpacing.xxl) }
+            if isOwn { Spacer(minLength: DuskVornSpacing.xxl) }
 
             VStack(alignment: isOwn ? .trailing : .leading, spacing: 2) {
                 if !isOwn, let sender = message.sender, !sender.displayName.isEmpty {
@@ -883,7 +883,7 @@ private struct GroupMessageBubble: View {
                             VerifiedBadge(badgeType: sender.badgeType, size: 11)
                         }
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     }
                     .buttonStyle(.plain)
                 }
@@ -913,18 +913,18 @@ private struct GroupMessageBubble: View {
                         content: message.content,
                         onHashtag: { navigator.push(.hashtag(tag: $0)) },
                         onMention: { navigator.push(.profile(username: $0)) },
-                        onZrpLink: { navigator.push($0) },
-                        // An own-message bubble is ZrpColor.red - the
+                        onDuskVornLink: { navigator.push($0) },
+                        // An own-message bubble is DuskVornColor.red - the
                         // default onSurface/red pair would be unreadable
                         // on it, so both text and link stay white there.
-                        textColor: isOwn ? .white : ZrpColor.onSurface,
-                        linkColor: isOwn ? .white : ZrpColor.red,
+                        textColor: isOwn ? .white : DuskVornColor.onSurface,
+                        linkColor: isOwn ? .white : DuskVornColor.red,
                         font: .subheadline
                     )
-                        .padding(.horizontal, ZrpSpacing.md)
-                        .padding(.vertical, ZrpSpacing.sm)
-                        .background(isOwn ? ZrpColor.red : ZrpColor.surfaceElevated)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg))
+                        .padding(.horizontal, DuskVornSpacing.md)
+                        .padding(.vertical, DuskVornSpacing.sm)
+                        .background(isOwn ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg))
                         .fixedSize(horizontal: false, vertical: true)
                         // Group messages had no long-press action at all
                         // on iOS - unlike 1:1 chat's own .contextMenu,
@@ -946,14 +946,14 @@ private struct GroupMessageBubble: View {
                         }
                 }
 
-                // A ZRP post link is what "Send in Message" sends, so it
+                // A DuskVorn post link is what "Send in Message" sends, so it
                 // is drawn as the post itself and opens the post in-app.
                 // Any other link follows the same rule PostCardView's own
                 // `linkPreview` uses: no preview once the message already
                 // carries an image, and only the message's own text is
                 // scanned for a link.
                 if message.imageUrl?.isEmpty != false {
-                    switch SharedZrpLink.classify(in: message.content) {
+                    switch SharedDuskVornLink.classify(in: message.content) {
                     case .post(let id)?:
                         SharedPostCard(postId: id) { post in
                             navigator.push(.postDetail(postId: post.id, preloaded: post, targetCommentId: nil))
@@ -962,31 +962,31 @@ private struct GroupMessageBubble: View {
                         SharedProfileCard(username: username) { navigator.push(.profile(username: $0)) }
                     case .other?:
                         // The link text above already routes in-app; the generic
-                        // unfurl route cannot read ZRP's own pages.
+                        // unfurl route cannot read DuskVorn's own pages.
                         EmptyView()
                     case nil:
                         if let target = FirstURL.first(in: message.content) {
-                            LinkPreviewCard(url: target, onZrpLink: { navigator.push($0) })
+                            LinkPreviewCard(url: target, onDuskVornLink: { navigator.push($0) })
                         }
                     }
                 }
 
                 Text(verbatim: RelativeTime.compact(from: message.createdAt))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             // Read as one unit: sender, message, time - rather than
             // three separate stops for VoiceOver on every bubble.
             .accessibilityElement(children: .combine)
 
-            if !isOwn { Spacer(minLength: ZrpSpacing.xxl) }
+            if !isOwn { Spacer(minLength: DuskVornSpacing.xxl) }
         }
     }
 
     private func replyContext(_ replyTo: RepliedMessage) -> some View {
-        HStack(spacing: ZrpSpacing.xs) {
+        HStack(spacing: DuskVornSpacing.xs) {
             Rectangle()
-                .fill(ZrpColor.outline)
+                .fill(DuskVornColor.outline)
                 .frame(width: 2)
             VStack(alignment: .leading, spacing: 0) {
                 if let sender = replyTo.sender {
@@ -995,15 +995,15 @@ private struct GroupMessageBubble: View {
                         VerifiedBadge(badgeType: sender.badgeType, size: 11)
                     }
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
                 Text(verbatim: replyTo.content)
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(2)
             }
         }
-        .padding(.horizontal, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.sm)
         .frame(maxWidth: 260, alignment: .leading)
     }
 }

@@ -88,7 +88,7 @@ final class ShortsViewModel: ObservableObject {
     }
 }
 
-/// ZRP Shorts: the vertical video feed.
+/// DuskVorn Shorts: the vertical video feed.
 ///
 /// The same `GET /api/videos` the website's /shorts page and Android's
 /// ShortsScreen read - one video per screen, swiped vertically, looping
@@ -151,7 +151,7 @@ struct ShortsView: View {
     }
 
     private var empty: some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: "play.rectangle.on.rectangle")
                 .font(.largeTitle)
             Text(.shortsNoShortsYet)
@@ -159,7 +159,7 @@ struct ShortsView: View {
                 .multilineTextAlignment(.center)
         }
         .foregroundStyle(.white.opacity(0.85))
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
     }
 
     private var pager: some View {
@@ -206,7 +206,7 @@ private struct ShortPageView: View {
     private var interaction: PostInteraction { interactions.interaction(for: post) }
 
     private var shareURL: URL? {
-        URL(string: "https://zrp.one/post/\(post.id)")
+        URL(string: "https://www.duskvorn.com/post/\(post.id)")
     }
 
     var body: some View {
@@ -241,16 +241,16 @@ private struct ShortPageView: View {
         .onDisappear { videos.unregister(id: post.id) }
     }
 
-    // Same real, honest lock+price+link treatment ZRP Discover already
+    // Same real, honest lock+price+link treatment DuskVorn Discover already
     // uses for a locked premium item (`DiscoverSlideView.lockedContent`) -
     // never a purchase button, since this app has no purchase flow for
     // anything (Apple 3.1.1; see this app's store-policy notes).
     @ViewBuilder
     private func lockedContent(_ premiumPost: DiscoverPremiumPost) -> some View {
-        VStack(spacing: ZrpSpacing.md) {
+        VStack(spacing: DuskVornSpacing.md) {
             Image(systemName: "lock.fill")
                 .font(.largeTitle)
-                .padding(ZrpSpacing.lg)
+                .padding(DuskVornSpacing.lg)
                 .background(.white.opacity(0.1), in: Circle())
             Text(.shortsPremiumLockedTitle)
                 .font(.headline)
@@ -262,15 +262,15 @@ private struct ShortPageView: View {
             } label: {
                 Text(.shortsPremiumLockedCta)
                     .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.vertical, ZrpSpacing.sm)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.sm)
                     .background(.white.opacity(0.15), in: Capsule())
             }
-            .padding(.top, ZrpSpacing.xs)
+            .padding(.top, DuskVornSpacing.xs)
         }
         .foregroundStyle(.white)
         .multilineTextAlignment(.center)
-        .padding(ZrpSpacing.xl)
+        .padding(DuskVornSpacing.xl)
     }
 
     private func formattedPrice(_ price: Double) -> String {
@@ -278,15 +278,15 @@ private struct ShortPageView: View {
     }
 
     private var caption: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Button {
                 navigator.push(.profile(username: post.author.username))
             } label: {
-                HStack(spacing: ZrpSpacing.sm) {
+                HStack(spacing: DuskVornSpacing.sm) {
                     AvatarView(
                         url: post.author.avatarUrl,
                         displayName: post.author.displayName,
-                        size: ZrpMetrics.avatarSmall
+                        size: DuskVornMetrics.avatarSmall
                     )
                     Text(verbatim: post.author.displayName)
                         .font(.subheadline.weight(.semibold))
@@ -303,8 +303,8 @@ private struct ShortPageView: View {
                     .lineLimit(3)
             }
         }
-        .padding(ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.xxl)
+        .padding(DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.xxl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             LinearGradient(
@@ -316,11 +316,11 @@ private struct ShortPageView: View {
     }
 
     private var actions: some View {
-        VStack(spacing: ZrpSpacing.lg) {
+        VStack(spacing: DuskVornSpacing.lg) {
             action(
                 systemImage: interaction.liked ? "heart.fill" : "heart",
                 count: interaction.likeCount,
-                tint: interaction.liked ? ZrpColor.red : .white,
+                tint: interaction.liked ? DuskVornColor.red : .white,
                 label: .shortsLike
             ) {
                 Task { await interactions.toggleLike(post) }
@@ -329,7 +329,7 @@ private struct ShortPageView: View {
             action(
                 systemImage: "arrow.2.squarepath",
                 count: interaction.repostCount,
-                tint: interaction.reposted == true ? ZrpColor.green : .white,
+                tint: interaction.reposted == true ? DuskVornColor.green : .white,
                 label: .shortsRepost
             ) {
                 Task { await interactions.toggleRepost(post) }
@@ -352,7 +352,7 @@ private struct ShortPageView: View {
             }
 
             Button {
-                // Unmuting while ZRP's own music plays would put two
+                // Unmuting while DuskVorn's own music plays would put two
                 // things through the speaker at once. The video is what
                 // is being watched, so the music yields - and only on a
                 // deliberate unmute, never on autoplay.
@@ -364,8 +364,8 @@ private struct ShortPageView: View {
             .accessibilityLabel(Text(videos.isMuted ? L10nKey.shortsUnmute : L10nKey.shortsMute))
         }
         .buttonStyle(.plain)
-        .padding(ZrpSpacing.lg)
-        .padding(.bottom, ZrpSpacing.xxl)
+        .padding(DuskVornSpacing.lg)
+        .padding(.bottom, DuskVornSpacing.xxl)
     }
 
     private func action(
@@ -393,7 +393,7 @@ private struct ShortPageView: View {
         Image(systemName: systemImage)
             .font(.title2)
             .foregroundStyle(tint)
-            .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+            .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
             .background(.black.opacity(0.35), in: Circle())
     }
 }

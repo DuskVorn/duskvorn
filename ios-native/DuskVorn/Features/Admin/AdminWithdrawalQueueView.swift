@@ -135,7 +135,7 @@ struct AdminWithdrawalQueueView<Item: AdminWithdrawalRequest>: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -234,48 +234,48 @@ struct AdminWithdrawalQueueView<Item: AdminWithdrawalRequest>: View {
     }
 
     private func row(_ item: Item) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: "\(item.currency) \(CountFormatting.exact(Int(item.amount)))")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 AdminStatusChip(status: item.status)
             }
             Text(verbatim: "@\(item.withdrawalOwner.username)")
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             if let detail = item.withdrawalDetailLine {
                 Text(verbatim: detail)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             Text(verbatim: item.walletAddress)
                 .font(.caption.monospaced())
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .lineLimit(1)
                 .truncationMode(.middle)
             if let hash = item.transactionHash {
                 Text(verbatim: "Tx: \(hash)")
                     .font(.caption2.monospaced())
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
             Text(verbatim: RelativeTime.compact(from: item.createdAt))
                 .font(.caption2)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if item.status == "PENDING" {
-                HStack(spacing: ZrpSpacing.md) {
+                HStack(spacing: DuskVornSpacing.md) {
                     Button {
                         confirmingApproveId = item.id
                     } label: {
                         Text(verbatim: "Approve")
                             .font(.caption.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.md)
-                            .padding(.vertical, ZrpSpacing.xs)
-                            .background(ZrpColor.green, in: Capsule())
+                            .padding(.horizontal, DuskVornSpacing.md)
+                            .padding(.vertical, DuskVornSpacing.xs)
+                            .background(DuskVornColor.green, in: Capsule())
                             .foregroundStyle(.white)
                     }
                     Button(role: .destructive) {
@@ -283,20 +283,20 @@ struct AdminWithdrawalQueueView<Item: AdminWithdrawalRequest>: View {
                     } label: {
                         Text(verbatim: "Reject")
                             .font(.caption.weight(.semibold))
-                            .padding(.horizontal, ZrpSpacing.md)
-                            .padding(.vertical, ZrpSpacing.xs)
-                            .background(ZrpColor.surfaceHighest, in: Capsule())
-                            .foregroundStyle(ZrpColor.red)
+                            .padding(.horizontal, DuskVornSpacing.md)
+                            .padding(.vertical, DuskVornSpacing.xs)
+                            .background(DuskVornColor.surfaceHighest, in: Capsule())
+                            .foregroundStyle(DuskVornColor.red)
                     }
                 }
                 .disabled(viewModel.isWorking)
                 .padding(.top, 2)
             }
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

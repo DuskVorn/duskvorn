@@ -125,7 +125,7 @@ final class LiveAudioListViewModel: ObservableObject {
     }
 }
 
-/// ZRP Live Audio's discovery/"Go Live" screen - ported from
+/// DuskVorn Live Audio's discovery/"Go Live" screen - ported from
 /// `src/app/live-audio/page.tsx`. The list works signed-out for PUBLIC
 /// rooms; creating a room is paid-gated server-side, never re-implemented
 /// here.
@@ -140,13 +140,13 @@ struct LiveAudioListView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(.liveAudioSubtitle)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .padding(.horizontal, ZrpSpacing.lg)
-                .padding(.vertical, ZrpSpacing.sm)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .padding(.horizontal, DuskVornSpacing.lg)
+                .padding(.vertical, DuskVornSpacing.sm)
 
             content
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.liveAudioPageTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -212,7 +212,7 @@ struct LiveAudioListView: View {
 
     private var list: some View {
         ScrollView {
-            LazyVStack(spacing: ZrpSpacing.sm) {
+            LazyVStack(spacing: DuskVornSpacing.sm) {
                 ForEach(viewModel.rooms) { room in
                     Button {
                         navigator.push(.liveAudioRoom(id: room.id))
@@ -227,11 +227,11 @@ struct LiveAudioListView: View {
 
                 if viewModel.isLoadingMore {
                     ProgressView()
-                        .tint(ZrpColor.onSurfaceMuted)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.onSurfaceMuted)
+                        .padding(DuskVornSpacing.lg)
                 }
             }
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
         }
         .refreshable { await viewModel.reload() }
     }
@@ -242,33 +242,33 @@ private struct LiveAudioRoomRow: View {
     let room: LiveAudioRoomSummary
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.md) {
-            AvatarView(url: room.host.avatarUrl, displayName: room.host.displayName, size: ZrpMetrics.avatarMedium)
+        HStack(spacing: DuskVornSpacing.md) {
+            AvatarView(url: room.host.avatarUrl, displayName: room.host.displayName, size: DuskVornMetrics.avatarMedium)
 
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: ZrpSpacing.xs) {
-                    Circle().fill(ZrpColor.red).frame(width: 6, height: 6)
+                HStack(spacing: DuskVornSpacing.xs) {
+                    Circle().fill(DuskVornColor.red).frame(width: 6, height: 6)
                     Text(.liveAudioLiveNow)
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                     if let community = room.community {
                         Text(verbatim: community.name)
                             .font(.caption2)
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .lineLimit(1)
                     }
                 }
                 Text(verbatim: room.title)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .lineLimit(1)
                 Text(.liveAudioHostedBy, ["name": room.host.displayName])
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .lineLimit(1)
             }
 
-            Spacer(minLength: ZrpSpacing.sm)
+            Spacer(minLength: DuskVornSpacing.sm)
 
             HStack(spacing: 4) {
                 Image(systemName: "person.2")
@@ -276,10 +276,10 @@ private struct LiveAudioRoomRow: View {
                 Text(.liveAudioListenerCount, ["n": "\(room.listenerCount)"])
                     .font(.caption)
             }
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(ZrpSpacing.md)
-        .background(ZrpColor.surfaceElevated)
-        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+        .padding(DuskVornSpacing.md)
+        .background(DuskVornColor.surfaceElevated)
+        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
     }
 }

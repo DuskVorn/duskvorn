@@ -83,18 +83,18 @@ enum Route: Hashable {
     /// prisma/schema.prisma's List/ListMember models.
     case lists
     case listDetail(id: String)
-    /// ZRP Shorts. `startId` opens the feed on one particular video -
+    /// DuskVorn Shorts. `startId` opens the feed on one particular video -
     /// what tapping a video elsewhere in the app leads to.
     case shorts(startId: String?)
-    /// ZRP Discover - the server-ranked, TikTok-style vertical video
+    /// DuskVorn Discover - the server-ranked, TikTok-style vertical video
     /// feed (`GET /api/discover`), a distinct backend concern from
     /// Search's own "Discover" pre-search state despite the shared name.
     case discover
-    /// ZRP Live Audio - LiveKit-backed audio rooms (Twitter Spaces/
+    /// DuskVorn Live Audio - LiveKit-backed audio rooms (Twitter Spaces/
     /// Clubhouse-style), paid-gated to pro/business/enterprise server-side.
     case liveAudio
     case liveAudioRoom(id: String)
-    /// ZRP Live Video - the camera-tile sibling of Live Audio, on the
+    /// DuskVorn Live Video - the camera-tile sibling of Live Audio, on the
     /// same LiveKit SFU and the same paid gate (`liveVideo` in `PLANS`).
     case liveVideo
     case liveVideoRoom(id: String)
@@ -137,12 +137,12 @@ enum Route: Hashable {
     /// Creator Studio - the analytics half only. The website's earnings
     /// tab is excluded by store policy; see `CreatorStudioView`.
     case creatorStudio
-    /// ZRP's public charity ledger. Public in the real sense: the route
+    /// DuskVorn's public charity ledger. Public in the real sense: the route
     /// takes no session and the screen works signed out.
     case charityTransparency
     /// The moderation half of `/transparency`, equally public.
     case moderationTransparency
-    /// ZRP Global Ambassadors: the movement page, the application form,
+    /// DuskVorn Global Ambassadors: the movement page, the application form,
     /// and the holder's own dashboard.
     case ambassadors
     case ambassadorApply

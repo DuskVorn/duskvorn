@@ -29,7 +29,7 @@ final class CharityTransparencyViewModel: ObservableObject {
     }
 }
 
-/// ZRP's public charity ledger.
+/// DuskVorn's public charity ledger.
 ///
 /// Two figures that mean different things, kept apart on purpose. The
 /// route separates them and explains why, and this screen preserves that
@@ -40,7 +40,7 @@ final class CharityTransparencyViewModel: ObservableObject {
 /// - **Disbursed** is the sum of real payments staff recorded, each with
 ///   a beneficiary and a date.
 ///
-/// Collapsing the two would claim ZRP had paid out money it may only have
+/// Collapsing the two would claim DuskVorn had paid out money it may only have
 /// promised - on the one page whose entire purpose is being checkable.
 struct CharityTransparencyView: View {
 
@@ -58,7 +58,7 @@ struct CharityTransparencyView: View {
                 loaded(data)
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.charityTransparencyHeading))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
@@ -66,13 +66,13 @@ struct CharityTransparencyView: View {
 
     private func loaded(_ data: CharityTransparency) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.xl) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.xl) {
                 figure(
                     label: .charityCommittedLabel,
                     note: .charityCommittedNote,
                     amount: data.committed.amount,
                     currency: data.committed.currency,
-                    tint: ZrpColor.amber
+                    tint: DuskVornColor.amber
                 )
 
                 figure(
@@ -84,7 +84,7 @@ struct CharityTransparencyView: View {
                     // committed figure's currency labels it. Every
                     // record in the ledger below states its own.
                     currency: data.committed.currency,
-                    tint: ZrpColor.green
+                    tint: DuskVornColor.green
                 )
 
                 if !data.disbursed.byCause.isEmpty {
@@ -93,8 +93,8 @@ struct CharityTransparencyView: View {
 
                 ledger(data.disbursed.records, currency: data.committed.currency)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.load() }
@@ -107,10 +107,10 @@ struct CharityTransparencyView: View {
         currency: String,
         tint: Color
     ) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             Text(label)
                 .font(.footnote)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             Text(verbatim: Self.money(amount, currency: currency))
                 .font(.title.weight(.bold))
@@ -122,19 +122,19 @@ struct CharityTransparencyView: View {
             // so it is shown rather than truncated away.
             Text(note)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
     private func byCause(_ byCause: [String: Double], currency: String) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             // Sorted by the route's own cause order where recognised, so
             // the list does not reshuffle between loads the way a
             // dictionary's natural order would.
@@ -145,28 +145,28 @@ struct CharityTransparencyView: View {
                     } else {
                         Text(verbatim: entry.key)
                     }
-                    Spacer(minLength: ZrpSpacing.md)
+                    Spacer(minLength: DuskVornSpacing.md)
                     Text(verbatim: Self.money(entry.value, currency: currency))
                         .monospacedDigit()
                 }
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
     @ViewBuilder
     private func ledger(_ records: [Disbursement], currency: String) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.md) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
             Text(.charityLedgerHeading)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             if records.isEmpty {
                 // The route's own wording: the ledger is real and simply
@@ -174,10 +174,10 @@ struct CharityTransparencyView: View {
                 // load" and is worth making clearly.
                 Text(.charityNoDisbursementsYet)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, ZrpSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.lg)
             } else {
                 ForEach(records) { record in
                     row(record)
@@ -187,19 +187,19 @@ struct CharityTransparencyView: View {
     }
 
     private func row(_ record: Disbursement) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: record.beneficiaryName)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
-                Spacer(minLength: ZrpSpacing.md)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                Spacer(minLength: DuskVornSpacing.md)
                 Text(verbatim: Self.money(record.amount, currency: record.currency))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.green)
+                    .foregroundStyle(DuskVornColor.green)
                     .monospacedDigit()
             }
 
-            HStack(spacing: ZrpSpacing.sm) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 // An unrecognised cause shows its raw value rather than
                 // being hidden. A disbursement is a financial record;
                 // dropping one from a public ledger because this app
@@ -213,12 +213,12 @@ struct CharityTransparencyView: View {
                 Text(verbatim: record.disbursedAt.formatted(date: .abbreviated, time: .omitted))
             }
             .font(.caption)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
 
             if let note = record.note, !note.isEmpty {
                 Text(verbatim: note)
                     .font(.caption)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -232,14 +232,14 @@ struct CharityTransparencyView: View {
                         .font(.caption.weight(.medium))
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(ZrpColor.red)
+                .foregroundStyle(DuskVornColor.red)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 

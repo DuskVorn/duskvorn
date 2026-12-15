@@ -89,7 +89,7 @@ struct MusicArtistsView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicArtistsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(
@@ -108,41 +108,41 @@ struct MusicArtistsView: View {
                     Button {
                         navigator.push(.musicArtist(id: artist.id))
                     } label: {
-                        HStack(spacing: ZrpSpacing.md) {
+                        HStack(spacing: DuskVornSpacing.md) {
                             AvatarView(
                                 url: artist.avatarUrl,
                                 displayName: artist.displayName,
-                                size: ZrpMetrics.avatarMedium
+                                size: DuskVornMetrics.avatarMedium
                             )
                             VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: ZrpSpacing.xs) {
+                                HStack(spacing: DuskVornSpacing.xs) {
                                     Text(verbatim: artist.displayName)
                                         .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(ZrpColor.onSurface)
+                                        .foregroundStyle(DuskVornColor.onSurface)
                                         .lineLimit(1)
                                     if artist.verified {
                                         Image(systemName: "checkmark.seal.fill")
                                             .font(.caption2)
-                                            .foregroundStyle(ZrpColor.blue)
+                                            .foregroundStyle(DuskVornColor.blue)
                                     }
                                 }
                                 if let counts = artist.counts {
                                     Text(verbatim: MusicCount.tracks(counts.tracks))
                                     .font(.caption)
-                                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 }
                             }
                             Spacer(minLength: 0)
                         }
-                        .padding(.horizontal, ZrpSpacing.lg)
-                        .padding(.vertical, ZrpSpacing.md)
+                        .padding(.horizontal, DuskVornSpacing.lg)
+                        .padding(.vertical, DuskVornSpacing.md)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .combine)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -156,7 +156,7 @@ struct MusicAlbumsView: View {
         try await MusicRepository().albums(query: query, limit: 50)
     }
 
-    private let columns = [GridItem(.adaptive(minimum: 140), spacing: ZrpSpacing.md)]
+    private let columns = [GridItem(.adaptive(minimum: 140), spacing: DuskVornSpacing.md)]
 
     var body: some View {
         Group {
@@ -177,7 +177,7 @@ struct MusicAlbumsView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicAlbumsTitle))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(
@@ -191,20 +191,20 @@ struct MusicAlbumsView: View {
 
     private var grid: some View {
         ScrollView {
-            LazyVGrid(columns: columns, alignment: .leading, spacing: ZrpSpacing.lg) {
+            LazyVGrid(columns: columns, alignment: .leading, spacing: DuskVornSpacing.lg) {
                 ForEach(viewModel.items) { album in
                     Button {
                         navigator.push(.musicAlbum(id: album.id))
                     } label: {
-                        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
+                        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
                             TrackArtworkView(url: album.coverUrl, side: 140)
                             Text(verbatim: album.title)
                                 .font(.footnote.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .lineLimit(1)
                             Text(verbatim: album.artist?.displayName ?? "")
                                 .font(.caption2)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                                 .lineLimit(1)
                         }
                         .contentShape(Rectangle())
@@ -213,8 +213,8 @@ struct MusicAlbumsView: View {
                     .accessibilityElement(children: .combine)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -241,21 +241,21 @@ struct MusicDiscoverView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if !genres.isEmpty {
                     Text(.musicDiscoverBrowseByGenre)
                         .font(.headline)
-                        .foregroundStyle(ZrpColor.onSurface)
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .foregroundStyle(DuskVornColor.onSurface)
+                        .padding(.horizontal, DuskVornSpacing.lg)
 
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: ZrpSpacing.sm) {
+                        HStack(spacing: DuskVornSpacing.sm) {
                             genreChip(nil, label: L10n.string(.musicDiscoverAllTracks))
                             ForEach(genres) { genre in
                                 genreChip(genre.genre, label: genre.genre)
                             }
                         }
-                        .padding(.horizontal, ZrpSpacing.lg)
+                        .padding(.horizontal, DuskVornSpacing.lg)
                     }
                 }
 
@@ -279,11 +279,11 @@ struct MusicDiscoverView: View {
                     }
                 }
             }
-            .padding(.vertical, ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(.vertical, DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicNavDiscoverTitle))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(
@@ -310,10 +310,10 @@ struct MusicDiscoverView: View {
         } label: {
             Text(verbatim: label)
                 .font(.footnote.weight(.medium))
-                .padding(.horizontal, ZrpSpacing.md)
+                .padding(.horizontal, DuskVornSpacing.md)
                 .frame(minHeight: 34)
-                .background(isSelected ? ZrpColor.red : ZrpColor.surfaceElevated)
-                .foregroundStyle(isSelected ? .white : ZrpColor.onSurface)
+                .background(isSelected ? DuskVornColor.red : DuskVornColor.surfaceElevated)
+                .foregroundStyle(isSelected ? .white : DuskVornColor.onSurface)
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)

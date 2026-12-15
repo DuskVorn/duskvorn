@@ -83,7 +83,7 @@ struct AdminSupportTicketDetailView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Ticket"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.load() }
@@ -117,28 +117,28 @@ struct AdminSupportTicketDetailView: View {
     private func thread(_ ticket: AdminSupportTicketDetail) -> some View {
         VStack(spacing: 0) {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+                LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                     header(ticket)
 
                     ForEach(ticket.replies) { reply in
                         replyBubble(reply)
                     }
                 }
-                .padding(ZrpSpacing.lg)
+                .padding(DuskVornSpacing.lg)
             }
 
-            Divider().overlay(ZrpColor.outline)
+            Divider().overlay(DuskVornColor.outline)
 
             composer
         }
     }
 
     private func header(_ ticket: AdminSupportTicketDetail) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             HStack {
                 Text(verbatim: ticket.subject)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 Picker(selection: Binding(
                     get: { ticket.status },
@@ -154,22 +154,22 @@ struct AdminSupportTicketDetailView: View {
             }
             Text(verbatim: "@\(ticket.user.username) \u{00B7} \(ticket.category.capitalized) \u{00B7} \(ticket.priority.capitalized)")
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             Text(verbatim: ticket.message)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
-                .padding(ZrpSpacing.md)
+                .foregroundStyle(DuskVornColor.onSurface)
+                .padding(DuskVornSpacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(ZrpColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
+                .background(DuskVornColor.surfaceElevated, in: RoundedRectangle(cornerRadius: 12))
 
             if let resolution = ticket.resolution, !resolution.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: "Resolution")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(ZrpColor.onSurfaceMuted)
+                        .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     Text(verbatim: resolution)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
             }
 
@@ -185,7 +185,7 @@ struct AdminSupportTicketDetailView: View {
 
     private func replyBubble(_ reply: AdminSupportTicketDetail.Reply) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(verbatim: "@\(reply.user.username)")
                     .font(.caption.weight(.semibold))
                 if reply.isInternal {
@@ -194,32 +194,32 @@ struct AdminSupportTicketDetailView: View {
                         .foregroundStyle(.white)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 1)
-                        .background(Capsule().fill(ZrpColor.amber))
+                        .background(Capsule().fill(DuskVornColor.amber))
                 }
                 Spacer(minLength: 0)
                 Text(verbatim: RelativeTime.compact(from: reply.createdAt))
                     .font(.caption2)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
             Text(verbatim: reply.message)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            reply.isInternal ? ZrpColor.amber.opacity(0.08) : ZrpColor.surfaceHighest,
+            reply.isInternal ? DuskVornColor.amber.opacity(0.08) : DuskVornColor.surfaceHighest,
             in: RoundedRectangle(cornerRadius: 12)
         )
     }
 
     private var composer: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Toggle(isOn: $replyIsInternal) {
                 Text(verbatim: "Internal note (not visible to the user)")
                     .font(.caption)
             }
-            HStack(alignment: .bottom, spacing: ZrpSpacing.sm) {
+            HStack(alignment: .bottom, spacing: DuskVornSpacing.sm) {
                 TextField("Reply", text: $replyText, axis: .vertical)
                     .lineLimit(1...4)
                     .textFieldStyle(.roundedBorder)
@@ -234,8 +234,8 @@ struct AdminSupportTicketDetailView: View {
                 .disabled(replyText.trimmingCharacters(in: .whitespaces).isEmpty || viewModel.isWorking)
             }
         }
-        .padding(ZrpSpacing.lg)
-        .background(ZrpColor.surface)
+        .padding(DuskVornSpacing.lg)
+        .background(DuskVornColor.surface)
     }
 
     private var resolveSheet: some View {

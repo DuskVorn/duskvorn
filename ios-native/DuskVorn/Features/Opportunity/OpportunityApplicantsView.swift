@@ -44,7 +44,7 @@ struct OpportunityApplicantsView: View {
                 }
             }
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.opportunityApplicants))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -52,43 +52,43 @@ struct OpportunityApplicantsView: View {
 
     private var list: some View {
         ScrollView {
-            LazyVStack(spacing: ZrpSpacing.md) {
+            LazyVStack(spacing: DuskVornSpacing.md) {
                 ForEach(applicants) { applicant in
                     row(applicant)
                 }
                 if cursor != nil {
                     ProgressView()
-                        .tint(ZrpColor.red)
-                        .padding(ZrpSpacing.lg)
+                        .tint(DuskVornColor.red)
+                        .padding(DuskVornSpacing.lg)
                         .task { await page() }
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await load() }
     }
 
     private func row(_ applicant: OpportunityApplicant) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
-            HStack(alignment: .top, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+            HStack(alignment: .top, spacing: DuskVornSpacing.sm) {
                 if let person = applicant.applicant {
                     Button {
                         navigator.push(.profile(username: person.username))
                     } label: {
-                        HStack(spacing: ZrpSpacing.sm) {
+                        HStack(spacing: DuskVornSpacing.sm) {
                             AvatarView(url: person.avatarUrl, displayName: person.displayName, size: 36)
                             VStack(alignment: .leading, spacing: 0) {
                                 HStack(spacing: 2) {
                                     Text(verbatim: person.displayName)
                                         .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(ZrpColor.onSurface)
+                                        .foregroundStyle(DuskVornColor.onSurface)
                                     VerifiedBadge(badgeType: person.badgeType, size: 12)
                                 }
                                 Text(verbatim: "@" + person.username)
                                     .font(.caption)
-                                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             }
                         }
                     }
@@ -98,8 +98,8 @@ struct OpportunityApplicantsView: View {
                 if let key = applicant.status.titleKey {
                     Text(key)
                         .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, ZrpSpacing.sm)
-                        .padding(.vertical, ZrpSpacing.xs)
+                        .padding(.horizontal, DuskVornSpacing.sm)
+                        .padding(.vertical, DuskVornSpacing.xs)
                         .background(tint(applicant.status).opacity(0.15))
                         .foregroundStyle(tint(applicant.status))
                         .clipShape(Capsule())
@@ -109,25 +109,25 @@ struct OpportunityApplicantsView: View {
             if let note = applicant.coverNote, !note.isEmpty {
                 Text(verbatim: note)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             // Only the three statuses the route lets a listing owner
             // set. WITHDRAWN belongs to the applicant, and offering it
             // here would produce a 403 saying exactly that.
-            HStack(spacing: ZrpSpacing.sm) {
-                decisionButton(.reviewed, for: applicant, tint: ZrpColor.blue)
-                decisionButton(.accepted, for: applicant, tint: ZrpColor.green)
-                decisionButton(.rejected, for: applicant, tint: ZrpColor.red)
+            HStack(spacing: DuskVornSpacing.sm) {
+                decisionButton(.reviewed, for: applicant, tint: DuskVornColor.blue)
+                decisionButton(.accepted, for: applicant, tint: DuskVornColor.green)
+                decisionButton(.rejected, for: applicant, tint: DuskVornColor.red)
                 Spacer(minLength: 0)
             }
         }
-        .padding(ZrpSpacing.md)
+        .padding(DuskVornSpacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous)
-                .strokeBorder(ZrpColor.outline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous)
+                .strokeBorder(DuskVornColor.outline, lineWidth: 1)
         )
     }
 
@@ -143,28 +143,28 @@ struct OpportunityApplicantsView: View {
             } label: {
                 Text(key)
                     .font(.caption.weight(.medium))
-                    .padding(.horizontal, ZrpSpacing.sm)
-                    .padding(.vertical, ZrpSpacing.xs)
+                    .padding(.horizontal, DuskVornSpacing.sm)
+                    .padding(.vertical, DuskVornSpacing.xs)
                     .overlay(
                         Capsule().strokeBorder(
-                            applicant.status == status ? tint : ZrpColor.outline,
+                            applicant.status == status ? tint : DuskVornColor.outline,
                             lineWidth: 1
                         )
                     )
             }
             .buttonStyle(.plain)
-            .foregroundStyle(applicant.status == status ? tint : ZrpColor.onSurfaceMuted)
+            .foregroundStyle(applicant.status == status ? tint : DuskVornColor.onSurfaceMuted)
             .disabled(applicant.status == status)
         }
     }
 
     private func tint(_ status: OpportunityApplicationStatus) -> Color {
         switch status {
-        case .pending: return ZrpColor.amber
-        case .reviewed: return ZrpColor.blue
-        case .accepted: return ZrpColor.green
-        case .rejected: return ZrpColor.red
-        case .withdrawn, .unknown: return ZrpColor.onSurfaceMuted
+        case .pending: return DuskVornColor.amber
+        case .reviewed: return DuskVornColor.blue
+        case .accepted: return DuskVornColor.green
+        case .rejected: return DuskVornColor.red
+        case .withdrawn, .unknown: return DuskVornColor.onSurfaceMuted
         }
     }
 
