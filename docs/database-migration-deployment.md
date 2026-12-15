@@ -72,8 +72,8 @@ since this section was first written - `add_consumed_payment_transaction`
 and `add_conversation_clearance`, both audited in Section 4 below; the
 finding this section documents is unaffected by either, since neither
 creates `User` or `Post`):
-`zrp_music`, `music_album_track_order`, `add_fcm_token`,
-`zrp_news_network`, `add_group_chat_conversations`, `news_gaming_category`,
+`duskvorn_music`, `music_album_track_order`, `add_fcm_token`,
+`duskvorn_news_network`, `add_group_chat_conversations`, `news_gaming_category`,
 `add_ambassador_program`, `play_reaction_sequence_types`,
 `add_consumed_payment_transaction`, `ambassador_code_of_conduct_acceptance`,
 `add_conversation_clearance`. None of them contains `CREATE
@@ -86,7 +86,7 @@ REFERENCES "User"("id")`) assumes `User` already exists.
 
 ```
 $ npx prisma migrate deploy   # against an empty database
-Applying migration `20260902190000_zrp_music`
+Applying migration `20260902190000_duskvorn_music`
 Error: P3018
 Database error: ERROR: relation "User" does not exist
 ```
@@ -167,10 +167,10 @@ default. Specifically:
 
 | Migration | Risk review |
 | --- | --- |
-| `zrp_music` | New tables only, all FKs reference pre-existing tables. Safe. |
+| `duskvorn_music` | New tables only, all FKs reference pre-existing tables. Safe. |
 | `music_album_track_order` | Two nullable `ADD COLUMN`s (`coverKey`, `trackNumber`). Additive, safe on any table size (Postgres 11+ adds a nullable/constant-default column as a metadata-only operation, no table rewrite). |
 | `add_fcm_token` | New table + FK to `User`. Safe. |
-| `zrp_news_network` | `ALTER TABLE "User" ADD COLUMN "isEditorialFeed" BOOLEAN NOT NULL DEFAULT false`: safe under Postgres 11+ (constant default, no rewrite/lock beyond the metadata change) plus 8 new tables. Safe. |
+| `duskvorn_news_network` | `ALTER TABLE "User" ADD COLUMN "isEditorialFeed" BOOLEAN NOT NULL DEFAULT false`: safe under Postgres 11+ (constant default, no rewrite/lock beyond the metadata change) plus 8 new tables. Safe. |
 | `add_group_chat_conversations` | `ALTER TABLE "Message" ... ALTER COLUMN "receiverId" DROP NOT NULL`: this *widens* a constraint (nullable), which is always safe and reversible; existing rows are untouched. New `conversationId` column added nullable, no backfill; existing DM rows correctly have no conversation, matching the feature being new. Safe. |
 | `news_gaming_category` | `ALTER TYPE ... ADD VALUE IF NOT EXISTS` on two enums, no use of the new value in the same migration (which Postgres would reject inside one transaction). `IF NOT EXISTS` makes it idempotent/safe to re-run. Safe. |
 | `add_ambassador_program` | New table + two FKs to `User`. Safe. |
@@ -191,7 +191,7 @@ failure and inspecting `_prisma_migrations` directly:
 
 ```
 migration_name           | finished_at | rolled_back_at | applied_steps_count
-20260902190000_zrp_music |    (null)   |     (null)     |         0
+20260902190000_duskvorn_music |    (null)   |     (null)     |         0
 ```
 
 Two things follow from this:

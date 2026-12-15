@@ -137,7 +137,7 @@ own gap and cap.
 
 | Requirement | Why |
 | --- | --- |
-| `prisma migrate deploy` (or `db push`) for `20260908220000_zrp_news_network` | new tables and the `User.isEditorialFeed` column |
+| `prisma migrate deploy` (or `db push`) for `20260908220000_duskvorn_news_network` | new tables and the `User.isEditorialFeed` column |
 | `CRON_SECRET` set on the app **and** as a repository secret | the cron route fails closed without it |
 | `DEEPSEEK_API_KEY` | summarisation and localisation |
 | `REDIS_URL` | the pipeline lock. **Without Redis the pipeline refuses to run**: see `lock.ts` for why this fails closed. A transient Redis outage now heals on its own: the client recovers and the next cycle runs, with no redeploy |
