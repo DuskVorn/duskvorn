@@ -118,10 +118,35 @@ async function assertMigrationsApplied(prisma, options) {
   }
 }
 
+/**
+ * Verify the fresh DuskVorn schema exists before accepting traffic.
+ * Railway pre-deploy runs prisma db push against the newly provisioned,
+ * intentionally empty DuskVorn database. The historical migration chain
+ * predates the clean rebrand and cannot be replayed on an empty database.
+ * Do not gate startup on that historical migration ledger.
+ */
+async function assertSchemaReady(prisma, options) {
+  const exit = (options && options.exit) || ((code) => process.exit(code));
+  const log = (options && options.log) || console;
+  try {
+    const rows = await prisma.$queryRaw`SELECT
+      to_regclass('public."User"')::text AS users,
+      to_regclass('public."Post"')::text AS posts
+    `;
+    if (!rows[0] || !rows[0].users || !rows[0].posts) {
+      throw new Error("Required DuskVorn tables are missing. Railway pre-deploy must complete prisma db push.");
+    }
+  } catch (err) {
+    log.error("🔴 FATAL: DuskVorn database schema is not ready; refusing to start.", err);
+    await prisma.$disconnect().catch(() => {});
+    exit(1);
+  }
+}
 module.exports = {
   MIGRATIONS_CHECK_MAX_ATTEMPTS,
   MIGRATIONS_CHECK_RETRY_DELAY_MS,
   listMigrationsOnDisk,
   fetchAppliedMigrationsWithRetry,
   assertMigrationsApplied,
+  assertSchemaReady,
 };
