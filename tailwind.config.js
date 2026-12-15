@@ -33,8 +33,8 @@ module.exports = {
           },
         },
         // Temporary compatibility namespace for existing utility classes.
-        // Migrate remaining zrp-* class usages before removing this alias.
-        zrp: {
+        // Migrate remaining duskvorn-* class usages before removing this alias.
+        duskvorn: {
           red: "#FF2D2D",
           darkRed: "#B10000",
           white: "#FFFFFF",
