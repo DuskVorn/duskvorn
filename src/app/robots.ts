@@ -25,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         "/verify-email/",
       ],
     },
-    sitemap: "https://zrp.one/sitemap.xml",
+    sitemap: "https://duskvorn.com/sitemap.xml",
   };
 }

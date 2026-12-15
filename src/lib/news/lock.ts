@@ -15,7 +15,7 @@ import { acquireLock, type DistributedLock } from "@/lib/distributed-lock";
  *     stops a second run from *doing* anything if it somehow starts.
  *
  * When Redis is unavailable the lock cannot be acquired and the cycle
- * does not run. That is deliberate: the ZRP rate limiter is allowed to
+ * does not run. That is deliberate: the DuskVorn rate limiter is allowed to
  * degrade to a per-instance fallback because failing open there costs a
  * few extra requests, whereas failing open here costs duplicate posts
  * on a public feed. Skipping a cycle costs nothing - the next one picks

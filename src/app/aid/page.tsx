@@ -30,7 +30,7 @@ export default function AidHomePage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6">
-      <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack rounded-2xl px-6 py-10 text-center mb-8">
+      <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack rounded-2xl px-6 py-10 text-center mb-8">
         <div className="flex items-center justify-center gap-2">
           <HeartHandshake className="w-8 h-8 text-white" />
           <h1 className="text-3xl sm:text-4xl font-extrabold font-orbitron text-white">{t("help.heroTitle")}</h1>
@@ -41,7 +41,7 @@ export default function AidHomePage() {
           {session?.user && isVerifiedOrganizer && (
             <Link
               href="/aid/create"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-zrp-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-duskvorn-darkRed rounded-full font-semibold hover:bg-gray-100 transition text-sm"
             >
               <Plus className="w-4 h-4" />
               {t("help.createCampaign")}
@@ -67,7 +67,7 @@ export default function AidHomePage() {
           type="button"
           onClick={() => setCategory("")}
           className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-            category === "" ? "bg-zrp-red text-white border-zrp-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+            category === "" ? "bg-duskvorn-red text-white border-duskvorn-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
           }`}
         >
           {t("help.allCategories")}
@@ -78,7 +78,7 @@ export default function AidHomePage() {
             type="button"
             onClick={() => setCategory(cat)}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-              category === cat ? "bg-zrp-red text-white border-zrp-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+              category === cat ? "bg-duskvorn-red text-white border-duskvorn-red" : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
             }`}
           >
             {t(CATEGORY_META[cat].labelKey)}
@@ -88,7 +88,7 @@ export default function AidHomePage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : campaigns.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">{t("help.noCampaignsYet")}</p>

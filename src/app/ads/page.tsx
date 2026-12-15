@@ -126,7 +126,7 @@ export default function AdsDashboard() {
   if (status === "loading" || loading) {
     return (
       <div className="flex justify-center py-12">
-        <div className="w-6 h-6 border-2 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -135,12 +135,12 @@ export default function AdsDashboard() {
     <div className="max-w-2xl mx-auto py-4 px-4">
       <div className="flex items-center justify-between mb-1">
         <h1 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <Megaphone className="w-5 h-5 text-zrp-red" />
+          <Megaphone className="w-5 h-5 text-duskvorn-red" />
           {t("ads.dashboard.title")}
         </h1>
         <Link
           href="/ads/new"
-          className="inline-flex items-center gap-1.5 bg-zrp-red text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-zrp-darkRed transition"
+          className="inline-flex items-center gap-1.5 bg-duskvorn-red text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-duskvorn-darkRed transition"
         >
           <Plus className="w-4 h-4" />
           {t("ads.dashboard.newCampaign")}
@@ -154,7 +154,7 @@ export default function AdsDashboard() {
         <div className="text-center py-12 border border-dashed border-gray-300 dark:border-gray-700 rounded-lg">
           <Megaphone className="w-8 h-8 text-gray-300 mx-auto mb-2" />
           <p className="text-gray-500 dark:text-gray-400">{t("ads.dashboard.noCampaigns")}</p>
-          <Link href="/ads/new" className="text-zrp-red hover:underline text-sm">
+          <Link href="/ads/new" className="text-duskvorn-red hover:underline text-sm">
             {t("ads.dashboard.createFirst")}
           </Link>
         </div>
@@ -167,7 +167,7 @@ export default function AdsDashboard() {
             return (
               <div
                 key={c.id}
-                className="bg-white dark:bg-zrp-deepBlack border border-gray-200 dark:border-gray-700 rounded-lg p-4"
+                className="bg-white dark:bg-duskvorn-deepBlack border border-gray-200 dark:border-gray-700 rounded-lg p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -230,7 +230,7 @@ export default function AdsDashboard() {
                     <button
                       onClick={() => togglePause(c)}
                       disabled={togglingId === c.id}
-                      className="inline-flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-300 hover:text-zrp-red transition disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-300 hover:text-duskvorn-red transition disabled:opacity-50"
                     >
                       {c.status === "ACTIVE" ? (
                         <>
@@ -247,7 +247,7 @@ export default function AdsDashboard() {
                   {(c.status === "PAYMENT_PENDING" || c.status === "PAYMENT_FAILED") && (
                     <button
                       onClick={() => setPayingCampaign(c)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-zrp-red hover:text-zrp-darkRed transition"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-duskvorn-red hover:text-duskvorn-darkRed transition"
                     >
                       <CreditCard className="w-3.5 h-3.5" /> {t("ads.dashboard.payNow")}
                     </button>

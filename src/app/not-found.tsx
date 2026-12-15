@@ -7,11 +7,11 @@ import { useLanguage } from "@/contexts/LanguageContext";
 export default function NotFound() {
   const { t } = useLanguage();
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-white dark:bg-zrp-deepBlack px-4 text-center">
-      {/* ─── ZRP Branding ─── */}
+    <div className="min-h-screen flex flex-col items-center justify-center bg-white dark:bg-duskvorn-deepBlack px-4 text-center">
+      {/* ─── DuskVorn Branding ─── */}
       <div className="mb-6">
-        <h1 className="text-6xl font-bold text-zrp-red">404</h1>
-        <div className="w-16 h-1 bg-zrp-red mx-auto mt-2 rounded-full" />
+        <h1 className="text-6xl font-bold text-duskvorn-red">404</h1>
+        <div className="w-16 h-1 bg-duskvorn-red mx-auto mt-2 rounded-full" />
       </div>
 
       {/* ─── Message ─── */}
@@ -29,7 +29,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-col sm:flex-row gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-2.5 bg-zrp-red text-white rounded-full font-medium hover:bg-zrp-darkRed transition"
+          className="inline-flex items-center gap-2 px-6 py-2.5 bg-duskvorn-red text-white rounded-full font-medium hover:bg-duskvorn-darkRed transition"
         >
           <Home className="w-4 h-4" />
           {t("notFound.goHome")}
@@ -45,11 +45,11 @@ export default function NotFound() {
 
       {/* ─── Footer Links ─── */}
       <div className="mt-12 flex flex-wrap justify-center gap-4 text-sm text-gray-400 dark:text-gray-500">
-        <Link href="/about" className="hover:text-zrp-red transition">{t("nav.aboutZrp")}</Link>
-        <Link href="/privacy" className="hover:text-zrp-red transition">{t("footer.privacyPolicy")}</Link>
-        <Link href="/terms" className="hover:text-zrp-red transition">{t("footer.termsOfService")}</Link>
-        <Link href="/contact" className="hover:text-zrp-red transition">{t("footer.contact")}</Link>
-        <Link href="/charity" className="hover:text-zrp-red transition">{t("footer.charity")}</Link>
+        <Link href="/about" className="hover:text-duskvorn-red transition">{t("nav.aboutDuskVorn")}</Link>
+        <Link href="/privacy" className="hover:text-duskvorn-red transition">{t("footer.privacyPolicy")}</Link>
+        <Link href="/terms" className="hover:text-duskvorn-red transition">{t("footer.termsOfService")}</Link>
+        <Link href="/contact" className="hover:text-duskvorn-red transition">{t("footer.contact")}</Link>
+        <Link href="/charity" className="hover:text-duskvorn-red transition">{t("footer.charity")}</Link>
       </div>
 
       {/* ─── Search Box (optional) ─── */}
@@ -63,7 +63,7 @@ export default function NotFound() {
           />
           <button
             type="submit"
-            className="px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-zrp-red transition"
+            className="px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition"
           >
             <Search className="w-5 h-5" />
           </button>

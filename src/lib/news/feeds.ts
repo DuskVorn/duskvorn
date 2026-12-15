@@ -6,11 +6,11 @@ import { COUNTRIES } from "./config";
  * Editorial feed roster
  * ============================================================
  *
- * Every entry here is an openly-labelled ZRP editorial feed. None of
+ * Every entry here is an openly-labelled DuskVorn editorial feed. None of
  * them is, or pretends to be, a person:
  *
- *  - names are all "ZRP <desk>", never a human name
- *  - bios say plainly that the account is an official automated ZRP
+ *  - names are all "DuskVorn <desk>", never a human name
+ *  - bios say plainly that the account is an official automated DuskVorn
  *    editorial feed
  *  - User.isEditorialFeed is set, so the UI can label them
  *  - no birthday, no location claim, no invented biography
@@ -20,8 +20,8 @@ import { COUNTRIES } from "./config";
  * audited admin action - installing this code cannot make 100 accounts
  * start posting.
  *
- * ⚠️ BRANDING: avatars and banners point at the existing official ZRP
- * assets in /public, used exactly as they are. No ZRP logo is created,
+ * ⚠️ BRANDING: avatars and banners point at the existing official DuskVorn
+ * assets in /public, used exactly as they are. No DuskVorn logo is created,
  * modified, recoloured or regenerated anywhere in this system.
  */
 
@@ -32,8 +32,8 @@ import { COUNTRIES } from "./config";
  * to load it - found via production evidence that editorial accounts
  * showed no avatar or cover on Android while working fine on web.
  */
-export const EDITORIAL_AVATAR_URL = "https://zrp.one/icon-512.png";
-export const EDITORIAL_COVER_URL = "https://zrp.one/og-image.png";
+export const EDITORIAL_AVATAR_URL = "https://duskvorn.com/icon-512.png";
+export const EDITORIAL_COVER_URL = "https://duskvorn.com/og-image.png";
 
 /**
  * The badge these accounts carry. Registered in VerifiedBadge.tsx with
@@ -48,7 +48,7 @@ export const EDITORIAL_BADGE_TYPE = "editorial";
  * these addresses and no sign-in flow can ever attach to an editorial
  * account by email.
  */
-export const EDITORIAL_EMAIL_DOMAIN = "zrp-news.invalid";
+export const EDITORIAL_EMAIL_DOMAIN = "duskvorn-news.invalid";
 
 export interface FeedDefinition {
   key: string;
@@ -91,55 +91,55 @@ function definition(partial: Omit<FeedDefinition, "isPilot" | "minMinutesBetween
   };
 }
 
-const DESK_LABEL = "Official ZRP editorial feed · automated";
+const DESK_LABEL = "Official DuskVorn editorial feed · automated";
 
 // ─── Global desks ────────────────────────────────────────────────────
 const GLOBAL_DESKS: Array<{ key: string; name: string; topics: NewsTopic[] }> = [
-  { key: "world", name: "ZRP News World", topics: ["WORLD"] },
-  { key: "politics", name: "ZRP Politics", topics: ["POLITICS"] },
-  { key: "business", name: "ZRP Business", topics: ["BUSINESS"] },
-  { key: "economy", name: "ZRP Economy", topics: ["ECONOMY"] },
-  { key: "technology", name: "ZRP Technology", topics: ["TECHNOLOGY"] },
-  { key: "ai", name: "ZRP AI News", topics: ["AI"] },
-  { key: "science", name: "ZRP Science", topics: ["SCIENCE"] },
-  { key: "health", name: "ZRP Health", topics: ["HEALTH"] },
-  { key: "crypto", name: "ZRP Crypto", topics: ["CRYPTO"] },
-  { key: "finance", name: "ZRP Finance", topics: ["FINANCE"] },
-  { key: "sports", name: "ZRP Sports", topics: ["SPORTS"] },
-  { key: "entertainment", name: "ZRP Entertainment", topics: ["ENTERTAINMENT"] },
-  { key: "culture", name: "ZRP Culture", topics: ["CULTURE"] },
-  { key: "environment", name: "ZRP Environment", topics: ["ENVIRONMENT"] },
-  { key: "climate", name: "ZRP Climate", topics: ["CLIMATE"] },
-  { key: "security", name: "ZRP Security", topics: ["SECURITY"] },
-  { key: "education", name: "ZRP Education", topics: ["EDUCATION"] },
-  { key: "lifestyle", name: "ZRP Lifestyle", topics: ["LIFESTYLE"] },
-  { key: "automotive", name: "ZRP Automotive", topics: ["AUTOMOTIVE"] },
-  { key: "gaming", name: "ZRP Gaming", topics: ["GAMING"] },
-  { key: "breaking", name: "ZRP Breaking News", topics: ["BREAKING"] },
+  { key: "world", name: "DuskVorn News World", topics: ["WORLD"] },
+  { key: "politics", name: "DuskVorn Politics", topics: ["POLITICS"] },
+  { key: "business", name: "DuskVorn Business", topics: ["BUSINESS"] },
+  { key: "economy", name: "DuskVorn Economy", topics: ["ECONOMY"] },
+  { key: "technology", name: "DuskVorn Technology", topics: ["TECHNOLOGY"] },
+  { key: "ai", name: "DuskVorn AI News", topics: ["AI"] },
+  { key: "science", name: "DuskVorn Science", topics: ["SCIENCE"] },
+  { key: "health", name: "DuskVorn Health", topics: ["HEALTH"] },
+  { key: "crypto", name: "DuskVorn Crypto", topics: ["CRYPTO"] },
+  { key: "finance", name: "DuskVorn Finance", topics: ["FINANCE"] },
+  { key: "sports", name: "DuskVorn Sports", topics: ["SPORTS"] },
+  { key: "entertainment", name: "DuskVorn Entertainment", topics: ["ENTERTAINMENT"] },
+  { key: "culture", name: "DuskVorn Culture", topics: ["CULTURE"] },
+  { key: "environment", name: "DuskVorn Environment", topics: ["ENVIRONMENT"] },
+  { key: "climate", name: "DuskVorn Climate", topics: ["CLIMATE"] },
+  { key: "security", name: "DuskVorn Security", topics: ["SECURITY"] },
+  { key: "education", name: "DuskVorn Education", topics: ["EDUCATION"] },
+  { key: "lifestyle", name: "DuskVorn Lifestyle", topics: ["LIFESTYLE"] },
+  { key: "automotive", name: "DuskVorn Automotive", topics: ["AUTOMOTIVE"] },
+  { key: "gaming", name: "DuskVorn Gaming", topics: ["GAMING"] },
+  { key: "breaking", name: "DuskVorn Breaking News", topics: ["BREAKING"] },
 ];
 
 // ─── Regional desks ──────────────────────────────────────────────────
 const REGIONAL_DESKS: Array<{ key: string; name: string; region: NewsRegion; timezone: string }> = [
-  { key: "europe", name: "ZRP News Europe", region: "EUROPE", timezone: "Europe/Zurich" },
-  { key: "africa", name: "ZRP News Africa", region: "AFRICA", timezone: "Africa/Nairobi" },
-  { key: "asia", name: "ZRP News Asia", region: "ASIA", timezone: "Asia/Singapore" },
-  { key: "middle-east", name: "ZRP News Middle East", region: "MIDDLE_EAST", timezone: "Asia/Dubai" },
-  { key: "north-america", name: "ZRP News North America", region: "NORTH_AMERICA", timezone: "America/New_York" },
-  { key: "south-america", name: "ZRP News South America", region: "SOUTH_AMERICA", timezone: "America/Sao_Paulo" },
-  { key: "oceania", name: "ZRP News Oceania", region: "OCEANIA", timezone: "Australia/Sydney" },
+  { key: "europe", name: "DuskVorn News Europe", region: "EUROPE", timezone: "Europe/Zurich" },
+  { key: "africa", name: "DuskVorn News Africa", region: "AFRICA", timezone: "Africa/Nairobi" },
+  { key: "asia", name: "DuskVorn News Asia", region: "ASIA", timezone: "Asia/Singapore" },
+  { key: "middle-east", name: "DuskVorn News Middle East", region: "MIDDLE_EAST", timezone: "Asia/Dubai" },
+  { key: "north-america", name: "DuskVorn News North America", region: "NORTH_AMERICA", timezone: "America/New_York" },
+  { key: "south-america", name: "DuskVorn News South America", region: "SOUTH_AMERICA", timezone: "America/Sao_Paulo" },
+  { key: "oceania", name: "DuskVorn News Oceania", region: "OCEANIA", timezone: "Australia/Sydney" },
 ];
 
 /*
  * ─── Travel desks ───────────────────────────────────────────────────
  *
- * ZRP's post model has no per-post language field, and the app-wide
+ * DuskVorn's post model has no per-post language field, and the app-wide
  * language is a client preference rather than something the feed can
- * filter on. A single multilingual ZRP Travel account would therefore
+ * filter on. A single multilingual DuskVorn Travel account would therefore
  * show every reader all four languages interleaved, which is worse for
  * all four audiences than following one.
  *
  * So: one identity per language, each an obvious sibling of the others
- * ("ZRP Travel Français"), all publishing the same stories written
+ * ("DuskVorn Travel Français"), all publishing the same stories written
  * natively for that audience. That is four accounts because there are
  * four audiences - it is not four accounts inflating a number.
  */
@@ -154,7 +154,7 @@ const TRAVEL_DESKS: Array<{
 }> = [
   {
     key: "travel-en",
-    name: "ZRP Travel",
+    name: "DuskVorn Travel",
     language: "en",
     timezone: "Europe/Zurich",
     description: `${DESK_LABEL}. Travel, tourism and transport news in English: disruption, destinations, regulations and official advisories, with sources linked.`,
@@ -163,7 +163,7 @@ const TRAVEL_DESKS: Array<{
   },
   {
     key: "travel-fr",
-    name: "ZRP Travel Français",
+    name: "DuskVorn Travel Français",
     language: "fr",
     timezone: "Europe/Paris",
     description: `${DESK_LABEL}. Actualité voyage, tourisme et transport en français : perturbations, destinations, réglementations et avis officiels, avec liens vers les sources.`,
@@ -172,7 +172,7 @@ const TRAVEL_DESKS: Array<{
   },
   {
     key: "travel-de",
-    name: "ZRP Travel Deutsch",
+    name: "DuskVorn Travel Deutsch",
     language: "de",
     timezone: "Europe/Berlin",
     description: `${DESK_LABEL}. Reise-, Tourismus- und Verkehrsnachrichten auf Deutsch: Störungen, Reiseziele, Vorschriften und offizielle Hinweise, mit Quellenangabe.`,
@@ -181,7 +181,7 @@ const TRAVEL_DESKS: Array<{
   },
   {
     key: "travel-it",
-    name: "ZRP Travel Italiano",
+    name: "DuskVorn Travel Italiano",
     language: "it",
     timezone: "Europe/Rome",
     description: `${DESK_LABEL}. Notizie su viaggi, turismo e trasporti in italiano: disagi, destinazioni, normative e avvisi ufficiali, con le fonti collegate.`,
@@ -190,7 +190,7 @@ const TRAVEL_DESKS: Array<{
   },
   {
     key: "aviation",
-    name: "ZRP Aviation",
+    name: "DuskVorn Aviation",
     language: "en",
     timezone: "Europe/Zurich",
     description: `${DESK_LABEL}. Airports, airlines and flight disruption, from official announcements and established aviation reporting.`,
@@ -199,7 +199,7 @@ const TRAVEL_DESKS: Array<{
   },
   {
     key: "tourism",
-    name: "ZRP Tourism",
+    name: "DuskVorn Tourism",
     language: "en",
     timezone: "Europe/Zurich",
     description: `${DESK_LABEL}. Destinations, tourism authorities and travel trends.`,
@@ -208,7 +208,7 @@ const TRAVEL_DESKS: Array<{
   },
   {
     key: "transport",
-    name: "ZRP Transport",
+    name: "DuskVorn Transport",
     language: "en",
     timezone: "Europe/Zurich",
     description: `${DESK_LABEL}. Rail, road, ferry and public transport news and disruption.`,
@@ -221,9 +221,9 @@ const TRAVEL_DESKS: Array<{
 const PILOT_COUNTRIES = new Set(["CH", "FR", "DE", "IT"]);
 
 function usernameFor(key: string): string {
-  // Post/mention parsing across ZRP treats [a-zA-Z0-9_] as username
+  // Post/mention parsing across DuskVorn treats [a-zA-Z0-9_] as username
   // characters, so hyphens in a key become underscores here.
-  return `zrp_${key.replace(/-/g, "_")}`;
+  return `duskvorn_${key.replace(/-/g, "_")}`;
 }
 
 /** The full editorial roster. Nothing in it is enabled by default. */
@@ -242,7 +242,7 @@ export function buildFeedRoster(): FeedDefinition[] {
         language: "en",
         timezone: "UTC",
         topics: desk.topics,
-        // ZRP News World anchors the pilot.
+        // DuskVorn News World anchors the pilot.
         isPilot: desk.key === "world",
       })
     );
@@ -291,7 +291,7 @@ export function buildFeedRoster(): FeedDefinition[] {
       definition({
         key: `news-${country.code.toLowerCase()}`,
         username: usernameFor(`news_${country.code.toLowerCase()}`),
-        displayName: `ZRP News ${country.name}`,
+        displayName: `DuskVorn News ${country.name}`,
         description: `${DESK_LABEL}. News from ${country.name}, summarised with the original source linked on every post.`,
         region: country.region,
         country: country.code,

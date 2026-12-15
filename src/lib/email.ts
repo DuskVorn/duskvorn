@@ -29,7 +29,7 @@ export async function sendEmail({
   }
   try {
     const { data, error } = await client.emails.send({
-      from: process.env.EMAIL_FROM || "noreply@zrp.one",
+      from: process.env.EMAIL_FROM || "noreply@duskvorn.com",
       to,
       subject,
       html,
@@ -67,7 +67,7 @@ export function buildNotificationEmail({
   postUrl?: string;
   actionEmoji?: string;
 }) {
-  const appUrl = process.env.NEXTAUTH_URL || "https://zrp.one";
+  const appUrl = process.env.NEXTAUTH_URL || "https://duskvorn.com";
   const settingsUrl = `${appUrl}/settings`;
   const logoUrl = `${appUrl}/logo.png`;
   const truncatedContent =
@@ -80,7 +80,7 @@ export function buildNotificationEmail({
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notification from ZRP</title>
+  <title>Notification from DuskVorn</title>
   <style>
     body {
       margin: 0;
@@ -203,8 +203,8 @@ export function buildNotificationEmail({
   <div style="max-width:600px; margin:0 auto; padding:20px 10px; background-color:#f6f9fc;">
     <div class="container">
       <div class="header">
-        <img src="${logoUrl}" alt="ZRP" style="height:40px; width:auto;" />
-        <h1>ZRP Social</h1>
+        <img src="${logoUrl}" alt="DuskVorn" style="height:40px; width:auto;" />
+        <h1>DuskVorn Social</h1>
       </div>
       <div class="content">
         <p class="greeting">Hello ${recipientName || "there"},</p>
@@ -250,7 +250,7 @@ export function buildNotificationEmail({
       </div>
       <div class="footer">
         <p>
-          <a href="${appUrl}">ZRP Social</a> ·
+          <a href="${appUrl}">DuskVorn Social</a> ·
           <a href="${appUrl}/privacy">Privacy</a> ·
           <a href="${appUrl}/terms">Terms</a>
         </p>
@@ -258,7 +258,7 @@ export function buildNotificationEmail({
           <strong>35%</strong> of profits go to orphans, schools, hospitals & climate relief.
         </div>
         <p style="margin-top:8px; font-size:12px; color:#cbd5e1;">
-          &copy; ${new Date().getFullYear()} ZRP. All rights reserved.
+          &copy; ${new Date().getFullYear()} DuskVorn. All rights reserved.
         </p>
       </div>
     </div>
@@ -283,7 +283,7 @@ export async function sendVerificationEmail(
   // Always have a valid production fallback.
   const baseUrl =
     process.env.NEXTAUTH_URL?.replace(/\/$/, "") ||
-    "https://zrp.one";
+    "https://duskvorn.com";
   const link =
     customUrl ||
     `${baseUrl}/verify-email?token=${encodeURIComponent(token)}`;
@@ -295,16 +295,16 @@ export async function sendVerificationEmail(
     const { data, error } = await client.emails.send({
       from:
         process.env.EMAIL_FROM ||
-        "noreply@zrp.one",
+        "noreply@duskvorn.com",
       to: email,
-      subject: "Verify your ZRP Social account",
+      subject: "Verify your DuskVorn Social account",
       html: `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify your ZRP Social account</title>
+  <title>Verify your DuskVorn Social account</title>
 </head>
 <body style="
   margin:0;
@@ -326,7 +326,7 @@ export async function sendVerificationEmail(
     ">
       <img
         src="${baseUrl}/logo.png"
-        alt="ZRP Social"
+        alt="DuskVorn Social"
         style="height:50px; width:auto; margin-bottom:20px;"
       />
       <h1 style="
@@ -334,7 +334,7 @@ export async function sendVerificationEmail(
         color:#111827;
         font-size:28px;
       ">
-        Welcome to ZRP Social
+        Welcome to DuskVorn Social
       </h1>
       <p style="
         color:#4b5563;
@@ -342,7 +342,7 @@ export async function sendVerificationEmail(
         line-height:1.6;
         margin:0 0 25px;
       ">
-        Thank you for creating your ZRP Social account.
+        Thank you for creating your DuskVorn Social account.
         Please verify your email address to activate your account.
       </p>
       <a
@@ -374,7 +374,7 @@ export async function sendVerificationEmail(
         font-size:12px;
         line-height:1.5;
       ">
-        If you did not create a ZRP Social account,
+        If you did not create a DuskVorn Social account,
         you can safely ignore this email.
       </p>
       <hr style="
@@ -387,12 +387,12 @@ export async function sendVerificationEmail(
         color:#9ca3af;
         font-size:12px;
       ">
-        ZRP Social ·
+        DuskVorn Social ·
         <a
           href="${baseUrl}"
           style="color:#FF2D2D; text-decoration:none;"
         >
-          zrp.one
+          duskvorn.com
         </a>
       </p>
     </div>
@@ -435,9 +435,9 @@ export async function sendPasswordResetEmail(
     const { data, error } = await client.emails.send({
       from:
         process.env.EMAIL_FROM ||
-        "noreply@zrp.one",
+        "noreply@duskvorn.com",
       to,
-      subject: "Reset Your Password: ZRP Social",
+      subject: "Reset Your Password: DuskVorn Social",
       html: `
         <div style="
           font-family:Arial,sans-serif;
@@ -455,7 +455,7 @@ export async function sendPasswordResetEmail(
           </p>
           <p style="font-size:16px; color:#333;">
             We received a request to reset your password for your
-            ZRP Social account.
+            DuskVorn Social account.
             Click the button below to set a new password.
           </p>
           <div style="text-align:center; margin:30px 0;">
@@ -483,7 +483,7 @@ export async function sendPasswordResetEmail(
             color:#999;
             text-align:center;
           ">
-            ZRP Social: Freedom of speech.
+            DuskVorn Social: Freedom of speech.
             35% of profits to charity.
           </p>
         </div>
@@ -522,9 +522,9 @@ export async function sendTeamInvitation({
     const { data, error } = await client.emails.send({
       from:
         process.env.EMAIL_FROM ||
-        "noreply@zrp.one",
+        "noreply@duskvorn.com",
       to,
-      subject: "You've been added to a team on ZRP Social",
+      subject: "You've been added to a team on DuskVorn Social",
       html: `
         <div style="
           font-family:Arial,sans-serif;
@@ -581,7 +581,7 @@ export async function sendTeamInvitation({
             color:#999;
             text-align:center;
           ">
-            ZRP Social: Freedom of speech.
+            DuskVorn Social: Freedom of speech.
             35% of profits to charity.
           </p>
         </div>

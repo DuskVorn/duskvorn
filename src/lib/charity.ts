@@ -3,7 +3,7 @@ import { prisma } from "./db";
 
 // A real user's own charity impact: the sum of the real charityAmount
 // already recorded on their own completed Tip and PremiumPurchase
-// transactions (35% of ZRP's platform fee on each - see
+// transactions (35% of DuskVorn's platform fee on each - see
 // CHARITY_PERCENTAGE in api/creator/tip and .../premium-purchase),
 // following the exact same computation api/transparency/charity already
 // uses platform-wide, just scoped to one person's own activity instead
