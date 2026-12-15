@@ -17,20 +17,20 @@ export default function PressKitPage() {
   const STATS = [{ label: t("press.statUsersLabel"), value: "195,000+" }];
 
   const COLORS = [
-    { name: "DuskVorn Red", hex: "#FF2D2D", class: "bg-zrp-red" },
-    { name: "Dark Red", hex: "#B10000", class: "bg-zrp-darkRed" },
-    { name: "White", hex: "#FFFFFF", class: "bg-white border border-zrp-silver/50" },
-    { name: "Silver", hex: "#BDDBDB", class: "bg-zrp-silver" },
-    { name: "Charcoal", hex: "#0D0D0D", class: "bg-zrp-charcoal" },
-    { name: "Deep Black", hex: "#050505", class: "bg-zrp-deepBlack" },
+    { name: "DuskVorn Red", hex: "#FF2D2D", class: "bg-duskvorn-red" },
+    { name: "Dark Red", hex: "#B10000", class: "bg-duskvorn-darkRed" },
+    { name: "White", hex: "#FFFFFF", class: "bg-white border border-duskvorn-silver/50" },
+    { name: "Silver", hex: "#BDDBDB", class: "bg-duskvorn-silver" },
+    { name: "Charcoal", hex: "#0D0D0D", class: "bg-duskvorn-charcoal" },
+    { name: "Deep Black", hex: "#050505", class: "bg-duskvorn-deepBlack" },
   ];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
 
         {/* Hero: same visual style as Careers */}
-        <section className="relative bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-20 px-4">
+        <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-20 px-4">
           <div className="max-w-4xl mx-auto text-center">
 
             <img
@@ -67,21 +67,21 @@ export default function PressKitPage() {
 
             <div>
 
-              <h2 className="text-3xl font-bold font-orbitron text-zrp-charcoal dark:text-white mb-4">
+              <h2 className="text-3xl font-bold font-orbitron text-duskvorn-charcoal dark:text-white mb-4">
                 {t("press.overviewHeading")}
               </h2>
 
-              <p className="text-zrp-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
-                <strong className="text-zrp-red">DuskVorn</strong> {t("press.overviewIntro")}
+              <p className="text-duskvorn-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
+                <strong className="text-duskvorn-red">DuskVorn</strong> {t("press.overviewIntro")}
               </p>
 
               <ul className="mt-4 space-y-3 font-inter">
 
                 <li className="flex items-start gap-3">
-                  <span className="text-zrp-red font-bold">•</span>
+                  <span className="text-duskvorn-red font-bold">•</span>
 
-                  <span className="text-zrp-charcoal/80 dark:text-white/70">
-                    <strong className="text-zrp-charcoal dark:text-white">
+                  <span className="text-duskvorn-charcoal/80 dark:text-white/70">
+                    <strong className="text-duskvorn-charcoal dark:text-white">
                       {t("press.pillar1Title")}
                     </strong>{': '}
                     {t("press.pillar1Desc")}
@@ -89,10 +89,10 @@ export default function PressKitPage() {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <span className="text-zrp-red font-bold">•</span>
+                  <span className="text-duskvorn-red font-bold">•</span>
 
-                  <span className="text-zrp-charcoal/80 dark:text-white/70">
-                    <strong className="text-zrp-charcoal dark:text-white">
+                  <span className="text-duskvorn-charcoal/80 dark:text-white/70">
+                    <strong className="text-duskvorn-charcoal dark:text-white">
                       {t("press.pillar2Title")}
                     </strong>{': '}
                     {t("press.pillar2Desc")}
@@ -100,13 +100,13 @@ export default function PressKitPage() {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <span className="text-zrp-red font-bold">•</span>
+                  <span className="text-duskvorn-red font-bold">•</span>
 
-                  <span className="text-zrp-charcoal/80 dark:text-white/70">
-                    <strong className="text-zrp-charcoal dark:text-white">
+                  <span className="text-duskvorn-charcoal/80 dark:text-white/70">
+                    <strong className="text-duskvorn-charcoal dark:text-white">
                       {t("press.pillar3Title")}
                     </strong>{': '}
-                    <span className="text-zrp-red font-semibold">
+                    <span className="text-duskvorn-red font-semibold">
                       {t("press.pillar3Bold")}
                     </span>{' '}
                     {t("press.pillar3Desc")}
@@ -117,16 +117,16 @@ export default function PressKitPage() {
 
             </div>
 
-            <div className="bg-zrp-silver/20 dark:bg-zrp-charcoal/50 p-8 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
+            <div className="bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 p-8 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
-              <div className="text-6xl font-orbitron font-bold text-zrp-red">
+              <div className="text-6xl font-orbitron font-bold text-duskvorn-red">
                 35%
               </div>
 
-              <p className="text-zrp-charcoal/70 dark:text-white/70 font-inter mt-2">
+              <p className="text-duskvorn-charcoal/70 dark:text-white/70 font-inter mt-2">
                 {t("press.profitsGoTo")}
                 <br />
-                <span className="text-zrp-charcoal dark:text-white font-semibold">
+                <span className="text-duskvorn-charcoal dark:text-white font-semibold">
                   {t("press.profitsGoToCauses")}
                 </span>
               </p>
@@ -145,11 +145,11 @@ export default function PressKitPage() {
         </section>
 
         {/* Key Features */}
-        <section className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
 
           <div className="max-w-6xl mx-auto">
 
-            <h2 className="text-3xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-12">
+            <h2 className="text-3xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-12">
               {t("press.keyFeaturesHeading")}
             </h2>
 
@@ -159,14 +159,14 @@ export default function PressKitPage() {
 
                 <div
                   key={feature.title}
-                  className="bg-white dark:bg-zrp-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal"
+                  className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                 >
 
-                  <h3 className="text-lg font-bold font-orbitron text-zrp-charcoal dark:text-white">
+                  <h3 className="text-lg font-bold font-orbitron text-duskvorn-charcoal dark:text-white">
                     {feature.title}
                   </h3>
 
-                  <p className="mt-2 text-zrp-charcoal/70 dark:text-white/70 font-inter text-sm">
+                  <p className="mt-2 text-duskvorn-charcoal/70 dark:text-white/70 font-inter text-sm">
                     {feature.desc}
                   </p>
 
@@ -183,12 +183,12 @@ export default function PressKitPage() {
         {/* Charity Commitment */}
         <section className="py-16 px-4 max-w-6xl mx-auto">
 
-          <h2 className="text-3xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-8">
+          <h2 className="text-3xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-8">
             {t("press.charityCommitmentHeading")}
           </h2>
 
           {/* Careers-style dark gradient */}
-          <div className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack rounded-xl p-8 text-white">
+          <div className="bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack rounded-xl p-8 text-white">
 
             <p className="text-xl font-inter mb-6">
               DuskVorn {t("press.notJustAnotherNetwork")}{' '}
@@ -232,17 +232,17 @@ export default function PressKitPage() {
         </section>
 
         {/* Platform Statistics */}
-        <section className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 py-16 px-4">
+        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
 
           <div className="max-w-6xl mx-auto">
 
-            <h2 className="text-3xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-4">
+            <h2 className="text-3xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-4">
               {t("press.platformStatsHeading")}
             </h2>
 
-            <p className="text-center text-zrp-charcoal/70 dark:text-white/70 font-inter mb-10">
+            <p className="text-center text-duskvorn-charcoal/70 dark:text-white/70 font-inter mb-10">
 
-              <span className="bg-zrp-red/10 dark:bg-zrp-red/20 text-zrp-red px-3 py-1 rounded-full text-sm font-medium">
+              <span className="bg-duskvorn-red/10 dark:bg-duskvorn-red/20 text-duskvorn-red px-3 py-1 rounded-full text-sm font-medium">
                 {t("press.dataAsOf")}
               </span>
 
@@ -254,14 +254,14 @@ export default function PressKitPage() {
 
                 <div
                   key={stat.label}
-                  className="bg-white dark:bg-zrp-charcoal/80 p-6 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal text-center"
+                  className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center"
                 >
 
-                  <div className="text-2xl font-bold font-orbitron text-zrp-red">
+                  <div className="text-2xl font-bold font-orbitron text-duskvorn-red">
                     {stat.value}
                   </div>
 
-                  <div className="text-sm text-zrp-charcoal/70 dark:text-white/70 font-inter mt-1">
+                  <div className="text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter mt-1">
                     {stat.label}
                   </div>
 
@@ -278,18 +278,18 @@ export default function PressKitPage() {
         {/* Brand Assets */}
         <section className="py-16 px-4 max-w-6xl mx-auto">
 
-          <h2 className="text-3xl font-bold text-center text-zrp-charcoal dark:text-white font-orbitron mb-4">
+          <h2 className="text-3xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-4">
             {t("press.brandAssetsHeading")}
           </h2>
 
-          <p className="text-center text-zrp-charcoal/70 dark:text-white/70 font-inter mb-10 max-w-2xl mx-auto">
+          <p className="text-center text-duskvorn-charcoal/70 dark:text-white/70 font-inter mb-10 max-w-2xl mx-auto">
             {t("press.brandAssetsDesc")}
           </p>
 
           {/* Logo and icons */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
 
-            <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/50 p-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
+            <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
                 src="/logo.png"
@@ -297,21 +297,21 @@ export default function PressKitPage() {
                 className="h-16 mx-auto"
               />
 
-              <p className="mt-2 text-sm text-zrp-charcoal/70 dark:text-white/70 font-inter">
+              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">
                 {t("press.logoLabel")}
               </p>
 
               <a
                 href="/logo.png"
                 download
-                className="text-xs text-zrp-red hover:underline font-inter"
+                className="text-xs text-duskvorn-red hover:underline font-inter"
               >
                 {t("press.download")}
               </a>
 
             </div>
 
-            <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/50 p-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
+            <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
                 src="/favicon.png"
@@ -319,21 +319,21 @@ export default function PressKitPage() {
                 className="h-12 mx-auto"
               />
 
-              <p className="mt-2 text-sm text-zrp-charcoal/70 dark:text-white/70 font-inter">
+              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">
                 {t("press.faviconLabel")}
               </p>
 
               <a
                 href="/favicon.png"
                 download
-                className="text-xs text-zrp-red hover:underline font-inter"
+                className="text-xs text-duskvorn-red hover:underline font-inter"
               >
                 {t("press.download")}
               </a>
 
             </div>
 
-            <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/50 p-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
+            <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
                 src="/icon-192.png"
@@ -341,21 +341,21 @@ export default function PressKitPage() {
                 className="h-16 mx-auto"
               />
 
-              <p className="mt-2 text-sm text-zrp-charcoal/70 dark:text-white/70 font-inter">
+              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">
                 {t("press.icon192Label")}
               </p>
 
               <a
                 href="/icon-192.png"
                 download
-                className="text-xs text-zrp-red hover:underline font-inter"
+                className="text-xs text-duskvorn-red hover:underline font-inter"
               >
                 {t("press.download")}
               </a>
 
             </div>
 
-            <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/50 p-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal text-center">
+            <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
                 src="/icon-512.png"
@@ -363,14 +363,14 @@ export default function PressKitPage() {
                 className="h-16 mx-auto"
               />
 
-              <p className="mt-2 text-sm text-zrp-charcoal/70 dark:text-white/70 font-inter">
+              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">
                 {t("press.icon512Label")}
               </p>
 
               <a
                 href="/icon-512.png"
                 download
-                className="text-xs text-zrp-red hover:underline font-inter"
+                className="text-xs text-duskvorn-red hover:underline font-inter"
               >
                 {t("press.download")}
               </a>
@@ -382,7 +382,7 @@ export default function PressKitPage() {
           {/* Colors */}
           <div className="mb-12">
 
-            <h3 className="text-xl font-bold font-orbitron text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="text-xl font-bold font-orbitron text-duskvorn-charcoal dark:text-white mb-4">
               {t("press.colorPaletteHeading")}
             </h3>
 
@@ -392,24 +392,24 @@ export default function PressKitPage() {
 
                 <div
                   key={color.name}
-                  className="flex items-center gap-3 bg-zrp-silver/10 dark:bg-zrp-charcoal/50 px-4 py-2 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal"
+                  className="flex items-center gap-3 bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 px-4 py-2 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal"
                 >
 
                   <div
                     className={`w-10 h-10 rounded-full ${color.class} ${
                       color.name === 'White'
-                        ? 'border border-zrp-silver/50'
+                        ? 'border border-duskvorn-silver/50'
                         : ''
                     }`}
                   />
 
                   <div>
 
-                    <div className="text-sm font-semibold text-zrp-charcoal dark:text-white font-orbitron">
+                    <div className="text-sm font-semibold text-duskvorn-charcoal dark:text-white font-orbitron">
                       {color.name}
                     </div>
 
-                    <div className="text-xs text-zrp-charcoal/60 dark:text-white/60 font-inter">
+                    <div className="text-xs text-duskvorn-charcoal/60 dark:text-white/60 font-inter">
                       {color.hex}
                     </div>
 
@@ -426,39 +426,39 @@ export default function PressKitPage() {
           {/* Typography */}
           <div>
 
-            <h3 className="text-xl font-bold font-orbitron text-zrp-charcoal dark:text-white mb-4">
+            <h3 className="text-xl font-bold font-orbitron text-duskvorn-charcoal dark:text-white mb-4">
               {t("press.typographyHeading")}
             </h3>
 
             <div className="grid md:grid-cols-2 gap-6">
 
-              <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/50 p-6 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
+              <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
 
-                <div className="text-3xl font-orbitron text-zrp-red">
+                <div className="text-3xl font-orbitron text-duskvorn-red">
                   Orbitron
                 </div>
 
-                <p className="text-zrp-charcoal/70 dark:text-white/70 font-inter text-sm mt-2">
+                <p className="text-duskvorn-charcoal/70 dark:text-white/70 font-inter text-sm mt-2">
                   {t("press.orbitronDesc")}
                 </p>
 
-                <div className="mt-3 text-zrp-charcoal/50 dark:text-white/50 font-orbitron text-sm tracking-wider">
+                <div className="mt-3 text-duskvorn-charcoal/50 dark:text-white/50 font-orbitron text-sm tracking-wider">
                   ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
                 </div>
 
               </div>
 
-              <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/50 p-6 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
+              <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
 
-                <div className="text-3xl font-inter text-zrp-charcoal dark:text-white">
+                <div className="text-3xl font-inter text-duskvorn-charcoal dark:text-white">
                   Inter
                 </div>
 
-                <p className="text-zrp-charcoal/70 dark:text-white/70 font-inter text-sm mt-2">
+                <p className="text-duskvorn-charcoal/70 dark:text-white/70 font-inter text-sm mt-2">
                   {t("press.interDesc")}
                 </p>
 
-                <div className="mt-3 text-zrp-charcoal/50 dark:text-white/50 font-inter text-sm tracking-wider">
+                <div className="mt-3 text-duskvorn-charcoal/50 dark:text-white/50 font-inter text-sm tracking-wider">
                   ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789
                 </div>
 
@@ -471,7 +471,7 @@ export default function PressKitPage() {
         </section>
 
         {/* Press Contact: same Careers color treatment */}
-        <section className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 px-4">
+        <section className="bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 px-4">
 
           <div className="max-w-4xl mx-auto text-center text-white">
 
@@ -488,7 +488,7 @@ export default function PressKitPage() {
                 </div>
 
                 <div className="font-inter font-semibold">
-                  press@zrp.one
+                  press@duskvorn.com
                 </div>
 
               </div>
@@ -500,7 +500,7 @@ export default function PressKitPage() {
                 </div>
 
                 <div className="font-inter font-semibold">
-                  zrp.one
+                  duskvorn.com
                 </div>
 
               </div>
@@ -518,11 +518,11 @@ export default function PressKitPage() {
         {/* Mission Statement */}
         <section className="py-16 px-4 max-w-4xl mx-auto text-center">
 
-          <blockquote className="text-2xl font-orbitron text-zrp-charcoal dark:text-white italic">
+          <blockquote className="text-2xl font-orbitron text-duskvorn-charcoal dark:text-white italic">
             {t("press.missionQuote")}
           </blockquote>
 
-          <div className="mt-6 text-zrp-charcoal/50 dark:text-white/50 font-inter text-sm">
+          <div className="mt-6 text-duskvorn-charcoal/50 dark:text-white/50 font-inter text-sm">
             {t("press.missionAttribution")}
           </div>
 

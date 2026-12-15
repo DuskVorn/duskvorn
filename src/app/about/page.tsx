@@ -42,7 +42,7 @@ export default function AboutPage() {
         <div className="flex justify-center mb-6">
           <Image src="/logo.png" alt="DuskVorn" width={80} height={80} className="w-16 h-16 md:w-20 md:h-20 object-contain" />
         </div>
-        <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-zrp-red">{t("about.title")}</h1>
+        <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-duskvorn-red">{t("about.title")}</h1>
         <p className="mt-4 text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
           {t("about.subtitle")}
         </p>
@@ -93,9 +93,9 @@ export default function AboutPage() {
               return (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-zrp-charcoal p-6"
+                  className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-duskvorn-charcoal p-6"
                 >
-                  <Icon aria-hidden="true" className="w-8 h-8 text-zrp-red mb-4" />
+                  <Icon aria-hidden="true" className="w-8 h-8 text-duskvorn-red mb-4" />
                   <h3 className="font-orbitron text-lg font-semibold text-gray-900 dark:text-white mb-2">{pillar.title}</h3>
                   <div className="space-y-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                     {pillar.body.map((paragraph) => (
@@ -132,7 +132,7 @@ export default function AboutPage() {
 
         {/* ─── Social Impact ─── */}
         <section aria-labelledby="about-impact-heading">
-          <div className="rounded-2xl border border-zrp-red/20 bg-zrp-red/5 dark:bg-zrp-red/10 p-6 md:p-8">
+          <div className="rounded-2xl border border-duskvorn-red/20 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 p-6 md:p-8">
             <h2
               id="about-impact-heading"
               className="font-orbitron text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4"
@@ -142,7 +142,7 @@ export default function AboutPage() {
             <p className="text-base md:text-lg leading-relaxed">{t("about.impactP1")}</p>
             <Link
               href="/charity"
-              className="inline-block mt-4 text-sm font-semibold text-zrp-red hover:text-zrp-darkRed underline underline-offset-4"
+              className="inline-block mt-4 text-sm font-semibold text-duskvorn-red hover:text-duskvorn-darkRed underline underline-offset-4"
             >
               {t("footer.charity")} →
             </Link>
@@ -152,7 +152,7 @@ export default function AboutPage() {
         {/* ─── Our Vision ─── */}
         <section aria-labelledby="about-vision-heading">
           <div className="flex items-start gap-4">
-            <Compass aria-hidden="true" className="w-8 h-8 text-zrp-red shrink-0 mt-1" />
+            <Compass aria-hidden="true" className="w-8 h-8 text-duskvorn-red shrink-0 mt-1" />
             <div>
               <h2
                 id="about-vision-heading"
@@ -174,31 +174,31 @@ export default function AboutPage() {
           <p className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-6">{t("about.ctaText")}</p>
           <Link
             href="/signup"
-            className="inline-block bg-zrp-red text-white px-8 py-3 rounded-lg font-semibold hover:bg-zrp-darkRed transition"
+            className="inline-block bg-duskvorn-red text-white px-8 py-3 rounded-lg font-semibold hover:bg-duskvorn-darkRed transition"
           >
             {t("about.ctaButton")}
           </Link>
 
           <nav aria-label={t("footer.companyHeading")} className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-            <Link href="/press" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/press" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("press.heroTitle")}
             </Link>
-            <Link href="/investors" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/investors" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("investors.hero.title")}
             </Link>
-            <Link href="/community-code" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/community-code" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("communityCode.navLabel")}
             </Link>
-            <Link href="/privacy" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/privacy" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("footer.privacyPolicy")}
             </Link>
-            <Link href="/terms" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/terms" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("footer.termsOfService")}
             </Link>
-            <Link href="/help" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/help" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("footer.helpCenter")}
             </Link>
-            <Link href="/contact" className="text-gray-500 dark:text-gray-400 hover:text-zrp-red underline underline-offset-4">
+            <Link href="/contact" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
               {t("footer.contact")}
             </Link>
           </nav>
