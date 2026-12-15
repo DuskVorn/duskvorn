@@ -38,7 +38,7 @@ BARE_DOMAIN = re.compile(
     r"(?i)(?<![A-Z0-9._%+@-])(?:www\.)?" + re.escape(LEGACY) + r"\.one(?=/|\b)"
 )
 BRAND = re.compile(
-    r"(?i)(?<![A-Z0-9._%+@-])" + re.escape(LEGACY) + r"(?=-native\b|\\b)"
+    r"(?i)(?<![A-Z0-9._%+@-])" + re.escape(LEGACY) + r"(?=-native\b|\b)"
 )
 
 
@@ -143,6 +143,7 @@ def remove_ios_fallback(source: str) -> str:
         "normalize_brand(json.loads(f'\"{raw_value}\"'))",
         "json.loads(f'\"{raw_value}\"')",
     )
+    source = source.replace("normalize_brand(value)", "value")
     if "normalize_brand(" in source:
         raise ValueError("unexpected iOS normalizer reference remains")
     return source
