@@ -73,7 +73,7 @@ export type { TranslationKey };
 
     def test_web_and_ios_runtime_normalizers_are_removed_only_after_source_cleanup(self):
         context = (
-            "// The translation catalog contains legacy " + LEGACY.upper() + " brand wording\\n"
+            "// The translation catalog contains legacy " + LEGACY.upper() + " brand wording\n"
             + """function normalizeBrand(str: string) { return str; }
 function interpolate(str: string) { return str; }
 const raw = normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
