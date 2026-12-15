@@ -60,7 +60,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
   async function makeGroup(owner: { id: string }, others: { id: string }[], name = "Test Group") {
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
     const res = await createConversation(
-      jsonReq("https://zrp.one/api/conversations", { name, participantIds: others.map((u) => u.id) })
+      jsonReq("https://duskvorn.com/api/conversations", { name, participantIds: others.map((u) => u.id) })
     );
     const body = await res.json();
     conversationIds.push(body.id);
@@ -69,7 +69,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
   it("401s without a session", async () => {
     getServerSession.mockResolvedValueOnce(null);
-    const res = await listConversations(new NextRequest("https://zrp.one/api/conversations"));
+    const res = await listConversations(new NextRequest("https://duskvorn.com/api/conversations"));
     expect(res.status).toBe(401);
   });
 
@@ -78,7 +78,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     const only = await createUser("only");
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
     const res = await createConversation(
-      jsonReq("https://zrp.one/api/conversations", { name: "Too Small", participantIds: [only.id] })
+      jsonReq("https://duskvorn.com/api/conversations", { name: "Too Small", participantIds: [only.id] })
     );
     expect(res.status).toBe(400);
   });
@@ -88,7 +88,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     const real = await createUser("realx");
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
     const res = await createConversation(
-      jsonReq("https://zrp.one/api/conversations", {
+      jsonReq("https://duskvorn.com/api/conversations", {
         name: "Fake Member",
         participantIds: [real.id, "not-a-real-user-id"],
       })
@@ -121,7 +121,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
     const res = await createConversation(
-      jsonReq("https://zrp.one/api/conversations", {
+      jsonReq("https://duskvorn.com/api/conversations", {
         name: "Blocked Member",
         participantIds: [blocked.id, other.id],
       })
@@ -138,14 +138,14 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
     getServerSession.mockResolvedValueOnce(sessionFor(outsider.id));
     const detailRes = await getConversation(
-      new NextRequest(`https://zrp.one/api/conversations/${group.id}`),
+      new NextRequest(`https://duskvorn.com/api/conversations/${group.id}`),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(detailRes.status).toBe(404);
 
     getServerSession.mockResolvedValueOnce(sessionFor(outsider.id));
     const messagesRes = await listMessages(
-      new NextRequest(`https://zrp.one/api/conversations/${group.id}/messages`),
+      new NextRequest(`https://duskvorn.com/api/conversations/${group.id}/messages`),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(messagesRes.status).toBe(404);
@@ -160,7 +160,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
     getServerSession.mockResolvedValueOnce(sessionFor(outsider.id));
     const res = await sendMessage(
-      jsonReq(`https://zrp.one/api/conversations/${group.id}/messages`, { content: "sneaky" }),
+      jsonReq(`https://duskvorn.com/api/conversations/${group.id}/messages`, { content: "sneaky" }),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(res.status).toBe(404);
@@ -174,7 +174,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
     const res = await sendMessage(
-      jsonReq(`https://zrp.one/api/conversations/${group.id}/messages`, { content: "hello group" }),
+      jsonReq(`https://duskvorn.com/api/conversations/${group.id}/messages`, { content: "hello group" }),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(res.status).toBe(201);
@@ -193,7 +193,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     // memberA (not OWNER) tries to remove memberB - forbidden.
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
     const forbidden = await removeParticipant(
-      new NextRequest(`https://zrp.one/api/conversations/${group.id}/participants/${memberB.id}`, {
+      new NextRequest(`https://duskvorn.com/api/conversations/${group.id}/participants/${memberB.id}`, {
         method: "DELETE",
       }),
       { params: Promise.resolve({ id: group.id, userId: memberB.id }) }
@@ -203,7 +203,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     // memberA leaves (removes themselves) - always allowed.
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
     const selfLeave = await removeParticipant(
-      new NextRequest(`https://zrp.one/api/conversations/${group.id}/participants/${memberA.id}`, {
+      new NextRequest(`https://duskvorn.com/api/conversations/${group.id}/participants/${memberA.id}`, {
         method: "DELETE",
       }),
       { params: Promise.resolve({ id: group.id, userId: memberA.id }) }
@@ -220,7 +220,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     // A user who already left the group can no longer read it.
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
     const afterLeaveRes = await getConversation(
-      new NextRequest(`https://zrp.one/api/conversations/${group.id}`),
+      new NextRequest(`https://duskvorn.com/api/conversations/${group.id}`),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(afterLeaveRes.status).toBe(404);
@@ -228,7 +228,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     // The OWNER removing memberB (an actual other member) works.
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
     const ownerRemoves = await removeParticipant(
-      new NextRequest(`https://zrp.one/api/conversations/${group.id}/participants/${memberB.id}`, {
+      new NextRequest(`https://duskvorn.com/api/conversations/${group.id}/participants/${memberB.id}`, {
         method: "DELETE",
       }),
       { params: Promise.resolve({ id: group.id, userId: memberB.id }) }
@@ -246,7 +246,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
     getServerSession.mockResolvedValueOnce(sessionFor(outsider.id));
     const res = await addParticipants(
-      jsonReq(`https://zrp.one/api/conversations/${group.id}/participants`, { participantIds: [newPerson.id] }),
+      jsonReq(`https://duskvorn.com/api/conversations/${group.id}/participants`, { participantIds: [newPerson.id] }),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(res.status).toBe(404);
@@ -261,7 +261,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
 
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
     const res = await addParticipants(
-      jsonReq(`https://zrp.one/api/conversations/${group.id}/participants`, { participantIds: [newPerson.id] }),
+      jsonReq(`https://duskvorn.com/api/conversations/${group.id}/participants`, { participantIds: [newPerson.id] }),
       { params: Promise.resolve({ id: group.id }) }
     );
     expect(res.status).toBe(201);
@@ -280,15 +280,15 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     const group = await makeGroup(owner, [memberA, memberB]);
 
     getServerSession.mockResolvedValueOnce(sessionFor(owner.id));
-    await sendMessage(jsonReq(`https://zrp.one/api/conversations/${group.id}/messages`, { content: "msg 1" }), {
+    await sendMessage(jsonReq(`https://duskvorn.com/api/conversations/${group.id}/messages`, { content: "msg 1" }), {
       params: Promise.resolve({ id: group.id }),
     });
 
-    const before = await listConversations(new NextRequest("https://zrp.one/api/conversations"));
+    const before = await listConversations(new NextRequest("https://duskvorn.com/api/conversations"));
     void before; // memberA hasn't been checked yet below; this call is just to exercise GET as owner harmlessly
 
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
-    const listRes = await listConversations(new NextRequest("https://zrp.one/api/conversations"));
+    const listRes = await listConversations(new NextRequest("https://duskvorn.com/api/conversations"));
     const list = await listRes.json();
     const thisGroup = list.find((g: { id: string }) => g.id === group.id);
     expect(thisGroup.unreadCount).toBe(1);
@@ -297,12 +297,12 @@ describe.skipIf(!hasRealDatabaseUrl)("Group chat API (integration, real Postgres
     // lastReadAt, clearing the unread count exactly like 1:1's own
     // GET /messages/{userId} does.
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
-    await listMessages(new NextRequest(`https://zrp.one/api/conversations/${group.id}/messages`), {
+    await listMessages(new NextRequest(`https://duskvorn.com/api/conversations/${group.id}/messages`), {
       params: Promise.resolve({ id: group.id }),
     });
 
     getServerSession.mockResolvedValueOnce(sessionFor(memberA.id));
-    const afterRes = await listConversations(new NextRequest("https://zrp.one/api/conversations"));
+    const afterRes = await listConversations(new NextRequest("https://duskvorn.com/api/conversations"));
     const afterList = await afterRes.json();
     const afterGroup = afterList.find((g: { id: string }) => g.id === group.id);
     expect(afterGroup.unreadCount).toBe(0);

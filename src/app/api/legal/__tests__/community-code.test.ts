@@ -5,14 +5,14 @@ import { COMMUNITY_CODE_CONFIG, LEGAL_CONFIGS, LEGAL_PAGE_IDS, resolvePage } fro
 import { GET } from "../[page]/route";
 
 /*
- * The ZRP Community & Leadership Code is served through the exact same
+ * The DuskVorn Community & Leadership Code is served through the exact same
  * single-source-of-truth pipeline as every other legal page
  * (legal-content.ts -> GET /api/legal/[page]), which is what Android and
  * iOS both read from. This asserts: the page id is registered, every
  * section resolves with real (non-empty, non-raw-key) text in all 11
  * languages, and the live route actually returns it.
  */
-describe("ZRP Community & Leadership Code - single source of truth", () => {
+describe("DuskVorn Community & Leadership Code - single source of truth", () => {
   it("registers communityCode as a legal page id", () => {
     expect(LEGAL_PAGE_IDS).toContain("communityCode");
     expect(LEGAL_CONFIGS.communityCode).toBe(COMMUNITY_CODE_CONFIG);
@@ -53,7 +53,7 @@ describe("ZRP Community & Leadership Code - single source of truth", () => {
   );
 
   it("GET /api/legal/communityCode returns the resolved page", async () => {
-    const req = new NextRequest("https://zrp.one/api/legal/communityCode");
+    const req = new NextRequest("https://duskvorn.com/api/legal/communityCode");
     const res = await GET(req, { params: Promise.resolve({ page: "communityCode" }) });
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -62,7 +62,7 @@ describe("ZRP Community & Leadership Code - single source of truth", () => {
   });
 
   it("GET /api/legal/communityCode honors ?lang= the same way other legal pages do", async () => {
-    const req = new NextRequest("https://zrp.one/api/legal/communityCode?lang=fr");
+    const req = new NextRequest("https://duskvorn.com/api/legal/communityCode?lang=fr");
     const res = await GET(req, { params: Promise.resolve({ page: "communityCode" }) });
     const body = await res.json();
     expect(body.lang).toBe("fr");

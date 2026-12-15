@@ -27,7 +27,7 @@ import { encode } from "next-auth/jwt";
 const mockedEncode = vi.mocked(encode);
 
 function req(body: unknown) {
-  return new NextRequest("https://zrp.one/api/mobile/auth/login", {
+  return new NextRequest("https://duskvorn.com/api/mobile/auth/login", {
     method: "POST",
     body: JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
@@ -36,7 +36,7 @@ function req(body: unknown) {
 
 const REAL_USER = {
   id: "user_1",
-  email: "leo@zrp.one",
+  email: "leo@duskvorn.com",
   name: "Leo",
   username: "leo",
   isAdmin: false,
@@ -54,7 +54,7 @@ describe("POST /api/mobile/auth/login", () => {
     verifyCredentials.mockReset();
     mockedEncode.mockClear();
     process.env.NEXTAUTH_SECRET = "test-secret";
-    process.env.NEXTAUTH_URL = "https://zrp.one";
+    process.env.NEXTAUTH_URL = "https://duskvorn.com";
   });
 
   it("400s when identifier or password is missing", async () => {
@@ -64,7 +64,7 @@ describe("POST /api/mobile/auth/login", () => {
   });
 
   it("400s on an unparseable body", async () => {
-    const badReq = new NextRequest("https://zrp.one/api/mobile/auth/login", {
+    const badReq = new NextRequest("https://duskvorn.com/api/mobile/auth/login", {
       method: "POST",
       body: "not json",
     });

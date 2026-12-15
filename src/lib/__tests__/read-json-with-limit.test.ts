@@ -6,7 +6,7 @@ function requestWithBody(body: string, opts?: { contentLength?: string | null })
   if (opts?.contentLength !== undefined && opts.contentLength !== null) {
     headers["content-length"] = opts.contentLength;
   }
-  return new Request("https://zrp.one/api/ai/chat", {
+  return new Request("https://duskvorn.com/api/ai/chat", {
     method: "POST",
     headers,
     body,
@@ -31,7 +31,7 @@ function chunkedRequest(body: string) {
   // undici's Request accepts a ReadableStream body with `duplex: "half"`
   // at runtime, but the DOM RequestInit type doesn't declare `duplex` -
   // cast rather than fight the type for a test-only request shape.
-  return new Request("https://zrp.one/api/ai/chat", {
+  return new Request("https://duskvorn.com/api/ai/chat", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: stream,

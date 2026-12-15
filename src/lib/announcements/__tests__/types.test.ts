@@ -30,8 +30,8 @@ describe("validateActionUrl", () => {
   });
 
   it("accepts a well-formed external https URL", () => {
-    const result = validateActionUrl("https://blog.zrp.one/release-notes");
-    expect(result).toEqual({ ok: true, url: "https://blog.zrp.one/release-notes" });
+    const result = validateActionUrl("https://blog.duskvorn.com/release-notes");
+    expect(result).toEqual({ ok: true, url: "https://blog.duskvorn.com/release-notes" });
   });
 
   it("rejects a non-https external URL", () => {
@@ -136,7 +136,7 @@ describe("classifyAnnouncementActionUrl", () => {
   });
 
   it("returns 'external' for an https URL", () => {
-    expect(classifyAnnouncementActionUrl("https://blog.zrp.one/release-notes")).toBe("external");
+    expect(classifyAnnouncementActionUrl("https://blog.duskvorn.com/release-notes")).toBe("external");
   });
 
   it("treats a protocol-relative path as external, matching validateActionUrl's own rejection of it as an internal path", () => {

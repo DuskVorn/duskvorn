@@ -8,9 +8,9 @@ import {
   UPLOAD_ONLY_ERROR,
 } from "../media-url";
 
-// Post media must come from the sources ZRP itself hands out
+// Post media must come from the sources DuskVorn itself hands out
 // (UploadThing, GIPHY) - never an arbitrary client-chosen host, scheme
-// or pseudo-URL; and only ZRP's own upload storage may be labelled a
+// or pseudo-URL; and only DuskVorn's own upload storage may be labelled a
 // "video" for the Shorts feed.
 
 afterEach(() => {
@@ -23,7 +23,7 @@ describe("parseMediaUrl", () => {
     expect(parseMediaUrl("http://utfs.io/f/abc.jpg")).toBeNull();
     expect(parseMediaUrl("javascript:alert(1)")).toBeNull();
     expect(parseMediaUrl("data:image/png;base64,AAAA")).toBeNull();
-    expect(parseMediaUrl("blob:https://zrp.one/uuid")).toBeNull();
+    expect(parseMediaUrl("blob:https://duskvorn.com/uuid")).toBeNull();
     expect(parseMediaUrl("//utfs.io/f/abc.jpg")).toBeNull();
   });
 
@@ -79,8 +79,8 @@ describe("validateMediaUrls", () => {
 });
 
 describe("validateTrustedUploadUrls (story / music / marketplace media)", () => {
-  it("accepts only ZRP upload storage, never GIPHY or extra hosts", () => {
-    expect(validateTrustedUploadUrls(["https://utfs.io/f/a.mp4", "https://zrp1abc.ufs.sh/f/b.jpg"]).ok).toBe(true);
+  it("accepts only DuskVorn upload storage, never GIPHY or extra hosts", () => {
+    expect(validateTrustedUploadUrls(["https://utfs.io/f/a.mp4", "https://duskvorn1abc.ufs.sh/f/b.jpg"]).ok).toBe(true);
     expect(validateTrustedUploadUrls(["https://media1.giphy.com/x.gif"]).ok).toBe(false);
     process.env.ALLOWED_MEDIA_HOSTS = "cdn.partner.example";
     expect(validateTrustedUploadUrls(["https://cdn.partner.example/a.jpg"]).ok).toBe(false);
@@ -100,7 +100,7 @@ describe("validateTrustedUploadUrls (story / music / marketplace media)", () => 
       "file:///etc/passwd",
       "data:image/png;base64,AAAA",
       "javascript:alert(1)",
-      "blob:https://zrp.one/uuid",
+      "blob:https://duskvorn.com/uuid",
       "http://utfs.io/f/x.jpg",
       "https://utfs.io.evil.example/f/x.jpg",
       "https://evilutfs.io/f/x.jpg",
