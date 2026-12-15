@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "获取帖子帮助、了解 DuskVorn，或随便聊聊！";
 "ai.chat.newChat" = "新建对话";
 "ai.chat.inputPlaceholder" = "向 DuskVorn AI 提问任何问题...";
-"ai.chat.suggestionWhatIsZrp" = "什么是 DuskVorn？";
+"ai.chat.suggestionWhatIsDuskVorn" = "什么是 DuskVorn？";
 "ai.chat.suggestionWriteCharity" = "撰写关于慈善的内容";
 "ai.chat.charityFooter" = "🧡 DuskVorn AI 收入的 35% 将捐赠给慈善机构。";
 "ai.chat.poweredByDeepseek" = "由 DeepSeek 提供支持";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "点击收藏图标，保存你想稍后再次查看的帖子和评论。";
 "bookmarks.replyingTo" = "回复";
 "nav.more" = "更多";
-"nav.aboutZrp" = "关于 DuskVorn";
+"nav.aboutDuskVorn" = "关于 DuskVorn";
 "footer.legalHeading" = "法律信息";
 "footer.termsOfService" = "服务条款";
 "footer.privacyPolicy" = "隐私政策";
@@ -396,7 +396,7 @@
 "search.noMusic" = "未找到音乐。";
 "search.noOpportunities" = "未找到机会。";
 "search.noMarketplace" = "未找到商品。";
-"home.trendingOnZrp" = "DuskVorn 热门话题";
+"home.trendingOnDuskVorn" = "DuskVorn 热门话题";
 "explore.postCount" = "{n} 帖子";
 "explore.title" = "探索";
 "footer.contactSupport" = "联系支持";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "分数根据可用的 DuskVorn 信任信号自动计算。";
 "trust.statPosts" = "帖子";
 "trust.statFollowers" = "关注者";
-"trust.statOnZrp" = "在 DuskVorn 上";
+"trust.statOnDuskVorn" = "在 DuskVorn 上";
 "trust.accountHistoryTitle" = "账户历史";
 "trust.joinedIn" = "于 {date} 加入 DuskVorn。";
 "trust.accountAgeLabel" = "账户年龄：";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "描述为必填项。";
 "profile.impact" = "影响力：已捐赠 {amount} 美元用于慈善";
 "profile.charityNote" = "{pct}% 的利润用于慈善事业";
-"profile.milestoneYearsOnZRP" = "在 DuskVorn {n} 年";
+"profile.milestoneYearsOnDuskVorn" = "在 DuskVorn {n} 年";
 "profile.milestoneSixMonths" = "在 DuskVorn 6 个月";
 "profile.milestoneNewMember" = "新成员";
 "profile.milestonePosts500" = "500+ 帖子";

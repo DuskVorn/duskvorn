@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Saa abi postituste kirjutamisel, uuri DuskVorn kohta või lihtsalt vestle!";
 "ai.chat.newChat" = "Uus vestlus";
 "ai.chat.inputPlaceholder" = "Küsi DuskVorn AI-lt ükskõik mida...";
-"ai.chat.suggestionWhatIsZrp" = "Mis on DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Mis on DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Kirjuta heategevusest";
 "ai.chat.charityFooter" = "🧡 35% DuskVorn AI tulust läheb heategevusse.";
 "ai.chat.poweredByDeepseek" = "Töötab DeepSeekiga";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Salvesta postitusi ja kommentaare, mille juurde soovid hiljem naasta, klõpsates järjehoidja ikoonil.";
 "bookmarks.replyingTo" = "Vastab kasutajale";
 "nav.more" = "Rohkem";
-"nav.aboutZrp" = "DuskVorn-st";
+"nav.aboutDuskVorn" = "DuskVorn-st";
 "footer.legalHeading" = "Õiguslik info";
 "footer.termsOfService" = "Kasutustingimused";
 "footer.privacyPolicy" = "Privaatsuspoliitika";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Muusikat ei leitud.";
 "search.noOpportunities" = "Võimalusi ei leitud.";
 "search.noMarketplace" = "Kuulutusi ei leitud.";
-"home.trendingOnZrp" = "Trendib DuskVorn-s";
+"home.trendingOnDuskVorn" = "Trendib DuskVorn-s";
 "explore.postCount" = "{n} postitust";
 "explore.title" = "Avasta";
 "footer.contactSupport" = "Võta ühendust toega";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Skoor arvutatakse automaatselt saadaolevatest DuskVorn usaldussignaalidest.";
 "trust.statPosts" = "Postitused";
 "trust.statFollowers" = "Jälgijad";
-"trust.statOnZrp" = "DuskVorn-s";
+"trust.statOnDuskVorn" = "DuskVorn-s";
 "trust.accountHistoryTitle" = "Konto ajalugu";
 "trust.joinedIn" = "Liitus DuskVorn-ga {date}.";
 "trust.accountAgeLabel" = "Konto vanus:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Kirjeldus on kohustuslik.";
 "profile.impact" = "Mõju: ${amount} annetatud heategevusse";
 "profile.charityNote" = "{pct}% kasumist läheb heategevusse";
-"profile.milestoneYearsOnZRP" = "{n} a DuskVorn-s";
+"profile.milestoneYearsOnDuskVorn" = "{n} a DuskVorn-s";
 "profile.milestoneSixMonths" = "6 kuud DuskVorn-s";
 "profile.milestoneNewMember" = "Uus liige";
 "profile.milestonePosts500" = "500+ postitust";
