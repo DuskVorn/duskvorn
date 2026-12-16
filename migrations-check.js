@@ -128,19 +128,41 @@ async function assertMigrationsApplied(prisma, options) {
 async function assertSchemaReady(prisma, options) {
   const exit = (options && options.exit) || ((code) => process.exit(code));
   const log = (options && options.log) || console;
-  try {
-    const rows = await prisma.$queryRaw`SELECT
-      to_regclass('public."User"')::text AS users,
-      to_regclass('public."Post"')::text AS posts
-    `;
-    if (!rows[0] || !rows[0].users || !rows[0].posts) {
-      throw new Error("Required DuskVorn tables are missing. Railway pre-deploy must complete prisma db push.");
+  const maxAttempts = (options && options.maxAttempts) || 10;
+  const retryDelayMs = options && options.retryDelayMs != null ? options.retryDelayMs : 2000;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const rows = await prisma.$queryRaw`SELECT
+        to_regclass('public."User"')::text AS users,
+        to_regclass('public."Post"')::text AS posts
+      `;
+      if (!rows[0] || !rows[0].users || !rows[0].posts) {
+        throw new Error("Required DuskVorn tables are missing. Railway pre-deploy must complete prisma db push.");
+      }
+      if (attempt > 1) {
+        log.info(`🟢 DuskVorn PostgreSQL connection recovered on attempt ${attempt}/${maxAttempts}.`);
+      }
+      return true;
+    } catch (err) {
+      const missingSchema = err && /Required DuskVorn tables are missing/.test(err.message || "");
+      if (missingSchema || attempt === maxAttempts) {
+        log.error(
+          `🔴 FATAL: DuskVorn database schema check failed after ${attempt}/${maxAttempts} attempts.`,
+          err
+        );
+        await prisma.$disconnect().catch(() => {});
+        exit(1);
+        return false;
+      }
+      log.error(
+        `⚠️ DuskVorn PostgreSQL is temporarily unreachable (attempt ${attempt}/${maxAttempts}); retrying in ${retryDelayMs}ms.`,
+        err && err.message ? err.message : err
+      );
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
     }
-  } catch (err) {
-    log.error("🔴 FATAL: DuskVorn database schema is not ready; refusing to start.", err);
-    await prisma.$disconnect().catch(() => {});
-    exit(1);
   }
+  return false;
 }
 module.exports = {
   MIGRATIONS_CHECK_MAX_ATTEMPTS,
