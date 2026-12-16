@@ -410,7 +410,7 @@ export default function ArticleEditorForm({ mode, article, canSubmit }: ArticleE
                   onClick={() => handleSave(true)}
                   disabled={saving !== null || !canSubmit}
                   title={canSubmit ? undefined : t("journalist.editor.submitTooltip")}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zrp-red px-4 py-2 text-sm font-semibold text-white hover:bg-zrp-darkRed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-zrp-red px-4 py-2 text-sm font-semibold text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
                 >
                   {saving === "submit" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

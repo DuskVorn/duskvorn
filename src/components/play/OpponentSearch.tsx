@@ -36,7 +36,7 @@ export default function OpponentSearch({ value, onChange, excludeUserId }: Oppon
 
   if (value) {
     return (
-      <div className="flex items-center gap-3 p-3 rounded-xl border border-zrp-red bg-zrp-red/5">
+      <div className="flex items-center gap-3 p-3 rounded-xl border border-duskvorn-red bg-duskvorn-red/5">
         <img src={value.avatarUrl || "/default-avatar.png"} alt={value.username} className="w-9 h-9 rounded-full object-cover" />
         <div className="flex-1 min-w-0">
           <div className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white">
@@ -60,11 +60,11 @@ export default function OpponentSearch({ value, onChange, excludeUserId }: Oppon
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("play.searchUsers")}
           aria-label={t("play.searchUsers")}
-          className="w-full pl-9 pr-3 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+          className="w-full pl-9 pr-3 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
         />
       </div>
       {(loading || results.length > 0) && query.trim().length >= 2 && (
-        <div className="absolute z-10 mt-1 w-full bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg max-h-64 overflow-y-auto">
+        <div className="absolute z-10 mt-1 w-full bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg max-h-64 overflow-y-auto">
           {results.map((user) => (
             <button
               key={user.id}

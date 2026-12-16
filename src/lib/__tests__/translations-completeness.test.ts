@@ -36,11 +36,11 @@ const englishKeys = Object.keys(englishDict);
 /**
  * Values that are legitimately identical to their English source in
  * EVERY language - reviewed by hand during the localization pass that
- * added this gate. Categories: ZRP's own plan-tier brand names (Free/Pro/
+ * added this gate. Categories: DuskVorn's own plan-tier brand names (Free/Pro/
  * Business/Enterprise - product names, not translated adjectives),
  * literal file formats/technical standards/encodings, dimensions/ratios/
  * file sizes, version numbers, placeholder URLs and emails, and the bare
- * "ZRP"/"ZRP Social" brand token.
+ * "DuskVorn"/"DuskVorn Social" brand token.
  */
 const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // Plan-tier brand names
@@ -89,11 +89,11 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   "https://…",
   "user@example.com",
   // The brand itself
-  "ZRP",
-  "ZRP Social",
-  "ZRP Shorts",
-  "ZRP PLAY",
-  "ZRP Launchpad",
+  "DuskVorn",
+  "DuskVorn Social",
+  "DuskVorn Shorts",
+  "DuskVorn PLAY",
+  "DuskVorn Launchpad",
   // Third-party payment brand names - never translated in any language
   "PayPal",
   // ISO banking standard acronyms - identical in every language (French/
@@ -117,18 +117,18 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // - none of which translate - the exact same pattern as the JPEG/MP4
   // format lists above.
   "Web, PWA, Android, iOS",
-  // ZRP-native Launchpad (zrpCreate.* fee-disclosure copy and the
+  // DuskVorn-native Launchpad (zrpCreate.* fee-disclosure copy and the
   // tokenDetail.* venue-identity badge): deliberately shipped as an
   // accurate English fallback rather than a mechanically-translated string
-  // that could misstate ZRP's real on-chain fee model or a token's real
+  // that could misstate DuskVorn's real on-chain fee model or a token's real
   // origin - "accurate in English" over "wrong in the user's own
   // language", same policy already applied elsewhere in this file. Revisit
   // once these get real per-language review.
-  "Launch a token on ZRP's own bonding curve - tradable immediately, no liquidity needed upfront. ZRP charges a creation fee and a small protocol fee on every buy/sell, enforced entirely on-chain.",
-  "ZRP's creation fee and trading fees are enforced on-chain and shown above before you confirm - never a surprise after the fact.",
-  "Launched on ZRP",
+  "Launch a token on DuskVorn's own bonding curve - tradable immediately, no liquidity needed upfront. DuskVorn charges a creation fee and a small protocol fee on every buy/sell, enforced entirely on-chain.",
+  "DuskVorn's creation fee and trading fees are enforced on-chain and shown above before you confirm - never a surprise after the fact.",
+  "Launched on DuskVorn",
   "Launched on Pump.fun (legacy)",
-  "ZRP direct mint",
+  "DuskVorn direct mint",
 ]);
 
 /**
@@ -494,7 +494,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.tokenDetail.website", // "Website" is a genuine cognate/established loanword in this language
     "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
     "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "ZRP NFTs" is a genuine cognate/established loanword in this language
+    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
     "launchpad.nftCreate.nameLabel", // "Name" is a genuine cognate/established loanword in this language
     "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
     "launchpad.scanner.supplyLabel", // "Supply" is a genuine cognate/established loanword in this language
@@ -981,7 +981,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
     "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
     "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.nft.title", // "ZRP NFTs" is a genuine cognate/established loanword in this language
+    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
     "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
     "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
@@ -1376,7 +1376,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
     "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
     "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nft.title", // "ZRP NFTs" is a genuine cognate/established loanword in this language
+    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
     "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
     "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
     "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
@@ -2877,7 +2877,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
     "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
     "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "ZRP NFTs" is a genuine cognate/established loanword in this language
+    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
     "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
@@ -2900,7 +2900,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   ],
   // Norwegian, Serbian (Latin), Bosnian and Macedonian: each list below
   // was computed from the real diff against English and hand-reviewed -
-  // every entry is a brand/product name (ZRP Help/Opportunity/PLAY/HELP/
+  // every entry is a brand/product name (DuskVorn Help/Opportunity/PLAY/HELP/
   // Market Plus/Shorts), a short admin/nav label, or a format-only value
   // (e.g. "/ 100", "{count}/1000", "{name}: {msg}", "24/7", "CTR").
   no: [
@@ -3171,7 +3171,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   // The 5-language 29->34 expansion (Ukrainian, Finnish, Slovak,
-  // Slovenian, Lithuanian): "ZRP Market Plus"/"News"/"Music" as
+  // Slovenian, Lithuanian): "DuskVorn Market Plus"/"News"/"Music" as
   // sub-heading labels, template-only strings ({name}: {msg}, {n} XP,
   // {count}/1000, "/ 100"), and short international tech/social-media
   // terms real speakers of each language use untranslated (CTR, vs,
@@ -3533,7 +3533,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
     "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
     "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "ZRP NFTs" is a genuine cognate/established loanword in this language
+    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
     "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
@@ -3558,7 +3558,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   // cross-language cognates/technical terms (Spam, CTR, Album, Hashtag,
   // Favicon, an email address, a numeric "/ 100" format, a single-letter
   // content-rating badge) or an internal admin-only name kept
-  // untranslated in every other language too (ZRP News Network).
+  // untranslated in every other language too (DuskVorn News Network).
   rm: [
     "group.lastMessagePrefix", "transparency.reasonSpam", "communityCode.e.category1",
     "investors.traction.heading", "press.emailBadge", "press.faviconLabel",
@@ -3593,7 +3593,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
     "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
     "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "ZRP NFTs" is a genuine cognate/established loanword in this language
+    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
     "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
     "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
     "launchpad.scanner.decimalsLabel", // "Decimals" is a genuine cognate/established loanword in this language
@@ -3633,30 +3633,30 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Bengali tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Bengali tech UI
-    "investors.platform.news.title", // "ZRP News" is the established brand-name exception
-    "investors.platform.music.title", // "ZRP Music" is the established brand-name exception
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is the established brand-name exception
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is the established brand-name exception
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is the established brand-name exception
+    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
+    "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
+    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is the established brand-name exception
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is the established brand-name exception
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is the established brand-name exception
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is the established brand-name exception
     "help.hero.tagTrustPassport", // "Trust Passport" is the established brand-name exception
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is the established brand-name exception
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is the established brand-name exception
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
-    "adminNewsNetwork.title", // "ZRP News Network" is the established brand-name exception
+    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   am: [
@@ -3667,7 +3667,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated
     "launchpad.curve.heading", // "Bonding Curve" is a specific DeFi mechanism term with no established Amharic equivalent
     "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.nft.title", // "ZRP NFTs" is the established brand-name exception
+    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
     "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
     "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
@@ -3675,38 +3675,38 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Amharic tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Amharic tech UI
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "journalist.editor.slug", // "Slug" is a technical CMS term with no established Amharic equivalent
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "play.vs", // "vs" is a universally retained Latin abbreviation
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
-    "adminNewsNetwork.title", // "ZRP News Network" is the established brand-name exception
+    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
   ],
   tl: [
     "nav.launchpad", // "Launchpad" is the established brand-name exception
@@ -3733,7 +3733,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in Filipino crypto UI
     "launchpad.nftStakingDetail.subtitlePoolType", // "NFT staking pool" is DeFi liquidity-pool jargon, same tier as Bonding Curve/DEX
     "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template - universal chart-axis notation, not prose
-    "launchpad.nft.title", // "ZRP NFTs" is the established brand-name exception
+    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
     "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in Filipino crypto UI
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
@@ -3750,30 +3750,30 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformWeb", // "Web" is a universal untranslated loanword
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
-    "adminUsers.badgeTeam", // "ZRP Team" is a named role/brand label, kept in Latin
+    "adminUsers.badgeTeam", // "DuskVorn Team" is a named role/brand label, kept in Latin
     "adminUsers.colEmail", // "Email" is a fully naturalized loanword in Filipino tech UI
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Filipino tech UI
     "transparency.reasonSpam", // "Spam" is an internet-native coined term with no Filipino equivalent
     "footer.faq", // "FAQ" is a universally-used acronym in Filipino tech UI
     "communityCode.e.category1", // "Spam" is an internet-native coined term with no Filipino equivalent
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
+    "press.emailBadge", // "press@example.com" email address, not translatable content
     "press.logoLabel", // "Logo" is a universal untranslated loanword
     "press.faviconLabel", // "Favicon" is a technical term with no Tagalog equivalent
     "press.emailLabel", // "Email" is a fully naturalized loanword in Filipino tech UI
     "support.categoryBug", // "Bug" is a fully naturalized tech loanword, never localized in PH tech support UI
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
-    "faq.verifiedBadge.teamLabel", // "ZRP Team" is a named role/brand label, kept in Latin
+    "faq.verifiedBadge.teamLabel", // "DuskVorn Team" is a named role/brand label, kept in Latin
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "privacy.dataCollected.cookiesTitle", // "Cookies" is an industry-standard cookie-category label kept in English across virtually all cookie policies
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "terms.disputes.p1Bold", // "Switzerland" is a country proper noun kept as spelled in Filipino media
     "nav.shorts", // "Shorts" is a format name Filipino apps keep in English (like "Reels")
     "forgotPassword.emailAddress", // "Email Address" is a fixed compound GCash/Shopee/Facebook PH all keep in English
@@ -3786,25 +3786,25 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "news.change24h", // "24h %" - numeral/symbol notation, not translatable prose
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "creatorDash.studioTitle", // "Creator Studio" is a product feature name kept in English, same as YouTube Studio
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "trust.categoryProfile", // "Profile" kept bare per real-world Facebook PH/Shopee Tagalog UI convention
     "adminJournalists.usernamePlaceholder", // "username" is a field-format placeholder hint, not prose
     "adminNews.slugLabel", // "Slug" is a technical CMS term with no established Tagalog equivalent
-    "nav.play", // "Play" is the nav short form of the "ZRP PLAY" sub-brand, kept in Latin to match
+    "nav.play", // "Play" is the nav short form of the "DuskVorn PLAY" sub-brand, kept in Latin to match
     "play.vs", // "vs" is a universally retained Latin abbreviation
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
     "opportunity.typeHackathon", // "Hackathon" is a coined tech/startup portmanteau used as-is PH-wide
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.premium", // "Premium" is a subscription/commerce adjective kept untranslated in PH apps (Spotify/YouTube/Globe/Smart)
     "nav.creatorStudio", // "Creator Studio" is a product feature name kept in English, same as YouTube/TikTok
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.duration.minutes", // "{count} min" - "min" is also the correct Filipino abbreviation of "minuto"
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "music.track.columnAlbum", // "Album" is a fully naturalized Filipino loanword (same spelling in Filipino dictionaries)
     "music.albumDetail.eyebrow", // "Album" is a fully naturalized Filipino loanword
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
-    "verifiedBadge.team", // "ZRP Team" is a named role/brand label, kept in Latin
+    "verifiedBadge.team", // "DuskVorn Team" is a named role/brand label, kept in Latin
     "professionalCategory.blockchain", // "Blockchain" is used untranslated in Filipino tech/professional contexts
     "time.minutesShort", // "{n}m" - universal single-letter timestamp shorthand kept identical even by Filipino-localized Facebook/Twitter
     "time.hoursShort", // "{n}h" - universal single-letter timestamp shorthand
@@ -3829,48 +3829,48 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "communityCode.navLabel", // "Community & Leadership Code" is treated as the proper/document name of this policy
-    "communityCode.title", // "ZRP Community & Leadership Code" is treated as the proper/document name of this policy
-    "investors.platform.news.title", // "ZRP News" is the established brand-name exception
-    "investors.platform.music.title", // "ZRP Music" is the established brand-name exception
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
+    "communityCode.title", // "DuskVorn Community & Leadership Code" is treated as the proper/document name of this policy
+    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
+    "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
+    "press.emailBadge", // "press@example.com" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Thai equivalent
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "journalist.editor.slug", // "Slug" is a technical CMS term with no established Thai equivalent
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
-    "pricing.featureLiveAudio", // "Live Audio" is a ZRP Live sub-feature name
+    "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "creatorDash.studioTitle", // "Creator Studio" is a product feature name kept in English for consistency
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "play.vs", // "vs" is a short technical/sports abbreviation used as-is in Thai media too
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.creatorStudio", // "Creator Studio" is a product feature name kept in English for consistency
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.shell.studioLabel", // "Music Studio" is a product sub-brand name
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
     "childSafety.section6.communityCodeLabel", // "Community & Leadership Code" - named legal document title, kept as a proper noun
-    "adminNewsNetwork.title", // "ZRP News Network" is the established brand-name exception
+    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   sw: [
@@ -3903,43 +3903,43 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.faq", // "FAQ" is a universally-used acronym in Swahili tech UI
     "ambassadors.region.asia", // "Asia" is spelled identically in Swahili
     "ambassadors.region.oceania", // "Oceania" is spelled identically in Swahili
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
+    "press.emailBadge", // "press@example.com" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Swahili equivalent
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "stories.video", // "Video" is a fully naturalized Swahili loanword
     "journalist.editor.slug", // "Slug" is a technical CMS term with no established Swahili equivalent
-    "pricing.featureLiveAudio", // "Live Audio" is a ZRP Live sub-feature name
+    "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "adminNews.slugLabel", // "Slug" is a technical CMS term with no established Swahili equivalent
     "play.vs", // "vs" is a short technical/sports abbreviation used as-is in Swahili media too
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
     "opportunity.typeHackathon", // "Hackathon" is widely used as-is, no natural Swahili equivalent in common usage
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.premium", // "Premium" is commonly used untranslated as a plan/tier name in Swahili commercial apps
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "professionalCategory.blockchain", // "Blockchain" is used untranslated in Swahili tech/professional contexts
     "communities.create.hashtagLabel", // "Hashtag" is a standard loanword, used untranslated in Swahili social apps
-    "adminNewsNetwork.title", // "ZRP News Network" is the established brand-name exception
+    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   fa: [
@@ -3947,35 +3947,35 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
-    "investors.platform.news.title", // "ZRP News" is the established brand-name exception
-    "investors.platform.music.title", // "ZRP Music" is the established brand-name exception
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
+    "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
+    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "nav.play", // "Play" is the nav short form of the "ZRP PLAY" sub-brand, kept in Latin to match
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "nav.play", // "Play" is the nav short form of the "DuskVorn PLAY" sub-brand, kept in Latin to match
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
@@ -3995,58 +3995,58 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Telugu tech UI
-    "footer.zrpNews", // "ZRP News" is the established brand-name exception
+    "footer.zrpNews", // "DuskVorn News" is the established brand-name exception
     "footer.faq", // "FAQ" is a universally-used acronym in Telugu tech UI
     "investors.platform.marketplace.title", // "Marketplace & Opportunity" contains the product sub-brand names
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
+    "press.emailBadge", // "press@example.com" email address, not translatable content
     "support.footerNoteLink", // "My Tickets" - clickable link label that must match the actual in-app button/page text
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.howToRegister.step1Link", // "Sign Up" - clickable link label that must match the actual in-app button text
     "faq.howToLogin.step1Link", // "Login" - clickable link label that must match the actual in-app button text
     "faq.passwordReset.step1Link", // "Login" - clickable link label that must match the actual in-app button text
     "faq.privacyPolicyFaq.readMoreLink", // "Privacy Policy" - clickable link label that must match the actual in-app page name
     "faq.deleteAccountFaq.step1Link", // "Settings" - clickable link label that must match the actual in-app page name
     "faq.deleteAccountFaq.seeMoreLink", // "Privacy Policy" - clickable link label that must match the actual in-app page name
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "faq.supportTickets.step1Link", // "Support" - clickable link label that must match the actual in-app button text
     "faq.trackTickets.step1Link", // "My Tickets" - clickable link label that must match the actual in-app button text
     "faq.termsFaq.p1Link", // "Terms of Service" - clickable link label that must match the actual in-app page name
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.businessFeatures.title", // "Business & Enterprise" contains the plan-tier brand names
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
-    "pricing.featureLiveAudio", // "Live Audio" is a ZRP Live sub-feature name
+    "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "creatorDash.studioTitle", // "Creator Studio" is a product feature name kept in English for consistency
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "play.vs", // "vs" is a common gaming abbreviation used even in Indian-language game UIs
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.creatorStudio", // "Creator Studio" is a product feature name kept in English for consistency
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.shell.studioLabel", // "Music Studio" is a product sub-brand name
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
     "childSafety.section6.communityCodeLabel", // "Community & Leadership Code" - named legal document title, kept as a proper noun
     "childSafety.section6.termsLabel", // "Terms of Service" - named legal document title, kept as a proper noun
-    "adminNewsNetwork.title", // "ZRP News Network" is the established brand-name exception
+    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   mr: [
@@ -4058,7 +4058,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
     "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
     "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.nft.title", // "ZRP NFTs" is the established brand-name exception
+    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
     "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
     "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
@@ -4068,19 +4068,19 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Marathi tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Marathi tech UI
-    "investors.platform.news.title", // "ZRP News" is the established brand-name exception
-    "investors.platform.music.title", // "ZRP Music" is the established brand-name exception
+    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
+    "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.heroTitle", // "Press Kit" is a standard English business term used as-is
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
+    "press.emailBadge", // "press@example.com" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Marathi equivalent
     "support.footerNoteLink", // "My Tickets" - clickable link label that must match the actual in-app button/page text
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.howToRegister.step1Link", // "Sign Up" - clickable link label that must match the actual in-app button text
     "faq.howToLogin.step1Link", // "Login" - clickable link label that must match the actual in-app button text
     "faq.passwordReset.step1Link", // "Login" - clickable link label that must match the actual in-app button text
     "faq.deleteAccountFaq.step1Link", // "Settings" - clickable link label that must match the actual in-app page name
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "faq.adminRoles.userLabel", // "User" - literal role/badge tag, kept in English to match the real UI label
     "faq.adminRoles.modLabel", // "Moderator" - literal role/badge tag, kept in English to match the real UI label
@@ -4088,33 +4088,33 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.verifiedBadge.verifiedLabel", // "Verified" - literal role/badge tag, kept in English to match the real UI label
     "faq.verifiedBadge.orgLabel", // "Organization" - literal role/badge tag, kept in English to match the real UI label
     "faq.verifiedBadge.govLabel", // "Government" - literal role/badge tag, kept in English to match the real UI label
-    "faq.verifiedBadge.teamLabel", // "ZRP Team" is a named role/brand label, kept in Latin
+    "faq.verifiedBadge.teamLabel", // "DuskVorn Team" is a named role/brand label, kept in Latin
     "faq.supportTickets.step1Link", // "Support" - clickable link label that must match the actual in-app button text
     "faq.trackTickets.step1Link", // "My Tickets" - clickable link label that must match the actual in-app button text
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "profile.trustPassportBadge", // "Trust" is the short badge label for the Trust Passport feature
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
-    "pricing.featureLiveAudio", // "Live Audio" is a ZRP Live sub-feature name
+    "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
@@ -4153,56 +4153,56 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.faq", // "FAQ" is a universally-used acronym in Vietnamese tech UI
     "communityCode.e.category1", // "Spam" is a standard loanword, same as transparency.reasonSpam
     "investors.platform.marketplace.title", // "Marketplace & Opportunity" contains the product sub-brand name
-    "investors.platform.news.title", // "ZRP News" is the established brand-name exception
-    "investors.platform.music.title", // "ZRP Music" is the established brand-name exception
+    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
+    "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.heroTitle", // "Press Kit" is a standard English business term used as-is
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
+    "press.emailBadge", // "press@example.com" email address, not translatable content
     "press.logoLabel", // "Logo" is a universal untranslated loanword
     "press.faviconLabel", // "Favicon" is a technical term with no Vietnamese equivalent
     "press.emailLabel", // "Email" is a universal untranslated loanword in Vietnamese UI
     "press.websiteLabel", // "Website" is commonly left in English on this page; see journalist.editor note below for the one spot it was localized
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.businessFeatures.title", // "Business & Enterprise" contains the plan-tier brand names
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "nav.marketplace", // "Marketplace" is a common Vietnamese tech-UI loanword (same as Facebook/Shopee usage)
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
     "adminMarketplace.title", // "Marketplace" is a common Vietnamese tech-UI loanword
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "stories.video", // "Video" is a standard accepted loanword in Vietnamese
     "nav.shorts", // "Shorts" is a common English loanword in Vietnamese social-app UI (as in YouTube Shorts)
     "journalist.editor.slug", // "Slug" is used as-is in Vietnamese CMS/blog UIs, a technical CMS term
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
-    "pricing.featureLiveAudio", // "Live Audio" is a ZRP Live sub-feature name
+    "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "creatorDash.studioTitle", // "Creator Studio" is a product feature name kept in English for consistency
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "adminSupport.colTicket", // "Ticket" is common in Vietnamese support/ticketing UI
     "adminJournalists.portfolio", // "Portfolio" is a widely-used English loanword with no established Vietnamese UI equivalent
     "adminNews.slugLabel", // "Slug" is a technical CMS term, used as-is in Vietnamese CMS/blog UIs
     "play.vs", // "vs" is the common informal Vietnamese usage for "versus" in gaming contexts
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
     "opportunity.typeFreelance", // "Freelance" is used as-is in everyday Vietnamese tech/work contexts
     "opportunity.typeHackathon", // "Hackathon" is used as-is in everyday Vietnamese tech/work contexts
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.premium", // "Premium" is a widely-used English loanword in Vietnamese app UI
     "nav.creatorStudio", // "Creator Studio" is a product feature name kept in English for consistency
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.shell.studioLabel", // "Music Studio" is a product sub-brand name
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "music.track.columnAlbum", // "Album" is the same word in Vietnamese music UI convention
@@ -4229,7 +4229,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.history.range24h", // time-range abbreviation kept identical - universal unit notation
     "launchpad.history.range7d", // time-range abbreviation kept identical - universal unit notation
     "launchpad.history.range30d", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.nft.title", // "ZRP NFTs" is the established brand-name exception
+    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
     "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
     "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
     "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
@@ -4238,40 +4238,40 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Urdu tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Urdu tech UI
-    "investors.platform.news.title", // "ZRP News" is the established brand-name exception
-    "investors.platform.music.title", // "ZRP Music" is the established brand-name exception
-    "press.emailBadge", // "press@zrp.one" email address, not translatable content
-    "faq.cat.trustPassport", // "ZRP Trust Passport" is a named feature, kept in Latin for consistency with other ZRP sub-brands
-    "faq.whatIsTrustPassport.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "faq.trustLocation.p1Bold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
+    "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
+    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
+    "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
-    "help.section.trustPassport.title", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "ZRP Help" is the established brand-name exception
-    "help.section.opportunity.title", // "ZRP Opportunity" is the established brand-name exception
+    "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
-    "help.section.music.title", // "ZRP Music" is the established brand-name exception
-    "help.trustPassport.whereFindBold", // "ZRP Trust Passport" is a named feature, kept in Latin per above
-    "marketplace.heroTitle", // "ZRP Market Plus" is a product sub-brand name
-    "faq.cat.marketPlus", // "ZRP Market Plus" is a product sub-brand name
-    "faq.whatIsMarketPlus.p1Bold", // "ZRP Market Plus" is a product sub-brand name
-    "help.section.marketplace.title", // "ZRP Market Plus" is a product sub-brand name
-    "profile.trustPassportTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
+    "help.trustPassport.whereFindBold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
+    "marketplace.heroTitle", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.cat.marketPlus", // "DuskVorn Market Plus" is a product sub-brand name
+    "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
+    "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
+    "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "profile.trustPassportBadge", // "Trust" is the short badge label for the Trust Passport feature
     "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
-    "pricing.featureLiveAudio", // "Live Audio" is a ZRP Live sub-feature name
+    "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
-    "trust.headerTitle", // "ZRP Trust Passport" is a named feature, kept in Latin per above
+    "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
-    "nav.play", // "Play" is the nav short form of the "ZRP PLAY" sub-brand, kept in Latin to match
+    "nav.play", // "Play" is the nav short form of the "DuskVorn PLAY" sub-brand, kept in Latin to match
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
-    "nav.opportunity", // "Opportunity" is the nav short form of the "ZRP OPPORTUNITY" sub-brand, kept in Latin to match
-    "nav.help", // "Help" is the nav short form of the "ZRP HELP" sub-brand, kept in Latin to match
-    "opportunity.heroTitle", // "ZRP OPPORTUNITY" is the established brand-name exception
-    "help.heroTitle", // "ZRP HELP" is the established brand-name exception
-    "nav.aiAssistant", // "ZRP AI" is the established brand-name exception
+    "nav.opportunity", // "Opportunity" is the nav short form of the "DuskVorn OPPORTUNITY" sub-brand, kept in Latin to match
+    "nav.help", // "Help" is the nav short form of the "DuskVorn HELP" sub-brand, kept in Latin to match
+    "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
+    "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
+    "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability

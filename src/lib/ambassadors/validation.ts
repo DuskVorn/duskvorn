@@ -31,8 +31,8 @@ export interface ValidationResult {
  * A community/social link only has to be a real, well-formed https URL
  * - it isn't restricted to a fixed set of platforms the way media
  * uploads are (src/lib/media-url.ts), since an ambassador's community
- * could live anywhere (a Discord invite, a personal site, a ZRP
- * profile, ...). http:// is rejected the same way the rest of ZRP
+ * could live anywhere (a Discord invite, a personal site, a DuskVorn
+ * profile, ...). http:// is rejected the same way the rest of DuskVorn
  * treats plain http as unsafe to send anyone to.
  */
 function isValidCommunityUrl(value: string): boolean {
@@ -90,7 +90,7 @@ export function validateApplication(body: unknown): ValidationResult {
 
   const motivation = typeof b.motivation === "string" ? b.motivation.trim() : "";
   if (!motivation) {
-    return { ok: false, error: "Tell us why you want to become a ZRP Ambassador." };
+    return { ok: false, error: "Tell us why you want to become a DuskVorn Ambassador." };
   }
   if (motivation.length > AMBASSADOR_LIMITS.motivation) {
     return { ok: false, error: "Your motivation is too long." };

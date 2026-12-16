@@ -941,7 +941,7 @@ export default function HomePage() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
 
           <span className="text-sm text-gray-500">
             {t(
@@ -1063,7 +1063,7 @@ export default function HomePage() {
             refreshing
           }
           aria-label="Refresh feed"
-          className="absolute right-3 sm:right-4 top-10 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-gray-50/90 dark:bg-gray-800/90 text-gray-500 dark:text-gray-400 hover:text-zrp-red hover:bg-zrp-red/10 transition disabled:opacity-50"
+          className="absolute right-3 sm:right-4 top-10 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-gray-50/90 dark:bg-gray-800/90 text-gray-500 dark:text-gray-400 hover:text-duskvorn-red hover:bg-duskvorn-red/10 transition disabled:opacity-50"
         >
           <RefreshCw
             className={`w-4 h-4 ${
@@ -1108,7 +1108,7 @@ export default function HomePage() {
             FEED CONTROLS
         ========================================================== */}
 
-        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-3 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur-md">
+        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-3 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur-md">
 
           <div className="relative">
             <div className="flex items-center border-b border-gray-200 dark:border-gray-800">
@@ -1125,7 +1125,7 @@ export default function HomePage() {
                 className={`relative flex-1 flex items-center justify-center gap-2 py-4 text-sm font-semibold transition ${
                   feedType ===
                   "for-you"
-                    ? "text-zrp-red"
+                    ? "text-duskvorn-red"
                     : "text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
                 }`}
               >
@@ -1139,7 +1139,7 @@ export default function HomePage() {
 
                 {feedType ===
                   "for-you" && (
-                  <span className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-zrp-red" />
+                  <span className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-duskvorn-red" />
                 )}
               </button>
 
@@ -1155,7 +1155,7 @@ export default function HomePage() {
                 className={`relative flex-1 flex items-center justify-center gap-2 py-4 text-sm font-semibold transition ${
                   feedType ===
                   "following"
-                    ? "text-zrp-red"
+                    ? "text-duskvorn-red"
                     : "text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
                 }`}
               >
@@ -1169,7 +1169,7 @@ export default function HomePage() {
 
                 {feedType ===
                   "following" && (
-                  <span className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-zrp-red" />
+                  <span className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-duskvorn-red" />
                 )}
               </button>
 
@@ -1183,7 +1183,7 @@ export default function HomePage() {
                       !value
                   )
                 }
-                className="flex items-center justify-center w-12 h-full text-gray-500 dark:text-gray-400 hover:text-zrp-red transition"
+                className="flex items-center justify-center w-12 h-full text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition"
                 aria-label="Feed options"
                 aria-expanded={
                   feedMenuOpen
@@ -1216,7 +1216,7 @@ export default function HomePage() {
                   className={`w-full flex items-center gap-3 px-4 py-3 text-sm text-left transition ${
                     feedType ===
                     "for-you"
-                      ? "text-zrp-red bg-zrp-red/10"
+                      ? "text-duskvorn-red bg-duskvorn-red/10"
                       : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                   }`}
                 >
@@ -1246,7 +1246,7 @@ export default function HomePage() {
                   className={`w-full flex items-center gap-3 px-4 py-3 text-sm text-left transition ${
                     feedType ===
                     "following"
-                      ? "text-zrp-red bg-zrp-red/10"
+                      ? "text-duskvorn-red bg-duskvorn-red/10"
                       : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                   }`}
                 >
@@ -1327,12 +1327,12 @@ export default function HomePage() {
           ) : posts.length ===
             0 ? (
             <div className="py-16 px-6 text-center">
-              <div className="mx-auto w-16 h-16 rounded-full bg-zrp-red/10 flex items-center justify-center">
+              <div className="mx-auto w-16 h-16 rounded-full bg-duskvorn-red/10 flex items-center justify-center">
                 {feedType ===
                 "following" ? (
-                  <Users className="w-7 h-7 text-zrp-red" />
+                  <Users className="w-7 h-7 text-duskvorn-red" />
                 ) : (
-                  <Sparkles className="w-7 h-7 text-zrp-red" />
+                  <Sparkles className="w-7 h-7 text-duskvorn-red" />
                 )}
               </div>
 
@@ -1368,7 +1368,7 @@ export default function HomePage() {
                         "for-you"
                       )
                     }
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zrp-red text-white text-sm font-semibold hover:bg-zrp-darkRed transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-duskvorn-darkRed transition"
                   >
                     <Sparkles className="w-4 h-4" />
                     {t(
@@ -1378,7 +1378,7 @@ export default function HomePage() {
 
                   <Link
                     href="/music"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zrp-blue/30 text-zrp-blue text-sm font-semibold hover:bg-zrp-blue/10 transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-duskvorn-blue/30 text-duskvorn-blue text-sm font-semibold hover:bg-duskvorn-blue/10 transition"
                   >
                     {t(
                       "home.ctaExploreMusic"
@@ -1400,7 +1400,7 @@ export default function HomePage() {
                   onClick={() =>
                     loadPosts(true)
                   }
-                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zrp-red text-white text-sm font-semibold hover:bg-zrp-darkRed transition"
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-duskvorn-darkRed transition"
                 >
                   <RefreshCw className="w-4 h-4" />
 
@@ -1488,7 +1488,7 @@ export default function HomePage() {
                 >
                   {loadingMore ? (
                     <div className="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-500">
-                      <div className="w-4 h-4 border-2 border-zrp-red border-t-transparent rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
 
                       {t(
                         "feed.loadingMore"
@@ -1504,7 +1504,7 @@ export default function HomePage() {
                         refreshing ||
                         loading
                       }
-                      className="flex items-center gap-2 px-4 py-2 rounded-full text-sm text-gray-400 dark:text-gray-500 hover:text-zrp-red hover:bg-zrp-red/5 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-4 py-2 rounded-full text-sm text-gray-400 dark:text-gray-500 hover:text-duskvorn-red hover:bg-duskvorn-red/5 transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Load more
 
@@ -1522,8 +1522,8 @@ export default function HomePage() {
                 posts.length >
                   0 && (
                   <div className="py-10 text-center">
-                    <div className="mx-auto w-8 h-8 rounded-full bg-zrp-red/10 flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 text-zrp-red" />
+                    <div className="mx-auto w-8 h-8 rounded-full bg-duskvorn-red/10 flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-duskvorn-red" />
                     </div>
 
                     <p className="mt-3 text-sm font-medium text-gray-500 dark:text-gray-400">

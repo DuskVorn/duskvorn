@@ -43,7 +43,6 @@ const NATIVE_RESTRICTED_FEATURES: ReadonlySet<NativeRestrictedPaymentFeature> = 
 // sole security boundary. Real payment safety still comes entirely from
 // server-side auth + independent on-chain verification, both unchanged.
 export const NATIVE_PAYMENT_HEADER = "x-duskvorn-native-app";
-export const LEGACY_NATIVE_PAYMENT_HEADER = "x-zrp-native-app";
 
 export const NATIVE_PAYMENT_DISABLED_CODE = "NATIVE_PAYMENT_DISABLED";
 

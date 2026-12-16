@@ -7,7 +7,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function call(username: string) {
-  return GET(new Request(`https://zrp.one/api/users/${username}/trust`), {
+  return GET(new Request(`https://www.duskvorn.com/api/users/${username}/trust`), {
     params: Promise.resolve({ username }),
   });
 }

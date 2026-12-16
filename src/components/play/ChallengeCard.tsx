@@ -25,10 +25,10 @@ export default function ChallengeCard({ challenge }: ChallengeCardProps) {
   return (
     <Link
       href={`/play/challenge/${challenge.id}`}
-      className="group flex flex-col gap-2 p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-zrp-red hover:shadow-md transition"
+      className="group flex flex-col gap-2 p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red hover:shadow-md transition"
     >
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-zrp-red">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-duskvorn-red">
           <Icon className="w-3.5 h-3.5" />
           {t(TYPE_LABEL_KEYS[challenge.type])}
         </span>

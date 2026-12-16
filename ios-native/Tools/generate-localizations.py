@@ -3,11 +3,11 @@
 Generate the iOS app's Localizable.strings files and its L10n key enum
 from the web app's own translation dictionary.
 
-DuskVorn already ships 25 officially supported languages, with real human
+DuskVorn already ships 49 officially supported languages, with real human
 translations, in src/lib/translations.ts. Retyping any of that into iOS
 resources by hand would guarantee drift and risk quietly dropping a
 language. Instead this reads that exact file and emits, for every one of
-those 25 languages, a .lproj/Localizable.strings containing only the keys
+those 49 languages, a .lproj/Localizable.strings containing only the keys
 iOS actually uses (Tools/ios-string-keys.txt).
 
 It also emits Core/Localization/L10nKeys.swift, so every key is reachable
@@ -52,9 +52,22 @@ PAIR_RE = re.compile(r'^\s*"([^"]+)":\s*"((?:[^"\\]|\\.)*)"', re.M)
 
 
 def normalize_brand(value: str) -> str:
-    """Keep legacy catalogue copy from surfacing the retired public brand."""
-    value = re.sub(r"(?i)https?://(?:www\.)?zrp\.one", "https://www.duskvorn.com", value)
-    return re.sub(r"(?i)\bZRP\b", "DuskVorn", value)
+    """Normalize public brand and website copy without rewriting email addresses."""
+    # Full URLs first, then bare website references. The negative lookbehind
+    # is essential: press@zrp.one and support@zrp.one are operational
+    # addresses, not brand copy, and must remain byte-for-byte unchanged.
+    value = re.sub(
+        r"(?i)https?://(?:www\.)?zrp\.one",
+        "https://www.duskvorn.com",
+        value,
+    )
+    value = re.sub(
+        r"(?i)(?<![A-Z0-9._%@+-])(?:www\.)?zrp\.one(?=/|\b)",
+        "www.duskvorn.com",
+        value,
+    )
+    # Do not match the ZRP segment of an email address or a domain.
+    return re.sub(r"(?i)(?<![@A-Z0-9._%+-])\bZRP\b", "DuskVorn", value)
 
 
 def parse_translations() -> tuple[list[str], dict[str, dict[str, str]]]:

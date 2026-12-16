@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function feedReq() {
-  return new NextRequest("https://zrp.one/api/posts?tab=for-you");
+  return new NextRequest("https://www.duskvorn.com/api/posts?tab=for-you");
 }
 
 /*

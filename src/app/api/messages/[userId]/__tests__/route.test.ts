@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function req(userId: string, query: Record<string, string> = {}) {
-  const url = new URL(`https://zrp.one/api/messages/${userId}`);
+  const url = new URL(`https://www.duskvorn.com/api/messages/${userId}`);
   for (const [k, v] of Object.entries(query)) url.searchParams.set(k, v);
   return new NextRequest(url);
 }

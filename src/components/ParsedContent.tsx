@@ -58,7 +58,7 @@ function renderPart(
 
     const internalPath = getInternalPath(part.value);
 
-    // A URL that names one of ZRP's own pages navigates inside the SPA
+    // A URL that names one of DuskVorn's own pages navigates inside the SPA
     // (no full reload, correct back-button history, session/composer
     // state untouched) rather than opening a second tab to itself.
     if (internalPath) {

@@ -174,12 +174,9 @@ export async function POST(req: NextRequest) {
 
     const attribution = await classifySignupAttribution(ref, utmSource, utmCampaign);
 
-    // signupPlatform: native apps (Android/iOS) identify themselves via
-    // X-DuskVorn-Platform on every request (legacy X-Zrp-Platform is
-    // accepted for already-installed releases; see both ApiClients);
-    // its absence means the call came through the web app, the only
-    // other caller of this route.
-    const platformHeader = req.headers.get("x-duskvorn-platform") ?? req.headers.get("x-zrp-platform");
+    // Native apps identify themselves with the current DuskVorn platform header.
+    // Its absence means the call came through the web app.
+    const platformHeader = req.headers.get("x-duskvorn-platform");
     const signupPlatform =
       platformHeader === "android" || platformHeader === "ios" ? platformHeader : "web";
 
@@ -224,13 +221,13 @@ export async function POST(req: NextRequest) {
 
     // ─── Language (mutable going forward, best-effort at signup) ────
     // The `duskvorn-lang` cookie is set client-side by LanguageContext before
-    // signup; `zrp-lang` remains a read-only fallback for older clients.
+    // signup; no retired-brand cookie fallback is accepted.
     // It is already present when the signup form submits after a visitor
     // changes language pre-signup. It is a
     // plain, non-httpOnly cookie a client could in principle tamper
     // with, so it's validated against the real supported-language list
     // rather than trusted as-is.
-    const rawLangCookie = req.cookies.get("duskvorn-lang")?.value ?? req.cookies.get("zrp-lang")?.value;
+    const rawLangCookie = req.cookies.get("duskvorn-lang")?.value;
     const langCookie = SUPPORTED_LANGUAGES.some((l) => l.code === rawLangCookie)
       ? rawLangCookie
       : null;

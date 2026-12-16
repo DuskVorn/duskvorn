@@ -64,7 +64,7 @@ export default function SequencePlayer({ content, onSubmit, submitting }: Sequen
               key={i}
               className={`aspect-square rounded-xl flex items-center justify-center text-lg sm:text-2xl font-bold border transition ${
                 isRevealed
-                  ? "bg-zrp-red/10 border-zrp-red text-zrp-red"
+                  ? "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red"
                   : "bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-transparent"
               }`}
             >
@@ -88,7 +88,7 @@ export default function SequencePlayer({ content, onSubmit, submitting }: Sequen
                 type="button"
                 onClick={() => handlePick(item)}
                 disabled={submitting || reproduced.length >= total}
-                className="min-w-[3rem] px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-lg font-bold text-gray-800 dark:text-gray-200 hover:border-zrp-red hover:text-zrp-red transition disabled:opacity-40"
+                className="min-w-[3rem] px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-lg font-bold text-gray-800 dark:text-gray-200 hover:border-duskvorn-red hover:text-duskvorn-red transition disabled:opacity-40"
               >
                 {item}
               </button>

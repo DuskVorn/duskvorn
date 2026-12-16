@@ -50,7 +50,7 @@ import am from "i18n-iso-countries/langs/am.json";
 import { SUPPORTED_LANGUAGES, type Language } from "@/lib/translations";
 
 /*
- * The complete ZRP Global Ambassadors country dataset.
+ * The complete DuskVorn Global Ambassadors country dataset.
  *
  * Source of truth: the ISO 3166-1 alpha-2 standard, via the
  * i18n-iso-countries package (MIT licensed, actively maintained, used
@@ -76,12 +76,12 @@ import { SUPPORTED_LANGUAGES, type Language } from "@/lib/translations";
  * shape against this same package on every run.
  *
  * i18n-iso-countries natively ships localized official names for
- * 46 of ZRP's 49 supported languages (see SUPPORTED_LANGUAGES in
+ * 46 of DuskVorn's 49 supported languages (see SUPPORTED_LANGUAGES in
  * src/lib/translations.ts) - registered once, below, module-wide.
  * getName() already returns the current ISO short name (e.g.
  * "Turkiye", not the older "Turkey") in every one of those languages,
  * including the "Etats-Unis d'Amerique" / "Turquie" style local names
- * the ambassador search is required to understand - no ZRP-specific
+ * the ambassador search is required to understand - no DuskVorn-specific
  * translation work was needed for this. The three exceptions are
  * Romansh ("rm"), Telugu ("te"), and Tagalog ("tl"): the package has
  * no locale file for any of them, a real gap in its own data.
@@ -164,7 +164,7 @@ export const REGIONS: ZrpRegion[] = [
 
 /*
  * ISO 3166-1 has no continent field of its own, so this is the one
- * piece of geographic classification ZRP supplies itself - a
+ * piece of geographic classification DuskVorn supplies itself - a
  * complete, apolitical UN-geoscheme-style continent assignment for
  * every one of the 250 codes above, used only for the Explorer's
  * region filter (never to remove a country from the dataset - see the
@@ -445,8 +445,8 @@ const LOCALE_CODES: Language[] = SUPPORTED_LANGUAGES.map((l) => l.code);
 
 /**
  * i18n-iso-countries itself does not ship a Romansh (`rm`) locale file -
- * every other ZRP language does, but this is a real gap in the
- * third-party package's data, not something ZRP can fabricate.
+ * every other DuskVorn language does, but this is a real gap in the
+ * third-party package's data, not something DuskVorn can fabricate.
  * `iso.getNames("rm", ...)`/`iso.getName(code, "rm", ...)` return an
  * empty result rather than throwing, which would otherwise silently
  * leave Romansh users with a blank world map/country explorer. Falling
@@ -460,7 +460,7 @@ function resolvableLocale(language: Language): Language {
 
 /**
  * The full, unfiltered list of all 250 countries/territories, localized
- * to the given ZRP UI language and sorted by that language's collation
+ * to the given DuskVorn UI language and sorted by that language's collation
  * order. This is the single array every ambassador surface (map,
  * explorer, search, stats merge) is built from.
  */

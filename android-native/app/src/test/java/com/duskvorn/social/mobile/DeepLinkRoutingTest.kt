@@ -4,8 +4,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Regression coverage for web-only reset and verification links on both
- * the DuskVorn domain and the retained legacy domain. */
+/** Regression coverage for web-only reset and verification links on the DuskVorn domain. */
 class DeepLinkRoutingTest {
 
     @Test
@@ -15,10 +14,9 @@ class DeepLinkRoutingTest {
     }
 
     @Test
-    fun `DuskVorn and legacy verify-email links are web-only`() {
+    fun `DuskVorn verify-email links are web-only`() {
         assertTrue(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/verify-email"))
-        assertTrue(isWebOnlyDeepLinkPath(host = "zrp.one", path = "/verify-email"))
-        assertTrue(isWebOnlyDeepLinkPath(host = "www.zrp.one", path = "/verify-email"))
+        assertTrue(isWebOnlyDeepLinkPath(host = "duskvorn.com", path = "/verify-email"))
     }
 
     @Test
@@ -33,7 +31,7 @@ class DeepLinkRoutingTest {
         assertFalse(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/profile/someone"))
         assertFalse(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/post/123"))
         assertFalse(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/messages"))
-        assertFalse(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/hashtag/zrp"))
+        assertFalse(isWebOnlyDeepLinkPath(host = "www.duskvorn.com", path = "/hashtag/duskvorn"))
     }
 
     @Test

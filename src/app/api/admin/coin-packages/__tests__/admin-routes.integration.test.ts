@@ -43,7 +43,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
 
   it("rejects every route when requireAdmin says unauthorized", async () => {
     asUnauthorized();
-    const res1 = await createRoute(jsonReq("https://zrp.one/api/admin/coin-packages", { key: "x", priceUsdc: 1, coinsCredited: 100 }));
+    const res1 = await createRoute(jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: "x", priceUsdc: 1, coinsCredited: 100 }));
     expect(res1.status).toBe(403);
 
     const res2 = await listRoute();
@@ -53,22 +53,22 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
   it("validates key format, price, coinsCredited and bonusCoins on creation", async () => {
     asAdmin();
     const badKey = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key: "Not Valid!", priceUsdc: 5, coinsCredited: 500 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: "Not Valid!", priceUsdc: 5, coinsCredited: 500 })
     );
     expect(badKey.status).toBe(400);
 
     const badPrice = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key: `pkg-${suffix}-a`, priceUsdc: 0, coinsCredited: 500 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: `pkg-${suffix}-a`, priceUsdc: 0, coinsCredited: 500 })
     );
     expect(badPrice.status).toBe(400);
 
     const badCoins = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key: `pkg-${suffix}-b`, priceUsdc: 5, coinsCredited: 0 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: `pkg-${suffix}-b`, priceUsdc: 5, coinsCredited: 0 })
     );
     expect(badCoins.status).toBe(400);
 
     const badBonus = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key: `pkg-${suffix}-c`, priceUsdc: 5, coinsCredited: 500, bonusCoins: -10 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: `pkg-${suffix}-c`, priceUsdc: 5, coinsCredited: 500, bonusCoins: -10 })
     );
     expect(badBonus.status).toBe(400);
   });
@@ -78,7 +78,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
     const key = `pkg-${suffix}-dup`;
     packageKeys.push(key);
     const created = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key, priceUsdc: 4.99, coinsCredited: 500, bonusCoins: 50 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key, priceUsdc: 4.99, coinsCredited: 500, bonusCoins: 50 })
     );
     expect(created.status).toBe(201);
     const createdBody = await created.json();
@@ -86,12 +86,12 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
     expect(Number(createdBody.package.priceUsdc)).toBeCloseTo(4.99, 2);
 
     const dup = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key, priceUsdc: 4.99, coinsCredited: 500 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key, priceUsdc: 4.99, coinsCredited: 500 })
     );
     expect(dup.status).toBe(409);
 
     const disabled = await patchRoute(
-      jsonReq(`https://zrp.one/api/admin/coin-packages/${createdBody.package.id}`, { enabled: false }, "PATCH"),
+      jsonReq(`https://www.duskvorn.com/api/admin/coin-packages/${createdBody.package.id}`, { enabled: false }, "PATCH"),
       { params: Promise.resolve({ id: createdBody.package.id }) }
     );
     expect(disabled.status).toBe(200);
@@ -99,7 +99,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
     expect(disabledBody.package.enabled).toBe(false);
 
     const repriced = await patchRoute(
-      jsonReq(`https://zrp.one/api/admin/coin-packages/${createdBody.package.id}`, { priceUsdc: 9.99, coinsCredited: 1100 }, "PATCH"),
+      jsonReq(`https://www.duskvorn.com/api/admin/coin-packages/${createdBody.package.id}`, { priceUsdc: 9.99, coinsCredited: 1100 }, "PATCH"),
       { params: Promise.resolve({ id: createdBody.package.id }) }
     );
     expect(repriced.status).toBe(200);
@@ -115,18 +115,18 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
     packageKeys.push(keyA, keyB);
 
     const resA = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key: keyA, priceUsdc: 1, coinsCredited: 100, sortOrder: 0 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: keyA, priceUsdc: 1, coinsCredited: 100, sortOrder: 0 })
     );
     const resB = await createRoute(
-      jsonReq("https://zrp.one/api/admin/coin-packages", { key: keyB, priceUsdc: 2, coinsCredited: 200, sortOrder: 1 })
+      jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key: keyB, priceUsdc: 2, coinsCredited: 200, sortOrder: 1 })
     );
     const { package: pkgA } = await resA.json();
     const { package: pkgB } = await resB.json();
 
-    await patchRoute(jsonReq(`https://zrp.one/api/admin/coin-packages/${pkgA.id}`, { sortOrder: 1 }, "PATCH"), {
+    await patchRoute(jsonReq(`https://www.duskvorn.com/api/admin/coin-packages/${pkgA.id}`, { sortOrder: 1 }, "PATCH"), {
       params: Promise.resolve({ id: pkgA.id }),
     });
-    await patchRoute(jsonReq(`https://zrp.one/api/admin/coin-packages/${pkgB.id}`, { sortOrder: 0 }, "PATCH"), {
+    await patchRoute(jsonReq(`https://www.duskvorn.com/api/admin/coin-packages/${pkgB.id}`, { sortOrder: 0 }, "PATCH"), {
       params: Promise.resolve({ id: pkgB.id }),
     });
 
@@ -140,7 +140,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin Coin Packages routes (integration, r
     asAdmin();
     const key = `pkg-${suffix}-list`;
     packageKeys.push(key);
-    await createRoute(jsonReq("https://zrp.one/api/admin/coin-packages", { key, priceUsdc: 1, coinsCredited: 100, enabled: false }));
+    await createRoute(jsonReq("https://www.duskvorn.com/api/admin/coin-packages", { key, priceUsdc: 1, coinsCredited: 100, enabled: false }));
 
     const res = await listRoute();
     expect(res.status).toBe(200);

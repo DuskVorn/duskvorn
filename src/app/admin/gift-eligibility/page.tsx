@@ -99,7 +99,7 @@ export default function AdminGiftEligibilityPage() {
   return (
     <div>
       <div className="mb-6 flex items-center gap-2">
-        <ShieldCheck className="h-6 w-6 text-zrp-red" />
+        <ShieldCheck className="h-6 w-6 text-duskvorn-red" />
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("adminLiveGifts.eligibilityTitle")}</h1>
       </div>
 
@@ -116,7 +116,7 @@ export default function AdminGiftEligibilityPage() {
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-zrp-red" />
+          <Loader2 className="h-8 w-8 animate-spin text-duskvorn-red" />
         </div>
       ) : error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-900/40 dark:bg-red-900/10 dark:text-red-400">
@@ -223,7 +223,7 @@ export default function AdminGiftEligibilityPage() {
                 type="button"
                 disabled={saving || !restrictReason.trim()}
                 onClick={() => setPolicy(restrictTarget.userId, false, restrictReason.trim())}
-                className="flex items-center gap-1.5 rounded-lg bg-zrp-red px-4 py-2 text-sm font-medium text-white hover:bg-zrp-red/90 disabled:opacity-50"
+                className="flex items-center gap-1.5 rounded-lg bg-duskvorn-red px-4 py-2 text-sm font-medium text-white hover:bg-duskvorn-red/90 disabled:opacity-50"
               >
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                 {t("adminLiveGifts.confirm")}

@@ -114,7 +114,7 @@ export default function MusicArtistPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -123,7 +123,7 @@ export default function MusicArtistPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#050505] text-gray-950 dark:text-white">
         <div className="font-bold">{t("music.artistDetail.notFound")}</div>
-        <Link href="/music" className="text-zrp-red text-sm">{t("music.common.backToMusic")}</Link>
+        <Link href="/music" className="text-duskvorn-red text-sm">{t("music.common.backToMusic")}</Link>
       </div>
     );
   }
@@ -142,7 +142,7 @@ export default function MusicArtistPage() {
       </header>
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-        <section className="flex flex-col sm:flex-row items-center sm:items-end gap-6 rounded-[28px] overflow-hidden border border-gray-200 dark:border-white/10 p-6 sm:p-8 bg-gradient-to-br from-zrp-red/10 via-transparent to-transparent">
+        <section className="flex flex-col sm:flex-row items-center sm:items-end gap-6 rounded-[28px] overflow-hidden border border-gray-200 dark:border-white/10 p-6 sm:p-8 bg-gradient-to-br from-duskvorn-red/10 via-transparent to-transparent">
           <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-white dark:border-black shadow-xl shrink-0">
             <Image
               src={artist.avatarUrl || "/logo.png"}
@@ -156,7 +156,7 @@ export default function MusicArtistPage() {
           <div className="min-w-0 text-center sm:text-left flex-1">
             <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
               <h1 className="text-2xl sm:text-4xl font-black">{artist.displayName}</h1>
-              {artist.verified && <ShieldCheck className="w-6 h-6 text-zrp-red" aria-label={t("music.artistDetail.verifiedAria")} />}
+              {artist.verified && <ShieldCheck className="w-6 h-6 text-duskvorn-red" aria-label={t("music.artistDetail.verifiedAria")} />}
             </div>
 
             {artist.bio && <p className="text-sm text-gray-500 mt-2 max-w-xl">{artist.bio}</p>}
@@ -172,7 +172,7 @@ export default function MusicArtistPage() {
                 type="button"
                 onClick={() => playAll(false)}
                 disabled={!artist.tracks.length}
-                className="h-11 px-5 rounded-full bg-zrp-red text-white font-bold flex items-center gap-2 disabled:opacity-40"
+                className="h-11 px-5 rounded-full bg-duskvorn-red text-white font-bold flex items-center gap-2 disabled:opacity-40"
               >
                 <Play className="w-4 h-4 fill-current" /> {t("music.common.playAll")}
               </button>
@@ -191,7 +191,7 @@ export default function MusicArtistPage() {
                   disabled={followBusy}
                   className={`h-11 px-5 rounded-full font-bold flex items-center gap-2 border transition disabled:opacity-50 ${
                     artist.isFollowing
-                      ? "border-zrp-red text-zrp-red bg-zrp-red/10"
+                      ? "border-duskvorn-red text-duskvorn-red bg-duskvorn-red/10"
                       : "border-gray-200 dark:border-white/10"
                   }`}
                 >
@@ -220,7 +220,7 @@ export default function MusicArtistPage() {
                 <Link
                   key={album.id}
                   href={`/music/albums/${album.id}`}
-                  className="group rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] overflow-hidden hover:border-zrp-red/30 transition"
+                  className="group rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] overflow-hidden hover:border-duskvorn-red/30 transition"
                 >
                   <div className="relative aspect-square bg-gray-200 dark:bg-white/5 overflow-hidden">
                     {album.coverUrl ? (
@@ -268,7 +268,7 @@ export default function MusicArtistPage() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-black">{t("music.artistDetail.tracksHeading")}</h2>
             {artist.isOwner && artist.tracks.length > 0 && (
-              <Link href="/music?studio=1&tab=tracks" className="text-sm text-zrp-red hover:underline shrink-0">
+              <Link href="/music?studio=1&tab=tracks" className="text-sm text-duskvorn-red hover:underline shrink-0">
                 {t("music.artistDetail.manageInStudio")}
               </Link>
             )}

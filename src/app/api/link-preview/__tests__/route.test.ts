@@ -43,7 +43,7 @@ function htmlResponse(html: string, contentType = "text/html; charset=utf-8") {
 }
 
 function req(url: string) {
-  return new NextRequest(`https://zrp.one/api/link-preview?url=${encodeURIComponent(url)}`);
+  return new NextRequest(`https://www.duskvorn.com/api/link-preview?url=${encodeURIComponent(url)}`);
 }
 
 // rateLimit()'s return type allows `response` to be undefined even when
@@ -108,7 +108,7 @@ describe("GET /api/link-preview", () => {
   });
 
   it("400s when the url parameter is missing", async () => {
-    const res = await callGET(new NextRequest("https://zrp.one/api/link-preview"));
+    const res = await callGET(new NextRequest("https://www.duskvorn.com/api/link-preview"));
     expect(res.status).toBe(400);
   });
 
@@ -120,7 +120,7 @@ describe("GET /api/link-preview", () => {
   it("400s on a dangerous protocol (javascript:)", async () => {
     const res = await callGET(
       new NextRequest(
-        `https://zrp.one/api/link-preview?url=${encodeURIComponent("javascript:alert(1)")}`
+        `https://www.duskvorn.com/api/link-preview?url=${encodeURIComponent("javascript:alert(1)")}`
       )
     );
     expect(res.status).toBe(400);

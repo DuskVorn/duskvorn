@@ -103,7 +103,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
 
   // Deliberately does NOT redirect logged-out visitors to /login - a
   // shared post link is exactly the case where the recipient may not
-  // have a ZRP account yet, and /api/posts/[id] already returns a
+  // have a DuskVorn account yet, and /api/posts/[id] already returns a
   // public post to an anonymous request (see canViewPrivateContent).
   // Only a private-account post 404s below, same as it would for a
   // signed-in non-follower.
@@ -280,7 +280,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
       <div className="max-w-2xl mx-auto py-4 px-4">
         <div className="bg-red-50 border border-red-200 rounded-lg p-4">
           <p className="text-red-700 font-medium">{error || t("postDetail.postNotFound")}</p>
-          <Link href="/" className="text-zrp-red hover:underline text-sm mt-2 block">
+          <Link href="/" className="text-duskvorn-red hover:underline text-sm mt-2 block">
             {t("postDetail.backToHome")}
           </Link>
         </div>
@@ -356,14 +356,14 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
                   // as src/components/Comments.tsx's two composers, fixed
                   // the same way: claim the full row below sm:, wrapping
                   // those controls onto their own row instead.
-                  className="flex-1 min-w-full sm:min-w-0 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-base resize-none overflow-y-auto max-h-52"
+                  className="flex-1 min-w-full sm:min-w-0 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-base resize-none overflow-y-auto max-h-52"
                 />
 
                 <label
                   className={`flex-shrink-0 p-2 transition ${
                     uploadingAttachment || !!attachedImageUrl
                       ? "cursor-not-allowed opacity-40"
-                      : "cursor-pointer text-gray-500 dark:text-gray-400 hover:text-zrp-red"
+                      : "cursor-pointer text-gray-500 dark:text-gray-400 hover:text-duskvorn-red"
                   }`}
                   title={t("comment.addImage")}
                 >
@@ -387,7 +387,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
                   onClick={() => setShowGifPicker(true)}
                   disabled={uploadingAttachment || !!attachedImageUrl}
                   title={t("composer.addGif")}
-                  className="flex-shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-zrp-red disabled:opacity-40 disabled:cursor-not-allowed transition"
+                  className="flex-shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-duskvorn-red disabled:opacity-40 disabled:cursor-not-allowed transition"
                 >
                   <FileImage className="w-5 h-5" />
                 </button>
@@ -395,7 +395,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
                 <button
                   type="submit"
                   disabled={submitting || (!commentContent.trim() && !attachedImageUrl)}
-                  className="flex-shrink-0 px-4 py-2 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+                  className="flex-shrink-0 px-4 py-2 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
                 >
                   {submitting ? t("postDetail.sending") : t("postDetail.reply")}
                 </button>
@@ -420,7 +420,7 @@ export default function PostPage(props: { params: Promise<{ id: string }> }) {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="text-sm border border-gray-300 dark:border-gray-600 rounded-full px-3 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                className="text-sm border border-gray-300 dark:border-gray-600 rounded-full px-3 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
               >
                 <option value="recent">{t("postDetail.sortRecent")}</option>
                 <option value="relevant">{t("postDetail.sortRelevant")}</option>

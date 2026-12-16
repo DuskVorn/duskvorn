@@ -16,14 +16,14 @@ const BADGE_STYLES: Record<
   verified: { color: "#3B82F6", labelKey: "verifiedBadge.account", icon: BadgeCheck }, // blue
   organization: { color: "#FFD700", labelKey: "verifiedBadge.organization", icon: BadgeCheck }, // gold ✅
   government: { color: "#9CA3AF", labelKey: "verifiedBadge.government", icon: BadgeCheck }, // gray
-  team: { color: "#EF4444", labelKey: "verifiedBadge.team", icon: BadgeCheck }, // red, ZRP staff only
-  // ZRP Journalist badge. Uses ZRP brand red (#FF2D2D) but a distinct
+  team: { color: "#EF4444", labelKey: "verifiedBadge.team", icon: BadgeCheck }, // red, DuskVorn staff only
+  // DuskVorn Journalist badge. Uses DuskVorn brand red (#FF2D2D) but a distinct
   // Newspaper glyph so it is never visually confused with the "team"
-  // staff badge, even though both lean on ZRP red branding.
+  // staff badge, even though both lean on DuskVorn red branding.
   journalist: { color: "#FF2D2D", labelKey: "verifiedBadge.journalist", icon: Newspaper },
-  // ZRP News Network editorial feed (ZRP News World, ZRP Travel, ...).
-  // Same ZRP brand red as the journalist badge because both mark
-  // official ZRP editorial identities, but an Rss glyph so an automated
+  // DuskVorn News Network editorial feed (DuskVorn News World, DuskVorn Travel, ...).
+  // Same DuskVorn brand red as the journalist badge because both mark
+  // official DuskVorn editorial identities, but an Rss glyph so an automated
   // feed is never mistaken for a verified human journalist. Its label
   // says "automated" out loud - these accounts must never read as people.
   editorial: { color: "#FF2D2D", labelKey: "verifiedBadge.newsAutomated", icon: Rss },

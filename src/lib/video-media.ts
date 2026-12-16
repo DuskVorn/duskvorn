@@ -4,7 +4,7 @@
  * ============================================================
  *
  * Extracted from GET /api/videos (the existing Shorts feed), which
- * defined this exact logic locally. ZRP Discover (src/lib/discover/)
+ * defined this exact logic locally. DuskVorn Discover (src/lib/discover/)
  * needs the identical classification - Discover items ARE Shorts
  * posts, not a new content type - so this lives here once instead of
  * being copied a second time. Behavior is unchanged from the original

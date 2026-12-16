@@ -61,12 +61,12 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/admin/analytics/geography (integr
       authorized: false,
       response: new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 }),
     });
-    const res = await GET(new NextRequest("https://zrp.one/api/admin/analytics/geography"));
+    const res = await GET(new NextRequest("https://www.duskvorn.com/api/admin/analytics/geography"));
     expect(res.status).toBe(401);
   });
 
   it("groups current country, signup country, source, platform and language independently", async () => {
-    const res = await GET(new NextRequest("https://zrp.one/api/admin/analytics/geography?range=all"));
+    const res = await GET(new NextRequest("https://www.duskvorn.com/api/admin/analytics/geography?range=all"));
     expect(res.status).toBe(200);
     const body = await res.json();
 
@@ -120,7 +120,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/admin/analytics/geography (integr
     // control deterministically), so this test only proves the filter
     // narrows to *something* well-formed rather than erroring, and
     // that switching range doesn't change the un-filtered `range` echo.
-    const res = await GET(new NextRequest("https://zrp.one/api/admin/analytics/geography?range=7"));
+    const res = await GET(new NextRequest("https://www.duskvorn.com/api/admin/analytics/geography?range=7"));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.range).toBe("7");

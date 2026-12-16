@@ -33,7 +33,7 @@ const hasRealDatabaseUrl =
 
 function call(paymentId: string) {
   return POST(
-    new NextRequest("https://zrp.one/api/admin/payments/verify", {
+    new NextRequest("https://www.duskvorn.com/api/admin/payments/verify", {
       method: "POST",
       body: JSON.stringify({ paymentId }),
     })

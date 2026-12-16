@@ -264,7 +264,7 @@ export default function AdminJournalistsPage() {
             <button
               type="submit"
               disabled={granting || !grantUsername.trim()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zrp-red px-3 py-2 text-xs font-medium text-white transition hover:bg-zrp-darkRed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-zrp-red px-3 py-2 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
             >
               <UserPlus className="h-3.5 w-3.5" />
               {granting ? t("adminJournalists.granting") : t("adminJournalists.grant")}

@@ -71,7 +71,7 @@ export default function ListingApplicantsPage() {
       ) : (
         <div className="flex flex-col gap-3">
           {applications.map((app) => (
-            <div key={app.id} className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
+            <div key={app.id} className="p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <img src={app.applicant.avatarUrl || "/default-avatar.png"} alt={app.applicant.username} className="w-9 h-9 rounded-full object-cover flex-shrink-0" />

@@ -146,7 +146,7 @@ export default function LinkPreviewInternalCard({ link, onLoaded }: Props) {
   if (!data) return null;
 
   const shell =
-    "relative mt-2 block overflow-hidden rounded-2xl border border-gray-200 bg-white text-left text-gray-900 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-zrp-charcoal dark:text-white dark:hover:bg-gray-800/70";
+    "relative mt-2 block overflow-hidden rounded-2xl border border-gray-200 bg-white text-left text-gray-900 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-duskvorn-charcoal dark:text-white dark:hover:bg-gray-800/70";
 
   if (data.kind === "profile") {
     const { profile } = data;
@@ -154,7 +154,7 @@ export default function LinkPreviewInternalCard({ link, onLoaded }: Props) {
     return (
       <Link
         href={link.path}
-        className={`${shell} flex items-center gap-3 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zrp-deepBlack`}
+        className={`${shell} flex items-center gap-3 p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-duskvorn-deepBlack`}
         aria-label={t("linkPreview.viewProfile", { name: displayName })}
         onClick={(event) => event.stopPropagation()}
       >
@@ -188,7 +188,7 @@ export default function LinkPreviewInternalCard({ link, onLoaded }: Props) {
       <div className="flex min-w-0 items-center gap-2">
         <Link
           href={`/profile/${post.author.username}`}
-          className="relative z-10 flex min-w-0 items-center gap-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red"
+          className="relative z-10 flex min-w-0 items-center gap-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
         >
           <span className="h-6 w-6 shrink-0 overflow-hidden rounded-full [&>*]:h-6 [&>*]:w-6 [&>*]:text-[10px]">
             <Avatar src={post.author.avatarUrl} name={displayName} alt="" />
@@ -204,7 +204,7 @@ export default function LinkPreviewInternalCard({ link, onLoaded }: Props) {
 
       <Link
         href={link.path}
-        className="mt-1.5 block after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-zrp-red"
+        className="mt-1.5 block after:absolute after:inset-0 after:rounded-2xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-duskvorn-red"
         aria-label={t("linkPreview.viewPost", { name: displayName })}
       >
         {post.content && (

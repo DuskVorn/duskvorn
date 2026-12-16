@@ -32,7 +32,7 @@ const hasRealDatabaseUrl = !!process.env.DATABASE_URL && !process.env.DATABASE_U
 
 function call(id: string) {
   return POST(
-    new NextRequest(`https://zrp.one/api/admin/withdrawals/${id}/reject`, { method: "POST" }),
+    new NextRequest(`https://www.duskvorn.com/api/admin/withdrawals/${id}/reject`, { method: "POST" }),
     { params: Promise.resolve({ id }) }
   );
 }

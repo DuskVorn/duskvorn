@@ -79,7 +79,7 @@ export default function StoriesBar() {
           className="flex flex-col items-center gap-1 flex-shrink-0 group"
         >
           <div className="relative w-16 h-16 sm:w-[72px] sm:h-[72px]">
-            <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden border-2 border-zrp-red">
+            <div className="w-full h-full rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden border-2 border-duskvorn-red">
               {session?.user?.avatarUrl ? (
                 <img
                   src={session.user.avatarUrl}
@@ -92,7 +92,7 @@ export default function StoriesBar() {
                 </div>
               )}
             </div>
-            <div className="absolute bottom-0 right-0 bg-zrp-red rounded-full p-1 border-2 border-white dark:border-gray-800">
+            <div className="absolute bottom-0 right-0 bg-duskvorn-red rounded-full p-1 border-2 border-white dark:border-gray-800">
               <Plus className="w-3 h-3 text-white" />
             </div>
           </div>

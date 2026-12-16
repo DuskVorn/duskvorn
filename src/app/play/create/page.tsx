@@ -121,7 +121,7 @@ export default function CreateChallengePage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("play.backToPlay")}
       </Link>
@@ -134,7 +134,7 @@ export default function CreateChallengePage() {
           type="button"
           onClick={() => setTab("manual")}
           className={`flex-1 py-2.5 rounded-full font-semibold text-sm transition ${
-            tab === "manual" ? "bg-zrp-red text-white" : "border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+            tab === "manual" ? "bg-duskvorn-red text-white" : "border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
           }`}
         >
           {t("play.manualTab")}
@@ -144,7 +144,7 @@ export default function CreateChallengePage() {
           onClick={() => setTab("ai")}
           disabled={!aiSupported}
           className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full font-semibold text-sm transition disabled:opacity-30 disabled:cursor-not-allowed ${
-            tab === "ai" ? "bg-zrp-red text-white" : "border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
+            tab === "ai" ? "bg-duskvorn-red text-white" : "border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300"
           }`}
         >
           <Sparkles className="w-4 h-4" />
@@ -168,7 +168,7 @@ export default function CreateChallengePage() {
                 }}
                 className={`flex-1 min-w-[6rem] py-2 rounded-xl text-sm font-semibold border transition ${
                   type === tp
-                    ? "border-zrp-red bg-zrp-red/10 text-zrp-red"
+                    ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red"
                     : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
                 }`}
               >
@@ -188,7 +188,7 @@ export default function CreateChallengePage() {
                 onClick={() => setDifficulty(d)}
                 className={`flex-1 py-2 rounded-xl text-sm font-semibold border transition capitalize ${
                   difficulty === d
-                    ? "border-zrp-red bg-zrp-red/10 text-zrp-red"
+                    ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red"
                     : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
                 }`}
               >
@@ -206,13 +206,13 @@ export default function CreateChallengePage() {
             value={aiTopic}
             onChange={(e) => setAiTopic(e.target.value)}
             placeholder={t("play.aiTopicPlaceholder")}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
           <button
             type="button"
             disabled={!aiTopic.trim() || generating}
             onClick={generate}
-            className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-40"
           >
             <Sparkles className="w-4 h-4" />
             {generating ? t("play.generating") : t("play.generate")}
@@ -229,7 +229,7 @@ export default function CreateChallengePage() {
               onChange={(e) => setTitle(e.target.value)}
               placeholder={t("play.titlePlaceholder")}
               maxLength={120}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
 
@@ -241,7 +241,7 @@ export default function CreateChallengePage() {
               placeholder={t("play.descriptionPlaceholder")}
               maxLength={500}
               rows={2}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
             />
           </div>
 
@@ -260,7 +260,7 @@ export default function CreateChallengePage() {
                           setQuestions(next);
                         }}
                         placeholder={t("play.questionPlaceholder")}
-                        className="flex-1 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                        className="flex-1 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
                       />
                       {questions.length > 1 && (
                         <button type="button" onClick={() => setQuestions(questions.filter((_, i) => i !== qIndex))}>
@@ -290,7 +290,7 @@ export default function CreateChallengePage() {
                             setQuestions(next);
                           }}
                           placeholder={t("play.optionPlaceholder", { n: optIndex + 1 })}
-                          className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                          className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
                         />
                       </div>
                     ))}
@@ -302,7 +302,7 @@ export default function CreateChallengePage() {
                           next[qIndex] = { ...next[qIndex], options: [...next[qIndex].options, ""] };
                           setQuestions(next);
                         }}
-                        className="self-start text-xs font-semibold text-zrp-red hover:underline pl-4"
+                        className="self-start text-xs font-semibold text-duskvorn-red hover:underline pl-4"
                       >
                         + {t("play.addOption")}
                       </button>
@@ -313,7 +313,7 @@ export default function CreateChallengePage() {
                   <button
                     type="button"
                     onClick={() => setQuestions([...questions, { q: "", options: ["", ""], correctIndex: 0 }])}
-                    className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-zrp-red hover:underline"
+                    className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-duskvorn-red hover:underline"
                   >
                     <Plus className="w-4 h-4" />
                     {t("play.addQuestion")}
@@ -337,7 +337,7 @@ export default function CreateChallengePage() {
                       setPairs(next);
                     }}
                     placeholder={t("play.pairPlaceholder", { n: pairIndex + 1 })}
-                    className="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                    className="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
                   />
                 ))}
               </div>
@@ -345,7 +345,7 @@ export default function CreateChallengePage() {
                 <button
                   type="button"
                   onClick={() => setPairs([...pairs, ""])}
-                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-semibold text-zrp-red hover:underline"
+                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-semibold text-duskvorn-red hover:underline"
                 >
                   <Plus className="w-4 h-4" />
                   {t("play.addPair")}
@@ -363,7 +363,7 @@ export default function CreateChallengePage() {
                 max={10}
                 value={reactionRounds}
                 onChange={(e) => setReactionRounds(Math.max(3, Math.min(10, Number(e.target.value) || 3)))}
-                className="w-24 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                className="w-24 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
               />
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5">{t("play.reactionRoundsHint")}</p>
             </div>
@@ -383,7 +383,7 @@ export default function CreateChallengePage() {
                       setSequenceItems(next);
                     }}
                     placeholder={t("play.itemPlaceholder", { n: itemIndex + 1 })}
-                    className="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                    className="px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
                   />
                 ))}
               </div>
@@ -391,7 +391,7 @@ export default function CreateChallengePage() {
                 <button
                   type="button"
                   onClick={() => setSequenceItems([...sequenceItems, ""])}
-                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-semibold text-zrp-red hover:underline"
+                  className="inline-flex items-center gap-1.5 mt-2 text-sm font-semibold text-duskvorn-red hover:underline"
                 >
                   <Plus className="w-4 h-4" />
                   {t("play.addSequenceItem")}
@@ -409,7 +409,7 @@ export default function CreateChallengePage() {
                   onChange={(e) => setLogicPrompt(e.target.value)}
                   placeholder={t("play.logicPromptPlaceholder")}
                   rows={2}
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
                 />
               </div>
               <div className="flex gap-2">
@@ -417,7 +417,7 @@ export default function CreateChallengePage() {
                   type="button"
                   onClick={() => setLogicAnswerType("choice")}
                   className={`flex-1 py-2 rounded-xl text-sm font-semibold border transition ${
-                    logicAnswerType === "choice" ? "border-zrp-red bg-zrp-red/10 text-zrp-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                    logicAnswerType === "choice" ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {t("play.logicAnswerTypeChoice")}
@@ -426,7 +426,7 @@ export default function CreateChallengePage() {
                   type="button"
                   onClick={() => setLogicAnswerType("text")}
                   className={`flex-1 py-2 rounded-xl text-sm font-semibold border transition ${
-                    logicAnswerType === "text" ? "border-zrp-red bg-zrp-red/10 text-zrp-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                    logicAnswerType === "text" ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
                   }`}
                 >
                   {t("play.logicAnswerTypeText")}
@@ -450,7 +450,7 @@ export default function CreateChallengePage() {
                           setLogicOptions(next);
                         }}
                         placeholder={t("play.optionPlaceholder", { n: optIndex + 1 })}
-                        className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                        className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
                       />
                     </div>
                   ))}
@@ -458,7 +458,7 @@ export default function CreateChallengePage() {
                     <button
                       type="button"
                       onClick={() => setLogicOptions([...logicOptions, ""])}
-                      className="self-start text-xs font-semibold text-zrp-red hover:underline"
+                      className="self-start text-xs font-semibold text-duskvorn-red hover:underline"
                     >
                       + {t("play.addOption")}
                     </button>
@@ -470,7 +470,7 @@ export default function CreateChallengePage() {
                   <input
                     value={logicAnswer}
                     onChange={(e) => setLogicAnswer(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
                   />
                 </div>
               )}
@@ -481,7 +481,7 @@ export default function CreateChallengePage() {
             type="button"
             disabled={submitting}
             onClick={publish}
-            className="mt-2 px-5 py-3 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
+            className="mt-2 px-5 py-3 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
           >
             {submitting ? t("play.publishing") : t("play.publish")}
           </button>

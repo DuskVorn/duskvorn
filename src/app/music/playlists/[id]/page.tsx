@@ -96,7 +96,7 @@ export default function MusicPlaylistDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -105,7 +105,7 @@ export default function MusicPlaylistDetailPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#050505] text-gray-950 dark:text-white">
         <div className="font-bold">{t("music.playlistDetail.notFound")}</div>
-        <Link href="/music/playlists" className="text-zrp-red text-sm">{t("music.playlistDetail.backToPlaylists")}</Link>
+        <Link href="/music/playlists" className="text-duskvorn-red text-sm">{t("music.playlistDetail.backToPlaylists")}</Link>
       </div>
     );
   }
@@ -136,7 +136,7 @@ export default function MusicPlaylistDetailPage() {
           </div>
 
           <div className="min-w-0 text-center sm:text-left flex-1">
-            <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold">
+            <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold">
               {playlist.isPublic ? t("music.playlistDetail.public") : t("music.playlistDetail.private")}
             </div>
 
@@ -147,10 +147,10 @@ export default function MusicPlaylistDetailPage() {
                   value={nameDraft}
                   onChange={(e) => setNameDraft(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && saveName()}
-                  className="text-2xl sm:text-3xl font-black bg-transparent border-b-2 border-zrp-red outline-none"
+                  className="text-2xl sm:text-3xl font-black bg-transparent border-b-2 border-duskvorn-red outline-none"
                 />
                 <button type="button" onClick={saveName} aria-label={t("music.playlistDetail.saveAria")} className="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center">
-                  <Check className="w-4 h-4 text-zrp-red" />
+                  <Check className="w-4 h-4 text-duskvorn-red" />
                 </button>
                 <button type="button" onClick={() => setEditingName(false)} aria-label={t("music.playlists.cancelAria")} className="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center">
                   <X className="w-4 h-4" />
@@ -185,7 +185,7 @@ export default function MusicPlaylistDetailPage() {
                 type="button"
                 onClick={() => playAll(false)}
                 disabled={!playlist.tracks.length}
-                className="h-11 px-5 rounded-full bg-zrp-red text-white font-bold flex items-center gap-2 disabled:opacity-40"
+                className="h-11 px-5 rounded-full bg-duskvorn-red text-white font-bold flex items-center gap-2 disabled:opacity-40"
               >
                 <Play className="w-4 h-4 fill-current" /> {t("music.common.play")}
               </button>
@@ -226,7 +226,7 @@ export default function MusicPlaylistDetailPage() {
                       onClick={() => move(index, -1)}
                       disabled={index === 0}
                       aria-label={t("music.playlistDetail.moveUpAria")}
-                      className="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-zrp-red disabled:opacity-30"
+                      className="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-duskvorn-red disabled:opacity-30"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                     </button>
@@ -235,7 +235,7 @@ export default function MusicPlaylistDetailPage() {
                       onClick={() => move(index, 1)}
                       disabled={index === playlist.tracks.length - 1}
                       aria-label={t("music.playlistDetail.moveDownAria")}
-                      className="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-zrp-red disabled:opacity-30"
+                      className="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-duskvorn-red disabled:opacity-30"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                     </button>

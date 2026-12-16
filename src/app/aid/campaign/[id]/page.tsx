@@ -96,7 +96,7 @@ export default function CampaignDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -105,7 +105,7 @@ export default function CampaignDetailPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center text-gray-500 dark:text-gray-400">
         <p>{error || t("help.errLoadFailed")}</p>
-        <Link href="/aid" className="inline-block mt-4 text-zrp-red font-semibold hover:underline">
+        <Link href="/aid" className="inline-block mt-4 text-duskvorn-red font-semibold hover:underline">
           {t("help.backToAid")}
         </Link>
       </div>
@@ -120,16 +120,16 @@ export default function CampaignDetailPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/aid" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/aid" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("help.backToAid")}
       </Link>
 
-      <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
         {campaign.imageUrls[0] && <img src={campaign.imageUrls[0]} alt={campaign.title} className="w-full aspect-video object-cover" />}
 
         <div className="p-6">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-zrp-red">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-duskvorn-red">
             <meta.icon className="w-4 h-4" />
             {t(meta.labelKey)}
           </span>
@@ -144,7 +144,7 @@ export default function CampaignDetailPage() {
           {needsMoney && campaign.goalAmount && (
             <div className="mt-4">
               <div className="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
-                <div className="h-full rounded-full bg-zrp-red transition-all" style={{ width: `${progress * 100}%` }} />
+                <div className="h-full rounded-full bg-duskvorn-red transition-all" style={{ width: `${progress * 100}%` }} />
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-300 mt-2">
                 <span className="font-bold text-gray-900 dark:text-white">{formatCampaignAmount(campaign.raisedAmount, campaign.currency, locale)}</span>{" "}
@@ -172,7 +172,7 @@ export default function CampaignDetailPage() {
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">{t("help.proofLabel")}</p>
               <div className="flex flex-col gap-1">
                 {campaign.proofUrls.map((url) => (
-                  <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-zrp-red hover:underline truncate">
+                  <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-duskvorn-red hover:underline truncate">
                     {url}
                   </a>
                 ))}
@@ -183,7 +183,7 @@ export default function CampaignDetailPage() {
           {campaign.organizer && (
             <div className="flex min-w-0 items-center gap-2 mt-6 pt-4 border-t border-gray-100 dark:border-gray-800">
               <img src={campaign.organizer.avatarUrl || "/default-avatar.png"} alt={campaign.organizer.username} className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-              <Link href={`/profile/${campaign.organizer.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-zrp-red transition">
+              <Link href={`/profile/${campaign.organizer.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-duskvorn-red transition">
                 <span className="truncate"><bdi>@{campaign.organizer.username}</bdi></span>
                 <VerifiedBadge badgeType={campaign.organizer.badgeType} className="flex-shrink-0" />
               </Link>
@@ -193,7 +193,7 @@ export default function CampaignDetailPage() {
           {isOwner && (
             <Link
               href={`/aid/campaign/${campaign.id}/offers`}
-              className="inline-flex items-center gap-1.5 mt-6 px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition self-start"
+              className="inline-flex items-center gap-1.5 mt-6 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition self-start"
             >
               <Inbox className="w-4 h-4" />
               {t("help.reviewOffers")}
@@ -210,7 +210,7 @@ export default function CampaignDetailPage() {
                       ? setShowContributeNativeNotice(true)
                       : setShowContribute(true)
                   }
-                  className="px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition self-start"
+                  className="px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition self-start"
                 >
                   {t("help.contribute")}
                 </button>
@@ -231,7 +231,7 @@ export default function CampaignDetailPage() {
                           type="button"
                           onClick={() => setOfferType(need)}
                           className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-                            offerType === need ? "border-zrp-red bg-zrp-red/10 text-zrp-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                            offerType === need ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red" : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
                           }`}
                         >
                           <needMeta.icon className="w-3.5 h-3.5" />
@@ -248,14 +248,14 @@ export default function CampaignDetailPage() {
                         placeholder={t("help.offerMessagePlaceholder")}
                         rows={3}
                         maxLength={1000}
-                        className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+                        className="w-full px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
                       />
                       {offerError && <p className="text-xs text-red-500">{offerError}</p>}
                       <button
                         type="button"
                         disabled={!offerMessage.trim() || offerSubmitting}
                         onClick={submitOffer}
-                        className="self-start px-4 py-2 rounded-full bg-zrp-red text-white text-sm font-semibold hover:bg-red-600 transition disabled:opacity-40"
+                        className="self-start px-4 py-2 rounded-full bg-duskvorn-red text-white text-sm font-semibold hover:bg-red-600 transition disabled:opacity-40"
                       >
                         {offerSubmitting ? t("help.sendingOffer") : t("help.sendOffer")}
                       </button>
@@ -275,7 +275,7 @@ export default function CampaignDetailPage() {
                 <button
                   type="button"
                   onClick={() => setShowReport(true)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-zrp-red transition"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-duskvorn-red transition"
                 >
                   <Flag className="w-3.5 h-3.5" />
                   {t("help.reportCampaign")}

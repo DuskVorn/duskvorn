@@ -14,7 +14,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function req(body: unknown) {
-  return new NextRequest("https://zrp.one/api/music/artists", {
+  return new NextRequest("https://www.duskvorn.com/api/music/artists", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

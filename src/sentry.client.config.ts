@@ -1,5 +1,5 @@
 /**
- * Browser Sentry init. ZRP is a private social platform - nearly every
+ * Browser Sentry init. DuskVorn is a private social platform - nearly every
  * screen (DMs, group chat, profiles, admin, payments) shows content that
  * must never leave the browser through telemetry. See the P0 Sentry
  * privacy audit for the full before/after; the policy here is:

@@ -120,7 +120,7 @@ export default function ChatContactDrawer({
       onClick={onClose}
     >
       <div
-        className="w-full sm:w-[400px] sm:max-h-[85vh] bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
+        className="w-full sm:w-[400px] sm:max-h-[85vh] bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end p-3">

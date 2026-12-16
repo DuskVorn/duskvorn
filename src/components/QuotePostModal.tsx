@@ -122,7 +122,7 @@ export default function QuotePostModal({ post, onClose, onQuotePosted }: Props) 
         visual viewport in browsers that support it, and an explicit
         safe-area-inset-bottom pad on the footer for the home indicator.
       */}
-      <div className="focus:outline-none bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-xl shadow-xl max-w-2xl w-full max-h-[100dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+      <div className="focus:outline-none bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-xl shadow-xl max-w-2xl w-full max-h-[100dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <div className="flex items-center justify-between px-6 pt-6 pb-4 flex-shrink-0">
           <h2 id={titleId} className="text-xl font-bold text-gray-900 dark:text-white">{t("quote.title")}</h2>
           <button
@@ -217,7 +217,7 @@ export default function QuotePostModal({ post, onClose, onQuotePosted }: Props) 
               <button
                 type="submit"
                 disabled={loading || !content.trim()}
-                className="px-4 py-2 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+                className="px-4 py-2 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
               >
                 {loading ? t("quote.submitting") : t("quote.submit")}
               </button>

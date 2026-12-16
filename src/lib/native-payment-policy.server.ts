@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { NATIVE_PAYMENT_HEADER, LEGACY_NATIVE_PAYMENT_HEADER, NATIVE_PAYMENT_DISABLED_CODE } from "./native-payment-policy";
+import { NATIVE_PAYMENT_HEADER, NATIVE_PAYMENT_DISABLED_CODE } from "./native-payment-policy";
 
 /**
  * Server-side half of the native payment policy (kept in its own file
@@ -16,7 +16,7 @@ import { NATIVE_PAYMENT_HEADER, LEGACY_NATIVE_PAYMENT_HEADER, NATIVE_PAYMENT_DIS
  * verification in each route, both unchanged by this.
  */
 export function rejectNativePayment(req: NextRequest): NextResponse | null {
-  if (req.headers.get(NATIVE_PAYMENT_HEADER) !== "1" && req.headers.get(LEGACY_NATIVE_PAYMENT_HEADER) !== "1") {
+  if (req.headers.get(NATIVE_PAYMENT_HEADER) !== "1") {
     return null;
   }
 

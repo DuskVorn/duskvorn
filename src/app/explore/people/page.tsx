@@ -87,7 +87,7 @@ export default function PeopleDiscoveryPage() {
           <ArrowLeft className="w-5 h-5 rtl:-scale-x-100" />
         </Link>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <Users className="w-6 h-6 text-zrp-red" />
+          <Users className="w-6 h-6 text-duskvorn-red" />
           {t("rightPanel.whoToFollow")}
         </h1>
       </div>
@@ -142,7 +142,7 @@ export default function PeopleDiscoveryPage() {
                   className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition ${
                     alreadyFollowing
                       ? "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400"
-                      : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                      : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                   } disabled:opacity-50`}
                 >
                   {followLoading === user.id ? (

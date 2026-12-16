@@ -10,7 +10,7 @@ const hasRealDatabaseUrl =
 function call(secret?: string) {
   const headers = new Headers();
   if (secret !== undefined) headers.set("authorization", `Bearer ${secret}`);
-  return GET(new NextRequest("https://zrp.one/api/cron/subscription-reminders", { headers }));
+  return GET(new NextRequest("https://www.duskvorn.com/api/cron/subscription-reminders", { headers }));
 }
 
 describe.skipIf(!hasRealDatabaseUrl)(

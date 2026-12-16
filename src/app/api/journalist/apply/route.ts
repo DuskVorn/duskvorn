@@ -8,7 +8,7 @@ import { normalizeProfileWebsite } from "@/lib/profile-website";
 /**
  * POST /api/journalist/apply
  *
- * Lets a signed-in user apply to become a ZRP Journalist.
+ * Lets a signed-in user apply to become a DuskVorn Journalist.
  *
  * Applying grants the JOURNALIST role immediately, but the applicant
  * is NOT verified and receives no badge until an admin approves the
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
 
     if (!pitch) {
       return NextResponse.json(
-        { success: false, error: "Tell us why you'd like to become a ZRP Journalist." },
+        { success: false, error: "Tell us why you'd like to become a DuskVorn Journalist." },
         { status: 400 }
       );
     }
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     if (existing && existing.status !== "REJECTED") {
       const messages: Record<string, string> = {
         PENDING: "Your journalist application is already pending review.",
-        VERIFIED: "You are already a verified ZRP Journalist.",
+        VERIFIED: "You are already a verified DuskVorn Journalist.",
         SUSPENDED: "Your journalist account is suspended. Contact an admin.",
       };
 

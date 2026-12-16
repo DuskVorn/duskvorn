@@ -21,7 +21,7 @@ const hasRealDatabaseUrl = !!process.env.DATABASE_URL && !process.env.DATABASE_U
 let ipCounter = 1;
 function postReq(challengeId: string, body: Record<string, unknown>) {
   ipCounter += 1;
-  return new NextRequest(`https://zrp.one/api/play/challenges/${challengeId}/submit`, {
+  return new NextRequest(`https://www.duskvorn.com/api/play/challenges/${challengeId}/submit`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

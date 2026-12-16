@@ -10,10 +10,10 @@ export default function ChildSafetyStandardsPage() {
   const { t } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
-      <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
+      <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-zrp-red/20 rounded-full blur-3xl" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
           <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />
         </div>
 
@@ -55,7 +55,7 @@ export default function ChildSafetyStandardsPage() {
 
       <section className="max-w-3xl mx-auto px-4 py-12 sm:py-16 space-y-10 text-gray-800 dark:text-gray-200">
         <div>
-          <h2 className="text-2xl font-bold font-orbitron mb-3 text-zrp-red">
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             {t("childSafety.section1.title")}
           </h2>
           <p className="leading-7 text-[15px]">
@@ -64,7 +64,7 @@ export default function ChildSafetyStandardsPage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold font-orbitron mb-3 text-zrp-red">
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             {t("childSafety.section2.title")}
           </h2>
           <p className="leading-7 text-[15px]">
@@ -73,7 +73,7 @@ export default function ChildSafetyStandardsPage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold font-orbitron mb-3 text-zrp-red">
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             {t("childSafety.section3.title")}
           </h2>
           <p className="leading-7 text-[15px]">
@@ -82,7 +82,7 @@ export default function ChildSafetyStandardsPage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold font-orbitron mb-3 text-zrp-red">
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             {t("childSafety.section4.title")}
           </h2>
           <p className="leading-7 text-[15px]">
@@ -91,14 +91,14 @@ export default function ChildSafetyStandardsPage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold font-orbitron mb-3 text-zrp-red">
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             {t("childSafety.section5.title")}
           </h2>
           <p className="leading-7 text-[15px]">
             {t("childSafety.section5.emailPrefix")}{" "}
             <a
               href="mailto:contact@duskvorn.com"
-              className="text-zrp-red underline"
+              className="text-duskvorn-red underline"
             >
               contact@duskvorn.com
             </a>
@@ -107,16 +107,16 @@ export default function ChildSafetyStandardsPage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold font-orbitron mb-3 text-zrp-red">
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             {t("childSafety.section6.title")}
           </h2>
           <p className="leading-7 text-[15px]">
             {t("childSafety.section6.prefix")}{" "}
-            <Link href="/community-code" className="text-zrp-red underline">
+            <Link href="/community-code" className="text-duskvorn-red underline">
               {t("childSafety.section6.communityCodeLabel")}
             </Link>{" "}
             {t("childSafety.section6.middle")}{" "}
-            <Link href="/terms" className="text-zrp-red underline">
+            <Link href="/terms" className="text-duskvorn-red underline">
               {t("childSafety.section6.termsLabel")}
             </Link>
             {t("childSafety.section6.suffix")}

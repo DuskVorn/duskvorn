@@ -99,7 +99,7 @@ export default function TrackList({
           <div
             key={track.id}
             className={`group flex items-center gap-3 px-3 sm:px-4 py-2.5 transition ${
-              isCurrent ? "bg-zrp-red/5" : "hover:bg-gray-50 dark:hover:bg-white/[0.04]"
+              isCurrent ? "bg-duskvorn-red/5" : "hover:bg-gray-50 dark:hover:bg-white/[0.04]"
             }`}
           >
             {showIndex && (
@@ -142,7 +142,7 @@ export default function TrackList({
             </button>
 
             <div className="min-w-0 flex-1">
-              <div className={`font-semibold truncate ${isCurrent ? "text-zrp-red" : ""}`}>
+              <div className={`font-semibold truncate ${isCurrent ? "text-duskvorn-red" : ""}`}>
                 {track.title}
               </div>
               <div className="text-xs text-gray-500 truncate">
@@ -195,7 +195,7 @@ export default function TrackList({
                   className="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center"
                   aria-label={track.liked ? t("music.common.unlike") : t("music.common.like")}
                 >
-                  <Heart className={`w-4 h-4 ${track.liked ? "fill-zrp-red text-zrp-red" : "text-gray-400"}`} />
+                  <Heart className={`w-4 h-4 ${track.liked ? "fill-duskvorn-red text-duskvorn-red" : "text-gray-400"}`} />
                 </button>
               )}
 
@@ -245,7 +245,7 @@ export default function TrackList({
                               className="w-full flex items-center justify-between gap-2 text-left px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 transition"
                             >
                               <span className="truncate">{playlist.name}</span>
-                              {addedTo[key] && <Check className="w-3.5 h-3.5 text-zrp-red shrink-0" />}
+                              {addedTo[key] && <Check className="w-3.5 h-3.5 text-duskvorn-red shrink-0" />}
                             </button>
                           );
                         })}

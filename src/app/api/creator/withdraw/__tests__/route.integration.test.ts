@@ -56,7 +56,7 @@ function call(userId: string, body: unknown) {
   getVerifiedToken.mockResolvedValue({ id: userId });
   ipCounter += 1;
   return POST(
-    new NextRequest("https://zrp.one/api/creator/withdraw", {
+    new NextRequest("https://www.duskvorn.com/api/creator/withdraw", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

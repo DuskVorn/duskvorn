@@ -237,17 +237,17 @@ export default function NotificationsPage() {
       case "comment_repost":
         return <Repeat className="w-4 h-4 text-green-500" />;
       case "message":
-        return <Mail className="w-4 h-4 text-zrp-red" />;
+        return <Mail className="w-4 h-4 text-duskvorn-red" />;
       case "post_from_subscription":
-        return <Bell className="w-4 h-4 text-zrp-red" />;
+        return <Bell className="w-4 h-4 text-duskvorn-red" />;
       case "appeal_resolved":
-        return <Scale className="w-4 h-4 text-zrp-red" />;
+        return <Scale className="w-4 h-4 text-duskvorn-red" />;
       case "listing_approved":
       case "listing_rejected":
       case "listing_removed":
-        return <Store className="w-4 h-4 text-zrp-red" />;
+        return <Store className="w-4 h-4 text-duskvorn-red" />;
       case "announcement":
-        return <Megaphone className="w-4 h-4 text-zrp-red" />;
+        return <Megaphone className="w-4 h-4 text-duskvorn-red" />;
       default:
         return null;
     }
@@ -341,7 +341,7 @@ export default function NotificationsPage() {
           <button
             type="button"
             onClick={markAllAsRead}
-            className="text-sm font-medium text-zrp-red hover:underline"
+            className="text-sm font-medium text-duskvorn-red hover:underline"
           >
             {t("notifications.markAllRead")}
           </button>
@@ -363,7 +363,7 @@ export default function NotificationsPage() {
             {tab.id === "verified" && <BadgeCheck className="w-4 h-4" />}
             {tab.label}
             {activeTab === tab.id && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 bg-zrp-red rounded-full" />
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 bg-duskvorn-red rounded-full" />
             )}
           </button>
         ))}
@@ -394,7 +394,7 @@ export default function NotificationsPage() {
       ) : (
         <div className="space-y-2">
           {grouped.map((g) => {
-            // Announcements render as their own card shape (ZRP sender,
+            // Announcements render as their own card shape (DuskVorn sender,
             // a real title + body + optional image, optional action
             // link) rather than the generic "X liked your post"
             // avatar/action-suffix row below - that shape has nowhere to
@@ -410,18 +410,18 @@ export default function NotificationsPage() {
               const linkKind = classifyAnnouncementActionUrl(ann.actionUrl);
               const isInternalLink = linkKind === "internal";
               const isExternalLink = linkKind === "external";
-              const cardClasses = `bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-4 border transition ${
+              const cardClasses = `bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border transition ${
                 g.read
                   ? "border-gray-200 dark:border-gray-800"
                   : "border-blue-200 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-900/10"
               }`;
               const content = (
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-zrp-red/10 text-zrp-red">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-duskvorn-red/10 text-duskvorn-red">
                     <Megaphone className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white">ZRP</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">DuskVorn</p>
                     <p className="mt-0.5 font-semibold text-gray-900 dark:text-white break-words">{ann.title}</p>
                     <p className="mt-1 text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap break-words">{ann.body}</p>
                     {ann.imageUrl && (
@@ -481,7 +481,7 @@ export default function NotificationsPage() {
             return (
               <div
                 key={g.key}
-                className={`bg-white dark:bg-zrp-deepBlack rounded-lg shadow-sm p-4 border transition ${
+                className={`bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border transition ${
                   g.read
                     ? "border-gray-200 dark:border-gray-800"
                     : "border-blue-200 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-900/10"
@@ -505,7 +505,7 @@ export default function NotificationsPage() {
                         {g.users.slice(0, 3).map((u, i) => (
                           <div
                             key={u.id}
-                            className="w-9 h-9 rounded-full bg-gray-200 dark:bg-gray-700 border-2 border-white dark:border-zrp-deepBlack flex items-center justify-center overflow-hidden"
+                            className="w-9 h-9 rounded-full bg-gray-200 dark:bg-gray-700 border-2 border-white dark:border-duskvorn-deepBlack flex items-center justify-center overflow-hidden"
                             style={{ zIndex: 3 - i }}
                           >
                             {u.avatarUrl ? (
@@ -556,7 +556,7 @@ export default function NotificationsPage() {
                         className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition ${
                           followState === "done"
                             ? "bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 cursor-default"
-                            : "bg-zrp-red text-white hover:bg-zrp-darkRed disabled:opacity-60"
+                            : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
                         }`}
                       >
                         {followState === "loading" && <Loader2 className="w-3 h-3 animate-spin" />}

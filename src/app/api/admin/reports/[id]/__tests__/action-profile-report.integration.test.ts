@@ -25,7 +25,7 @@ const hasRealDatabaseUrl = !!process.env.DATABASE_URL && !process.env.DATABASE_U
 
 function put(id: string, body: unknown) {
   return PUT(
-    new NextRequest(`https://zrp.one/api/admin/reports/${id}`, {
+    new NextRequest(`https://www.duskvorn.com/api/admin/reports/${id}`, {
       method: "PUT",
       body: JSON.stringify(body),
     }),

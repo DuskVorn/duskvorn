@@ -42,8 +42,8 @@ describe.skipIf(!hasRealDatabaseUrl)("admin feed image upload (integration, real
   function call(body: FormData | Record<string, unknown>) {
     const request =
       body instanceof FormData
-        ? new NextRequest(`https://zrp.one/api/admin/news-network/feeds/${feedId}`, { method: "PATCH", body })
-        : new NextRequest(`https://zrp.one/api/admin/news-network/feeds/${feedId}`, {
+        ? new NextRequest(`https://www.duskvorn.com/api/admin/news-network/feeds/${feedId}`, { method: "PATCH", body })
+        : new NextRequest(`https://www.duskvorn.com/api/admin/news-network/feeds/${feedId}`, {
             method: "PATCH",
             body: JSON.stringify(body),
           });
@@ -185,7 +185,7 @@ describe.skipIf(!hasRealDatabaseUrl)("admin feed image upload (integration, real
     formData.append("avatarFile", new File(["fake-image-bytes"], "avatar.png", { type: "image/png" }));
 
     const res = await PATCH(
-      new NextRequest("https://zrp.one/api/admin/news-network/feeds/does-not-exist", {
+      new NextRequest("https://www.duskvorn.com/api/admin/news-network/feeds/does-not-exist", {
         method: "PATCH",
         body: formData,
       }),

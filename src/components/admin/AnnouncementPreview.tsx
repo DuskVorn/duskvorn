@@ -35,9 +35,9 @@ export default function AnnouncementPreview({ title, body, imageUrl, actionUrl }
           {t("adminAnnouncements.previewPlaceholder")}
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-zrp-deepBlack">
+        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-duskvorn-deepBlack">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-zrp-red/10 text-zrp-red">
+            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-duskvorn-red/10 text-duskvorn-red">
               <Megaphone className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export default function AnnouncementPreview({ title, body, imageUrl, actionUrl }
                 />
               )}
               {actionUrl && (
-                <p className="mt-2 truncate text-xs font-medium text-zrp-red">{actionUrl}</p>
+                <p className="mt-2 truncate text-xs font-medium text-duskvorn-red">{actionUrl}</p>
               )}
             </div>
           </div>

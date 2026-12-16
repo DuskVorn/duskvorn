@@ -7,14 +7,14 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 // though it's a real, public, always-linked landing page in its own
 // right (Header.tsx/Sidebar.tsx link straight to it).
 export const metadata: Metadata = {
-  title: "Become a ZRP Ambassador",
+  title: "Become a DuskVorn Ambassador",
   description:
-    "Tell us about your country and your community. Apply to become a ZRP Global Ambassador - every application is reviewed by our team.",
+    "Tell us about your country and your community. Apply to become a DuskVorn Global Ambassador - every application is reviewed by our team.",
   alternates: { canonical: "/ambassadors/apply" },
 
   ...buildSocialMetadata({
-    title: "Become a ZRP Ambassador",
-    description: "Apply to become a ZRP Global Ambassador and represent your country and community.",
+    title: "Become a DuskVorn Ambassador",
+    description: "Apply to become a DuskVorn Global Ambassador and represent your country and community.",
     path: "/ambassadors/apply",
   }),
 };

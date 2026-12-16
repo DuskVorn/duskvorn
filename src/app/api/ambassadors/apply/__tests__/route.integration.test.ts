@@ -23,7 +23,7 @@ function apply(body: unknown, ip?: string) {
   // unrelated test cases - the one test that deliberately exercises
   // the rate limiter passes a shared `ip` itself.
   return APPLY(
-    new NextRequest("https://zrp.one/api/ambassadors/apply", {
+    new NextRequest("https://www.duskvorn.com/api/ambassadors/apply", {
       method: "POST",
       headers: { "x-forwarded-for": ip || `203.0.113.${ipCounter++}` },
       body: JSON.stringify(body),
@@ -229,7 +229,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/ambassadors/countries (integratio
   });
 
   it("returns the complete, unfiltered dataset - not a curated subset", async () => {
-    const res = await COUNTRIES(new NextRequest("https://zrp.one/api/ambassadors/countries"));
+    const res = await COUNTRIES(new NextRequest("https://www.duskvorn.com/api/ambassadors/countries"));
     const body = await res.json();
     expect(body.countries.length).toBeGreaterThan(200);
     // A zero-ambassador country must still be present, not omitted.
@@ -237,7 +237,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/ambassadors/countries (integratio
   });
 
   it("shows ambassadors: 0 for a country with none - never omitted, never invented", async () => {
-    const res = await COUNTRIES(new NextRequest("https://zrp.one/api/ambassadors/countries"));
+    const res = await COUNTRIES(new NextRequest("https://www.duskvorn.com/api/ambassadors/countries"));
     const body = await res.json();
     const antarctica = body.countries.find((c: { code: string }) => c.code === "AQ");
     expect(antarctica).toBeTruthy();
@@ -260,14 +260,14 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/ambassadors/countries (integratio
       data: { userId: pendingUser.id, countryCode: "MA", motivation: "t", status: "PENDING" },
     });
 
-    const res = await COUNTRIES(new NextRequest("https://zrp.one/api/ambassadors/countries"));
+    const res = await COUNTRIES(new NextRequest("https://www.duskvorn.com/api/ambassadors/countries"));
     const body = await res.json();
     const morocco = body.countries.find((c: { code: string }) => c.code === "MA");
     expect(morocco.ambassadors).toBe(1);
   });
 
   it("localizes country names to the requested language", async () => {
-    const res = await COUNTRIES(new NextRequest("https://zrp.one/api/ambassadors/countries?lang=fr"));
+    const res = await COUNTRIES(new NextRequest("https://www.duskvorn.com/api/ambassadors/countries?lang=fr"));
     const body = await res.json();
     const switzerland = body.countries.find((c: { code: string }) => c.code === "CH");
     expect(switzerland.name).toBe("Suisse");

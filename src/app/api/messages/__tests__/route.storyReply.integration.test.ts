@@ -17,7 +17,7 @@ function randomIp() {
 
 function call(body: Record<string, unknown>) {
   return POST(
-    new NextRequest("https://zrp.one/api/messages", {
+    new NextRequest("https://www.duskvorn.com/api/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-forwarded-for": randomIp() },
       body: JSON.stringify(body),

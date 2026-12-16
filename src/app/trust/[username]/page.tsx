@@ -101,9 +101,9 @@ const LEVEL_DESC_KEYS: Record<TrustData["passport"]["level"], TranslationKey> = 
  */
 
 function getScoreTextClass(score: number) {
-  if (score >= 90) return "text-zrp-red";
-  if (score >= 75) return "text-zrp-red";
-  if (score >= 55) return "text-zrp-red";
+  if (score >= 90) return "text-duskvorn-red";
+  if (score >= 75) return "text-duskvorn-red";
+  if (score >= 55) return "text-duskvorn-red";
 
   return "text-gray-600 dark:text-gray-300";
 }
@@ -119,13 +119,13 @@ function getLevelBadgeClass(
 ) {
   switch (level) {
     case "EXCELLENT":
-      return "bg-zrp-red/10 text-zrp-red border-zrp-red/20";
+      return "bg-duskvorn-red/10 text-duskvorn-red border-duskvorn-red/20";
 
     case "HIGH":
-      return "bg-zrp-red/10 text-zrp-red border-zrp-red/20";
+      return "bg-duskvorn-red/10 text-duskvorn-red border-duskvorn-red/20";
 
     case "GOOD":
-      return "bg-zrp-red/10 text-zrp-red border-zrp-red/20";
+      return "bg-duskvorn-red/10 text-duskvorn-red border-duskvorn-red/20";
 
     case "MODERATE":
       return "bg-gray-100 text-gray-700 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700";
@@ -236,8 +236,8 @@ export default function TrustPassportPage(
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-zrp-deepBlack">
-        <Loader2 className="w-7 h-7 animate-spin text-zrp-red" />
+      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-duskvorn-deepBlack">
+        <Loader2 className="w-7 h-7 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -250,7 +250,7 @@ export default function TrustPassportPage(
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-white dark:bg-zrp-deepBlack flex flex-col items-center justify-center px-6 text-center">
+      <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack flex flex-col items-center justify-center px-6 text-center">
         <ShieldCheck className="w-14 h-14 text-gray-400 mb-4" />
 
         <h1 className="text-xl font-bold text-gray-900 dark:text-white">
@@ -265,7 +265,7 @@ export default function TrustPassportPage(
           href={`/profile/${encodeURIComponent(
             params.username
           )}`}
-          className="mt-6 px-5 py-2 rounded-full bg-zrp-red text-white text-sm font-medium hover:bg-zrp-darkRed transition"
+          className="mt-6 px-5 py-2 rounded-full bg-duskvorn-red text-white text-sm font-medium hover:bg-duskvorn-darkRed transition"
         >
           {t("trust.backToProfile")}
         </Link>
@@ -334,13 +334,13 @@ export default function TrustPassportPage(
    */
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-zrp-deepBlack">
-      <div className="max-w-2xl mx-auto min-h-screen bg-white dark:bg-zrp-deepBlack">
+    <div className="min-h-screen bg-gray-50 dark:bg-duskvorn-deepBlack">
+      <div className="max-w-2xl mx-auto min-h-screen bg-white dark:bg-duskvorn-deepBlack">
         {/* =========================================================
             HEADER
         ========================================================= */}
 
-        <div className="sticky top-0 z-20 border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur">
+        <div className="sticky top-0 z-20 border-b border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur">
           <div className="px-4 py-3 flex items-center gap-3">
             <Link
               href={`/profile/${data.user.username}`}
@@ -390,7 +390,7 @@ export default function TrustPassportPage(
               </div>
 
               <div className="absolute -right-1 -bottom-1 w-9 h-9 rounded-full bg-white dark:bg-gray-900 flex items-center justify-center shadow-sm">
-                <ShieldCheck className="w-7 h-7 text-zrp-red" />
+                <ShieldCheck className="w-7 h-7 text-duskvorn-red" />
               </div>
             </div>
           </div>
@@ -431,9 +431,9 @@ export default function TrustPassportPage(
         ========================================================= */}
 
         <section className="px-5">
-          <div className="rounded-2xl border border-zrp-red/20 bg-zrp-red/5 dark:bg-zrp-red/10 p-6 text-center">
+          <div className="rounded-2xl border border-duskvorn-red/20 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 p-6 text-center">
             <div className="flex justify-center">
-              <div className="w-28 h-28 rounded-full border-8 border-zrp-red/20 flex items-center justify-center">
+              <div className="w-28 h-28 rounded-full border-8 border-duskvorn-red/20 flex items-center justify-center">
                 <div>
                   <div
                     className={`text-4xl font-black ${getScoreTextClass(
@@ -460,7 +460,7 @@ export default function TrustPassportPage(
 
             <div className="mt-4 h-2 w-full rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-zrp-red transition-all duration-500"
+                className="h-full rounded-full bg-duskvorn-red transition-all duration-500"
                 style={{
                   width: `${score}%`,
                 }}
@@ -482,7 +482,7 @@ export default function TrustPassportPage(
             {/* Posts */}
 
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 text-center">
-              <FileText className="w-5 h-5 mx-auto text-zrp-red" />
+              <FileText className="w-5 h-5 mx-auto text-duskvorn-red" />
 
               <div className="mt-2 font-bold text-gray-900 dark:text-white">
                 {formatCount(
@@ -498,7 +498,7 @@ export default function TrustPassportPage(
             {/* Followers */}
 
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 text-center">
-              <Users className="w-5 h-5 mx-auto text-zrp-red" />
+              <Users className="w-5 h-5 mx-auto text-duskvorn-red" />
 
               <div className="mt-2 font-bold text-gray-900 dark:text-white">
                 {formatCount(
@@ -514,7 +514,7 @@ export default function TrustPassportPage(
             {/* Account age */}
 
             <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4 text-center">
-              <Calendar className="w-5 h-5 mx-auto text-zrp-red" />
+              <Calendar className="w-5 h-5 mx-auto text-duskvorn-red" />
 
               <div className="mt-2 font-bold text-gray-900 dark:text-white">
                 {accountAgeText}
@@ -534,7 +534,7 @@ export default function TrustPassportPage(
         <section className="px-5 mt-5">
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
             <div className="flex items-start gap-3">
-              <Calendar className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <Calendar className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div className="min-w-0">
                 <h4 className="font-semibold text-sm text-gray-900 dark:text-white">
@@ -568,7 +568,7 @@ export default function TrustPassportPage(
 
         <section className="px-5 mt-8 pb-10">
           <div className="flex items-center gap-2 mb-4">
-            <ShieldCheck className="w-5 h-5 text-zrp-red" />
+            <ShieldCheck className="w-5 h-5 text-duskvorn-red" />
 
             <div>
               <h3 className="font-bold text-gray-900 dark:text-white">
@@ -622,7 +622,7 @@ export default function TrustPassportPage(
                             }`}
                           >
                             {signal.verified ? (
-                              <CheckCircle2 className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
                             ) : (
                               <Circle className="w-5 h-5 text-gray-300 dark:text-gray-600 flex-shrink-0 mt-0.5" />
                             )}
@@ -672,7 +672,7 @@ export default function TrustPassportPage(
                   }`}
                 >
                   {signal.verified ? (
-                    <CheckCircle2 className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
                   ) : (
                     <Circle className="w-5 h-5 text-gray-300 dark:text-gray-600 flex-shrink-0 mt-0.5" />
                   )}
@@ -703,7 +703,7 @@ export default function TrustPassportPage(
         <section className="px-5 pb-10">
           <div className="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
             <div className="flex items-start gap-3">
-              <Activity className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <Activity className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div>
                 <h4 className="font-semibold text-sm text-gray-900 dark:text-white">
@@ -750,9 +750,9 @@ export default function TrustPassportPage(
         ========================================================= */}
 
         <section className="px-5 pb-10">
-          <div className="rounded-xl border border-zrp-red/20 bg-zrp-red/5 dark:bg-zrp-red/10 p-4">
+          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 p-4">
             <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-zrp-red flex-shrink-0 mt-0.5" />
+              <Award className="w-5 h-5 text-duskvorn-red flex-shrink-0 mt-0.5" />
 
               <div>
                 <h4 className="font-semibold text-sm text-gray-900 dark:text-white">

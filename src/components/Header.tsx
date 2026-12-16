@@ -423,7 +423,7 @@ export default function Header() {
           border/background still extend up behind the status bar
           (nothing here disables edge-to-edge), only the row holding the
           tappable controls is inset. */}
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white pt-[env(safe-area-inset-top)] dark:border-gray-800 dark:bg-zrp-deepBlack">
+      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white pt-[env(safe-area-inset-top)] dark:border-gray-800 dark:bg-duskvorn-deepBlack">
         <div className="w-full max-w-[1400px] mx-auto px-3 sm:px-4">
           <div className="h-[64px] flex items-center justify-between gap-3">
 
@@ -926,7 +926,7 @@ export default function Header() {
 
           {/* Menu Panel */}
 
-          <div className="md:hidden fixed top-[calc(64px+env(safe-area-inset-top))] end-0 bottom-0 z-50 w-full sm:w-[420px] bg-white dark:bg-zrp-deepBlack border-s border-gray-200 dark:border-gray-800 shadow-2xl overflow-y-auto">
+          <div className="md:hidden fixed top-[calc(64px+env(safe-area-inset-top))] end-0 bottom-0 z-50 w-full sm:w-[420px] bg-white dark:bg-duskvorn-deepBlack border-s border-gray-200 dark:border-gray-800 shadow-2xl overflow-y-auto">
 
             {/* =====================================================
                 USER HEADER

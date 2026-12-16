@@ -76,7 +76,7 @@ export default function CreateOpportunityPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("opportunity.backToOpportunity")}
       </Link>
@@ -92,7 +92,7 @@ export default function CreateOpportunityPage() {
           <select
             value={type}
             onChange={(e) => setType(e.target.value as OpportunityType)}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           >
             {OPPORTUNITY_TYPES.map((tp) => (
               <option key={tp} value={tp}>
@@ -108,7 +108,7 @@ export default function CreateOpportunityPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             maxLength={150}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -118,7 +118,7 @@ export default function CreateOpportunityPage() {
             value={organizationName}
             onChange={(e) => setOrganizationName(e.target.value)}
             maxLength={150}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -129,7 +129,7 @@ export default function CreateOpportunityPage() {
             onChange={(e) => setDescription(e.target.value)}
             rows={6}
             maxLength={8000}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
           />
         </div>
 
@@ -140,7 +140,7 @@ export default function CreateOpportunityPage() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               maxLength={150}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
           <div>
@@ -149,7 +149,7 @@ export default function CreateOpportunityPage() {
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function CreateOpportunityPage() {
             onChange={(e) => setCompensationInfo(e.target.value)}
             placeholder={t("opportunity.compensationPlaceholder")}
             maxLength={200}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
         </div>
 
@@ -189,7 +189,7 @@ export default function CreateOpportunityPage() {
                 }
               }}
               placeholder={t("opportunity.skillsPlaceholder")}
-              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+              className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
             />
             <button type="button" onClick={addSkill} className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-300">
               {t("opportunity.addSkill")}
@@ -215,7 +215,7 @@ export default function CreateOpportunityPage() {
             value={externalUrl}
             onChange={(e) => setExternalUrl(e.target.value)}
             placeholder={t("opportunity.externalUrlPlaceholder")}
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red"
+            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red"
           />
           <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{t("opportunity.externalUrlHint")}</p>
         </div>
@@ -226,7 +226,7 @@ export default function CreateOpportunityPage() {
           type="button"
           disabled={submitting}
           onClick={publish}
-          className="px-5 py-3 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
+          className="px-5 py-3 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
         >
           {submitting ? t("opportunity.publishing") : t("opportunity.publish")}
         </button>

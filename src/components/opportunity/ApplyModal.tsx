@@ -64,7 +64,7 @@ export default function ApplyModal({ listingId, onClose, onApplied }: ApplyModal
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white dark:bg-zrp-deepBlack p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-xl bg-white dark:bg-duskvorn-deepBlack p-6 shadow-xl">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("opportunity.applyTitle")}</h2>
           <button type="button" onClick={onClose} aria-label={t("opportunity.close")}>
@@ -83,7 +83,7 @@ export default function ApplyModal({ listingId, onClose, onApplied }: ApplyModal
               placeholder={t("opportunity.coverNotePlaceholder")}
               rows={4}
               maxLength={3000}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none"
             />
           </div>
 
@@ -97,7 +97,7 @@ export default function ApplyModal({ listingId, onClose, onApplied }: ApplyModal
                 <span className="truncate">{resumeName}</span>
               </div>
             ) : (
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 text-sm text-gray-500 dark:text-gray-400 cursor-pointer hover:border-zrp-red transition">
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 text-sm text-gray-500 dark:text-gray-400 cursor-pointer hover:border-duskvorn-red transition">
                 {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Paperclip className="w-4 h-4" />}
                 {uploading ? t("opportunity.uploading") : t("opportunity.attachResume")}
                 {/* No accept restriction, deliberately - a cloud storage
@@ -119,7 +119,7 @@ export default function ApplyModal({ listingId, onClose, onApplied }: ApplyModal
             type="button"
             disabled={submitting || uploading}
             onClick={submit}
-            className="px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
+            className="px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition disabled:opacity-50"
           >
             {submitting ? t("opportunity.submitting") : t("opportunity.submitApplication")}
           </button>

@@ -25,7 +25,7 @@ export default function NativePaymentNotice({ messageKey, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="focus:outline-none bg-white dark:bg-zrp-deepBlack rounded-xl shadow-xl max-w-sm w-full p-6 relative" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+      <div className="focus:outline-none bg-white dark:bg-duskvorn-deepBlack rounded-xl shadow-xl max-w-sm w-full p-6 relative" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <button
           onClick={onClose}
           className="absolute top-3 end-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition"
@@ -41,7 +41,7 @@ export default function NativePaymentNotice({ messageKey, onClose }: Props) {
 
         <button
           onClick={onClose}
-          className="w-full mt-5 bg-zrp-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed transition"
+          className="w-full mt-5 bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
         >
           {t("action.cancel")}
         </button>

@@ -22,22 +22,22 @@ function sessionFor(userId: string) {
   return { user: { id: userId } };
 }
 function callJoin(id: string) {
-  return join(new NextRequest(`https://zrp.one/api/communities/${id}/join`, { method: "POST" }), {
+  return join(new NextRequest(`https://www.duskvorn.com/api/communities/${id}/join`, { method: "POST" }), {
     params: Promise.resolve({ id }),
   });
 }
 function callLeave(id: string) {
-  return leave(new NextRequest(`https://zrp.one/api/communities/${id}/leave`, { method: "POST" }), {
+  return leave(new NextRequest(`https://www.duskvorn.com/api/communities/${id}/leave`, { method: "POST" }), {
     params: Promise.resolve({ id }),
   });
 }
 function callDetail(id: string) {
-  return detail(new NextRequest(`https://zrp.one/api/communities/${id}`), {
+  return detail(new NextRequest(`https://www.duskvorn.com/api/communities/${id}`), {
     params: Promise.resolve({ id }),
   });
 }
 function callDelete(id: string) {
-  return remove(new NextRequest(`https://zrp.one/api/communities/${id}`, { method: "DELETE" }), {
+  return remove(new NextRequest(`https://www.duskvorn.com/api/communities/${id}`, { method: "DELETE" }), {
     params: Promise.resolve({ id }),
   });
 }

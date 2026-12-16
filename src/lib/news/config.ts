@@ -2,7 +2,7 @@ import type { NewsRegion, NewsTopic } from "@prisma/client";
 // Type-only import: erased at build time, so the 39k-line translation
 // table never ends up in the server bundle. Its only job is the
 // `satisfies` check below, which fails the build if we ever try to make
-// the news system speak a language the rest of ZRP cannot render.
+// the news system speak a language the rest of DuskVorn cannot render.
 import type { Language } from "@/lib/translations";
 import { TRAVEL_LANGUAGES, type NewsLanguage } from "./types";
 
@@ -130,7 +130,7 @@ export function countriesInRegion(region: NewsRegion): CountryEntry[] {
   return COUNTRIES.filter((c) => c.region === region);
 }
 
-/** Topics that make a story part of the ZRP Travel News system. */
+/** Topics that make a story part of the DuskVorn Travel News system. */
 export const TRAVEL_TOPICS: NewsTopic[] = [
   "TRAVEL",
   "TOURISM",

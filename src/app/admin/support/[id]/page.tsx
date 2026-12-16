@@ -142,14 +142,14 @@ export default function AdminTicketDetailPage() {
 
   return (
     <div className="p-6 max-w-5xl mx-auto">
-      <button onClick={() => router.back()} className="text-zrp-red hover:underline mb-4">
+      <button onClick={() => router.back()} className="text-duskvorn-red hover:underline mb-4">
         ← {t('adminTicket.backToTickets')}
       </button>
 
       <div className="flex justify-between items-start mb-6">
         <div>
-          <h1 className="text-2xl font-orbitron text-zrp-charcoal dark:text-white">{ticket.subject}</h1>
-          <div className="flex gap-4 mt-2 text-sm text-zrp-charcoal/60 dark:text-white/60">
+          <h1 className="text-2xl font-orbitron text-duskvorn-charcoal dark:text-white">{ticket.subject}</h1>
+          <div className="flex gap-4 mt-2 text-sm text-duskvorn-charcoal/60 dark:text-white/60">
             <span>{t('adminTicket.fromLabel', { username: ticket.user.username })}</span>
             <span>{t('adminTicket.planLabel', { plan: ticket.user.plan })}</span>
             <span>{t('support.ticketDetail.categoryLabel')} {t(CATEGORY_LABEL_KEYS[ticket.category] ?? 'support.categoryOther')}</span>
@@ -167,14 +167,14 @@ export default function AdminTicketDetailPage() {
       </div>
 
       {/* Admin Controls */}
-      <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-xl mb-6 border border-zrp-silver/30 dark:border-zrp-charcoal">
+      <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl mb-6 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
         <div className="flex flex-wrap gap-4">
           <div>
-            <label className="text-xs text-zrp-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.statusFieldLabel')}</label>
+            <label className="text-xs text-duskvorn-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.statusFieldLabel')}</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="px-3 py-1 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-sm"
+              className="px-3 py-1 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             >
               <option value="OPEN">{t('support.tickets.statusOpen')}</option>
               <option value="IN_PROGRESS">{t('support.tickets.statusInProgress')}</option>
@@ -184,11 +184,11 @@ export default function AdminTicketDetailPage() {
             </select>
           </div>
           <div>
-            <label className="text-xs text-zrp-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.priorityFieldLabel')}</label>
+            <label className="text-xs text-duskvorn-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.priorityFieldLabel')}</label>
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="px-3 py-1 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-sm"
+              className="px-3 py-1 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             >
               <option value="LOW">{t('support.ticketDetail.priorityLow')}</option>
               <option value="NORMAL">{t('support.ticketDetail.priorityNormal')}</option>
@@ -197,18 +197,18 @@ export default function AdminTicketDetailPage() {
             </select>
           </div>
           <div>
-            <label className="text-xs text-zrp-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.assignTo')}</label>
+            <label className="text-xs text-duskvorn-charcoal/50 dark:text-white/50 block mb-1">{t('adminTicket.assignTo')}</label>
             <input
               type="text"
               value={assignedTo}
               onChange={(e) => setAssignedTo(e.target.value)}
               placeholder={t('adminTicket.adminIdPlaceholder')}
-              className="px-3 py-1 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-lg bg-white dark:bg-zrp-charcoal/50 text-sm"
+              className="px-3 py-1 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-lg bg-white dark:bg-duskvorn-charcoal/50 text-sm"
             />
           </div>
           <button
             onClick={updateTicket}
-            className="self-end px-4 py-1 bg-zrp-red text-white rounded-lg hover:bg-zrp-darkRed transition"
+            className="self-end px-4 py-1 bg-duskvorn-red text-white rounded-lg hover:bg-duskvorn-darkRed transition"
           >
             {t('adminTicket.update')}
           </button>
@@ -216,15 +216,15 @@ export default function AdminTicketDetailPage() {
       </div>
 
       {/* Original Message */}
-      <div className="bg-white dark:bg-zrp-charcoal/50 p-4 rounded-xl mb-4 border border-zrp-silver/30 dark:border-zrp-charcoal">
+      <div className="bg-white dark:bg-duskvorn-charcoal/50 p-4 rounded-xl mb-4 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-8 h-8 rounded-full bg-zrp-red/20 flex items-center justify-center text-zrp-red font-bold">
+          <div className="w-8 h-8 rounded-full bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red font-bold">
             {ticket.user.username[0].toUpperCase()}
           </div>
           <span className="font-medium">{ticket.user.username}</span>
-          <span className="text-xs text-zrp-charcoal/50 dark:text-white/50">{new Date(ticket.createdAt).toLocaleString(getDateLocale(language))}</span>
+          <span className="text-xs text-duskvorn-charcoal/50 dark:text-white/50">{new Date(ticket.createdAt).toLocaleString(getDateLocale(language))}</span>
         </div>
-        <p className="text-zrp-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{ticket.message}</p>
+        <p className="text-duskvorn-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{ticket.message}</p>
       </div>
 
       {/* Replies */}
@@ -232,32 +232,32 @@ export default function AdminTicketDetailPage() {
         {ticket.replies.map((reply) => (
           <div
             key={reply.id}
-            className={`p-4 rounded-xl border ${reply.isInternal ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-300 dark:border-yellow-700' : 'bg-white dark:bg-zrp-charcoal/50 border-zrp-silver/30 dark:border-zrp-charcoal'}`}
+            className={`p-4 rounded-xl border ${reply.isInternal ? 'bg-yellow-50 dark:bg-yellow-900/10 border-yellow-300 dark:border-yellow-700' : 'bg-white dark:bg-duskvorn-charcoal/50 border-duskvorn-silver/30 dark:border-duskvorn-charcoal'}`}
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 rounded-full bg-zrp-red/20 flex items-center justify-center text-zrp-red font-bold text-sm">
+              <div className="w-8 h-8 rounded-full bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red font-bold text-sm">
                 {reply.user.username[0].toUpperCase()}
               </div>
               <span className="font-medium">{reply.user.username}</span>
-              {reply.user.role === 'ADMIN' && <span className="text-xs text-zrp-red font-medium">{t('adminTicket.adminBadge')}</span>}
+              {reply.user.role === 'ADMIN' && <span className="text-xs text-duskvorn-red font-medium">{t('adminTicket.adminBadge')}</span>}
               {reply.isInternal && <span className="text-xs bg-yellow-200 dark:bg-yellow-800 px-2 py-0.5 rounded">{t('support.ticketDetail.internalNote')}</span>}
-              <span className="text-xs text-zrp-charcoal/50 dark:text-white/50">{new Date(reply.createdAt).toLocaleString(getDateLocale(language))}</span>
+              <span className="text-xs text-duskvorn-charcoal/50 dark:text-white/50">{new Date(reply.createdAt).toLocaleString(getDateLocale(language))}</span>
             </div>
-            <p className="text-zrp-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{reply.message}</p>
+            <p className="text-duskvorn-charcoal/80 dark:text-white/80 whitespace-pre-wrap">{reply.message}</p>
           </div>
         ))}
       </div>
 
       {/* Reply Form */}
-      <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal">
+      <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
         <textarea
           value={replyMessage}
           onChange={(e) => setReplyMessage(e.target.value)}
           placeholder={t('support.ticketDetail.replyPlaceholder')}
-          className="w-full p-3 rounded-lg border border-zrp-silver/30 dark:border-zrp-charcoal bg-white dark:bg-zrp-charcoal/50 text-zrp-charcoal dark:text-white resize-none min-h-[100px]"
+          className="w-full p-3 rounded-lg border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/50 text-duskvorn-charcoal dark:text-white resize-none min-h-[100px]"
         />
         <div className="flex justify-between items-center mt-3">
-          <label className="flex items-center gap-2 text-sm text-zrp-charcoal/60 dark:text-white/60">
+          <label className="flex items-center gap-2 text-sm text-duskvorn-charcoal/60 dark:text-white/60">
             <input
               type="checkbox"
               checked={isInternal}
@@ -268,7 +268,7 @@ export default function AdminTicketDetailPage() {
           <button
             onClick={sendReply}
             disabled={!replyMessage.trim()}
-            className="px-6 py-2 bg-zrp-red text-white rounded-lg hover:bg-zrp-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-duskvorn-darkRed transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {t('support.ticketDetail.sendReply')}
           </button>

@@ -13,7 +13,7 @@ import java.io.File
  * which the compiler cannot see:
  *
  *  A. A refused repost is explained (HomeViewModel/ProfileViewModel
- *     classify the failure; the screens show it), and zrp.one links
+ *     classify the failure; the screens show it), and www.duskvorn.com links
  *     tapped in content (a post shared into a DM) route in-app through
  *     LocalInAppLinkHandler instead of a bare ACTION_VIEW intent.
  *  B. The shared ImageLightbox (profile avatar/banner, post media,
@@ -97,7 +97,7 @@ class FrontendFixInvariantsTest {
         val nav = source("navigation/ZrpNavHost.kt")
         assertTrue("ZrpNavHost must provide the in-app link handler", nav.contains("LocalInAppLinkHandler provides"))
         assertTrue("The handler must resolve against the graph's real deep links", nav.contains("navController.graph.hasDeepLink(uri)"))
-        assertTrue("Post detail must be reachable by its zrp.one deep link", nav.contains("uriPattern = \"https://zrp.one/post/{postId}"))
+        assertTrue("Post detail must be reachable by its www.duskvorn.com deep link", nav.contains("uriPattern = \"https://www.duskvorn.com/post/{postId}"))
     }
 
     @Test

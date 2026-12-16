@@ -14,7 +14,7 @@ interface TrendingTag {
   count: number;
 }
 
-// Full "Trending on ZRP" discovery page - the "See all" destination for
+// Full "Trending on DuskVorn" discovery page - the "See all" destination for
 // HomeTrending. Same real data source (/api/hashtags/trending), just
 // requesting the full available list instead of the compact Home teaser's
 // slice, and rendered as a full-width scannable list instead of a grid.
@@ -63,7 +63,7 @@ export default function TrendingDiscoveryPage() {
           <ArrowLeft className="w-5 h-5 rtl:-scale-x-100" />
         </Link>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-          <TrendingUp className="w-6 h-6 text-zrp-blue" />
+          <TrendingUp className="w-6 h-6 text-duskvorn-blue" />
           {t("rightPanel.trending")}
         </h1>
       </div>

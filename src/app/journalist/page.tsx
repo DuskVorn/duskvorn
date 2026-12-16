@@ -154,7 +154,7 @@ export default function JournalistDashboardPage() {
   if (sessionStatus === "loading" || loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-zrp-red" />
+        <Loader2 className="h-6 w-6 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -165,8 +165,8 @@ export default function JournalistDashboardPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
         <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
           <div className="mb-6 flex items-center gap-3">
-            <div className="rounded-xl bg-zrp-red/10 p-3">
-              <Newspaper className="h-6 w-6 text-zrp-red" />
+            <div className="rounded-xl bg-duskvorn-red/10 p-3">
+              <Newspaper className="h-6 w-6 text-duskvorn-red" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("journalistDash.becomeTitle")}</h1>
@@ -236,7 +236,7 @@ export default function JournalistDashboardPage() {
             <button
               type="submit"
               disabled={applying}
-              className="inline-flex items-center gap-2 rounded-lg bg-zrp-red px-5 py-3 text-sm font-semibold text-white hover:bg-zrp-darkRed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-duskvorn-red px-5 py-3 text-sm font-semibold text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
             >
               {applying && <Loader2 className="h-4 w-4 animate-spin" />}
               {t("journalistDash.submitApplication")}
@@ -289,7 +289,7 @@ export default function JournalistDashboardPage() {
 
           <Link
             href="/journalist/articles/new"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-zrp-red px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-zrp-darkRed"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-duskvorn-red px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-duskvorn-darkRed"
           >
             <Plus className="h-5 w-5" />
             {t("journalistDash.createArticle")}

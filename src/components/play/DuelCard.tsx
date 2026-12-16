@@ -36,7 +36,7 @@ export default function DuelCard({ duel, onAccept, onDecline, busy }: DuelCardPr
   const canPlay = duel.status === "ACCEPTED";
 
   return (
-    <div className="flex items-center gap-3 p-3 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
+    <div className="flex items-center gap-3 p-3 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700">
       <Link href={`/play/profile/${opponent.username}`} className="flex-shrink-0">
         <img
           src={opponent.avatarUrl || "/default-avatar.png"}
@@ -76,7 +76,7 @@ export default function DuelCard({ duel, onAccept, onDecline, busy }: DuelCardPr
             <button
               disabled={busy}
               onClick={() => onAccept?.(duel.id)}
-              className="px-3 py-1.5 text-xs font-semibold rounded-full bg-zrp-red text-white hover:bg-red-600 transition disabled:opacity-50"
+              className="px-3 py-1.5 text-xs font-semibold rounded-full bg-duskvorn-red text-white hover:bg-red-600 transition disabled:opacity-50"
             >
               {t("play.accept")}
             </button>
@@ -84,7 +84,7 @@ export default function DuelCard({ duel, onAccept, onDecline, busy }: DuelCardPr
         ) : canPlay ? (
           <Link
             href={`/play/duel/${duel.id}`}
-            className="px-3 py-1.5 text-xs font-semibold rounded-full bg-zrp-red text-white hover:bg-red-600 transition"
+            className="px-3 py-1.5 text-xs font-semibold rounded-full bg-duskvorn-red text-white hover:bg-red-600 transition"
           >
             {t("play.play")}
           </Link>

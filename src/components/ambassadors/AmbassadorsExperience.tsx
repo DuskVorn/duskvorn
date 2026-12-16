@@ -37,7 +37,7 @@ export default function AmbassadorsExperience() {
   const { status: myStatus } = useMyAmbassadorProfile();
 
   return (
-    <div className="bg-white dark:bg-zrp-deepBlack">
+    <div className="bg-white dark:bg-duskvorn-deepBlack">
       <AmbassadorHero myStatus={myStatus} />
 
       <section id="world-map" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:py-20">

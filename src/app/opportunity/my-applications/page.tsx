@@ -28,7 +28,7 @@ export default function MyApplicationsPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/opportunity" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("opportunity.backToOpportunity")}
       </Link>
@@ -37,7 +37,7 @@ export default function MyApplicationsPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : applications.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">{t("opportunity.noApplicationsYet")}</p>
@@ -49,11 +49,11 @@ export default function MyApplicationsPage() {
               <Link
                 key={app.id}
                 href={`/opportunity/listing/${app.listing.id}`}
-                className="p-4 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-zrp-red transition"
+                className="p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red transition"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-zrp-red">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-duskvorn-red">
                       <meta.icon className="w-3.5 h-3.5" />
                       {t(meta.labelKey)}
                     </span>

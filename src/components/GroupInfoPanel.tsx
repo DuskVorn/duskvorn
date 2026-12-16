@@ -250,7 +250,7 @@ export default function GroupInfoPanel({
       aria-labelledby="group-info-title"
     >
       <div
-        className="w-full sm:w-[420px] sm:max-h-[85vh] bg-white dark:bg-zrp-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
+        className="w-full sm:w-[420px] sm:max-h-[85vh] bg-white dark:bg-duskvorn-deepBlack rounded-t-2xl sm:rounded-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 pt-4 pb-2">
@@ -270,7 +270,7 @@ export default function GroupInfoPanel({
         {/* ─── Group identity ────────────────────────────────────── */}
         <div className="flex flex-col items-center px-6 pb-4">
           <div className="relative">
-            <div className="w-20 h-20 rounded-full bg-zrp-red/10 flex items-center justify-center text-zrp-red overflow-hidden flex-shrink-0">
+            <div className="w-20 h-20 rounded-full bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red overflow-hidden flex-shrink-0">
               {conversation.avatarUrl ? (
                 <img src={conversation.avatarUrl} alt={conversation.name || ""} className="w-full h-full object-cover" />
               ) : (
@@ -279,7 +279,7 @@ export default function GroupInfoPanel({
             </div>
             {isOwner && (
               <label
-                className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-zrp-red text-white flex items-center justify-center cursor-pointer hover:bg-zrp-darkRed transition"
+                className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-duskvorn-red text-white flex items-center justify-center cursor-pointer hover:bg-duskvorn-darkRed transition"
                 title={t("group.info.changePhoto")}
               >
                 {uploadingAvatar ? (
@@ -307,13 +307,13 @@ export default function GroupInfoPanel({
                 onChange={(e) => setNameDraft(e.target.value)}
                 maxLength={100}
                 autoFocus
-                className="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white outline-none focus:border-zrp-red focus:ring-2 focus:ring-zrp-red/20"
+                className="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white outline-none focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/20"
               />
               <button
                 type="button"
                 onClick={saveName}
                 disabled={savingName || !nameDraft.trim()}
-                className="p-2 rounded-full bg-zrp-red text-white disabled:opacity-50"
+                className="p-2 rounded-full bg-duskvorn-red text-white disabled:opacity-50"
                 aria-label={t("action.save")}
               >
                 {savingName ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
@@ -347,7 +347,7 @@ export default function GroupInfoPanel({
             <button
               type="button"
               onClick={() => setShowAddMembers((v) => !v)}
-              className="text-xs font-medium text-zrp-red hover:underline"
+              className="text-xs font-medium text-duskvorn-red hover:underline"
             >
               {t("group.info.addMembers")}
             </button>
@@ -371,7 +371,7 @@ export default function GroupInfoPanel({
                 type="button"
                 onClick={submitAddMembers}
                 disabled={newMembers.length === 0 || addingMembers}
-                className="mt-2 w-full py-2 rounded-lg bg-zrp-red text-white text-sm font-medium disabled:opacity-50 inline-flex items-center justify-center gap-2"
+                className="mt-2 w-full py-2 rounded-lg bg-duskvorn-red text-white text-sm font-medium disabled:opacity-50 inline-flex items-center justify-center gap-2"
               >
                 {addingMembers && <Loader2 className="w-4 h-4 animate-spin" />}
                 {t("group.info.addMembers")}
@@ -402,7 +402,7 @@ export default function GroupInfoPanel({
                     )}
                     {hasStatus(p.userId) && (
                       <span
-                        className={`absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-zrp-deepBlack ${
+                        className={`absolute right-0 bottom-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-duskvorn-deepBlack ${
                           online ? "bg-green-500" : "bg-gray-400"
                         }`}
                         aria-hidden="true"

@@ -12,7 +12,7 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function voteReq(pollId: string, optionIndex: number) {
-  return new NextRequest(`https://zrp.one/api/polls/${pollId}/vote`, {
+  return new NextRequest(`https://www.duskvorn.com/api/polls/${pollId}/vote`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ optionIndex }),

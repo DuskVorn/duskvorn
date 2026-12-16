@@ -62,7 +62,7 @@ export default function MusicAlbumPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -71,7 +71,7 @@ export default function MusicAlbumPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#050505] text-gray-950 dark:text-white">
         <div className="font-bold">{t("music.albumDetail.notFound")}</div>
-        <Link href="/music" className="text-zrp-red text-sm">{t("music.common.backToMusic")}</Link>
+        <Link href="/music" className="text-duskvorn-red text-sm">{t("music.common.backToMusic")}</Link>
       </div>
     );
   }
@@ -100,7 +100,7 @@ export default function MusicAlbumPage() {
           </div>
 
           <div className="min-w-0 text-center sm:text-left flex-1">
-            <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold">{t("music.albumDetail.eyebrow")}</div>
+            <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold">{t("music.albumDetail.eyebrow")}</div>
             <h1 className="text-2xl sm:text-4xl font-black mt-1">{album.title}</h1>
             <Link href={`/music/artists/${album.artist.id}`} className="text-sm text-gray-500 hover:underline mt-2 inline-block">
               {album.artist.displayName}
@@ -128,7 +128,7 @@ export default function MusicAlbumPage() {
                 type="button"
                 onClick={() => playAll(false)}
                 disabled={!album.tracks.length}
-                className="h-11 px-5 rounded-full bg-zrp-red text-white font-bold flex items-center gap-2 disabled:opacity-40"
+                className="h-11 px-5 rounded-full bg-duskvorn-red text-white font-bold flex items-center gap-2 disabled:opacity-40"
               >
                 <Play className="w-4 h-4 fill-current" /> {t("music.common.playAll")}
               </button>

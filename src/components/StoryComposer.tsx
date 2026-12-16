@@ -194,7 +194,7 @@ export default function StoryComposer({ onClose, onSuccess }: Props) {
           <button
             onClick={handleSubmit}
             disabled={uploading}
-            className="w-full flex items-center justify-center gap-2 bg-zrp-red text-white py-2 rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="w-full flex items-center justify-center gap-2 bg-zrp-red text-white py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             {uploading ? (
               <>

@@ -6,7 +6,7 @@
     "",
     "'strings' is the English source of truth (development language).",
     "'translations' holds the professionally-translated value for each",
-    "of the other 33 DuskVorn languages, keyed by language code then by the",
+    "of the other 48 DuskVorn languages, keyed by language code then by the",
     "same key. generate-localizations.py emits each language's own",
     "entries into that language's .lproj; a key genuinely absent for a",
     "language falls back to the development language exactly as any",
@@ -14,7 +14,7 @@
     "",
     "Completeness is enforced by generate-localizations.py --check,",
     "which fails if any of these keys is missing a translation for",
-    "any of the 33 non-English languages, or if a translation carries",
+    "any of the 48 non-English languages, or if a translation carries",
     "placeholders that don't match the English source exactly."
   ],
   "strings": {
@@ -7656,7 +7656,7 @@
       "ios.live.err.notRecording": "Dette rommet blir ikke tatt opp.",
       "ios.live.err.notScheduled": "Dette rommet har allerede startet eller er avsluttet.",
       "ios.live.err.recordingNotFound": "Dette opptaket er ikke lenger tilgjengelig.",
-      "ios.live.err.replayNotConfigured": "Opptak er ikke tilgjengelig ennå. Det er ikke satt opp på ZRPs servere ennå.",
+      "ios.live.err.replayNotConfigured": "Opptak er ikke tilgjengelig ennå. Det er ikke satt opp på DuskVorns servere ennå.",
       "ios.live.err.roomNotLive": "Dette rommet er ikke direkte akkurat nå.",
       "ios.live.gift.banner": "{name} sendte {gift}",
       "ios.live.gift.coins": "{n} mynter",

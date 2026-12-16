@@ -82,9 +82,9 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
     }
     if (avatarUrl !== undefined) {
       // ⚠️ SECURITY: a group avatar is rendered for every member, so it
-      // must come from ZRP's own upload storage - see src/lib/media-url.ts.
+      // must come from DuskVorn's own upload storage - see src/lib/media-url.ts.
       if (typeof avatarUrl === "string" && avatarUrl && !isAllowedMediaUrl(avatarUrl)) {
-        return NextResponse.json({ error: "Group avatar must be uploaded through ZRP." }, { status: 400 });
+        return NextResponse.json({ error: "Group avatar must be uploaded through DuskVorn." }, { status: 400 });
       }
       data.avatarUrl = typeof avatarUrl === "string" && avatarUrl ? avatarUrl : null;
     }

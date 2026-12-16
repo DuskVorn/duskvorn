@@ -77,8 +77,8 @@ export default function LiveReminderButton({
         aria-busy={busy || loading}
         className={`inline-flex items-center gap-1.5 min-h-11 px-5 rounded-full font-semibold text-sm transition disabled:opacity-60 ${
           reminded
-            ? "border border-zrp-red text-zrp-red hover:bg-zrp-red/10"
-            : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+            ? "border border-duskvorn-red text-duskvorn-red hover:bg-duskvorn-red/10"
+            : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
         }`}
       >
         {busy || loading ? (
@@ -91,7 +91,7 @@ export default function LiveReminderButton({
         {reminded ? t("liveReminders.reminderSet") : t("liveReminders.remindMe")}
       </button>
       {error && (
-        <p role="alert" aria-live="polite" className="text-sm text-zrp-red text-center">
+        <p role="alert" aria-live="polite" className="text-sm text-duskvorn-red text-center">
           {error}
         </p>
       )}

@@ -77,12 +77,12 @@ export default function UpgradeRequestModal({ plan, limits, onClose, onSuccess }
           {t("upgradeRequest.priceLabel", { price: price.toFixed(2) })}
         </p>
 
-        <div className="bg-zrp-red/5 dark:bg-zrp-red/10 border border-zrp-red/20 dark:border-zrp-red/30 rounded-lg p-4 mb-4">
-          <p className="text-sm text-zrp-red dark:text-zrp-red font-medium">{t("upgradeRequest.bankInstructionsTitle")}</p>
+        <div className="bg-duskvorn-red/5 dark:bg-duskvorn-red/10 border border-duskvorn-red/20 dark:border-duskvorn-red/30 rounded-lg p-4 mb-4">
+          <p className="text-sm text-duskvorn-red dark:text-duskvorn-red font-medium">{t("upgradeRequest.bankInstructionsTitle")}</p>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
             {t("upgradeRequest.bankTransferInstruction")}
           </p>
-          <div className="mt-2 text-xs font-mono bg-white dark:bg-gray-700 p-2 rounded border border-zrp-red/20 dark:border-zrp-red/30">
+          <div className="mt-2 text-xs font-mono bg-white dark:bg-gray-700 p-2 rounded border border-duskvorn-red/20 dark:border-duskvorn-red/30">
             <p>{t("upgradeRequest.bankLabel")} Swissquote Bank SA</p>
             <p>{t("upgradeRequest.accountLabel")} 1234-5678-90</p>
             <p>{t("upgradeRequest.ibanLabel")} CH93 1234 5678 9012 3456 7</p>
@@ -99,7 +99,7 @@ export default function UpgradeRequestModal({ plan, limits, onClose, onSuccess }
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value as any)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
             >
               <option value="bank">{t("upgradeRequest.methodBank")}</option>
               <option value="paypal">{t("upgradeRequest.methodPaypal")}</option>
@@ -116,7 +116,7 @@ export default function UpgradeRequestModal({ plan, limits, onClose, onSuccess }
               onChange={(e) => setNote(e.target.value)}
               rows={3}
               placeholder={t("upgradeRequest.notePlaceholder")}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
             />
           </div>
 
@@ -141,7 +141,7 @@ export default function UpgradeRequestModal({ plan, limits, onClose, onSuccess }
             <button
               type="submit"
               disabled={loading}
-              className="px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition flex items-center gap-2"
+              className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition flex items-center gap-2"
             >
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               {loading ? t("upgradeRequest.sending") : t("upgradeRequest.submitButton")}

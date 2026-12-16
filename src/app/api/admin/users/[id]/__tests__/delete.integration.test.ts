@@ -53,7 +53,7 @@ const hasRealDatabaseUrl = !!process.env.DATABASE_URL && !process.env.DATABASE_U
 
 function call(userId: string) {
   return DELETE(
-    new NextRequest(`https://zrp.one/api/admin/users/${userId}`, { method: "DELETE" }),
+    new NextRequest(`https://www.duskvorn.com/api/admin/users/${userId}`, { method: "DELETE" }),
     { params: Promise.resolve({ id: userId }) }
   );
 }

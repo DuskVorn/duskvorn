@@ -106,7 +106,7 @@ export default function AdminAppeals() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -120,7 +120,7 @@ export default function AdminAppeals() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+            className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
           >
             <option value="all">{t("adminReports.all")}</option>
             <option value="pending">{t("appeals.statusPending")}</option>
@@ -171,7 +171,7 @@ export default function AdminAppeals() {
                   <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
                     {appeal.report.reason}
                   </p>
-                  <div className="mt-2 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg border-l-4 border-zrp-red">
+                  <div className="mt-2 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg border-l-4 border-duskvorn-red">
                     <p className="text-sm text-gray-700 dark:text-gray-300">{appeal.message}</p>
                   </div>
                   {appeal.resolutionNote && (
@@ -265,7 +265,7 @@ export default function AdminAppeals() {
                   value={resolutionNote}
                   onChange={(e) => setResolutionNote(e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                   placeholder={t("adminReports.notePlaceholder")}
                 />
               </div>

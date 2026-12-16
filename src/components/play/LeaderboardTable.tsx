@@ -17,13 +17,13 @@ export default function LeaderboardTable({ entries }: LeaderboardTableProps) {
   const myId = session?.user?.id;
 
   return (
-    <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-zrp-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
       {entries.map((entry) => (
         <Link
           key={entry.userId}
           href={`/play/profile/${entry.user.username}`}
           className={`flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-900 transition ${
-            entry.userId === myId ? "bg-zrp-red/5" : ""
+            entry.userId === myId ? "bg-duskvorn-red/5" : ""
           }`}
         >
           <span className="w-6 text-center flex-shrink-0 font-bold text-sm text-gray-500 dark:text-gray-400">
@@ -49,7 +49,7 @@ export default function LeaderboardTable({ entries }: LeaderboardTableProps) {
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400">{t("play.level", { n: entry.level })}</p>
           </div>
-          <span className="text-sm font-bold text-zrp-red flex-shrink-0">{t("play.xp", { n: entry.totalXp })}</span>
+          <span className="text-sm font-bold text-duskvorn-red flex-shrink-0">{t("play.xp", { n: entry.totalXp })}</span>
         </Link>
       ))}
     </div>

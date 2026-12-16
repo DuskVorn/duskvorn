@@ -64,7 +64,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/admin/analytics (integration, rea
   });
 
   it("returns 200 (not a BigInt-serialization 500) and independent per-type daily counts", async () => {
-    const res = await GET(new NextRequest("https://zrp.one/api/admin/analytics"));
+    const res = await GET(new NextRequest("https://www.duskvorn.com/api/admin/analytics"));
     expect(res.status).toBe(200);
     const body = await res.json();
 
@@ -104,7 +104,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/admin/analytics (integration, rea
       authorized: false,
       response: new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 }),
     });
-    const res = await GET(new NextRequest("https://zrp.one/api/admin/analytics"));
+    const res = await GET(new NextRequest("https://www.duskvorn.com/api/admin/analytics"));
     expect(res.status).toBe(401);
   });
 });

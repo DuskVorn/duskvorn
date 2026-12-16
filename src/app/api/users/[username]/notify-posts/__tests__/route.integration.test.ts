@@ -12,11 +12,11 @@ const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
 function postReq() {
-  return new NextRequest("https://zrp.one/api/users/target/notify-posts", { method: "POST" });
+  return new NextRequest("https://www.duskvorn.com/api/users/target/notify-posts", { method: "POST" });
 }
 
 function getReq() {
-  return new NextRequest("https://zrp.one/api/users/target/notify-posts", { method: "GET" });
+  return new NextRequest("https://www.duskvorn.com/api/users/target/notify-posts", { method: "GET" });
 }
 
 function sessionFor(user: { id: string; username: string; name?: string | null }) {

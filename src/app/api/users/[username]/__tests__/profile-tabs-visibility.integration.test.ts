@@ -21,7 +21,7 @@ type Handler = (
 ) => Promise<Response>;
 
 async function call(handler: Handler, username: string) {
-  const res = await handler(new NextRequest(`https://zrp.one/api/users/${username}/x`), {
+  const res = await handler(new NextRequest(`https://www.duskvorn.com/api/users/${username}/x`), {
     params: Promise.resolve({ username }),
   });
   return { status: res.status, body: await res.json() };

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Keyboard/focus contract for ZRP's hand-rolled modals.
+ * Keyboard/focus contract for DuskVorn's hand-rolled modals.
  *
  * Most modals in src/components are a plain fixed overlay with a panel
  * inside: pointer users can close them with the X button, but a

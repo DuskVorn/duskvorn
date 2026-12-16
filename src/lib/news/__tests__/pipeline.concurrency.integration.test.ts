@@ -353,7 +353,7 @@ describe.skipIf(!hasRealDatabaseUrl || !hasRedis)(
         const headers = new Headers();
         if (authorization !== undefined) headers.set("authorization", authorization);
         return cronRoute(
-          new NextRequest("https://zrp.one/api/cron/news-pipeline", { headers })
+          new NextRequest("https://www.duskvorn.com/api/cron/news-pipeline", { headers })
         );
       };
 
@@ -397,7 +397,7 @@ describe.skipIf(!hasRealDatabaseUrl || !hasRedis)(
         const headers = new Headers();
         headers.set("authorization", `Bearer ${process.env.CRON_SECRET}`);
         const response = await cronRoute(
-          new NextRequest("https://zrp.one/api/cron/news-pipeline", { headers })
+          new NextRequest("https://www.duskvorn.com/api/cron/news-pipeline", { headers })
         );
 
         expect(response.status).toBe(200);

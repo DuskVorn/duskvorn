@@ -19,7 +19,7 @@ const originalAppName = process.env.METERED_APP_NAME;
 const originalApiKey = process.env.METERED_API_KEY;
 
 function req(opts: { ip?: string; headers?: Record<string, string> } = {}) {
-  return new NextRequest("https://zrp.one/api/turn-credentials", {
+  return new NextRequest("https://www.duskvorn.com/api/turn-credentials", {
     headers: { "x-forwarded-for": opts.ip ?? "203.0.113.9", ...opts.headers },
   });
 }
@@ -239,7 +239,7 @@ describe("GET /api/turn-credentials", () => {
   it("remains compatible with the existing plain-GET caller shape (no body, no special headers required beyond auth)", async () => {
     getServerSession.mockResolvedValue({ user: { id: "legit-caller" } });
     const res = await GET(
-      new NextRequest("https://zrp.one/api/turn-credentials", {
+      new NextRequest("https://www.duskvorn.com/api/turn-credentials", {
         headers: { "x-forwarded-for": uniqueIp() },
       })
     );

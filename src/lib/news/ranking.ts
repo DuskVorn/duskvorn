@@ -54,7 +54,7 @@ export function scoreStory(input: RankingInput): number {
   // a single hedged source shouting "BREAKING" earns nothing.
   const breaking = isBreaking && sourceCount >= 2 && confidence !== "UNCONFIRMED" ? 1.5 : 0;
 
-  // Travel is a first-class category for ZRP, given a small standing
+  // Travel is a first-class category for DuskVorn, given a small standing
   // bump so travel disruption is not permanently outranked by politics.
   const travel = isTravelTopic(topic) ? 0.5 : 0;
 

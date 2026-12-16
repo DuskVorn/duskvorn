@@ -133,7 +133,7 @@ export default function AdminStoragePage() {
               type="button"
               onClick={deleteOrphans}
               disabled={deleting}
-              className="inline-flex items-center gap-2 rounded-lg bg-zrp-red px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zrp-darkRed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-duskvorn-red px-4 py-2.5 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
             >
               {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
               {deleting ? t("adminStorage.deleting") : t("adminStorage.deleteButton", { count: result.orphanedCount })}
@@ -158,11 +158,11 @@ export default function AdminStoragePage() {
               </div>
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">{t("adminStorage.statOrphaned")}</p>
-                <p className="text-xl font-bold text-zrp-red">{result.orphanedCount}</p>
+                <p className="text-xl font-bold text-duskvorn-red">{result.orphanedCount}</p>
               </div>
               <div>
                 <p className="text-xs text-gray-500 dark:text-gray-400">{t("adminStorage.statOrphanedSize")}</p>
-                <p className="text-xl font-bold text-zrp-red">{result.orphanedSizeMB} MB</p>
+                <p className="text-xl font-bold text-duskvorn-red">{result.orphanedSizeMB} MB</p>
               </div>
             </div>
 

@@ -107,7 +107,7 @@ export default function PlayChallengePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          content: `I just scored ${result.score}/${result.maxScore} on "${challenge.title}" in ZRP PLAY! 🎮`,
+          content: `I just scored ${result.score}/${result.maxScore} on "${challenge.title}" in DuskVorn PLAY! 🎮`,
         }),
       });
       const data = await res.json();
@@ -123,7 +123,7 @@ export default function PlayChallengePage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -132,7 +132,7 @@ export default function PlayChallengePage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center text-gray-500 dark:text-gray-400">
         <p>{error}</p>
-        <Link href="/play" className="inline-block mt-4 text-zrp-red font-semibold hover:underline">
+        <Link href="/play" className="inline-block mt-4 text-duskvorn-red font-semibold hover:underline">
           {t("play.backToPlay")}
         </Link>
       </div>
@@ -143,16 +143,16 @@ export default function PlayChallengePage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href="/play" className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("play.backToPlay")}
       </Link>
 
-      <div className="bg-white dark:bg-zrp-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-duskvorn-deepBlack rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
         {!result ? (
           <>
             <div className="mb-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-zrp-red">
+              <p className="text-xs font-semibold uppercase tracking-wide text-duskvorn-red">
                 {t(TYPE_LABEL_KEYS[challenge.type])}
               </p>
               <h1 className="text-xl font-bold text-gray-900 dark:text-white mt-1">{challenge.title}</h1>
@@ -164,7 +164,7 @@ export default function PlayChallengePage() {
                   <button
                     type="button"
                     onClick={() => setShowDuelPanel(true)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-zrp-red hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-duskvorn-red hover:underline"
                   >
                     <Swords className="w-4 h-4" />
                     {t("play.challengeFriend")}
@@ -179,7 +179,7 @@ export default function PlayChallengePage() {
                       type="button"
                       disabled={!opponent || sendingDuel}
                       onClick={sendDuel}
-                      className="self-start px-4 py-2 rounded-full bg-zrp-red text-white font-semibold text-sm hover:bg-red-600 transition disabled:opacity-40"
+                      className="self-start px-4 py-2 rounded-full bg-duskvorn-red text-white font-semibold text-sm hover:bg-red-600 transition disabled:opacity-40"
                     >
                       {sendingDuel ? t("play.sendingChallenge") : t("play.sendChallenge")}
                     </button>
@@ -227,18 +227,18 @@ export default function PlayChallengePage() {
           </>
         ) : result.waitingForOpponent ? (
           <div className="text-center py-8">
-            <Swords className="w-10 h-10 text-zrp-red mx-auto mb-3" />
+            <Swords className="w-10 h-10 text-duskvorn-red mx-auto mb-3" />
             <p className="text-lg font-bold text-gray-900 dark:text-white">
               {t("play.yourScore")}: {result.score}/{result.maxScore}
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">{t("play.waitingForOpponent")}</p>
-            <Link href="/play/duels" className="inline-block mt-4 text-zrp-red font-semibold hover:underline">
+            <Link href="/play/duels" className="inline-block mt-4 text-duskvorn-red font-semibold hover:underline">
               {t("play.viewDuels")}
             </Link>
           </div>
         ) : (
           <div className="text-center py-4">
-            <Trophy className="w-12 h-12 text-zrp-red mx-auto mb-3" />
+            <Trophy className="w-12 h-12 text-duskvorn-red mx-auto mb-3" />
             <p className="text-2xl font-extrabold text-gray-900 dark:text-white">
               {result.score}/{result.maxScore}
             </p>
@@ -278,7 +278,7 @@ export default function PlayChallengePage() {
                 type="button"
                 onClick={shareResult}
                 disabled={shared || sharing}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-zrp-red text-white font-semibold hover:bg-red-600 transition text-sm disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-red-600 transition text-sm disabled:opacity-50"
               >
                 <Share2 className="w-4 h-4" />
                 {shared ? t("play.shareSuccess") : sharing ? t("play.sharing") : t("play.shareResult")}

@@ -114,13 +114,13 @@ export default function CallComponent({
             <div className="flex items-center justify-center h-full text-white text-2xl">
               {isIncoming ? (
                 <div className="text-center">
-                  <div className="w-24 h-24 rounded-full bg-zrp-red/30 flex items-center justify-center mx-auto text-6xl animate-pulse">
+                  <div className="w-24 h-24 rounded-full bg-duskvorn-red/30 flex items-center justify-center mx-auto text-6xl animate-pulse">
                     📞
                   </div>
                 </div>
               ) : isConnecting ? (
                 <div className="text-center">
-                  <div className="w-12 h-12 border-4 border-zrp-red border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                  <div className="w-12 h-12 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin mx-auto mb-4" />
                   <p className="text-gray-400">Connecting...</p>
                 </div>
               ) : !isVideo ? (
@@ -129,7 +129,7 @@ export default function CallComponent({
                 // whose camera the user toggled off) would be a
                 // nonsensical, confusing message here.
                 <div className="text-center">
-                  <div className="w-24 h-24 rounded-full bg-zrp-red/30 flex items-center justify-center mx-auto text-6xl">
+                  <div className="w-24 h-24 rounded-full bg-duskvorn-red/30 flex items-center justify-center mx-auto text-6xl">
                     📞
                   </div>
                 </div>

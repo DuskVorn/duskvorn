@@ -25,7 +25,7 @@ function call(body: unknown, secret?: string) {
   const headers = new Headers({ "content-type": "application/json" });
   if (secret !== undefined) headers.set("authorization", `Bearer ${secret}`);
   return POST(
-    new NextRequest("https://zrp.one/api/internal/call-push", {
+    new NextRequest("https://www.duskvorn.com/api/internal/call-push", {
       method: "POST",
       headers,
       body: JSON.stringify(body),

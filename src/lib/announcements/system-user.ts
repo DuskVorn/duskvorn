@@ -15,11 +15,11 @@ import { prisma } from "@/lib/db";
  * of accidental mass-delete this feature has to avoid causing.
  *
  * Instead, every announcement notification is attributed to one fixed,
- * reserved system account ("ZRP"), created lazily and idempotently the
+ * reserved system account ("DuskVorn"), created lazily and idempotently the
  * first time it's needed. This is a plain User row - no schema change,
  * no second actor concept, and it shows up in the notification center
  * exactly like any other notification's `fromUser`, which is also the
- * correct UX (an announcement is "from ZRP", not from whichever admin
+ * correct UX (an announcement is "from DuskVorn", not from whichever admin
  * happened to click Send).
  */
 const SYSTEM_EMAIL = "system-announcements@zrp.internal";
@@ -47,7 +47,7 @@ export async function getAnnouncementSystemUserId(): Promise<string> {
         // Unusable random credential - this account never logs in, it
         // exists only to be the `fromUser` of broadcast notifications.
         password: crypto.randomBytes(32).toString("hex"),
-        name: "ZRP",
+        name: "DuskVorn",
         emailVerified: new Date(),
       },
       select: { id: true },

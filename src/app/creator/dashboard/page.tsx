@@ -76,9 +76,9 @@ const Button = ({
   type?: "button" | "submit" | "reset";
 }) => {
   const base =
-    "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red disabled:opacity-50 disabled:pointer-events-none px-4 py-2";
+    "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red disabled:opacity-50 disabled:pointer-events-none px-4 py-2";
   const variants = {
-    default: "bg-zrp-red text-white hover:bg-zrp-darkRed",
+    default: "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed",
     outline: "border border-gray-300 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-700",
     destructive: "bg-red-600 text-white hover:bg-red-700",
   };
@@ -98,7 +98,7 @@ const Button = ({
 const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input
     {...props}
-    className={`flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 ${props.className || ""}`}
+    className={`flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 ${props.className || ""}`}
   />
 );
 
@@ -240,7 +240,7 @@ export default function CreatorDashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-zrp-red" />
+        <Loader2 className="w-8 h-8 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -322,7 +322,7 @@ export default function CreatorDashboard() {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition ${
               activeTab === tab.id
-                ? "border-zrp-red text-zrp-red"
+                ? "border-duskvorn-red text-duskvorn-red"
                 : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
             }`}
           >
@@ -362,7 +362,7 @@ export default function CreatorDashboard() {
                   });
                   if (res.ok) fetchDashboard();
                 }}
-                className="w-4 h-4 text-zrp-red focus:ring-zrp-red"
+                className="w-4 h-4 text-duskvorn-red focus:ring-duskvorn-red"
               />
               {t("creatorDash.tipsLabel")}
             </label>
@@ -378,7 +378,7 @@ export default function CreatorDashboard() {
                   });
                   if (res.ok) fetchDashboard();
                 }}
-                className="w-4 h-4 text-zrp-red focus:ring-zrp-red"
+                className="w-4 h-4 text-duskvorn-red focus:ring-duskvorn-red"
               />
               {t("creatorDash.premiumPostsLabel")}
             </label>
@@ -474,7 +474,7 @@ export default function CreatorDashboard() {
       {activeTab === "content" && (
         studioLoading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-6 h-6 animate-spin text-zrp-red" />
+            <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" />
           </div>
         ) : studioData ? (
           <ContentPerformanceTab
@@ -490,7 +490,7 @@ export default function CreatorDashboard() {
       {activeTab === "audience" && (
         studioLoading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-6 h-6 animate-spin text-zrp-red" />
+            <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" />
           </div>
         ) : studioData ? (
           <AudienceGrowthTab

@@ -11,8 +11,8 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
  * Same manual "send from your own wallet app, then paste the
  * transaction signature" flow as TipModal (see that file for why:
  * no wallet-adapter dependency in this app). The deposit address
- * shown here is ZRP's platform wallet - the same address every
- * on-chain payment on ZRP settles to (tips, premium purchases, and
+ * shown here is DuskVorn's platform wallet - the same address every
+ * on-chain payment on DuskVorn settles to (tips, premium purchases, and
  * now HELP contributions) - never a per-campaign address. The
  * backend verifies the transaction landed there before crediting
  * anything, exactly like /api/creator/tip.
@@ -98,7 +98,7 @@ export default function ContributeModal({ campaignId, campaignTitle, onClose, on
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-zrp-deepBlack">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-duskvorn-deepBlack">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("help.contributeTitle", { title: campaignTitle })}</h2>
           <button type="button" onClick={onClose} disabled={loading} className="rounded p-3 hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-gray-800" aria-label={t("help.close")}>

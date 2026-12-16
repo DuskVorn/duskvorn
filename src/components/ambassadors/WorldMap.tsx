@@ -25,7 +25,7 @@ import type { MyAmbassadorStatus } from "@/lib/ambassadors/entry";
  * Geometry source: /data/world-countries-50m.json (Natural Earth via
  * the `world-atlas` package, MIT license, copied into public/ once -
  * see the PR description for exactly how). It draws 241 distinct
- * landmasses; 235 of ZRP's 250 canonical ISO countries have a
+ * landmasses; 235 of DuskVorn's 250 canonical ISO countries have a
  * distinguishable shape in it at this resolution. The 15 that don't
  * (Bouvet Island, Christmas Island, Tokelau, several small Caribbean/
  * Indian-Ocean territories, ...) are real countries too small to
@@ -43,7 +43,7 @@ import type { MyAmbassadorStatus } from "@/lib/ambassadors/entry";
  * the map.
  *
  * Hover recoloring is done in CSS (globals.css, scoped to
- * .zrp-world-map), not by recomputing fill in React state on every
+ * .duskvorn-world-map), not by recomputing fill in React state on every
  * mouse-move - 241 SVG paths is exactly the kind of surface where that
  * would matter for the "no unnecessary continuous work" requirement.
  * React state here only tracks which country is hovered for the
@@ -64,7 +64,7 @@ function fillFor(ambassadors: number, resolvable: boolean, isDark: boolean): str
   if (ambassadors === 0) return isDark ? "#27272a" : "#e4e4e7";
   if (ambassadors < 3) return "#fca5a5"; // red-300
   if (ambassadors < 10) return "#f87171"; // red-400
-  return "#B10000"; // zrp-darkRed - an established presence
+  return "#B10000"; // duskvorn-darkRed - an established presence
 }
 
 export default function WorldMap({ countries, myStatus }: WorldMapProps) {
@@ -105,7 +105,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
   return (
     <div className="relative">
       <div
-        className="zrp-world-map overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-zrp-charcoal/40"
+        className="duskvorn-world-map overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/40"
         onMouseLeave={handleLeave}
       >
         <ComposableMap
@@ -167,7 +167,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
       {/* Zoom controls - the only chrome the map needs; panning is
           native pinch/drag via ZoomableGroup. Keyboard users reach
           every country through the Explorer below instead. */}
-      <div className="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-700 dark:bg-zrp-charcoal/90">
+      <div className="absolute bottom-3 right-3 flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white/90 shadow-sm backdrop-blur dark:border-gray-700 dark:bg-duskvorn-charcoal/90">
         <button
           type="button"
           onClick={() => setZoom((z) => Math.min(6, z + 1))}
@@ -191,7 +191,7 @@ export default function WorldMap({ countries, myStatus }: WorldMapProps) {
           straight to the full CountryPanel below instead. */}
       {hoveredCountry && tooltipPos && (
         <div
-          className="pointer-events-none fixed z-40 hidden -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm shadow-xl dark:border-gray-700 dark:bg-zrp-charcoal sm:block"
+          className="pointer-events-none fixed z-40 hidden -translate-x-1/2 -translate-y-[calc(100%+12px)] rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm shadow-xl dark:border-gray-700 dark:bg-duskvorn-charcoal sm:block"
           style={{ left: tooltipPos.x, top: tooltipPos.y }}
         >
           <p className="font-semibold text-gray-900 dark:text-white">{hoveredCountry.name}</p>

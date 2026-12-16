@@ -90,7 +90,7 @@ export default function EmailPreferences() {
   if (loading) {
     return (
       <div className="flex justify-center py-4">
-        <Loader2 className="w-6 h-6 animate-spin text-zrp-red" />
+        <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -106,7 +106,7 @@ export default function EmailPreferences() {
             onClick={() => handleToggle(key)}
             disabled={saving === key}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
-              value ? "bg-zrp-red" : "bg-gray-300 dark:bg-gray-600"
+              value ? "bg-duskvorn-red" : "bg-gray-300 dark:bg-gray-600"
             } ${saving === key ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
           >
             <span

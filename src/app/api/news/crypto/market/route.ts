@@ -19,7 +19,7 @@ export async function GET() {
     const result = await getCachedCryptoMarketData();
 
     if (!result.ok) {
-      console.error("ZRP crypto market data unavailable:", result.error);
+      console.error("DuskVorn crypto market data unavailable:", result.error);
       return NextResponse.json(
         { success: false, error: "Market data is temporarily unavailable" },
         { status: 503, headers: { "Cache-Control": "no-store" } }
@@ -43,7 +43,7 @@ export async function GET() {
       }
     );
   } catch (error) {
-    console.error("ZRP crypto market data route error:", error);
+    console.error("DuskVorn crypto market data route error:", error);
     return NextResponse.json(
       { success: false, error: "Market data is temporarily unavailable" },
       { status: 503, headers: { "Cache-Control": "no-store" } }

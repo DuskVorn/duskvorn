@@ -24,7 +24,7 @@ const hasRealDatabaseUrl = !!process.env.DATABASE_URL && !process.env.DATABASE_U
 function ban(actorId: string, targetId: string, body?: unknown) {
   requireStaff.mockResolvedValue({ authorized: true, session: { user: { id: actorId, username: "actor" } } });
   return POST(
-    new NextRequest(`https://zrp.one/api/admin/users/${targetId}/ban`, {
+    new NextRequest(`https://www.duskvorn.com/api/admin/users/${targetId}/ban`, {
       method: "POST",
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     }),

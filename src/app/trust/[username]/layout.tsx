@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   const displayName = user.name || user.username;
   const title = `${displayName}'s Trust Passport`;
-  const description = `View @${user.username}'s Trust Passport on ZRP Social - account verification and trust signals.`;
+  const description = `View @${user.username}'s Trust Passport on DuskVorn Social - account verification and trust signals.`;
 
   const path = `/trust/${user.username}`;
 
@@ -38,7 +38,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: path },
     ...buildSocialMetadata({
-      title: `${title} | ZRP Social`,
+      title: `${title} | DuskVorn Social`,
       description,
       path,
     }),

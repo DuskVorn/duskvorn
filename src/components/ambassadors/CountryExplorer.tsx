@@ -72,7 +72,7 @@ export default function CountryExplorer({ countries, loading, myStatus }: Countr
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("ambassadors.map.searchPlaceholder")}
-            className="w-full rounded-full border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-zrp-red dark:border-gray-700 dark:bg-zrp-charcoal dark:text-white"
+            className="w-full rounded-full border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-duskvorn-red dark:border-gray-700 dark:bg-duskvorn-charcoal dark:text-white"
           />
         </div>
 
@@ -83,7 +83,7 @@ export default function CountryExplorer({ countries, loading, myStatus }: Countr
           id="ambassador-region-filter"
           value={region}
           onChange={(e) => setRegion(e.target.value as ZrpRegion | "ALL")}
-          className="rounded-full border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-zrp-red dark:border-gray-700 dark:bg-zrp-charcoal dark:text-white"
+          className="rounded-full border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-duskvorn-red dark:border-gray-700 dark:bg-duskvorn-charcoal dark:text-white"
         >
           <option value="ALL">{t("ambassadors.map.allRegions")}</option>
           {REGIONS.map((r) => (
@@ -119,7 +119,7 @@ export default function CountryExplorer({ countries, loading, myStatus }: Countr
               type="button"
               role="listitem"
               onClick={() => setSelected(country)}
-              className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-left transition hover:border-zrp-red/40 hover:bg-red-50/40 dark:border-gray-800 dark:bg-zrp-charcoal dark:hover:bg-zrp-red/5"
+              className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-left transition hover:border-duskvorn-red/40 hover:bg-red-50/40 dark:border-gray-800 dark:bg-duskvorn-charcoal dark:hover:bg-duskvorn-red/5"
             >
               <span className="text-xl leading-none" aria-hidden="true">
                 {flagEmoji(country.code)}
@@ -130,7 +130,7 @@ export default function CountryExplorer({ countries, loading, myStatus }: Countr
               <span
                 className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
                   country.ambassadors > 0
-                    ? "bg-zrp-red/10 text-zrp-red"
+                    ? "bg-duskvorn-red/10 text-duskvorn-red"
                     : "bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500"
                 }`}
               >

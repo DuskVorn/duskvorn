@@ -67,7 +67,7 @@ export default function AdminGiftAnalyticsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center gap-2">
-        <BarChart3 className="h-6 w-6 text-zrp-red" />
+        <BarChart3 className="h-6 w-6 text-duskvorn-red" />
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("adminLiveGifts.analyticsTitle")}</h1>
       </div>
 
@@ -83,7 +83,7 @@ export default function AdminGiftAnalyticsPage() {
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-zrp-red" />
+          <Loader2 className="h-8 w-8 animate-spin text-duskvorn-red" />
         </div>
       ) : error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-900/40 dark:bg-red-900/10 dark:text-red-400">
@@ -105,7 +105,7 @@ export default function AdminGiftAnalyticsPage() {
               <h2 className="mb-2 text-sm font-semibold text-gray-700 dark:text-gray-300">{t("adminLiveGifts.statAudioVsVideo")}</h2>
               <div className="flex h-3 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-700">
                 <div
-                  className="h-full bg-zrp-red"
+                  className="h-full bg-duskvorn-red"
                   style={{ width: `${(data.audioCount / Math.max(1, data.audioCount + data.videoCount)) * 100}%` }}
                 />
                 <div
@@ -128,7 +128,7 @@ export default function AdminGiftAnalyticsPage() {
                 {data.dailyTrend.map((d) => (
                   <div key={d.date} className="group relative flex-1" title={`${d.date}: ${d.coins}`}>
                     <div
-                      className="w-full rounded-t bg-zrp-red/70 transition hover:bg-zrp-red"
+                      className="w-full rounded-t bg-duskvorn-red/70 transition hover:bg-duskvorn-red"
                       style={{ height: `${Math.max(2, (d.coins / maxDayCoins) * 100)}%` }}
                     />
                   </div>

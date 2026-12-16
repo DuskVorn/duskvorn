@@ -35,15 +35,15 @@ export default function PrivacyPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
 
         {/* ─────────────────────────────────────────────────────────────
             HERO
         ───────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-16 sm:py-20 px-4">
+        <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-zrp-red/20 rounded-full blur-3xl" />
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
             <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-black/30 rounded-full blur-3xl" />
           </div>
 
@@ -112,28 +112,28 @@ export default function PrivacyPage() {
 
           <div className="max-w-5xl mx-auto">
 
-            <div className="rounded-2xl border border-zrp-red/20 bg-zrp-red/5 dark:bg-zrp-red/10 p-5 sm:p-6">
+            <div className="rounded-2xl border border-duskvorn-red/20 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 p-5 sm:p-6">
 
               <div className="flex items-start gap-4">
 
-                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-zrp-red/10 dark:bg-zrp-red/20 flex items-center justify-center text-zrp-red">
+                <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-duskvorn-red/10 dark:bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red">
                   🔒
                 </div>
 
                 <div>
 
-                  <h2 className="font-orbitron font-bold text-zrp-charcoal dark:text-white">
+                  <h2 className="font-orbitron font-bold text-duskvorn-charcoal dark:text-white">
                     {t("privacy.promiseTitle")}
                   </h2>
 
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-zrp-charcoal/70 dark:text-white/70">
+                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-duskvorn-charcoal/70 dark:text-white/70">
                     {t("privacy.promiseDesc")}
                   </p>
 
                   <div className="mt-3">
                     <Link
                       href="/terms"
-                      className="text-sm font-semibold text-zrp-red hover:underline"
+                      className="text-sm font-semibold text-duskvorn-red hover:underline"
                     >
                       {t("privacy.readTerms")}
                     </Link>
@@ -161,9 +161,9 @@ export default function PrivacyPage() {
 
               <div className="sticky top-24">
 
-                <div className="bg-zrp-silver/10 dark:bg-zrp-charcoal/40 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-2xl p-5">
+                <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-2xl p-5">
 
-                  <h2 className="font-orbitron font-bold text-sm uppercase tracking-wider text-zrp-charcoal dark:text-white mb-4">
+                  <h2 className="font-orbitron font-bold text-sm uppercase tracking-wider text-duskvorn-charcoal dark:text-white mb-4">
                     {t("privacy.guideHeading")}
                   </h2>
 
@@ -173,9 +173,9 @@ export default function PrivacyPage() {
                       <a
                         key={section.id}
                         href={`#${section.id}`}
-                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-zrp-charcoal/65 dark:text-white/60 hover:text-zrp-red hover:bg-zrp-red/5 transition"
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-duskvorn-charcoal/65 dark:text-white/60 hover:text-duskvorn-red hover:bg-duskvorn-red/5 transition"
                       >
-                        <span className="font-orbitron text-[10px] text-zrp-red/70">
+                        <span className="font-orbitron text-[10px] text-duskvorn-red/70">
                           {section.number}
                         </span>
 
@@ -681,7 +681,7 @@ export default function PrivacyPage() {
                     {t("privacy.moderation.p2")}
                   </Text>
 
-                  <div className="rounded-2xl bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack p-6 sm:p-8 text-white">
+                  <div className="rounded-2xl bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack p-6 sm:p-8 text-white">
 
                     <div className="flex items-start gap-4">
 
@@ -717,17 +717,17 @@ export default function PrivacyPage() {
                     title={t("privacy.h.charity")}
                   />
 
-                  <div className="rounded-2xl border border-zrp-red/20 bg-zrp-red/5 dark:bg-zrp-red/10 p-6 sm:p-8">
+                  <div className="rounded-2xl border border-duskvorn-red/20 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 p-6 sm:p-8">
 
                     <div className="flex flex-col sm:flex-row items-start gap-6">
 
                       <div className="flex-shrink-0">
 
-                        <div className="text-5xl font-orbitron font-bold text-zrp-red">
+                        <div className="text-5xl font-orbitron font-bold text-duskvorn-red">
                           35%
                         </div>
 
-                        <div className="text-xs uppercase tracking-wider text-zrp-charcoal/50 dark:text-white/50 mt-1">
+                        <div className="text-xs uppercase tracking-wider text-duskvorn-charcoal/50 dark:text-white/50 mt-1">
                           {t("privacy.charity.profitLabel")}
                         </div>
 
@@ -735,15 +735,15 @@ export default function PrivacyPage() {
 
                       <div>
 
-                        <h3 className="text-xl font-orbitron font-bold text-zrp-charcoal dark:text-white">
+                        <h3 className="text-xl font-orbitron font-bold text-duskvorn-charcoal dark:text-white">
                           {t("privacy.charity.title")}
                         </h3>
 
-                        <p className="mt-2 text-zrp-charcoal/70 dark:text-white/70 leading-relaxed">
+                        <p className="mt-2 text-duskvorn-charcoal/70 dark:text-white/70 leading-relaxed">
                           {t("privacy.charity.p1")}
                         </p>
 
-                        <p className="mt-3 text-sm text-zrp-charcoal/60 dark:text-white/55">
+                        <p className="mt-3 text-sm text-duskvorn-charcoal/60 dark:text-white/55">
                           {t("privacy.charity.p2")}
                         </p>
 
@@ -841,21 +841,21 @@ export default function PrivacyPage() {
                 </section>
 
                 {/* Privacy Summary */}
-                <section className="rounded-2xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/10 dark:bg-zrp-charcoal/30 p-6 sm:p-8">
+                <section className="rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 p-6 sm:p-8">
 
                   <div className="flex items-center gap-3 mb-6">
 
-                    <div className="w-10 h-10 rounded-xl bg-zrp-red/10 flex items-center justify-center text-zrp-red">
+                    <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red">
                       🔒
                     </div>
 
                     <div>
 
-                      <h2 className="text-2xl font-orbitron font-bold text-zrp-charcoal dark:text-white">
+                      <h2 className="text-2xl font-orbitron font-bold text-duskvorn-charcoal dark:text-white">
                         {t("privacy.summary.title")}
                       </h2>
 
-                      <p className="text-sm text-zrp-charcoal/60 dark:text-white/60 mt-1">
+                      <p className="text-sm text-duskvorn-charcoal/60 dark:text-white/60 mt-1">
                         {t("privacy.summary.subtitle")}
                       </p>
 
@@ -910,7 +910,7 @@ export default function PrivacyPage() {
         {/* ─────────────────────────────────────────────────────────────
             BOTTOM CTA
         ───────────────────────────────────────────────────────────── */}
-        <section className="bg-gradient-to-br from-zrp-darkRed to-zrp-deepBlack py-14 px-4">
+        <section className="bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-14 px-4">
 
           <div className="max-w-3xl mx-auto text-center">
 
@@ -932,7 +932,7 @@ export default function PrivacyPage() {
 
             <a
               href="mailto:legal@duskvorn.com"
-              className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-zrp-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
+              className="inline-flex items-center justify-center mt-6 px-7 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-100 transition font-inter"
             >
               {t("privacy.cta.button")}
             </a>
@@ -960,19 +960,19 @@ function SectionHeader({
   return (
     <div className="flex items-start gap-4 mb-6">
 
-      <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-zrp-red/10 dark:bg-zrp-red/15 flex items-center justify-center">
-        <span className="font-orbitron font-bold text-xs text-zrp-red">
+      <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-duskvorn-red/10 dark:bg-duskvorn-red/15 flex items-center justify-center">
+        <span className="font-orbitron font-bold text-xs text-duskvorn-red">
           {number}
         </span>
       </div>
 
       <div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold font-orbitron text-zrp-charcoal dark:text-white leading-tight">
+        <h2 className="text-2xl sm:text-3xl font-bold font-orbitron text-duskvorn-charcoal dark:text-white leading-tight">
           {title}
         </h2>
 
-        <div className="mt-3 w-12 h-0.5 bg-zrp-red rounded-full" />
+        <div className="mt-3 w-12 h-0.5 bg-duskvorn-red rounded-full" />
 
       </div>
 
@@ -986,7 +986,7 @@ function Text({
   children: React.ReactNode;
 }) {
   return (
-    <p className="text-[15px] sm:text-base leading-7 text-zrp-charcoal/75 dark:text-white/70 mb-4">
+    <p className="text-[15px] sm:text-base leading-7 text-duskvorn-charcoal/75 dark:text-white/70 mb-4">
       {children}
     </p>
   );
@@ -1003,11 +1003,11 @@ function BulletList({
       {items.map((item, index) => (
         <li
           key={index}
-          className="flex items-start gap-3 text-[15px] sm:text-base leading-7 text-zrp-charcoal/75 dark:text-white/70"
+          className="flex items-start gap-3 text-[15px] sm:text-base leading-7 text-duskvorn-charcoal/75 dark:text-white/70"
         >
 
-          <span className="flex-shrink-0 w-5 h-5 mt-1 rounded-full bg-zrp-red/10 dark:bg-zrp-red/15 flex items-center justify-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-zrp-red" />
+          <span className="flex-shrink-0 w-5 h-5 mt-1 rounded-full bg-duskvorn-red/10 dark:bg-duskvorn-red/15 flex items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-duskvorn-red" />
           </span>
 
           <span>{item}</span>
@@ -1030,8 +1030,8 @@ function Callout({
     <div
       className={
         variant === "red"
-          ? "mt-6 rounded-xl border border-zrp-red/25 bg-zrp-red/5 dark:bg-zrp-red/10 px-5 py-4 text-sm leading-6 text-zrp-charcoal/80 dark:text-white/75"
-          : "mt-6 rounded-xl border border-zrp-silver/40 dark:border-zrp-charcoal bg-zrp-silver/10 dark:bg-zrp-charcoal/40 px-5 py-4 text-sm leading-6 text-zrp-charcoal/75 dark:text-white/70"
+          ? "mt-6 rounded-xl border border-duskvorn-red/25 bg-duskvorn-red/5 dark:bg-duskvorn-red/10 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/80 dark:text-white/75"
+          : "mt-6 rounded-xl border border-duskvorn-silver/40 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 px-5 py-4 text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70"
       }
     >
       {children}
@@ -1049,17 +1049,17 @@ function DataCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/10 dark:bg-zrp-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <div className="text-2xl mb-3">
         {icon}
       </div>
 
-      <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white">
+      <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
         {title}
       </h3>
 
-      <p className="mt-2 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+      <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
         {text}
       </p>
 
@@ -1075,13 +1075,13 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/10 dark:bg-zrp-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
-      <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white">
+      <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
         {title}
       </h3>
 
-      <p className="mt-2 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+      <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
         {text}
       </p>
 
@@ -1097,19 +1097,19 @@ function LegalBasisCard({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-4 rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-white dark:bg-zrp-charcoal/30 p-5">
+    <div className="flex items-start gap-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-white dark:bg-duskvorn-charcoal/30 p-5">
 
-      <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-zrp-red/10 flex items-center justify-center text-zrp-red font-bold text-sm">
+      <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold text-sm">
         ✓
       </div>
 
       <div>
 
-        <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white">
+        <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
           {title}
         </h3>
 
-        <p className="mt-1 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+        <p className="mt-1 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
           {text}
         </p>
 
@@ -1129,17 +1129,17 @@ function SecurityCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/10 dark:bg-zrp-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
       <div className="text-2xl mb-3">
         {icon}
       </div>
 
-      <h3 className="font-orbitron font-bold text-base text-zrp-charcoal dark:text-white">
+      <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
         {title}
       </h3>
 
-      <p className="mt-2 text-sm leading-6 text-zrp-charcoal/70 dark:text-white/65">
+      <p className="mt-2 text-sm leading-6 text-duskvorn-charcoal/70 dark:text-white/65">
         {text}
       </p>
 
@@ -1155,19 +1155,19 @@ function RightCard({
   text: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-white dark:bg-zrp-deepBlack/50 border border-zrp-silver/20 dark:border-zrp-charcoal p-4">
+    <div className="flex items-start gap-3 rounded-xl bg-white dark:bg-duskvorn-deepBlack/50 border border-duskvorn-silver/20 dark:border-duskvorn-charcoal p-4">
 
-      <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-zrp-red/10 flex items-center justify-center text-zrp-red font-bold">
+      <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold">
         ✓
       </span>
 
       <div>
 
-        <h3 className="font-semibold text-sm text-zrp-charcoal dark:text-white">
+        <h3 className="font-semibold text-sm text-duskvorn-charcoal dark:text-white">
           {title}
         </h3>
 
-        <p className="mt-1 text-xs leading-5 text-zrp-charcoal/60 dark:text-white/55">
+        <p className="mt-1 text-xs leading-5 text-duskvorn-charcoal/60 dark:text-white/55">
           {text}
         </p>
 
@@ -1185,19 +1185,19 @@ function PrincipleCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl bg-white dark:bg-zrp-deepBlack/50 border border-zrp-silver/20 dark:border-zrp-charcoal p-4">
+    <div className="rounded-xl bg-white dark:bg-duskvorn-deepBlack/50 border border-duskvorn-silver/20 dark:border-duskvorn-charcoal p-4">
 
       <div className="flex items-center gap-2">
 
-        <span className="w-2 h-2 rounded-full bg-zrp-red" />
+        <span className="w-2 h-2 rounded-full bg-duskvorn-red" />
 
-        <h3 className="font-orbitron font-bold text-sm text-zrp-charcoal dark:text-white">
+        <h3 className="font-orbitron font-bold text-sm text-duskvorn-charcoal dark:text-white">
           {title}
         </h3>
 
       </div>
 
-      <p className="mt-2 text-xs leading-5 text-zrp-charcoal/60 dark:text-white/55">
+      <p className="mt-2 text-xs leading-5 text-duskvorn-charcoal/60 dark:text-white/55">
         {text}
       </p>
 
@@ -1213,15 +1213,15 @@ function ContactCard({
   email: string;
 }) {
   return (
-    <div className="rounded-xl border border-zrp-silver/30 dark:border-zrp-charcoal bg-zrp-silver/10 dark:bg-zrp-charcoal/40 p-5">
+    <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
-      <div className="text-xs uppercase tracking-wider font-orbitron text-zrp-charcoal/50 dark:text-white/45">
+      <div className="text-xs uppercase tracking-wider font-orbitron text-duskvorn-charcoal/50 dark:text-white/45">
         {title}
       </div>
 
       <a
         href={`mailto:${email}`}
-        className="inline-block mt-2 text-zrp-red font-semibold hover:underline break-all"
+        className="inline-block mt-2 text-duskvorn-red font-semibold hover:underline break-all"
       >
         {email}
       </a>

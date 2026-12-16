@@ -24,7 +24,7 @@ export default function PlayXpBar({ level, progressRatio, xpIntoLevel, xpForLeve
       </div>
       <div className="h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-zrp-red to-zrp-darkRed transition-all"
+          className="h-full rounded-full bg-gradient-to-r from-duskvorn-red to-duskvorn-darkRed transition-all"
           style={{ width: `${pct}%` }}
         />
       </div>

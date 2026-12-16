@@ -35,16 +35,16 @@ describe("brand colour contrast (the reason primary is darkRed)", () => {
     expect(contrastRatio(WHITE, ZRP_RED)).toBeLessThan(4.5);
   });
 
-  it("white on zrp-darkRed passes AA comfortably", () => {
+  it("white on duskvorn-darkRed passes AA comfortably", () => {
     expect(contrastRatio(WHITE, ZRP_DARK_RED)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("primary resting fill is zrp-darkRed, with zrp-red kept for hover", () => {
+  it("primary resting fill is duskvorn-darkRed, with zrp-red kept for hover", () => {
     // Tokenised, not substring-matched: "hover:bg-zrp-red" contains
     // "bg-zrp-red", so a naive `not.toContain` would fail on the very
     // class it is meant to allow.
     const tokens = buttonClasses({ variant: "primary" }).split(/\s+/);
-    expect(tokens).toContain("bg-zrp-darkRed");
+    expect(tokens).toContain("bg-duskvorn-darkRed");
     expect(tokens).toContain("hover:bg-zrp-red");
     expect(tokens).not.toContain("bg-zrp-red");
   });

@@ -393,7 +393,7 @@ export default function LiveVideoRoomPage() {
         <button
           type="button"
           onClick={leaveRoom}
-          className="mt-6 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-zrp-red text-white font-semibold hover:bg-zrp-darkRed transition text-sm"
+          className="mt-6 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-duskvorn-red text-white font-semibold hover:bg-duskvorn-darkRed transition text-sm"
         >
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           {t("liveVideo.backToLiveVideo")}
@@ -406,7 +406,7 @@ export default function LiveVideoRoomPage() {
     return (
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
         <p className="text-gray-600 dark:text-gray-300 mb-4">{loadError}</p>
-        <button type="button" onClick={leaveRoom} className="text-sm font-semibold text-zrp-red hover:underline">
+        <button type="button" onClick={leaveRoom} className="text-sm font-semibold text-duskvorn-red hover:underline">
           {t("liveVideo.backToLiveVideo")}
         </button>
       </div>
@@ -416,7 +416,7 @@ export default function LiveVideoRoomPage() {
   if (!detail) {
     return (
       <div className="flex justify-center py-24" aria-busy="true">
-        <Loader2 className="w-8 h-8 text-zrp-red animate-spin" />
+        <Loader2 className="w-8 h-8 text-duskvorn-red animate-spin" />
       </div>
     );
   }
@@ -424,7 +424,7 @@ export default function LiveVideoRoomPage() {
   if (detail.room.status === "SCHEDULED") {
     return (
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
-        <VideoIcon className="w-10 h-10 mx-auto text-zrp-red mb-4" aria-hidden="true" />
+        <VideoIcon className="w-10 h-10 mx-auto text-duskvorn-red mb-4" aria-hidden="true" />
         {detail.room.scheduledAt && (
           <p className="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-2">
             {t("liveReminders.scheduledFor", {
@@ -486,8 +486,8 @@ export default function LiveVideoRoomPage() {
       </button>
 
       <div className="mb-2 flex items-center gap-2">
-        <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-zrp-red">
-          <span className="w-1.5 h-1.5 rounded-full bg-zrp-red animate-pulse" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-duskvorn-red">
+          <span className="w-1.5 h-1.5 rounded-full bg-duskvorn-red animate-pulse" aria-hidden="true" />
           {t("liveAudio.liveNow")}
         </span>
         {connection === "connecting" && (
@@ -500,13 +500,13 @@ export default function LiveVideoRoomPage() {
       )}
 
       {connection === "error" && (
-        <p role="alert" className="mt-3 text-sm text-zrp-red">
+        <p role="alert" className="mt-3 text-sm text-duskvorn-red">
           {connectionError}
         </p>
       )}
 
       {amAuthority && pendingRequesterIds.length > 0 && (
-        <div className="mt-5 p-4 rounded-2xl border border-zrp-red/30 bg-zrp-red/5">
+        <div className="mt-5 p-4 rounded-2xl border border-duskvorn-red/30 bg-duskvorn-red/5">
           <p className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
             {t("liveVideo.pendingRequests", { n: pendingRequesterIds.length })}
           </p>
@@ -530,7 +530,7 @@ export default function LiveVideoRoomPage() {
                     onClick={() => resolveRequest(userId, true)}
                     disabled={actionBusyId === userId}
                     aria-label={t("liveAudio.approve")}
-                    className="p-1.5 rounded-full bg-zrp-red text-white hover:bg-zrp-darkRed transition disabled:opacity-50"
+                    className="p-1.5 rounded-full bg-duskvorn-red text-white hover:bg-duskvorn-darkRed transition disabled:opacity-50"
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -563,7 +563,7 @@ export default function LiveVideoRoomPage() {
                 <li key={p.user.id} className="flex flex-col gap-1">
                   <div
                     className={`relative aspect-video rounded-xl overflow-hidden bg-gray-900 ${
-                      isSpeakingNow ? "ring-2 ring-zrp-red" : ""
+                      isSpeakingNow ? "ring-2 ring-duskvorn-red" : ""
                     }`}
                   >
                     {/* Always mounted so its ref registers before any
@@ -602,7 +602,7 @@ export default function LiveVideoRoomPage() {
                     </div>
 
                     {roleBadge[p.role] && (
-                      <span className="absolute top-1 left-1.5 rounded bg-zrp-red px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                      <span className="absolute top-1 left-1.5 rounded bg-duskvorn-red px-1.5 py-0.5 text-[10px] font-semibold text-white">
                         {roleBadge[p.role]}
                       </span>
                     )}
@@ -677,7 +677,7 @@ export default function LiveVideoRoomPage() {
         />
       )}
 
-      <div className="fixed bottom-0 inset-x-0 lg:left-64 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-zrp-deepBlack/95 backdrop-blur px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className="fixed bottom-0 inset-x-0 lg:left-64 border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         {showLivePanels && (
           <div className="max-w-2xl mx-auto flex items-center gap-2 mb-2">
             <LiveReactionButton
@@ -714,7 +714,7 @@ export default function LiveVideoRoomPage() {
                 className={`inline-flex items-center justify-center p-2.5 rounded-full font-semibold transition disabled:opacity-50 ${
                   micEnabled
                     ? "bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900"
-                    : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                    : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                 }`}
               >
                 {micEnabled ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
@@ -727,7 +727,7 @@ export default function LiveVideoRoomPage() {
                 className={`inline-flex items-center justify-center p-2.5 rounded-full font-semibold transition disabled:opacity-50 ${
                   camEnabled
                     ? "bg-gray-900 text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900"
-                    : "bg-zrp-red text-white hover:bg-zrp-darkRed"
+                    : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                 }`}
               >
                 {camEnabled ? <VideoIcon className="w-4 h-4" /> : <VideoOff className="w-4 h-4" />}
@@ -739,7 +739,7 @@ export default function LiveVideoRoomPage() {
             <button
               type="button"
               onClick={requestToJoin}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-zrp-red text-zrp-red font-semibold text-sm hover:bg-zrp-red/10 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-duskvorn-red text-duskvorn-red font-semibold text-sm hover:bg-duskvorn-red/10 transition"
             >
               <Hand className="w-4 h-4" />
               {t("liveVideo.raiseHand")}
@@ -831,7 +831,7 @@ function ParticipantMenu({
       </button>
       {open && (
         <div
-          className="absolute z-10 mt-1 right-0 w-44 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-zrp-charcoal shadow-lg overflow-hidden text-left"
+          className="absolute z-10 mt-1 right-0 w-44 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-duskvorn-charcoal shadow-lg overflow-hidden text-left"
           onMouseLeave={() => setOpen(false)}
         >
           {participant.role === "LISTENER" ? (
@@ -876,7 +876,7 @@ function MenuButton({
       type="button"
       onClick={onClick}
       className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition ${
-        destructive ? "text-zrp-red" : "text-gray-700 dark:text-gray-200"
+        destructive ? "text-duskvorn-red" : "text-gray-700 dark:text-gray-200"
       }`}
     >
       <Icon className="w-4 h-4" aria-hidden="true" />

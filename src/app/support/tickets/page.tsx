@@ -21,7 +21,7 @@ interface Ticket {
 }
 
 const statusColors: Record<string, string> = {
-  OPEN: 'bg-zrp-red/10 text-zrp-red border-zrp-red/20',
+  OPEN: 'bg-duskvorn-red/10 text-duskvorn-red border-duskvorn-red/20',
   IN_PROGRESS: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
   AWAITING_REPLY: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20',
   RESOLVED: 'bg-green-500/10 text-green-500 border-green-500/20',
@@ -108,24 +108,24 @@ export default function MyTicketsPage() {
   if (loading) return <div className="p-8 text-center">{t('support.tickets.loadingTickets')}</div>;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zrp-deepBlack font-inter py-8 px-4">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter py-8 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-orbitron text-zrp-charcoal dark:text-white">
+          <h1 className="text-3xl font-orbitron text-duskvorn-charcoal dark:text-white">
             {t('support.tickets.pageTitle')}
           </h1>
           <Link
             href="/support"
-            className="px-4 py-2 bg-zrp-red text-white rounded-lg hover:bg-zrp-darkRed transition text-sm font-medium"
+            className="px-4 py-2 bg-duskvorn-red text-white rounded-lg hover:bg-duskvorn-darkRed transition text-sm font-medium"
           >
             + {t('settings.newTicket')}
           </Link>
         </div>
 
         {tickets.length === 0 ? (
-          <div className="text-center py-12 text-zrp-charcoal/50 dark:text-white/50">
+          <div className="text-center py-12 text-duskvorn-charcoal/50 dark:text-white/50">
             <p className="text-lg">{t('support.tickets.noTickets')}</p>
-            <Link href="/support" className="text-zrp-red hover:underline mt-2 inline-block">
+            <Link href="/support" className="text-duskvorn-red hover:underline mt-2 inline-block">
               {t('support.tickets.createFirst')} →
             </Link>
           </div>
@@ -137,17 +137,17 @@ export default function MyTicketsPage() {
               return (
                 <div
                   key={ticket.id}
-                  className="p-4 border border-zrp-silver/30 dark:border-zrp-charcoal rounded-xl hover:bg-zrp-silver/10 dark:hover:bg-zrp-charcoal/30 transition"
+                  className="p-4 border border-duskvorn-silver/30 dark:border-duskvorn-charcoal rounded-xl hover:bg-duskvorn-silver/10 dark:hover:bg-duskvorn-charcoal/30 transition"
                 >
                   <div className="flex items-start justify-between">
                     <Link
                       href={`/support/tickets/${ticket.id}`}
                       className="flex-1"
                     >
-                      <h3 className="font-semibold text-zrp-charcoal dark:text-white">
+                      <h3 className="font-semibold text-duskvorn-charcoal dark:text-white">
                         {ticket.subject}
                       </h3>
-                      <p className="text-sm text-zrp-charcoal/60 dark:text-white/60">
+                      <p className="text-sm text-duskvorn-charcoal/60 dark:text-white/60">
                         {t('support.tickets.categoryPrefix')} {categoryLabel(ticket.category)} · {t('support.tickets.createdPrefix')}{' '}
                         {new Date(ticket.createdAt).toLocaleDateString(getDateLocale(language))}
                       </p>
@@ -158,7 +158,7 @@ export default function MyTicketsPage() {
                       >
                         {statusLabels[ticket.status] || ticket.status.replace('_', ' ')}
                       </span>
-                      <span className="text-xs text-zrp-charcoal/50 dark:text-white/50">
+                      <span className="text-xs text-duskvorn-charcoal/50 dark:text-white/50">
                         {ticket._count.replies} {t('support.tickets.repliesSuffix')}
                       </span>
                       {isDeletable && (

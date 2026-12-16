@@ -831,7 +831,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               <button
                 onClick={() => handleReply(comment.id)}
                 disabled={!replyContent.trim() && !replyImageUrl}
-                className="flex-shrink-0 whitespace-nowrap px-3 py-1.5 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 transition"
+                className="flex-shrink-0 whitespace-nowrap px-3 py-1.5 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
               >
                 {t("action.reply")}
               </button>
@@ -996,7 +996,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
           <button
             type="submit"
             disabled={(!newComment.trim() && !newCommentImageUrl) || submitting}
-            className="flex-shrink-0 whitespace-nowrap bg-zrp-red text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-zrp-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center gap-1"
+            className="flex-shrink-0 whitespace-nowrap bg-zrp-red text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center gap-1"
           >
             <Send className="w-4 h-4" />
             {t("action.reply")}

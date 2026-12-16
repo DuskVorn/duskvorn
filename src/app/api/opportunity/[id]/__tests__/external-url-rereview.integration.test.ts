@@ -52,7 +52,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     function put(id: string, body: unknown) {
       return PUT(
-        new NextRequest(`https://zrp.one/api/opportunity/${id}`, {
+        new NextRequest(`https://www.duskvorn.com/api/opportunity/${id}`, {
           method: "PUT",
           body: JSON.stringify(body),
           headers: { "Content-Type": "application/json" },

@@ -11,7 +11,7 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
 
 /*
  * /ambassadors/apply - the real application form behind the hero's
- * "Become a ZRP Ambassador" CTA, and behind the "Become an Ambassador"
+ * "Become a DuskVorn Ambassador" CTA, and behind the "Become an Ambassador"
  * action on every country panel (which arrives here with ?country=CODE
  * pre-filled).
  *
@@ -153,14 +153,14 @@ export default function ApplyAmbassadorPage() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-zrp-red dark:border-gray-700 dark:bg-zrp-charcoal dark:text-white";
+    "w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-duskvorn-red dark:border-gray-700 dark:bg-duskvorn-charcoal dark:text-white";
   const labelClass = "mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300";
 
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
       <Link
         href="/ambassadors"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-zrp-red dark:text-gray-400"
+        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-duskvorn-red dark:text-gray-400"
       >
         <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
         {t("ambassadors.apply.backToAmbassadors")}
@@ -184,17 +184,17 @@ export default function ApplyAmbassadorPage() {
           <Loader2 className="h-6 w-6 animate-spin text-gray-400" aria-hidden="true" />
         </div>
       ) : !session ? (
-        <div className="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center dark:border-gray-800 dark:bg-zrp-charcoal">
+        <div className="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center dark:border-gray-800 dark:bg-duskvorn-charcoal">
           <p className="text-sm text-gray-600 dark:text-gray-400">{t("ambassadors.apply.requireLogin")}</p>
           <Link
             href={`/login?callbackUrl=${encodeURIComponent("/ambassadors/apply")}`}
-            className="mt-4 inline-flex items-center justify-center rounded-full bg-zrp-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zrp-darkRed"
+            className="mt-4 inline-flex items-center justify-center rounded-full bg-duskvorn-red px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
           >
             {t("nav.login")}
           </Link>
         </div>
       ) : success ? (
-        <div className="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center dark:border-gray-800 dark:bg-zrp-charcoal">
+        <div className="mt-8 rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center dark:border-gray-800 dark:bg-duskvorn-charcoal">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400">
             <Check className="h-6 w-6" aria-hidden="true" />
           </div>
@@ -398,7 +398,7 @@ export default function ApplyAmbassadorPage() {
             />
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-zrp-charcoal">
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-duskvorn-charcoal">
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {t("ambassadors.apply.codeOfConductLinkPrefix")}{" "}
               <Link href="/community-code#b-ambassador-code" className="legal-link" target="_blank">
@@ -412,7 +412,7 @@ export default function ApplyAmbassadorPage() {
                 required
                 checked={codeOfConductAccepted}
                 onChange={(e) => setCodeOfConductAccepted(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-zrp-red focus:ring-zrp-red dark:border-gray-700"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-duskvorn-red focus:ring-duskvorn-red dark:border-gray-700"
               />
               <span>{t("ambassadors.apply.codeOfConductCheckbox")}</span>
             </label>
@@ -421,7 +421,7 @@ export default function ApplyAmbassadorPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-zrp-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-zrp-darkRed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-duskvorn-red px-6 py-3 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
             {submitting ? t("ambassadors.apply.submitting") : t("ambassadors.apply.submit")}

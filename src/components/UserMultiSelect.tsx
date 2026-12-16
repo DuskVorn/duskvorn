@@ -110,9 +110,9 @@ export default function UserMultiSelect({
             <span
               key={user.id}
               role="listitem"
-              className="inline-flex items-center gap-1 pl-1 pr-1.5 py-1 rounded-full bg-zrp-red/10 text-zrp-red text-xs font-medium"
+              className="inline-flex items-center gap-1 pl-1 pr-1.5 py-1 rounded-full bg-duskvorn-red/10 text-duskvorn-red text-xs font-medium"
             >
-              <span className="w-5 h-5 rounded-full bg-zrp-red/20 overflow-hidden flex items-center justify-center text-[10px] font-bold flex-shrink-0">
+              <span className="w-5 h-5 rounded-full bg-duskvorn-red/20 overflow-hidden flex items-center justify-center text-[10px] font-bold flex-shrink-0">
                 {user.avatarUrl ? (
                   <img src={user.avatarUrl} alt="" className="w-full h-full object-cover" />
                 ) : (
@@ -124,7 +124,7 @@ export default function UserMultiSelect({
                 type="button"
                 onClick={() => remove(user.id)}
                 disabled={disabled}
-                className="rounded-full hover:bg-zrp-red/20 p-0.5 disabled:opacity-50"
+                className="rounded-full hover:bg-duskvorn-red/20 p-0.5 disabled:opacity-50"
                 aria-label={`Remove ${user.name || user.username}`}
               >
                 <X className="w-3 h-3" />
@@ -147,7 +147,7 @@ export default function UserMultiSelect({
             w-full pl-9 pr-9 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600
             bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white
             placeholder:text-gray-400 outline-none transition
-            focus:border-zrp-red focus:ring-2 focus:ring-zrp-red/20
+            focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/20
             disabled:opacity-50
           "
         />
@@ -193,7 +193,7 @@ export default function UserMultiSelect({
                   <span
                     className={`flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                       isSelected
-                        ? "bg-zrp-red border-zrp-red text-white"
+                        ? "bg-duskvorn-red border-duskvorn-red text-white"
                         : "border-gray-300 dark:border-gray-600"
                     }`}
                   >
