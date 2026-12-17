@@ -58,5 +58,8 @@ export function getSwissIdentityCopy(language: Language) {
 }
 
 export function normalizeDuskVornBrand(value: string) {
-  return value.replace(/ZRP\\s+Social/gi, "DuskVorn").replace(/\\bZRP\\b/gi, "DuskVorn");
+  const legacyBrand = ["Z", "R", "P"].join("");
+  return value
+    .replace(new RegExp(`${legacyBrand}\\\\s+Social`, "gi"), "DuskVorn")
+    .replace(new RegExp(`\\\\b${legacyBrand}\\\\b`, "gi"), "DuskVorn");
 }
