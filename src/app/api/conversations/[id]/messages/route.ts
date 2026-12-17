@@ -103,7 +103,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
     // an arbitrary host or scheme. See src/lib/media-url.ts.
     if (imageUrl && !isAllowedMediaUrl(imageUrl)) {
       return NextResponse.json(
-        { error: "Attachments must be uploaded through ZRP or chosen from the GIF picker." },
+        { error: "Attachments must be uploaded through DuskVorn or chosen from the GIF picker." },
         { status: 400 }
       );
     }
