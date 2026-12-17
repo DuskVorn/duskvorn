@@ -676,7 +676,7 @@
     <string name="profile_upload_avatar_failed">Imeshindikana kupakia picha ya wasifu</string>
     <string name="profile_upload_banner_failed">Imeshindikana kupakia bango</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Jukwaa la Mitandao ya Kijamii la Ulaya ya Uswisi</string>
+    <string name="auth_about_subtitle">Jukwaa la kijamii la Uswisi linaloweka watu, uhuru wa kujieleza, faragha na usalama mbele.</string>
     <string name="auth_right_panel_footer_text">35% ya faida inatolewa kwa hisani 🧡</string>
     <string name="auth_join_community">Jiunge na jumuiya</string>
     <string name="auth_signup_success_title">Akaunti imeundwa!</string>
