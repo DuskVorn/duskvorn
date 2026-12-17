@@ -1978,7 +1978,7 @@ export default function PostComposer({
                 sm:w-11
                 sm:h-11
                 rounded-full
-                bg-zrp-red/10
+                bg-duskvorn-red/10
                 flex
                 items-center
                 justify-center
