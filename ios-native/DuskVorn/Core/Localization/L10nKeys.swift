@@ -2492,7 +2492,7 @@ enum L10nKey: String, CaseIterable {
     case footerTransparency = "footer.transparency"
     /// en: "Charity"
     case footerCharity = "footer.charity"
-    /// en: "A Swiss-European social platform built around people, freedom of expression, privacy and security."
+    /// en: "A Swiss social platform built around people, freedom of expression, privacy and security."
     case aboutSubtitle = "about.subtitle"
     /// en: "All"
     case adminUsersStatusAll = "adminUsers.statusAll"
