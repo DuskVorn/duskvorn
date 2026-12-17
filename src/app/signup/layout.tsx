@@ -4,12 +4,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Sign Up",
   description:
-    "Create your DuskVorn Social account and join a Swiss-European social media platform.",
+    "Create your DuskVorn account and join a Swiss-European social media platform.",
   alternates: { canonical: "/signup" },
   robots: { index: true, follow: true },
   ...buildSocialMetadata({
-    title: "Sign Up | DuskVorn Social",
-    description: "Create your DuskVorn Social account and join a Swiss-European social media platform.",
+    title: "Sign Up | DuskVorn",
+    description: "Create your DuskVorn account and join a Swiss-European social media platform.",
     path: "/signup",
   }),
 };
