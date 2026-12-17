@@ -14,7 +14,7 @@ import { getDateLocale } from "@/lib/dateLocale";
 export default function GuidelinesPage() {
   const { t, language } = useLanguage();
 
-  const lastUpdated = new Date().toLocaleDateString(getDateLocale(language), {
+  const lastUpdated = new Date("2026-12-17T00:00:00Z").toLocaleDateString(getDateLocale(language), {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -34,7 +34,7 @@ export default function GuidelinesPage() {
               href="/"
               className="inline-flex items-center gap-2 text-white/80 hover:text-white transition font-inter text-sm mb-10"
             >
-              ← {t("help.backToZrp")}
+              ← {"DuskVorn"}
             </Link>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
