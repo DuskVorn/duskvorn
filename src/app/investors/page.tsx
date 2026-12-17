@@ -429,7 +429,7 @@ export default function InvestorsPage() {
         </section>
 
         {/* ─────────────────────────────────────────────────────── */}
-        {/* SWISS / EUROPEAN POSITIONING */}
+        {/* SWISS IDENTITY */}
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
