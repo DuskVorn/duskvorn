@@ -1016,6 +1016,11 @@ export const ABOUT_CONFIG: PageConfig = {
       body: [P("about.whyExistsP1"), P("about.whyExistsP2")],
     },
     {
+      id: "swiss-identity",
+      title: ["about.swissTitle"],
+      body: [P("about.swissP1")],
+    },
+    {
       id: "pillars",
       title: ["about.pillarsTitle"],
       body: [
