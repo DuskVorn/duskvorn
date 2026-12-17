@@ -118,6 +118,8 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
 
 def remove_context_fallback(source: str) -> str:
     start = source.find("// The translation catalog contains legacy")
+    if start < 0 and "normalizeBrand(" not in source:
+        return source
     end = source.find("function interpolate(", start)
     if start < 0 or end < 0:
         raise ValueError("LanguageContext normalizer boundaries not found")
@@ -137,6 +139,8 @@ def remove_context_fallback(source: str) -> str:
 
 def remove_ios_fallback(source: str) -> str:
     start = source.find("def normalize_brand(value: str) -> str:")
+    if start < 0 and "normalize_brand(" not in source:
+        return source
     end = source.find("def parse_translations(", start)
     if start < 0 or end < 0:
         raise ValueError("iOS generator normalizer boundaries not found")

@@ -105,7 +105,8 @@ enum L10n {
     }
 
     private static func normalizeBrand(_ value: String) -> String {
-        value.replacingOccurrences(of: "(?i)\\bZRP\\b", with: "DuskVorn", options: .regularExpression)
+        let normalized = value.replacingOccurrences(of: "(?i)\\bZRP\\b", with: "DuskVorn", options: .regularExpression)
+        return normalized.replacingOccurrences(of: "(?i)\\bDuskVorn\\s+Social\\b", with: "DuskVorn", options: .regularExpression)
     }
 
     /// Look up `key` and substitute `{token}` placeholders.

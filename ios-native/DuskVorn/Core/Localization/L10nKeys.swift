@@ -1,4 +1,4 @@
-// DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+// DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
 //
 // Produced by ios-native/Tools/generate-localizations.py. Every
 // constant below is a key present in the web app's own translation
@@ -468,7 +468,7 @@ enum L10nKey: String, CaseIterable {
     case navSettings = "nav.settings"
     /// en: "Sign Out"
     case navSignOut = "nav.signOut"
-    /// en: "DuskVorn Social"
+    /// en: "DuskVorn"
     case authWelcomeTitle = "auth.welcomeTitle"
     /// en: "Sign in to join the community"
     case authSignInSubtitle = "auth.signInSubtitle"
@@ -1580,7 +1580,7 @@ enum L10nKey: String, CaseIterable {
     case onboardingUsersSelected = "onboarding.usersSelected"
     /// en: "You're all set!"
     case onboardingDoneTitle = "onboarding.doneTitle"
-    /// en: "Your profile is ready. Let's start exploring DuskVorn Social."
+    /// en: "Your profile is ready. Let's start exploring DuskVorn."
     case onboardingDoneSubtitle = "onboarding.doneSubtitle"
     /// en: "Go to Home"
     case onboardingGoToHome = "onboarding.goToHome"
