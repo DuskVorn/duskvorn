@@ -37,14 +37,17 @@ function detectBrowserLanguage(): Language {
   return "en";
 }
 
-// The translation catalog contains legacy DuskVorn brand wording in all
+// The translation catalog contains legacy ZRP brand wording in all
 // supported locales. Normalize only catalog copy here so user-visible
 // text consistently uses DuskVorn without rewriting technical identifiers,
 // route names, or user-supplied interpolation values.
 function normalizeBrand(str: string) {
   return str
-    .replace(/https?:\/\/(?:www\.)?DuskVorn\.one/gi, "https://www.duskvorn.com")
-    .replace(/\bzrp\b/gi, "DuskVorn");
+    .replace(/https?:\/\/(?:www\.)?zrp\.one/gi, "https://www.duskvorn.com")
+    // Normalize bare legacy website links, but never rewrite email domains.
+    .replace(/(^|[^A-Z0-9@._-])zrp\.one(?=\/)/gi, "$1www.duskvorn.com")
+    // Replace standalone brand wording without corrupting addresses such as support@zrp.one.
+    .replace(/(^|[^A-Z0-9@._-])zrp(?=$|[^A-Z0-9._-])/gi, "$1DuskVorn");
 }
 
 function interpolate(str: string, params?: Record<string, string | number>) {
