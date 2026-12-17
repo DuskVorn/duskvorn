@@ -237,6 +237,12 @@ export async function findOrCreateOAuthUser(
   image: string | null | undefined
 ): Promise<VerifiedCredentialsUser | null> {
   const normalizedEmail = email.toLowerCase();
+  // The platform owner is configured only by the server-side Railway
+  // SUPER_ADMIN_EMAIL variable. OAuth providers must verify the email
+  // before this shared function is called; never trust a client claim.
+  const isPlatformOwner =
+    !!process.env.SUPER_ADMIN_EMAIL &&
+    normalizedEmail === process.env.SUPER_ADMIN_EMAIL.trim().toLowerCase();
 
   const select = {
     id: true,
@@ -261,6 +267,18 @@ export async function findOrCreateOAuthUser(
 
   if (existing) {
     if (existing.banned) return null;
+
+    // Bootstrap the configured platform owner on their first verified
+    // Google/Apple sign-in. The allowlist lives only in server config;
+    // regular users cannot request or self-assign this privilege.
+    if (isPlatformOwner && (existing.role !== "ADMIN" || !existing.isAdmin)) {
+      const promoted = await prisma.user.update({
+        where: { id: existing.id },
+        data: { role: "ADMIN", isAdmin: true },
+        select,
+      });
+      Object.assign(existing, promoted);
+    }
 
     // ⚠️ SECURITY (account pre-hijacking): an existing row whose email
     // was never verified proves nothing about who created it - anyone
@@ -319,7 +337,8 @@ export async function findOrCreateOAuthUser(
       avatarUrl: image || null,
       password: null,
       emailVerified: new Date(),
-      role: "USER",
+      role: isPlatformOwner ? "ADMIN" : "USER",
+      isAdmin: isPlatformOwner,
       onboardingCompleted: false,
     },
     select,
