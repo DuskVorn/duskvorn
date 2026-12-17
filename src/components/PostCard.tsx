@@ -1726,7 +1726,7 @@ export default function PostCard({
 
   return (
     <>
-      <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-3 border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50/70 dark:hover:bg-white/[0.03] transition">
+      <div className="bg-white dark:bg-duskvorn-deepBlack px-4 py-4 border-b border-gray-200 dark:border-gray-800">
         <div className="flex items-start gap-3">
 
           {/* AVATAR */}
@@ -1742,7 +1742,7 @@ export default function PostCard({
               aria-label={t("profile.viewPhotoAria", {
                 name: post.author.name || post.author.username,
               })}
-              className="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-300 font-semibold flex-shrink-0 overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-zrp-red"
+              className="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-300 font-semibold flex-shrink-0 overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-duskvorn-red"
             >
               <img
                 src={post.author.avatarUrl}
@@ -1850,7 +1850,7 @@ export default function PostCard({
                     languages. */}
                 {postType ===
                   "RECRUITMENT" && (
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 px-2 py-0.5 rounded-md">
                     <Briefcase className="w-3 h-3" />
                     {t("composer.recruitment")}
                   </span>
@@ -1858,7 +1858,7 @@ export default function PostCard({
 
                 {postType ===
                   "ARTICLE" && (
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 px-2 py-0.5 rounded-full">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 px-2 py-0.5 rounded-md">
                     <FileText className="w-3 h-3" />
                     {t("composer.article")}
                   </span>
@@ -2009,7 +2009,7 @@ export default function PostCard({
                     {t("post.repostedFrom")}{" "}
                     <Link
                       href={`/profile/${originalAuthor.username}`}
-                      className="hover:underline text-zrp-red"
+                      className="hover:underline text-duskvorn-red"
                     >
                       <bdi>@{originalAuthor.username}</bdi>
                     </Link>
@@ -2048,7 +2048,7 @@ export default function PostCard({
                             index
                           }
                           href={`/hashtag/${tag}`}
-                          className="text-zrp-red hover:underline"
+                          className="text-duskvorn-red hover:underline"
                         >
                           {
                             part.value
@@ -2072,7 +2072,7 @@ export default function PostCard({
                             index
                           }
                           href={`/profile/${username}`}
-                          className="text-zrp-red hover:underline"
+                          className="text-duskvorn-red hover:underline"
                         >
                           {
                             part.value
@@ -2155,7 +2155,7 @@ export default function PostCard({
                       !contentExpanded
                     );
                   }}
-                  className="text-sm text-zrp-red hover:underline mt-0.5"
+                  className="text-sm text-duskvorn-red hover:underline mt-0.5"
                 >
                   {contentExpanded
                     ? t("rightPanel.showLess")
@@ -2179,12 +2179,12 @@ export default function PostCard({
                       router.push(`/post/${post.quotePost!.id}`);
                     }
                   }}
-                  className="mt-3 rounded-2xl border border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-white/[0.035] p-3 sm:p-4 cursor-pointer hover:bg-gray-100/80 dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus:ring-2 focus:ring-zrp-red/60"
+                  className="mt-3 rounded-2xl border border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-white/[0.035] p-3 sm:p-4 cursor-pointer hover:bg-gray-100/80 dark:hover:bg-white/[0.06] transition-colors focus:outline-none focus:ring-2 focus:ring-duskvorn-red/60"
                   aria-label={t("postCard.quotedPostAria", { username: post.quotePost.author.username })}
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <Quote className="w-4 h-4 text-zrp-red flex-shrink-0" />
-                    <span className="text-xs font-semibold uppercase tracking-wide text-zrp-red">
+                    <Quote className="w-4 h-4 text-duskvorn-red flex-shrink-0" />
+                    <span className="text-xs font-semibold uppercase tracking-wide text-duskvorn-red">
                       {t("postCard.quotedPost")}
                     </span>
                   </div>
@@ -2292,7 +2292,7 @@ export default function PostCard({
                     disabled={
                       translating
                     }
-                    className="inline-flex items-center gap-1 text-sm text-zrp-red hover:underline disabled:opacity-60"
+                    className="inline-flex items-center gap-1 text-sm text-duskvorn-red hover:underline disabled:opacity-60"
                   >
                     {translating ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2376,7 +2376,7 @@ export default function PostCard({
                           onClick={(e) =>
                             e.stopPropagation()
                           }
-                          className="inline-flex items-center gap-2 mt-2 bg-zrp-red hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition"
+                          className="inline-flex items-center gap-2 mt-2 bg-duskvorn-red hover:bg-red-700 text-white px-4 py-2 rounded-full text-sm font-semibold transition"
                         >
                           Apply Now
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -2403,7 +2403,7 @@ export default function PostCard({
                     </div>
 
                     <div className="px-4 py-3">
-                      <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-800 dark:prose-p:text-gray-200 prose-strong:text-gray-900 dark:prose-strong:text-white prose-li:text-gray-800 dark:prose-li:text-gray-200 prose-a:text-zrp-red hover:prose-a:underline">
+                      <div className="prose prose-sm dark:prose-invert max-w-none prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-800 dark:prose-p:text-gray-200 prose-strong:text-gray-900 dark:prose-strong:text-white prose-li:text-gray-800 dark:prose-li:text-gray-200 prose-a:text-duskvorn-red hover:prose-a:underline">
                         {articleExpanded ? (
                           <div
                             dangerouslySetInnerHTML={{
@@ -2436,7 +2436,7 @@ export default function PostCard({
                               !articleExpanded
                             );
                           }}
-                          className="text-sm text-zrp-red hover:underline mt-2 font-medium"
+                          className="text-sm text-duskvorn-red hover:underline mt-2 font-medium"
                         >
                           {articleExpanded
                             ? t("rightPanel.showLess")
@@ -2735,14 +2735,14 @@ export default function PostCard({
                 <span
                   className={`p-2 rounded-full transition ${
                     commentsEnabled
-                      ? "group-hover:bg-red-50 dark:group-hover:bg-zrp-red/10 group-hover:text-zrp-red group-focus-visible:bg-red-50 dark:group-focus-visible:bg-zrp-red/10 group-focus-visible:text-zrp-red"
+                      ? "group-hover:bg-red-50 dark:group-hover:bg-duskvorn-red/10 group-hover:text-duskvorn-red group-focus-visible:bg-red-50 dark:group-focus-visible:bg-duskvorn-red/10 group-focus-visible:text-duskvorn-red"
                       : ""
                   }`}
                 >
                   <MessageCircle className="w-[18px] h-[18px]" />
                 </span>
 
-                <span className="group-hover:text-zrp-red group-focus-visible:text-zrp-red transition whitespace-nowrap">
+                <span className="group-hover:text-duskvorn-red group-focus-visible:text-duskvorn-red transition whitespace-nowrap">
                   {formatCount(
                     commentsCount
                   )}
@@ -2945,10 +2945,10 @@ export default function PostCard({
                   disabled={
                     bookmarkLoading
                   }
-                  className={`group flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-red-50 dark:hover:bg-zrp-red/10 ${
+                  className={`group flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-red-50 dark:hover:bg-duskvorn-red/10 ${
                     bookmarked
-                      ? "text-zrp-red"
-                      : "text-gray-500 dark:text-gray-500 hover:text-zrp-red focus-visible:text-zrp-red"
+                      ? "text-duskvorn-red"
+                      : "text-gray-500 dark:text-gray-500 hover:text-duskvorn-red focus-visible:text-duskvorn-red"
                   }`}
                   aria-label={t("nav.bookmarks")}
                   aria-pressed={bookmarked}
@@ -2969,7 +2969,7 @@ export default function PostCard({
                   }
                   aria-label={t("post.share")}
                   title={t("post.share")}
-                  className="flex h-11 w-11 items-center justify-center rounded-full transition text-gray-500 dark:text-gray-500 hover:bg-red-50 dark:hover:bg-zrp-red/10 hover:text-zrp-red focus-visible:text-zrp-red"
+                  className="flex h-11 w-11 items-center justify-center rounded-full transition text-gray-500 dark:text-gray-500 hover:bg-red-50 dark:hover:bg-duskvorn-red/10 hover:text-duskvorn-red focus-visible:text-duskvorn-red"
                 >
                   <Share2 className="w-[18px] h-[18px]" />
                 </button>
@@ -3010,7 +3010,7 @@ export default function PostCard({
                         className={`text-sm px-2 py-1 rounded-full border transition ${
                           userReaction ===
                           emoji
-                            ? "bg-zrp-red/10 border-zrp-red text-zrp-red"
+                            ? "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red"
                             : "bg-gray-100 dark:bg-gray-800 border-gray-200 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700"
                         }`}
                       >
