@@ -14,7 +14,7 @@
  *
  * Attribution: if a user named "DuskVorn" exists (the account already used
  * for the existing trending challenges), new challenges are attributed
- * to it so they render "par @ZRP" the same way. Otherwise creatorId is
+ * to it so they render "par @DuskVorn" the same way. Otherwise creatorId is
  * left null (a system challenge, same as the daily-challenge pattern).
  */
 
