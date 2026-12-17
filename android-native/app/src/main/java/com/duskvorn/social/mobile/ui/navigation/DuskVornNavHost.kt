@@ -1,6 +1,7 @@
 package com.duskvorn.social.mobile.ui.navigation
 
 import android.net.Uri
+import android.content.Intent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -226,6 +227,7 @@ fun DuskVornNavHost(
     callViewModel: com.duskvorn.social.mobile.ui.call.CallViewModel,
 ) {
     val navController = rememberNavController()
+    val context = LocalContext.current
     val isStaff = currentUser?.role == "ADMIN" || currentUser?.role == "MODERATOR"
     val isAdminRole = currentUser?.role == "ADMIN"
     val currentUserId = currentUser?.id
@@ -1486,6 +1488,7 @@ fun DuskVornNavHost(
                     onOpenAmbassadors = goToAmbassadors,
                     onOpenFaq = goToFaq,
                     onOpenCommunityCode = goToCommunityCode,
+                    onOpenChildSafety = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.duskvorn.com/child-safety-standards"))) },
                     onOpenPricing = goToPricing,
                 )
             }
