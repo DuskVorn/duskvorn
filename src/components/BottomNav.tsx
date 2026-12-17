@@ -141,6 +141,12 @@ export default function BottomNav() {
           aria-label={t("nav.profile")}
           aria-current={profileActive ? "page" : undefined}
         >
+          {profileActive && (
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-duskvorn-red"
+            />
+          )}
           <div
             className={`w-8 h-8 rounded-full overflow-hidden flex items-center justify-center transition ${
               profileActive
