@@ -751,7 +751,7 @@ export default function AdminNewsPage() {
                               />
                             ) : (
                               <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-red-600 text-xs font-black text-white">
-                                ZRP
+                                DuskVorn
                               </div>
                             )}
 
