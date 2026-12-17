@@ -6,12 +6,20 @@
 // unmuting in one carries into the others, and the choice survives a
 // reload/reopen instead of silently resetting to muted every time -
 // previously each surface owned its own unpersisted `useState(true)`.
-const STORAGE_KEY = "zrp:video-sound-preference";
+const STORAGE_KEY = "duskvorn:video-sound-preference";
 
 export function getStoredSoundPreference(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "unmuted";
+    const current = window.localStorage.getItem(STORAGE_KEY);
+    if (current !== null) return current === "unmuted";
+    // One-time migration of this harmless client preference from the retired key.
+    const legacy = window.localStorage.getItem("zrp:video-sound-preference");
+    if (legacy !== null) {
+      window.localStorage.setItem(STORAGE_KEY, legacy);
+      window.localStorage.removeItem("zrp:video-sound-preference");
+    }
+    return legacy === "unmuted";
   } catch {
     return false;
   }
