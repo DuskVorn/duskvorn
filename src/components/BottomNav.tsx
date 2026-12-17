@@ -80,7 +80,7 @@ export default function BottomNav() {
 
   return createPortal(
     <nav
-      className="md:hidden fixed left-0 right-0 bottom-0 z-[9999] w-full bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800"
+      className="md:hidden fixed left-0 right-0 bottom-0 z-[9999] w-full border-t border-gray-200/80 bg-white/95 shadow-[0_-8px_30px_rgba(15,15,15,0.06)] backdrop-blur-xl dark:border-gray-800/80 dark:bg-duskvorn-deepBlack/95 dark:shadow-[0_-8px_30px_rgba(0,0,0,0.24)]"
       style={{
         paddingBottom: "env(safe-area-inset-bottom)",
         position: "fixed",
@@ -93,7 +93,7 @@ export default function BottomNav() {
       }}
       aria-label={t("nav.primary")}
     >
-      <div className="flex items-center h-14">
+      <div className="flex items-center h-16">
         {items.map((item) => {
           const active = isActive(item.href);
 
@@ -101,18 +101,29 @@ export default function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className="relative flex items-center justify-center flex-1 h-full min-w-0"
+              className="group relative flex min-h-11 items-center justify-center flex-1 h-full min-w-0 transition-colors"
               aria-label={item.label}
               aria-current={active ? "page" : undefined}
             >
-              <item.icon
-                className={`w-6 h-6 transition ${
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-duskvorn-red"
+                />
+              )}
+
+              <span
+                className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
                   active
-                    ? "text-duskvorn-red"
-                    : "text-gray-500 dark:text-gray-400"
+                    ? "bg-duskvorn-red/8 text-duskvorn-red dark:bg-duskvorn-red/12"
+                    : "text-gray-500 group-hover:bg-gray-100 dark:text-gray-400 dark:group-hover:bg-gray-900"
                 }`}
-                strokeWidth={active ? 2.5 : 2}
-              />
+              >
+                <item.icon
+                  className="w-5 h-5"
+                  strokeWidth={active ? 2.5 : 2}
+                />
+              </span>
 
               {item.badge !== undefined && item.badge > 0 && (
                 <span className="absolute top-2 left-1/2 translate-x-2 rtl:-translate-x-2 bg-duskvorn-red text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 px-1 flex items-center justify-center">
@@ -130,8 +141,14 @@ export default function BottomNav() {
           aria-label={t("nav.profile")}
           aria-current={profileActive ? "page" : undefined}
         >
+          {profileActive && (
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-duskvorn-red"
+            />
+          )}
           <div
-            className={`w-7 h-7 rounded-full overflow-hidden flex items-center justify-center transition ${
+            className={`w-8 h-8 rounded-full overflow-hidden flex items-center justify-center transition ${
               profileActive
                 ? "ring-2 ring-duskvorn-red ring-offset-1 ring-offset-white dark:ring-offset-duskvorn-deepBlack"
                 : "ring-1 ring-gray-300 dark:ring-gray-700"
