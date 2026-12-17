@@ -155,6 +155,81 @@ def remove_ios_fallback(source: str) -> str:
     return source
 
 
+SOURCE_EXTENSIONS = {
+    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift",
+    ".xml", ".json", ".html", ".css", ".py",
+}
+SKIP_DIRS = {
+    ".git", "node_modules", ".next", "dist", "build", "target", "Pods",
+    "DerivedData", ".gradle", "coverage", ".vercel",
+}
+SKIP_SOURCE_PATHS = {
+    "scripts/clean-translation-catalog.py",
+    "scripts/audit-brand-references.py",
+    "src/lib/translations.ts",
+    "src/contexts/LanguageContext.tsx",
+    "ios-native/Tools/generate-localizations.py",
+}
+
+
+def clean_legacy_source_references() -> tuple[int, list[str]]:
+    """Rename the retired public brand and CSS token in tracked source copy.
+
+    Dotted package identifiers and email/domain components are protected;
+    only explicit legacy app IDs, the old news fixture domain, the old
+    app URL and standalone public-brand words are rewritten.
+    """
+    import subprocess
+
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=ROOT, check=True,
+        stdout=subprocess.PIPE,
+    ).stdout.split(b"\\0")
+    changed: list[str] = []
+    replacements = 0
+    for raw in tracked:
+        if not raw:
+            continue
+        rel = raw.decode("utf-8", errors="surrogateescape")
+        if rel in SKIP_SOURCE_PATHS:
+            continue
+        parts = Path(rel).parts
+        if any(part in SKIP_DIRS for part in parts):
+            continue
+        path = ROOT / rel
+        if path.suffix.lower() not in SOURCE_EXTENSIONS:
+            continue
+        try:
+            before = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        after = before
+        for old, new in (
+            ("one.zrp.social", "one.duskvorn.social"),
+            ("zrp-news.invalid", "duskvorn-news.invalid"),
+            ("https://zrp.app", "https://www.duskvorn.com"),
+            ("one/zrp/social", "com/duskvorn/social"),
+        ):
+            count = after.count(old)
+            if count:
+                replacements += count
+                after = after.replace(old, new)
+        after, count = re.subn(r"(?i)\\bzrp-red\\b", "duskvorn-red", after)
+        replacements += count
+        after, count = re.subn(
+            r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9._%@+-])",
+            "DuskVorn",
+            after,
+        )
+        replacements += count
+        after, count = re.subn(r"(?i)\\bDuskVorn\\s+Social\\b", "DuskVorn", after)
+        replacements += count
+        if after != before:
+            path.write_text(after, encoding="utf-8")
+            changed.append(rel)
+    return replacements, changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -166,6 +241,7 @@ def main() -> int:
     context_clean = remove_context_fallback(context_source)
     ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
     ios_clean = remove_ios_fallback(ios_source)
+    source_replacements, source_changed = clean_legacy_source_references()
 
     changes = (
         (CATALOG, catalog_source, catalog_clean),
