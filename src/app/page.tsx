@@ -1031,9 +1031,9 @@ export default function HomePage() {
             "@type": "WebPage",
             "@id": "https://www.duskvorn.com/#webpage",
             url: "https://www.duskvorn.com",
-            name: "DuskVorn: Swiss-European Social Media Platform",
+            name: "DuskVorn: Swiss Social Platform",
             description:
-              "DuskVorn is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+              "DuskVorn is a Swiss social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
             isPartOf: { "@id": "https://www.duskvorn.com/#website" },
             about: { "@id": "https://www.duskvorn.com/#organization" },
             inLanguage: "en",
