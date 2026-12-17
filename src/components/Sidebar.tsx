@@ -239,8 +239,11 @@ export default function Sidebar() {
         px-2
         py-4
         border-e
-        border-gray-200
-        dark:border-gray-800
+        border-gray-200/80
+        bg-white/90
+        backdrop-blur-xl
+        dark:border-gray-800/80
+        dark:bg-duskvorn-deepBlack/90
         overflow-y-auto
         scrollbar-hide
       "
@@ -268,10 +271,10 @@ export default function Sidebar() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
-              className={`relative flex items-center justify-center lg:justify-start gap-0 lg:gap-4 px-3 py-2.5 rounded-full text-lg transition ${
+              className={`relative flex min-h-11 items-center justify-center lg:justify-start gap-0 lg:gap-3 px-2.5 py-2.5 rounded-xl text-sm transition-colors duration-150 ${
                 active
-                  ? "font-bold text-gray-900 dark:text-white"
-                  : "font-normal text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                  ? "font-semibold text-gray-950 bg-duskvorn-red/5 dark:text-white dark:bg-duskvorn-red/10"
+                  : "font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-900"
               }`}
             >
               {/* Weight plus a red glyph was the whole current-page
@@ -281,13 +284,13 @@ export default function Sidebar() {
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-duskvorn-red"
+                  className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full bg-duskvorn-red"
                 />
               )}
 
               <span className="relative inline-flex flex-shrink-0">
                 <item.icon
-                  className={`w-6 h-6 ${
+                  className={`w-5 h-5 ${
                     active ? "text-duskvorn-red" : ""
                   }`}
                   strokeWidth={active ? 2.5 : 2}
@@ -306,7 +309,7 @@ export default function Sidebar() {
             {GROUP_BREAK_AFTER.has(item.href) && (
               <div
                 aria-hidden="true"
-                className="mx-3 my-2 h-px bg-gray-200 dark:bg-gray-800"
+                className="mx-2 my-2 h-px bg-gray-200/80 dark:bg-gray-800/80"
               />
             )}
             </Fragment>
@@ -321,10 +324,10 @@ export default function Sidebar() {
             href="/admin"
             aria-current={isActive("/admin") ? "page" : undefined}
             aria-label={t("nav.admin")}
-            className={`relative flex items-center justify-center lg:justify-start gap-0 lg:gap-4 px-3 py-2.5 rounded-full text-lg transition ${
+            className={`relative flex min-h-11 items-center justify-center lg:justify-start gap-0 lg:gap-3 px-2.5 py-2.5 rounded-xl text-sm transition-colors duration-150 ${
               isActive("/admin")
-                ? "font-bold text-gray-900 dark:text-white"
-                : "font-normal text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                ? "font-semibold text-gray-950 bg-duskvorn-red/5 dark:text-white dark:bg-duskvorn-red/10"
+                : "font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-900"
             }`}
           >
             {isActive("/admin") && (
@@ -351,10 +354,10 @@ export default function Sidebar() {
             href="/journalist"
             aria-current={isActive("/journalist") ? "page" : undefined}
             aria-label={t("nav.journalist")}
-            className={`relative flex items-center justify-center lg:justify-start gap-0 lg:gap-4 px-3 py-2.5 rounded-full text-lg transition ${
+            className={`relative flex min-h-11 items-center justify-center lg:justify-start gap-0 lg:gap-3 px-2.5 py-2.5 rounded-xl text-sm transition-colors duration-150 ${
               isActive("/journalist")
-                ? "font-bold text-gray-900 dark:text-white"
-                : "font-normal text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                ? "font-semibold text-gray-950 bg-duskvorn-red/5 dark:text-white dark:bg-duskvorn-red/10"
+                : "font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-900"
             }`}
           >
             {isActive("/journalist") && (
@@ -380,7 +383,7 @@ export default function Sidebar() {
           type="button"
           onClick={toggleTheme}
           aria-label={theme === "light" ? t("nav.darkMode") : t("nav.lightMode")}
-          className="w-full flex items-center justify-center lg:justify-start gap-0 lg:gap-4 px-3 py-2.5 rounded-full text-lg font-normal text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+          className="w-full min-h-11 flex items-center justify-center lg:justify-start gap-0 lg:gap-3 px-2.5 py-2.5 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-900 transition-colors duration-150"
         >
           {theme === "light" ? (
             <Moon className="w-6 h-6 flex-shrink-0" />
@@ -434,7 +437,7 @@ export default function Sidebar() {
                     bottom: langMenuPos.bottom,
                     maxHeight: langMenuPos.maxHeight,
                   }}
-                  className="fixed w-48 overflow-y-auto overscroll-contain bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50"
+                  className="fixed w-52 overflow-y-auto overscroll-contain bg-white/95 dark:bg-duskvorn-charcoal/95 backdrop-blur-xl border border-gray-200/80 dark:border-gray-700 rounded-xl shadow-2xl z-50"
                 >
                   {SUPPORTED_LANGUAGES.map((lang) => (
                     <button
@@ -488,7 +491,7 @@ export default function Sidebar() {
 
               <div
                 style={{ left: moreMenuPos.left, right: moreMenuPos.right, bottom: moreMenuPos.bottom }}
-                className="fixed w-64 max-h-[70vh] overflow-y-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50">
+                className="fixed w-64 max-h-[70vh] overflow-y-auto bg-white/95 dark:bg-duskvorn-charcoal/95 backdrop-blur-xl border border-gray-200/80 dark:border-gray-700 rounded-xl shadow-2xl z-50">
                 <Link
                   href="/pricing"
                   onClick={closeMoreMenu}
