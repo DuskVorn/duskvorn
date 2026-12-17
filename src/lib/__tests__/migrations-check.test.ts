@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { assertSchemaReady } from "../../../migrations-check";
+import { assertSchemaReady } from "../migrations-check";
 
 function fakePrisma(queryRaw: ReturnType<typeof vi.fn>) {
   return {
