@@ -172,7 +172,7 @@ SKIP_SOURCE_PATHS = {
 }
 
 
-def clean_legacy_source_references() -> tuple[int, list[str]]:
+def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
     """Rename the retired public brand and CSS token in tracked source copy.
 
     Dotted package identifiers and email/domain components are protected;
@@ -185,7 +185,7 @@ def clean_legacy_source_references() -> tuple[int, list[str]]:
         ["git", "ls-files", "-z"], cwd=ROOT, check=True,
         stdout=subprocess.PIPE,
     ).stdout.split(b"\\0")
-    changed: list[str] = []
+    changed: list[tuple[Path, str, str]] = []
     replacements = 0
     for raw in tracked:
         if not raw:
@@ -225,8 +225,7 @@ def clean_legacy_source_references() -> tuple[int, list[str]]:
         after, count = re.subn(r"(?i)\\bDuskVorn\\s+Social\\b", "DuskVorn", after)
         replacements += count
         if after != before:
-            path.write_text(after, encoding="utf-8")
-            changed.append(rel)
+            changed.append((path, before, after))
     return replacements, changed
 
 
@@ -241,12 +240,13 @@ def main() -> int:
     context_clean = remove_context_fallback(context_source)
     ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
     ios_clean = remove_ios_fallback(ios_source)
-    source_replacements, source_changed = clean_legacy_source_references()
+    source_replacements, source_changes = clean_legacy_source_references()
 
     changes = (
         (CATALOG, catalog_source, catalog_clean),
         (CONTEXT, context_source, context_clean),
         (IOS_GENERATOR, ios_source, ios_clean),
+        *source_changes,
     )
     changed = [path for path, before, after in changes if before != after]
 
@@ -264,7 +264,8 @@ def main() -> int:
     total = sum(counts.values())
     print(
         f"Cleaned {total} public-brand occurrences across {values_seen} translation values; "
-        f"updated {len(changed)} source files (URLs={counts['urls']}, "
+        f"updated {len(changed)} source files; normalized {source_replacements} "
+        f"additional legacy source references (URLs={counts['urls']}, "
         f"domains={counts['domains']}, brand_words={counts['brand_words']})."
     )
     return 0
