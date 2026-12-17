@@ -63,7 +63,7 @@ export default function LiveVideoDiscoveryPage() {
           <button
             type="button"
             onClick={() => setShowCreate(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-duskvorn-red text-white rounded-full font-semibold hover:bg-duskvorn-darkRed transition text-sm shrink-0"
+            className="inline-flex min-h-11 items-center gap-1.5 px-4 py-2 bg-duskvorn-red text-white rounded-full font-semibold hover:bg-duskvorn-darkRed transition text-sm shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             {t("liveAudio.goLive")}
@@ -86,14 +86,14 @@ export default function LiveVideoDiscoveryPage() {
       {rooms !== null && error && rooms.length === 0 && (
         <div className="text-center py-16">
           <p className="text-gray-600 dark:text-gray-300 mb-3">{error}</p>
-          <button type="button" onClick={load} className="text-sm font-semibold text-duskvorn-red hover:underline">
+          <button type="button" onClick={load} className="inline-flex min-h-11 items-center text-sm font-semibold text-duskvorn-red hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-duskvorn-red">
             {t("action.retry")}
           </button>
         </div>
       )}
 
       {rooms !== null && !error && rooms.length === 0 && (
-        <div className="text-center py-16 border border-dashed border-gray-300 dark:border-gray-700 rounded-2xl">
+        <div className="text-center py-16 border-y border-dashed border-gray-300 dark:border-gray-700">
           <Video className="w-8 h-8 mx-auto text-gray-400 mb-3" aria-hidden="true" />
           <p className="font-semibold text-gray-900 dark:text-white">{t("liveAudio.noRoomsTitle")}</p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{t("liveVideo.noRoomsDesc")}</p>
@@ -106,7 +106,7 @@ export default function LiveVideoDiscoveryPage() {
             <li key={room.id}>
               <Link
                 href={`/live-video/${room.id}`}
-                className="flex items-center gap-3 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 hover:border-duskvorn-red transition bg-white dark:bg-duskvorn-charcoal"
+                className="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 py-4 first:pt-0 last:border-b-0 hover:border-duskvorn-red transition"
               >
                 <Avatar
                   src={room.host.avatarUrl}
