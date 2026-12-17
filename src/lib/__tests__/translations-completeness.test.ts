@@ -40,7 +40,7 @@ const englishKeys = Object.keys(englishDict);
  * Business/Enterprise - product names, not translated adjectives),
  * literal file formats/technical standards/encodings, dimensions/ratios/
  * file sizes, version numbers, placeholder URLs and emails, and the bare
- * "DuskVorn"/"DuskVorn Social" brand token.
+ * "DuskVorn" brand token.
  */
 const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // Plan-tier brand names
@@ -90,7 +90,6 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   "user@example.com",
   // The brand itself
   "DuskVorn",
-  "DuskVorn Social",
   "DuskVorn Shorts",
   "DuskVorn PLAY",
   "DuskVorn Launchpad",
