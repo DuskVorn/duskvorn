@@ -676,7 +676,7 @@
     <string name="profile_upload_avatar_failed">Hindi na-upload ang avatar</string>
     <string name="profile_upload_banner_failed">Hindi na-upload ang banner</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Plataporma ng Social Media na Swiss-Europeo</string>
+    <string name="auth_about_subtitle">Isang Swiss na social platform na nakasentro sa tao, kalayaan sa pagpapahayag, privacy, at seguridad.</string>
     <string name="auth_right_panel_footer_text">35% ng kita ay napupunta sa charity 🧡</string>
     <string name="auth_join_community">Sumali sa komunidad</string>
     <string name="auth_signup_success_title">Nagawa ang account!</string>

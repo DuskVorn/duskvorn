@@ -597,7 +597,7 @@
     <string name="profile_upload_avatar_failed">Profiilipildi üleslaadimine ebaõnnestus</string>
     <string name="profile_upload_banner_failed">Bänneri üleslaadimine ebaõnnestus</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Šveitsi-Euroopa sotsiaalmeedia platvorm</string>
+    <string name="auth_about_subtitle">Šveitsi sotsiaalmeedia platvorm, mille keskmes on inimesed, sõnavabadus, privaatsus ja turvalisus.</string>
     <string name="auth_right_panel_footer_text">35% kasumist läheb heategevusse 🧡</string>
     <string name="auth_join_community">Liitu kogukonnaga</string>
     <string name="auth_signup_success_title">Konto loodud!</string>

@@ -684,7 +684,7 @@
     <string name="profile_upload_avatar_failed">Profiilikuvan lataaminen epäonnistui</string>
     <string name="profile_upload_banner_failed">Kansikuvan lataaminen epäonnistui</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Sveitsiläis-eurooppalainen sosiaalisen median alusta</string>
+    <string name="auth_about_subtitle">Yksityisyyttä, sananvapautta ja turvallisuutta arvostava sveitsiläinen sosiaalinen alusta ihmisille.</string>
     <string name="auth_right_panel_footer_text">35 % voitoista hyväntekeväisyyteen 🧡</string>
     <string name="auth_join_community">Liity yhteisöön</string>
     <string name="auth_signup_success_title">Tili luotu!</string>

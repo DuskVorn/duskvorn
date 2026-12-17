@@ -429,14 +429,14 @@ export default function InvestorsPage() {
         </section>
 
         {/* ─────────────────────────────────────────────────────── */}
-        {/* SWISS / EUROPEAN POSITIONING */}
+        {/* SWISS IDENTITY */}
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <SectionHeading title={t("investors.swiss.heading")} />
             <p className="text-duskvorn-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
-              {t("investors.swiss.body")}
+              {t("about.subtitle")}
             </p>
           </div>
         </section>

@@ -599,7 +599,7 @@
     <string name="profile_upload_avatar_failed">Neizdevās augšupielādēt avatāru</string>
     <string name="profile_upload_banner_failed">Neizdevās augšupielādēt baneri</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Šveices-Eiropas sociālo mediju platforma</string>
+    <string name="auth_about_subtitle">Šveices sociālā platforma, kuras centrā ir cilvēki, vārda brīvība, privātums un drošība.</string>
     <string name="auth_right_panel_footer_text">35% no peļņas tiek novirzīti labdarībai 🧡</string>
     <string name="auth_join_community">Pievienojies kopienai</string>
     <string name="auth_signup_success_title">Konts izveidots!</string>

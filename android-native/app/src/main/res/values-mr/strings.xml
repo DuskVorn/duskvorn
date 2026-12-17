@@ -676,7 +676,7 @@
     <string name="profile_upload_avatar_failed">अवतार अपलोड करता आला नाही</string>
     <string name="profile_upload_banner_failed">बॅनर अपलोड करता आला नाही</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">स्विस युरोपियन सोशल मीडिया प्लॅटफॉर्म</string>
+    <string name="auth_about_subtitle">लोक, अभिव्यक्ती स्वातंत्र्य, गोपनीयता आणि सुरक्षितता यांना केंद्रस्थानी ठेवणारा स्विस सोशल प्लॅटफॉर्म.</string>
     <string name="auth_right_panel_footer_text">35% नफा चॅरिटीसाठी जातो 🧡</string>
     <string name="auth_join_community">कम्युनिटीमध्ये सामील व्हा</string>
     <string name="auth_signup_success_title">खाते तयार झाले!</string>

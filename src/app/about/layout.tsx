@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { SITE_URL, buildSocialMetadata } from "@/lib/seo/metadata";
 import { translations, SUPPORTED_LANGUAGES, type Language } from "@/lib/translations";
+import { getSwissIdentityCopy } from "@/lib/brand-identity";
 
 const SUPPORTED_LANG_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
@@ -10,7 +11,7 @@ const SUPPORTED_LANG_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 // crawlable title/description match whatever language this visitor's
 // duskvorn-lang cookie already resolved the rest of the page to.
 function resolve(lang: Language, key: "about.title" | "about.subtitle"): string {
-  return translations[lang]?.[key] ?? translations.en[key] ?? key;
+  return key === "about.subtitle" ? getSwissIdentityCopy(lang).subtitle : translations[lang]?.[key] ?? translations.en[key] ?? key;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,7 +42,7 @@ const JSON_LD = {
   "@type": "AboutPage",
   "@id": `${SITE_URL}/about#aboutpage`,
   name: "About DuskVorn",
-  description: translations.en["about.subtitle"],
+  description: getSwissIdentityCopy("en").subtitle,
   url: `${SITE_URL}/about`,
   isPartOf: { "@id": `${SITE_URL}/#website` },
   about: { "@id": `${SITE_URL}/#organization` },

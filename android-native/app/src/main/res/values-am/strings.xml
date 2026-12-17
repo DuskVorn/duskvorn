@@ -676,7 +676,7 @@
     <string name="profile_upload_avatar_failed">አምሳያ መጫን አልተሳካም</string>
     <string name="profile_upload_banner_failed">ባነር መጫን አልተሳካም</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">የስዊስ አውሮፓ ማህበራዊ መገናኛ ድረገፅ</string>
+    <string name="auth_about_subtitle">የስዊስ ማህበራዊ መድረክ፤ ሰዎችን፣ የመናገር ነጻነትን፣ ግላዊነትን እና ደህንነትን ያስቀድማል።</string>
     <string name="auth_right_panel_footer_text">35% ከትርፉ ለበጎ አድራጎት ይውላል 🧡</string>
     <string name="auth_join_community">ማህበረሰቡን ይቀላቀሉ</string>
     <string name="auth_signup_success_title">መለያ ተፈጥሯል!</string>

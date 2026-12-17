@@ -684,7 +684,7 @@
     <string name="profile_upload_avatar_failed">Otpremanje slike profila nije uspelo</string>
     <string name="profile_upload_banner_failed">Otpremanje banera nije uspelo</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Švajcarska evropska platforma društvenih medija</string>
+    <string name="auth_about_subtitle">Švajcarska društvena platforma usmerena na ljude, slobodu izražavanja, privatnost i bezbednost.</string>
     <string name="auth_right_panel_footer_text">35% profita ide u dobrotvorne svrhe 🧡</string>
     <string name="auth_join_community">Pridružite se zajednici</string>
     <string name="auth_signup_success_title">Nalog je kreiran!</string>

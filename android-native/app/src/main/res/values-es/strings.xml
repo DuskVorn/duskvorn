@@ -686,7 +686,7 @@
     <string name="profile_upload_avatar_failed">Error al subir el avatar</string>
     <string name="profile_upload_banner_failed">Error al subir el banner</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">La plataforma social suizo-europea</string>
+    <string name="auth_about_subtitle">Una plataforma social suiza centrada en las personas, la libertad de expresión, la privacidad y la seguridad.</string>
     <string name="auth_right_panel_footer_text">35% de los beneficios van a caridad 🧡</string>
     <string name="auth_join_community">Únete a la comunidad</string>
     <string name="auth_signup_success_title">¡Cuenta creada!</string>

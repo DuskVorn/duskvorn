@@ -8,6 +8,7 @@ import {
   resolveMoreHelpText,
   type LegalPageId,
 } from "@/lib/legal-content";
+import { getSwissIdentityCopy, normalizeDuskVornBrand } from "@/lib/brand-identity";
 
 const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
@@ -68,6 +69,36 @@ export async function GET(req: NextRequest, props: { params: Promise<{ page: str
 
   const config = LEGAL_CONFIGS[page];
   const resolved = resolvePage(config, lang);
+
+  if (page === "about" || page === "investors") {
+    const identity = getSwissIdentityCopy(lang);
+    if (page === "about") {
+      resolved.title = identity.title;
+      resolved.subtitle = identity.subtitle;
+    }
+    const identitySection = resolved.sections.find((section) => section.id === (page === "about" ? "swiss-identity" : "swiss-positioning"));
+    if (identitySection) {
+      identitySection.title = identity.title;
+      identitySection.body = [{ type: "paragraph", text: identity.subtitle }];
+    }
+  }
+
+  if (page === "about") {
+    const identity = getSwissIdentityCopy(lang);
+    resolved.title = identity.title;
+    resolved.subtitle = identity.subtitle;
+    const identitySection = resolved.sections.find((section) => section.id === "swiss-identity");
+    if (identitySection) {
+      identitySection.title = identity.title;
+      identitySection.body = [{ type: "paragraph", text: identity.subtitle }];
+    } else {
+      resolved.sections.push({
+        id: "swiss-identity",
+        title: identity.title,
+        body: [{ type: "paragraph", text: identity.subtitle }],
+      });
+    }
+  }
 
   // contact.moreHelpDesc carries {faq}/{help} template placeholders that
   // the web page (src/app/contact/page.tsx) substitutes with live links -

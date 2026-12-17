@@ -996,7 +996,7 @@ export function resolveMoreHelpText(lang: Language): string {
 // ─── About (src/app/about/page.tsx) ───────────────────────────────────────
 // Mirrors the web page's 10-section structure exactly (see AboutPage in
 // src/app/about/page.tsx) so this native content feed and the web page
-// can never describe ZRP differently. The three "What DuskVorn Stands For"
+// can never describe DuskVorn differently. The three "What DuskVorn Stands For"
 // pillars go through CARDS with a two-paragraph text array joined per
 // card, the same joinParts natural-paragraph-concatenation pattern used
 // elsewhere in this file (e.g. the "story" section's old P(...) calls) -
@@ -1004,7 +1004,6 @@ export function resolveMoreHelpText(lang: Language): string {
 // field on native, and as two separate <p> tags on web.
 export const ABOUT_CONFIG: PageConfig = {
   title: ["about.title"],
-  subtitle: ["about.subtitle"],
   sections: [
     {
       id: "who-we-are",
@@ -1019,7 +1018,7 @@ export const ABOUT_CONFIG: PageConfig = {
     {
       id: "swiss-identity",
       title: ["about.swissTitle"],
-      body: [P("about.swissP1"), P("about.swissP2")],
+      body: [P("about.swissP1")],
     },
     {
       id: "pillars",

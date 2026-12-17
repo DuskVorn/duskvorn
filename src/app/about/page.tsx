@@ -68,15 +68,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* ─── Swiss and European Identity ─── */}
+        {/* ─── Swiss Identity ─── */}
         <section aria-labelledby="about-swiss-heading">
           <h2 id="about-swiss-heading" className="font-orbitron text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
             {t("about.swissTitle")}
           </h2>
           <div className="space-y-4 text-base md:text-lg leading-relaxed">
-            <p>{t("about.swissP1")}</p>
-            <p>{t("about.swissP2")}</p>
-          </div>
+            <p>{t("about.subtitle")}</p>
+                      </div>
         </section>
 
         {/* ─── What DuskVorn Stands For ─── */}

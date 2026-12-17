@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-black?style=flat-square)](https://www.duskvorn.com)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
 
-**DuskVorn** is an independent Swiss/European social platform designed
+**DuskVorn** is an independent Swiss social platform designed
 around privacy, safety, freedom of expression, meaningful connections and a
 more human digital experience.
 

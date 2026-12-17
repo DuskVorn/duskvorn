@@ -684,7 +684,7 @@
     <string name="profile_upload_avatar_failed">Поставувањето на аватарот не успеа</string>
     <string name="profile_upload_banner_failed">Поставувањето на банерот не успеа</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Швајцарска европска платформа за социјални медиуми</string>
+    <string name="auth_about_subtitle">Швајцарска социјална платформа изградена околу луѓето, слободата на изразување, приватноста и безбедноста.</string>
     <string name="auth_right_panel_footer_text">35% од профитот оди во добротворни цели 🧡</string>
     <string name="auth_join_community">Приклучи се на заедницата</string>
     <string name="auth_signup_success_title">Профилот е креиран!</string>
