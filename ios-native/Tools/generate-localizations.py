@@ -116,7 +116,7 @@ def apply_swiss_identity_subtitles(table: dict[str, dict[str, str]]) -> None:
     with open(BRAND_IDENTITY_TS, encoding="utf-8") as handle:
         source = handle.read()
     rows = re.findall(
-        r'^  "([a-z]{2})": \{ title: "[^"]*", subtitle: "([^"]*)", platform: "[^"]*" \},,
+        r'^  "([a-z]{2})": \{ title: "[^"]*", subtitle: "([^"]*)", platform: "[^"]*" \},$',
         source,
         re.M,
     )
