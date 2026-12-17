@@ -839,7 +839,7 @@ repository secrets.
 ### iOS
 
 `ios-native/` is a Swift / SwiftUI application targeting iOS 17, built in
-Xcode 16. Its architecture is one-directional
+the Xcode 26+ CI toolchain (the CI workflow selects Xcode 26 and the iOS 26 SDK). The app's deployment target is iOS 17. Its architecture is one-directional
 (`View → ViewModel → Repository → ApiClient → backend`); sessions are
 stored in the Keychain, and Sign in with Apple is native and verified
 server-side. It has exactly two third-party dependencies, both added for
@@ -920,7 +920,7 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ## Repository status
 
-- The web application is the most complete client and is deployed.
+- The web application is the most complete client and is deployed on\nRailway.
 - The native Android and iOS applications are under active development and
   are not released.
 - The API in `src/app/api/**` is the shared contract for every client. It
@@ -939,7 +939,7 @@ Direction, not a delivery commitment. Dates are not promised.
 
 **Initial web release v1.0.0**, published on **2026-09-13**.
 
-- Git tag: [`v1.0.0`](https://github.com/DuskVorn/duskvorn-core/releases/tag/v1.0.0)
+- Git tag: [`v1.0.0`](https://github.com/DuskVorn/duskvorn/releases/tag/v1.0.0)
 - GitHub Release: see the tag above for the published release notes
 - `package.json`'s `"version"` field matches: `1.0.0`
 - Full contents: [CHANGELOG.md](CHANGELOG.md#100-2026-09-13)
