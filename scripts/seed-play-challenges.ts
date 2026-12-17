@@ -144,14 +144,14 @@ async function main() {
     }
   }
 
-  const zrpAccount = await prisma.user.findFirst({
+  const duskVornAccount = await prisma.user.findFirst({
     where: { username: { equals: "DuskVorn", mode: "insensitive" } },
     select: { id: true, username: true },
   });
-  const creatorId = zrpAccount?.id ?? null;
+  const creatorId = duskVornAccount?.id ?? null;
   console.log(
-    zrpAccount
-      ? `Attributing new challenges to @${zrpAccount.username} (${zrpAccount.id}).`
+    duskVornAccount
+      ? `Attributing new challenges to @${duskVornAccount.username} (${duskVornAccount.id}).`
       : "No 'DuskVorn' account found - new challenges will be created as system challenges (no creator)."
   );
 
