@@ -684,7 +684,7 @@
     <string name="profile_upload_avatar_failed">Kunne ikke laste opp profilbildet</string>
     <string name="profile_upload_banner_failed">Kunne ikke laste opp banneret</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Sveitsisk europeisk sosial plattform</string>
+    <string name="auth_about_subtitle">En sveitsisk sosial plattform med fokus på mennesker, ytringsfrihet, personvern og sikkerhet.</string>
     <string name="auth_right_panel_footer_text">35 % av overskuddet går til veldedighet 🧡</string>
     <string name="auth_join_community">Bli med i fellesskapet</string>
     <string name="auth_signup_success_title">Kontoen er opprettet!</string>
