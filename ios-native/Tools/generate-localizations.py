@@ -116,7 +116,22 @@ def apply_swiss_identity_subtitles(table: dict[str, dict[str, str]]) -> None:
     with open(BRAND_IDENTITY_TS, encoding="utf-8") as handle:
         source = handle.read()
     rows = re.findall(
-        r'^  "([a-z]{2})": \{ title: "[^"]*", subtitle: "([^"]*)", platform: "[^"]*" \},(source: str) -> tuple[list[tuple[str, str]], list[str]]:
+        r'^  "([a-z]{2})": \{ title: "[^"]*", subtitle: "([^"]*)", platform: "[^"]*" \},$',
+        source,
+        re.M,
+    )
+    if len(rows) != len(table):
+        sys.exit(
+            "error: Swiss identity locale catalog does not match translations.ts "
+            f"({len(rows)} identity locales, {len(table)} translation locales)"
+        )
+    for code, subtitle in rows:
+        if code not in table:
+            sys.exit(f"error: Swiss identity subtitle has unsupported locale {code}")
+        table[code]["about.subtitle"] = subtitle
+
+
+def parse_language_metadata(source: str) -> tuple[list[tuple[str, str]], list[str]]:
     """Read SUPPORTED_LANGUAGES and RTL_LANGUAGES from translations.ts.
 
     These are the web app's own declarations. Restating either on the
