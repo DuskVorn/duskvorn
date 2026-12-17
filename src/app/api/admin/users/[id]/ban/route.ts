@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 // requireStaff (ADMIN or MODERATOR) - this is core content-moderation work.
 // Sensitive/financial admin routes (roles, plan changes, payments, analytics)
 // stay on requireAdmin.
-import { requireStaff, requireAdminToModifyStaffBan } from "@/lib/admin";
+import { requireStaff, requireAdminToModifyStaffBan, protectPlatformOwner } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { invalidateUserAuthState } from "@/lib/auth-state";
 import { logAdminAction } from "@/lib/audit-log";
@@ -29,6 +29,9 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
   }
 
   try {
+    const ownerProtection = await protectPlatformOwner(userId);
+    if (ownerProtection) return ownerProtection;
+
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: { banned: true, role: true, isAdmin: true },
