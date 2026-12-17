@@ -720,7 +720,7 @@ export default function DiscoverPage() {
       <button
         type="button"
         onClick={() => router.push("/")}
-        className="absolute top-[calc(1rem+env(safe-area-inset-top))] left-4 z-30 text-white bg-black/40 rounded-full p-2 hover:bg-black/60 transition"
+        className="absolute top-[calc(1rem+env(safe-area-inset-top))] start-4 z-30 flex h-11 w-11 items-center justify-center text-white bg-black/40 rounded-full hover:bg-black/60 transition"
         aria-label={t("shorts.back")}
       >
         <ArrowLeft className="w-6 h-6 rtl:-scale-x-100" />
@@ -742,7 +742,7 @@ export default function DiscoverPage() {
               return next;
             })
           }
-          className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-4 z-30 text-white bg-black/40 rounded-full p-2 hover:bg-black/60 transition"
+          className="absolute top-[calc(1rem+env(safe-area-inset-top))] end-4 z-30 flex h-11 w-11 items-center justify-center text-white bg-black/40 rounded-full hover:bg-black/60 transition"
           aria-label={muted ? t("shorts.unmute") : t("shorts.mute")}
         >
           {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
@@ -754,13 +754,13 @@ export default function DiscoverPage() {
           left edge so they never collide with the author/caption block
           (bottom-left) or the action rail (bottom-right). */}
       {items.length > 1 && (
-        <div className="absolute left-2 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-3">
+        <div className="absolute start-2 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-3">
           <button
             type="button"
             onClick={() => goToOffset(-1)}
             disabled={activeIndex <= 0}
             aria-label={t("discover.previousVideo")}
-            className="text-white bg-black/40 rounded-full p-2 hover:bg-black/60 transition disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex h-11 w-11 items-center justify-center text-white bg-black/40 rounded-full hover:bg-black/60 transition disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ChevronUp className="w-5 h-5" />
           </button>
@@ -769,7 +769,7 @@ export default function DiscoverPage() {
             onClick={() => goToOffset(1)}
             disabled={activeIndex >= 0 && activeIndex >= items.length - 1 && !nextCursor}
             aria-label={t("discover.nextVideo")}
-            className="text-white bg-black/40 rounded-full p-2 hover:bg-black/60 transition disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex h-11 w-11 items-center justify-center text-white bg-black/40 rounded-full hover:bg-black/60 transition disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ChevronDown className="w-5 h-5" />
           </button>
