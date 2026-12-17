@@ -203,7 +203,7 @@ export default function MusicShell() {
               </div>
               <div className="hidden sm:block">
                 <div className="font-black tracking-tight leading-none">
-                  <span className="text-zrp-red">ZRP</span> Music
+                  <span className="text-duskvorn-red">DuskVorn</span> Music
                 </div>
                 <div className="text-[9px] uppercase tracking-[0.22em] text-gray-400 mt-1">
                   {t("music.shell.tagline")}
