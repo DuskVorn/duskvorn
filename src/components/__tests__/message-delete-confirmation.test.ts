@@ -119,7 +119,7 @@ describe("ConfirmModal", () => {
 
   it("marks the confirm button destructive styling only when asked", () => {
     expect(src).toContain("destructive");
-    expect(src).toContain("bg-zrp-red");
+    expect(src).toContain("bg-duskvorn-red");
   });
 });
 
