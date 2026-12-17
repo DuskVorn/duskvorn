@@ -4,7 +4,6 @@ import com.duskvorn.social.mobile.solana.SolanaTransactionCompiler.AccountMeta
 import com.duskvorn.social.mobile.solana.SolanaTransactionCompiler.CompiledInstruction
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.math.BigInteger
 
 /**
  * This compiler's underlying ALGORITHM (dedupe + 4-category partition,
