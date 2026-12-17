@@ -45,7 +45,7 @@ export default function NotFound() {
 
       {/* ─── Footer Links ─── */}
       <div className="mt-12 flex flex-wrap justify-center gap-4 text-sm text-gray-400 dark:text-gray-500">
-        <Link href="/about" className="hover:text-duskvorn-red transition">{t("nav.aboutZrp")}</Link>
+        <Link href="/about" className="hover:text-duskvorn-red transition">About DuskVorn</Link>
         <Link href="/privacy" className="hover:text-duskvorn-red transition">{t("footer.privacyPolicy")}</Link>
         <Link href="/terms" className="hover:text-duskvorn-red transition">{t("footer.termsOfService")}</Link>
         <Link href="/contact" className="hover:text-duskvorn-red transition">{t("footer.contact")}</Link>
