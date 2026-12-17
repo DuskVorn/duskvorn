@@ -158,7 +158,12 @@ struct DiscoverSlideView: View {
                         AvatarView(url: item.author.avatarUrl, displayName: item.author.displayName, size: DuskVornMetrics.avatarSmall)
                         Text(verbatim: item.author.displayName)
                             .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .layoutPriority(0)
                         VerifiedBadge(badgeType: item.author.badgeType)
+                            .fixedSize()
+                            .layoutPriority(1)
                         Text(verbatim: RelativeTime.compact(from: item.createdAt))
                             .font(.footnote)
                             .foregroundStyle(.white.opacity(0.7))
@@ -175,6 +180,8 @@ struct DiscoverSlideView: View {
                             .padding(.vertical, 4)
                             .background(followState == .following ? .white.opacity(0.15) : .white, in: Capsule())
                             .foregroundStyle(followState == .following ? .white : .black)
+                            .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                            .contentShape(Capsule())
                     }
                 }
             }
