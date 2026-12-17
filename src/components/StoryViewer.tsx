@@ -352,7 +352,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
       <button
         onClick={onClose}
         aria-label={t("help.close")}
-        className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-4 z-20 flex items-center justify-center rounded-full bg-black/40 p-2 text-white transition hover:bg-black/60 hover:text-gray-300"
+        className="absolute top-[calc(1rem+env(safe-area-inset-top))] end-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60 hover:text-gray-300"
       >
         <X className="w-8 h-8" />
       </button>
@@ -363,13 +363,13 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
           a UX nicety, not the enforcement. Positioned to the left of the
           close button, same z-tier and safe-area handling. */}
       {isOwnStory && (
-        <div className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-16 z-20">
+        <div className="absolute top-[calc(1rem+env(safe-area-inset-top))] end-16 z-20">
           <button
             onClick={() => setShowOptions((v) => !v)}
             aria-label={t("post.moreOptions")}
             aria-haspopup="menu"
             aria-expanded={showOptions}
-            className="flex items-center justify-center rounded-full bg-black/40 p-2 text-white transition hover:bg-black/60 hover:text-gray-300"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60 hover:text-gray-300"
           >
             <MoreVertical className="w-6 h-6" />
           </button>
@@ -512,7 +512,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
             e.stopPropagation();
             onClose();
           }}
-          className="absolute top-12 left-4 z-20 flex items-center gap-2 rounded-full py-1 pe-3 text-white transition hover:bg-white/10 focus-visible:bg-white/10"
+          className="absolute top-[calc(3rem+env(safe-area-inset-top))] start-4 z-20 flex min-h-11 items-center gap-2 rounded-full py-1 pe-3 text-white transition hover:bg-white/10 focus-visible:bg-white/10"
         >
           <div className="w-8 h-8 rounded-full bg-gray-500 overflow-hidden">
             {group.user.avatarUrl ? (
@@ -531,7 +531,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
         </Link>
 
         {/* View count, top right */}
-        <div className="absolute top-12 right-4 flex items-center gap-1 text-white/70 text-xs z-10 bg-black/30 px-2 py-1 rounded-full">
+        <div className="absolute top-[calc(3rem+env(safe-area-inset-top))] end-4 flex min-h-11 items-center gap-1 text-white/70 text-xs z-10 bg-black/30 px-3 py-1 rounded-full">
           <Eye className="w-3 h-3" />
           <span>{story.viewCount ?? 0}</span>
         </div>
@@ -546,7 +546,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
         {!isOwnStory && (
           <form
             onSubmit={sendReply}
-            className="absolute bottom-6 left-4 right-20 z-20 flex items-center gap-2"
+            className="absolute bottom-6 start-4 end-20 z-20 flex items-center gap-2"
           >
             <input
               type="text"
@@ -564,7 +564,7 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
               type="submit"
               disabled={sendingReply || !replyText.trim()}
               aria-label="Send reply"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 disabled:opacity-40"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -588,12 +588,12 @@ export default function StoryViewer({ group, onClose, onGroupComplete, onStoryVi
             e.stopPropagation();
             toggleLike(story.id, false);
           }}
-          className="absolute bottom-6 right-4 z-20 flex flex-col items-center gap-1 text-white"
+          className="absolute bottom-6 end-4 z-20 flex flex-col items-center gap-1 text-white"
           aria-pressed={liked}
           aria-label={liked ? "Unlike story" : "Like story"}
         >
           <Heart
-            className={`w-8 h-8 transition-transform active:scale-90 ${
+            className={`flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90 ${
               liked ? "fill-duskvorn-red text-duskvorn-red" : "text-white"
             }`}
           />
