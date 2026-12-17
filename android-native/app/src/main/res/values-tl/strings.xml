@@ -675,7 +675,7 @@
     <string name="profile_view_photo">Tingnan ang larawan ni %1$s</string>
     <string name="profile_upload_avatar_failed">Hindi na-upload ang avatar</string>
     <string name="profile_upload_banner_failed">Hindi na-upload ang banner</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Plataporma ng Social Media na Swiss-Europeo</string>
     <string name="auth_right_panel_footer_text">35% ng kita ay napupunta sa charity 🧡</string>
     <string name="auth_join_community">Sumali sa komunidad</string>
@@ -732,7 +732,7 @@
     <string name="onboarding_no_suggestions">Walang available na suhestyon.</string>
     <string name="onboarding_users_selected">%1$d user na napili</string>
     <string name="onboarding_done_title">Handa ka na!</string>
-    <string name="onboarding_done_subtitle">Handa na ang profile mo. Simulan nating i-explore ang DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Handa na ang profile mo. Simulan nating i-explore ang DuskVorn.</string>
     <string name="onboarding_skip">Laktawan sa ngayon</string>
     <string name="onboarding_continue">Magpatuloy</string>
     <string name="onboarding_finish">Tapusin</string>
