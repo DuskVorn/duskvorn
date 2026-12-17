@@ -683,7 +683,7 @@
     <string name="profile_view_photo">Vis bildet til %1$s</string>
     <string name="profile_upload_avatar_failed">Kunne ikke laste opp profilbildet</string>
     <string name="profile_upload_banner_failed">Kunne ikke laste opp banneret</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Sveitsisk europeisk sosial plattform</string>
     <string name="auth_right_panel_footer_text">35 % av overskuddet går til veldedighet 🧡</string>
     <string name="auth_join_community">Bli med i fellesskapet</string>
@@ -740,7 +740,7 @@
     <string name="onboarding_no_suggestions">Ingen forslag tilgjengelig.</string>
     <string name="onboarding_users_selected">%1$d bruker(e) valgt</string>
     <string name="onboarding_done_title">Alt er klart!</string>
-    <string name="onboarding_done_subtitle">Profilen din er klar. La oss utforske DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Profilen din er klar. La oss utforske DuskVorn.</string>
     <string name="onboarding_skip">Hopp over nå</string>
     <string name="onboarding_continue">Fortsett</string>
     <string name="onboarding_finish">Fullfør</string>
