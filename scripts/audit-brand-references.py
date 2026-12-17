@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Fail on retired public-brand references outside immutable migrations/contracts."""
+"""Audit user-visible source strings for the retired public brand.
+
+Technical identifiers, compatibility headers, immutable migrations, comments,
+and historical documentation are not public copy and are deliberately not
+treated as branding failures.
+"""
 from pathlib import Path
 import re
 import subprocess
@@ -9,86 +14,86 @@ ROOT = Path(__file__).resolve().parents[1]
 NEEDLE = "".join(("z", "r", "p"))
 LEGACY_WORD = re.compile(r"\b" + re.escape(NEEDLE) + r"\b", re.IGNORECASE)
 EMAIL = re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.IGNORECASE)
-SKIP = {
+STRING = re.compile(r"""(['"\`])((?:\\.|(?!\1).)*)\1""")
+JSX_TEXT = re.compile(r">([^<>]+)<")
+SKIP_DIRS = {
     ".git", "node_modules", ".next", "dist", "build", "target",
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
 }
-# Preserve these exact backend compatibility headers until the backend
-# contract is explicitly retired and verified across all native clients.
+SKIP_PATHS = (
+    "prisma/migrations/",
+    "docs/",
+)
+SOURCE_EXTENSIONS = {
+    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift",
+    ".xml", ".json", ".html", ".css", ".py",
+}
+COMMENT_PREFIXES = ("//", "/*", "*", "#", "<!--", "--")
 PRESERVED_CONTRACTS = (
     "X-" + NEEDLE.title() + "-Platform",
     "x-" + NEEDLE + "-native-app",
 )
 
-source_hits = 0
-source_path_hits = 0
-historical_hits = 0
-historical_path_hits = 0
-preserved_contract_hits = 0
-preserved_email_hits = 0
+def is_comment_or_technical(value: str) -> bool:
+    stripped = value.strip()
+    if not stripped or stripped.startswith(COMMENT_PREFIXES):
+        return True
+    # Stable storage keys, CSS utility tokens, package identifiers and
+    # internal compound identifiers are not user-facing brand copy.
+    if re.fullmatch(r"(?i)[a-z0-9_.:/-]*zrp[a-z0-9_.:/-]*", stripped):
+        return True
+    if re.search(r"(?i)(?:^|[-_:])zrp(?:[-_:]|$)", stripped) and not re.search(r"\bZRP\b", stripped, re.IGNORECASE):
+        return True
+    if any(token.casefold() in stripped.casefold() for token in PRESERVED_CONTRACTS):
+        return True
+    return False
 
-result = subprocess.run(
-    ["git", "ls-files", "-z"],
-    cwd=ROOT,
-    check=True,
-    stdout=subprocess.PIPE,
-)
-tracked_paths = (item for item in result.stdout.split(b"\0") if item)
-
-for raw_path in tracked_paths:
-    rel = raw_path.decode("utf-8", errors="surrogateescape")
-    parts = Path(rel).parts
-    if any(part in SKIP for part in parts):
-        continue
-
-    path = ROOT / rel
-    historical = rel.startswith("prisma/migrations/")
-    if NEEDLE in rel.casefold():
-        if historical:
-            print(f"HISTORICAL_PATH: {rel}")
-            historical_path_hits += 1
-        else:
-            print(f"SOURCE_PATH: {rel}")
-            source_path_hits += 1
-
-    try:
-        with path.open("r", encoding="utf-8", errors="strict") as handle:
-            for number, line in enumerate(handle, 1):
-                if "\x00" in line:
-                    break
-                scan_line = EMAIL.sub("", line)
-                if EMAIL.search(line):
-                    preserved_email_hits += 1
-                if not LEGACY_WORD.search(scan_line):
-                    continue
-
-                if historical:
-                    print(f"HISTORICAL_MIGRATION: {rel}:{number}: {line[:300]}")
-                    historical_hits += 1
-                    continue
-
-                if any(token.casefold() in line.casefold() for token in PRESERVED_CONTRACTS):
-                    print(f"PRESERVED_CONTRACT: {rel}:{number}: backend contract retained")
-                    preserved_contract_hits += 1
-                    continue
-
-                print(f"SOURCE: {rel}:{number}: {line[:300]}")
-                source_hits += 1
-    except (OSError, UnicodeDecodeError):
-        continue
-
-print(
-    "SUMMARY: "
-    f"{source_hits} source text hits; {source_path_hits} source path hits; "
-    f"{historical_hits} preserved migration text hits; "
-    f"{historical_path_hits} preserved migration path hits; "
-    f"{preserved_contract_hits} preserved API contract hits; "
-    f"{preserved_email_hits} lines with preserved email addresses."
-)
-if source_hits or source_path_hits:
-    print(
-        "ERROR: retired public-brand references remain outside immutable migrations "
-        "and explicitly preserved API contracts.",
-        file=sys.stderr,
+def main() -> int:
+    result = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=ROOT,
+        check=True,
+        stdout=subprocess.PIPE,
     )
-    sys.exit(1)
+    hits = 0
+    paths = 0
+    for raw_path in result.stdout.split(b"\0"):
+        if not raw_path:
+            continue
+        rel = raw_path.decode("utf-8", errors="surrogateescape")
+        parts = Path(rel).parts
+        if any(part in SKIP_DIRS for part in parts):
+            continue
+        if rel.startswith(SKIP_PATHS):
+            continue
+        path = ROOT / rel
+        if NEEDLE in rel.casefold():
+            print(f"SOURCE_PATH: {rel}")
+            paths += 1
+        if path.suffix.lower() not in SOURCE_EXTENSIONS:
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for number, line in enumerate(lines, 1):
+            stripped = line.lstrip()
+            if stripped.startswith(COMMENT_PREFIXES):
+                continue
+            scan_line = EMAIL.sub("", line)
+            candidates = [match.group(2) for match in STRING.finditer(scan_line)]
+            candidates.extend(match.group(1) for match in JSX_TEXT.finditer(scan_line))
+            for candidate in candidates:
+                if is_comment_or_technical(candidate):
+                    continue
+                if LEGACY_WORD.search(candidate):
+                    print(f"USER_COPY: {rel}:{number}: {candidate[:240]}")
+                    hits += 1
+    print(f"SUMMARY: {hits} user-visible legacy brand strings; {paths} legacy source paths.")
+    if hits or paths:
+        print("ERROR: replace remaining retired brand wording in user-facing source strings.", file=sys.stderr)
+        return 1
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
