@@ -675,7 +675,7 @@
     <string name="profile_view_photo">Tazama picha ya %1$s</string>
     <string name="profile_upload_avatar_failed">Imeshindikana kupakia picha ya wasifu</string>
     <string name="profile_upload_banner_failed">Imeshindikana kupakia bango</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Jukwaa la Mitandao ya Kijamii la Ulaya ya Uswisi</string>
     <string name="auth_right_panel_footer_text">35% ya faida inatolewa kwa hisani 🧡</string>
     <string name="auth_join_community">Jiunge na jumuiya</string>
@@ -732,7 +732,7 @@
     <string name="onboarding_no_suggestions">Hakuna mapendekezo yanayopatikana.</string>
     <string name="onboarding_users_selected">Watumiaji %1$d wamechaguliwa</string>
     <string name="onboarding_done_title">Umeshakamilisha!</string>
-    <string name="onboarding_done_subtitle">Wasifu wako umeshakuwa tayari. Tuanze kugundua DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Wasifu wako umeshakuwa tayari. Tuanze kugundua DuskVorn.</string>
     <string name="onboarding_skip">Ruka kwa sasa</string>
     <string name="onboarding_continue">Endelea</string>
     <string name="onboarding_finish">Kamilisha</string>
