@@ -118,8 +118,8 @@ class LocalizationCompletenessTest {
     private val optionalTokens = setOf("%2\$s")
 
     /**
-     * Values legitimately identical to English in EVERY language: ZRP's
-     * own plan-tier brand names, "ZRP <Feature>" product names, format-
+     * Values legitimately identical to English in EVERY language: DuskVorn's
+     * own plan-tier brand names, "DuskVorn <Feature>" product names, format-
      * only strings (numerals/symbols/emoji), technical placeholders
      * (URLs, slugs), and third-party attribution text.
      */
@@ -308,7 +308,7 @@ class LocalizationCompletenessTest {
             // genuine cognate (Live Audio room badges/labels).
             "live_audio_moderator_badge",
             // "Plan"/"Status" are the identical German nouns (der Plan,
-            // der Status); "ZRP Team" uses "Team", an established German
+            // der Status); "DuskVorn Team" uses "Team", an established German
             // loanword (das Team) - same reasoning as "Bank" below.
             // Subscriptions & Billing / badge editor.
             "admin_subscription_detail_field_plan",
@@ -1882,7 +1882,7 @@ class LocalizationCompletenessTest {
             // filter option (same reasoning already applied to this exact
             // key in fr/de/es/pt/mt/rm above).
             "search_media_gif",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1895,7 +1895,7 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "fa" to setOf(
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1923,7 +1923,7 @@ class LocalizationCompletenessTest {
             // in several other languages (fr/de above).
             "opportunity_type_hackathon",
             "communities_create_hashtag_label",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1940,7 +1940,7 @@ class LocalizationCompletenessTest {
             // several languages (matches fr/de's identical treatment of
             // this exact key above).
             "legal_faq",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1957,7 +1957,7 @@ class LocalizationCompletenessTest {
             // already applied to this exact key in fr/de/es/pt/mt/rm
             // above).
             "search_media_gif",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1970,7 +1970,7 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "am" to setOf(
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -1983,7 +1983,7 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "th" to setOf(
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -2010,7 +2010,7 @@ class LocalizationCompletenessTest {
             // in several other languages (fr/de above).
             "opportunity_type_hackathon",
             "communities_create_hashtag_label",
-            // "ZRP Music" is the locked sub-brand name.
+            // "DuskVorn Music" is the locked sub-brand name.
             "music_title",
             // Format-only strings/placeholder example.
             "play_xp",
@@ -2036,7 +2036,7 @@ class LocalizationCompletenessTest {
             // in several other languages (fr/de above).
             "opportunity_type_hackathon",
             "communities_create_hashtag_label",
-            // "ZRP Music"/"ZRP Team" are locked sub-brand/badge names.
+            // "DuskVorn Music"/"DuskVorn Team" are locked sub-brand/badge names.
             "music_title",
             "admin_badge_team",
             // Format-only strings/placeholder example.

@@ -14,8 +14,8 @@ import type { PlayChallengeType } from "@prisma/client";
 
 const DAILY_AI_LIMIT = 10;
 
-// ─── POST: generate challenge content from a topic using ZRP AI ─────
-// Reuses the existing AIDailyUsage table (shared quota bucket with ZRP
+// ─── POST: generate challenge content from a topic using DuskVorn AI ─────
+// Reuses the existing AIDailyUsage table (shared quota bucket with DuskVorn
 // AI chat) so a user can't bypass their daily AI allowance just by
 // switching features.
 export async function POST(req: NextRequest) {

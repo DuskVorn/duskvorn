@@ -14,10 +14,10 @@ export function getStoredSoundPreference(): boolean {
     const current = window.localStorage.getItem(STORAGE_KEY);
     if (current !== null) return current === "unmuted";
     // One-time migration of this harmless client preference from the retired key.
-    const legacy = window.localStorage.getItem("zrp:video-sound-preference");
+    const legacy = window.localStorage.getItem("DuskVorn:video-sound-preference");
     if (legacy !== null) {
       window.localStorage.setItem(STORAGE_KEY, legacy);
-      window.localStorage.removeItem("zrp:video-sound-preference");
+      window.localStorage.removeItem("DuskVorn:video-sound-preference");
     }
     return legacy === "unmuted";
   } catch {

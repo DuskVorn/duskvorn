@@ -163,7 +163,7 @@ export default function DiscoverPage() {
   }, [toClientItem]);
 
   // GET /api/discover itself supports anonymous callers (see its own
-  // route comment), but every content page in ZRP other than the small
+  // route comment), but every content page in DuskVorn other than the small
   // PUBLIC_PATHS allowlist in src/middleware.ts already requires a
   // session - middleware redirects an unauthenticated request to
   // /login before this page ever renders. This mirrors src/app/shorts/
@@ -435,7 +435,7 @@ export default function DiscoverPage() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [goToOffset]);
 
-  // ── Social actions (all reuse the existing ZRP APIs) ──────────────
+  // ── Social actions (all reuse the existing DuskVorn APIs) ──────────────
   const requireAuth = useCallback(() => {
     if (session) return true;
     router.push("/login");

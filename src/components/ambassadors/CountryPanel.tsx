@@ -17,7 +17,7 @@ import type { AmbassadorCountryStat } from "@/hooks/useAmbassadorCountries";
  * Every number here comes straight from the AmbassadorCountryStat the
  * caller passes in - itself sourced from /api/ambassadors/countries,
  * a real database query. There is no "explore" action to a per-country
- * community page because ZRP has no such destination yet; the one
+ * community page because DuskVorn has no such destination yet; the one
  * real, working action is applying to become the ambassador for this
  * country.
  */

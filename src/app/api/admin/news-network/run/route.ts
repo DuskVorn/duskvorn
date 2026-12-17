@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, result });
   } catch (error) {
-    console.error("ZRP News admin manual cycle error:", error);
+    console.error("DuskVorn News admin manual cycle error:", error);
     return NextResponse.json({ success: false, error: "Cycle failed" }, { status: 500 });
   }
 }

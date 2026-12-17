@@ -55,7 +55,7 @@ async function handleImageUpload(
   const uploadResult = await utapi.uploadFiles(file);
 
   if (uploadResult.error) {
-    console.error("ZRP News admin feed image upload error:", uploadResult.error);
+    console.error("DuskVorn News admin feed image upload error:", uploadResult.error);
     return NextResponse.json({ success: false, error: "Upload failed" }, { status: 500 });
   }
 
@@ -142,7 +142,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     return NextResponse.json({ success: true, feed });
   } catch (error) {
-    console.error("ZRP News admin feed update error:", error);
+    console.error("DuskVorn News admin feed update error:", error);
     return NextResponse.json({ success: false, error: "Failed to update feed" }, { status: 500 });
   }
 }

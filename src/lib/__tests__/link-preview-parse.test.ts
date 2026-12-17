@@ -253,7 +253,7 @@ describe("extractFirstUrl", () => {
   // test case from the messaging/link-previews mission.
   it("extracts the Google Play URL out of a real message string", () => {
     expect(
-      extractFirstUrl("Check this out: https://play.google.com/store/apps/details?id=one.zrp.social")
-    ).toBe("https://play.google.com/store/apps/details?id=one.zrp.social");
+      extractFirstUrl("Check this out: https://play.google.com/store/apps/details?id=one.duskvorn.social")
+    ).toBe("https://play.google.com/store/apps/details?id=one.duskvorn.social");
   });
 });

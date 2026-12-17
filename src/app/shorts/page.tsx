@@ -1287,7 +1287,7 @@ export default function ShortsPage() {
       {/* TOP RIGHT */}
       <div className="absolute top-[calc(1rem+env(safe-area-inset-top))] right-4 z-30 flex items-center gap-2">
 
-        {/* Entry point into ZRP Discover (src/app/discover/) - the new
+        {/* Entry point into DuskVorn Discover (src/app/discover/) - the new
             ranked, swipeable vertical feed built on GET /api/discover.
             BottomNav's five primary slots are already full (see its own
             comment), so this Shorts-adjacent surface is the mobile
@@ -1354,7 +1354,7 @@ export default function ShortsPage() {
                 true
               )
             }
-            className="text-white bg-zrp-red rounded-full px-4 py-2 hover:bg-duskvorn-darkRed transition flex items-center gap-2"
+            className="text-white bg-duskvorn-red rounded-full px-4 py-2 hover:bg-duskvorn-darkRed transition flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             {t("shorts.postAShort")}

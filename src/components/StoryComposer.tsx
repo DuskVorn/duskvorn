@@ -126,7 +126,7 @@ export default function StoryComposer({ onClose, onSuccess }: Props) {
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder={t("stories.whatsOnYourMind")}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
             rows={3}
             maxLength={200}
           />
@@ -194,7 +194,7 @@ export default function StoryComposer({ onClose, onSuccess }: Props) {
           <button
             onClick={handleSubmit}
             disabled={uploading}
-            className="w-full flex items-center justify-center gap-2 bg-zrp-red text-white py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="w-full flex items-center justify-center gap-2 bg-duskvorn-red text-white py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             {uploading ? (
               <>

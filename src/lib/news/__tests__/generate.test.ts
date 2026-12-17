@@ -105,9 +105,9 @@ describe("buildSystemPrompt", () => {
   });
 
   it("adds the travel checklist only for travel stories", () => {
-    expect(buildSystemPrompt("en", CONTEXT)).toContain("ZRP Travel update");
+    expect(buildSystemPrompt("en", CONTEXT)).toContain("DuskVorn Travel update");
     expect(buildSystemPrompt("en", { ...CONTEXT, isTravel: false })).not.toContain(
-      "ZRP Travel update"
+      "DuskVorn Travel update"
     );
   });
 });

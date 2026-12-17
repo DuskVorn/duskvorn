@@ -18,13 +18,13 @@ interface ConversationRowMenuProps {
  * itself, without opening the conversation first (the real UX gap this
  * fixes: until now "Delete conversation" only existed inside an open
  * thread, via ChatContactDrawer's "..." menu). Deliberately a single
- * action, not an Instagram-style Preview/Pin/Delete/Mute set: ZRP has no
+ * action, not an Instagram-style Preview/Pin/Delete/Mute set: DuskVorn has no
  * conversation-pin or conversation-mute feature anywhere in the product
  * (only per-user Mute, a different thing, surfaced elsewhere), so adding
  * those here would be exactly the fake-functionality this app's design
  * rules forbid. A plain, always-visible icon button rather than a swipe
  * gesture - discoverable at a glance and works identically with mouse,
- * touch or keyboard, which matters for ZRP's senior-friendly requirement.
+ * touch or keyboard, which matters for DuskVorn's senior-friendly requirement.
  *
  * Reuses the same in-app ConfirmModal (never window.confirm/alert - see
  * ConfirmModal's own KDoc on why those are unreliable in iOS PWA/in-app

@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("ZRP News admin publications error:", error);
+    console.error("DuskVorn News admin publications error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to load publications" },
       { status: 500 }

@@ -4,7 +4,7 @@ import { authOptions } from "./auth";
 import { prisma } from "./db";
 import { JournalistStatus } from "@prisma/client";
 
-// The badgeType value used to render the ZRP Journalist badge via the
+// The badgeType value used to render the DuskVorn Journalist badge via the
 // existing VerifiedBadge component. Kept in one place so the schema
 // value and the UI mapping in VerifiedBadge.tsx never drift apart.
 export const JOURNALIST_BADGE_TYPE = "journalist";

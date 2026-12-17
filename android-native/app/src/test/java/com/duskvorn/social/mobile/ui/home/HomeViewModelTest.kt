@@ -30,7 +30,7 @@ class HomeViewModelTest {
         reposts: Int = 0,
     ): Post = Post(
         id = "post-1",
-        content = "Hello ZRP",
+        content = "Hello DuskVorn",
         imageUrl = null,
         imageUrls = null,
         mediaType = null,

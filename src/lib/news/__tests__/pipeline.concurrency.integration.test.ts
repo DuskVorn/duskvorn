@@ -91,9 +91,9 @@ describe.skipIf(!hasRealDatabaseUrl || !hasRedis)(
     beforeAll(async () => {
       const user = await db.user.create({
         data: {
-          email: `${feedKey}@zrp-news.invalid`,
+          email: `${feedKey}@duskvorn-news.invalid`,
           username: `zrp_cc_${suffix}`,
-          name: "ZRP News Concurrency Test",
+          name: "DuskVorn News Concurrency Test",
           isEditorialFeed: true,
           badgeType: "editorial",
         },
@@ -104,7 +104,7 @@ describe.skipIf(!hasRealDatabaseUrl || !hasRedis)(
       const feed = await db.newsFeed.create({
         data: {
           key: feedKey,
-          displayName: "ZRP News Concurrency Test",
+          displayName: "DuskVorn News Concurrency Test",
           userId,
           region: "GLOBAL",
           language: "en",

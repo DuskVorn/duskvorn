@@ -26,7 +26,7 @@ struct LoginResponse: Decodable {
     let user: MobileUser
 }
 
-/// `GET /api/auth/session` - NextAuth's own endpoint, not one ZRP wrote.
+/// `GET /api/auth/session` - NextAuth's own endpoint, not one DuskVorn wrote.
 ///
 /// It reads whatever session cookie is attached and returns the same
 /// `session.user` shape the website's `useSession()` sees. This is how the

@@ -112,7 +112,7 @@ export async function GET() {
       status: 200,
       headers: {
         "Content-Type": "application/json",
-        "Content-Disposition": `attachment; filename="zrp-data-export-${user.username}.json"`,
+        "Content-Disposition": `attachment; filename="duskvorn-data-export-${user.username}.json"`,
       },
     });
   } catch (error) {

@@ -76,7 +76,7 @@ export default function ContentPerformanceTab({ topPosts, engagementTrend, total
           {engagementTrend.map((d) => (
             <div
               key={d.date}
-              className="flex-1 bg-zrp-red/70 hover:bg-zrp-red rounded-t transition"
+              className="flex-1 bg-duskvorn-red/70 hover:bg-duskvorn-red rounded-t transition"
               style={{ height: `${Math.max(2, (d.total / maxDay) * 100)}%` }}
               title={t(d.total === 1 ? "contentPerf.engagementTooltipSingular" : "contentPerf.engagementTooltipPlural", { date: d.date, count: d.total })}
             />

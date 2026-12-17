@@ -41,7 +41,7 @@ export function isDisallowedIPv4(ip: string): boolean {
   if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
   if (a === 169 && b === 254) return true; // link-local / cloud metadata
   if (a === 172 && b >= 16 && b <= 31) return true; // private
-  // Real bug, found via ZRP News Network source verification: this used
+  // Real bug, found via DuskVorn News Network source verification: this used
   // to match the whole 192.0.0.0/16 (any b === 0) on the theory that it
   // was "the TEST-NET tail", when the actually-reserved ranges are just
   // two specific /24s inside it - 192.0.0.0/24 (IETF protocol

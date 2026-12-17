@@ -9,7 +9,7 @@ import type { SearchPage, SearchQueryParams } from "../types";
 
 // ─── News: journalist-authored NewsArticle, not the ingestion pipeline
 // ─────────────────────────────────────────────────────────────────────
-// ZRP has two separate "news" systems (see docs/advanced-search-
+// DuskVorn has two separate "news" systems (see docs/advanced-search-
 // architecture.md for the full audit trail): NewsStory/NewsRendition/
 // NewsPublication is the AI ingestion pipeline, which PUBLISHES AS
 // ORDINARY POSTS via editorial-feed accounts (User.isEditorialFeed) -

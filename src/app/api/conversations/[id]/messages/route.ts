@@ -99,7 +99,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
 
     // ⚠️ SECURITY: same rule as 1:1 chat and posts - an attachment is
     // rendered straight into every member's thread, so it must come from
-    // a source ZRP itself hands out (UploadThing, the GIF picker), never
+    // a source DuskVorn itself hands out (UploadThing, the GIF picker), never
     // an arbitrary host or scheme. See src/lib/media-url.ts.
     if (imageUrl && !isAllowedMediaUrl(imageUrl)) {
       return NextResponse.json(

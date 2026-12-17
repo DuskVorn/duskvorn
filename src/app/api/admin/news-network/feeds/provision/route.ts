@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       note: "All feeds are created disabled. Enable them individually once verified.",
     });
   } catch (error) {
-    console.error("ZRP News admin provision error:", error);
+    console.error("DuskVorn News admin provision error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to provision editorial feeds" },
       { status: 500 }

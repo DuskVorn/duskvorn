@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "participantIds must be a list of user ids" }, { status: 400 });
     }
     // ⚠️ SECURITY: a group avatar is rendered for every member, so it
-    // must come from ZRP's own upload storage - see src/lib/media-url.ts.
+    // must come from DuskVorn's own upload storage - see src/lib/media-url.ts.
     if (typeof avatarUrl === "string" && avatarUrl && !isAllowedMediaUrl(avatarUrl)) {
       return NextResponse.json({ error: "Group avatar must be uploaded through DuskVorn." }, { status: 400 });
     }

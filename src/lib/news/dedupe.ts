@@ -6,7 +6,7 @@ import crypto from "crypto";
  * ============================================================
  *
  * The single most important guard in this system. Fifteen outlets
- * reporting one airport closure must become one ZRP post with fifteen
+ * reporting one airport closure must become one DuskVorn post with fifteen
  * attributions, never fifteen posts.
  *
  * Two layers:

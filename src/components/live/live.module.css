@@ -1,5 +1,5 @@
 /*
- * ZRP Live motion. transform/opacity only (never layout properties);
+ * DuskVorn Live motion. transform/opacity only (never layout properties);
  * the global prefers-reduced-motion guard in globals.css collapses
  * these durations, and animationend still fires so nothing stalls.
  */

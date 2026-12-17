@@ -79,7 +79,7 @@ final class AiChatViewModel: ObservableObject {
     }
 }
 
-/// ZRP AI.
+/// DuskVorn AI.
 ///
 /// The same `POST /api/ai/chat` the website's own AIChat calls, with the
 /// buffered reply rather than the streamed one - see `AiRepository` for

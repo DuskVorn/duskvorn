@@ -76,7 +76,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     return NextResponse.json({ success: true, source });
   } catch (error) {
-    console.error("ZRP News admin source update error:", error);
+    console.error("DuskVorn News admin source update error:", error);
     return NextResponse.json({ success: false, error: "Failed to update source" }, { status: 500 });
   }
 }
@@ -105,7 +105,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("ZRP News admin source delete error:", error);
+    console.error("DuskVorn News admin source delete error:", error);
     return NextResponse.json({ success: false, error: "Failed to delete source" }, { status: 500 });
   }
 }

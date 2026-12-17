@@ -57,8 +57,8 @@ describe.skipIf(!hasRealDatabaseUrl)("admin feed image upload (integration, real
       {
         key: feedKey,
         username: `zrp_img_test_${suffix}`,
-        displayName: "ZRP Image Test Desk",
-        description: "Official ZRP editorial feed · automated. Test fixture.",
+        displayName: "DuskVorn Image Test Desk",
+        description: "Official DuskVorn editorial feed · automated. Test fixture.",
         region: "GLOBAL",
         country: null,
         language: "en",

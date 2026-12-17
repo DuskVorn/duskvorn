@@ -94,7 +94,7 @@ function renderPart(
 // render loop and only share parseContent() from "@/lib/parse-content".
 export default function ParsedContent({
   content,
-  linkClassName = "text-zrp-red hover:underline",
+  linkClassName = "text-duskvorn-red hover:underline",
   urlClassName = "text-blue-600 dark:text-blue-400 hover:underline break-all",
   stopPropagation = true,
   suppressUrl = null,

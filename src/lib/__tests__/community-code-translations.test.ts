@@ -4,9 +4,9 @@ import path from "path";
 import { SUPPORTED_LANGUAGES } from "@/lib/translations";
 
 /*
- * Every ZRP Community & Leadership Code translation key used anywhere in
+ * Every DuskVorn Community & Leadership Code translation key used anywhere in
  * the feature (the /community-code hub page, the Ambassador apply/
- * dashboard acceptance flow, and its nav links) must exist in every ZRP
+ * dashboard acceptance flow, and its nav links) must exist in every DuskVorn
  * language block - same completeness bar as the Ambassadors feature
  * itself (see src/lib/ambassadors/__tests__/translations.test.ts, which
  * this mirrors). Scans source files for t("communityCode...")/

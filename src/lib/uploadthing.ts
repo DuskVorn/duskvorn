@@ -34,7 +34,7 @@ function isVideoFile(file: {
   /*
    * GIF ALWAYS wins.
    *
-   * An animated GIF is still an image for ZRP's
+   * An animated GIF is still an image for DuskVorn's
    * normal media system. It must never become a
    * video/Short.
    */
@@ -243,7 +243,7 @@ export const ourFileRouter = {
     ),
 
   // ───────────────────────────────────────────────────────────
-  // LISTING MEDIA (ZRP Market Plus - marketplace listings)
+  // LISTING MEDIA (DuskVorn Market Plus - marketplace listings)
   // ───────────────────────────────────────────────────────────
   listingMedia: f({
     // Router-level cap covers the highest plan (enterprise, effectively
@@ -305,7 +305,7 @@ export const ourFileRouter = {
     }),
 
   // ───────────────────────────────────────────────────────────
-  // NEWS COVER IMAGE (ZRP News / Journalist article editor)
+  // NEWS COVER IMAGE (DuskVorn News / Journalist article editor)
   // ───────────────────────────────────────────────────────────
   newsCoverImage: f({
     image: {
@@ -676,7 +676,7 @@ export const ourFileRouter = {
         };
       }
     ),
-  // ─── ZRP MUSIC ─────────────────────────────────────────────
+  // ─── DuskVorn MUSIC ─────────────────────────────────────────────
   musicTrack: f({
     audio: { maxFileSize: "512MB", maxFileCount: 1 },
     image: { maxFileSize: "8MB", maxFileCount: 1 },
@@ -729,7 +729,7 @@ export const ourFileRouter = {
       type: isAudioFile(file) ? "audio" : "image",
     })),
 
-  // ─── ZRP LAUNCHPAD ─────────────────────────────────────────
+  // ─── DuskVorn LAUNCHPAD ─────────────────────────────────────────
   tokenImage: f({
     image: {
       maxFileSize: "4MB",

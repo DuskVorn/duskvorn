@@ -34,11 +34,11 @@ describe("editorial roster", () => {
 
   it("names every feed as a DuskVorn desk, never as a person", () => {
     for (const feed of ROSTER) {
-      expect(feed.displayName.startsWith("ZRP ")).toBe(true);
+      expect(feed.displayName.startsWith("DuskVorn ")).toBe(true);
     }
   });
 
-  it("says in every bio that the account is an official automated ZRP feed", () => {
+  it("says in every bio that the account is an official automated DuskVorn feed", () => {
     for (const feed of ROSTER) {
       expect(feed.description).toContain("Official DuskVorn editorial feed");
       expect(feed.description).toContain("automated");

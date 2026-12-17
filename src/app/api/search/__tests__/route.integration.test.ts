@@ -312,7 +312,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/search (integration, real Postgre
       const creator = await createUser(`communitycreator${runId}`);
       const community = await prisma.community.create({
         data: {
-          slug: `zrp-community-${runId}`,
+          slug: `duskvorn-community-${runId}`,
           name: `Amazing ${runId} Community`,
           description: "desc",
           hashtag: `${runId}community`,

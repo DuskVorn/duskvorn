@@ -15,7 +15,7 @@ import type { SearchPage, SearchQueryParams } from "../types";
 // country/verified/professional/creator filters don't apply to a
 // Community and are ignored for this category (documented in
 // docs/advanced-search-architecture.md), matching the brief's own "only
-// where real ZRP entities exist" instruction rather than fabricating a
+// where real DuskVorn entities exist" instruction rather than fabricating a
 // meaning for them.
 
 const SELECT = {

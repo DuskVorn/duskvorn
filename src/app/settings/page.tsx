@@ -577,7 +577,7 @@ export default function SettingsPage() {
   if (status === "loading" || !userData) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-6 h-6 animate-spin text-zrp-red" />
+        <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -605,7 +605,7 @@ export default function SettingsPage() {
   return (
     <div className="max-w-5xl mx-auto py-4 px-4">
       <div className="mb-4">
-        <Link href={`/profile/${session?.user?.username}`} className="text-zrp-red hover:underline text-sm">
+        <Link href={`/profile/${session?.user?.username}`} className="text-duskvorn-red hover:underline text-sm">
           {t("settings.backToProfile")}
         </Link>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mt-2">{t("settings.title")}</h1>
@@ -644,7 +644,7 @@ export default function SettingsPage() {
             aria-current={activeCategory === cat.id ? "true" : undefined}
             className={`relative flex-shrink-0 flex items-center gap-1.5 px-3 pb-3 pt-1 text-sm transition whitespace-nowrap ${
               activeCategory === cat.id
-                ? "font-semibold text-zrp-red"
+                ? "font-semibold text-duskvorn-red"
                 : "font-medium text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
             }`}
           >
@@ -654,7 +654,7 @@ export default function SettingsPage() {
             {activeCategory === cat.id && (
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-zrp-red"
+                className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-duskvorn-red"
               />
             )}
           </button>
@@ -683,13 +683,13 @@ export default function SettingsPage() {
               {activeCategory === cat.id && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full bg-zrp-red"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full bg-duskvorn-red"
                 />
               )}
 
               <cat.icon
                 className={`w-4 h-4 flex-shrink-0 ${
-                  activeCategory === cat.id ? "text-zrp-red" : ""
+                  activeCategory === cat.id ? "text-duskvorn-red" : ""
                 }`}
               />
               {t(CATEGORY_LABEL_KEYS[cat.id])}
@@ -733,7 +733,7 @@ export default function SettingsPage() {
                       type="email"
                       value={newEmail}
                       onChange={(e) => setNewEmail(e.target.value)}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                       placeholder={t("settings.newEmailPlaceholder")}
                       required
                     />
@@ -805,7 +805,7 @@ export default function SettingsPage() {
                         type="text"
                         value={newUsername}
                         onChange={(e) => setNewUsername(e.target.value.toLowerCase())}
-                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         placeholder={t("settings.newUsernamePlaceholder")}
                         minLength={3}
                         maxLength={20}
@@ -971,7 +971,7 @@ export default function SettingsPage() {
                     </div>
                     <label
                       htmlFor="avatar-upload"
-                      className="absolute bottom-0 right-0 bg-zrp-red text-white rounded-full p-1.5 cursor-pointer hover:bg-duskvorn-darkRed transition"
+                      className="absolute bottom-0 right-0 bg-duskvorn-red text-white rounded-full p-1.5 cursor-pointer hover:bg-duskvorn-darkRed transition"
                     >
                       <Camera className="w-4 h-4" />
                     </label>
@@ -992,7 +992,7 @@ export default function SettingsPage() {
                       {t("settings.supportedFormats")}
                     </p>
                     {uploadingAvatar && (
-                      <p className="text-sm text-zrp-red dark:text-zrp-red mt-1">{t("settings.uploading")}</p>
+                      <p className="text-sm text-duskvorn-red dark:text-duskvorn-red mt-1">{t("settings.uploading")}</p>
                     )}
                   </div>
                 </div>
@@ -1011,7 +1011,7 @@ export default function SettingsPage() {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                       maxLength={50}
                     />
                   </div>
@@ -1025,7 +1025,7 @@ export default function SettingsPage() {
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
                       rows={3}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
                       placeholder={t("settings.bioPlaceholder")}
                       maxLength={160}
                     />
@@ -1051,7 +1051,7 @@ export default function SettingsPage() {
                         type="text"
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         placeholder={t("settings.countryPlaceholder")}
                         maxLength={50}
                       />
@@ -1069,7 +1069,7 @@ export default function SettingsPage() {
                         type="url"
                         value={website}
                         onChange={(e) => setWebsite(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         placeholder={t("settings.websitePlaceholder")}
                       />
                     </div>
@@ -1093,7 +1093,7 @@ export default function SettingsPage() {
                           type="text"
                           value={headline}
                           onChange={(e) => setHeadline(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                           placeholder={t("settings.headlinePlaceholder")}
                           maxLength={220}
                         />
@@ -1108,7 +1108,7 @@ export default function SettingsPage() {
                           type="text"
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                           placeholder={t("settings.companyPlaceholder")}
                           maxLength={100}
                         />
@@ -1123,7 +1123,7 @@ export default function SettingsPage() {
                           type="text"
                           value={position}
                           onChange={(e) => setPosition(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                           placeholder={t("settings.positionPlaceholder")}
                           maxLength={100}
                         />
@@ -1138,7 +1138,7 @@ export default function SettingsPage() {
                           type="text"
                           value={skillsInput}
                           onChange={(e) => setSkillsInput(e.target.value)}
-                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                           placeholder={t("settings.skillsPlaceholder")}
                         />
                         <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{t("settings.skillsHint")}</p>
@@ -1272,7 +1272,7 @@ export default function SettingsPage() {
                         onChange={(e) => setPublicLikes(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-zrp-red rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-zrp-red"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-duskvorn-red rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-duskvorn-red"></div>
                     </label>
                   </div>
                   <div className="flex items-center justify-between">
@@ -1289,7 +1289,7 @@ export default function SettingsPage() {
                         onChange={(e) => setPublicFollowing(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-zrp-red rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-zrp-red"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-duskvorn-red rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-duskvorn-red"></div>
                     </label>
                   </div>
 
@@ -1311,7 +1311,7 @@ export default function SettingsPage() {
                         onChange={(e) => setIsPrivate(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-zrp-red rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-zrp-red"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-duskvorn-red rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-duskvorn-red"></div>
                     </label>
                   </div>
 
@@ -1386,7 +1386,7 @@ export default function SettingsPage() {
                   </div>
                   <Link
                     href="/pricing"
-                    className="px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
+                    className="px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
                   >
                     {t("settings.upgradePlan")}
                   </Link>
@@ -1431,7 +1431,7 @@ export default function SettingsPage() {
                     <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t("settings.creatorMonetisation")}</h2>
                     <Link
                       href="/creator/dashboard"
-                      className="inline-flex items-center gap-1.5 text-sm bg-zrp-red text-white px-4 py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
+                      className="inline-flex items-center gap-1.5 text-sm bg-duskvorn-red text-white px-4 py-2 rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
                     >
                       <TrendingUp className="w-4 h-4" />
                       {t("settings.dashboard")}
@@ -1475,7 +1475,7 @@ export default function SettingsPage() {
                       <p>{t("settings.creatorCta")}</p>
                       <Link
                         href="/creator/dashboard"
-                        className="inline-block mt-2 text-zrp-red hover:underline"
+                        className="inline-block mt-2 text-duskvorn-red hover:underline"
                       >
                         {t("settings.getStarted")}
                       </Link>
@@ -1507,7 +1507,7 @@ export default function SettingsPage() {
                         value={solanaWallet}
                         onChange={(e) => setSolanaWallet(e.target.value)}
                         placeholder={t("settings.walletAddressPlaceholder")}
-                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         disabled={updatingWallet}
                       />
                     </div>
@@ -1544,7 +1544,7 @@ export default function SettingsPage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/support/tickets"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-zrp-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-duskvorn-darkRed transition"
                   >
                     <Ticket className="w-4 h-4" />
                     {t("settings.viewTickets") || "My Tickets"}

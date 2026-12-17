@@ -15,7 +15,7 @@ import type { TranslationKey } from "@/lib/translations";
  * driven by anything yet beyond APPROVED unlocking AMBASSADOR - the
  * activity signals this section describes (community engagement,
  * retention, quality participation) don't exist as tracked data
- * anywhere in ZRP today, and inventing a scoring formula for them here
+ * anywhere in DuskVorn today, and inventing a scoring formula for them here
  * would be exactly the kind of fabricated metric the brief rules out.
  * This section is the real, honest description of the path; automatic
  * progression along it is UI/architecture foundation for later.

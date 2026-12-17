@@ -111,7 +111,7 @@ describe("feedIsAvailableAt", () => {
     );
   });
 
-  // ZRP News is a continuous 24/7 wire: routine news used to be skipped
+  // DuskVorn News is a continuous 24/7 wire: routine news used to be skipped
   // between 23:00 and 06:00 in the feed's own timezone, which removed a
   // third of every day from the schedule and left overnight readers
   // with nothing. The gap and daily cap above are what prevent
@@ -323,7 +323,7 @@ describe("idempotencyKeyFor", () => {
 });
 
 /*
- * Covering every ZRP News category each hour was, until this, left to
+ * Covering every DuskVorn News category each hour was, until this, left to
  * chance: the plan was ranked purely by importance, and the region cap
  * counted every GLOBAL topic desk as one bloc.
  */

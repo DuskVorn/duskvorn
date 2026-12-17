@@ -8,7 +8,7 @@ import { deleteUploadThingKeys, extractUploadThingKey } from "./uploadthing";
  * ============================================================
  *
  * ⚠️ SECURITY: an UploadThing URL is public the moment it is rendered
- * anywhere in ZRP (an avatar, a post image, a chat attachment). Story,
+ * anywhere in DuskVorn (an avatar, a post image, a chat attachment). Story,
  * music and marketplace records used to accept ANY such URL from the
  * client - and deleting a track, album or listing then deleted its
  * media from storage unconditionally. So User A could attach User B's

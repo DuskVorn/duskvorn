@@ -366,7 +366,7 @@ export default function AdminSubscriptionsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center h-40">
-          <Loader2 className="w-8 h-8 animate-spin text-zrp-red" />
+          <Loader2 className="w-8 h-8 animate-spin text-duskvorn-red" />
         </div>
       ) : error ? null : rows.length === 0 ? (
         <div className="text-center py-12 text-gray-500 dark:text-gray-400">{COPY.empty}</div>
@@ -424,7 +424,7 @@ export default function AdminSubscriptionsPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/admin/subscriptions/${row.userId}`}
-                        className="inline-flex items-center gap-0.5 text-xs font-medium text-zrp-red hover:underline"
+                        className="inline-flex items-center gap-0.5 text-xs font-medium text-duskvorn-red hover:underline"
                       >
                         {t("adminSubscriptions.view")} <ChevronRight className="w-3.5 h-3.5" />
                       </Link>
@@ -575,7 +575,7 @@ function MobileUserCard({ row, t }: { row: SubscriptionRow; t: Translate }) {
       </div>
       <Link
         href={`/admin/subscriptions/${row.userId}`}
-        className="mt-3 inline-flex items-center justify-center gap-1 w-full py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-zrp-red hover:bg-red-50 dark:hover:bg-red-900/10"
+        className="mt-3 inline-flex items-center justify-center gap-1 w-full py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-duskvorn-red hover:bg-red-50 dark:hover:bg-red-900/10"
       >
         {t("adminSubscriptions.viewBillingDetail")} <ChevronRight className="w-4 h-4" />
       </Link>
@@ -604,8 +604,8 @@ function StatCard({
     <div
       title={title}
       className={`bg-white dark:bg-gray-800 rounded-xl border p-4 h-full transition ${
-        active ? "border-zrp-red ring-1 ring-zrp-red" : "border-gray-200 dark:border-gray-700"
-      } ${href ? "hover:border-zrp-red hover:shadow-sm cursor-pointer active:scale-[0.98]" : ""}`}
+        active ? "border-duskvorn-red ring-1 ring-duskvorn-red" : "border-gray-200 dark:border-gray-700"
+      } ${href ? "hover:border-duskvorn-red hover:shadow-sm cursor-pointer active:scale-[0.98]" : ""}`}
     >
       <div className={`flex items-center gap-2 text-xs mb-1 ${warn ? "text-amber-600" : "text-gray-500 dark:text-gray-400"}`}>
         {icon}

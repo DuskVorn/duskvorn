@@ -26,9 +26,9 @@ class Ed25519CurveTest {
     }
 
     @Test
-    fun `real ZRP PDAs are off curve`() {
+    fun `real DuskVorn PDAs are off curve`() {
         // Ground truth: PublicKey.findProgramAddressSync([Buffer.from("global")], programId)
-        // against the real devnet-deployed ZRP Launchpad program ID.
+        // against the real devnet-deployed DuskVorn Launchpad program ID.
         assertEquals(false, Ed25519Curve.isOnCurve(Base58.decode("9c7PdQJ4ZYyMivTog68uAo7LWNcuNKghzyi8AfRqAQy3")))
         // findProgramAddressSync([Buffer.from("bonding-curve"), USDC_MINT.toBuffer()], programId)
         assertEquals(false, Ed25519Curve.isOnCurve(Base58.decode("8UB5dEutCq9wjjE9BzmCB6pFmKoDTBqi7q8jLNDeAUrj")))

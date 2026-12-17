@@ -45,7 +45,7 @@
  *
  * Never trusted as an authoritative score/engagement source on its own
  * - see prisma/schema.prisma's comment on DiscoverEvent.watchedMs and
- * ZRP PLAY's identical documented caveat for client-reported timing
+ * DuskVorn PLAY's identical documented caveat for client-reported timing
  * (src/lib/play/ - REACTION game).
  *
  * ⚠️ SECURITY: `userId` on every row written here comes from
@@ -86,7 +86,7 @@ const DEDUP_WINDOW_MS = 60_000;
 
 // A client-reported watch time beyond this is not physically plausible
 // for a single event report and is dropped rather than stored - the
-// same "bounded plausibility, not full verification" stance ZRP PLAY's
+// same "bounded plausibility, not full verification" stance DuskVorn PLAY's
 // REACTION game documents (src/lib/play/scoring.ts) for timing it can't
 // independently verify server-side either.
 const MAX_PLAUSIBLE_WATCHED_MS = 30 * 60 * 1000; // 30 minutes

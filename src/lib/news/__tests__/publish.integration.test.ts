@@ -41,8 +41,8 @@ describe.skipIf(!hasRealDatabaseUrl)("news publication (integration, real Postgr
       {
         key: feedKey,
         username: `zrp_test_${suffix}`,
-        displayName: "ZRP News Test Desk",
-        description: "Official ZRP editorial feed · automated. Test fixture.",
+        displayName: "DuskVorn News Test Desk",
+        description: "Official DuskVorn editorial feed · automated. Test fixture.",
         region: "EUROPE",
         country: "CH",
         language: "en",
@@ -227,7 +227,7 @@ describe.skipIf(!hasRealDatabaseUrl)("news publication (integration, real Postgr
       expect(post.mediaType).toBe("image");
 
       // The /news article mirrors it, so the landing page shows the
-      // same photo rather than the ZRP placeholder block.
+      // same photo rather than the DuskVorn placeholder block.
       const article = await db.newsArticle.findFirstOrThrow({ where: { authorId: feedUserId } });
       expect(article.coverImage).toBe("https://cdn.example.test/article-photo.jpg");
     } finally {
@@ -434,8 +434,8 @@ describe.skipIf(!hasRealDatabaseUrl)("feed provisioning (integration, real Postg
   const definition = {
     key,
     username,
-    displayName: "ZRP News Provision Test",
-    description: "Official ZRP editorial feed · automated. Test fixture.",
+    displayName: "DuskVorn News Provision Test",
+    description: "Official DuskVorn editorial feed · automated. Test fixture.",
     region: "GLOBAL" as const,
     country: null,
     language: "en",

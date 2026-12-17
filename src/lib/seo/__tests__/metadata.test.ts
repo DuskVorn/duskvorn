@@ -15,7 +15,7 @@ describe("resolveOgImages", () => {
     // lost its social preview image entirely (Next.js does not deep-merge
     // openGraph across route segments, so a child with no images gets no
     // image at all, not the root layout's).
-    const images = resolveOgImages({ image: null, title: "ZRP Global Ambassadors" });
+    const images = resolveOgImages({ image: null, title: "DuskVorn Global Ambassadors" });
     expect(images).toHaveLength(1);
     expect(images[0].url).toContain("/api/og?title=");
     expect(images[0].url.startsWith(SITE_URL)).toBe(true);

@@ -264,7 +264,7 @@ export default function AdminJournalistsPage() {
             <button
               type="submit"
               disabled={granting || !grantUsername.trim()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zrp-red px-3 py-2 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-duskvorn-red px-3 py-2 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
             >
               <UserPlus className="h-3.5 w-3.5" />
               {granting ? t("adminJournalists.granting") : t("adminJournalists.grant")}
@@ -292,7 +292,7 @@ export default function AdminJournalistsPage() {
               onClick={() => setStatusTab(tab.value)}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 statusTab === tab.value
-                  ? "bg-zrp-red text-white"
+                  ? "bg-duskvorn-red text-white"
                   : "bg-white text-gray-700 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
               }`}
             >
@@ -349,7 +349,7 @@ export default function AdminJournalistsPage() {
                         href={safeExternalHref(profile.portfolioUrl)}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-flex items-center gap-1 text-sm text-zrp-red hover:underline"
+                        className="mt-1 inline-flex items-center gap-1 text-sm text-duskvorn-red hover:underline"
                       >
                         {t("adminJournalists.portfolio")} <ExternalLink className="h-3 w-3" />
                       </a>

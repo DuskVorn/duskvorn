@@ -146,7 +146,7 @@ export default function MarketplaceBrowse({ fixedCategory }: MarketplaceBrowsePr
             </select>
             <button
               onClick={fetchListings}
-              className="px-4 py-2 bg-zrp-red text-white rounded-lg text-sm font-medium hover:bg-red-600 transition"
+              className="px-4 py-2 bg-duskvorn-red text-white rounded-lg text-sm font-medium hover:bg-red-600 transition"
             >
               {t("marketplace.applyFilters")}
             </button>
@@ -156,7 +156,7 @@ export default function MarketplaceBrowse({ fixedCategory }: MarketplaceBrowsePr
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : listings.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">

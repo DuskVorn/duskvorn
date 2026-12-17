@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: sw. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Soko";
 "nav.settings" = "Mipangilio";
 "nav.signOut" = "Toka";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Ingia ili kujiunga na jamii";
 "auth.emailOrUsername" = "Barua Pepe au Jina la Mtumiaji";
 "auth.emailOrUsernamePlaceholder" = "wewe@mfano.com au jina la mtumiaji";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Hakuna mapendekezo yanayopatikana.";
 "onboarding.usersSelected" = "Watumiaji {n} wamechaguliwa";
 "onboarding.doneTitle" = "Umekamilisha Kila Kitu!";
-"onboarding.doneSubtitle" = "Wasifu wako umekamilika. Hebu tuanze kugundua DuskVorn Social.";
+"onboarding.doneSubtitle" = "Wasifu wako umekamilika. Hebu tuanze kugundua DuskVorn.";
 "onboarding.goToHome" = "Rudi Nyumbani";
 "onboarding.stepProfile" = "Wasifu";
 "onboarding.stepFollow" = "Fuata";

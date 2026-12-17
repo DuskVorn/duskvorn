@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: bn. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "মার্কেটপ্লেস";
 "nav.settings" = "সেটিংস";
 "nav.signOut" = "সাইন আউট";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "কমিউনিটিতে যোগ দিতে সাইন ইন করুন";
 "auth.emailOrUsername" = "ইমেইল বা ইউজারনেম";
 "auth.emailOrUsernamePlaceholder" = "you@example.com বা ইউজারনেম";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "কোনো পরামর্শ পাওয়া যাচ্ছে না।";
 "onboarding.usersSelected" = "{n} জন ইউজার বাছাই করা হয়েছে";
 "onboarding.doneTitle" = "আপনি প্রস্তুত!";
-"onboarding.doneSubtitle" = "আপনার প্রোফাইল প্রস্তুত। চলুন DuskVorn Social এক্সপ্লোর করা শুরু করি।";
+"onboarding.doneSubtitle" = "আপনার প্রোফাইল প্রস্তুত। চলুন DuskVorn এক্সপ্লোর করা শুরু করি।";
 "onboarding.goToHome" = "হোমে যান";
 "onboarding.stepProfile" = "প্রোফাইল";
 "onboarding.stepFollow" = "ফলো";

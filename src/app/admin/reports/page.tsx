@@ -175,7 +175,7 @@ export default function AdminReports() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -189,7 +189,7 @@ export default function AdminReports() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+            className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
           >
             <option value="all">{t("adminReports.all")}</option>
             <option value="pending">{t("adminReports.statusPending")}</option>
@@ -331,7 +331,7 @@ export default function AdminReports() {
                         a bare profile report, which has no content but
                         still needs a way to reach the reported account. */}
                     {(content || author) && (
-                      <div className="mt-2 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg border-l-4 border-zrp-red">
+                      <div className="mt-2 p-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg border-l-4 border-duskvorn-red">
                         {content && (
                           <p className="text-sm text-gray-700 dark:text-gray-300 line-clamp-3">
                             {"content" in content ? content.content : content.title}
@@ -469,7 +469,7 @@ export default function AdminReports() {
                 <select
                   value={actionType}
                   onChange={(e) => setActionType(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                 >
                   {ACTION_TYPES.map((at) => (
                     <option key={at.value} value={at.value}>
@@ -486,7 +486,7 @@ export default function AdminReports() {
                   value={actionNote}
                   onChange={(e) => setActionNote(e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                   placeholder={t("adminReports.notePlaceholder")}
                 />
               </div>

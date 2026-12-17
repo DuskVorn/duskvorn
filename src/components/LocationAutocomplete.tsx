@@ -141,7 +141,7 @@ export default function LocationAutocomplete({
           aria-autocomplete="list"
           aria-activedescendant={highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined}
           autoComplete="off"
-          className={`w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${className}`}
+          className={`w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${className}`}
         />
         {loading && (
           <div className="absolute right-3 top-1/2 -translate-y-1/2">

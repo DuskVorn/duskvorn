@@ -18,7 +18,7 @@ import { startModelServer, type ModelServer } from "./model-server";
  * timeout and retry configuration is what is under test).
  *
  * Only the upstream model is substituted: this environment's network
- * policy denies api.deepseek.com. Everything about how ZRP talks to an
+ * policy denies api.deepseek.com. Everything about how DuskVorn talks to an
  * OpenAI-compatible endpoint - auth header, request shape, timeout,
  * retries, error propagation, JSON handling, groundedness gating - is
  * the real thing.

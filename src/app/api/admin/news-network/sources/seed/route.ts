@@ -74,7 +74,7 @@ export async function POST() {
       note: "Run the verify action on each source before enabling the automation.",
     });
   } catch (error) {
-    console.error("ZRP News admin source seed error:", error);
+    console.error("DuskVorn News admin source seed error:", error);
     return NextResponse.json({ success: false, error: "Failed to seed sources" }, { status: 500 });
   }
 }

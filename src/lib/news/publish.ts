@@ -9,7 +9,7 @@ import { idempotencyKeyFor, type PlannedSlot } from "./scheduler";
  * Publication
  * ============================================================
  *
- * Turns a planned slot into a real ZRP Post authored by an editorial
+ * Turns a planned slot into a real DuskVorn Post authored by an editorial
  * feed account.
  *
  * The post is an ordinary Post row. That is the whole point: it can be

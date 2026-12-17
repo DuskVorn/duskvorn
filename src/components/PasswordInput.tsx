@@ -102,7 +102,7 @@ export default function PasswordInput({
           // can size this to sit flush with their other inputs without
           // changing the default every Settings field relies on.
           className={cn(
-            "w-full px-4 py-2 pe-12 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white disabled:cursor-not-allowed disabled:opacity-60",
+            "w-full px-4 py-2 pe-12 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white disabled:cursor-not-allowed disabled:opacity-60",
             className
           )}
         />

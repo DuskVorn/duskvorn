@@ -111,7 +111,7 @@ export default function QuotesPage(props: { params: Promise<{ id: string }> }) {
               <button
                 onClick={loadMoreQuotes}
                 disabled={loadingMore}
-                className="text-sm text-zrp-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                className="text-sm text-duskvorn-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loadingMore ? t("feed.loadingMore") : t("feed.loadMore")}
               </button>

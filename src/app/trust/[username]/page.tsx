@@ -289,7 +289,7 @@ export default function TrustPassportPage(
     "PROFILE",
     "HISTORY",
     "COMMUNITY",
-    "ZRP",
+    "DuskVorn",
   ];
 
   const groupedSignals = categories.map((category) => ({

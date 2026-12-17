@@ -55,7 +55,7 @@ export default function ListingApplicantsPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <Link href={`/opportunity/listing/${params.id}`} className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-zrp-red transition mb-4">
+      <Link href={`/opportunity/listing/${params.id}`} className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition mb-4">
         <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
         {t("opportunity.backToListing")}
       </Link>
@@ -64,7 +64,7 @@ export default function ListingApplicantsPage() {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <div className="w-8 h-8 border-4 border-zrp-red border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-duskvorn-red border-t-transparent rounded-full animate-spin" />
         </div>
       ) : applications.length === 0 ? (
         <p className="text-center py-16 text-gray-500 dark:text-gray-400">{t("opportunity.noApplicantsYet")}</p>
@@ -75,7 +75,7 @@ export default function ListingApplicantsPage() {
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
                   <img src={app.applicant.avatarUrl || "/default-avatar.png"} alt={app.applicant.username} className="w-9 h-9 rounded-full object-cover flex-shrink-0" />
-                  <Link href={`/profile/${app.applicant.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-zrp-red transition">
+                  <Link href={`/profile/${app.applicant.username}`} className="flex min-w-0 items-center gap-1 text-sm font-semibold text-gray-900 dark:text-white hover:text-duskvorn-red transition">
                     <span className="truncate"><bdi>@{app.applicant.username}</bdi></span>
                     <VerifiedBadge badgeType={app.applicant.badgeType} className="flex-shrink-0" />
                   </Link>
@@ -92,7 +92,7 @@ export default function ListingApplicantsPage() {
                   href={app.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-zrp-red hover:underline mt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-duskvorn-red hover:underline mt-2"
                 >
                   <Paperclip className="w-3.5 h-3.5" />
                   {t("opportunity.viewResume")}

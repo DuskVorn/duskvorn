@@ -34,11 +34,11 @@ import { getCaptionDisplayState, SHORTS_CAPTION_TRUNCATE_LENGTH } from "@/lib/sh
  */
 describe("getCaptionDisplayState", () => {
   const LONG_CAPTION = [
-    "Qofsh grua apo burrë, i ri apo i moshuar, i pasur apo i varfër, i sëmurë apo në gjendje të mirë, nuk ka rëndësi statusi apo rruga jote në jetë: ZRP është për të gjithë.",
-    "ZRP është për çdo njeri që ka një zë, edhe atëherë kur të tjerët nuk duan ta dëgjojnë.",
+    "Qofsh grua apo burrë, i ri apo i moshuar, i pasur apo i varfër, i sëmurë apo në gjendje të mirë, nuk ka rëndësi statusi apo rruga jote në jetë: DuskVorn është për të gjithë.",
+    "DuskVorn është për çdo njeri që ka një zë, edhe atëherë kur të tjerët nuk duan ta dëgjojnë.",
     "Këtu kanë vend idetë e tua. Mendimet e tua. Diferencat e tua.",
     "Liria e shprehjes nuk duhet të jetë privilegj. Ajo duhet të jetë një e drejtë.",
-    "ZRP synon të krijojë një hapësirë ku çdokush mund të shprehet, të ndajë mendimet e tij, të diskutojë dhe të dëgjohet, duke respektuar të tjerët.",
+    "DuskVorn synon të krijojë një hapësirë ku çdokush mund të shprehet, të ndajë mendimet e tij, të diskutojë dhe të dëgjohet, duke respektuar të tjerët.",
     "Sepse jemi të ndryshëm, por jetojmë në të njëjtin planet.",
   ].join("\n");
 

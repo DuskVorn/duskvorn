@@ -89,7 +89,7 @@ export interface PlanCycleInput {
   /** Publications already made platform-wide in the current UTC day. */
   publicationsToday: number;
   /**
-   * Hours since the newest published article in each ZRP News category,
+   * Hours since the newest published article in each DuskVorn News category,
    * null where the category has none at all. Optional: without it the
    * planner behaves exactly as before.
    *
@@ -187,7 +187,7 @@ export function feedIsAvailableAt(feed: SchedulableFeed, at: Date, story: Schedu
   }
 
   /*
-   * No quiet hours. ZRP News is a continuous 24/7 wire: every category
+   * No quiet hours. DuskVorn News is a continuous 24/7 wire: every category
    * is expected to carry fresh content in every hourly window, and a
    * reader opening /news at 03:00 should not find the last seven hours
    * empty.
@@ -256,7 +256,7 @@ export function planCycle(input: PlanCycleInput): PlannedSlot[] {
 
   const starved = starvedCategories(input.categoryCoverage);
 
-  /** The ZRP News category a story would end up in once published. */
+  /** The DuskVorn News category a story would end up in once published. */
   const categoryOf = (story: SchedulableStory) =>
     mapToArticleCategory({ topic: story.topic, region: story.region, country: story.country });
 

@@ -144,7 +144,7 @@ export default function AdCampaignPaymentModal({
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="flex-shrink-0 text-gray-500 hover:text-zrp-red transition"
+                  className="flex-shrink-0 text-gray-500 hover:text-duskvorn-red transition"
                   title={t("tipModal.copyAddress")}
                 >
                   {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}

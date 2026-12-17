@@ -35,7 +35,7 @@ const EXISTING_USER = {
 // claim from `user`). An identity provider that allows an unverified
 // email (e.g. a compromised/misconfigured OAuth app, or a provider that
 // permits sign-in before email confirmation) could otherwise link to an
-// existing ZRP account without proving control of that email address -
+// existing DuskVorn account without proving control of that email address -
 // the same class of check the mobile Google endpoint
 // (POST /api/mobile/auth/google) already enforces against its own
 // verified id_token.

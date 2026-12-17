@@ -51,7 +51,7 @@ describe("isDisallowedIPv4", () => {
     expect(isDisallowedIPv4("192.0.2.1")).toBe(true); // 192.0.2.0/24 - TEST-NET-1
   });
 
-  // Real bug, found via ZRP News Network source verification: the
+  // Real bug, found via DuskVorn News Network source verification: the
   // previous check matched any address with b === 0 (the whole
   // 192.0.0.0/16), so real public sites resolving inside it - swissinfo.ch
   // and nasa.gov both resolve to 192.0.66.x - were wrongly SSRF-blocked.

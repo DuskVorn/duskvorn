@@ -1925,7 +1925,7 @@ enum L10nKey: String, CaseIterable {
     /// en: "{pct}% of profits go to charity"
     case profileCharityNote = "profile.charityNote"
     /// en: "{n}yr on DuskVorn"
-    case profileMilestoneYearsOnDuskVorn = "profile.milestoneYearsOnDuskVorn"
+    case profileMilestoneYearsOnZRP = "profile.milestoneYearsOnZRP"
     /// en: "6 months on DuskVorn"
     case profileMilestoneSixMonths = "profile.milestoneSixMonths"
     /// en: "New member"

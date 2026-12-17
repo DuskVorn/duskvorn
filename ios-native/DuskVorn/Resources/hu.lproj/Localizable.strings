@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: hu. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Piactér";
 "nav.settings" = "Beállítások";
 "nav.signOut" = "Kijelentkezés";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Jelentkezz be, hogy csatlakozz a közösséghez";
 "auth.emailOrUsername" = "E-mail cím vagy felhasználónév";
 "auth.emailOrUsernamePlaceholder" = "you@example.com vagy felhasználónév";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Nincs elérhető javaslat.";
 "onboarding.usersSelected" = "{n} felhasználó kiválasztva";
 "onboarding.doneTitle" = "Minden készen áll!";
-"onboarding.doneSubtitle" = "A profilod készen áll. Kezdjük el felfedezni a DuskVorn Social-t.";
+"onboarding.doneSubtitle" = "A profilod készen áll. Kezdjük el felfedezni a DuskVorn-t.";
 "onboarding.goToHome" = "Ugrás a kezdőlapra";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Követés";

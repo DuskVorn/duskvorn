@@ -11,7 +11,7 @@ import {
 // preference: the codebase's dominant primary is `bg-duskvorn-red
 // text-white`, and white on #FF2D2D does not reach WCAG AA for normal
 // text. These helpers keep that decision honest - if someone later
-// switches the resting fill back to zrp-red, the contrast test fails
+// switches the resting fill back to duskvorn-red, the contrast test fails
 // and says why.
 function relativeLuminance(hex: string): number {
   const channels = hex.replace("#", "").match(/../g)!.map((pair) => {
@@ -31,7 +31,7 @@ const ZRP_RED = "#FF2D2D";
 const ZRP_DARK_RED = "#B10000";
 
 describe("brand colour contrast (the reason primary is darkRed)", () => {
-  it("white on zrp-red fails AA for normal text, so it cannot be the resting fill", () => {
+  it("white on duskvorn-red fails AA for normal text, so it cannot be the resting fill", () => {
     expect(contrastRatio(WHITE, ZRP_RED)).toBeLessThan(4.5);
   });
 
@@ -39,14 +39,14 @@ describe("brand colour contrast (the reason primary is darkRed)", () => {
     expect(contrastRatio(WHITE, ZRP_DARK_RED)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("primary resting fill is duskvorn-darkRed, with zrp-red kept for hover", () => {
+  it("primary resting fill is duskvorn-darkRed, with duskvorn-red kept for hover", () => {
     // Tokenised, not substring-matched: "hover:bg-duskvorn-red" contains
-    // "bg-zrp-red", so a naive `not.toContain` would fail on the very
+    // "bg-duskvorn-red", so a naive `not.toContain` would fail on the very
     // class it is meant to allow.
     const tokens = buttonClasses({ variant: "primary" }).split(/\s+/);
     expect(tokens).toContain("bg-duskvorn-darkRed");
-    expect(tokens).toContain("hover:bg-zrp-red");
-    expect(tokens).not.toContain("bg-zrp-red");
+    expect(tokens).toContain("hover:bg-duskvorn-red");
+    expect(tokens).not.toContain("bg-duskvorn-red");
   });
 });
 

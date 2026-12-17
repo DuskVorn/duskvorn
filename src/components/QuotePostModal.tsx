@@ -193,7 +193,7 @@ export default function QuotePostModal({ post, onClose, onQuotePosted }: Props) 
               value={content}
               onChange={handleContentChange}
               placeholder={t("quote.thoughtsPlaceholder")}
-              className="w-full resize-none border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent overflow-y-auto"
+              className="w-full resize-none border border-gray-300 dark:border-gray-600 rounded-lg p-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent overflow-y-auto"
               style={{ minHeight: "90px", maxHeight: "240px" }}
               autoFocus
             />
@@ -217,7 +217,7 @@ export default function QuotePostModal({ post, onClose, onQuotePosted }: Props) 
               <button
                 type="submit"
                 disabled={loading || !content.trim()}
-                className="px-4 py-2 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
+                className="px-4 py-2 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
               >
                 {loading ? t("quote.submitting") : t("quote.submit")}
               </button>

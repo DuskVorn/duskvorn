@@ -9,7 +9,7 @@ import { getDateLocale } from "@/lib/dateLocale";
 import type { InternalLink } from "@/lib/link-preview-internal";
 
 /**
- * The card a ZRP post or profile link unfurls into inside a message or
+ * The card a DuskVorn post or profile link unfurls into inside a message or
  * a post body - X's own pattern for a shared post: the card is the
  * post, and tapping it opens the post page where every real action
  * (like, repost, quote, reply, bookmark) already lives. Nothing here

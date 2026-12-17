@@ -9,7 +9,7 @@ import path from "path";
  * page route is not public by default, it has to be added. /ambassadors
  * was missing from that list, so the entire public "world-class global
  * experience" this feature exists to build was invisible to every
- * signed-out visitor, silently redirected to /login before ZRP's own
+ * signed-out visitor, silently redirected to /login before DuskVorn's own
  * React code ever ran. /ambassadors/apply and /ambassadors/dashboard
  * are covered too (PUBLIC_PATHS matching is prefix-based - path === p
  * or path.startsWith(p + "/")) and don't need their own separate

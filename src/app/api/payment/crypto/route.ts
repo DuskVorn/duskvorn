@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
 
   const planKey = plan as Plan;
 
-  // The client picks a duration (monthly/yearly - the only two ZRP
+  // The client picks a duration (monthly/yearly - the only two DuskVorn
   // publishes, see PLANS.priceMonthly/priceYearly in lib/limits.ts), but
   // never the price: the amount charged is always looked up server-side
   // from that same table, never trusted from the request body.

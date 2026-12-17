@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
   }
 
   // ⚠️ SECURITY: a story's media is rendered full-screen to every
-  // follower, so it must come from ZRP's own upload storage (every
+  // follower, so it must come from DuskVorn's own upload storage (every
   // client uploads through the storyMedia UploadThing route) - never an
   // arbitrary client-supplied host or scheme. See src/lib/media-url.ts.
   if (mediaUrl && !isTrustedUploadUrl(mediaUrl)) {

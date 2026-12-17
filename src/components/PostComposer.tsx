@@ -496,7 +496,7 @@ export default function PostComposer({
   // ─────────────────────────────────────────────────────────────
 
   const DRAFT_KEY =
-    "zrp:composer:draft";
+    "DuskVorn:composer:draft";
 
   const hasRestoredDraft =
     useRef(false);

@@ -48,7 +48,7 @@ describe("GET /.well-known/apple-app-site-association", () => {
 
     expect(body.applinks.details).toHaveLength(1);
     expect(body.applinks.details[0].appID).toBe("ABCDE12345.one.duskvorn.social");
-    expect(body.applinks.details[0].appIDs).toEqual(["ABCDE12345.one.zrp.social"]);
+    expect(body.applinks.details[0].appIDs).toEqual(["ABCDE12345.one.duskvorn.social"]);
     // API routes and the handshake file itself must never be dispatched
     // to the app.
     expect(body.applinks.details[0].paths).toEqual(["NOT /api/*", "NOT /.well-known/*", "*"]);

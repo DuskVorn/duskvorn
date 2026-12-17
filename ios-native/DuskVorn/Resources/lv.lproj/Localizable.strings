@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: lv. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Tirdziņš";
 "nav.settings" = "Iestatījumi";
 "nav.signOut" = "Izrakstīties";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Pieslēdzies, lai pievienotos kopienai";
 "auth.emailOrUsername" = "E-pasts vai lietotājvārds";
 "auth.emailOrUsernamePlaceholder" = "tu@piemers.lv vai lietotājvārds";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Nav pieejamu ieteikumu.";
 "onboarding.usersSelected" = "Izvēlēti {n} lietotāji";
 "onboarding.doneTitle" = "Viss gatavs!";
-"onboarding.doneSubtitle" = "Tavs profils ir gatavs. Sāksim izpētīt DuskVorn Social.";
+"onboarding.doneSubtitle" = "Tavs profils ir gatavs. Sāksim izpētīt DuskVorn.";
 "onboarding.goToHome" = "Doties uz sākumu";
 "onboarding.stepProfile" = "Profils";
 "onboarding.stepFollow" = "Sekot";

@@ -30,13 +30,13 @@ export async function POST(req: NextRequest) {
   const artist = await prisma.musicArtist.findFirst({ where: { id: artistId, userId: session.user.id } });
   if (!artist) return NextResponse.json({ error: "Artist profile not owned by current user" }, { status: 403 });
 
-  // ⚠️ SECURITY: audio and artwork must come from ZRP's own upload
+  // ⚠️ SECURITY: audio and artwork must come from DuskVorn's own upload
   // storage (every client uploads through the musicTrack UploadThing
   // route), never an arbitrary host or scheme. The storage keys are
   // derived from those URLs on the server - a client-supplied audioKey
   // or coverKey used to be stored verbatim and later handed to
   // UTApi.deleteFiles() on track deletion, so any user could have any
-  // file in ZRP's storage deleted by naming its key here. See
+  // file in DuskVorn's storage deleted by naming its key here. See
   // src/lib/media-url.ts and src/lib/upload-ownership.ts.
   if (!isTrustedUploadUrl(audioUrl)) {
     return NextResponse.json({ error: UPLOAD_ONLY_ERROR }, { status: 400 });

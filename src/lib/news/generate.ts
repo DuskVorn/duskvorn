@@ -73,7 +73,7 @@ export const NEWS_MODEL_MAX_TOKENS = 3000;
 /**
  * Builds the model client.
  *
- * Same lazy-init pattern as ZRP AI and ZRP PLAY: never constructed at
+ * Same lazy-init pattern as DuskVorn AI and DuskVorn PLAY: never constructed at
  * module/build time, only per call, so a missing DEEPSEEK_API_KEY can
  * never break a build.
  *
@@ -143,7 +143,7 @@ export function buildSystemPrompt(language: NewsLanguage, context: GenerationCon
 
   const travelGuidance = context.isTravel
     ? `
-This is a ZRP Travel update. Where, and only where, the source material actually states them, cover: the affected location, the affected services, the expected duration, and the official advice for travellers. Omit any of those the sources do not mention. Never guess at a duration or an advisory.`
+This is a DuskVorn Travel update. Where, and only where, the source material actually states them, cover: the affected location, the affected services, the expected duration, and the official advice for travellers. Omit any of those the sources do not mention. Never guess at a duration or an advisory.`
     : "";
 
   const confidenceGuidance =
@@ -153,7 +153,7 @@ This is a ZRP Travel update. Where, and only where, the source material actually
         ? "This story is still developing. Attribute claims to the reporting sources and do not present them as settled."
         : "This story is UNCONFIRMED. Attribute every claim explicitly to the source that made it and make the uncertainty obvious.";
 
-  return `You are an editorial summariser for the ZRP News Network. You write concise, factual, original news summaries in ${languageName}.
+  return `You are an editorial summariser for the DuskVorn News Network. You write concise, factual, original news summaries in ${languageName}.
 
 ABSOLUTE RULES:
 - Use ONLY facts present in the SOURCE MATERIAL below. Add nothing.

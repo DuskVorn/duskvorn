@@ -14,7 +14,7 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
  * PATCH /api/admin/ambassadors/[id] and GET /api/admin/ambassadors.
  * Deliberately mirrors /admin/journalists/page.tsx (tabs, search,
  * card list, native confirm()/prompt() for destructive/reasoned
- * actions) - the same review workflow ZRP already has, reused rather
+ * actions) - the same review workflow DuskVorn already has, reused rather
  * than reinvented, with generic action words shared via the existing
  * adminJournalists.* translation keys and only ambassador-specific
  * copy added new.
@@ -219,7 +219,7 @@ export default function AdminAmbassadorsPage() {
               onClick={() => setStatusTab(tab.value)}
               className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 statusTab === tab.value
-                  ? "bg-zrp-red text-white"
+                  ? "bg-duskvorn-red text-white"
                   : "bg-white text-gray-700 hover:bg-gray-100 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
               }`}
             >
@@ -318,7 +318,7 @@ export default function AdminAmbassadorsPage() {
                           type="button"
                           disabled={actingOn === profile.user.id}
                           onClick={() => act(profile.user.id, "approve")}
-                          className="rounded-lg bg-zrp-red px-3 py-1.5 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
+                          className="rounded-lg bg-duskvorn-red px-3 py-1.5 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
                         >
                           {t("adminJournalists.approve")}
                         </button>

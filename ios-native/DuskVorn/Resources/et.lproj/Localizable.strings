@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: et. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Kaubaplats";
 "nav.settings" = "Seaded";
 "nav.signOut" = "Logi välja";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Logi sisse, et liituda kogukonnaga";
 "auth.emailOrUsername" = "E-post või kasutajanimi";
 "auth.emailOrUsernamePlaceholder" = "sina@example.com või kasutajanimi";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Soovitusi pole saadaval.";
 "onboarding.usersSelected" = "{n} kasutajat valitud";
 "onboarding.doneTitle" = "Kõik on valmis!";
-"onboarding.doneSubtitle" = "Sinu profiil on valmis. Alustame DuskVorn Social avastamist.";
+"onboarding.doneSubtitle" = "Sinu profiil on valmis. Alustame DuskVorn avastamist.";
 "onboarding.goToHome" = "Mine avalehele";
 "onboarding.stepProfile" = "Profiil";
 "onboarding.stepFollow" = "Jälgi";

@@ -130,7 +130,7 @@ export default function LiveReactionButton({
         onClick={onTap}
         className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-gray-100 dark:bg-white/10 text-gray-900 dark:text-white font-semibold text-sm hover:bg-gray-200 dark:hover:bg-white/20 active:scale-95 transition"
       >
-        <Heart className="w-5 h-5 text-zrp-red" fill="currentColor" aria-hidden="true" />
+        <Heart className="w-5 h-5 text-duskvorn-red" fill="currentColor" aria-hidden="true" />
         <span className="sr-only">{t("action.like")}</span>
         <span className="tabular-nums">{formatted}</span>
       </button>
@@ -138,7 +138,7 @@ export default function LiveReactionButton({
         {hearts.map((h) => (
           <Heart
             key={h.id}
-            className={`${styles.heart} w-5 h-5 text-zrp-red`}
+            className={`${styles.heart} w-5 h-5 text-duskvorn-red`}
             fill="currentColor"
             style={{ ["--drift" as string]: `${h.drift}px` }}
             onAnimationEnd={() => setHearts((prev) => prev.filter((x) => x.id !== h.id))}

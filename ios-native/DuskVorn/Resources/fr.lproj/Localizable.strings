@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: fr. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Place de marché";
 "nav.settings" = "Paramètres";
 "nav.signOut" = "Déconnexion";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Connectez-vous pour rejoindre la communauté";
 "auth.emailOrUsername" = "E-mail ou nom d'utilisateur";
 "auth.emailOrUsernamePlaceholder" = "vous@exemple.com ou nom d'utilisateur";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Aucune suggestion disponible.";
 "onboarding.usersSelected" = "{n} utilisateur(s) sélectionné(s)";
 "onboarding.doneTitle" = "Tout est prêt !";
-"onboarding.doneSubtitle" = "Votre profil est prêt. Commençons à explorer DuskVorn Social.";
+"onboarding.doneSubtitle" = "Votre profil est prêt. Commençons à explorer DuskVorn.";
 "onboarding.goToHome" = "Aller à l'accueil";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Suivre";

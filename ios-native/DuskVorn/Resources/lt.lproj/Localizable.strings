@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: lt. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Prekyvietė";
 "nav.settings" = "Nustatymai";
 "nav.signOut" = "Atsijungti";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Prisijunkite ir prisijunkite prie bendruomenės";
 "auth.emailOrUsername" = "El. paštas arba vartotojo vardas";
 "auth.emailOrUsernamePlaceholder" = "jus@pavyzdys.com arba vartotojo vardas";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Pasiūlymų nėra.";
 "onboarding.usersSelected" = "Pasirinkta vartotojų: {n}";
 "onboarding.doneTitle" = "Viskas paruošta!";
-"onboarding.doneSubtitle" = "Jūsų profilis paruoštas. Pradėkime naršyti DuskVorn Social.";
+"onboarding.doneSubtitle" = "Jūsų profilis paruoštas. Pradėkime naršyti DuskVorn.";
 "onboarding.goToHome" = "Eiti į pradžią";
 "onboarding.stepProfile" = "Profilis";
 "onboarding.stepFollow" = "Sekti";

@@ -158,7 +158,7 @@ export default function ChatInterface({
 
   // Message pending delete confirmation, and the last delete error - both
   // rendered as in-app UI (ConfirmModal / an inline banner) rather than
-  // window.confirm()/alert(), which are unreliable in ZRP's real
+  // window.confirm()/alert(), which are unreliable in DuskVorn's real
   // deployment surfaces (iOS standalone PWA, in-app browsers - see
   // ConfirmModal's own doc comment).
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
@@ -179,7 +179,7 @@ export default function ChatInterface({
   >(null);
 
   // Feedback for the Copy action - an inline icon swap rather than
-  // alert()/window.confirm(), which are unreliable in ZRP's real
+  // alert()/window.confirm(), which are unreliable in DuskVorn's real
   // deployment surfaces (iOS standalone PWA, in-app browsers - see the
   // delete-confirmation comment above this block for the same reasoning).
   const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
@@ -1545,13 +1545,13 @@ export default function ChatInterface({
 
     element.classList.add(
       "ring-2",
-      "ring-zrp-red"
+      "ring-duskvorn-red"
     );
 
     setTimeout(() => {
       element.classList.remove(
         "ring-2",
-        "ring-zrp-red"
+        "ring-duskvorn-red"
       );
     }, 1200);
   };
@@ -1707,9 +1707,9 @@ export default function ChatInterface({
               justify-center
               overflow-hidden
               rounded-full
-              bg-zrp-red/10
+              bg-duskvorn-red/10
               font-semibold
-              text-zrp-red
+              text-duskvorn-red
               sm:h-10
               sm:w-10
             "
@@ -1754,7 +1754,7 @@ export default function ChatInterface({
             </div>
 
             {receiverTyping ? (
-              <p className="text-xs font-medium text-zrp-red">
+              <p className="text-xs font-medium text-duskvorn-red">
                 {t("chat.typing")}
               </p>
             ) : hasStatus(receiverId) ? (
@@ -1825,7 +1825,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 dark:text-gray-400
                 dark:hover:bg-gray-700
               "
@@ -1849,7 +1849,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 dark:text-gray-400
                 dark:hover:bg-gray-700
               "
@@ -1928,10 +1928,10 @@ export default function ChatInterface({
                   items-center
                   justify-center
                   rounded-full
-                  bg-zrp-red/10
+                  bg-duskvorn-red/10
                   text-xl
                   font-semibold
-                  text-zrp-red
+                  text-duskvorn-red
                 "
               >
                 {receiverName?.[0]?.toUpperCase() ||
@@ -2055,7 +2055,7 @@ export default function ChatInterface({
                           sm:px-3.5
                           ${
                             isOwn
-                              ? "rounded-br-md bg-zrp-red text-white"
+                              ? "rounded-br-md bg-duskvorn-red text-white"
                               : "rounded-bl-md bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white"
                           }
                         `}
@@ -2830,7 +2830,7 @@ export default function ChatInterface({
                                 linkClassName={
                                   isOwn
                                     ? "underline decoration-white/70 hover:decoration-white"
-                                    : "text-zrp-red hover:underline"
+                                    : "text-duskvorn-red hover:underline"
                                 }
                                 urlClassName={
                                   isOwn
@@ -2846,7 +2846,7 @@ export default function ChatInterface({
                         )}
 
                         {/* LINK PREVIEW - LinkPreviewCard itself renders
-                            a ZRP post/profile link as a real in-app card
+                            a DuskVorn post/profile link as a real in-app card
                             (see link-preview-internal.ts); this is the
                             fix for "sharing a post into a DM has no way
                             to reach its Repost action" - the card links
@@ -2983,7 +2983,7 @@ export default function ChatInterface({
                                     transition
                                     ${
                                       reacted
-                                        ? "border-zrp-red bg-zrp-red/10 text-zrp-red"
+                                        ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red"
                                         : "border-gray-200 bg-gray-100 text-gray-600 hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                                     }
                                   `}
@@ -3054,10 +3054,10 @@ export default function ChatInterface({
             sm:px-4
           "
         >
-          <Reply className="h-4 w-4 shrink-0 text-zrp-red" />
+          <Reply className="h-4 w-4 shrink-0 text-duskvorn-red" />
 
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-medium text-zrp-red">
+            <p className="text-[11px] font-medium text-duskvorn-red">
               Replying to{" "}
               {replyingTo.senderId ===
               userId
@@ -3195,7 +3195,7 @@ export default function ChatInterface({
                 items-center
                 justify-center
                 rounded-full
-                bg-zrp-red
+                bg-duskvorn-red
                 text-white
                 shadow-sm
                 transition
@@ -3246,7 +3246,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 disabled:opacity-50
                 dark:text-gray-400
                 dark:hover:bg-gray-700
@@ -3263,7 +3263,7 @@ export default function ChatInterface({
                     animate-spin
                     rounded-full
                     border-2
-                    border-zrp-red
+                    border-duskvorn-red
                     border-t-transparent
                   "
                 />
@@ -3293,7 +3293,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 disabled:opacity-50
                 dark:text-gray-400
                 dark:hover:bg-gray-700
@@ -3339,7 +3339,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 disabled:opacity-50
                 dark:text-gray-400
                 dark:hover:bg-gray-700
@@ -3360,7 +3360,7 @@ export default function ChatInterface({
                     animate-spin
                     rounded-full
                     border-2
-                    border-zrp-red
+                    border-duskvorn-red
                     border-t-transparent
                   "
                 />
@@ -3400,7 +3400,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 disabled:opacity-50
                 dark:text-gray-400
                 dark:hover:bg-gray-700
@@ -3464,7 +3464,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 disabled:opacity-50
                 dark:text-gray-400
                 dark:hover:bg-gray-700
@@ -3505,7 +3505,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 disabled:opacity-50
                 dark:text-gray-400
                 dark:hover:bg-gray-700
@@ -3542,7 +3542,7 @@ export default function ChatInterface({
                 text-gray-500
                 transition
                 hover:bg-gray-100
-                hover:text-zrp-red
+                hover:text-duskvorn-red
                 dark:text-gray-400
                 dark:hover:bg-gray-700
               "
@@ -3599,9 +3599,9 @@ export default function ChatInterface({
                 outline-none
                 transition
                 placeholder:text-gray-400
-                focus:border-zrp-red
+                focus:border-duskvorn-red
                 focus:ring-2
-                focus:ring-zrp-red/20
+                focus:ring-duskvorn-red/20
                 dark:border-gray-600
                 dark:bg-gray-700
                 dark:text-white
@@ -3626,7 +3626,7 @@ export default function ChatInterface({
                   items-center
                   justify-center
                   rounded-full
-                  bg-zrp-red
+                  bg-duskvorn-red
                   text-white
                   shadow-sm
                   transition
@@ -3659,7 +3659,7 @@ export default function ChatInterface({
                   items-center
                   justify-center
                   rounded-full
-                  bg-zrp-red
+                  bg-duskvorn-red
                   text-white
                   shadow-sm
                   transition
@@ -3729,7 +3729,7 @@ export default function ChatInterface({
                   }}
                   className="flex min-h-[72px] flex-col items-center justify-center gap-1.5 rounded-xl bg-gray-100 px-2 py-3 text-xs font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
                 >
-                  <Icon className="h-6 w-6 text-zrp-red" aria-hidden="true" />
+                  <Icon className="h-6 w-6 text-duskvorn-red" aria-hidden="true" />
                   <span className="line-clamp-2 text-center leading-tight">{label}</span>
                 </button>
               ))}
@@ -3931,7 +3931,7 @@ export default function ChatInterface({
                 items-center
                 justify-center
                 rounded-full
-                bg-zrp-red
+                bg-duskvorn-red
                 text-white
                 shadow-lg
                 transition

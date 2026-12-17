@@ -5,7 +5,7 @@ import { verifyAppleIdentityToken } from "../apple-identity-token";
 
 // Security coverage for the native Sign in with Apple verifier
 // (src/lib/apple-identity-token.ts). This function is the ONLY thing
-// standing between a string a phone sent and a 30-day ZRP session, so
+// standing between a string a phone sent and a 30-day DuskVorn session, so
 // every check it makes is tested by producing a token that violates
 // exactly that check and asserting it is refused.
 //
@@ -15,7 +15,7 @@ import { verifyAppleIdentityToken } from "../apple-identity-token";
 // JWKS, which is what lets a forged token be *correctly signed by the
 // wrong key* and still rejected.
 
-const AUDIENCE = "one.zrp.social";
+const AUDIENCE = "one.duskvorn.social";
 const KID = "test-key-id";
 const RAW_NONCE = "a1b2c3d4e5f6";
 
@@ -175,8 +175,8 @@ describe("verifyAppleIdentityToken", () => {
 
   it("accepts the audience when the server allows several", async () => {
     const identity = await verifyAppleIdentityToken(
-      makeToken({ payload: { aud: "one.zrp.social.web" } }),
-      [AUDIENCE, "one.zrp.social.web"],
+      makeToken({ payload: { aud: "one.duskvorn.social.web" } }),
+      [AUDIENCE, "one.duskvorn.social.web"],
       RAW_NONCE
     );
     expect(identity).not.toBeNull();

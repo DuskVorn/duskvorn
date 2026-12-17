@@ -130,7 +130,7 @@ export async function GET() {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("ZRP News admin status error:", error);
+    console.error("DuskVorn News admin status error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to load news network status" },
       { status: 500 }

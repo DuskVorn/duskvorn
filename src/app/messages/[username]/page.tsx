@@ -212,7 +212,7 @@ export default function ChatPage(
           <Link
             href="/messages"
             className="
-              text-zrp-red
+              text-duskvorn-red
               hover:underline
               text-sm
               mt-2
@@ -308,7 +308,7 @@ export default function ChatPage(
             inline-flex
             items-center
             gap-1.5
-            text-zrp-red
+            text-duskvorn-red
             hover:underline
             text-sm
             font-medium

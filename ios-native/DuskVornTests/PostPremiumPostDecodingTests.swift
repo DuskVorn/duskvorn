@@ -5,7 +5,7 @@ import XCTest
 /// (`src/lib/premium-content.ts`) attaches to a locked post on every
 /// post-reading route, including `GET /api/videos` (Shorts) - so a
 /// locked Short's video pane rendered as a permanent blank/generic icon
-/// instead of the lock+price+link treatment ZRP Discover already gets
+/// instead of the lock+price+link treatment DuskVorn Discover already gets
 /// right. This is the decode half of that fix (Task #5, iOS parity
 /// audit); `ShortsView.swift`'s `lockedContent(_:)` is the render half.
 final class PostPremiumPostDecodingTests: XCTestCase {

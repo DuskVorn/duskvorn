@@ -34,14 +34,14 @@ class ComposerInvariantsTest {
         var dir = File(System.getProperty("user.dir") ?: ".").absoluteFile
         var found: File? = null
         repeat(6) {
-            val candidate = File(dir, "src/main/java/one/zrp/social/mobile/ui")
+            val candidate = File(dir, "src/main/java/com/duskvorn/social/mobile/ui")
             if (File(candidate, "components/ZrpComposer.kt").exists()) {
                 found = candidate
             }
             dir = dir.parentFile ?: dir
         }
         found ?: throw IllegalStateException(
-            "Could not locate src/main/java/one/zrp/social/mobile/ui from working directory " +
+            "Could not locate src/main/java/com/duskvorn/social/mobile/ui from working directory " +
                 (System.getProperty("user.dir") ?: "?")
         )
     }

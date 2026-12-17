@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: ru. */
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Рекомендаций пока нет.";
 "onboarding.usersSelected" = "Выбрано пользователей: {n}";
 "onboarding.doneTitle" = "Всё готово!";
-"onboarding.doneSubtitle" = "Ваш профиль готов. Давайте начнём знакомство с DuskVorn Social.";
+"onboarding.doneSubtitle" = "Ваш профиль готов. Давайте начнём знакомство с DuskVorn.";
 "onboarding.goToHome" = "На главную";
 "onboarding.stepProfile" = "Профиль";
 "onboarding.stepFollow" = "Подписаться";

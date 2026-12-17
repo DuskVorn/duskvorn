@@ -1,7 +1,7 @@
 import XCTest
 @testable import ZRPSocial
 
-/// ZRP platform policy: minimum age 16 (`zrpMinimumRegistrationAge`),
+/// DuskVorn platform policy: minimum age 16 (`zrpMinimumRegistrationAge`),
 /// enforced server-side in `POST /api/auth/register` for any request
 /// that supplies a birthdate, required outright for iOS. These tests
 /// cover the client-side courtesy logic added alongside that gate:

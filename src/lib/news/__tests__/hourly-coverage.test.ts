@@ -8,7 +8,7 @@ import { SEED_SOURCES } from "../sources-seed";
 import { mapToArticleCategory } from "../news-article-bridge";
 
 /*
- * ZRP News is a continuous hourly wire: every category it displays must
+ * DuskVorn News is a continuous hourly wire: every category it displays must
  * be reachable, hour after hour, from a real source through a real
  * desk. These are the structural guarantees behind that - the parts
  * that can be checked without a network or a database, so a change that
@@ -103,7 +103,7 @@ describe("per-feed cadence caps every category at once per six hours", () => {
   });
 });
 
-describe("every ZRP News category is reachable", () => {
+describe("every DuskVorn News category is reachable", () => {
   const ROSTER = buildFeedRoster();
 
   /*

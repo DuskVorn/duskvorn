@@ -49,7 +49,7 @@ export async function PUT(req: NextRequest) {
       // Normalize alongside the free-text value every time `country` is
       // written, so `countryCode` (what analytics/ads/feed-ranking
       // actually query) never drifts out of sync with what the user
-      // sees in settings. A country ZRP can't confidently normalize
+      // sees in settings. A country DuskVorn can't confidently normalize
       // (typo, unsupported name) clears countryCode rather than keeping
       // a stale one from a previous value - never guessed, never stale.
       data.countryCode = normalizeCountryInput(country);

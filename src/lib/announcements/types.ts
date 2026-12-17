@@ -1,7 +1,7 @@
 /**
  * Global announcement / broadcast system - shared types and content
  * validation. See src/lib/announcements/dispatch.ts for the actual
- * send pipeline and CLAUDE.md's "ZRP PLAY" section for the pattern this
+ * send pipeline and CLAUDE.md's "DuskVorn PLAY" section for the pattern this
  * module follows (a small, explicit registry + pure validation
  * functions, not a generic/overflexible schema).
  *

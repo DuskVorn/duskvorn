@@ -31,10 +31,10 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
  * resulting transaction ID here to confirm - which the backend
  * verifies exactly as before.
  *
- * ⚠️ CORRECTNESS: the deposit address shown below MUST be ZRP's
+ * ⚠️ CORRECTNESS: the deposit address shown below MUST be DuskVorn's
  * platform wallet (NEXT_PUBLIC_PLATFORM_WALLET), never the
  * recipient creator's own saved `solanaWallet`. Every on-chain
- * payment on ZRP settles to the platform wallet - the backend's
+ * payment on DuskVorn settles to the platform wallet - the backend's
  * verifyUsdcTransaction() (src/lib/solana.ts) hard-rejects any
  * transaction that didn't credit the platform's own USDC account,
  * regardless of who it names as recipient. This component used
@@ -200,7 +200,7 @@ export default function TipModal({
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="flex-shrink-0 text-gray-500 hover:text-zrp-red transition"
+                  className="flex-shrink-0 text-gray-500 hover:text-duskvorn-red transition"
                   title={t("tipModal.copyAddress")}
                 >
                   {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}

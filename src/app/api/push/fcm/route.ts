@@ -27,7 +27,7 @@ function resolvePlatform(raw: unknown): string {
 // Registers this device's Firebase Cloud Messaging token against the
 // signed-in user, for the native Android and iOS apps (see
 // android-native's PushRepository.kt). Upserts on the token itself, not
-// userId + token, so a device that logs into a different ZRP account
+// userId + token, so a device that logs into a different DuskVorn account
 // correctly moves that one token to the new owner instead of
 // accumulating stale rows.
 export async function POST(req: NextRequest) {

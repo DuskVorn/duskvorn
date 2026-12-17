@@ -7,7 +7,7 @@ import type { LiveAudioParticipantRole } from "@prisma/client";
  * ============================================================
  *
  * See docs/live-audio-architecture.md §2 for why an SFU (LiveKit) was
- * chosen over ZRP's existing 1:1 mesh WebRTC stack.
+ * chosen over DuskVorn's existing 1:1 mesh WebRTC stack.
  *
  * ⚠️ Everything in this file that does NOT require reaching a live
  * LiveKit server is real, production code: minting an access token is
@@ -77,7 +77,7 @@ export interface MintTokenParams {
  * Mints a room-scoped, role-scoped LiveKit access token. The LiveKit
  * server enforces these grants at the media layer - a LISTENER's token
  * never carries canPublish, so no client-side tampering can turn a
- * listener into a publisher (see docs §7). identity is the ZRP userId
+ * listener into a publisher (see docs §7). identity is the DuskVorn userId
  * itself: stable, unique, and lets LiveKit's own participant list be
  * cross-referenced back to a real user without a second identity
  * mapping table.
@@ -103,7 +103,7 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
     canSubscribe: true,
     // Only a room-authority role may administer the room at the media
     // layer (LiveKit-level force-mute/remove) - defense in depth on top
-    // of ZRP's own DB-driven moderation actions, never a substitute for
+    // of DuskVorn's own DB-driven moderation actions, never a substitute for
     // the server-side role check in permissions.ts.
     roomAdmin: isElevated,
     // Data-channel messages (e.g. reactions) are limited to publishers;

@@ -110,7 +110,7 @@ describe("findDuplicate", () => {
 
   it("collapses a whole wave of coverage of one event onto a single story", () => {
     // The exact failure this guard exists to prevent: fifteen outlets,
-    // one airport closure, one ZRP post.
+    // one airport closure, one DuskVorn post.
     const wave = [
       "Geneva airport closed after storm",
       "Storm forces closure of Geneva airport",

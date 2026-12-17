@@ -90,7 +90,7 @@ export default function ReactionPlayer({ content, onSubmit, submitting }: Reacti
     <div className="flex flex-col gap-4 items-center">
       <div className="w-full flex items-center justify-between text-sm font-semibold text-gray-600 dark:text-gray-300">
         <span className="inline-flex items-center gap-1.5">
-          <Zap className="w-4 h-4 text-zrp-red" />
+          <Zap className="w-4 h-4 text-duskvorn-red" />
           {t("play.reactionRound", { current: round + 1, total })}
         </span>
       </div>
