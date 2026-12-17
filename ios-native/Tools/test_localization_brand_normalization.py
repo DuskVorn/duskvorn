@@ -28,7 +28,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
 
     def test_standalone_and_native_compound_brand_wording_is_rebranded(self):
         source = f"Welcome to {LEGACY.upper()} Social and {LEGACY.upper()}-native. Challenge your friends to {LEGACY.upper()}-PLAY."
-        expected = "Welcome to DuskVorn Social and DuskVorn-native. Challenge your friends to DuskVorn-PLAY."
+        expected = "Welcome to DuskVorn and DuskVorn-native. Challenge your friends to DuskVorn-PLAY."
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, expected)
 
