@@ -685,7 +685,7 @@
     <string name="profile_view_photo">Lihat foto %1$s</string>
     <string name="profile_upload_avatar_failed">Gagal mengunggah foto profil</string>
     <string name="profile_upload_banner_failed">Gagal mengunggah banner</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Platform Media Sosial Swiss Eropa</string>
     <string name="auth_right_panel_footer_text">35% dari keuntungan disumbangkan untuk amal 🧡</string>
     <string name="auth_join_community">Bergabung dengan komunitas</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Tidak ada saran yang tersedia.</string>
     <string name="onboarding_users_selected">%1$d pengguna dipilih</string>
     <string name="onboarding_done_title">Anda sudah siap!</string>
-    <string name="onboarding_done_subtitle">Profil Anda sudah siap. Ayo mulai jelajahi DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Profil Anda sudah siap. Ayo mulai jelajahi DuskVorn.</string>
     <string name="onboarding_skip">Lewati untuk saat ini</string>
     <string name="onboarding_continue">Lanjutkan</string>
     <string name="onboarding_finish">Selesai</string>
