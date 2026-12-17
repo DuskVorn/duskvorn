@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-"""Normalize public translation copy and rename legacy brand-bearing translation keys.
+"""Normalize every translation source before removing runtime brand fallbacks.
 
-The rewrite is guarded by the 49-locale check. It preserves interpolation
-placeholders and operational email addresses, updates every tracked reference
-to renamed translation keys, and retires runtime brand normalizers only after
-the source catalogue is clean. Historical Prisma migrations are immutable.
+Only translation string values are rewritten. Keys, locale identifiers,
+interpolation placeholders, email addresses, and API contract identifiers
+are preserved. The runtime normalizers are removed only after the catalog
+has passed the 49-locale guard and has been normalized.
 """
 from __future__ import annotations
 
 import argparse
 import re
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "src" / "lib" / "translations.ts"
 CONTEXT = ROOT / "src" / "contexts" / "LanguageContext.tsx"
 IOS_GENERATOR = ROOT / "ios-native" / "Tools" / "generate-localizations.py"
-IOS_KEYS = ROOT / "ios-native" / "Tools" / "ios-string-keys.txt"
 
 LEGACY = "".join(("z", "r", "p"))
 HEADER_ONE = "X-" + LEGACY.title() + "-Platform"
@@ -30,7 +28,7 @@ PROTECTED = re.compile(
     re.IGNORECASE,
 )
 VALUE_LINE = re.compile(
-    r'^(?P<indent>\s*)"(?P<key>[^"]+)"(?P<between>\s*:\s*")'
+    r'^(?P<prefix>\s*"[^"]+"\s*:\s*")'
     r'(?P<value>(?:[^"\\]|\\.)*)'
     r'(?P<suffix>"\s*,?\s*(?://.*)?\s*)$',
     re.MULTILINE,
@@ -42,12 +40,7 @@ BARE_DOMAIN = re.compile(
 BRAND = re.compile(
     r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"(?=-native\b|\b)"
 )
-
-
-def rename_key(key: str) -> str:
-    def replacement(match: re.Match[str]) -> str:
-        return "DuskVorn" if match.group(0)[0].isupper() else "duskvorn"
-    return re.sub(re.escape(LEGACY), replacement, key, flags=re.IGNORECASE)
+DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 
 
 def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
@@ -70,6 +63,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
         return "DuskVorn"
 
     value = BRAND.sub(replace_brand, value)
+    value = DUSKVORN_SOCIAL.sub("DuskVorn", value)
     return value, counts
 
 
@@ -91,7 +85,7 @@ def normalize_value(raw: str) -> tuple[str, dict[str, int]]:
     return "".join(output), totals
 
 
-def transform_catalog(source: str) -> tuple[str, dict[str, int], int, dict[str, str]]:
+def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     start = source.find("export const translations")
     if start < 0:
         raise ValueError("translation declaration not found")
@@ -107,12 +101,6 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int, dict[str, 
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
         )
 
-    matches = list(VALUE_LINE.finditer(region))
-    key_renames = {
-        match.group("key"): rename_key(match.group("key"))
-        for match in matches
-        if LEGACY in match.group("key").casefold()
-    }
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
 
@@ -122,50 +110,10 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int, dict[str, 
         value, counts = normalize_value(match.group("value"))
         for key, count in counts.items():
             totals[key] += count
-        renamed_key = key_renames.get(match.group("key"), match.group("key"))
-        return (
-            match.group("indent")
-            + '"'
-            + renamed_key
-            + '"'
-            + match.group("between")
-            + value
-            + match.group("suffix")
-        )
+        return match.group("prefix") + value + match.group("suffix")
 
     cleaned = VALUE_LINE.sub(replace_line, region)
-    return source[:object_start] + cleaned + source[export_end:], totals, values_seen, key_renames
-
-
-def rewrite_key_references(key_renames: dict[str, str]) -> list[tuple[Path, str, str]]:
-    if not key_renames:
-        return []
-    result = subprocess.run(
-        ["git", "ls-files", "-z"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
-    paths = [ROOT / item.decode("utf-8") for item in result.stdout.split(b"\0") if item]
-    changes: list[tuple[Path, str, str]] = []
-    ordered = sorted(key_renames.items(), key=lambda item: len(item[0]), reverse=True)
-
-    for path in paths:
-        relative = path.relative_to(ROOT).as_posix()
-        if relative.startswith("prisma/migrations/"):
-            continue
-        if path in {CATALOG, IOS_KEYS} or not path.is_file():
-            continue
-        try:
-            before = path.read_text(encoding="utf-8")
-        except (UnicodeDecodeError, OSError):
-            continue
-        after = before
-        for old_key, new_key in ordered:
-            after = after.replace(old_key, new_key)
-        if before != after:
-            changes.append((path, before, after))
-    return changes
+    return source[:object_start] + cleaned + source[export_end:], totals, values_seen
 
 
 def remove_context_fallback(source: str) -> str:
@@ -209,43 +157,35 @@ def main() -> int:
     args = parser.parse_args()
 
     catalog_source = CATALOG.read_text(encoding="utf-8")
-    catalog_clean, counts, values_seen, key_renames = transform_catalog(catalog_source)
+    catalog_clean, counts, values_seen = transform_catalog(catalog_source)
     context_source = CONTEXT.read_text(encoding="utf-8")
     context_clean = remove_context_fallback(context_source)
     ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
     ios_clean = remove_ios_fallback(ios_source)
-    keys_source = IOS_KEYS.read_text(encoding="utf-8")
-    keys_clean, _ = normalize_value(keys_source)
-    for old_key, new_key in sorted(key_renames.items(), key=lambda item: len(item[0]), reverse=True):
-        keys_clean = keys_clean.replace(old_key, new_key)
 
-    changes: list[tuple[Path, str, str]] = [
+    changes = (
         (CATALOG, catalog_source, catalog_clean),
         (CONTEXT, context_source, context_clean),
         (IOS_GENERATOR, ios_source, ios_clean),
-        (IOS_KEYS, keys_source, keys_clean),
-    ]
-    changes.extend(rewrite_key_references(key_renames))
-    changed = [(path, before, after) for path, before, after in changes if before != after]
+    )
+    changed = [path for path, before, after in changes if before != after]
 
     if args.check:
         if changed:
-            names = ", ".join(path.relative_to(ROOT).as_posix() for path, _, _ in changed[:30])
-            print("ERROR: translation cleanup is incomplete: " + names)
+            print("ERROR: translation source cleanup is incomplete: " + ", ".join(p.relative_to(ROOT).as_posix() for p in changed))
             return 1
-        print(
-            f"OK: checked 49 locale dictionaries and {values_seen} values; "
-            f"{len(key_renames)} legacy translation keys renamed; runtime normalizers retired."
-        )
+        print(f"OK: checked 49 locale dictionaries and {values_seen} values; source normalizers are retired.")
         return 0
 
-    for path, _, after in changed:
-        path.write_text(after, encoding="utf-8")
+    for path, before, after in changes:
+        if before != after:
+            path.write_text(after, encoding="utf-8")
 
     total = sum(counts.values())
     print(
         f"Cleaned {total} public-brand occurrences across {values_seen} translation values; "
-        f"renamed {len(key_renames)} translation keys and updated {len(changed)} source files."
+        f"updated {len(changed)} source files (URLs={counts['urls']}, "
+        f"domains={counts['domains']}, brand_words={counts['brand_words']})."
     )
     return 0
 
