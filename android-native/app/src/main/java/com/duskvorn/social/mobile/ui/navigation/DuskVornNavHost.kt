@@ -2168,7 +2168,7 @@ private fun DuskVornBottomBar(
 }
 
 
-/** Temporary source-compatibility bridge for callers not yet migrated. */
+
 @Deprecated("Use DuskVornNavHost")
 @Composable
 fun DuskVornNavHost(
