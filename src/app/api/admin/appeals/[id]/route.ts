@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireStaff, requireAdminToModifyStaffBan } from "@/lib/admin";
+import { requireStaff, requireAdminToModifyStaffBan, protectPlatformOwner } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { invalidateUserAuthState } from "@/lib/auth-state";
 import { logAdminAction } from "@/lib/audit-log";
@@ -43,6 +43,11 @@ export async function PUT(
     // bypassing that control entirely. Checked before anything is
     // mutated, so a rejected request never leaves the appeal marked
     // "overturned" with the ban left in place.
+    if (appeal.report.actionType === "BAN_USER") {
+      const ownerProtection = await protectPlatformOwner(appeal.userId);
+      if (ownerProtection) return ownerProtection;
+    }
+
     if (status === "overturned" && appeal.report.actionType === "BAN_USER") {
       const staffBanError = await requireAdminToModifyStaffBan(appeal.userId, adminCheck.session);
       if (staffBanError) return staffBanError;
