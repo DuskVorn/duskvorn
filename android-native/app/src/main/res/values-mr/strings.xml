@@ -675,7 +675,7 @@
     <string name="profile_view_photo">%1$s चा फोटो पाहा</string>
     <string name="profile_upload_avatar_failed">अवतार अपलोड करता आला नाही</string>
     <string name="profile_upload_banner_failed">बॅनर अपलोड करता आला नाही</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">स्विस युरोपियन सोशल मीडिया प्लॅटफॉर्म</string>
     <string name="auth_right_panel_footer_text">35% नफा चॅरिटीसाठी जातो 🧡</string>
     <string name="auth_join_community">कम्युनिटीमध्ये सामील व्हा</string>
@@ -732,7 +732,7 @@
     <string name="onboarding_no_suggestions">कोणतेही सुचवलेले उपलब्ध नाहीत.</string>
     <string name="onboarding_users_selected">%1$d युजर(स) निवडले</string>
     <string name="onboarding_done_title">तुम्ही तयार आहात!</string>
-    <string name="onboarding_done_subtitle">तुमची प्रोफाइल तयार आहे. चला DuskVorn Social एक्सप्लोर करायला सुरुवात करूया.</string>
+    <string name="onboarding_done_subtitle">तुमची प्रोफाइल तयार आहे. चला DuskVorn एक्सप्लोर करायला सुरुवात करूया.</string>
     <string name="onboarding_skip">आता स्किप करा</string>
     <string name="onboarding_continue">सुरू ठेवा</string>
     <string name="onboarding_finish">पूर्ण करा</string>
