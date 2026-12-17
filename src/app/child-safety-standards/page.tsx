@@ -4,10 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const LAST_UPDATED = "December 17, 2026";
+const LAST_UPDATED = new Date("2026-12-17T00:00:00Z");
 
 export default function ChildSafetyStandardsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
@@ -48,7 +48,7 @@ export default function ChildSafetyStandardsPage() {
           </p>
 
           <span className="inline-block mt-6 px-3 py-1 rounded-full bg-white/10 text-white/70 text-xs">
-            {t("childSafety.lastUpdatedLabel")} {LAST_UPDATED}
+            {t("childSafety.lastUpdatedLabel")} {new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(LAST_UPDATED)}
           </span>
         </div>
       </section>
