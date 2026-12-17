@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/child-safety-standards" },
 
   ...buildSocialMetadata({
-    title: "Child Safety Standards | ZRP Social",
-    description: "ZRP Social's published standards against child sexual abuse and exploitation (CSAE).",
+    title: "Child Safety Standards | DuskVorn",
+    description: "DuskVorn's published standards against child sexual abuse and exploitation (CSAE).",
     path: "/child-safety-standards",
   }),
 };
