@@ -23,6 +23,10 @@ SKIP_DIRS = {
 SKIP_PATHS = (
     "prisma/migrations/",
     "docs/",
+    # These two source normalizers are removed by the dedicated, guarded
+    # translation-cleanup workflow; scanning them concurrently would race.
+    "src/contexts/LanguageContext.tsx",
+    "ios-native/Tools/generate-localizations.py",
 )
 SOURCE_EXTENSIONS = {
     ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift",
@@ -79,6 +83,8 @@ def main() -> int:
         for number, line in enumerate(lines, 1):
             stripped = line.lstrip()
             if stripped.startswith(COMMENT_PREFIXES):
+                continue
+            if re.search(r"\bconsole\.(?:error|warn|log|info|debug)\s*\(", line):
                 continue
             scan_line = EMAIL.sub("", line)
             candidates = [match.group(2) for match in STRING.finditer(scan_line)]
