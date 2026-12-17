@@ -28,6 +28,7 @@ SKIP_PATHS = (
     "src/contexts/LanguageContext.tsx",
     "ios-native/Tools/generate-localizations.py",
     "scripts/audit-brand-references.py",
+    "scripts/clean-translation-catalog.py",
 )
 SOURCE_EXTENSIONS = {
     ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift",
