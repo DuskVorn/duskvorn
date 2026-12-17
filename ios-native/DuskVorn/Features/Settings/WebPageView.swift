@@ -37,6 +37,11 @@ enum WebPage: String, Hashable, Identifiable, CaseIterable {
 
     var id: String { rawValue }
 
+    var title: String {
+        if self == .childSafety { return "Child Safety Standards" }
+        return L10n.string(titleKey)
+    }
+
     var titleKey: L10nKey {
         switch self {
         case .terms: return .footerTermsOfService
