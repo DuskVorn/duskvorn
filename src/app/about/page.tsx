@@ -177,30 +177,6 @@ export default function AboutPage() {
           >
             {t("about.ctaButton")}
           </Link>
-
-          <nav aria-label={t("footer.companyHeading")} className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-            <Link href="/press" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("press.heroTitle")}
-            </Link>
-            <Link href="/investors" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("investors.hero.title")}
-            </Link>
-            <Link href="/community-code" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("communityCode.navLabel")}
-            </Link>
-            <Link href="/privacy" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("footer.privacyPolicy")}
-            </Link>
-            <Link href="/terms" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("footer.termsOfService")}
-            </Link>
-            <Link href="/help" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("footer.helpCenter")}
-            </Link>
-            <Link href="/contact" className="text-gray-500 dark:text-gray-400 hover:text-duskvorn-red underline underline-offset-4">
-              {t("footer.contact")}
-            </Link>
-          </nav>
         </section>
       </div>
     </div>
