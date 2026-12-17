@@ -33,8 +33,14 @@ enum WebPage: String, Hashable, Identifiable, CaseIterable {
     case careers
     case investors
     case press
+    case childSafety = "child-safety-standards"
 
     var id: String { rawValue }
+
+    var title: String {
+        if self == .childSafety { return "Child Safety Standards" }
+        return L10n.string(titleKey)
+    }
 
     var titleKey: L10nKey {
         switch self {
@@ -51,6 +57,7 @@ enum WebPage: String, Hashable, Identifiable, CaseIterable {
         // The website labels this one "Press Kit" while the route is
         // /press. The label follows the website, not the path.
         case .press: return .footerPressKit
+        case .childSafety: return .footerLegalHeading
         }
     }
 
@@ -67,6 +74,7 @@ enum WebPage: String, Hashable, Identifiable, CaseIterable {
         case .careers: return "briefcase"
         case .investors: return "chart.line.uptrend.xyaxis"
         case .press: return "newspaper"
+        case .childSafety: return "checkmark.shield"
         }
     }
 

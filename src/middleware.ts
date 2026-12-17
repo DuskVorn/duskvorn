@@ -54,6 +54,7 @@ const PUBLIC_PATHS = [
   "/ambassadors",
   "/careers",
   "/charity",
+  "/child-safety-standards",
   "/community-code",
   "/contact",
   "/faq",
