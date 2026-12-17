@@ -366,7 +366,9 @@ export default function AdminUsers() {
                     user.role === "JOURNALIST"
                       ? JOURNALIST_ROLE_STYLE.color
                       : ROLE_OPTIONS.find(r => r.value === user.role)?.color || "bg-gray-100 text-gray-700";
-                  const badgeInfo = BADGE_OPTIONS.find(b => b.value === user.badgeType);
+                  // Normalize the legacy founder badge label stored before the canonical enum value was enforced.
+                  const normalizedBadgeType = user.badgeType === "DuskVorn Team" ? "team" : user.badgeType;
+                  const badgeInfo = BADGE_OPTIONS.find(b => b.value === normalizedBadgeType);
                   const badgeStyle = badgeInfo?.color || "bg-gray-100 text-gray-400";
                   const BadgeIcon = badgeInfo?.icon || null;
 
@@ -433,7 +435,7 @@ export default function AdminUsers() {
                             <span className="text-xs text-gray-400">-</span>
                           )}
                           <select
-                            value={user.badgeType || ""}
+                            value={normalizedBadgeType || ""}
                             onChange={(e) => setBadge(user.id, e.target.value)}
                             className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
                           >
