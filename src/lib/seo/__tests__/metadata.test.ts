@@ -46,7 +46,7 @@ describe("defaultOgImageUrl", () => {
 describe("buildSocialMetadata", () => {
   it("always returns a non-empty images array on both openGraph and twitter, even with no real image", () => {
     const meta = buildSocialMetadata({
-      title: "About ZRP Social",
+      title: "About DuskVorn",
       description: "A description.",
       path: "/about",
     });
