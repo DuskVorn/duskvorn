@@ -230,7 +230,7 @@ def render_strings_file(
     language: str, keys: list[str], values: dict[str, str], extras: dict[str, str]
 ) -> str:
     lines = [
-        "/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.",
+        "/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.",
         "   Produced by ios-native/Tools/generate-localizations.py from the",
         "   web app's own dictionary (src/lib/translations.ts), which is the",
         f"   single source of truth for DuskVorn copy. Language: {language}. */",
@@ -265,7 +265,7 @@ def render_strings_file(
 
 def render_swift(keys: list[str], extras: dict[str, str], en: dict[str, str]) -> str:
     lines = [
-        "// DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.",
+        "// DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.",
         "//",
         "// Produced by ios-native/Tools/generate-localizations.py. Every",
         "// constant below is a key present in the web app's own translation",
