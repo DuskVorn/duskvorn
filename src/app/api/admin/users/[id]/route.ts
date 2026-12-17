@@ -24,8 +24,15 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
 
   try {
     const ownerProtection = await protectPlatformOwner(params.id);
-    if (ownerProtection) return ownerProtection;
     const { isAdmin, badgeType, role } = await req.json();
+
+    // The founder may manage only their own badge. All account privilege,
+    // moderation and deletion actions remain protected from admin endpoints.
+    const founderEmail = process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase();
+    const actorEmail = adminCheck.session.user.email?.trim().toLowerCase();
+    const founderSelfBadgeEdit = Boolean(founderEmail && actorEmail === founderEmail);
+    if (ownerProtection && !founderSelfBadgeEdit) return ownerProtection;
+    if (ownerProtection && (isAdmin !== undefined || role !== undefined)) return ownerProtection;
 
     const data: { isAdmin?: boolean; badgeType?: string | null; role?: Role } = {};
 
