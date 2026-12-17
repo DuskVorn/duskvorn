@@ -481,10 +481,11 @@ onboarding gating and plan-gated routes.
 
 ## Internationalization
 
-The interface ships human translations for **49 languages**, verified in
-source (`src/lib/translations.ts`) and present with full key parity
-across Web, `android-native/` (`values-*/strings.xml`) and `ios-native/`
-(`*.lproj`):
+The shared language catalogue defines **49 languages** in
+`src/lib/translations.ts`. Cross-platform completeness is intended to be
+enforced across Web, Android (`values-*/strings.xml`) and iOS (`*.lproj`)
+by automated checks; do not treat parity as verified unless the latest
+localization and native-build CI jobs pass:
 
 English, French, German, Italian, Albanian, Spanish, Russian, Arabic,
 Chinese, Turkish, Bahasa Indonesia, Portuguese (European Portuguese
@@ -496,10 +497,10 @@ Slovenian, Lithuanian, Estonian, Irish, Latvian, Maltese, Romansh
 Persian (Farsi), Swahili, Thai, Tagalog (Filipino) and Amharic.
 
 The ten most recently added languages - Bengali, Urdu, Vietnamese,
-Marathi, Telugu, Persian, Swahili, Thai, Tagalog and Amharic - shipped
-with full key parity on Web, Android and iOS: every key sourced from the
-shared web dictionary (1,421 keys, verified by
-`ios-native/Tools/generate-localizations.py --check`). iOS also has a
+Marathi, Telugu, Persian, Swahili, Thai, Tagalog and Amharic - were added
+to the shared catalogue. The shared dictionary currently documents 1,421
+keys; the generated iOS files and Android resource parity must be
+revalidated by passing CI before claiming current full parity. iOS also has a
 small set of iOS-only strings with no web counterpart (mostly
 VoiceOver/accessibility labels, 263 keys,
 `ios-native/Tools/ios-extra-strings.json`); these are translated into
@@ -804,10 +805,32 @@ through `DATABASE_URL`. Test files run sequentially
 (`fileParallelism: false`) because the integration suites share one
 database and one Prisma client.
 
-The native modules have their own checks, run in CI: the iOS module
-validates generated localizations and source conventions before
-`xcodebuild` compiles Debug and Release on macOS, and the Android modules
-build through Gradle on GitHub-hosted runners.
+The native modules have dedicated CI workflows. Android uses Gradle on
+GitHub-hosted runners. iOS runs localization/source validation before
+its Xcode build jobs, which require Xcode 26+ and the iOS 26 SDK. A
+workflow being configured is not proof of a successful build; consult
+the latest GitHub Actions run for the actual result.
+
+### Last recorded CI findings (17 December 2026)
+
+The PR #48 validation run exposed these unresolved failures at that time:
+
+- **Android native build:** resource compilation failed in
+  `android-native/app/src/main/res/values-rm/strings.xml` at line 618,
+  key `auth_about_subtitle`, because the string contains an invalid
+  Unicode escape sequence.
+- **iOS native checks:** `Tools/generate-localizations.py --check` could
+  not start because the Python file had a syntax error at line 449.
+  The Xcode build was skipped as a consequence.
+- **Legacy brand audit:** the audit found 24,855 user-visible legacy
+  brand strings in `src/lib/translations.ts`. The audit failed; the
+  output included many translated ZRP/ZRP Social references.
+- **Typecheck and lint:** both passed in that run. The general test job
+  was still running when its status was inspected, so no final result is
+  claimed here.
+
+These are recorded findings from that run, not a claim that later runs
+still have identical results. Check GitHub Actions for the current state.
 
 ---
 
