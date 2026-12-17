@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ai" },
 
   ...buildSocialMetadata({
-    title: "DuskVorn AI | DuskVorn Social",
+    title: "DuskVorn AI | DuskVorn",
     description: "Chat with DuskVorn AI, powered by DeepSeek.",
     path: "/ai",
   }),
