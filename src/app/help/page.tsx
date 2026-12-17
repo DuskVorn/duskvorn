@@ -1439,7 +1439,7 @@ export default function HelpPage() {
             href="/"
             className="inline-flex items-center gap-2 text-white/65 hover:text-white text-sm transition mb-10"
           >
-            ← {t("help.backToZrp")}
+            ← {"DuskVorn"}
           </Link>
 
           <div className="grid lg:grid-cols-[1.4fr_0.6fr] gap-12 items-center">
