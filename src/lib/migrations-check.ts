@@ -18,4 +18,5 @@ export {
   listMigrationsOnDisk,
   fetchAppliedMigrationsWithRetry,
   assertMigrationsApplied,
+  assertSchemaReady,
 } from "../../migrations-check";
