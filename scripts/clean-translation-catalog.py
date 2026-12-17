@@ -209,6 +209,8 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
             ("zrp-news.invalid", "duskvorn-news.invalid"),
             ("https://zrp.app", "https://www.duskvorn.com"),
             ("one/zrp/social", "com/duskvorn/social"),
+            ("zrp-community-", "duskvorn-community-"),
+            ("zrp-data-export", "duskvorn-data-export"),
         ):
             count = after.count(old)
             if count:
