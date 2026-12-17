@@ -76,7 +76,7 @@ struct SettingsView: View {
                 ForEach([WebPage.terms, .privacy, .guidelines, .communityCode]) { page in
                     Button { openPage = page } label: {
                         Label {
-                            Text(page.titleKey)
+                            Text(verbatim: page.title)
                         } icon: {
                             Image(systemName: page.systemImage)
                         }
