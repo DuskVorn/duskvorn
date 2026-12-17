@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Language, translations, SUPPORTED_LANGUAGES, RTL_LANGUAGES, type TranslationKey } from "@/lib/translations";
+import { getSwissIdentityCopy } from "@/lib/brand-identity";
 
 interface LanguageContextType {
   language: Language;
@@ -96,7 +97,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language, mounted]);
 
   const t = (key: TranslationKey, params?: Record<string, string | number>) => {
-    const raw = normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
+    const identityCopy = getSwissIdentityCopy(language);
+    const raw = key === "about.subtitle" ? identityCopy.subtitle : key === "about.swissTitle" ? identityCopy.title : normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
     return interpolate(raw, params);
   };
 
@@ -107,7 +109,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         value={{
           language: "en",
           setLanguage,
-          t: (k, p) => interpolate(normalizeBrand(translations.en[k] ?? k), p),
+          t: (k, p) => interpolate(k === "about.subtitle" ? getSwissIdentityCopy("en").subtitle : k === "about.swissTitle" ? getSwissIdentityCopy("en").title : normalizeBrand(translations.en[k] ?? k), p),
         }}
       >
         {children}
