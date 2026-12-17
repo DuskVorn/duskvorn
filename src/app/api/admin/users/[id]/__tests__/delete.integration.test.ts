@@ -39,11 +39,12 @@ vi.mock("@/lib/uploadthing", async (importOriginal) => {
   return { ...actual, deleteUploadThingKeys };
 });
 
-const { requireAdmin, logAdminAction } = vi.hoisted(() => ({
+const { requireAdmin, protectPlatformOwner, logAdminAction } = vi.hoisted(() => ({
   requireAdmin: vi.fn(),
+  protectPlatformOwner: vi.fn().mockResolvedValue(null),
   logAdminAction: vi.fn(),
 }));
-vi.mock("@/lib/admin", () => ({ requireAdmin }));
+vi.mock("@/lib/admin", () => ({ requireAdmin, protectPlatformOwner }));
 vi.mock("@/lib/audit-log", () => ({ logAdminAction }));
 
 import { prisma } from "@/lib/db";
