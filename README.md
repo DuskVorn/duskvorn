@@ -761,7 +761,7 @@ only when its credentials are present.
 ## Project structure
 
 ```text
-duskvorn-core/
+duskvorn/
 ├── src/
 │   ├── app/               Next.js App Router
 │   │   ├── api/           Shared REST API consumed by every client
@@ -838,8 +838,9 @@ repository secrets.
 
 ### iOS
 
-`ios-native/` is a Swift / SwiftUI application targeting iOS 17, built in
-the Xcode 26+ CI toolchain (the CI workflow selects Xcode 26 and the iOS 26 SDK). The app's deployment target is iOS 17. Its architecture is one-directional
+`ios-native/` is a Swift / SwiftUI application with an iOS 17 deployment
+target. Its CI workflow selects Xcode 26+ and the iOS 26 SDK. Its
+architecture is one-directional
 (`View → ViewModel → Repository → ApiClient → backend`); sessions are
 stored in the Keychain, and Sign in with Apple is native and verified
 server-side. It has exactly two third-party dependencies, both added for
@@ -964,10 +965,10 @@ Each platform keeps its own, independent version number, on its own
 release cadence:
 
 - `android-native/` increments `versionCode`/`versionName` in
-  `app/build.gradle` on every change destined for a real upload,
-  documented inline at each bump; currently versionCode 32,
-  versionName 4.0.26. It has an **Internal Testing** listing on Google
-  Play, not a public release.
+  `app/build.gradle` on every change destined for a real upload;
+  current source values are versionCode `35` and versionName `4.0.29`.
+  These source values do not prove that this build was uploaded or
+  released. Confirm upload and track status in Play Console.
 - `android/` (the Capacitor shell being superseded) is still at its
   original placeholder `versionCode 1` / `versionName "1.0"`.
 - `ios-native/` is at its Xcode project's default
