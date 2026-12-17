@@ -676,7 +676,7 @@
     <string name="profile_upload_avatar_failed">อัปโหลดรูปประจำตัวไม่สำเร็จ</string>
     <string name="profile_upload_banner_failed">อัปโหลดรูปปกไม่สำเร็จ</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">แพลตฟอร์มโซเชียลมีเดียสวิส-ยุโรป</string>
+    <string name="auth_about_subtitle">แพลตฟอร์มสังคมออนไลน์สัญชาติสวิสที่ให้ความสำคัญกับผู้คน เสรีภาพในการแสดงออก ความเป็นส่วนตัว และความปลอดภัย</string>
     <string name="auth_right_panel_footer_text">35% ของผลกำไรมอบให้การกุศล 🧡</string>
     <string name="auth_join_community">เข้าร่วมคอมมูนิตี้</string>
     <string name="auth_signup_success_title">สร้างบัญชีสำเร็จ!</string>
