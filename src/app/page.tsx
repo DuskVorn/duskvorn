@@ -1048,7 +1048,7 @@ export default function HomePage() {
           already translated into all 25 languages. */}
       <h1 className="sr-only">{t("nav.home")}</h1>
 
-      <div className="relative max-w-2xl mx-auto px-3 sm:px-4 pt-0 pb-3 sm:pb-5">
+      <div className="relative max-w-2xl mx-auto px-4 sm:px-5 pt-3 sm:pt-4 pb-8 sm:pb-10">
 
         {/* ==========================================================
             REFRESH BUTTON
@@ -1063,7 +1063,7 @@ export default function HomePage() {
             refreshing
           }
           aria-label="Refresh feed"
-          className="absolute right-3 sm:right-4 top-10 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-gray-50/90 dark:bg-gray-800/90 text-gray-500 dark:text-gray-400 hover:text-duskvorn-red hover:bg-duskvorn-red/10 transition disabled:opacity-50"
+          className="absolute right-4 sm:right-5 top-8 z-10 flex items-center justify-center w-10 h-10 rounded-full border border-gray-200/80 bg-white/90 text-gray-500 shadow-sm transition hover:border-duskvorn-red/40 hover:bg-duskvorn-red/5 hover:text-duskvorn-red disabled:opacity-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/90 dark:text-gray-400 dark:hover:border-duskvorn-red/40 dark:hover:bg-duskvorn-red/10"
         >
           <RefreshCw
             className={`w-4 h-4 ${
@@ -1084,7 +1084,7 @@ export default function HomePage() {
             hairline is what separates the sections. The inset moves
             onto the scrolling row inside StoriesBar so the rule runs
             the full column width, flush with the composer's. */}
-        <section className="-mt-2 mb-1">
+        <section className="mb-4 sm:mb-5">
           <StoriesBar />
         </section>
 
@@ -1108,7 +1108,7 @@ export default function HomePage() {
             FEED CONTROLS
         ========================================================== */}
 
-        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-3 bg-white/95 dark:bg-duskvorn-deepBlack/95 backdrop-blur-md">
+        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-5 border-y border-gray-200/80 bg-white/95 backdrop-blur-md dark:border-gray-800/80 dark:bg-duskvorn-deepBlack/95">
 
           <div className="relative">
             <div className="flex items-center border-b border-gray-200 dark:border-gray-800">
@@ -1300,14 +1300,14 @@ export default function HomePage() {
             FEED
         ========================================================== */}
 
-        <section className="mt-1">
+        <section className="mt-3">
           {loading ? (
-            <div className="space-y-4 py-5">
+            <div className="space-y-5 py-6">
               {[1, 2, 3].map(
                 (item) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-gray-200 dark:border-gray-800 p-4 animate-pulse"
+                    className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm animate-pulse dark:border-gray-800 dark:bg-duskvorn-charcoal/40"
                   >
                     <div className="flex gap-3">
                       <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800" />
@@ -1326,7 +1326,7 @@ export default function HomePage() {
             </div>
           ) : posts.length ===
             0 ? (
-            <div className="py-16 px-6 text-center">
+            <div className="px-6 py-20 text-center">
               <div className="mx-auto w-16 h-16 rounded-full bg-duskvorn-red/10 flex items-center justify-center">
                 {feedType ===
                 "following" ? (
