@@ -601,7 +601,7 @@
     <string name="profile_upload_avatar_failed">Falla t-tella\' tal-avatar</string>
     <string name="profile_upload_banner_failed">Falla t-tella\' tal-banner</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Pjattaforma tal-Midja Soċjali Żvizzera-Ewropea</string>
+    <string name="auth_about_subtitle">Pjattaforma soċjali Żvizzera li tpoġġi lin-nies, il-libertà tal-espressjoni, il-privatezza u s-sigurtà fiċ-ċentru.</string>
     <string name="auth_right_panel_footer_text">35% tal-profitti jmorru għall-karità 🧡</string>
     <string name="auth_join_community">Ingħaqad mal-komunità</string>
     <string name="auth_signup_success_title">Kont maħluq!</string>
