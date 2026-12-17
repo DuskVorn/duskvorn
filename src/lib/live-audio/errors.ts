@@ -29,7 +29,7 @@ export const LiveAudioErrors = {
   paidFeatureRequired: () =>
     new LiveAudioError(
       "live_audio_paid_feature",
-      "Live Audio is available only to paid ZRP accounts. Upgrade your plan to access Live Audio.",
+      "Live Audio is available only to paid DuskVorn accounts. Upgrade your plan to access Live Audio.",
       403
     ),
   blocked: () => new LiveAudioError("blocked", "You can't join this room.", 403),
