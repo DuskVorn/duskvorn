@@ -98,3 +98,22 @@ export async function requireAdminToModifyStaffBan(
     { status: 403 }
   );
 }
+
+
+/**
+ * The configured founder account is a protected platform identity.
+ * This check is server-side and independent of mutable role/isAdmin flags.
+ */
+export async function protectPlatformOwner(targetUserId: string): Promise<NextResponse | null> {
+  const ownerEmail = process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase();
+  if (!ownerEmail) return null;
+  const target = await prisma.user.findUnique({
+    where: { id: targetUserId },
+    select: { email: true },
+  });
+  if (target?.email?.trim().toLowerCase() !== ownerEmail) return null;
+  return NextResponse.json(
+    { error: "The DuskVorn founder account is protected and cannot be modified by admin moderation or account-management actions." },
+    { status: 403 }
+  );
+}
