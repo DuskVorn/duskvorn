@@ -1122,7 +1122,7 @@ export default function ProfilePage(
     // (SkeletonProfileHeader) other loading states already use, just
     // never wired up on the profile page itself before this.
     return (
-      <div className="max-w-2xl mx-auto bg-white dark:bg-duskvorn-deepBlack min-h-screen">
+      <div className="max-w-2xl mx-auto min-h-screen bg-white dark:bg-duskvorn-deepBlack">
         <div className="h-48 bg-gray-100 dark:bg-gray-900" />
         <SkeletonProfileHeader />
         <div className="px-4 mt-2">
@@ -1486,7 +1486,7 @@ export default function ProfilePage(
           now a quiet neutral field. The dark scrim exists to keep the
           avatar and the camera button legible over a photograph, so it
           is now drawn only when there is a photograph. */}
-      <div className="relative h-48 bg-gray-100 dark:bg-gray-900">
+      <div className="relative h-52 sm:h-60 overflow-hidden bg-gray-50 dark:bg-duskvorn-charcoal">
         {profile.coverUrl && (
           // The image itself is the tap target for everyone, matching
           // the avatar's own pattern below.
@@ -1505,7 +1505,7 @@ export default function ProfilePage(
               className="w-full h-full object-cover"
             />
 
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30" />
           </button>
         )}
 
@@ -1522,7 +1522,7 @@ export default function ProfilePage(
               disabled={
                 uploadingBanner
               }
-              className="flex items-center justify-center h-11 w-11 bg-black/50 text-white rounded-full hover:bg-black/70 transition"
+              className="flex items-center justify-center h-11 w-11 border border-white/20 bg-black/55 text-white rounded-xl shadow-lg backdrop-blur-md transition hover:bg-black/75"
               aria-label={t(
                 "profile.changeBanner"
               )}
@@ -1563,7 +1563,7 @@ export default function ProfilePage(
           // duskvorn-deepBlack (#050505), so it drew as a visible grey band. The
           // shadow goes with it: the ring already separates the avatar from
           // any cover.
-          className="relative w-20 h-20 -mt-10 sm:w-28 sm:h-28 sm:-mt-16 rounded-full border-4 border-white dark:border-duskvorn-deepBlack overflow-hidden flex-shrink-0 group bg-white dark:bg-duskvorn-deepBlack">
+          className="relative w-20 h-20 -mt-10 sm:w-28 sm:h-28 sm:-mt-16 rounded-full border-[5px] border-white dark:border-duskvorn-deepBlack shadow-[0_8px_24px_rgba(0,0,0,0.12)] overflow-hidden flex-shrink-0 group bg-white dark:bg-duskvorn-deepBlack">
             {profile.avatarUrl ? (
               // One tap target for everyone, own profile included - the
               // image itself opens the full-size viewer, matching the
@@ -1614,7 +1614,7 @@ export default function ProfilePage(
                   disabled={
                     uploadingAvatar
                   }
-                  className="absolute bottom-0 end-0 flex items-center justify-center h-11 w-11 bg-black/50 text-white rounded-full hover:bg-black/70 transition border-2 border-white dark:border-duskvorn-deepBlack"
+                  className="absolute bottom-0 end-0 flex items-center justify-center h-10 w-10 bg-black/65 text-white rounded-full shadow-lg backdrop-blur-md transition hover:bg-black/80 border-2 border-white dark:border-duskvorn-deepBlack"
                   aria-label={t(
                     "profile.changeAvatar"
                   )}
@@ -1657,7 +1657,7 @@ export default function ProfilePage(
               onClick={
                 handleShareProfile
               }
-              className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 hover:bg-gray-50 dark:hover:border-gray-600 dark:hover:bg-gray-900 transition whitespace-nowrap"
             >
               <Share2 className="w-4 h-4" />
 
@@ -1671,7 +1671,7 @@ export default function ProfilePage(
             {isOwnProfile ? (
               <Link
                 href="/settings"
-                className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 hover:bg-gray-50 dark:hover:border-gray-600 dark:hover:bg-gray-900 transition whitespace-nowrap"
               >
                 <Pencil className="w-4 h-4" />
 
@@ -1708,7 +1708,7 @@ export default function ProfilePage(
                   disabled={
                     followLoading
                   }
-                  className={`inline-flex items-center gap-1.5 h-11 px-5 rounded-full text-sm font-semibold transition whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 h-11 px-5 rounded-xl text-sm font-semibold transition whitespace-nowrap ${
                     isFollowRequested
                       ? "bg-gray-300 dark:bg-gray-600 text-gray-700 dark:text-gray-300 cursor-default"
                       : isFollowing
@@ -1762,7 +1762,7 @@ export default function ProfilePage(
                       ? "profile.notifyPostsOn"
                       : "profile.notifyPosts"
                   )}
-                  className={`inline-flex items-center justify-center h-11 w-11 rounded-full border transition whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center h-11 w-11 rounded-xl border transition whitespace-nowrap ${
                     postNotificationsEnabled
                       ? "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red hover:bg-duskvorn-red/20"
                       : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800"
@@ -1781,7 +1781,7 @@ export default function ProfilePage(
 
                 <Link
                   href={`/messages/${profile.username}`}
-                  className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 hover:bg-gray-50 dark:hover:border-gray-600 dark:hover:bg-gray-900 transition whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4" />
 
@@ -1841,7 +1841,7 @@ export default function ProfilePage(
                   </button>
 
                   {moreMenuOpen && (
-                    <div className="absolute end-0 mt-2 w-44 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-50 overflow-hidden">
+                    <div className="absolute end-0 mt-2 w-48 bg-white/95 dark:bg-duskvorn-charcoal/95 border border-gray-200/80 dark:border-gray-700 rounded-xl shadow-2xl backdrop-blur-xl z-50 overflow-hidden">
                       {/* Mute */}
 
                       <button
