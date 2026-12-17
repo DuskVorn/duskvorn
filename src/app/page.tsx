@@ -1108,7 +1108,7 @@ export default function HomePage() {
             FEED CONTROLS
         ========================================================== */}
 
-        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-5 border-y border-gray-200/80 bg-white/95 backdrop-blur-md dark:border-gray-800/80 dark:bg-duskvorn-deepBlack/95">
+        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-5 border-t border-gray-200/80 bg-white/95 backdrop-blur-md dark:border-gray-800/80 dark:bg-duskvorn-deepBlack/95">
 
           <div className="relative">
             <div className="flex items-center border-b border-gray-200 dark:border-gray-800">
