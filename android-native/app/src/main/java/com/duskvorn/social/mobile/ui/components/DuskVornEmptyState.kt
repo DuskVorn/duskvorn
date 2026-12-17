@@ -145,7 +145,7 @@ fun DuskVornEmptyState(
 }
 
 
-/** Temporary source-compatibility bridge for screens not yet migrated. */
+
 @Deprecated("Use DuskVornEmptyState")
 @Composable
 fun DuskVornEmptyState(
