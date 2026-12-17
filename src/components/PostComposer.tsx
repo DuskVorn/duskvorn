@@ -1982,7 +1982,7 @@ export default function PostComposer({
                 flex
                 items-center
                 justify-center
-                text-zrp-red
+                text-duskvorn-red
                 font-semibold
                 flex-shrink-0
                 overflow-hidden
@@ -2062,7 +2062,7 @@ export default function PostComposer({
                       ${
                         postType ===
                         "POST"
-                          ? "bg-zrp-red text-white border-zrp-red shadow-sm"
+                          ? "bg-duskvorn-red text-white border-duskvorn-red shadow-sm"
                           : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                       }
                     `}
@@ -2096,7 +2096,7 @@ export default function PostComposer({
                         ${
                           postType ===
                           "RECRUITMENT"
-                            ? "bg-zrp-red text-white border-zrp-red shadow-sm"
+                            ? "bg-duskvorn-red text-white border-duskvorn-red shadow-sm"
                             : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                         }
                       `}
@@ -2133,7 +2133,7 @@ export default function PostComposer({
                         ${
                           postType ===
                           "ARTICLE"
-                            ? "bg-zrp-red text-white border-zrp-red shadow-sm"
+                            ? "bg-duskvorn-red text-white border-duskvorn-red shadow-sm"
                             : "border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                         }
                       `}
@@ -2300,8 +2300,8 @@ export default function PostComposer({
                       bg-gray-50
                       dark:bg-gray-800/50
                       focus:ring-2
-                      focus:ring-zrp-red/20
-                      focus:border-zrp-red/40
+                      focus:ring-duskvorn-red/20
+                      focus:border-duskvorn-red/40
                       outline-none
                       text-sm
                       leading-6
@@ -2383,8 +2383,8 @@ export default function PostComposer({
                       text-sm
                       outline-none
                       focus:ring-2
-                      focus:ring-zrp-red/20
-                      focus:border-zrp-red/40
+                      focus:ring-duskvorn-red/20
+                      focus:border-duskvorn-red/40
                     "
                     required
                   />
@@ -2419,8 +2419,8 @@ export default function PostComposer({
                       text-sm
                       outline-none
                       focus:ring-2
-                      focus:ring-zrp-red/20
-                      focus:border-zrp-red/40
+                      focus:ring-duskvorn-red/20
+                      focus:border-duskvorn-red/40
                     "
                   />
 
@@ -2454,8 +2454,8 @@ export default function PostComposer({
                       text-sm
                       outline-none
                       focus:ring-2
-                      focus:ring-zrp-red/20
-                      focus:border-zrp-red/40
+                      focus:ring-duskvorn-red/20
+                      focus:border-duskvorn-red/40
                     "
                   />
                 </div>
@@ -2517,7 +2517,7 @@ export default function PostComposer({
                       transition
                       ${
                         schedulePost
-                          ? "bg-zrp-red/10 border-zrp-red text-zrp-red"
+                          ? "bg-duskvorn-red/10 border-duskvorn-red text-duskvorn-red"
                           : "border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
                       }
                     `}
@@ -2561,7 +2561,7 @@ export default function PostComposer({
                       dark:text-white
                       outline-none
                       focus:ring-2
-                      focus:ring-zrp-red/20
+                      focus:ring-duskvorn-red/20
                     "
                   />
                 )}
@@ -2597,8 +2597,8 @@ export default function PostComposer({
                       rounded
                       border-gray-300
                       dark:border-gray-600
-                      text-zrp-red
-                      focus:ring-zrp-red
+                      text-duskvorn-red
+                      focus:ring-duskvorn-red
                     "
                   />
 
@@ -2688,8 +2688,8 @@ export default function PostComposer({
                         text-sm
                         outline-none
                         focus:ring-2
-                        focus:ring-zrp-red/20
-                        focus:border-zrp-red/40
+                        focus:ring-duskvorn-red/20
+                        focus:border-duskvorn-red/40
                       "
                       maxLength={
                         pollQuestionMaxLength
@@ -2746,8 +2746,8 @@ export default function PostComposer({
                                 text-sm
                                 outline-none
                                 focus:ring-2
-                                focus:ring-zrp-red/20
-                                focus:border-zrp-red/40
+                                focus:ring-duskvorn-red/20
+                                focus:border-duskvorn-red/40
                               "
                               maxLength={
                                 pollOptionMaxLength
@@ -2800,7 +2800,7 @@ export default function PostComposer({
                           pollMaxOptions
                         }
                         className="
-                          text-zrp-red
+                          text-duskvorn-red
                           text-sm
                           hover:underline
                           disabled:opacity-50
@@ -3037,12 +3037,17 @@ export default function PostComposer({
                   <label
                     className={`
                       relative
+                      inline-flex
+                      min-h-11
+                      min-w-11
+                      items-center
+                      justify-center
                       transition
                       ${
                         uploading ||
                         !canAddMoreImages
                           ? "cursor-not-allowed opacity-40"
-                          : "cursor-pointer text-gray-500 dark:text-gray-400 hover:text-zrp-red"
+                          : "cursor-pointer text-gray-500 dark:text-gray-400 hover:text-duskvorn-red"
                       }
                     `}
                     title={
@@ -3089,9 +3094,14 @@ export default function PostComposer({
                         uploading
                       }
                       className="
+                        inline-flex
+                        min-h-11
+                        min-w-11
+                        items-center
+                        justify-center
                         text-gray-500
                         dark:text-gray-400
-                        hover:text-zrp-red
+                        hover:text-duskvorn-red
                         disabled:opacity-40
                         disabled:cursor-not-allowed
                         transition
@@ -3128,13 +3138,18 @@ export default function PostComposer({
                       );
                     }}
                     className={`
+                      inline-flex
+                      min-h-11
+                      min-w-11
+                      items-center
+                      justify-center
                       text-gray-500
                       dark:text-gray-400
-                      hover:text-zrp-red
+                      hover:text-duskvorn-red
                       transition
                       ${
                         showEmojiPicker
-                          ? "text-zrp-red dark:text-zrp-red"
+                          ? "text-duskvorn-red dark:text-duskvorn-red"
                           : ""
                       }
                     `}
@@ -3159,13 +3174,18 @@ export default function PostComposer({
                           )
                         }
                         className={`
+                          inline-flex
+                          min-h-11
+                          min-w-11
+                          items-center
+                          justify-center
                           text-gray-500
                           dark:text-gray-400
-                          hover:text-zrp-red
+                          hover:text-duskvorn-red
                           transition
                           ${
                             showPollBuilder
-                              ? "text-zrp-red dark:text-zrp-red"
+                              ? "text-duskvorn-red dark:text-duskvorn-red"
                               : ""
                           }
                         `}
@@ -3186,8 +3206,8 @@ export default function PostComposer({
                     <span
                       className="
                         text-xs
-                        text-gray-400
-                        dark:text-gray-500
+                        text-gray-500
+                        dark:text-gray-400
                         whitespace-nowrap
                       "
                     >
@@ -3265,7 +3285,8 @@ export default function PostComposer({
                     isSubmitDisabled
                   }
                   className="
-                    bg-zrp-red
+                    min-h-11
+                    bg-duskvorn-red
                     text-white
                     px-5
                     sm:px-6
