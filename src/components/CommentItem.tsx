@@ -249,13 +249,11 @@ export default function CommentItem({
         className={`
           flex items-start gap-3 py-3
           ${!isReply ? "border-b border-gray-200 dark:border-gray-700" : ""}
-          hover:bg-gray-50 dark:hover:bg-gray-800/30 transition
-          px-2 -mx-2 rounded-lg
         `}
       >
         {/* Avatar */}
         <Link href={`/profile/${comment.author.username}`} className="flex-shrink-0">
-          <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+          <div className="w-11 h-11 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
             {comment.author.avatarUrl ? (
               <img
                 src={comment.author.avatarUrl}
@@ -273,7 +271,7 @@ export default function CommentItem({
 
         <div className="flex-1 min-w-0">
           {/* Header with badge */}
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex min-w-0 items-center gap-2 flex-wrap">
             <Link
               href={`/profile/${comment.author.username}`}
               className="font-semibold hover:underline text-gray-900 dark:text-white text-sm flex items-center gap-1"
@@ -287,8 +285,8 @@ export default function CommentItem({
             >
               <bdi>@{comment.author.username}</bdi>
             </Link>
-            <span className="text-xs text-gray-400">·</span>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-500">·</span>
+            <span className="text-xs text-gray-500">
               {new Date(comment.createdAt).toLocaleDateString(getDateLocale(language))}
             </span>
           </div>
@@ -354,7 +352,7 @@ export default function CommentItem({
                   <button
                     onClick={handleTranslate}
                     disabled={translating}
-                    className="inline-flex items-center gap-1 text-xs text-zrp-red hover:underline disabled:opacity-60"
+                    className="inline-flex items-center gap-1 text-xs text-duskvorn-red hover:underline disabled:opacity-60"
                   >
                     {translating ? (
                       <Loader2 className="w-3 h-3 animate-spin" />
@@ -364,7 +362,7 @@ export default function CommentItem({
                     {showTranslation ? t("comment.showOriginal") : t("comment.showTranslation")}
                   </button>
                   {translateError && (
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       {t("comment.translationUnavailable")}
                     </p>
                   )}
@@ -379,13 +377,13 @@ export default function CommentItem({
           )}
 
           {/* Action buttons */}
-          <div className="flex items-center gap-4 mt-1.5 flex-wrap">
+          <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
             <button
               onClick={handleLike}
               disabled={loading.like}
               aria-label={t("action.like")}
               aria-pressed={liked}
-              className={`flex items-center gap-1 text-xs transition ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1.5 text-xs transition ${
                 liked ? "text-red-500" : "text-gray-500 hover:text-red-500"
               }`}
             >
@@ -396,7 +394,7 @@ export default function CommentItem({
             <button
               onClick={() => onReply(comment.id)}
               aria-label={t("action.reply")}
-              className="flex items-center gap-1 text-xs text-gray-500 hover:text-zrp-red transition"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1.5 text-xs text-gray-500 hover:text-duskvorn-red transition"
             >
               <MessageCircle className="w-3.5 h-3.5" />
             </button>
@@ -406,7 +404,7 @@ export default function CommentItem({
               disabled={loading.repost}
               aria-label={t("action.repost")}
               aria-pressed={reposted}
-              className={`flex items-center gap-1 text-xs transition ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1.5 text-xs transition ${
                 reposted ? "text-green-500" : "text-gray-500 hover:text-green-500"
               }`}
             >
@@ -420,17 +418,17 @@ export default function CommentItem({
               aria-label={t("nav.bookmarks")}
               aria-pressed={bookmarked}
               className={`flex items-center gap-1 text-xs transition ${
-                bookmarked ? "text-zrp-red" : "text-gray-500 hover:text-zrp-red"
+                bookmarked ? "text-duskvorn-red" : "text-gray-500 hover:text-duskvorn-red"
               }`}
             >
-              <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? "fill-zrp-red" : ""}`} />
+              <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? "fill-duskvorn-red" : ""}`} />
               {bookmarksCount > 0 && <span className="font-medium">{bookmarksCount}</span>}
             </button>
 
             <button
               onClick={handleShare}
               aria-label={t("post.share")}
-              className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-700 transition"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1.5 text-xs text-gray-500 hover:text-gray-700 transition"
             >
               <Share2 className="w-3.5 h-3.5" />
             </button>
@@ -440,7 +438,7 @@ export default function CommentItem({
               <>
                 <button
                   onClick={() => setIsEditing(true)}
-                  className="text-gray-400 hover:text-gray-600 transition"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:text-gray-700 transition"
                   title={t("action.edit")}
                   aria-label={t("action.edit")}
                 >
@@ -449,7 +447,7 @@ export default function CommentItem({
                 <button
                   onClick={handleDelete}
                   disabled={loading.delete}
-                  className="text-gray-400 hover:text-red-500 transition"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:text-red-500 transition"
                   title={t("action.delete")}
                   aria-label={t("action.delete")}
                 >
@@ -463,7 +461,7 @@ export default function CommentItem({
 
       {/* Nested replies */}
       {comment.replies && comment.replies.length > 0 && (
-        <div className="ml-8 border-l-2 border-gray-200 dark:border-gray-700 pl-4 space-y-0">
+        <div className="ms-8 border-s-2 border-gray-200 dark:border-gray-700 ps-4 space-y-0">
           {comment.replies.map((reply) => (
             <CommentItem
               key={reply.id}
