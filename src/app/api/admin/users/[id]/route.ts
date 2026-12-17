@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/admin";
+import { requireAdmin, protectPlatformOwner } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { invalidateUserAuthState } from "@/lib/auth-state";
 import { Prisma, Role } from "@prisma/client";
@@ -23,6 +23,8 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
   if (!adminCheck.authorized) return adminCheck.response;
 
   try {
+    const ownerProtection = await protectPlatformOwner(params.id);
+    if (ownerProtection) return ownerProtection;
     const { isAdmin, badgeType, role } = await req.json();
 
     const data: { isAdmin?: boolean; badgeType?: string | null; role?: Role } = {};
@@ -91,6 +93,9 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
   if (!adminCheck.authorized) return adminCheck.response;
 
   try {
+    const ownerProtection = await protectPlatformOwner(params.id);
+    if (ownerProtection) return ownerProtection;
+
     // ⚠️ SECURITY: uses the exact same account-wipe helper as
     // self-service deletion (src/lib/account-deletion.ts) instead of a
     // second, independently-maintained collection of "every model that
