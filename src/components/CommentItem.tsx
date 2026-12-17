@@ -253,7 +253,7 @@ export default function CommentItem({
       >
         {/* Avatar */}
         <Link href={`/profile/${comment.author.username}`} className="flex-shrink-0">
-          <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+          <div className="w-11 h-11 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
             {comment.author.avatarUrl ? (
               <img
                 src={comment.author.avatarUrl}
@@ -362,7 +362,7 @@ export default function CommentItem({
                     {showTranslation ? t("comment.showOriginal") : t("comment.showTranslation")}
                   </button>
                   {translateError && (
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       {t("comment.translationUnavailable")}
                     </p>
                   )}
@@ -404,7 +404,7 @@ export default function CommentItem({
               disabled={loading.repost}
               aria-label={t("action.repost")}
               aria-pressed={reposted}
-              className={`flex items-center gap-1 text-xs transition ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 px-1.5 text-xs transition ${
                 reposted ? "text-green-500" : "text-gray-500 hover:text-green-500"
               }`}
             >
