@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Normalize every translation source before removing runtime brand fallbacks.
 
-Only translation string values are rewritten. Keys, locale identifiers,
-interpolation placeholders, email addresses, and API contract identifiers
-are preserved. The runtime normalizers are removed only after the catalog
-has passed the 49-locale guard and has been normalized.
+Only translation string values and explicitly user-visible legacy source
+copy are rewritten. Keys, locale identifiers, interpolation placeholders,
+email addresses, and API contract identifiers are preserved. The runtime
+normalizers are removed only after the catalog has passed the 49-locale
+guard and has been normalized.
 """
 from __future__ import annotations
 
