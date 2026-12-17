@@ -127,7 +127,7 @@ class LocalizationCompletenessTest {
         "Free", "Pro", "Business", "Enterprise",
         "Admin", "Slug", "Legal", "Website", "Emoji", "Spam", "Editor",
         "Trivia", "Global", "Offline", "vs", "24/7",
-        "DuskVorn", "DuskVorn PLAY", "DuskVorn OPPORTUNITY", "DuskVorn HELP",
+        "DuskVorn", "DuskVorn AI", "DuskVorn PLAY", "DuskVorn OPPORTUNITY", "DuskVorn HELP",
         "DuskVorn Market Plus", "DuskVorn News", "DuskVorn Trust Passport", "Music Studio",
         "Powered by DeepSeek",
         "https://...", "https://…", "https://your-site.com", "https://your-website.com",
