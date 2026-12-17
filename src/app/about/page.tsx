@@ -44,7 +44,7 @@ export default function AboutPage() {
         </div>
         <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-duskvorn-red">{t("about.title")}</h1>
         <p className="mt-4 text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-          DuskVorn is a Swiss social platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.
+          {t("about.subtitle")}
         </p>
       </section>
 
@@ -71,10 +71,10 @@ export default function AboutPage() {
         {/* ─── Swiss Identity ─── */}
         <section aria-labelledby="about-swiss-heading">
           <h2 id="about-swiss-heading" className="font-orbitron text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-            Swiss Identity
+            {t("about.swissTitle")}
           </h2>
           <div className="space-y-4 text-base md:text-lg leading-relaxed">
-            <p>DuskVorn is built in Switzerland. Swiss values of privacy, independence, precision, and respect for individual freedoms shape the platform and its approach to technology.</p>
+            <p>{t("about.subtitle")}</p>
                       </div>
         </section>
 
