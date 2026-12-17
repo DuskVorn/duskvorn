@@ -1785,7 +1785,7 @@ export default function ShortsPage() {
                       </div>
 
                       {/* ACTIONS */}
-                      <div className="flex flex-col items-center gap-4 flex-shrink-0 text-white">
+                      <div className="flex flex-col items-center gap-2 flex-shrink-0 text-white">
 
                         {/* LIKE */}
                         <button
@@ -1794,7 +1794,7 @@ export default function ShortsPage() {
                               post.id
                             )
                           }
-                          className="flex flex-col items-center gap-1"
+                          className="flex h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-full transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                           aria-label={t("shorts.like")}
                         >
                           <Heart
@@ -1817,7 +1817,7 @@ export default function ShortsPage() {
                         {/* COMMENTS */}
                         <Link
                           href={`/post/${post.id}`}
-                          className="flex flex-col items-center gap-1"
+                          className="flex h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-full transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                         >
                           <MessageCircle className="w-7 h-7" />
 
@@ -1837,7 +1837,7 @@ export default function ShortsPage() {
                               post.id
                             )
                           }
-                          className="flex flex-col items-center gap-1"
+                          className="flex h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-full transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                           aria-label={t("shorts.repost")}
                         >
                           <Repeat
@@ -1868,7 +1868,7 @@ export default function ShortsPage() {
                             bookmarkLoading ===
                             post.id
                           }
-                          className="flex flex-col items-center gap-1"
+                          className="flex h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-full transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                           aria-label={t("nav.bookmarks")}
                           aria-pressed={!!post.bookmarked}
                         >
@@ -1888,7 +1888,7 @@ export default function ShortsPage() {
                               post
                             )
                           }
-                          className="flex flex-col items-center gap-1"
+                          className="flex h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-full transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                           aria-label={t("shorts.share")}
                         >
                           <Share2 className="w-7 h-7" />
