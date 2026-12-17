@@ -1,7 +1,7 @@
 import type { Language } from "@/lib/translations";
 
 /** Canonical Swiss-only institutional identity copy for every supported locale. */
-const SWISS_IDENTITY: Record<Language, { title: string; subtitle: string }> = {
+const SWISS_IDENTITY: Record<Language, { title: string; subtitle: string; platform: string }> = {
   "en": { title: "Swiss Identity", subtitle: "A Swiss social platform built around people, freedom of expression, privacy and security.", platform: "Swiss Social Platform" },
   "fr": { title: "Identité suisse", subtitle: "Une plateforme sociale suisse fondée sur les personnes, la liberté d’expression, la vie privée et la sécurité.", platform: "Plateforme sociale suisse" },
   "de": { title: "Schweizer Identität", subtitle: "Eine Schweizer soziale Plattform, die Menschen, Meinungsfreiheit, Privatsphäre und Sicherheit in den Mittelpunkt stellt.", platform: "Schweizer soziale Plattform" },
