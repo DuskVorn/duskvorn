@@ -343,18 +343,6 @@ export default function CommunityCodePage() {
               <Text>{t("communityCode.i.acceptanceIntro")}</Text>
               <Callout>{t("communityCode.i.acceptanceStatement")}</Callout>
             </Card>
-
-            <div className="bg-white dark:bg-duskvorn-charcoal/30 rounded-2xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal p-6 sm:p-8 flex flex-wrap gap-x-2 gap-y-1 text-[15px] sm:text-base">
-              <Link href="/guidelines" className="legal-link">{t("help.footer.guidelines")}</Link>
-              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
-              <Link href="/terms" className="legal-link">{t("footer.termsOfService")}</Link>
-              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
-              <Link href="/privacy" className="legal-link">{t("footer.privacyPolicy")}</Link>
-              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
-              <Link href="/ambassadors" className="legal-link">{t("ambassadors.navLabel")}</Link>
-              <span className="text-duskvorn-charcoal/40 dark:text-white/40">·</span>
-              <Link href="/contact" className="legal-link">{t("footer.contact")}</Link>
-            </div>
           </div>
         </div>
       </section>
