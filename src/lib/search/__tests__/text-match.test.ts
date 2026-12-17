@@ -9,9 +9,9 @@ describe("textMatchWeight", () => {
 
   it("ranks exact > prefix > whole-word > substring", () => {
     const exact = textMatchWeight("DuskVorn", "DuskVorn");
-    const prefix = textMatchWeight("DuskVorn", "zrpsocial");
+    const prefix = textMatchWeight("DuskVorn", "duskvornsocial");
     const wholeWord = textMatchWeight("DuskVorn", "the DuskVorn platform");
-    const substring = textMatchWeight("DuskVorn", "myzrpaccount");
+    const substring = textMatchWeight("DuskVorn", "myduskvornaccount");
     expect(exact).toBeGreaterThan(prefix);
     expect(prefix).toBeGreaterThan(wholeWord);
     expect(wholeWord).toBeGreaterThan(substring);
@@ -36,7 +36,7 @@ describe("textMatchWeight", () => {
   });
 
   it("does not treat a substring inside a longer word as a whole-word match", () => {
-    // "DuskVorn" inside "myzrpaccount" is a plain substring, not word-bounded.
+    // "DuskVorn" inside "myduskvornaccount" is a plain substring, not word-bounded.
     const score = textMatchWeight("DuskVorn", "myzrpaccount");
     expect(score).toBe(25);
   });
