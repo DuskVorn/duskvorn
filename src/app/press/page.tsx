@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function PressKitPage() {
@@ -125,9 +126,9 @@ export default function PressKitPage() {
                 <span className="text-2xl">🏥</span>
                 <span className="text-2xl">🌍</span>
               </div>
-              <a href="/charity" className="inline-block mt-4 text-sm text-duskvorn-red hover:underline">
+              <Link href="/charity" className="inline-block mt-4 text-sm text-duskvorn-red hover:underline">
                 {t("press.charityCommitmentHeading")}
-              </a>
+              </Link>
             </div>
 
           </div>
@@ -200,9 +201,9 @@ export default function PressKitPage() {
             </div>
 
             <div className="mt-4 text-sm font-inter opacity-80 border-t border-white/20 pt-4">
-              <a href="/charity" className="underline underline-offset-4 hover:text-white">
+              <Link href="/charity" className="underline underline-offset-4 hover:text-white">
                 {t("press.charityCommitmentHeading")}
-              </a>
+              </Link>
             </div>
 
           </div>
