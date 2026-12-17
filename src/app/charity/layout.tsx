@@ -4,12 +4,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Charity Commitment",
   description:
-    "35% of DuskVorn Social's platform profits go to charities supporting orphans, schools, hospitals, and climate relief. Learn about our social impact commitment.",
+    "35% of DuskVorn's platform profits go to charities supporting orphans, schools, hospitals, and climate relief. Learn about our social impact commitment.",
   alternates: { canonical: "/charity" },
 
   ...buildSocialMetadata({
-    title: "Charity Commitment | DuskVorn Social",
-    description: "35% of DuskVorn Social's platform profits go to charities supporting orphans, schools, hospitals, and climate relief.",
+    title: "Charity Commitment | DuskVorn",
+    description: "35% of DuskVorn's platform profits go to charities supporting orphans, schools, hospitals, and climate relief.",
     path: "/charity",
   }),
 };
