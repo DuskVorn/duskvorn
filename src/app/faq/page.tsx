@@ -1781,7 +1781,7 @@ export default function FAQPage() {
         </div>
 
         <p className="text-xs uppercase tracking-[0.25em] text-duskvorn-red font-semibold mb-2">
-          DuskVorn SOCIAL
+          DuskVorn
         </p>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
