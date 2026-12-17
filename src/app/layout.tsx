@@ -46,12 +46,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "DuskVorn - Swiss-European Social Media Platform",
+    default: "DuskVorn - Swiss Social Media Platform",
     template: "%s | DuskVorn",
   },
 
   description:
-    "DuskVorn is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+    "DuskVorn is a Swiss social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
 
   alternates: { canonical: "/" },
 
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
     "Swiss social media",
     "Swiss social network",
     "Swiss social platform",
-    "European social media",
-    "European social network",
-    "Swiss-European social media",
+    "Swiss social media",
+    "Swiss social network",
+    "Swiss social media",
     "social media Switzerland",
     "social network Switzerland",
     "privacy social media",
@@ -103,10 +103,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
 
     title:
-      "DuskVorn: Swiss-European Social Media Platform",
+      "DuskVorn: Swiss Social Platform",
 
     description:
-      "A Swiss-European social media platform built around privacy, freedom of expression, security, and people-first communities.",
+      "A Swiss social media platform built around privacy, freedom of expression, security, and people-first communities.",
 
     images: [
       {
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt:
-          "DuskVorn: Swiss-European Social Media Platform",
+          "DuskVorn: Swiss Social Platform",
       },
     ],
   },
@@ -124,7 +124,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
 
     title:
-      "DuskVorn: Swiss-European Social Media Platform",
+      "DuskVorn: Swiss Social Platform",
 
     description:
       "Swiss-built social media for Europe. Privacy, freedom of expression, security, and people-first communities.",
@@ -194,7 +194,7 @@ const structuredData = {
         height: 512,
       },
       description:
-        "DuskVorn is a Swiss-European social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+        "DuskVorn is a Swiss social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
     },
 
     {
@@ -204,7 +204,7 @@ const structuredData = {
       alternateName: "DuskVorn",
       url: SITE_URL,
       description:
-        "Swiss-European Social Media Platform.",
+        "Swiss Social Media Platform.",
       publisher: {
         "@id": `${SITE_URL}/#organization`,
       },
