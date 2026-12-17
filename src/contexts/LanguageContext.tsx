@@ -47,7 +47,9 @@ function normalizeBrand(str: string) {
     // Normalize bare legacy website links, but never rewrite email domains.
     .replace(/(^|[^A-Z0-9@._-])zrp\.one(?=\/)/gi, "$1www.duskvorn.com")
     // Replace standalone brand wording without corrupting addresses such as support@zrp.one.
-    .replace(/(^|[^A-Z0-9@._-])zrp(?=$|[^A-Z0-9._-])/gi, "$1DuskVorn");
+    .replace(/(^|[^A-Z0-9@._-])zrp(?=$|[^A-Z0-9._-])/gi, "$1DuskVorn")
+    // Remove the legacy product-category suffix after normalizing the brand.
+    .replace(/\bDuskVorn\s+Social\b/gi, "DuskVorn");
 }
 
 function interpolate(str: string, params?: Record<string, string | number>) {
