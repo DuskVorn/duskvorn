@@ -959,61 +959,37 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ## Versioning and releases
 
-### Current Web release
+### Upcoming public release
 
-**Initial web release v1.0.0**, published on **2026-09-13**.
+**DuskVorn is preparing for its first official public release. Publication is planned soon.**
 
-- Git tag: [`v1.0.0`](https://github.com/DuskVorn/duskvorn/releases/tag/v1.0.0)
-- GitHub Release: see the tag above for the published release notes
-- `package.json`'s `"version"` field matches: `1.0.0`
-- Full contents: [CHANGELOG.md](CHANGELOG.md#100-2026-09-13)
+The platform is still undergoing final development, technical validation and
+release-readiness checks across the web application, PWA, Android and iOS.
+The publication date will be announced when those checks are complete.
 
-This is the **first** tagged, released version of the Web application;
-it marks the point the project adopted SemVer + GitHub Releases, not a claim
-that the platform went live on this date. The web application was
-already in continuous production deployment from `main` before this
-release existed; see **Prior state**, below, for that history.
+Until the official announcement:
+- No current deployment, test build, CI run or version number should be
+  interpreted as confirmation that DuskVorn has been publicly released.
+- The first official release notes and version tags will be published
+  alongside the release.
+- We will not announce a fixed publication date before the release is ready.
 
-The Web application follows [SemVer](https://semver.org/)
-(`vMAJOR.MINOR.PATCH`) from this release forward. Each meaningful
-deployment going forward should be tagged the same way and backed by a
-GitHub Release whose body is the corresponding
-[CHANGELOG.md](CHANGELOG.md) section, with `package.json`'s `"version"`
-kept in sync with the tag so the two can never silently disagree.
+### Platform versioning
 
-### Android and iOS versioning (independent of Web)
+Android and iOS maintain independent version numbers and release cadences;
+they are not automatically released when the web application is published.
 
-**Android and iOS are not implied to be released just because Web is.**
-Each platform keeps its own, independent version number, on its own
-release cadence:
+- `android-native/` records source values of versionCode `35` and
+  versionName `4.0.29`. These values do not prove that a build has been
+  uploaded to Google Play or released.
+- `android/` (the Capacitor shell being superseded) retains its original
+  placeholder versionCode `1` / versionName `1.0`.
+- `ios-native/` currently records `MARKETING_VERSION 1.0.0` and
+  `CURRENT_PROJECT_VERSION 1`; these values do not indicate an App Store
+  release.
 
-- `android-native/` increments `versionCode`/`versionName` in
-  `app/build.gradle` on every change destined for a real upload;
-  current source values are versionCode `35` and versionName `4.0.29`.
-  These source values do not prove that this build was uploaded or
-  released. Confirm upload and track status in Play Console.
-- `android/` (the Capacitor shell being superseded) is still at its
-  original placeholder `versionCode 1` / `versionName "1.0"`.
-- `ios-native/` is at its Xcode project's default
-  `MARKETING_VERSION 1.0.0` / `CURRENT_PROJECT_VERSION 1`, never bumped,
-  because it has **no App Store listing** yet: see
-  [Native applications](#native-applications).
-
-A future release's notes should cross-reference the Android/iOS version
-that shipped alongside it where relevant, so "what shipped together"
-stays answerable, without pretending the three platforms share one
-version number.
-
-### Prior state (before this release)
-
-Before `v1.0.0`, the repository had **no GitHub Releases** and
-effectively **no release tags** (the only tag that existed,
-`before-nextjs-upgrade`, was a one-off pre-migration checkpoint, not a
-version marker), and `package.json`'s `"version"` field was still
-`0.1.0`, the default Next.js scaffold value, never bumped. That gap is
-what this release closes for the Web application specifically; it does
-not retroactively make any past commit "version 1.0.0"; only the
-commit this tag actually points to.
+When a platform is ready, its release will be documented with the exact
+version, publication status and corresponding release notes.
 
 ---
 
