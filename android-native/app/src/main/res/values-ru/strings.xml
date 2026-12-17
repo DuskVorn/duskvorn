@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Рекомендаций пока нет.</string>
     <string name="onboarding_users_selected">Выбрано пользователей: %1$d</string>
     <string name="onboarding_done_title">Всё готово!</string>
-    <string name="onboarding_done_subtitle">Ваш профиль готов. Давайте начнём знакомство с DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Ваш профиль готов. Давайте начнём знакомство с DuskVorn.</string>
     <string name="onboarding_skip">Пропустить пока</string>
     <string name="onboarding_continue">Продолжить</string>
     <string name="onboarding_finish">Готово</string>
