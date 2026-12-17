@@ -13,10 +13,18 @@ SKIP = {
     ".git", "node_modules", ".next", "dist", "build", "target",
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
 }
+# Preserve these exact backend compatibility headers until the backend
+# contract is explicitly retired and verified across all native clients.
+PRESERVED_CONTRACTS = (
+    "X-" + NEEDLE.title() + "-Platform",
+    "x-" + NEEDLE + "-native-app",
+)
+
 source_hits = 0
 source_path_hits = 0
 historical_hits = 0
 historical_path_hits = 0
+preserved_contract_hits = 0
 preserved_email_hits = 0
 
 result = subprocess.run(
@@ -59,6 +67,11 @@ for raw_path in tracked_paths:
                     historical_hits += 1
                     continue
 
+                if any(token.casefold() in line.casefold() for token in PRESERVED_CONTRACTS):
+                    print(f"PRESERVED_CONTRACT: {rel}:{number}: backend contract retained")
+                    preserved_contract_hits += 1
+                    continue
+
                 print(f"SOURCE: {rel}:{number}: {line[:300]}")
                 source_hits += 1
     except (OSError, UnicodeDecodeError):
@@ -69,12 +82,13 @@ print(
     f"{source_hits} source text hits; {source_path_hits} source path hits; "
     f"{historical_hits} preserved migration text hits; "
     f"{historical_path_hits} preserved migration path hits; "
+    f"{preserved_contract_hits} preserved API contract hits; "
     f"{preserved_email_hits} lines with preserved email addresses."
 )
 if source_hits or source_path_hits:
     print(
         "ERROR: retired public-brand references remain outside immutable migrations "
-        "and explicitly protected operational email addresses.",
+        "and explicitly preserved API contracts.",
         file=sys.stderr,
     )
     sys.exit(1)
