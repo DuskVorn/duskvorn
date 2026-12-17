@@ -199,7 +199,7 @@ export default function CommentItem({
     // against.
     const url = `${window.location.origin}/post/${comment.postId}?commentId=${comment.id}`;
     if (navigator.share) {
-      navigator.share({ title: "Comment on ZRP", text: comment.content, url });
+      navigator.share({ title: "Comment on DuskVorn", text: comment.content, url });
     } else {
       navigator.clipboard.writeText(url).then(() => alert(t("comment.linkCopied")));
     }

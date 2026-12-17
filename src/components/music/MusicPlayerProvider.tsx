@@ -354,7 +354,7 @@ export function MusicPlayerProvider({
       navigator.mediaSession.metadata = new MediaMetadata({
         title: current.title,
         artist: current.artist.displayName,
-        album: current.album?.title || "ZRP Music",
+        album: current.album?.title || "DuskVorn Music",
         artwork: current.coverUrl
           ? [
               {

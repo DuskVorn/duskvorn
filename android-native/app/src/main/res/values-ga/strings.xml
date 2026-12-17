@@ -602,7 +602,7 @@
     <string name="profile_view_photo">Féach ar ghrianghraf %1$s</string>
     <string name="profile_upload_avatar_failed">Theip ar uaslódáil an abhatáir</string>
     <string name="profile_upload_banner_failed">Theip ar uaslódáil na banóige</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Ardán Meán Sóisialta Eorpach-Eilvéiseach</string>
     <string name="auth_right_panel_footer_text">Téann 35% de na brabúis chuig carthanacht 🧡</string>
     <string name="auth_join_community">Téigh isteach sa phobal</string>
@@ -659,7 +659,7 @@
     <string name="onboarding_no_suggestions">Níl aon mholadh ar fáil.</string>
     <string name="onboarding_users_selected">%1$d úsáideoir roghnaithe</string>
     <string name="onboarding_done_title">Tá gach rud réidh!</string>
-    <string name="onboarding_done_subtitle">Tá do phróifíl réidh. Ar aghaidh linn ag taiscéaladh DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Tá do phróifíl réidh. Ar aghaidh linn ag taiscéaladh DuskVorn.</string>
     <string name="onboarding_skip">Ná bac leis anois</string>
     <string name="onboarding_continue">Lean Ar Aghaidh</string>
     <string name="onboarding_finish">Críochnaigh</string>

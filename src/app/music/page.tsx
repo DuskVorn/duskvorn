@@ -11,7 +11,7 @@ import MusicShell from "@/components/music/MusicShell";
 // redirect a crawler-following visitor away from.
 export const metadata = {
   title: "DuskVorn Music",
-  description: "Music inside DuskVorn Social.",
+  description: "Music inside DuskVorn.",
   robots: { index: false, follow: false },
 };
 

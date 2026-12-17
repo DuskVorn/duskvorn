@@ -177,7 +177,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
     // rather than unvalidated - still checked the same way regardless.
     if (imageUrl && !isAllowedMediaUrl(imageUrl)) {
       return NextResponse.json(
-        { error: "Comment images must be uploaded through ZRP or chosen from the GIF picker." },
+        { error: "Comment images must be uploaded through DuskVorn or chosen from the GIF picker." },
         { status: 400 }
       );
     }

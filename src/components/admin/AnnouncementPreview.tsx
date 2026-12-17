@@ -41,7 +41,7 @@ export default function AnnouncementPreview({ title, body, imageUrl, actionUrl }
               <Megaphone className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-gray-900 dark:text-white">ZRP</p>
+              <p className="text-sm font-semibold text-gray-900 dark:text-white">DuskVorn</p>
               <p className="mt-0.5 break-words font-semibold text-gray-900 dark:text-white">
                 {title || " "}
               </p>

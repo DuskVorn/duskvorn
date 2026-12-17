@@ -237,7 +237,7 @@ private fun EmptyState(onSuggestionClick: (String) -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             modifier = Modifier.padding(top = Spacing.md),
         ) {
-            SuggestionChip(stringResource(R.string.ai_chat_suggestion_what_is_duskvorn), "What is DuskVorn Social?", onSuggestionClick)
+            SuggestionChip(stringResource(R.string.ai_chat_suggestion_what_is_duskvorn), "What is DuskVorn?", onSuggestionClick)
             SuggestionChip(stringResource(R.string.ai_chat_suggestion_write_charity), "Write a post about charity", onSuggestionClick)
         }
         Row(modifier = Modifier.padding(top = Spacing.sm)) {

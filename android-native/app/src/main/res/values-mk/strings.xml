@@ -683,7 +683,7 @@
     <string name="profile_view_photo">Прикажи ја фотографијата на %1$s</string>
     <string name="profile_upload_avatar_failed">Поставувањето на аватарот не успеа</string>
     <string name="profile_upload_banner_failed">Поставувањето на банерот не успеа</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Швајцарска европска платформа за социјални медиуми</string>
     <string name="auth_right_panel_footer_text">35% од профитот оди во добротворни цели 🧡</string>
     <string name="auth_join_community">Приклучи се на заедницата</string>
@@ -740,7 +740,7 @@
     <string name="onboarding_no_suggestions">Нема достапни предлози.</string>
     <string name="onboarding_users_selected">%1$d избран(и) корисник(ци)</string>
     <string name="onboarding_done_title">Сè е подготвено!</string>
-    <string name="onboarding_done_subtitle">Твојот профил е подготвен. Ајде да го истражиме DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Твојот профил е подготвен. Ајде да го истражиме DuskVorn.</string>
     <string name="onboarding_skip">Прескокни засега</string>
     <string name="onboarding_continue">Продолжи</string>
     <string name="onboarding_finish">Заврши</string>

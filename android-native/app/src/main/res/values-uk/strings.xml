@@ -687,7 +687,7 @@
     <string name="profile_view_photo">Переглянути фото %1$s</string>
     <string name="profile_upload_avatar_failed">Не вдалося завантажити аватар</string>
     <string name="profile_upload_banner_failed">Не вдалося завантажити банер</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Швейцарсько-європейська платформа соціальних мереж</string>
     <string name="auth_right_panel_footer_text">35% прибутку йде на благодійність 🧡</string>
     <string name="auth_join_community">Приєднайтеся до спільноти</string>
@@ -744,7 +744,7 @@
     <string name="onboarding_no_suggestions">Пропозицій немає.</string>
     <string name="onboarding_users_selected">Обрано користувачів: %1$d</string>
     <string name="onboarding_done_title">Усе готово!</string>
-    <string name="onboarding_done_subtitle">Ваш профіль готовий. Почнімо досліджувати DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Ваш профіль готовий. Почнімо досліджувати DuskVorn.</string>
     <string name="onboarding_skip">Пропустити поки що</string>
     <string name="onboarding_continue">Продовжити</string>
     <string name="onboarding_finish">Завершити</string>

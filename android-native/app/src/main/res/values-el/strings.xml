@@ -683,7 +683,7 @@
     <string name="profile_view_photo">Προβολή φωτογραφίας του/της %1$s</string>
     <string name="profile_upload_avatar_failed">Η μεταφόρτωση της εικόνας προφίλ απέτυχε</string>
     <string name="profile_upload_banner_failed">Η μεταφόρτωση του εξωφύλλου απέτυχε</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Η Ελβετοευρωπαϊκή πλατφόρμα κοινωνικής δικτύωσης</string>
     <string name="auth_right_panel_footer_text">Το 35% των κερδών διατίθεται σε φιλανθρωπία 🧡</string>
     <string name="auth_join_community">Γίνε μέλος της κοινότητας</string>
@@ -740,7 +740,7 @@
     <string name="onboarding_no_suggestions">Δεν υπάρχουν διαθέσιμες προτάσεις.</string>
     <string name="onboarding_users_selected">Επιλεγμένοι χρήστες: %1$d</string>
     <string name="onboarding_done_title">Όλα έτοιμα!</string>
-    <string name="onboarding_done_subtitle">Το προφίλ σου είναι έτοιμο. Ας ξεκινήσουμε την εξερεύνηση του DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Το προφίλ σου είναι έτοιμο. Ας ξεκινήσουμε την εξερεύνηση του DuskVorn.</string>
     <string name="onboarding_skip">Παράλειψη προς το παρόν</string>
     <string name="onboarding_continue">Συνέχεια</string>
     <string name="onboarding_finish">Ολοκλήρωση</string>

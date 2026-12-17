@@ -59,7 +59,7 @@ export async function generateMetadata({
   }
 
   const description =
-    article.excerpt || "Read the latest from ZRP News.";
+    article.excerpt || "Read the latest from DuskVorn News.";
   const url = `${SITE_URL}/news/${slug}`;
   const images = resolveOgImages({ image: article.coverImage, title: article.title, subtitle: description });
 
@@ -147,7 +147,7 @@ export default async function NewsArticlePage({
     },
     publisher: {
       "@type": "Organization",
-      name: "ZRP Social",
+      name: "DuskVorn",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,

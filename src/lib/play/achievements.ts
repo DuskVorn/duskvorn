@@ -24,7 +24,7 @@ export const PLAY_ACHIEVEMENTS: PlayAchievementDef[] = [
   {
     key: "first_steps",
     name: "First Steps",
-    description: "Complete your first ZRP PLAY challenge.",
+    description: "Complete your first DuskVorn PLAY challenge.",
     icon: "Footprints",
     xpReward: 10,
     isUnlocked: (p) => p.challengesCompleted >= 1,

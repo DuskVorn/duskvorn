@@ -675,7 +675,7 @@
     <string name="profile_view_photo">የ%1$s ፎቶ ይዩ</string>
     <string name="profile_upload_avatar_failed">አምሳያ መጫን አልተሳካም</string>
     <string name="profile_upload_banner_failed">ባነር መጫን አልተሳካም</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">የስዊስ አውሮፓ ማህበራዊ መገናኛ ድረገፅ</string>
     <string name="auth_right_panel_footer_text">35% ከትርፉ ለበጎ አድራጎት ይውላል 🧡</string>
     <string name="auth_join_community">ማህበረሰቡን ይቀላቀሉ</string>
@@ -732,7 +732,7 @@
     <string name="onboarding_no_suggestions">ምንም ጥቆማ የለም።</string>
     <string name="onboarding_users_selected">%1$d ተጠቃሚ(ዎች) ተመርጧል</string>
     <string name="onboarding_done_title">ሁሉም ተዘጋጅቷል!</string>
-    <string name="onboarding_done_subtitle">መገለጫዎ ተዘጋጅቷል። DuskVorn Socialን ማሰስ እንጀምር።</string>
+    <string name="onboarding_done_subtitle">መገለጫዎ ተዘጋጅቷል። DuskVornን ማሰስ እንጀምር።</string>
     <string name="onboarding_skip">ለአሁን ዝለል</string>
     <string name="onboarding_continue">ቀጥል</string>
     <string name="onboarding_finish">ጨርስ</string>

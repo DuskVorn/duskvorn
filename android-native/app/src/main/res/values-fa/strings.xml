@@ -675,7 +675,7 @@
     <string name="profile_view_photo">مشاهده عکس %1$s</string>
     <string name="profile_upload_avatar_failed">بارگذاری آواتار ناموفق بود</string>
     <string name="profile_upload_banner_failed">بارگذاری بنر ناموفق بود</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">پلتفرم شبکه اجتماعی اروپایی-سوئیسی</string>
     <string name="auth_right_panel_footer_text">35% از سود به خیریه اختصاص می‌یابد 🧡</string>
     <string name="auth_join_community">به انجمن بپیوندید</string>
@@ -732,7 +732,7 @@
     <string name="onboarding_no_suggestions">پیشنهادی در دسترس نیست.</string>
     <string name="onboarding_users_selected">%1$d کاربر انتخاب شد</string>
     <string name="onboarding_done_title">همه چیز آماده است!</string>
-    <string name="onboarding_done_subtitle">پروفایل شما آماده است. بیایید کاوش در DuskVorn Social را شروع کنیم.</string>
+    <string name="onboarding_done_subtitle">پروفایل شما آماده است. بیایید کاوش در DuskVorn را شروع کنیم.</string>
     <string name="onboarding_skip">فعلاً رد شو</string>
     <string name="onboarding_continue">ادامه</string>
     <string name="onboarding_finish">پایان</string>

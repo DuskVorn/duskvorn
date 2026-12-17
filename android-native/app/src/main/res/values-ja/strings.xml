@@ -682,7 +682,7 @@
     <string name="profile_view_photo">%1$sさんの写真を表示</string>
     <string name="profile_upload_avatar_failed">アイコンのアップロードに失敗しました</string>
     <string name="profile_upload_banner_failed">バナーのアップロードに失敗しました</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">スイス発ヨーロピアン・ソーシャルメディアプラットフォーム</string>
     <string name="auth_right_panel_footer_text">収益の35%を慈善団体に寄付 🧡</string>
     <string name="auth_join_community">コミュニティに参加</string>
@@ -739,7 +739,7 @@
     <string name="onboarding_no_suggestions">おすすめはありません。</string>
     <string name="onboarding_users_selected">%1$d人のユーザーを選択中</string>
     <string name="onboarding_done_title">準備が整いました!</string>
-    <string name="onboarding_done_subtitle">プロフィールの準備ができました。DuskVorn Socialを探検しましょう。</string>
+    <string name="onboarding_done_subtitle">プロフィールの準備ができました。DuskVornを探検しましょう。</string>
     <string name="onboarding_skip">今はスキップ</string>
     <string name="onboarding_continue">続ける</string>
     <string name="onboarding_finish">完了</string>

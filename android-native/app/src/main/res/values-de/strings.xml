@@ -685,7 +685,7 @@
     <string name="profile_view_photo">Foto von %1$s ansehen</string>
     <string name="profile_upload_avatar_failed">Avatar-Upload fehlgeschlagen</string>
     <string name="profile_upload_banner_failed">Banner-Upload fehlgeschlagen</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Die schweizerisch-europäische Social-Media-Plattform</string>
     <string name="auth_right_panel_footer_text">35 % der Gewinne gehen an wohltätige Zwecke 🧡</string>
     <string name="auth_join_community">Der Community beitreten</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Keine Vorschläge verfügbar.</string>
     <string name="onboarding_users_selected">%1$d Benutzer ausgewählt</string>
     <string name="onboarding_done_title">Alles bereit!</string>
-    <string name="onboarding_done_subtitle">Dein Profil ist fertig. Lass uns DuskVorn Social erkunden.</string>
+    <string name="onboarding_done_subtitle">Dein Profil ist fertig. Lass uns DuskVorn erkunden.</string>
     <string name="onboarding_skip">Vorerst überspringen</string>
     <string name="onboarding_continue">Weiter</string>
     <string name="onboarding_finish">Fertigstellen</string>

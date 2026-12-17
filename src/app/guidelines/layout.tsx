@@ -4,12 +4,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Community Guidelines",
   description:
-    "DuskVorn Social's Community Guidelines: the rules for user conduct, content, and moderation that keep the platform safe, drawn directly from our Terms of Service.",
+    "DuskVorn's Community Guidelines: the rules for user conduct, content, and moderation that keep the platform safe, drawn directly from our Terms of Service.",
   alternates: { canonical: "/guidelines" },
 
   ...buildSocialMetadata({
-    title: "Community Guidelines | DuskVorn Social",
-    description: "The rules for user conduct, content, and moderation that keep DuskVorn Social safe.",
+    title: "Community Guidelines | DuskVorn",
+    description: "The rules for user conduct, content, and moderation that keep DuskVorn safe.",
     path: "/guidelines",
   }),
 };

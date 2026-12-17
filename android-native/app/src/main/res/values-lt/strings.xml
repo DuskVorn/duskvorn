@@ -687,7 +687,7 @@
     <string name="profile_view_photo">Peržiūrėti %1$s nuotrauką</string>
     <string name="profile_upload_avatar_failed">Nepavyko įkelti avataro</string>
     <string name="profile_upload_banner_failed">Nepavyko įkelti reklamjuostės</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Šveicariška-europietiška socialinės medijos platforma</string>
     <string name="auth_right_panel_footer_text">35 % pelno skiriama labdarai 🧡</string>
     <string name="auth_join_community">Prisijunkite prie bendruomenės</string>
@@ -744,7 +744,7 @@
     <string name="onboarding_no_suggestions">Pasiūlymų nėra.</string>
     <string name="onboarding_users_selected">Pasirinkta vartotojų: %1$d</string>
     <string name="onboarding_done_title">Viskas paruošta!</string>
-    <string name="onboarding_done_subtitle">Jūsų profilis paruoštas. Pradėkime naršyti DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Jūsų profilis paruoštas. Pradėkime naršyti DuskVorn.</string>
     <string name="onboarding_skip">Praleisti kol kas</string>
     <string name="onboarding_continue">Tęsti</string>
     <string name="onboarding_finish">Baigti</string>

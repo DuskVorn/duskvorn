@@ -1654,7 +1654,7 @@ export const PRESS_CONFIG: PageConfig = {
           ["press.pillar2Title", ":", "press.pillar2Desc"],
           ["press.pillar3Title", ":", "press.pillar3Bold", "press.pillar3Desc"]
         ),
-        CALLOUT("35%", "press.profitsGoTo", "press.profitsGoToCauses"),
+        P("press.fourCausesLabel"),
       ],
     },
     {
@@ -1676,17 +1676,9 @@ export const PRESS_CONFIG: PageConfig = {
       title: ["press.charityCommitmentHeading"],
       body: [
         P("DuskVorn", "press.notJustAnotherNetwork", "press.notJustAnotherNetworkBold", "press.notJustAnotherNetworkRest"),
-        CARDS(
-          card(["35%"], ["press.netProfitsLabel"]),
-          card(["👶📚🏥🌍"], ["press.fourCausesLabel"])
-        ),
-        CALLOUT("press.transparencyNote"),
+        CARDS(card(["👶📚🏥🌍"], ["press.fourCausesLabel"])),
+        P("duskvorn.com/charity"),
       ],
-    },
-    {
-      id: "platform-stats",
-      title: ["press.platformStatsHeading"],
-      body: [P("press.dataAsOf"), CARDS(card(["195,000+"], ["press.statUsersLabel"]))],
     },
     {
       id: "brand-assets",
@@ -1779,24 +1771,6 @@ export const INVESTORS_CONFIG: PageConfig = {
           card(["investors.platform.news.title"], ["investors.platform.news.desc"]),
           card(["investors.platform.music.title"], ["investors.platform.music.desc"]),
           card(["investors.platform.ambassadors.title"], ["investors.platform.ambassadors.desc"])
-        ),
-      ],
-    },
-    {
-      id: "traction",
-      title: ["investors.traction.heading"],
-      body: [
-        CARDS(
-          card(["investors.traction.stat1Value"], ["investors.traction.stat1Label"], ["investors.traction.stat1Date"]),
-          card(["investors.traction.stat2Value"], ["investors.traction.stat2Label"], ["investors.traction.stat2Date"]),
-          card(["investors.traction.stat3Value"], ["investors.traction.stat3Label"], ["investors.traction.stat3Date"])
-        ),
-        CALLOUT(
-          "investors.traction.noteBefore",
-          "duskvorn.com/transparency",
-          "investors.traction.noteAnd",
-          "duskvorn.com/charity",
-          "investors.traction.noteEnd"
         ),
       ],
     },

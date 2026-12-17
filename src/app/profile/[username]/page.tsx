@@ -929,12 +929,12 @@ export default function ProfilePage(
             title: `${
               profile?.name ||
               profile?.username
-            } on DuskVorn Social`,
+            } on DuskVorn`,
 
             text: `Check out ${
               profile?.name ||
               profile?.username
-            }'s profile on DuskVorn Social!`,
+            }'s profile on DuskVorn!`,
 
             url,
           });

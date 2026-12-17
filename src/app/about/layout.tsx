@@ -40,7 +40,7 @@ const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "@id": `${SITE_URL}/about#aboutpage`,
-  name: "About DuskVorn Social",
+  name: "About DuskVorn",
   description: translations.en["about.subtitle"],
   url: `${SITE_URL}/about`,
   isPartOf: { "@id": `${SITE_URL}/#website` },

@@ -683,7 +683,7 @@
     <string name="profile_view_photo">%1$s fotójának megtekintése</string>
     <string name="profile_upload_avatar_failed">Nem sikerült feltölteni a profilképet</string>
     <string name="profile_upload_banner_failed">Nem sikerült feltölteni a borítót</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">A svájci európai közösségimédia-platform</string>
     <string name="auth_right_panel_footer_text">A profit 35%-a jótékony célra megy 🧡</string>
     <string name="auth_join_community">Csatlakozz a közösséghez</string>
@@ -740,7 +740,7 @@
     <string name="onboarding_no_suggestions">Nincs elérhető javaslat.</string>
     <string name="onboarding_users_selected">%1$d felhasználó kiválasztva</string>
     <string name="onboarding_done_title">Minden készen áll!</string>
-    <string name="onboarding_done_subtitle">A profilod készen áll. Kezdjük el felfedezni a DuskVorn Social-t.</string>
+    <string name="onboarding_done_subtitle">A profilod készen áll. Kezdjük el felfedezni a DuskVorn-t.</string>
     <string name="onboarding_skip">Kihagyás most</string>
     <string name="onboarding_continue">Tovább</string>
     <string name="onboarding_finish">Befejezés</string>

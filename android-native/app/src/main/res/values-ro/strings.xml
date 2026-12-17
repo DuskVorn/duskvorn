@@ -685,7 +685,7 @@
     <string name="profile_view_photo">Vezi fotografia lui %1$s</string>
     <string name="profile_upload_avatar_failed">Încărcarea avatarului a eșuat</string>
     <string name="profile_upload_banner_failed">Încărcarea bannerului a eșuat</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Platforma europeană de socializare elvețiană</string>
     <string name="auth_right_panel_footer_text">35% din profituri merg către caritate 🧡</string>
     <string name="auth_join_community">Alătură-te comunității</string>
@@ -742,7 +742,7 @@
     <string name="onboarding_no_suggestions">Nicio sugestie disponibilă.</string>
     <string name="onboarding_users_selected">%1$d utilizator(i) selectat(i)</string>
     <string name="onboarding_done_title">Totul este pregătit!</string>
-    <string name="onboarding_done_subtitle">Profilul tău este gata. Hai să începem să explorăm DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Profilul tău este gata. Hai să începem să explorăm DuskVorn.</string>
     <string name="onboarding_skip">Sari peste pentru moment</string>
     <string name="onboarding_continue">Continuă</string>
     <string name="onboarding_finish">Finalizează</string>

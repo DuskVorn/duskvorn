@@ -9,7 +9,6 @@ on:
       - "src/contexts/LanguageContext.tsx"
       - "scripts/audit-brand-references.py"
       - "ios-native/Tools/generate-localizations.py"
-      - "ios-native/Tools/ios-string-keys.txt"
       - "ios-native/Tools/test_localization_brand_normalization.py"
       - ".github/workflows/translation-catalog-cleanup.yml"
 
@@ -37,19 +36,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Rewrite translation values and translation keys
+      - name: Rewrite translation values in source
         run: python3 scripts/clean-translation-catalog.py
 
       - name: Verify source cleanup is idempotent
         run: python3 scripts/clean-translation-catalog.py --check
 
+      - name: Audit all tracked source for retired brand references
+        run: python3 scripts/audit-brand-references.py
+
       - name: Verify email-safe localization normalization
         run: python3 ios-native/Tools/test_localization_brand_normalization.py
 
-      - name: Regenerate iOS localizations from the cleaned source
+      - name: Regenerate iOS localization resources from the cleaned source
         run: python3 ios-native/Tools/generate-localizations.py
 
-      - name: Verify generated iOS localizations
+      - name: Verify generated iOS localizations are current
         run: python3 ios-native/Tools/generate-localizations.py --check
 
       - name: Set up Node
@@ -78,11 +80,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Stage only tracked source files rewritten by the cleanup script.
-          # Never sweep untracked build/test artifacts into an automated PR commit.
-          git add -u
-          git commit -m "Clean DuskVorn translation values and key identifiers"
+          git add src/lib/translations.ts src/contexts/LanguageContext.tsx ios-native/Tools/generate-localizations.py ios-native/DuskVorn/Resources ios-native/DuskVorn/Core/Localization/L10nKeys.swift
+          git commit -m "Clean legacy brand wording from all translation source values"
           git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
-
-      - name: Audit all tracked source for retired brand references
-        run: python3 scripts/audit-brand-references.py

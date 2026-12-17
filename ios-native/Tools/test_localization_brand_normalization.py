@@ -28,7 +28,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
 
     def test_standalone_and_native_compound_brand_wording_is_rebranded(self):
         source = f"Welcome to {LEGACY.upper()} Social and {LEGACY.upper()}-native. Challenge your friends to {LEGACY.upper()}-PLAY."
-        expected = "Welcome to DuskVorn Social and DuskVorn-native. Challenge your friends to DuskVorn-PLAY."
+        expected = "Welcome to DuskVorn and DuskVorn-native. Challenge your friends to DuskVorn-PLAY."
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, expected)
 
@@ -38,29 +38,26 @@ class TranslationSourceCleanupTests(unittest.TestCase):
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, expected)
 
-    def test_translation_key_names_are_renamed_without_changing_values(self):
+    def test_catalog_transform_updates_values_without_touching_keys(self):
         codes = (
             "en fr de it sq es ru ar zh tr id pt ja ko hi nl pl ro cs hu sv da "
             "hr bg el no sr bs mk uk fi sk sl lt et ga lv mt rm bn ur vi mr "
             "te fa sw th tl am"
         ).split()
-        old_key = "home.trendingOn" + LEGACY.title()
-        new_key = "home.trendingOnDuskVorn"
         lines = ["export const translations: Record<Language, TranslationDict> = {"]
         for code in codes:
             lines.extend([
                 f"  {code}: {{",
-                f'    "{old_key}": "Welcome {LEGACY.upper()} {{name}}",',
-                f'    "contact.label": "Email support@{LEGACY}.one",',
+                f'    "legacy.key": "Welcome {LEGACY.upper()} {{name}}",',
+                '    "contact.label": "Email support@zrp.one",',
                 "  },",
             ])
         lines.extend(["};", "", "export type { TranslationKey };", ""])
-        cleaned, counts, values, renames = MODULE.transform_catalog("\n".join(lines))
+        cleaned, counts, values = MODULE.transform_catalog("\n".join(lines))
         self.assertEqual(values, 98)
         self.assertEqual(len(codes), 49)
-        self.assertEqual(renames[old_key], new_key)
-        self.assertIn(f'"{new_key}": "Welcome DuskVorn {{name}}"', cleaned)
-        self.assertIn(f'"contact.label": "Email support@{LEGACY}.one"', cleaned)
+        self.assertIn('"legacy.key": "Welcome DuskVorn {name}"', cleaned)
+        self.assertIn('"contact.label": "Email support@zrp.one"', cleaned)
         self.assertEqual(counts["brand_words"], 49)
 
     def test_catalog_transform_rejects_a_missing_locale(self):

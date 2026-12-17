@@ -59,7 +59,7 @@ export async function generateMetadata({
   // creator-authored preview (or a generic fallback) is safe to surface
   // in search snippets and social previews.
   const bodyText = post.premiumPost
-    ? post.premiumPost.previewContent || "Premium content on ZRP Social."
+    ? post.premiumPost.previewContent || "Premium content on DuskVorn."
     : post.content;
 
   const description = truncate(bodyText, 160);

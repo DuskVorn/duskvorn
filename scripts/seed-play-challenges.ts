@@ -14,7 +14,7 @@
  *
  * Attribution: if a user named "DuskVorn" exists (the account already used
  * for the existing trending challenges), new challenges are attributed
- * to it so they render "par @ZRP" the same way. Otherwise creatorId is
+ * to it so they render "par @DuskVorn" the same way. Otherwise creatorId is
  * left null (a system challenge, same as the daily-challenge pattern).
  */
 
@@ -144,14 +144,14 @@ async function main() {
     }
   }
 
-  const zrpAccount = await prisma.user.findFirst({
+  const duskVornAccount = await prisma.user.findFirst({
     where: { username: { equals: "DuskVorn", mode: "insensitive" } },
     select: { id: true, username: true },
   });
-  const creatorId = zrpAccount?.id ?? null;
+  const creatorId = duskVornAccount?.id ?? null;
   console.log(
-    zrpAccount
-      ? `Attributing new challenges to @${zrpAccount.username} (${zrpAccount.id}).`
+    duskVornAccount
+      ? `Attributing new challenges to @${duskVornAccount.username} (${duskVornAccount.id}).`
       : "No 'DuskVorn' account found - new challenges will be created as system challenges (no creator)."
   );
 

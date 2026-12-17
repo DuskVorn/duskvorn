@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
     // scheme. Write-side only; existing messages are untouched.
     if (imageUrl && !isAllowedMediaUrl(imageUrl)) {
       return NextResponse.json(
-        { error: "Attachments must be uploaded through ZRP or chosen from the GIF picker." },
+        { error: "Attachments must be uploaded through DuskVorn or chosen from the GIF picker." },
         { status: 400 }
       );
     }

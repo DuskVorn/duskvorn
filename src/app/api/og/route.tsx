@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
   const rawTitle = searchParams.get("title")?.trim();
   const rawSubtitle = searchParams.get("subtitle")?.trim();
 
-  const title = truncateAtWord(rawTitle || "DuskVorn Social", MAX_TITLE_LENGTH);
+  const title = truncateAtWord(rawTitle || "DuskVorn", MAX_TITLE_LENGTH);
   const subtitle = rawSubtitle ? truncateAtWord(rawSubtitle, MAX_SUBTITLE_LENGTH) : null;
   const logoDataUrl = getLogoDataUrl();
 
@@ -139,7 +139,7 @@ export async function GET(req: NextRequest) {
             color: "#FF2D2D",
           }}
         >
-          DuskVorn Social
+          DuskVorn
         </div>
       </div>
     ),

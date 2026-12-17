@@ -596,7 +596,7 @@
     <string name="profile_view_photo">Vaata kasutaja %1$s fotot</string>
     <string name="profile_upload_avatar_failed">Profiilipildi üleslaadimine ebaõnnestus</string>
     <string name="profile_upload_banner_failed">Bänneri üleslaadimine ebaõnnestus</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Šveitsi-Euroopa sotsiaalmeedia platvorm</string>
     <string name="auth_right_panel_footer_text">35% kasumist läheb heategevusse 🧡</string>
     <string name="auth_join_community">Liitu kogukonnaga</string>
@@ -653,7 +653,7 @@
     <string name="onboarding_no_suggestions">Soovitusi pole saadaval.</string>
     <string name="onboarding_users_selected">%1$d kasutajat valitud</string>
     <string name="onboarding_done_title">Kõik on valmis!</string>
-    <string name="onboarding_done_subtitle">Sinu profiil on valmis. Alustame DuskVorn Social avastamist.</string>
+    <string name="onboarding_done_subtitle">Sinu profiil on valmis. Alustame DuskVorn avastamist.</string>
     <string name="onboarding_skip">Jäta praegu vahele</string>
     <string name="onboarding_continue">Jätka</string>
     <string name="onboarding_finish">Lõpeta</string>

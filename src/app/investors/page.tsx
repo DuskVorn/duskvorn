@@ -165,7 +165,7 @@ export default function InvestorsPage() {
               {t("investors.hero.badge")}
             </span>
 
-            <img src="/logo.png" alt="DuskVorn Social Logo" className="h-16 mx-auto mb-6 object-contain" />
+            <img src="/logo.png" alt="DuskVorn logo" className="h-16 mx-auto mb-6 object-contain" />
 
             <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
               {t("investors.hero.title")}
@@ -264,44 +264,6 @@ export default function InvestorsPage() {
               })}
             </div>
           </div>
-        </section>
-
-        {/* ─────────────────────────────────────────────────────── */}
-        {/* TRACTION */}
-        {/* ─────────────────────────────────────────────────────── */}
-
-        <section className="py-16 px-4 max-w-6xl mx-auto">
-          <SectionHeading title={t("investors.traction.heading")} />
-
-          <div className="grid sm:grid-cols-3 gap-6">
-            <div className="text-center p-7 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
-              <div className="text-4xl font-bold font-orbitron text-duskvorn-red">{t("investors.traction.stat1Value")}</div>
-              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">{t("investors.traction.stat1Label")}</p>
-              <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter">{t("investors.traction.stat1Date")}</p>
-            </div>
-            <div className="text-center p-7 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
-              <div className="text-4xl font-bold font-orbitron text-duskvorn-red">{t("investors.traction.stat2Value")}</div>
-              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">{t("investors.traction.stat2Label")}</p>
-              <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter">{t("investors.traction.stat2Date")}</p>
-            </div>
-            <div className="text-center p-7 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
-              <div className="text-4xl font-bold font-orbitron text-duskvorn-red">{t("investors.traction.stat3Value")}</div>
-              <p className="mt-2 text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter">{t("investors.traction.stat3Label")}</p>
-              <p className="mt-1 text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter">{t("investors.traction.stat3Date")}</p>
-            </div>
-          </div>
-
-          <p className="mt-6 text-center text-xs text-duskvorn-charcoal/50 dark:text-white/50 font-inter max-w-2xl mx-auto">
-            {t("investors.traction.noteBefore")}{" "}
-            <Link href="/transparency" className="text-duskvorn-red hover:underline">
-              duskvorn.com/transparency
-            </Link>{" "}
-            {t("investors.traction.noteAnd")}{" "}
-            <Link href="/charity" className="text-duskvorn-red hover:underline">
-              duskvorn.com/charity
-            </Link>
-            {t("investors.traction.noteEnd")}
-          </p>
         </section>
 
         {/* ─────────────────────────────────────────────────────── */}

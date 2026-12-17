@@ -40,7 +40,7 @@ const englishKeys = Object.keys(englishDict);
  * Business/Enterprise - product names, not translated adjectives),
  * literal file formats/technical standards/encodings, dimensions/ratios/
  * file sizes, version numbers, placeholder URLs and emails, and the bare
- * "DuskVorn"/"DuskVorn Social" brand token.
+ * "DuskVorn" brand token.
  */
 const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // Plan-tier brand names
@@ -90,7 +90,6 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   "user@example.com",
   // The brand itself
   "DuskVorn",
-  "DuskVorn Social",
   "DuskVorn Shorts",
   "DuskVorn PLAY",
   "DuskVorn Launchpad",
@@ -3553,7 +3552,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
     "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
-  // The 1-language 38->39 expansion (Romansh / Rumantsch Grischun).
+  // The 11-language 38->49 expansion (Bangla, Urdu, Vietnamese, Marathi, Telugu, Persian, Swahili, Thai, Tagalog, Amharic, and Romansh / Rumantsch Grischun).
   // Reviewed against French and German precedent for each key: genuine
   // cross-language cognates/technical terms (Spam, CTR, Album, Hashtag,
   // Favicon, an email address, a numeric "/ 100" format, a single-letter
@@ -3635,7 +3634,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.faq", // "FAQ" is a universally-used acronym in Bengali tech UI
     "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is the established brand-name exception
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is the established brand-name exception
     "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is the established brand-name exception
@@ -3675,7 +3674,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Amharic tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Amharic tech UI
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
@@ -3756,7 +3755,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "transparency.reasonSpam", // "Spam" is an internet-native coined term with no Filipino equivalent
     "footer.faq", // "FAQ" is a universally-used acronym in Filipino tech UI
     "communityCode.e.category1", // "Spam" is an internet-native coined term with no Filipino equivalent
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.logoLabel", // "Logo" is a universal untranslated loanword
     "press.faviconLabel", // "Favicon" is a technical term with no Tagalog equivalent
     "press.emailLabel", // "Email" is a fully naturalized loanword in Filipino tech UI
@@ -3832,7 +3831,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communityCode.title", // "DuskVorn Community & Leadership Code" is treated as the proper/document name of this policy
     "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Thai equivalent
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
@@ -3903,7 +3902,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.faq", // "FAQ" is a universally-used acronym in Swahili tech UI
     "ambassadors.region.asia", // "Asia" is spelled identically in Swahili
     "ambassadors.region.oceania", // "Oceania" is spelled identically in Swahili
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Swahili equivalent
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
@@ -3949,7 +3948,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
@@ -3998,7 +3997,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.zrpNews", // "DuskVorn News" is the established brand-name exception
     "footer.faq", // "FAQ" is a universally-used acronym in Telugu tech UI
     "investors.platform.marketplace.title", // "Marketplace & Opportunity" contains the product sub-brand names
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "support.footerNoteLink", // "My Tickets" - clickable link label that must match the actual in-app button/page text
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.howToRegister.step1Link", // "Sign Up" - clickable link label that must match the actual in-app button text
@@ -4071,7 +4070,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.heroTitle", // "Press Kit" is a standard English business term used as-is
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Marathi equivalent
     "support.footerNoteLink", // "My Tickets" - clickable link label that must match the actual in-app button/page text
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
@@ -4156,7 +4155,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.heroTitle", // "Press Kit" is a standard English business term used as-is
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.logoLabel", // "Logo" is a universal untranslated loanword
     "press.faviconLabel", // "Favicon" is a technical term with no Vietnamese equivalent
     "press.emailLabel", // "Email" is a universal untranslated loanword in Vietnamese UI
@@ -4240,7 +4239,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.faq", // "FAQ" is a universally-used acronym in Urdu tech UI
     "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
-    "press.emailBadge", // "press@example.com" email address, not translatable content
+    "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above

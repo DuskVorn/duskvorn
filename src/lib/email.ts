@@ -204,7 +204,7 @@ export function buildNotificationEmail({
     <div class="container">
       <div class="header">
         <img src="${logoUrl}" alt="DuskVorn" style="height:40px; width:auto;" />
-        <h1>DuskVorn Social</h1>
+        <h1>DuskVorn</h1>
       </div>
       <div class="content">
         <p class="greeting">Hello ${recipientName || "there"},</p>
@@ -250,7 +250,7 @@ export function buildNotificationEmail({
       </div>
       <div class="footer">
         <p>
-          <a href="${appUrl}">DuskVorn Social</a> ·
+          <a href="${appUrl}">DuskVorn</a> ·
           <a href="${appUrl}/privacy">Privacy</a> ·
           <a href="${appUrl}/terms">Terms</a>
         </p>
@@ -297,14 +297,14 @@ export async function sendVerificationEmail(
         process.env.EMAIL_FROM ||
         "noreply@duskvorn.com",
       to: email,
-      subject: "Verify your DuskVorn Social account",
+      subject: "Verify your DuskVorn account",
       html: `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verify your DuskVorn Social account</title>
+  <title>Verify your DuskVorn account</title>
 </head>
 <body style="
   margin:0;
@@ -326,7 +326,7 @@ export async function sendVerificationEmail(
     ">
       <img
         src="${baseUrl}/logo.png"
-        alt="DuskVorn Social"
+        alt="DuskVorn"
         style="height:50px; width:auto; margin-bottom:20px;"
       />
       <h1 style="
@@ -334,7 +334,7 @@ export async function sendVerificationEmail(
         color:#111827;
         font-size:28px;
       ">
-        Welcome to DuskVorn Social
+        Welcome to DuskVorn
       </h1>
       <p style="
         color:#4b5563;
@@ -342,7 +342,7 @@ export async function sendVerificationEmail(
         line-height:1.6;
         margin:0 0 25px;
       ">
-        Thank you for creating your DuskVorn Social account.
+        Thank you for creating your DuskVorn account.
         Please verify your email address to activate your account.
       </p>
       <a
@@ -374,7 +374,7 @@ export async function sendVerificationEmail(
         font-size:12px;
         line-height:1.5;
       ">
-        If you did not create a DuskVorn Social account,
+        If you did not create a DuskVorn account,
         you can safely ignore this email.
       </p>
       <hr style="
@@ -387,7 +387,7 @@ export async function sendVerificationEmail(
         color:#9ca3af;
         font-size:12px;
       ">
-        DuskVorn Social ·
+        DuskVorn ·
         <a
           href="${baseUrl}"
           style="color:#FF2D2D; text-decoration:none;"
@@ -437,7 +437,7 @@ export async function sendPasswordResetEmail(
         process.env.EMAIL_FROM ||
         "noreply@duskvorn.com",
       to,
-      subject: "Reset Your Password: DuskVorn Social",
+      subject: "Reset Your Password: DuskVorn",
       html: `
         <div style="
           font-family:Arial,sans-serif;
@@ -455,7 +455,7 @@ export async function sendPasswordResetEmail(
           </p>
           <p style="font-size:16px; color:#333;">
             We received a request to reset your password for your
-            DuskVorn Social account.
+            DuskVorn account.
             Click the button below to set a new password.
           </p>
           <div style="text-align:center; margin:30px 0;">
@@ -483,7 +483,7 @@ export async function sendPasswordResetEmail(
             color:#999;
             text-align:center;
           ">
-            DuskVorn Social: Freedom of speech.
+            DuskVorn: Freedom of speech.
             35% of profits to charity.
           </p>
         </div>
@@ -524,7 +524,7 @@ export async function sendTeamInvitation({
         process.env.EMAIL_FROM ||
         "noreply@duskvorn.com",
       to,
-      subject: "You've been added to a team on DuskVorn Social",
+      subject: "You've been added to a team on DuskVorn",
       html: `
         <div style="
           font-family:Arial,sans-serif;
@@ -581,7 +581,7 @@ export async function sendTeamInvitation({
             color:#999;
             text-align:center;
           ">
-            DuskVorn Social: Freedom of speech.
+            DuskVorn: Freedom of speech.
             35% of profits to charity.
           </p>
         </div>

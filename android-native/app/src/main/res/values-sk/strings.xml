@@ -687,7 +687,7 @@
     <string name="profile_view_photo">Zobraziť fotku používateľa %1$s</string>
     <string name="profile_upload_avatar_failed">Nepodarilo sa nahrať avatar</string>
     <string name="profile_upload_banner_failed">Nepodarilo sa nahrať banner</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Švajčiarsko-európska sociálna sieť</string>
     <string name="auth_right_panel_footer_text">35 % zisku ide na charitu 🧡</string>
     <string name="auth_join_community">Pripojiť sa ku komunite</string>
@@ -744,7 +744,7 @@
     <string name="onboarding_no_suggestions">Nie sú dostupné žiadne návrhy.</string>
     <string name="onboarding_users_selected">%1$d vybraných používateľov</string>
     <string name="onboarding_done_title">Všetko je pripravené!</string>
-    <string name="onboarding_done_subtitle">Váš profil je pripravený. Poďme objavovať DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Váš profil je pripravený. Poďme objavovať DuskVorn.</string>
     <string name="onboarding_skip">Zatiaľ preskočiť</string>
     <string name="onboarding_continue">Pokračovať</string>
     <string name="onboarding_finish">Dokončiť</string>

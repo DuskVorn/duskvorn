@@ -4,7 +4,7 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "DuskVorn PLAY",
   description:
-    "DuskVorn PLAY - trivia, memory and logic challenges, 1v1 duels with friends, daily challenges, XP, levels and leaderboards, built into DuskVorn Social.",
+    "DuskVorn PLAY - trivia, memory and logic challenges, 1v1 duels with friends, daily challenges, XP, levels and leaderboards, built into DuskVorn.",
   alternates: { canonical: "/play" },
 
   ...buildSocialMetadata({

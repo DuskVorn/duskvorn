@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: "/investors" },
     ...buildSocialMetadata({
-      title: `${title} | DuskVorn Social`,
+      title: `${title} | DuskVorn`,
       description,
       path: "/investors",
     }),
@@ -39,12 +39,12 @@ export async function generateMetadata(): Promise<Metadata> {
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "DuskVorn Social Investor Relations",
+  name: "DuskVorn Investor Relations",
   description: translations.en["investors.meta.description"],
   url: "https://duskvorn.com/investors",
   publisher: {
     "@type": "Organization",
-    name: "DuskVorn Social",
+    name: "DuskVorn",
     email: "investors@duskvorn.com",
     url: "https://duskvorn.com",
   },

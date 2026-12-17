@@ -22,8 +22,8 @@ import { prisma } from "@/lib/db";
  * correct UX (an announcement is "from DuskVorn", not from whichever admin
  * happened to click Send).
  */
-const SYSTEM_EMAIL = "system-announcements@zrp.internal";
-const SYSTEM_USERNAME = "zrp_announcements";
+const SYSTEM_EMAIL = "system-announcements@duskvorn.internal";
+const SYSTEM_USERNAME = "duskvorn_announcements";
 
 let cachedSystemUserId: string | null = null;
 

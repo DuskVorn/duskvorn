@@ -131,7 +131,7 @@ export const TYPE_LABEL_KEYS: Record<PlayChallengeType, TranslationKey> = {
 // used purely to render the full catalog (locked + unlocked) on the
 // achievements page.
 export const PLAY_ACHIEVEMENT_CATALOG: PlayAchievement[] = [
-  { key: "first_steps", name: "First Steps", description: "Complete your first ZRP PLAY challenge.", icon: "Footprints", xpReward: 10 },
+  { key: "first_steps", name: "First Steps", description: "Complete your first DuskVorn PLAY challenge.", icon: "Footprints", xpReward: 10 },
   { key: "getting_started", name: "Getting Started", description: "Complete 10 challenges.", icon: "Rocket", xpReward: 25 },
   { key: "challenge_champion", name: "Challenge Champion", description: "Complete 50 challenges.", icon: "Trophy", xpReward: 75 },
   { key: "play_legend", name: "PLAY Legend", description: "Complete 200 challenges.", icon: "Crown", xpReward: 200 },

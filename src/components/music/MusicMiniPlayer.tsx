@@ -88,7 +88,7 @@ export default function MusicMiniPlayer() {
                   {t("music.player.nowPlayingLabel")}
                 </div>
                 <div className="text-sm font-semibold mt-1">
-                  ZRP Music
+                  DuskVorn Music
                 </div>
               </div>
 

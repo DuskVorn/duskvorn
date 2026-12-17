@@ -685,7 +685,7 @@
     <string name="profile_view_photo">%1$s adlı kullanıcının fotoğrafını görüntüle</string>
     <string name="profile_upload_avatar_failed">Profil fotoğrafı yüklenemedi</string>
     <string name="profile_upload_banner_failed">Kapak fotoğrafı yüklenemedi</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">İsviçre Avrupa Sosyal Medya Platformu</string>
     <string name="auth_right_panel_footer_text">Kârın %35\'i hayır kurumlarına gidiyor 🧡</string>
     <string name="auth_join_community">Topluluğa katılın</string>
@@ -743,7 +743,7 @@
     <string name="onboarding_no_suggestions">Kullanılabilir öneri yok.</string>
     <string name="onboarding_users_selected">%1$d kullanıcı seçildi</string>
     <string name="onboarding_done_title">Her şey hazır!</string>
-    <string name="onboarding_done_subtitle">Profiliniz hazır. Hadi DuskVorn Social\'ı keşfetmeye başlayalım.</string>
+    <string name="onboarding_done_subtitle">Profiliniz hazır. Hadi DuskVorn\'ı keşfetmeye başlayalım.</string>
     <string name="onboarding_skip">Şimdilik atla</string>
     <string name="onboarding_continue">Devam Et</string>
     <string name="onboarding_finish">Bitir</string>

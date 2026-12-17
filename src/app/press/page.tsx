@@ -14,8 +14,6 @@ export default function PressKitPage() {
     { title: t("press.feature6Title"), desc: t("press.feature6Desc") },
   ];
 
-  const STATS = [{ label: t("press.statUsersLabel"), value: "195,000+" }];
-
   const COLORS = [
     { name: "DuskVorn Red", hex: "#FF2D2D", class: "bg-duskvorn-red" },
     { name: "Dark Red", hex: "#B10000", class: "bg-duskvorn-darkRed" },
@@ -118,26 +116,18 @@ export default function PressKitPage() {
             </div>
 
             <div className="bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 p-8 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
-
-              <div className="text-6xl font-orbitron font-bold text-duskvorn-red">
-                35%
-              </div>
-
-              <p className="text-duskvorn-charcoal/70 dark:text-white/70 font-inter mt-2">
-                {t("press.profitsGoTo")}
-                <br />
-                <span className="text-duskvorn-charcoal dark:text-white font-semibold">
-                  {t("press.profitsGoToCauses")}
-                </span>
+              <p className="text-duskvorn-charcoal dark:text-white font-semibold font-inter">
+                {t("press.fourCausesLabel")}
               </p>
-
-              <div className="mt-4 flex justify-center gap-2">
+              <div className="mt-4 flex justify-center gap-2" aria-hidden="true">
                 <span className="text-2xl">👶</span>
                 <span className="text-2xl">📚</span>
                 <span className="text-2xl">🏥</span>
                 <span className="text-2xl">🌍</span>
               </div>
-
+              <a href="/charity" className="inline-block mt-4 text-sm text-duskvorn-red hover:underline">
+                {t("press.charityCommitmentHeading")}
+              </a>
             </div>
 
           </div>
@@ -195,20 +185,7 @@ export default function PressKitPage() {
               <strong>{t("press.notJustAnotherNetworkBold")}</strong>{t("press.notJustAnotherNetworkRest")}
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-6">
-
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-
-                <div className="text-3xl font-orbitron font-bold">
-                  35%
-                </div>
-
-                <p className="font-inter text-sm opacity-90">
-                  {t("press.netProfitsLabel")}
-                </p>
-
-              </div>
-
+            <div className="grid grid-cols-1 gap-6 max-w-xl">
               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
 
                 <div className="flex gap-2 text-2xl">
@@ -220,55 +197,12 @@ export default function PressKitPage() {
                 </p>
 
               </div>
-
             </div>
 
             <div className="mt-4 text-sm font-inter opacity-80 border-t border-white/20 pt-4">
-              {t("press.transparencyNote")}
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* Platform Statistics */}
-        <section className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/30 py-16 px-4">
-
-          <div className="max-w-6xl mx-auto">
-
-            <h2 className="text-3xl font-bold text-center text-duskvorn-charcoal dark:text-white font-orbitron mb-4">
-              {t("press.platformStatsHeading")}
-            </h2>
-
-            <p className="text-center text-duskvorn-charcoal/70 dark:text-white/70 font-inter mb-10">
-
-              <span className="bg-duskvorn-red/10 dark:bg-duskvorn-red/20 text-duskvorn-red px-3 py-1 rounded-full text-sm font-medium">
-                {t("press.dataAsOf")}
-              </span>
-
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-1 gap-4 max-w-sm mx-auto">
-
-              {STATS.map((stat) => (
-
-                <div
-                  key={stat.label}
-                  className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center"
-                >
-
-                  <div className="text-2xl font-bold font-orbitron text-duskvorn-red">
-                    {stat.value}
-                  </div>
-
-                  <div className="text-sm text-duskvorn-charcoal/70 dark:text-white/70 font-inter mt-1">
-                    {stat.label}
-                  </div>
-
-                </div>
-
-              ))}
-
+              <a href="/charity" className="underline underline-offset-4 hover:text-white">
+                {t("press.charityCommitmentHeading")}
+              </a>
             </div>
 
           </div>
@@ -314,7 +248,7 @@ export default function PressKitPage() {
             <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
-                src="/favicon.png"
+                src="/favicon.svg"
                 alt="Favicon"
                 className="h-12 mx-auto"
               />
@@ -324,7 +258,7 @@ export default function PressKitPage() {
               </p>
 
               <a
-                href="/favicon.png"
+                href="/favicon.svg"
                 download
                 className="text-xs text-duskvorn-red hover:underline font-inter"
               >
@@ -336,7 +270,7 @@ export default function PressKitPage() {
             <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
-                src="/icon-192.png"
+                src="/icon.png"
                 alt="Icon 192"
                 className="h-16 mx-auto"
               />
@@ -346,7 +280,7 @@ export default function PressKitPage() {
               </p>
 
               <a
-                href="/icon-192.png"
+                href="/icon.png"
                 download
                 className="text-xs text-duskvorn-red hover:underline font-inter"
               >
@@ -358,7 +292,7 @@ export default function PressKitPage() {
             <div className="bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/50 p-4 rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal text-center">
 
               <img
-                src="/icon-512.png"
+                src="/icon.jpg"
                 alt="Icon 512"
                 className="h-16 mx-auto"
               />
@@ -368,7 +302,7 @@ export default function PressKitPage() {
               </p>
 
               <a
-                href="/icon-512.png"
+                href="/icon.jpg"
                 download
                 className="text-xs text-duskvorn-red hover:underline font-inter"
               >
