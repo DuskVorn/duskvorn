@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { xpProgress } from "@/lib/play/xp";
 import { PLAY_ACHIEVEMENTS } from "@/lib/play/achievements";
 
-// ─── GET: a player's public ZRP PLAY profile ─────────────────────────
+// ─── GET: a player's public DuskVorn PLAY profile ─────────────────────────
 export async function GET(req: NextRequest, { params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
 
