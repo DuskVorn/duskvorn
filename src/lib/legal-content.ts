@@ -1004,7 +1004,6 @@ export function resolveMoreHelpText(lang: Language): string {
 // field on native, and as two separate <p> tags on web.
 export const ABOUT_CONFIG: PageConfig = {
   title: ["about.title"],
-  subtitle: ["about.subtitle"],
   sections: [
     {
       id: "who-we-are",
@@ -1015,11 +1014,6 @@ export const ABOUT_CONFIG: PageConfig = {
       id: "why-exists",
       title: ["about.whyExistsTitle"],
       body: [P("about.whyExistsP1"), P("about.whyExistsP2")],
-    },
-    {
-      id: "swiss-identity",
-      title: ["about.swissTitle"],
-      body: [P("about.swissP1")],
     },
     {
       id: "pillars",
