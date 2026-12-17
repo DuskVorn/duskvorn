@@ -1671,7 +1671,7 @@ export default function ProfilePage(
             {isOwnProfile ? (
               <Link
                 href="/settings"
-                className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 hover:bg-gray-50 dark:hover:border-gray-600 dark:hover:bg-gray-900 transition whitespace-nowrap"
               >
                 <Pencil className="w-4 h-4" />
 
@@ -1781,7 +1781,7 @@ export default function ProfilePage(
 
                 <Link
                   href={`/messages/${profile.username}`}
-                  className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 h-11 px-4 border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-gray-300 hover:bg-gray-50 dark:hover:border-gray-600 dark:hover:bg-gray-900 transition whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4" />
 
