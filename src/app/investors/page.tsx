@@ -165,7 +165,7 @@ export default function InvestorsPage() {
               {t("investors.hero.badge")}
             </span>
 
-            <img src="/logo.png" alt="DuskVorn Social Logo" className="h-16 mx-auto mb-6 object-contain" />
+            <img src="/logo.png" alt="DuskVorn logo" className="h-16 mx-auto mb-6 object-contain" />
 
             <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
               {t("investors.hero.title")}
