@@ -489,9 +489,7 @@ export default function Header() {
                     onChange={(e) =>
                       setHeaderQuery(e.target.value)
                     }
-                    placeholder={t(
-                      "rightPanel.searchPlaceholder"
-                    )}
+                    placeholder={`${t("nav.search")} DuskVorn`}
                     aria-label={t("nav.search")}
                     className="w-full h-11 ps-10 pe-4 rounded-full border border-transparent bg-gray-100 text-sm text-gray-900 placeholder:text-gray-500 transition hover:bg-gray-200/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zrp-red dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-400 dark:hover:bg-gray-700/70 dark:focus:bg-gray-800"
                   />
