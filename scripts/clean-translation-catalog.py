@@ -40,6 +40,7 @@ BARE_DOMAIN = re.compile(
 BRAND = re.compile(
     r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"(?=-native\b|\b)"
 )
+DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 
 
 def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
@@ -62,6 +63,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
         return "DuskVorn"
 
     value = BRAND.sub(replace_brand, value)
+    value = DUSKVORN_SOCIAL.sub("DuskVorn", value)
     return value, counts
 
 
