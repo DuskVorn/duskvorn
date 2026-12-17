@@ -683,7 +683,7 @@
     <string name="profile_view_photo">Foto van %1$s bekijken</string>
     <string name="profile_upload_avatar_failed">Uploaden van avatar mislukt</string>
     <string name="profile_upload_banner_failed">Uploaden van banner mislukt</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Het Zwitsers-Europese socialemediaplatform</string>
     <string name="auth_right_panel_footer_text">35% van de winst gaat naar het goede doel 🧡</string>
     <string name="auth_join_community">Word lid van de community</string>
@@ -740,7 +740,7 @@
     <string name="onboarding_no_suggestions">Geen suggesties beschikbaar.</string>
     <string name="onboarding_users_selected">%1$d gebruiker(s) geselecteerd</string>
     <string name="onboarding_done_title">Je bent helemaal klaar!</string>
-    <string name="onboarding_done_subtitle">Je profiel is klaar. Laten we DuskVorn Social gaan verkennen.</string>
+    <string name="onboarding_done_subtitle">Je profiel is klaar. Laten we DuskVorn gaan verkennen.</string>
     <string name="onboarding_skip">Voorlopig overslaan</string>
     <string name="onboarding_continue">Doorgaan</string>
     <string name="onboarding_finish">Voltooien</string>
