@@ -596,7 +596,7 @@
     <string name="profile_view_photo">Vesair il maletg da %1$s</string>
     <string name="profile_upload_avatar_failed">Impussibel da chargiar si l\'avatar</string>
     <string name="profile_upload_banner_failed">Impussibel da chargiar si il banner</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Plattaforma da medias socialas svizra-europeica</string>
     <string name="auth_right_panel_footer_text">35 % dal gudogn van a la chargità 🧡</string>
     <string name="auth_join_community">Sa participar a la communitad</string>
@@ -653,7 +653,7 @@
     <string name="onboarding_no_suggestions">Naginas propostas disponiblas.</string>
     <string name="onboarding_users_selected">%1$d utilisader(s) tschernì(s)</string>
     <string name="onboarding_done_title">Tut è pront!</string>
-    <string name="onboarding_done_subtitle">Voss profil è pront. Cumenzain ad explorar DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Voss profil è pront. Cumenzain ad explorar DuskVorn.</string>
     <string name="onboarding_skip">Sursiglir per ussa</string>
     <string name="onboarding_continue">Cuntinuar</string>
     <string name="onboarding_finish">Terminar</string>
