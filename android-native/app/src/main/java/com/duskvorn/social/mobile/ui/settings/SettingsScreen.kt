@@ -150,6 +150,7 @@ fun SettingsScreen(
     onOpenAmbassadors: () -> Unit,
     onOpenFaq: () -> Unit,
     onOpenCommunityCode: () -> Unit,
+    onOpenChildSafety: () -> Unit,
     onOpenPricing: () -> Unit,
     isStaff: Boolean = false,
     onOpenAdmin: () -> Unit = {},
@@ -216,6 +217,7 @@ fun SettingsScreen(
             SettingsRow(icon = Icons.Filled.PrivacyTip, label = stringResource(R.string.legal_privacy), onClick = onOpenPrivacyPolicy)
             SettingsRow(icon = Icons.Filled.Groups, label = stringResource(R.string.legal_guidelines), onClick = onOpenGuidelines)
             SettingsRow(icon = Icons.Filled.Policy, label = stringResource(R.string.legal_community_code), onClick = onOpenCommunityCode)
+            SettingsRow(icon = Icons.Filled.Shield, label = stringResource(R.string.child_safety_standards), onClick = onOpenChildSafety)
 
             if (isStaff) {
                 SettingsRow(icon = Icons.Filled.AdminPanelSettings, label = stringResource(R.string.admin_nav_label), onClick = onOpenAdmin)
