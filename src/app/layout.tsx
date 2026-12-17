@@ -59,13 +59,9 @@ export const metadata: Metadata = {
 
   keywords: [
     "DuskVorn",
-    "DuskVorn",
     "Swiss social media",
     "Swiss social network",
     "Swiss social platform",
-    "Swiss social media",
-    "Swiss social network",
-    "Swiss social media",
     "social media Switzerland",
     "social network Switzerland",
     "privacy social media",
@@ -127,7 +123,7 @@ export const metadata: Metadata = {
       "DuskVorn: Swiss Social Platform",
 
     description:
-      "Swiss-built social media for Europe. Privacy, freedom of expression, security, and people-first communities.",
+      "Swiss-built social media for people worldwide. Privacy, freedom of expression, security, and people-first communities.",
 
     images: [`${SITE_URL}/og-image.svg`],
 
