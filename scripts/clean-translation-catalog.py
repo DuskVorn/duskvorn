@@ -184,7 +184,7 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
     tracked = subprocess.run(
         ["git", "ls-files", "-z"], cwd=ROOT, check=True,
         stdout=subprocess.PIPE,
-    ).stdout.split(b"\\0")
+    ).stdout.split(b"\0")
     changed: list[tuple[Path, str, str]] = []
     replacements = 0
     for raw in tracked:
@@ -214,7 +214,7 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
             if count:
                 replacements += count
                 after = after.replace(old, new)
-        after, count = re.subn(r"(?i)\\bzrp-red\\b", "duskvorn-red", after)
+        after, count = re.subn(r"(?i)\bzrp-red\b", "duskvorn-red", after)
         replacements += count
         after, count = re.subn(
             r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9._%@+-])",
@@ -222,7 +222,7 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
             after,
         )
         replacements += count
-        after, count = re.subn(r"(?i)\\bDuskVorn\\s+Social\\b", "DuskVorn", after)
+        after, count = re.subn(r"(?i)\bDuskVorn\s+Social\b", "DuskVorn", after)
         replacements += count
         if after != before:
             changed.append((path, before, after))
