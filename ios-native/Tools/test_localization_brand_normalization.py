@@ -98,6 +98,11 @@ def load_extra_strings():
         self.assertIn("json.loads", cleaned_ios)
         self.assertIn("{key: value for key, value in strings.items()}", cleaned_ios)
 
+        # The workflow runs the cleaner and then invokes --check. Both
+        # transformations must therefore be safe to apply more than once.
+        self.assertEqual(MODULE.remove_context_fallback(cleaned_context), cleaned_context)
+        self.assertEqual(MODULE.remove_ios_fallback(cleaned_ios), cleaned_ios)
+
 
 if __name__ == "__main__":
     unittest.main()
