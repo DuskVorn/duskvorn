@@ -3,12 +3,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
   title: "Log In",
-  description: "Log in to your DuskVorn Social account.",
+  description: "Log in to your DuskVorn account.",
   alternates: { canonical: "/login" },
   robots: { index: true, follow: true },
   ...buildSocialMetadata({
-    title: "Log In | DuskVorn Social",
-    description: "Log in to your DuskVorn Social account.",
+    title: "Log In | DuskVorn",
+    description: "Log in to your DuskVorn account.",
     path: "/login",
   }),
 };
