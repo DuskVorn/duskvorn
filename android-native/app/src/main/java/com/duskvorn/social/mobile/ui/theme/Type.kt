@@ -46,6 +46,3 @@ val DuskVornTypography = Typography(
     labelSmall = TextStyle(fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp),
 )
 
-/** Temporary compatibility alias retained until all Kotlin call sites are verified. */
-@Deprecated("Use DuskVornTypography")
-val DuskVornTypography = DuskVornTypography
