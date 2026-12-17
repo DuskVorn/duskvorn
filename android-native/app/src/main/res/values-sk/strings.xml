@@ -688,7 +688,7 @@
     <string name="profile_upload_avatar_failed">Nepodarilo sa nahrať avatar</string>
     <string name="profile_upload_banner_failed">Nepodarilo sa nahrať banner</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Švajčiarsko-európska sociálna sieť</string>
+    <string name="auth_about_subtitle">Švajčiarska sociálna platforma zameraná na ľudí, slobodu prejavu, súkromie a bezpečnosť.</string>
     <string name="auth_right_panel_footer_text">35 % zisku ide na charitu 🧡</string>
     <string name="auth_join_community">Pripojiť sa ku komunite</string>
     <string name="auth_signup_success_title">Účet bol vytvorený!</string>
