@@ -103,7 +103,7 @@ struct SettingsView: View {
                 // the FAQ, Careers, Investors or the Press Kit.
                 ForEach([
                     WebPage.about, .help, .faq, .contact,
-                    .careers, .investors, .press,
+                    .careers, .investors, .press, .childSafety,
                 ]) { page in
                     Button { openPage = page } label: {
                         Label {
