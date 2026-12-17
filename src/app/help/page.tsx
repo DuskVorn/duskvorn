@@ -1761,43 +1761,6 @@ export default function HelpPage() {
             </div>
           </div>
         </section>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-duskvorn-charcoal/45 dark:text-white/40">
-          <Link
-            href="/privacy"
-            className="hover:text-duskvorn-red transition"
-          >
-            {t("footer.privacyPolicy")}
-          </Link>
-
-          <Link
-            href="/terms"
-            className="hover:text-duskvorn-red transition"
-          >
-            {t("footer.termsOfService")}
-          </Link>
-
-          <Link
-            href="/guidelines"
-            className="hover:text-duskvorn-red transition"
-          >
-            {t("help.footer.guidelines")}
-          </Link>
-
-          <Link
-            href="/contact"
-            className="hover:text-duskvorn-red transition"
-          >
-            {t("footer.contact")}
-          </Link>
-
-          <Link
-            href="/"
-            className="hover:text-duskvorn-red transition"
-          >
-            DuskVorn
-          </Link>
-        </div>
       </div>
     </div>
   );
