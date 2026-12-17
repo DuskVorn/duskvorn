@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { SITE_URL, buildSocialMetadata } from "@/lib/seo/metadata";
 import { translations, SUPPORTED_LANGUAGES, type Language } from "@/lib/translations";
 import { getSwissIdentityCopy } from "@/lib/brand-identity";
-import { getSwissIdentityCopy } from "@/lib/brand-identity";
 
 const SUPPORTED_LANG_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
