@@ -811,27 +811,12 @@ its Xcode build jobs, which require Xcode 26+ and the iOS 26 SDK. A
 workflow being configured is not proof of a successful build; consult
 the latest GitHub Actions run for the actual result.
 
-### Last recorded CI findings (17 December 2026)
+### Build verification
 
-The PR #48 validation run exposed these unresolved failures at that time:
-
-- **Android native build:** resource compilation failed in
-  `android-native/app/src/main/res/values-rm/strings.xml` at line 618,
-  key `auth_about_subtitle`, because the string contains an invalid
-  Unicode escape sequence.
-- **iOS native checks:** `Tools/generate-localizations.py --check` could
-  not start because the Python file had a syntax error at line 449.
-  The Xcode build was skipped as a consequence.
-- **Legacy brand audit:** the audit found 24,855 user-visible legacy
-  brand strings in `src/lib/translations.ts`. The audit failed; the
-  output included many translated ZRP/ZRP Social references.
-- **Typecheck and lint:** both passed in that run. The general test job
-  was still running when its status was inspected, so no final result is
-  claimed here.
-
-These are recorded findings from that run, not a claim that later runs
-still have identical results. Check GitHub Actions for the current state.
-
+GitHub Actions is the source of truth for current build and test results.
+A configured workflow, source version number or previous successful run
+does not validate a different commit. Only a completed successful run for
+the exact commit confirms that its checks passed.
 ---
 
 ## Native applications
