@@ -695,10 +695,10 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               <button
                 onClick={() => handleRepostComment(comment)}
                 disabled={!session}
-                className={`text-xs transition flex items-center gap-1 whitespace-nowrap ${
+                className={`inline-flex min-h-11 min-w-11 justify-center px-1.5 text-xs transition items-center gap-1 whitespace-nowrap ${
                   comment.reposted
                     ? "text-green-500"
-                    : "text-gray-400 hover:text-green-500"
+                    : "text-gray-500 hover:text-green-500"
                 } disabled:opacity-50 disabled:cursor-not-allowed`}
                 title={t("action.repost")}
                 aria-label={t("action.repost")}
@@ -710,10 +710,10 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               <button
                 onClick={() => handleLikeComment(comment)}
                 disabled={!session}
-                className={`text-xs transition flex items-center gap-1 whitespace-nowrap ${
+                className={`inline-flex min-h-11 min-w-11 justify-center px-1.5 text-xs transition items-center gap-1 whitespace-nowrap ${
                   comment.liked
                     ? "text-red-500"
-                    : "text-gray-400 hover:text-red-500"
+                    : "text-gray-500 hover:text-red-500"
                 } disabled:opacity-50 disabled:cursor-not-allowed`}
                 title={t("action.like")}
                 aria-label={t("action.like")}
@@ -725,7 +725,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               <button
                 onClick={() => handleBookmarkComment(comment)}
                 disabled={!session}
-                className={`text-xs transition flex items-center gap-1 whitespace-nowrap ${
+                className={`inline-flex min-h-11 min-w-11 justify-center px-1.5 text-xs transition items-center gap-1 whitespace-nowrap ${
                   comment.bookmarked
                     ? "text-duskvorn-red"
                     : "text-gray-400 hover:text-duskvorn-red"
