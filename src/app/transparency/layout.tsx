@@ -4,12 +4,12 @@ import { buildSocialMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   title: "Moderation Transparency",
   description:
-    "Real, aggregate moderation statistics from DuskVorn Social - reports received, actions taken, and resolution times. No personal data, no post content, no usernames.",
+    "Real, aggregate moderation statistics from DuskVorn - reports received, actions taken, and resolution times. No personal data, no post content, no usernames.",
   alternates: { canonical: "/transparency" },
 
   ...buildSocialMetadata({
-    title: "Moderation Transparency | DuskVorn Social",
-    description: "Real, aggregate moderation statistics from DuskVorn Social - reports received, actions taken, and resolution times.",
+    title: "Moderation Transparency | DuskVorn",
+    description: "Real, aggregate moderation statistics from DuskVorn - reports received, actions taken, and resolution times.",
     path: "/transparency",
   }),
 };
