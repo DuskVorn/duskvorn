@@ -197,7 +197,7 @@ export default function AIChat() {
             </p>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
               <button
-                onClick={() => setInput("What is DuskVorn Social?")}
+                onClick={() => setInput("What is DuskVorn?")}
                 className="px-3 py-1.5 text-xs bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
               >
                 {t("ai.chat.suggestionWhatIsZrp")}
