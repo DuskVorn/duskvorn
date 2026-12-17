@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Language, translations, SUPPORTED_LANGUAGES, RTL_LANGUAGES, type TranslationKey } from "@/lib/translations";
 import { getSwissIdentityCopy } from "@/lib/brand-identity";
-import { getSwissIdentityCopy } from "@/lib/brand-identity";
 
 interface LanguageContextType {
   language: Language;
