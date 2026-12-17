@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
     });
     if (user?.badgeType !== "organization") {
       return NextResponse.json(
-        { error: "Only verified organizations can publish a ZRP HELP campaign. Contact support to get verified." },
+        { error: "Only verified organizations can publish a DuskVorn HELP campaign. Contact support to get verified." },
         { status: 403 }
       );
     }
