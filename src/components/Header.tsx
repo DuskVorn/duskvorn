@@ -423,7 +423,7 @@ export default function Header() {
           border/background still extend up behind the status bar
           (nothing here disables edge-to-edge), only the row holding the
           tappable controls is inset. */}
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white pt-[env(safe-area-inset-top)] dark:border-gray-800 dark:bg-duskvorn-deepBlack">
+      <header className="sticky top-0 z-50 border-b border-gray-200/80 bg-white/95 pt-[env(safe-area-inset-top)] shadow-[0_1px_0_rgba(15,15,15,0.02)] backdrop-blur-xl dark:border-gray-800/80 dark:bg-duskvorn-deepBlack/95">
         <div className="w-full max-w-[1400px] mx-auto px-3 sm:px-4">
           <div className="h-[64px] flex items-center justify-between gap-3">
 
@@ -491,7 +491,7 @@ export default function Header() {
                     }
                     placeholder={`${t("nav.search")} DuskVorn`}
                     aria-label={t("nav.search")}
-                    className="w-full h-11 ps-10 pe-4 rounded-full border border-transparent bg-gray-100 text-sm text-gray-900 placeholder:text-gray-500 transition hover:bg-gray-200/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zrp-red dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-400 dark:hover:bg-gray-700/70 dark:focus:bg-gray-800"
+                    className="w-full h-11 ps-10 pe-4 rounded-xl border border-gray-200/80 bg-gray-50 text-sm text-gray-900 placeholder:text-gray-500 transition focus:border-duskvorn-red/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red/15 dark:border-gray-700 dark:bg-gray-900/80 dark:text-white dark:placeholder:text-gray-400 dark:focus:border-duskvorn-red/50 dark:focus:bg-gray-900"
                   />
                 </div>
               </form>
@@ -508,7 +508,7 @@ export default function Header() {
               {isStaff && (
                 <Link
                   href="/admin"
-                  className="flex items-center gap-2 h-11 px-3 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-zrp-red transition"
+                  className="flex items-center gap-2 h-11 px-3 rounded-xl text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900"
                 >
                   <LayoutDashboard className="w-5 h-5" />
 
@@ -523,7 +523,7 @@ export default function Header() {
               {isJournalist && (
                 <Link
                   href="/journalist"
-                  className="flex items-center gap-2 h-11 px-3 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-zrp-red transition"
+                  className="flex items-center gap-2 h-11 px-3 rounded-xl text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900"
                 >
                   <Newspaper className="w-5 h-5" />
 
@@ -550,7 +550,7 @@ export default function Header() {
 
                     setUserMenuOpen(false);
                   }}
-                  className="flex items-center gap-2 h-11 px-3 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                  className="flex items-center gap-2 h-11 px-3 rounded-xl text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900"
                   aria-label={t("nav.language")}
                   aria-haspopup="menu"
                   aria-expanded={langMenuOpen}
@@ -576,7 +576,7 @@ export default function Header() {
                     role="menu"
                     aria-label={t("nav.language")}
                     onKeyDown={handleLanguageMenuKeyDown}
-                    className="absolute end-0 mt-2 w-44 max-h-[min(60dvh,24rem)] overflow-y-auto overscroll-contain rounded-xl border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-gray-800"
+                    className="absolute end-0 mt-2 w-48 max-h-[min(60dvh,24rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-gray-700 dark:bg-duskvorn-charcoal/95"
                   >
                     {SUPPORTED_LANGUAGES.map(
                       (lang) => (
@@ -596,7 +596,7 @@ export default function Header() {
                           className={`w-full flex items-center justify-between px-4 py-3 text-sm transition ${
                             language ===
                             lang.code
-                              ? "bg-zrp-red/10 text-zrp-red font-semibold"
+                              ? "bg-duskvorn-red/10 text-duskvorn-red font-semibold"
                               : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
                           }`}
                         >
@@ -624,7 +624,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="flex items-center justify-center w-11 h-11 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-zrp-red transition"
+                className="flex items-center justify-center w-11 h-11 rounded-xl text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900"
                 // title alone was the only name this icon-only button
                 // had. title is a last-resort fallback in the accessible
                 // name algorithm, is announced inconsistently, and never
@@ -665,12 +665,12 @@ export default function Header() {
 
                       setLangMenuOpen(false);
                     }}
-                    className="flex items-center gap-2 rounded-full px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                    className="flex items-center gap-2 rounded-xl border border-transparent px-2 py-1.5 transition-colors hover:border-gray-200 hover:bg-gray-50 dark:hover:border-gray-800 dark:hover:bg-gray-900"
                     aria-label={t("nav.profile")}
                     aria-haspopup="menu"
                     aria-expanded={userMenuOpen}
                   >
-                    <div className="w-8 h-8 rounded-full overflow-hidden bg-zrp-red/10 flex items-center justify-center text-zrp-red font-semibold">
+                    <div className="w-8 h-8 rounded-full overflow-hidden bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-semibold">
                       {session?.user
                         ?.avatarUrl ? (
                         <img
@@ -697,13 +697,13 @@ export default function Header() {
                   </button>
 
                   {userMenuOpen && (
-                    <div className="absolute end-0 mt-2 w-64 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-800">
+                    <div className="absolute end-0 mt-2 w-64 overflow-hidden rounded-2xl border border-gray-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-gray-700 dark:bg-duskvorn-charcoal/95">
 
                       {/* User information */}
 
                       <div className="px-4 py-4 border-b border-gray-200 dark:border-gray-700">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full overflow-hidden bg-zrp-red/10 flex items-center justify-center text-zrp-red font-bold">
+                          <div className="w-10 h-10 rounded-full overflow-hidden bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold">
                             {session?.user
                               ?.avatarUrl ? (
                               <img
@@ -843,7 +843,7 @@ export default function Header() {
                   <MessageSquare className="w-5 h-5" />
 
                   {unreadMessageCount > 0 && (
-                    <span className="absolute top-1 end-1 min-w-[16px] h-4 px-1 bg-zrp-red text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                    <span className="absolute top-1 end-1 min-w-[16px] h-4 px-1 bg-duskvorn-red text-white text-[9px] font-bold rounded-full flex items-center justify-center">
                       {unreadMessageCount > 9
                         ? "9+"
                         : unreadMessageCount}
@@ -865,7 +865,7 @@ export default function Header() {
                   <Bell className="w-5 h-5" />
 
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 end-1 min-w-[16px] h-4 px-1 bg-zrp-red text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                    <span className="absolute top-1 end-1 min-w-[16px] h-4 px-1 bg-duskvorn-red text-white text-[9px] font-bold rounded-full flex items-center justify-center">
                       {unreadCount > 9
                         ? "9+"
                         : unreadCount}
@@ -886,7 +886,7 @@ export default function Header() {
                   setUserMenuOpen(false);
                   setLangMenuOpen(false);
                 }}
-                className="flex items-center justify-center w-12 h-12 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-zrp-red transition"
+                className="flex items-center justify-center w-12 h-12 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-duskvorn-red transition"
                 aria-label={
                   mobileMenuOpen
                     ? t("nav.closeMenu")
@@ -937,7 +937,7 @@ export default function Header() {
                   onClick={closeMobileMenu}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-zrp-red/10 flex items-center justify-center text-zrp-red font-bold">
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-bold">
                     {session.user.avatarUrl ? (
                       <img
                         src={
@@ -1011,7 +1011,7 @@ export default function Header() {
                       <link.icon
                         className={`w-5 h-5 ${
                           active
-                            ? "text-zrp-red"
+                            ? "text-duskvorn-red"
                             : "text-gray-500 dark:text-gray-400"
                         }`}
                         strokeWidth={active ? 2.5 : 2}
@@ -1028,7 +1028,7 @@ export default function Header() {
 
                     {link.badge !== undefined &&
                       link.badge > 0 && (
-                        <span className="min-w-[22px] h-5 px-1.5 bg-zrp-red text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                        <span className="min-w-[22px] h-5 px-1.5 bg-duskvorn-red text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                           {link.badge > 9
                             ? "9+"
                             : link.badge}
@@ -1056,7 +1056,7 @@ export default function Header() {
                     onClick={closeMobileMenu}
                     className="flex items-center gap-4 px-4 py-3.5 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
                   >
-                    <LayoutDashboard className="w-5 h-5 text-zrp-red" />
+                    <LayoutDashboard className="w-5 h-5 text-duskvorn-red" />
 
                     <span className="flex-1 font-medium">
                       {t("nav.admin")}
@@ -1082,7 +1082,7 @@ export default function Header() {
                     onClick={closeMobileMenu}
                     className="flex items-center gap-4 px-4 py-3.5 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
                   >
-                    <Newspaper className="w-5 h-5 text-zrp-red" />
+                    <Newspaper className="w-5 h-5 text-duskvorn-red" />
 
                     <span className="flex-1 font-medium">
                       {t("nav.journalistDashboard")}
@@ -1464,7 +1464,7 @@ export default function Header() {
                               }}
                               className={`w-full flex items-center justify-between px-4 py-3 text-sm transition ${
                                 selected
-                                  ? "text-white bg-zrp-red font-semibold"
+                                  ? "text-white bg-duskvorn-red font-semibold"
                                   : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                               }`}
                             >
