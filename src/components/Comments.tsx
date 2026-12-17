@@ -504,14 +504,14 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
     return (
       <div
         key={comment.id}
-        className={`flex gap-3 group ${isNested ? "ml-11" : ""}`}
+        className={`flex gap-3 group ${isNested ? "ms-11" : ""}`}
       >
         {/* Avatar */}
         <Link
           href={`/profile/${comment.author.username}`}
           className="flex-shrink-0"
         >
-          <div className={`${isNested ? "w-7 h-7" : "w-8 h-8"} rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 text-sm font-semibold overflow-hidden hover:ring-2 hover:ring-zrp-red transition`}>
+          <div className={`${isNested ? "w-7 h-7" : "w-8 h-8"} rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 text-sm font-semibold overflow-hidden hover:ring-2 hover:ring-duskvorn-red transition`}>
             <img
               src={getAvatarSrc(comment.author)}
               alt={getDisplayName(comment.author)}
@@ -523,9 +523,9 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
 
         <div className="flex-1 min-w-0">
           {depth > 1 && parentAuthorUsername && (
-            <p className="text-xs text-gray-400 dark:text-gray-500 mb-0.5">
+            <p className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">
               {t("profile.replyingTo")}{" "}
-              <span className="text-zrp-red"><bdi>@{parentAuthorUsername}</bdi></span>
+              <span className="text-duskvorn-red"><bdi>@{parentAuthorUsername}</bdi></span>
             </p>
           )}
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -540,20 +540,20 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
             )}
             <Link
               href={`/profile/${comment.author.username}`}
-              className="text-xs text-gray-400 dark:text-gray-500 hover:underline"
+              className="text-xs text-gray-500 dark:text-gray-400 hover:underline"
             >
               <bdi>@{comment.author.username}</bdi>
             </Link>
-            <span className="text-xs text-gray-400 dark:text-gray-500">·</span>
-            <span className="text-xs text-gray-400 dark:text-gray-500">
+            <span className="text-xs text-gray-500 dark:text-gray-400">·</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               {timeAgo(comment.createdAt)}
             </span>
 
             {isAuthor && !isEditing && (
-              <div className="ml-auto flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="ms-auto flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
                 <button
                   onClick={() => startEdit(comment)}
-                  className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 p-1"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
                   title={t("action.edit")}
                   aria-label={t("action.edit")}
                 >
@@ -561,7 +561,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 </button>
                 <button
                   onClick={() => confirmDelete(comment.id)}
-                  className="text-gray-400 hover:text-red-500 p-1"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:text-red-500"
                   title={t("action.delete")}
                   aria-label={t("action.delete")}
                 >
@@ -570,10 +570,10 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               </div>
             )}
             {!isAuthor && session && !isEditing && (
-              <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="ms-auto opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
                 <button
                   onClick={() => openReportModal(comment.id)}
-                  className="text-gray-400 hover:text-red-500 p-1"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:text-red-500"
                   title={t("report.modalTitle")}
                   aria-label={t("report.modalTitle")}
                 >
@@ -599,14 +599,14 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 }}
                 aria-label={t("action.edit")}
                 rows={2}
-                className="flex-1 min-w-full sm:min-w-0 px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-zrp-red resize-none overflow-y-auto max-h-52"
+                className="flex-1 min-w-full sm:min-w-0 px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-duskvorn-red resize-none overflow-y-auto max-h-52"
                 autoFocus
                 maxLength={limits.postLength}
               />
               <button
                 onClick={() => saveEdit(comment.id)}
                 disabled={!editContent.trim() || editing}
-                className="flex-shrink-0 text-green-600 hover:text-green-700 p-1 disabled:opacity-50"
+                className="inline-flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center text-green-600 hover:text-green-700 disabled:opacity-50"
                 title={t("action.save")}
                 aria-label={t("action.save")}
               >
@@ -614,7 +614,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               </button>
               <button
                 onClick={cancelEdit}
-                className="flex-shrink-0 text-gray-400 hover:text-gray-600 p-1"
+                className="inline-flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center text-gray-500 hover:text-gray-700"
                 title={t("action.cancel")}
                 aria-label={t("action.cancel")}
               >
@@ -625,7 +625,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
             <>
               {comment.content && (
                 <p className="text-sm text-gray-800 dark:text-gray-200 mt-0.5 whitespace-pre-wrap break-words">
-                  <ParsedContent content={comment.content} urlClassName="text-zrp-red hover:underline break-all" />
+                  <ParsedContent content={comment.content} urlClassName="text-duskvorn-red hover:underline break-all" />
                 </p>
               )}
               {comment.imageUrl && (
@@ -655,7 +655,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               <button
                 onClick={() => handleTranslateComment(comment)}
                 disabled={translatingId === comment.id}
-                className="inline-flex items-center gap-1 text-xs text-zrp-red hover:underline disabled:opacity-60"
+                className="inline-flex items-center gap-1 text-xs text-duskvorn-red hover:underline disabled:opacity-60"
               >
                 {translatingId === comment.id ? (
                   <Loader2 className="w-3 h-3 animate-spin" />
@@ -665,12 +665,12 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 {showTranslationMap[comment.id] ? t("comment.showOriginal") : t("comment.showTranslation")}
               </button>
               {translateErrorMap[comment.id] && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                   {t("comment.translationUnavailable")}
                 </p>
               )}
               {showTranslationMap[comment.id] && translatedMap[comment.id] && (
-                <p className="text-sm text-gray-800 dark:text-gray-200 mt-1 whitespace-pre-wrap break-words border-l-2 border-gray-200 dark:border-gray-700 pl-2">
+                <p className="text-sm text-gray-800 dark:text-gray-200 mt-1 whitespace-pre-wrap break-words border-s-2 border-gray-200 dark:border-gray-700 ps-2">
                   {translatedMap[comment.id]}
                 </p>
               )}
@@ -686,7 +686,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                   setReplyImageUrl(null);
                   setReplyAttachError(null);
                 }}
-                className="text-xs text-gray-400 hover:text-zrp-red transition flex items-center gap-1 whitespace-nowrap"
+                className="inline-flex min-h-11 items-center gap-1 px-1.5 text-xs text-gray-500 hover:text-duskvorn-red transition whitespace-nowrap"
               >
                 <Reply className="w-3.5 h-3.5" />
                 {comment.replies?.length ? comment.replies.length : ""}
@@ -727,13 +727,13 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 disabled={!session}
                 className={`text-xs transition flex items-center gap-1 whitespace-nowrap ${
                   comment.bookmarked
-                    ? "text-zrp-red"
-                    : "text-gray-400 hover:text-zrp-red"
+                    ? "text-duskvorn-red"
+                    : "text-gray-400 hover:text-duskvorn-red"
                 } disabled:opacity-50 disabled:cursor-not-allowed`}
                 title={t("nav.bookmarks")}
                 aria-label={t("nav.bookmarks")}
               >
-                <Bookmark className={`w-3.5 h-3.5 ${comment.bookmarked ? "fill-zrp-red" : ""}`} />
+                <Bookmark className={`w-3.5 h-3.5 ${comment.bookmarked ? "fill-duskvorn-red" : ""}`} />
               </button>
             </div>
           )}
@@ -782,7 +782,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 // four controls onto their own second row (flex-wrap)
                 // instead; sm: and up there's room for the original
                 // single-row layout, so min-w-0 there is unchanged.
-                className="flex-1 min-w-full sm:min-w-0 px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-zrp-red focus:border-transparent resize-none overflow-y-auto max-h-52"
+                className="flex-1 min-w-full sm:min-w-0 px-3 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent resize-none overflow-y-auto max-h-52"
                 maxLength={limits.postLength}
                 autoFocus
                 onKeyDown={(e) => {
@@ -796,7 +796,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 className={`flex-shrink-0 p-1.5 transition ${
                   replyUploading || !!replyImageUrl
                     ? "cursor-not-allowed opacity-40"
-                    : "cursor-pointer text-gray-400 hover:text-zrp-red"
+                    : "cursor-pointer text-gray-400 hover:text-duskvorn-red"
                 }`}
                 title={t("comment.addImage")}
               >
@@ -824,14 +824,14 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
                 disabled={replyUploading || !!replyImageUrl}
                 title={t("composer.addGif")}
                 aria-label={t("composer.addGif")}
-                className="flex-shrink-0 p-1.5 text-gray-400 hover:text-zrp-red disabled:opacity-40 disabled:cursor-not-allowed transition"
+                className="flex-shrink-0 p-1.5 text-gray-400 hover:text-duskvorn-red disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <FileImage className="w-4 h-4" />
               </button>
               <button
                 onClick={() => handleReply(comment.id)}
                 disabled={!replyContent.trim() && !replyImageUrl}
-                className="flex-shrink-0 whitespace-nowrap px-3 py-1.5 bg-zrp-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
+                className="flex-shrink-0 whitespace-nowrap px-3 py-1.5 bg-duskvorn-red text-white rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 transition"
               >
                 {t("action.reply")}
               </button>
@@ -895,7 +895,7 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
               <button
                 onClick={loadMoreComments}
                 disabled={loadingMore}
-                className="text-sm text-zrp-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                className="text-sm text-duskvorn-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loadingMore ? t("action.loading") : t("comment.loadMore")}
               </button>
@@ -954,14 +954,14 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
             // crushing it to near-zero width on a narrow phone. Forcing
             // full-row width below sm: wraps those controls onto their
             // own row instead of squeezing the textarea.
-            className="flex-1 min-w-full sm:min-w-0 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-zrp-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none overflow-y-auto max-h-52"
+            className="flex-1 min-w-full sm:min-w-0 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl text-base focus:outline-none focus:ring-2 focus:ring-duskvorn-red focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none overflow-y-auto max-h-52"
             maxLength={limits.postLength}
           />
           <label
             className={`flex-shrink-0 p-2 transition ${
               newCommentUploading || !!newCommentImageUrl
                 ? "cursor-not-allowed opacity-40"
-                : "cursor-pointer text-gray-500 dark:text-gray-400 hover:text-zrp-red"
+                : "cursor-pointer text-gray-500 dark:text-gray-400 hover:text-duskvorn-red"
             }`}
             title={t("comment.addImage")}
           >
@@ -989,14 +989,14 @@ export default function Comments({ postId, onCommentAdded }: CommentsProps) {
             disabled={newCommentUploading || !!newCommentImageUrl}
             title={t("composer.addGif")}
             aria-label={t("composer.addGif")}
-            className="flex-shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-zrp-red disabled:opacity-40 disabled:cursor-not-allowed transition"
+            className="flex-shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-duskvorn-red disabled:opacity-40 disabled:cursor-not-allowed transition"
           >
             <FileImage className="w-5 h-5" />
           </button>
           <button
             type="submit"
             disabled={(!newComment.trim() && !newCommentImageUrl) || submitting}
-            className="flex-shrink-0 whitespace-nowrap bg-zrp-red text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center gap-1"
+            className="flex-shrink-0 whitespace-nowrap bg-duskvorn-red text-white px-4 py-1.5 rounded-full text-sm font-medium hover:bg-duskvorn-darkRed disabled:opacity-50 disabled:cursor-not-allowed transition flex items-center gap-1"
           >
             <Send className="w-4 h-4" />
             {t("action.reply")}
