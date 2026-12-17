@@ -9,7 +9,6 @@ import {
   type LegalPageId,
 } from "@/lib/legal-content";
 import { getSwissIdentityCopy, normalizeDuskVornBrand } from "@/lib/brand-identity";
-import { getSwissIdentityCopy, normalizeDuskVornBrand } from "@/lib/brand-identity";
 
 const SUPPORTED_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
 
