@@ -79,9 +79,7 @@ export async function GET(req: NextRequest, props: { params: Promise<{ page: str
     const identitySection = resolved.sections.find((section) => section.id === (page === "about" ? "swiss-identity" : "swiss-positioning"));
     if (identitySection) {
       identitySection.title = identity.title;
-      identitySection.body = identitySection.body.map((part) => part.type === "paragraph"
-        ? { ...part, text: normalizeDuskVornBrand(part.text) }
-        : part);
+      identitySection.body = [{ type: "paragraph", text: identity.subtitle }];
     }
   }
 
