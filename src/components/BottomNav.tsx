@@ -101,7 +101,7 @@ export default function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className="relative flex min-h-11 items-center justify-center flex-1 h-full min-w-0 transition-colors"
+              className="group relative flex min-h-11 items-center justify-center flex-1 h-full min-w-0 transition-colors"
               aria-label={item.label}
               aria-current={active ? "page" : undefined}
             >
