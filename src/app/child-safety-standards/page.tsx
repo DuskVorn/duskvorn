@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const LAST_UPDATED = "September 15, 2026";
+const LAST_UPDATED = "December 17, 2026";
 
 export default function ChildSafetyStandardsPage() {
   const { t } = useLanguage();
@@ -22,7 +22,7 @@ export default function ChildSafetyStandardsPage() {
             href="/"
             className="inline-flex items-center gap-2 text-white/80 hover:text-white transition font-inter text-sm mb-10"
           >
-            ← {t("help.backToZrp")}
+            ← {"DuskVorn"}
           </Link>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
