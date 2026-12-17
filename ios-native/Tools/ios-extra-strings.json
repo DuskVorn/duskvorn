@@ -7656,7 +7656,7 @@
       "ios.live.err.notRecording": "Dette rommet blir ikke tatt opp.",
       "ios.live.err.notScheduled": "Dette rommet har allerede startet eller er avsluttet.",
       "ios.live.err.recordingNotFound": "Dette opptaket er ikke lenger tilgjengelig.",
-      "ios.live.err.replayNotConfigured": "Opptak er ikke tilgjengelig ennå. Det er ikke satt opp på DuskVorns servere ennå.",
+      "ios.live.err.replayNotConfigured": "Opptak er ikke tilgjengelig ennå. Det er ikke satt opp på ZRPs servere ennå.",
       "ios.live.err.roomNotLive": "Dette rommet er ikke direkte akkurat nå.",
       "ios.live.gift.banner": "{name} sendte {gift}",
       "ios.live.gift.coins": "{n} mynter",
