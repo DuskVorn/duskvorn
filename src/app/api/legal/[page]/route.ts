@@ -92,9 +92,13 @@ export async function GET(req: NextRequest, props: { params: Promise<{ page: str
     const identitySection = resolved.sections.find((section) => section.id === "swiss-identity");
     if (identitySection) {
       identitySection.title = identity.title;
-      identitySection.body = identitySection.body.map((part) => part.type === "paragraph"
-        ? { ...part, text: normalizeDuskVornBrand(part.text) }
-        : part);
+      identitySection.body = [{ type: "paragraph", text: identity.subtitle }];
+    } else {
+      resolved.sections.push({
+        id: "swiss-identity",
+        title: identity.title,
+        body: [{ type: "paragraph", text: identity.subtitle }],
+      });
     }
   }
 
