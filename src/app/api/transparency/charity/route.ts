@@ -7,7 +7,7 @@ import { Prisma } from "@prisma/client";
 //
 // - "committed": automatically computed from the real charityAmount
 //   already recorded on completed Tip/PremiumPurchase transactions
-//   (35% of ZRP's platform fee on each, per CHARITY_PERCENTAGE in
+//   (35% of DuskVorn's platform fee on each, per CHARITY_PERCENTAGE in
 //   src/app/api/creator/tip and .../premium-purchase). This is what the
 //   35% policy owes so far - not proof it has been paid out.
 //
