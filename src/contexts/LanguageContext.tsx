@@ -99,7 +99,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = (key: TranslationKey, params?: Record<string, string | number>) => {
     const identityCopy = getSwissIdentityCopy(language);
-    const raw = key === "about.subtitle" ? identityCopy.subtitle : key === "about.swissTitle" ? identityCopy.title : normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
+    const raw = key === "about.subtitle" ? identityCopy.subtitle : key === "about.swissTitle" || key === "investors.swiss.heading" ? identityCopy.title : normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
     return interpolate(raw, params);
   };
 
@@ -110,7 +110,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         value={{
           language: "en",
           setLanguage,
-          t: (k, p) => interpolate(k === "about.subtitle" ? getSwissIdentityCopy("en").subtitle : k === "about.swissTitle" ? getSwissIdentityCopy("en").title : normalizeBrand(translations.en[k] ?? k), p),
+          t: (k, p) => interpolate(k === "about.subtitle" ? getSwissIdentityCopy("en").subtitle : k === "about.swissTitle" || k === "investors.swiss.heading" ? getSwissIdentityCopy("en").title : normalizeBrand(translations.en[k] ?? k), p),
         }}
       >
         {children}
