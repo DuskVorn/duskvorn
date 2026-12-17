@@ -603,7 +603,7 @@
     <string name="profile_upload_avatar_failed">Theip ar uaslódáil an abhatáir</string>
     <string name="profile_upload_banner_failed">Theip ar uaslódáil na banóige</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Ardán Meán Sóisialta Eorpach-Eilvéiseach</string>
+    <string name="auth_about_subtitle">Ardán sóisialta Eilvéiseach atá dírithe ar dhaoine, ar shaoirse cainte, ar phríobháideachas agus ar shlándáil.</string>
     <string name="auth_right_panel_footer_text">Téann 35% de na brabúis chuig carthanacht 🧡</string>
     <string name="auth_join_community">Téigh isteach sa phobal</string>
     <string name="auth_signup_success_title">Cuntas cruthaithe!</string>
