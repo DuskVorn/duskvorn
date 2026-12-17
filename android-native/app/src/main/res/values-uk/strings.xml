@@ -688,7 +688,7 @@
     <string name="profile_upload_avatar_failed">Не вдалося завантажити аватар</string>
     <string name="profile_upload_banner_failed">Не вдалося завантажити банер</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Швейцарсько-європейська платформа соціальних мереж</string>
+    <string name="auth_about_subtitle">Швейцарська соціальна платформа, побудована навколо людей, свободи слова, приватності та безпеки.</string>
     <string name="auth_right_panel_footer_text">35% прибутку йде на благодійність 🧡</string>
     <string name="auth_join_community">Приєднайтеся до спільноти</string>
     <string name="auth_signup_success_title">Акаунт створено!</string>
