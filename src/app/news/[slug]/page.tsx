@@ -147,7 +147,7 @@ export default async function NewsArticlePage({
     },
     publisher: {
       "@type": "Organization",
-      name: "ZRP Social",
+      name: "DuskVorn",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_URL}/logo.png`,
