@@ -9,7 +9,7 @@ export async function generateMetadata({
   const { tag } = await params;
   const cleanTag = decodeURIComponent(tag).replace(/^#/, "");
   const title = `#${cleanTag}`;
-  const description = `See posts tagged #${cleanTag} on DuskVorn Social.`;
+  const description = `See posts tagged #${cleanTag} on DuskVorn.`;
   const path = `/hashtag/${encodeURIComponent(cleanTag)}`;
 
   return {
@@ -17,7 +17,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: path },
     ...buildSocialMetadata({
-      title: `#${cleanTag} | DuskVorn Social`,
+      title: `#${cleanTag} | DuskVorn`,
       description,
       path,
     }),
