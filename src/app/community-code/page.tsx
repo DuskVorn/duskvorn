@@ -41,7 +41,7 @@ const SECTIONS = [
 ] as const;
 
 export default function CommunityCodePage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
@@ -86,7 +86,7 @@ export default function CommunityCodePage() {
               {t("communityCode.versionLabel")} {t("communityCode.version")}
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 text-sm text-white/90">
-              Mis à jour le 17 décembre 2026
+              {t("childSafety.lastUpdatedLabel")} {new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(new Date("2026-12-17T00:00:00Z"))}
             </div>
           </div>
         </div>
