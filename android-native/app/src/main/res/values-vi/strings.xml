@@ -675,7 +675,7 @@
     <string name="profile_view_photo">Xem ảnh của %1$s</string>
     <string name="profile_upload_avatar_failed">Không thể tải lên ảnh đại diện</string>
     <string name="profile_upload_banner_failed">Không thể tải lên ảnh bìa</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Nền tảng mạng xã hội châu Âu của Thụy Sĩ</string>
     <string name="auth_right_panel_footer_text">35% lợi nhuận được dùng cho mục đích từ thiện 🧡</string>
     <string name="auth_join_community">Tham gia cộng đồng</string>
@@ -732,7 +732,7 @@
     <string name="onboarding_no_suggestions">Không có gợi ý nào.</string>
     <string name="onboarding_users_selected">Đã chọn %1$d người dùng</string>
     <string name="onboarding_done_title">Bạn đã sẵn sàng!</string>
-    <string name="onboarding_done_subtitle">Hồ sơ của bạn đã sẵn sàng. Hãy cùng khám phá DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Hồ sơ của bạn đã sẵn sàng. Hãy cùng khám phá DuskVorn.</string>
     <string name="onboarding_skip">Bỏ qua lúc này</string>
     <string name="onboarding_continue">Tiếp tục</string>
     <string name="onboarding_finish">Hoàn tất</string>
