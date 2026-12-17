@@ -600,7 +600,7 @@
     <string name="profile_view_photo">Ara r-ritratt ta\' %1$s</string>
     <string name="profile_upload_avatar_failed">Falla t-tella\' tal-avatar</string>
     <string name="profile_upload_banner_failed">Falla t-tella\' tal-banner</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">Pjattaforma tal-Midja Soċjali Żvizzera-Ewropea</string>
     <string name="auth_right_panel_footer_text">35% tal-profitti jmorru għall-karità 🧡</string>
     <string name="auth_join_community">Ingħaqad mal-komunità</string>
@@ -657,7 +657,7 @@
     <string name="onboarding_no_suggestions">L-ebda suġġeriment mhux disponibbli.</string>
     <string name="onboarding_users_selected">%1$d utent(i) magħżul(a)</string>
     <string name="onboarding_done_title">Kollox lest!</string>
-    <string name="onboarding_done_subtitle">Il-profil tiegħek lest. Ejja nibdew nesploraw DuskVorn Social.</string>
+    <string name="onboarding_done_subtitle">Il-profil tiegħek lest. Ejja nibdew nesploraw DuskVorn.</string>
     <string name="onboarding_skip">Aqbeż għalissa</string>
     <string name="onboarding_continue">Kompli</string>
     <string name="onboarding_finish">Temm</string>
