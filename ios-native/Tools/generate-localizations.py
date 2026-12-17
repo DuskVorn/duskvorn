@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate the iOS app's Localizable.strings files and its L10n key enum
-from the web app's own translation dictionary.
+from the web app's own translation dictionary and canonical Swiss identity copy.
 
 DuskVorn already ships 49 officially supported languages, with real human
 translations, in src/lib/translations.ts. Retyping any of that into iOS
