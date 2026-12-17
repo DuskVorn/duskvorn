@@ -682,7 +682,7 @@
     <string name="profile_view_photo">%1$s님의 사진 보기</string>
     <string name="profile_upload_avatar_failed">아바타 업로드에 실패했어요</string>
     <string name="profile_upload_banner_failed">배너 업로드에 실패했어요</string>
-    <string name="auth_welcome_title">DuskVorn Social</string>
+    <string name="auth_welcome_title">DuskVorn</string>
     <string name="auth_about_subtitle">스위스 유럽 소셜 미디어 플랫폼</string>
     <string name="auth_right_panel_footer_text">수익의 35%가 자선단체에 기부돼요 🧡</string>
     <string name="auth_join_community">커뮤니티에 참여하세요</string>
@@ -739,7 +739,7 @@
     <string name="onboarding_no_suggestions">추천할 사용자가 없어요.</string>
     <string name="onboarding_users_selected">%1$d명 선택됨</string>
     <string name="onboarding_done_title">모든 준비가 끝났어요!</string>
-    <string name="onboarding_done_subtitle">프로필이 준비됐어요. DuskVorn Social을 둘러보러 가볼까요.</string>
+    <string name="onboarding_done_subtitle">프로필이 준비됐어요. DuskVorn을 둘러보러 가볼까요.</string>
     <string name="onboarding_skip">나중에 하기</string>
     <string name="onboarding_continue">계속</string>
     <string name="onboarding_finish">완료</string>
