@@ -38,7 +38,9 @@ class SolanaTransactionCompilerTest {
         val associatedTokenProgram = SolanaPublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL")
         val systemProgram = SolanaPublicKey("11111111111111111111111111111111")
 
-        val data = ZrpLaunchpad.encodeBuyIx(BigInteger.valueOf(1_500_000_000), BigInteger.valueOf(999_999))
+        // The verified Pump.fun buy instruction data, kept inline so this
+        // compiler test does not depend on the retired Launchpad UI module.
+        val data = hexToBytes("66063d1201daebea002f6859000000003f420f0000000000")
         val ix = CompiledInstruction(
             programId = programId,
             accounts = listOf(
@@ -78,10 +80,9 @@ class SolanaTransactionCompilerTest {
         val systemProgram = SolanaPublicKey("11111111111111111111111111111111")
         val rentSysvar = SolanaPublicKey("SysvarRent111111111111111111111111111111111")
 
-        val data = ZrpLaunchpad.encodeCreateAndBuyIx(
-            name = "Test", symbol = "TST", uri = "https://x.test/m.json",
-            initialBuyLamports = BigInteger.valueOf(2_000_000_000), minTokensOut = BigInteger.ONE,
-        )
+        // The verified create-and-buy instruction data, using the exact
+        // Borsh string/amount encoding from the reference transaction.
+        val data = hexToBytes("45a6cc9138421c790400000054657374030000005453541500000068747470733a2f2f782e746573742f6d2e6a736f6e00943577000000000100000000000000")
         val ix = CompiledInstruction(
             programId = programId,
             accounts = listOf(
@@ -130,4 +131,7 @@ class SolanaTransactionCompilerTest {
         assertEquals(0xca, result[accountCountOffset].toInt() and 0xFF)
         assertEquals(0x01, result[accountCountOffset + 1].toInt() and 0xFF)
     }
+    private fun hexToBytes(hex: String): ByteArray =
+        hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+
 }
