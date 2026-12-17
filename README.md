@@ -658,7 +658,7 @@ been eliminated or exhaustively verified under production load.
 
 ### Requirements
 
-- Node.js 20 or newer (CI builds on Node 22)
+- Node.js 24.12.x (the repository engine range is `>=24.12.0 <25.0.0`; CI uses 24.12.0)
 - A PostgreSQL database
 - A Redis instance (rate limiting degrades to a per-instance in-process
   limiter when Redis is unavailable, which is a fallback, not a
