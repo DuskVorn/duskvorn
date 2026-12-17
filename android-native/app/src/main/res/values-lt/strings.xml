@@ -688,7 +688,7 @@
     <string name="profile_upload_avatar_failed">Nepavyko įkelti avataro</string>
     <string name="profile_upload_banner_failed">Nepavyko įkelti reklamjuostės</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Šveicariška-europietiška socialinės medijos platforma</string>
+    <string name="auth_about_subtitle">Šveicariška socialinė platforma, kurioje svarbiausia žmonės, žodžio laisvė, privatumas ir saugumas.</string>
     <string name="auth_right_panel_footer_text">35 % pelno skiriama labdarai 🧡</string>
     <string name="auth_join_community">Prisijunkite prie bendruomenės</string>
     <string name="auth_signup_success_title">Paskyra sukurta!</string>
