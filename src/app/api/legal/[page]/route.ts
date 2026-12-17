@@ -71,11 +71,13 @@ export async function GET(req: NextRequest, props: { params: Promise<{ page: str
   const config = LEGAL_CONFIGS[page];
   const resolved = resolvePage(config, lang);
 
-  if (page === "about") {
+  if (page === "about" || page === "investors") {
     const identity = getSwissIdentityCopy(lang);
-    resolved.title = identity.title;
-    resolved.subtitle = identity.subtitle;
-    const identitySection = resolved.sections.find((section) => section.id === "swiss-identity");
+    if (page === "about") {
+      resolved.title = identity.title;
+      resolved.subtitle = identity.subtitle;
+    }
+    const identitySection = resolved.sections.find((section) => section.id === (page === "about" ? "swiss-identity" : "swiss-positioning"));
     if (identitySection) {
       identitySection.title = identity.title;
       identitySection.body = identitySection.body.map((part) => part.type === "paragraph"
