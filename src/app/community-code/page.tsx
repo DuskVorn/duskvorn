@@ -56,7 +56,7 @@ export default function CommunityCodePage() {
             href="/"
             className="inline-flex items-center gap-2 text-white/80 hover:text-white transition font-inter text-sm mb-10"
           >
-            ← {t("help.backToZrp")}
+            ← DuskVorn
           </Link>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -86,7 +86,7 @@ export default function CommunityCodePage() {
               {t("communityCode.versionLabel")} {t("communityCode.version")}
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 text-sm text-white/90">
-              {t("communityCode.publishedLabel")} {t("communityCode.versionDate")}
+              Mis à jour le 17 décembre 2026
             </div>
           </div>
         </div>
