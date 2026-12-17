@@ -676,7 +676,7 @@
     <string name="profile_upload_avatar_failed">అవతార్‌ను అప్‌లోడ్ చేయడంలో విఫలమైంది</string>
     <string name="profile_upload_banner_failed">బ్యానర్‌ను అప్‌లోడ్ చేయడంలో విఫలమైంది</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">స్విస్ యూరోపియన్ సోషల్ మీడియా ప్లాట్‌ఫామ్</string>
+    <string name="auth_about_subtitle">ప్రజలు, భావప్రకటనా స్వేచ్ఛ, గోప్యత మరియు భద్రతకు ప్రాధాన్యతనిచ్చే స్విస్ సామాజిక వేదిక.</string>
     <string name="auth_right_panel_footer_text">35% లాభాలు చారిటీకి వెళ్తాయి 🧡</string>
     <string name="auth_join_community">కమ్యూనిటీలో చేరండి</string>
     <string name="auth_signup_success_title">ఖాతా క్రియేట్ చేయబడింది!</string>
