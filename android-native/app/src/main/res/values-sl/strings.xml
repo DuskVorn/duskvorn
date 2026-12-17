@@ -688,7 +688,7 @@
     <string name="profile_upload_avatar_failed">Nalaganje avatarja ni uspelo</string>
     <string name="profile_upload_banner_failed">Nalaganje pasice ni uspelo</string>
     <string name="auth_welcome_title">DuskVorn</string>
-    <string name="auth_about_subtitle">Švicarsko-evropska platforma družbenih medijev</string>
+    <string name="auth_about_subtitle">Švicarska družbena platforma, osredotočena na ljudi, svobodo izražanja, zasebnost in varnost.</string>
     <string name="auth_right_panel_footer_text">35 % dobička gre v dobrodelne namene 🧡</string>
     <string name="auth_join_community">Pridružite se skupnosti</string>
     <string name="auth_signup_success_title">Račun ustvarjen!</string>
