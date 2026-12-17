@@ -32,9 +32,12 @@ const BADGE_STYLES: Record<
 export default function VerifiedBadge({ badgeType, className = "" }: VerifiedBadgeProps) {
   const { t } = useLanguage();
 
-  if (!badgeType || !BADGE_STYLES[badgeType]) return null;
+  // Backward compatibility for the founder badge value stored before
+  // the canonical badge enum ("team") was applied.
+  const normalizedBadgeType = badgeType === "DuskVorn Team" ? "team" : badgeType;
+  if (!normalizedBadgeType || !BADGE_STYLES[normalizedBadgeType]) return null;
 
-  const { color, labelKey, icon: Icon } = BADGE_STYLES[badgeType];
+  const { color, labelKey, icon: Icon } = BADGE_STYLES[normalizedBadgeType];
   // Cast: these keys are added to the TranslationKey union by translations.ts
   // in a coordinated merge (see /tmp/i18n/newkeys_verifiedbadge.json) rather
   // than edited here directly.
