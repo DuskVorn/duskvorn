@@ -2681,4 +2681,5 @@
         <item quantity="one">%1$d 个金币</item>
         <item quantity="other">%1$d 个金币</item>
     </plurals>
+    <string name="child_safety_standards">儿童安全标准</string>
 </resources>
