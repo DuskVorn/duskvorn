@@ -91,6 +91,13 @@ jobs:
       # sdkmanager was never found either way. This installs the SDK
       # command-line tools directly from Google's official download
       # instead of depending on runner-image internals at all.
+      # Persist Gradle distributions and resolved dependencies between CI runs.
+      # This reduces repeated Maven Central traffic and helps avoid upstream 429s.
+      - name: Set up Gradle and restore dependency cache
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+
       - name: Install Android SDK cmdline-tools
         run: |
           ANDROID_SDK_ROOT="${ANDROID_HOME:-$HOME/android-sdk}"
