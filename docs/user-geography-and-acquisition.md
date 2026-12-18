@@ -7,7 +7,7 @@ geo/acquisition/discovery system (`src/app/api/auth/register/route.ts`,
 without fabrication: **where do DuskVorn users come from, and what do we do with
 that fact?**
 
-It does not duplicate `CLAUDE.md`'s architecture overview; it only covers the
+It does not duplicate `docs/engineering-guide.md`'s architecture overview; it only covers the
 system built for this mission.
 
 ## 1. What data is collected, and why
