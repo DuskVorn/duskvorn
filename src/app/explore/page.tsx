@@ -131,24 +131,24 @@ export default function ExplorePage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto py-4 px-4">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-4 sm:px-6 sm:pt-6">
       <PageHeader
         icon={Sparkles}
         title={t("explore.title")}
         back={() => router.push("/")}
-        className="-mx-4 mb-4"
+        className="-mx-4 mb-5 border-b border-gray-200/80 pb-4 dark:border-gray-800/80 sm:mb-6"
       />
 
-      <div className="flex gap-1 border-b border-gray-200 dark:border-white/10 mb-6 -mt-2">
+      <div className="mb-6 -mt-1 flex gap-1 rounded-2xl border border-gray-200 bg-gray-50 p-1 dark:border-gray-800 dark:bg-white/[0.03]">
         {TABS.map((tb) => (
           <button
             key={tb.key}
             type="button"
             onClick={() => setTab(tb.key)}
-            className={`flex-1 py-3 text-sm font-bold border-b-2 transition ${
+            className={`min-h-11 flex-1 rounded-xl px-2 py-3 text-sm font-semibold transition-colors ${
               tab === tb.key
-                ? "border-duskvorn-red text-gray-950 dark:text-white"
-                : "border-transparent text-gray-500 dark:text-white/50"
+                ? "bg-white text-duskvorn-red shadow-sm dark:bg-white/[0.09] dark:text-white"
+                : "border-transparent text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
             }`}
           >
             {tb.label}
@@ -157,7 +157,7 @@ export default function ExplorePage() {
       </div>
 
       {error && (
-        <div role="alert" aria-live="polite" className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 mb-4">
+        <div role="alert" aria-live="polite" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200">
           {error}
         </div>
       )}
@@ -170,7 +170,7 @@ export default function ExplorePage() {
         ) : posts.length === 0 ? (
           <EmptyState icon={tab === "trending" ? TrendingUp : Sparkles} title={t("explore.noTrending")} />
         ) : (
-          <div className="space-y-4">
+          <div className="divide-y divide-gray-200/80 dark:divide-gray-800/80">
             {posts.map((post) => (
               <PostCard key={post.id} post={post} onUpdate={() => fetchPosts(tab === "trending" ? "trending" : "forYou")} />
             ))}
@@ -180,14 +180,14 @@ export default function ExplorePage() {
 
       {tab === "people" && (
         <div>
-          <form onSubmit={submitPeopleSearch} className="relative mb-4">
+          <form onSubmit={submitPeopleSearch} role="search" className="relative mb-5">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               value={peopleQuery}
               onChange={(e) => setPeopleQuery(e.target.value)}
               placeholder={t("explore.people.searchPlaceholder")}
               aria-label={t("explore.people.searchPlaceholder")}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-transparent focus:border-duskvorn-red/40 outline-none text-sm"
+              className="min-h-12 w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-500 focus:border-duskvorn-red/50 focus:ring-2 focus:ring-duskvorn-red/10 dark:border-gray-800 dark:bg-duskvorn-charcoal dark:text-white dark:placeholder:text-gray-400"
             />
           </form>
           {loading ? (
@@ -201,12 +201,12 @@ export default function ExplorePage() {
               body={peopleQuery.trim().length >= 2 ? t("explore.people.emptyBody") : undefined}
             />
           ) : (
-            <div className="space-y-1">
+            <div className="divide-y divide-gray-200/80 dark:divide-gray-800/80">
               {people.map((p) => (
                 <Link
                   key={p.id}
                   href={`/profile/${p.username}`}
-                  className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50 dark:hover:bg-white/[0.04]"
+                  className="flex min-h-[68px] items-center gap-3 px-3 py-3 transition-colors hover:bg-gray-50 dark:hover:bg-white/[0.04]"
                 >
                   <img src={p.avatarUrl || "/default-avatar.png"} alt="" className="w-11 h-11 rounded-full object-cover shrink-0" />
                   <div className="min-w-0">
@@ -229,12 +229,12 @@ export default function ExplorePage() {
           <EmptyState icon={Users} title={t("communities.emptyTitle")} body={t("communities.emptyBody")} />
         ) : (
           <div>
-            <div className="space-y-2 mb-4">
+            <div className="mb-5 divide-y divide-gray-200/80 dark:divide-gray-800/80">
               {communities.map((c) => (
                 <Link
                   key={c.id}
                   href={`/communities/${c.id}`}
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-duskvorn-red/30 transition"
+                  className="flex min-h-[76px] items-center justify-between gap-3 px-3 py-4 transition-colors hover:bg-gray-50 dark:hover:bg-white/[0.04]"
                 >
                   <div className="min-w-0">
                     <div className="font-bold truncate">{c.name}</div>
@@ -246,7 +246,7 @@ export default function ExplorePage() {
                 </Link>
               ))}
             </div>
-            <Link href="/communities" className="text-sm font-bold text-duskvorn-red">
+            <Link href="/communities" className="inline-flex min-h-11 items-center text-sm font-semibold text-duskvorn-red hover:underline">
               {t("communities.title")} →
             </Link>
           </div>
