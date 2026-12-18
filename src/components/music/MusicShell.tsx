@@ -254,7 +254,7 @@ export default function MusicShell() {
                     <Play className="w-4 h-4 fill-current" /> {t("music.shell.playSomething")}
                   </button>
                   <Link href="/music/discover?region=europe" className="h-12 px-6 rounded-full border border-white/15 bg-white/[0.045] hover:bg-white/10 text-white font-semibold text-sm flex items-center gap-2 transition">
-                    <Compass className="w-4 h-4" /> Explore Europe <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                    <Compass className="w-4 h-4" /> {t("music.shell.discoverMusicTitle")} <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                   </Link>
                   {current && dismissed && <button type="button" onClick={resume} className="h-12 px-4 rounded-full border border-white/10 bg-black/25 text-white/75 text-sm flex items-center gap-2 hover:bg-white/10 transition"><Play className="w-4 h-4" /> {t("music.player.continueListening")}</button>}
                 </div>
