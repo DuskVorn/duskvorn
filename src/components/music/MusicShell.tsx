@@ -63,11 +63,11 @@ function TrackRow({ tracks, onPlay, onLike }: { tracks: MusicTrack[]; onPlay: (t
             </button>
             <div className="mt-3 flex items-start gap-2">
               <div className="min-w-0 flex-1">
-                <div className="text-[14px] font-semibold text-white truncate">{track.title}</div>
-                <div className="text-xs text-white/45 truncate mt-1">{track.artist.displayName}</div>
+                <div className="text-[14px] font-semibold text-gray-900 dark:text-white truncate">{track.title}</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400 truncate mt-1">{track.artist.displayName}</div>
               </div>
               {onLike && (
-                <button type="button" onClick={() => onLike(track.id)} className="shrink-0 w-8 h-8 -mt-1 rounded-full text-white/40 hover:text-duskvorn-red hover:bg-white/5 flex items-center justify-center transition" aria-label={track.liked ? t("music.common.unlike") : t("music.common.like")}>
+                <button type="button" onClick={() => onLike(track.id)} className="shrink-0 w-8 h-8 -mt-1 rounded-full text-gray-400 dark:text-white/40 hover:text-duskvorn-red hover:bg-gray-100 dark:hover:bg-white/5 flex items-center justify-center transition" aria-label={track.liked ? t("music.common.unlike") : t("music.common.like")}>
                   <Heart className={`w-4 h-4 ${track.liked ? "fill-duskvorn-red text-duskvorn-red" : ""}`} />
                 </button>
               )}
@@ -82,8 +82,8 @@ function TrackRow({ tracks, onPlay, onLike }: { tracks: MusicTrack[]; onPlay: (t
 function SectionHeading({ title, href, t }: { title: string; href: string; t: (k: any, v?: any) => string }) {
   return (
     <div className="flex items-center justify-between mb-3">
-      <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">{title}</h2>
-      <Link href={href} className="text-[11px] uppercase tracking-[0.18em] font-bold text-white/45 hover:text-duskvorn-red transition shrink-0">
+      <h2 className="text-xl sm:text-2xl font-black tracking-tight text-gray-950 dark:text-white">{title}</h2>
+      <Link href={href} className="text-[11px] uppercase tracking-[0.18em] font-bold text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition shrink-0">
         {t("music.shell.seeAll")}
       </Link>
     </div>
@@ -196,7 +196,7 @@ export default function MusicShell() {
   return (
     <div className="music-theme-root min-h-screen bg-[#080808] text-white pb-32">
       {/* DuskVorn Music — editorial navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
+      <header className="music-dark-chrome sticky top-0 z-40 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-7">
           <div className="h-[76px] flex items-center gap-4 sm:gap-8">
             <Link href="/music" className="flex items-center gap-3 shrink-0" aria-label="DuskVorn Music home">
@@ -205,7 +205,7 @@ export default function MusicShell() {
                 <span className="absolute -inset-1 rounded-[17px] border border-duskvorn-red/30" />
               </div>
               <div className="hidden sm:block leading-none">
-                <div className="text-[15px] font-black tracking-[-0.04em] text-white">DUSKVORN<span className="text-duskvorn-red">.</span></div>
+                <div className="music-brand-wordmark text-[15px] font-black tracking-[-0.04em] text-white"><span className="music-brand-dusk">Dusk</span><span className="music-brand-vorn text-duskvorn-red">Vorn</span><span className="text-duskvorn-red">.</span></div>
                 <div className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-white/40">{t("music.shell.tagline")}</div>
               </div>
             </Link>
@@ -230,7 +230,7 @@ export default function MusicShell() {
       <div className="music-theme-content min-h-screen bg-[#080808] text-white pb-36 selection:bg-duskvorn-red/40">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-7 pt-7 sm:pt-10 space-y-12 sm:space-y-16">
           {/* Cinematic editorial hero */}
-          <section className="relative isolate overflow-hidden min-h-[430px] sm:min-h-[470px] rounded-[28px] sm:rounded-[36px] bg-[#101010] border border-white/[0.09]">
+          <section className="music-hero relative isolate overflow-hidden min-h-[430px] sm:min-h-[470px] rounded-[28px] sm:rounded-[36px] bg-[#101010] border border-white/[0.09]">
             <div className="absolute inset-0 -z-20">
               <img src={featuredCover} alt="" className="w-full h-full object-cover opacity-[0.19] blur-[2px] scale-105" />
             </div>
