@@ -2642,4 +2642,5 @@
         <item quantity="many">%1$d mbonn</item>
         <item quantity="other">%1$d bonn</item>
     </plurals>
+    <string name="child_safety_standards">Caighdeáin sábháilteachta leanaí</string>
 </resources>
