@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d కాయిన్</item>
         <item quantity="other">%1$d కాయిన్లు</item>
     </plurals>
+    <string name="child_safety_standards">పిల్లల భద్రతా ప్రమాణాలు</string>
 </resources>
