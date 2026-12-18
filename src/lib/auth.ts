@@ -5,6 +5,7 @@ import AppleProvider from "next-auth/providers/apple";
 import { prisma } from "./db";
 import bcrypt from "bcryptjs";
 import { getFeatureStatus, FeatureStatus } from "./permissions";
+import { resolveCountryFromIp } from "./geo/ip-lookup";
 import { checkRateLimitKey, getClientIpFromHeaders } from "./rate-limit";
 import { getAppleClientSecret } from "./apple-client-secret";
 import { applyAuthStateToToken, getUserAuthState } from "./auth-state";
@@ -234,7 +235,8 @@ async function generateUniqueUsername(base: string): Promise<string> {
 export async function findOrCreateOAuthUser(
   email: string,
   name: string | null | undefined,
-  image: string | null | undefined
+  image: string | null | undefined,
+  signupIp?: string | null
 ): Promise<VerifiedCredentialsUser | null> {
   const normalizedEmail = email.toLowerCase();
   // The platform owner is configured only by the server-side Railway
@@ -340,6 +342,9 @@ export async function findOrCreateOAuthUser(
       role: isPlatformOwner ? "ADMIN" : "USER",
       isAdmin: isPlatformOwner,
       onboardingCompleted: false,
+      // Store only the ISO country code; the raw IP is used for this
+      // in-memory lookup and is never persisted.
+      signupCountryCode: signupIp ? resolveCountryFromIp(signupIp) : null,
     },
     select,
   });
