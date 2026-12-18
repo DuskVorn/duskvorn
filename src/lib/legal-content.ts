@@ -378,24 +378,6 @@ export const TERMS_CONFIG: PageConfig = {
       ],
     },
     {
-      id: "launchpad",
-      number: "15",
-      title: ["terms.h.launchpad"],
-      body: [
-        P("terms.launchpad.p1"),
-        P("terms.launchpad.p2"),
-        CALLOUT("terms.launchpad.calloutBold", "terms.launchpad.calloutText"),
-        BULLETS(
-          ["terms.launchpad.item1"],
-          ["terms.launchpad.item2"],
-          ["terms.launchpad.item3"],
-          ["terms.launchpad.item4"],
-          ["terms.launchpad.item5"]
-        ),
-        P("terms.launchpad.availabilityText"),
-      ],
-    },
-    {
       id: "changes",
       number: "16",
       title: ["terms.h.changes"],
