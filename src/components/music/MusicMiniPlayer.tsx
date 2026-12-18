@@ -70,10 +70,15 @@ export default function MusicMiniPlayer() {
     <>
       {/* Expanded Now Playing */}
       {expanded && (
-        <div className="fixed inset-0 z-[10000] bg-black text-white overflow-y-auto">
-          <div className="min-h-full flex flex-col">
+        <div className="fixed inset-0 z-[10000] bg-[#070707] text-white overflow-y-auto isolate">
+          <div className="min-h-full flex flex-col relative">
+            <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+              <img src={cover} alt="" className="w-full h-full object-cover opacity-[0.12] blur-[90px] scale-125" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/70 via-[#080808]/95 to-[#080808]" />
+              <div className="absolute -top-40 start-1/2 -translate-x-1/2 w-[620px] h-[620px] rounded-full bg-duskvorn-red/15 blur-[140px]" />
+            </div>
             {/* Top bar */}
-            <div className="flex items-center justify-between px-5 pt-[max(18px,env(safe-area-inset-top))] pb-4">
+            <div className="flex items-center justify-between px-5 sm:px-8 pt-[max(18px,env(safe-area-inset-top))] pb-4 max-w-[1100px] w-full mx-auto">
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
@@ -104,7 +109,7 @@ export default function MusicMiniPlayer() {
 
             {/* Artwork */}
             <div className="flex-1 flex flex-col justify-center px-6 py-6">
-              <div className="relative mx-auto w-full max-w-[430px] aspect-square">
+              <div className="relative mx-auto w-full max-w-[min(68vw,460px)] sm:max-w-[420px] aspect-square">
                 <div className="absolute inset-4 rounded-[32px] bg-duskvorn-red/20 blur-3xl" />
 
                 <img
@@ -117,10 +122,10 @@ export default function MusicMiniPlayer() {
               </div>
 
               {/* Track information */}
-              <div className="max-w-[500px] w-full mx-auto mt-8">
+              <div className="max-w-[500px] w-full mx-auto mt-7 sm:mt-9">
                 <div className="flex items-center gap-4">
                   <div className="min-w-0 flex-1">
-                    <h1 className="text-2xl sm:text-3xl font-bold truncate">
+                    <h1 className="text-3xl sm:text-4xl font-black tracking-[-0.045em] truncate">
                       {current.title}
                     </h1>
 
@@ -182,7 +187,7 @@ export default function MusicMiniPlayer() {
                 </div>
 
                 {/* Main controls */}
-                <div className="flex items-center justify-between mt-7">
+                <div className="flex items-center justify-between mt-8">
                   <button
                     type="button"
                     onClick={toggleShuffle}
@@ -210,7 +215,7 @@ export default function MusicMiniPlayer() {
                     onClick={() =>
                       playing ? pause() : play()
                     }
-                    className="relative w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-duskvorn-red flex items-center justify-center shadow-[0_0_45px_rgba(220,38,38,0.35)] active:scale-95 transition"
+                    className="relative w-[72px] h-[72px] sm:w-[82px] sm:h-[82px] rounded-full bg-duskvorn-red flex items-center justify-center shadow-[0_0_55px_rgba(255,45,45,0.4)] hover:scale-[1.04] active:scale-95 transition"
                     aria-label={playing ? t("music.common.pause") : t("music.common.play")}
                     aria-busy={buffering}
                   >
@@ -339,9 +344,9 @@ export default function MusicMiniPlayer() {
 
       {/* Mini Player */}
       {!expanded && (
-        <div className="fixed bottom-[64px] lg:bottom-0 inset-x-0 lg:start-64 z-[9998]">
-          <div className="mx-auto max-w-[1200px] px-2 sm:px-3">
-            <div className="relative overflow-hidden rounded-2xl lg:rounded-none border border-white/10 bg-duskvorn-deepBlack/95 backdrop-blur-2xl shadow-[0_-10px_40px_rgba(0,0,0,0.25)]">
+        <div className="fixed bottom-[calc(64px+env(safe-area-inset-bottom))] lg:bottom-0 inset-x-0 lg:start-64 z-[9998] px-2 sm:px-4 lg:px-0">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="relative overflow-hidden rounded-[20px] lg:rounded-t-[22px] border border-white/[0.12] bg-[#101010]/95 backdrop-blur-2xl shadow-[0_-16px_60px_rgba(0,0,0,0.5)]">
               {/* Progress line */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-white/10">
                 <div
@@ -354,7 +359,7 @@ export default function MusicMiniPlayer() {
                 />
               </div>
 
-              <div className="flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2">
+              <div className="flex items-center gap-2 sm:gap-4 px-2.5 sm:px-5 py-2.5">
                 {/* Artwork */}
                 <button
                   type="button"
@@ -365,7 +370,7 @@ export default function MusicMiniPlayer() {
                   <img
                     src={cover}
                     alt=""
-                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover"
+                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-[12px] object-cover ring-1 ring-white/10"
                   />
                 </button>
 
