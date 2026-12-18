@@ -979,14 +979,17 @@ they are not automatically released when the web application is published.
 Android and iOS maintain independent version numbers and release cadences;
 they are not automatically released when the web application is published.
 
-- `android-native/` records source values of versionCode `35` and
-  versionName `4.0.29`. These values do not prove that a build has been
-  uploaded to Google Play or released.
-- `android/` (the Capacitor shell being superseded) retains its original
-  placeholder versionCode `1` / versionName `1.0`.
-- `ios-native/` currently records `MARKETING_VERSION 1.0.0` and
-  `CURRENT_PROJECT_VERSION 1`; these values do not indicate an App Store
-  release.
+- `android-native/` is set for DuskVorn's first public marketing
+  version, `1.0.0`. Its internal Google Play `versionCode` is `36`,
+  because the same application ID has prior ZRP-era/testing upload history
+  and Play requires this number to increase monotonically. The internal
+  code is not the user-facing app version.
+- `ios-native/` is already set to `MARKETING_VERSION 1.0.0` and
+  `CURRENT_PROJECT_VERSION 1` for DuskVorn's first native iOS release.
+- `android/` and `ios/` are legacy Capacitor shells being superseded;
+  their placeholder version values are not the native release versions.
+  These source settings do not, by themselves, mean either app has been
+  uploaded to a store or released.
 
 When a platform is ready, its release will be documented with the exact
 version, publication status and corresponding release notes.
