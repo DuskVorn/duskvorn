@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d ኮይን</item>
         <item quantity="other">%1$d ኮይኖች</item>
     </plurals>
+    <string name="child_safety_standards">የሕፃናት ደህንነት መስፈርቶች</string>
 </resources>
