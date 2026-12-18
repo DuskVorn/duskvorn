@@ -50,11 +50,6 @@
 -keep class livekit.** { *; }
 -dontwarn livekit.**
 
-# ---------------------------------------------------------------------------
-# Solana (Mobile Wallet Adapter, DuskVorn Launchpad)
-# ---------------------------------------------------------------------------
--keep class com.solana.** { *; }
--dontwarn com.solana.**
 
 # The Mobile Wallet Adapter client's buffer shim (com.funkatronics.buffer,
 # a transitive dependency, not imported directly anywhere in this app) calls
