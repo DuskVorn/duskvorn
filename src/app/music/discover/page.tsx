@@ -82,9 +82,9 @@ function MusicDiscoverPageInner() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] text-gray-950 dark:text-white pb-32">
-      <header className="sticky top-0 z-30 border-b border-gray-200/70 dark:border-white/10 bg-white/85 dark:bg-[#050505]/85 backdrop-blur-2xl">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
+    <div className="dark min-h-screen bg-[#080808] text-white pb-36">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-3 flex items-center gap-3">
           <Link href="/music" className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10" aria-label={t("music.common.backToMusic")}>
             <ArrowLeft className="w-5 h-5 rtl:-scale-x-100" />
           </Link>
@@ -100,13 +100,13 @@ function MusicDiscoverPageInner() {
               }}
               placeholder={t("music.discover.searchPlaceholder")}
               aria-label={t("music.discover.searchPlaceholder")}
-              className="w-full h-10 pl-11 pr-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
+              className="w-full h-10 pl-11 pr-4 rounded-full bg-white/[0.055] text-white placeholder:text-white/35 border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
             />
           </div>
         </div>
       </header>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-6 sm:py-8 space-y-8">
         {genres.length > 0 && (
           <section>
             <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold mb-3">{t("music.discover.browseByGenre")}</div>
