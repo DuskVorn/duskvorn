@@ -333,15 +333,15 @@ export default function NotificationsPage() {
   const hasUnread = notifications.some((n) => !n.read);
 
   return (
-    <div className="max-w-2xl mx-auto py-4 px-4">
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("notifications.title")}</h1>
+    <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-4 sm:px-6 sm:pt-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-gray-200/80 pb-4 dark:border-gray-800/80 sm:mb-6">
+        <h1 className="text-xl font-semibold tracking-tight text-gray-950 dark:text-white sm:text-2xl">{t("notifications.title")}</h1>
 
         {hasUnread && (
           <button
             type="button"
             onClick={markAllAsRead}
-            className="text-sm font-medium text-duskvorn-red hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-duskvorn-red hover:underline"
           >
             {t("notifications.markAllRead")}
           </button>
@@ -349,28 +349,28 @@ export default function NotificationsPage() {
       </div>
 
       {/* ─── Filter tabs ─────────────────────────────────────────────── */}
-      <div className="flex border-b border-gray-200 dark:border-gray-800 mb-4">
+      <div className="mb-5 flex gap-1 rounded-2xl border border-gray-200 bg-gray-50 p-1 dark:border-gray-800 dark:bg-white/[0.03]">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`relative flex-1 flex items-center justify-center gap-1.5 py-3 text-sm font-medium transition ${
+            className={`min-h-11 flex-1 rounded-xl px-2 py-3 text-sm font-semibold transition-colors ${
               activeTab === tab.id
-                ? "text-gray-900 dark:text-white"
-                : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+                ? "bg-white text-gray-950 shadow-sm dark:bg-white/[0.09] dark:text-white"
+                : "text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
             }`}
           >
             {tab.id === "verified" && <BadgeCheck className="w-4 h-4" />}
             {tab.label}
             {activeTab === tab.id && (
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-1 bg-duskvorn-red rounded-full" />
+              <span className="sr-only">{t("notifications.title")}</span>
             )}
           </button>
         ))}
       </div>
 
       {fetchError ? (
-        <div className="rounded-2xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-6 text-center">
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-center dark:border-red-900/60 dark:bg-red-950/30 sm:p-6">
           <p className="text-red-700 dark:text-red-400 font-semibold">
             {t("feed.tryAgain")}
           </p>
@@ -392,7 +392,7 @@ export default function NotificationsPage() {
           body={t("notifications.emptyDesc")}
         />
       ) : (
-        <div className="space-y-2">
+        <div className="divide-y divide-gray-200/80 border-y border-gray-200/80 dark:divide-gray-800/80 dark:border-gray-800/80">
           {grouped.map((g) => {
             // Announcements render as their own card shape (DuskVorn sender,
             // a real title + body + optional image, optional action
@@ -410,10 +410,10 @@ export default function NotificationsPage() {
               const linkKind = classifyAnnouncementActionUrl(ann.actionUrl);
               const isInternalLink = linkKind === "internal";
               const isExternalLink = linkKind === "external";
-              const cardClasses = `bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border transition ${
+              const cardClasses = `bg-white px-3 py-4 transition-colors dark:bg-duskvorn-deepBlack sm:px-4 ${
                 g.read
                   ? "border-gray-200 dark:border-gray-800"
-                  : "border-blue-200 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-900/10"
+                  : "bg-duskvorn-red/[0.035] dark:bg-duskvorn-red/[0.07]"
               }`;
               const content = (
                 <div className="flex items-start gap-3">
@@ -429,7 +429,7 @@ export default function NotificationsPage() {
                     )}
                     <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">{timeAgo(g.latestDate)}</p>
                   </div>
-                  {!g.read && <div className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0 mt-2" />}
+                  {!g.read && <div className="w-2 h-2 rounded-full bg-duskvorn-red flex-shrink-0 mt-2" />}
                 </div>
               );
 
@@ -481,15 +481,15 @@ export default function NotificationsPage() {
             return (
               <div
                 key={g.key}
-                className={`bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm p-4 border transition ${
+                className={`bg-white px-3 py-4 transition-colors dark:bg-duskvorn-deepBlack sm:px-4 ${
                   g.read
                     ? "border-gray-200 dark:border-gray-800"
-                    : "border-blue-200 dark:border-blue-900 bg-blue-50/30 dark:bg-blue-900/10"
+                    : "bg-duskvorn-red/[0.035] dark:bg-duskvorn-red/[0.07]"
                 }`}
               >
                 <div className="flex items-start gap-3">
                   {/* ─── Avatar stack ───────────────────────────────── */}
-                  <Link href={linkHref} onClick={() => markOneRead(g.ids)} className="flex-shrink-0">
+                  <Link href={linkHref} onClick={() => markOneRead(g.ids)} className="shrink-0 rounded-full focus-visible:outline-none">
                     {g.users.length === 1 ? (
                       <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
                         {primaryUser.avatarUrl ? (
@@ -566,7 +566,7 @@ export default function NotificationsPage() {
                   </div>
 
                   {!g.read && (
-                    <div className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0 mt-2" />
+                    <div className="w-2 h-2 rounded-full bg-duskvorn-red flex-shrink-0 mt-2" />
                   )}
                 </div>
               </div>
