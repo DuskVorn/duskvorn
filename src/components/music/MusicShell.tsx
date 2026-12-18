@@ -206,7 +206,7 @@ export default function MusicShell() {
               </div>
               <div className="hidden sm:block leading-none">
                 <div className="text-[15px] font-black tracking-[-0.04em] text-white">DUSKVORN<span className="text-duskvorn-red">.</span></div>
-                <div className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-white/40">MUSIC</div>
+                <div className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-white/40">{t("music.shell.tagline")}</div>
               </div>
             </Link>
             <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-white/45" aria-label="Music navigation">
@@ -227,7 +227,7 @@ export default function MusicShell() {
         </div>
       </header>
 
-      <div className="min-h-screen bg-[#080808] text-white pb-36 selection:bg-duskvorn-red/40">
+      <div className="dark min-h-screen bg-[#080808] text-white pb-36 selection:bg-duskvorn-red/40">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-7 pt-7 sm:pt-10 space-y-12 sm:space-y-16">
           {/* Cinematic editorial hero */}
           <section className="relative isolate overflow-hidden min-h-[430px] sm:min-h-[470px] rounded-[28px] sm:rounded-[36px] bg-[#101010] border border-white/[0.09]">
@@ -242,7 +242,7 @@ export default function MusicShell() {
                 <div className="flex items-center gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-white/55">
                   <span className="w-7 h-px bg-duskvorn-red" />
                   {t("music.shell.heroEyebrow")}
-                  <span className="text-duskvorn-red"> / EUROPE</span>
+                  <span className="text-duskvorn-red"> / {t("music.shell.discoverMusicTitle")}</span>
                 </div>
                 <h1 className="mt-7 text-[clamp(2.8rem,7vw,6.6rem)] font-black tracking-[-0.075em] leading-[0.88]">
                   {t("music.shell.heroTitleLine1")}
@@ -258,9 +258,7 @@ export default function MusicShell() {
                   </Link>
                   {current && dismissed && <button type="button" onClick={resume} className="h-12 px-4 rounded-full border border-white/10 bg-black/25 text-white/75 text-sm flex items-center gap-2 hover:bg-white/10 transition"><Play className="w-4 h-4" /> {t("music.player.continueListening")}</button>}
                 </div>
-                <div className="mt-10 flex items-center gap-4 text-[10px] uppercase tracking-[0.22em] text-white/30">
-                  <span>SWISS ROOTS</span><span className="w-1 h-1 rounded-full bg-duskvorn-red" /><span>EUROPEAN SOUND</span><span className="w-1 h-1 rounded-full bg-duskvorn-red" /><span>INDEPENDENT VOICES</span>
-                </div>
+                <div className="mt-10 text-[10px] uppercase tracking-[0.22em] text-white/35">{t("music.shell.tagline")}</div>
               </div>
               <div className="hidden lg:flex items-center justify-center">
                 <div className="relative w-[330px] h-[330px]">
@@ -270,8 +268,8 @@ export default function MusicShell() {
                     <img src={featuredCover} alt="" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/10" />
                     <div className="absolute bottom-6 inset-x-6">
-                      <div className="text-[9px] uppercase tracking-[0.28em] text-white/55">NOW IN THE SPOTLIGHT</div>
-                      <div className="mt-2 text-2xl font-black tracking-tight truncate">{featuredTrack?.title || "A new sound is waiting"}</div>
+                      <div className="text-[9px] uppercase tracking-[0.28em] text-white/55">{t("music.shell.heroEyebrow")}</div>
+                      <div className="mt-2 text-2xl font-black tracking-tight truncate">{featuredTrack?.title || t("music.shell.emptyTitle")}</div>
                       <div className="mt-1 text-sm text-white/60 truncate">{featuredTrack?.artist.displayName || "Discover independent artists"}</div>
                     </div>
                     <button type="button" onClick={() => featuredTrack && play(featuredTrack)} disabled={!featuredTrack} aria-label={t("music.shell.playSomething")} className="absolute top-5 end-5 w-12 h-12 rounded-full bg-duskvorn-red text-white flex items-center justify-center shadow-xl hover:scale-105 transition disabled:opacity-40"><Play className="w-5 h-5 fill-current ms-0.5" /></button>
