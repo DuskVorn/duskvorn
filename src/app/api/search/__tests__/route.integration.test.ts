@@ -47,7 +47,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/search (integration, real Postgre
     const user = await prisma.user.create({
       data: {
         email: `${label}-${runId}@searchtest.example`,
-        username: `${label}${runId}`.slice(0, 20),
+        username: `${label}${randomUUID().slice(0, 8)}`,
         password: "x",
         role: "USER",
         ...overrides,
