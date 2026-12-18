@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildSocialMetadata } from "@/lib/seo/metadata";
+import { buildSocialMetadata, SITE_URL } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = {
   title: "Log In",
@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     title: "Log In | DuskVorn",
     description: "Log in to your DuskVorn account.",
     path: "/login",
+    image: `${SITE_URL}/og-image.png`,
+    imageAlt: "DuskVorn Swiss European social platform",
   }),
 };
 
