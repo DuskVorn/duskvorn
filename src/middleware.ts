@@ -142,7 +142,6 @@ const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   "help",
   "investors",
   "journalist",
-  "launchpad",
   "lists",
   "live-audio",
   "live-video",
@@ -188,21 +187,7 @@ export function isShortProfileUrlPath(path: string): boolean {
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;
 
-  // Launchpad has been retired from DuskVorn. Block every web/PWA page
-  // and API namespace at the edge while its implementation and historical
-  // database records are being removed in a separately verified cleanup.
-  if (
-    path === "/launchpad" ||
-    path.startsWith("/launchpad/") ||
-    path === "/admin/launchpad" ||
-    path.startsWith("/admin/launchpad/") ||
-    path === "/api/launchpad" ||
-    path.startsWith("/api/launchpad/") ||
-    path === "/api/admin/launchpad" ||
-    path.startsWith("/api/admin/launchpad/")
-  ) {
-    return new NextResponse("Not Found", { status: 404 });
-  }
+
 
   // ─── PUBLIC STATIC ASSETS ────────────────────────────────────────
   //
