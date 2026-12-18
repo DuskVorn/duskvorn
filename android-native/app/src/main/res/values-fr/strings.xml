@@ -2681,4 +2681,5 @@
         <item quantity="one">%1$d pièce</item>
         <item quantity="other">%1$d pièces</item>
     </plurals>
+    <string name="child_safety_standards">Normes de sécurité des enfants</string>
 </resources>
