@@ -20,7 +20,7 @@ import { DELETE } from "../route";
  * action buttons for status === "pending" - so a reviewed, dismissed or
  * actioned report had no control to remove it, ever.
  *
- * Uses a real Postgres (see CLAUDE.md: *.integration.test.ts skips
+ * Uses a real Postgres (see docs/engineering-guide.md: *.integration.test.ts skips
  * itself without DATABASE_URL) because the interesting behaviour here
  * is genuine database state: the row actually being gone afterward, and
  * - the part a mocked Prisma client could never catch - the real
