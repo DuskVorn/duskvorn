@@ -51,6 +51,24 @@ export default function ChildSafetyStandardsPage() {
             {t("childSafety.lastUpdatedLabel")} {new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" }).format(LAST_UPDATED)}
           </span>
         </div>
+
+        <div>
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
+            {t("childSafety.section7.title")}
+          </h2>
+          <p className="leading-7 text-[15px]">
+            {t("childSafety.section7.body")}
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
+            {t("childSafety.section8.title")}
+          </h2>
+          <p className="leading-7 text-[15px]">
+            {t("childSafety.section8.body")}
+          </p>
+        </div>
       </section>
 
       <section className="max-w-3xl mx-auto px-4 py-12 sm:py-16 space-y-10 text-gray-800 dark:text-gray-200">
@@ -97,10 +115,10 @@ export default function ChildSafetyStandardsPage() {
           <p className="leading-7 text-[15px]">
             {t("childSafety.section5.emailPrefix")}{" "}
             <a
-              href="mailto:contact@duskvorn.com"
+              href="mailto:security@duskvorn.com"
               className="text-duskvorn-red underline"
             >
-              contact@duskvorn.com
+              security@duskvorn.com
             </a>
             {t("childSafety.section5.emailSuffix")}
           </p>
