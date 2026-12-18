@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { invalidateCache } from "@/lib/redis";
 import { checkPostLength } from "@/lib/limits";
 import { deleteUploadsIfUnreferenced } from "@/lib/upload-ownership";
 import { canViewPrivateContent } from "@/lib/permissions";
@@ -251,6 +252,9 @@ export async function PUT(req: NextRequest, props: { params: Promise<{ id: strin
       },
     });
 
+    // A changed post can be present in any viewer's cached For You ranking.
+    await invalidateCache("explore:*");
+
     return NextResponse.json(updatedPost);
   } catch (error) {
     console.error("Error updating post:", error);
@@ -311,6 +315,10 @@ export async function DELETE(req: NextRequest, props: { params: Promise<{ id: st
       ...existingPost.imageUrls,
       ...commentsWithImages.map((c) => c.imageUrl),
     ]);
+
+    // Remove deleted content from every viewer's cached For You ranking.
+    // The cache is per-user, so invalidating only the author's key is insufficient.
+    await invalidateCache("explore:*");
 
     return NextResponse.json({ success: true });
   } catch (error) {
