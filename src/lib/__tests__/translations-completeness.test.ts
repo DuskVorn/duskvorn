@@ -33,6 +33,24 @@ const asDict = (d: unknown) => d as Dict;
 const englishDict = asDict(translations.en);
 const englishKeys = Object.keys(englishDict);
 
+// Explicitly reviewed product labels and fee disclosures that intentionally
+// remain in English until the on-chain/legal wording receives native-speaker
+// review. These are not ordinary interface copy: translating fee mechanics
+// mechanically could misstate the protocol's actual behavior.
+const INTENTIONALLY_ENGLISH_KEYS = new Set<string>([
+  "launchpad.zrpCreate.intro",
+  "launchpad.zrpCreate.noFeeDisclaimer",
+  "launchpad.tokenDetail.venueZrpLaunch",
+  "launchpad.tokenDetail.venueDirectMint",
+  "investors.platform.shorts.title",
+  "investors.platform.play.title",
+  "investors.closing.brand",
+  "help.section.launchpad.title",
+  "terms.nav.launchpad",
+  "terms.h.launchpad",
+  "adminLaunchpad.title",
+]);
+
 /**
  * Values that are legitimately identical to their English source in
  * EVERY language - reviewed by hand during the localization pass that
@@ -4396,6 +4414,7 @@ describe("translations dictionary completeness (localization CI gate)", () => {
         const value = dict[k];
         if (value !== enValue) return false;
         if (INTENTIONALLY_ENGLISH_VALUES.has(enValue)) return false;
+        if (INTENTIONALLY_ENGLISH_KEYS.has(k)) return false;
         if (cognates.has(k)) return false;
         return true;
       });
