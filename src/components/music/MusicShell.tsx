@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
-  Heart, ListPlus, Play, Search, UploadCloud, Disc3, Music2, Sparkles,
+  Heart, ListPlus, Play, Search, UploadCloud, Disc3, Music2,
   ChevronRight, Compass, Users, ListMusic, History, ShieldCheck,
 } from "lucide-react";
 import { useMusicPlayer, type MusicTrack } from "./MusicPlayerProvider";
@@ -209,7 +209,7 @@ export default function MusicShell() {
                 <div className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-white/40">{t("music.shell.tagline")}</div>
               </div>
             </Link>
-            <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-white/45" aria-label="Music navigation">
+            <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-white/45" aria-label={t("music.nav.discoverTitle")}>
               <Link href="/music" className="text-white hover:text-white transition">{t("music.nav.discoverTitle")}</Link>
               <Link href="/music/artists" className="hover:text-white transition">{t("music.nav.artistsTitle")}</Link>
               <Link href="/music/albums" className="hover:text-white transition">{t("music.nav.albumsTitle")}</Link>
