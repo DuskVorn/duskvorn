@@ -194,7 +194,7 @@ export default function MusicShell() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white pb-32">
+    <div className="music-theme-root min-h-screen bg-[#080808] text-white pb-32">
       {/* DuskVorn Music — editorial navigation */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-7">
@@ -227,7 +227,7 @@ export default function MusicShell() {
         </div>
       </header>
 
-      <div className="dark min-h-screen bg-[#080808] text-white pb-36 selection:bg-duskvorn-red/40">
+      <div className="music-theme-content min-h-screen bg-[#080808] text-white pb-36 selection:bg-duskvorn-red/40">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-7 pt-7 sm:pt-10 space-y-12 sm:space-y-16">
           {/* Cinematic editorial hero */}
           <section className="relative isolate overflow-hidden min-h-[430px] sm:min-h-[470px] rounded-[28px] sm:rounded-[36px] bg-[#101010] border border-white/[0.09]">
