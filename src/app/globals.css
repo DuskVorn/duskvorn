@@ -257,3 +257,73 @@ summary:focus-visible,
   outline: 2px solid #FF2D2D;
   outline-offset: 1px;
 }
+
+
+/* ─── DuskVorn Music follows the platform-wide appearance setting ───
+   Music used to force a nested .dark scope and hard-code near-black
+   surfaces/text. That overrode the root ThemeProvider even while the
+   global header and navigation correctly switched to light mode.
+   The /music layout and the persistent player expose the active theme
+   through data-music-theme; these scoped compatibility rules make the
+   existing editorial Music UI theme-aware without changing artwork. */
+[data-music-theme="light"] .music-theme-root,
+[data-music-theme="light"] .music-theme-content {
+  color-scheme: light;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+[data-music-theme="light"] .music-theme-scope [class*="bg-[#080808]"],
+[data-music-theme="light"] .music-theme-scope [class*="bg-[#070707]"] {
+  background-color: #ffffff !important;
+}
+
+[data-music-theme="light"] .music-theme-scope [class*="bg-[#101010]"],
+[data-music-theme="light"] .music-theme-scope [class*="bg-[#151515]"] {
+  background-color: #f9fafb !important;
+}
+
+[data-music-theme="light"] .music-theme-scope [class*="bg-white/["],
+[data-music-theme="light"] .music-theme-scope [class*="bg-white/"],
+[data-music-theme="light"] .music-theme-scope [class*="bg-black/"] {
+  background-color: #f3f4f6 !important;
+}
+
+[data-music-theme="light"] .music-theme-scope [class*="border-white"] {
+  border-color: #e5e7eb !important;
+}
+
+[data-music-theme="light"] .music-theme-scope [class~="text-white"],
+[data-music-theme="light"] .music-theme-scope [class*="text-white/"] {
+  color: #111827 !important;
+}
+
+/* Preserve white foregrounds on the Music red primary actions. */
+[data-music-theme="light"] .music-theme-scope [class*="bg-duskvorn-red"][class*="text-white"],
+[data-music-theme="light"] .music-theme-scope [class*="bg-red-600"][class*="text-white"] {
+  color: #ffffff !important;
+}
+[data-music-theme="light"] .music-theme-scope [class*="bg-duskvorn-red"] [class~="text-white"],
+[data-music-theme="light"] .music-theme-scope [class*="bg-red-600"] [class~="text-white"] {
+  color: #ffffff !important;
+}
+
+/* Rebuild the cinematic hero's dark overlays as soft light-mode washes. */
+[data-music-theme="light"] .music-theme-scope [class*="from-[#080808]"] {
+  background-image: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,.92) 52%, rgba(255,255,255,.48) 100%) !important;
+}
+[data-music-theme="light"] .music-theme-scope [class*="bg-gradient-to-t"][class*="to-black"] {
+  background-image: linear-gradient(to top, rgba(255,255,255,.88), transparent) !important;
+}
+[data-music-theme="light"] .music-theme-scope [class*="bg-black/60"] {
+  background-color: rgba(17,24,39,.32) !important;
+}
+[data-music-theme="light"] .music-theme-scope input,
+[data-music-theme="light"] .music-theme-scope textarea,
+[data-music-theme="light"] .music-theme-scope select {
+  color: #111827;
+}
+[data-music-theme="light"] .music-theme-scope input::placeholder,
+[data-music-theme="light"] .music-theme-scope textarea::placeholder {
+  color: #6b7280;
+}
