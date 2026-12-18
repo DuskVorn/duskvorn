@@ -176,7 +176,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Admin subscriptions & billing routes (inte
     expect(found.needsReconciliation).toBe(true);
 
     // Must never be misclassified as genuinely free - they still have
-    // full plan access via User.plan (see CLAUDE.md "source of truth").
+    // full plan access via User.plan (see docs/engineering-guide.md "source of truth").
     const freeRes = await listGET(new NextRequest("https://duskvorn.com/api/admin/subscriptions?status=FREE"));
     const freeList = await freeRes.json();
     expect(freeList.subscriptions.some((s: { userId: string }) => s.userId === user.id)).toBe(false);
