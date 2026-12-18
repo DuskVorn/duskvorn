@@ -103,6 +103,7 @@ export default function MusicShell() {
     { id: string; title: string; coverUrl: string | null; artist: { displayName: string } }[]
   >([]);
   const [trending, setTrending] = useState<MusicTrack[]>([]);
+  const [europeanDiscoveries, setEuropeanDiscoveries] = useState<MusicTrack[]>([]);
   const [newReleases, setNewReleases] = useState<MusicTrack[]>([]);
   const [latestAlbums, setLatestAlbums] = useState<AlbumSummary[]>([]);
   const [popularArtists, setPopularArtists] = useState<ArtistSummary[]>([]);
@@ -124,6 +125,7 @@ export default function MusicShell() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data: {
         trending?: MusicTrack[];
+        europeanDiscoveries?: MusicTrack[];
         newReleases?: MusicTrack[];
         latestAlbums?: AlbumSummary[];
         popularArtists?: ArtistSummary[];
@@ -134,6 +136,7 @@ export default function MusicShell() {
       } | null) => {
         if (!data) return;
         setTrending(data.trending || []);
+        setEuropeanDiscoveries(data.europeanDiscoveries || []);
         setNewReleases(data.newReleases || []);
         setLatestAlbums(data.latestAlbums || []);
         setPopularArtists(data.popularArtists || []);
@@ -186,6 +189,7 @@ export default function MusicShell() {
     const toggle = (list: MusicTrack[]) => list.map((t) => (t.id === id ? { ...t, liked: !t.liked } : t));
     setTracks(toggle);
     setTrending(toggle);
+    setEuropeanDiscoveries(toggle);
     setNewReleases(toggle);
     setRecentlyPlayed(toggle);
     setLikedPreview(toggle);
@@ -410,6 +414,27 @@ export default function MusicShell() {
                     clearQueue();
                     play(track);
                     trending.slice(index + 1).forEach((tr) => addToQueue(tr));
+                  }}
+                />
+              </section>
+            )}
+
+            {europeanDiscoveries.length > 0 && (
+              <section>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg sm:text-xl font-black">{t("music.shell.discoverMusicTitle")}</h2>
+                    <span className="px-2 py-1 rounded-full text-[10px] font-bold tracking-[0.16em] bg-duskvorn-red/10 text-duskvorn-red border border-duskvorn-red/20">EUROPE</span>
+                  </div>
+                  <span className="text-xs text-gray-500">{europeanDiscoveries.length}</span>
+                </div>
+                <TrackRow
+                  tracks={europeanDiscoveries}
+                  onLike={like}
+                  onPlay={(track, index) => {
+                    clearQueue();
+                    play(track);
+                    europeanDiscoveries.slice(index + 1).forEach((nextTrack) => addToQueue(nextTrack));
                   }}
                 />
               </section>
