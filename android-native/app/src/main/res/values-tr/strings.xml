@@ -2681,4 +2681,5 @@
         <item quantity="one">%1$d jeton</item>
         <item quantity="other">%1$d jeton</item>
     </plurals>
+    <string name="child_safety_standards">Çocuk Güvenliği Standartları</string>
 </resources>
