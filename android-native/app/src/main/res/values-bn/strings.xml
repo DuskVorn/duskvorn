@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d কয়েন</item>
         <item quantity="other">%1$d কয়েন</item>
     </plurals>
+    <string name="child_safety_standards">শিশু সুরক্ষা মানদণ্ড</string>
 </resources>
