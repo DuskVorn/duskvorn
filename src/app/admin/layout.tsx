@@ -188,11 +188,6 @@ export default function AdminLayout({
             labelKey: "adminSubscriptions.title" as TranslationKey,
             icon: CreditCard,
           },
-          {
-            href: "/admin/launchpad",
-            labelKey: "adminLaunchpad.title" as TranslationKey,
-            icon: Rocket,
-          },
           // DuskVorn Live Gifts admin control center - gifts/coins are a real
           // money rail (CoinWallet funded by on-chain USDC, creator
           // payouts through the same platform-fee/charity split Tip
