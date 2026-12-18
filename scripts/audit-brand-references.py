@@ -71,7 +71,7 @@ def main() -> int:
             continue
         # Tests and fixtures are not shipped user-facing copy. Their sample
         # payloads may intentionally model historical clients or legacy IDs.
-        if "__tests__" in parts or any(part.endswith((".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx")) for part in parts):
+        if any(part in {"test", "tests", "__tests__"} for part in parts) or any(part.endswith((".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx", "Test.kt")) for part in parts):
             continue
         if rel.startswith(SKIP_PATHS):
             continue
