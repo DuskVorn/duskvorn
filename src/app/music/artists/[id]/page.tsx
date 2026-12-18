@@ -113,7 +113,7 @@ export default function MusicArtistPage() {
 
   if (loading) {
     return (
-      <div className="dark min-h-screen flex items-center justify-center bg-[#080808] text-white">
+      <div className="music-theme-root min-h-screen flex items-center justify-center bg-[#080808] text-white">
         <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
@@ -121,7 +121,7 @@ export default function MusicArtistPage() {
 
   if (!artist) {
     return (
-      <div className="dark min-h-screen flex flex-col items-center justify-center gap-3 bg-[#080808] text-white">
+      <div className="music-theme-root min-h-screen flex flex-col items-center justify-center gap-3 bg-[#080808] text-white">
         <div className="font-bold">{t("music.artistDetail.notFound")}</div>
         <Link href="/music" className="text-duskvorn-red text-sm">{t("music.common.backToMusic")}</Link>
       </div>
@@ -131,7 +131,7 @@ export default function MusicArtistPage() {
   const singles = artist.tracks.filter((tr) => !tr.album);
 
   return (
-    <div className="dark min-h-screen bg-[#080808] text-white pb-36">
+    <div className="music-theme-root min-h-screen bg-[#080808] text-white pb-36">
       <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-3 flex items-center gap-3">
           <Link href="/music" className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10" aria-label={t("music.common.backToMusic")}>
