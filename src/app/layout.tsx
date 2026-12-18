@@ -106,8 +106,8 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: `${SITE_URL}/og-image.svg`,
-        type: "image/svg+xml",
+        url: `${SITE_URL}/og-image.png`,
+        type: "image/png",
         width: 1200,
         height: 630,
         alt:
@@ -125,7 +125,7 @@ export const metadata: Metadata = {
     description:
       "Swiss-built social media for people worldwide. Privacy, freedom of expression, security, and people-first communities.",
 
-    images: [`${SITE_URL}/og-image.svg`],
+    images: [`${SITE_URL}/og-image.png`],
 
     creator: "@duskvorn",
   },
