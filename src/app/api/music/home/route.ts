@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { attachAlbumDurations } from "@/lib/music/album-aggregates";
+import { EUROPEAN_MUSIC_COUNTRY_CODES } from "@/lib/music/europe";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export async function GET() {
   const userId = session?.user?.id;
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
-  const [newReleasesRaw, latestAlbumsRaw, popularArtists, genreRows, likesRaw, historyRaw, playlistsRaw, trendingGroups] =
+  const [newReleasesRaw, latestAlbumsRaw, popularArtists, genreRows, likesRaw, historyRaw, playlistsRaw, trendingGroups, europeanTracksRaw] =
     await Promise.all([
       prisma.musicTrack.findMany({
         where: { status: "PUBLISHED" },
@@ -88,6 +89,21 @@ export async function GET() {
         orderBy: { _count: { trackId: "desc" } },
         take: 10,
       }),
+      // European discovery is based only on an artist's country-level
+      // profile setting. Music never uses IP or precise location.
+      prisma.musicTrack.findMany({
+        where: {
+          status: "PUBLISHED",
+          artist: { user: { countryCode: { in: [...EUROPEAN_MUSIC_COUNTRY_CODES] } } },
+        },
+        orderBy: [{ createdAt: "desc" }],
+        take: 12,
+        include: {
+          artist: { include: { user: { select: { countryCode: true } } } },
+          album: true,
+          ...(userId ? { likes: { where: { userId }, select: { id: true } } } : {}),
+        },
+      }),
     ]);
 
   const trendingIds = trendingGroups.map((g) => g.trackId);
@@ -119,6 +135,17 @@ export async function GET() {
 
   const latestAlbums = await attachAlbumDurations(latestAlbumsRaw);
 
+  const europeanDiscoveries = europeanTracksRaw.map((track) => ({
+    ...track,
+    artist: {
+      ...track.artist,
+      countryCode: track.artist.user?.countryCode ?? null,
+      user: undefined,
+    },
+    liked: "likes" in track ? (track.likes as { id: string }[]).length > 0 : false,
+    likes: undefined,
+  }));
+
   const genres = genreRows.filter((r) => r.genre).map((r) => ({ genre: r.genre as string, count: r._count.genre }));
 
   // Same de-dupe the home screen always applied client-side: history is
@@ -141,6 +168,7 @@ export async function GET() {
 
   return NextResponse.json({
     trending,
+    europeanDiscoveries,
     newReleases,
     latestAlbums,
     popularArtists,

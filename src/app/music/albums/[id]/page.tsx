@@ -61,7 +61,7 @@ export default function MusicAlbumPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
+      <div className="dark min-h-screen flex items-center justify-center bg-[#080808] text-white">
         <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
@@ -69,7 +69,7 @@ export default function MusicAlbumPage() {
 
   if (!album) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#050505] text-gray-950 dark:text-white">
+      <div className="dark min-h-screen flex flex-col items-center justify-center gap-3 bg-[#080808] text-white">
         <div className="font-bold">{t("music.albumDetail.notFound")}</div>
         <Link href="/music" className="text-duskvorn-red text-sm">{t("music.common.backToMusic")}</Link>
       </div>
@@ -77,9 +77,9 @@ export default function MusicAlbumPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] text-gray-950 dark:text-white pb-32">
-      <header className="sticky top-0 z-30 border-b border-gray-200/70 dark:border-white/10 bg-white/85 dark:bg-[#050505]/85 backdrop-blur-2xl">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
+    <div className="dark min-h-screen bg-[#080808] text-white pb-36">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-3 flex items-center gap-3">
           <Link href="/music" className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10" aria-label={t("music.common.backToMusic")}>
             <ArrowLeft className="w-5 h-5 rtl:-scale-x-100" />
           </Link>
@@ -87,7 +87,7 @@ export default function MusicAlbumPage() {
         </div>
       </header>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-6 sm:py-8 space-y-8">
         <section className="flex flex-col sm:flex-row items-center sm:items-end gap-6">
           <div className="relative w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden bg-gray-200 dark:bg-white/5 shrink-0 shadow-xl">
             {album.coverUrl ? (
