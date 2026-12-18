@@ -3,7 +3,7 @@ import { encode } from "next-auth/jwt";
 import { getFeatureStatus } from "@/lib/permissions";
 import { findOrCreateOAuthUser } from "@/lib/auth";
 import { verifyAppleIdentityToken } from "@/lib/apple-identity-token";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, getRequestIp } from "@/lib/rate-limit";
 
 // 30 days, matching NextAuth's own default session.maxAge and the same
 // value /api/mobile/auth/login and /api/mobile/auth/google already use -
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
   // Apple provides it. Apple never provides an avatar.
   const name = displayName(body.fullName);
 
-  const user = await findOrCreateOAuthUser(identity.email, name, null);
+  const user = await findOrCreateOAuthUser(identity.email, name, null, getRequestIp(req));
 
   if (!user) {
     return NextResponse.json({ error: "This account has been suspended" }, { status: 403 });
