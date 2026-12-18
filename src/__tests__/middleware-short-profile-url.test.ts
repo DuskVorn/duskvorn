@@ -29,7 +29,6 @@ describe("isShortProfileUrlPath", () => {
     "/profile",
     "/post",
     "/onboarding",
-    "/launchpad",
     "/live-audio",
     "/live-video",
   ])("never shadows a real top-level route: %s", (p) => {

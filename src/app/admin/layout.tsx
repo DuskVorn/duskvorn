@@ -26,7 +26,6 @@ import {
   Globe2,
   BarChart3,
   CreditCard,
-  Rocket,
   Gift,
   Coins,
   ShieldCheck,
@@ -187,11 +186,6 @@ export default function AdminLayout({
             href: "/admin/subscriptions",
             labelKey: "adminSubscriptions.title" as TranslationKey,
             icon: CreditCard,
-          },
-          {
-            href: "/admin/launchpad",
-            labelKey: "adminLaunchpad.title" as TranslationKey,
-            icon: Rocket,
           },
           // DuskVorn Live Gifts admin control center - gifts/coins are a real
           // money rail (CoinWallet funded by on-chain USDC, creator
