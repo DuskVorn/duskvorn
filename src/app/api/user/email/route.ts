@@ -14,32 +14,21 @@ export async function PUT(req: NextRequest) {
   }
 
   const { currentPassword, newEmail: rawNewEmail } = await req.json();
-
   if (!currentPassword || !rawNewEmail) {
     return NextResponse.json({ error: "All fields are required" }, { status: 400 });
   }
 
-  // Same normalization as registration/login (see register/route.ts) -
-  // every other entry point that writes or looks up User.email
-  // lowercases first, so this one must too or the account could end
-  // up unable to log in with its own new email.
   const newEmail = String(rawNewEmail).trim().toLowerCase();
-
-  // Validate email format
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(newEmail)) {
     return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
   }
 
-  // Check if the new email is already taken
-  const existingUser = await prisma.user.findUnique({
-    where: { email: newEmail },
-  });
+  const existingUser = await prisma.user.findUnique({ where: { email: newEmail } });
   if (existingUser) {
     return NextResponse.json({ error: "Email already in use" }, { status: 400 });
   }
 
-  // Verify current password
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
     select: { password: true },
@@ -56,11 +45,8 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ error: "Incorrect password" }, { status: 400 });
   }
 
-  // Generate verification token
   const token = crypto.randomBytes(32).toString("hex");
-  const expiry = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
-
-  // Save pending email and token
+  const expiry = new Date(Date.now() + 24 * 60 * 60 * 1000);
   await prisma.user.update({
     where: { id: session.user.id },
     data: {
@@ -70,17 +56,10 @@ export async function PUT(req: NextRequest) {
     },
   });
 
-  // Construct the full verification URL. Same fallback as
-  // sendVerificationEmail's own default link and /api/auth/verify's
-  // redirect - without it, a missing NEXTAUTH_URL would produce a
-  // literal "undefined/api/auth/verify-email?..." link, and unlike
-  // the default registration link this one is passed in as an
-  // explicit override, so sendVerificationEmail's own fallback never
-  // gets a chance to catch it.
+  // Email changes use the same safe confirmation page as registration.
+  // A GET from a mail scanner must never consume this one-time token.
   const baseUrl = (process.env.NEXTAUTH_URL || "https://duskvorn.com").replace(/\/$/, "");
-  const verifyUrl = `${baseUrl}/api/auth/verify-email?token=${token}`;
-
-  // Send the email
+  const verifyUrl = `${baseUrl}/verify-email?token=${encodeURIComponent(token)}`;
   await sendVerificationEmail(newEmail, token, verifyUrl);
 
   return NextResponse.json({ message: "Verification email sent. Please check your inbox." });

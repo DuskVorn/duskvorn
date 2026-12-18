@@ -2,14 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import { rateLimit } from "@/lib/rate-limit";
 import { consumeVerificationToken } from "@/lib/verify-email";
 
-export async function GET(req: NextRequest) {
-  // Prevent brute-forcing the verification token by request volume.
+// GET requests are deliberately non-mutating. Mail-security scanners and
+// preview services routinely open links before the recipient does.
+export async function GET() {
+  return NextResponse.json({ confirmationRequired: true });
+}
+
+export async function POST(req: NextRequest) {
   const limit = await rateLimit(req, { limit: 20, window: 600, type: "auth-verify" });
   if (!limit.success) return limit.response;
 
-  const token = req.nextUrl.searchParams.get("token");
-
   try {
+    const body = await req.json().catch(() => ({}));
+    const token = typeof body.token === "string" ? body.token : null;
     const result = await consumeVerificationToken(token);
 
     if (!result.ok) {
