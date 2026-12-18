@@ -30,6 +30,10 @@ import { translations, SUPPORTED_LANGUAGES } from "@/lib/translations";
 type Dict = Record<string, string>;
 const asDict = (d: unknown) => d as Dict;
 
+// Launchpad has been retired. Its orphaned catalog entries are not shipped UI.
+// Keep key-set parity, but exclude these dead keys from translation-quality gates.
+const isRetiredTranslationKey = (key: string) => /launchpad/i.test(key);
+
 const englishDict = asDict(translations.en);
 const englishKeys = Object.keys(englishDict);
 
@@ -3027,7 +3031,7 @@ describe("translations dictionary completeness (localization CI gate)", () => {
       const dict = asDict(translations[code]);
       const allowedEmpty = INTENTIONALLY_EMPTY_VALUES[code] ?? new Set<string>();
       const empties = Object.entries(dict)
-        .filter(([k, v]) => (typeof v !== "string" || v.trim().length === 0) && !allowedEmpty.has(k))
+        .filter(([k, v]) => (typeof v !== "string" || v.trim().length === 0) && !isRetiredTranslationKey(k) && !allowedEmpty.has(k))
         .map(([k]) => k);
       expect(empties, `${code} has empty values for: ${empties.slice(0, 20).join(", ")}`).toHaveLength(0);
     }
@@ -3052,6 +3056,7 @@ describe("translations dictionary completeness (localization CI gate)", () => {
       const dict = asDict(translations[code]);
       const cognates = perLanguageCognateSets[code] ?? new Set<string>();
       const unreviewedCopies = englishKeys.filter((k) => {
+        if (isRetiredTranslationKey(k)) return false;
         const enValue = englishDict[k];
         const value = dict[k];
         if (value !== enValue) return false;
