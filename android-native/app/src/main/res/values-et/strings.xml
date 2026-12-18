@@ -2626,4 +2626,5 @@ Seda tegevust ei saa tagasi võtta.</string>
         <item quantity="one">%1$d münt</item>
         <item quantity="other">%1$d münti</item>
     </plurals>
+    <string name="child_safety_standards">Laste ohutusstandardid</string>
 </resources>
