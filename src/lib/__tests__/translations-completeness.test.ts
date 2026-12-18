@@ -92,7 +92,6 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   "DuskVorn",
   "DuskVorn Shorts",
   "DuskVorn PLAY",
-  "DuskVorn Launchpad",
   // Third-party payment brand names - never translated in any language
   "PayPal",
   // ISO banking standard acronyms - identical in every language (French/
@@ -116,7 +115,6 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // - none of which translate - the exact same pattern as the JPEG/MP4
   // format lists above.
   "Web, PWA, Android, iOS",
-  // DuskVorn-native Launchpad (zrpCreate.* fee-disclosure copy and the
   // tokenDetail.* venue-identity badge): deliberately shipped as an
   // accurate English fallback rather than a mechanically-translated string
   // that could misstate DuskVorn's real on-chain fee model or a token's real
@@ -322,38 +320,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptions.colActions",
     "adminSubscriptionDetail.colDate",
     "adminNewsNetwork.scoreLabel",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.descriptionLabel", // "Description" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.statusActive", // "ACTIVE" status label kept identical (short/invariant form)
-    "launchpad.daoPropose.descriptionLabel", // "Description" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.statusActive", // "ACTIVE" status label kept identical (short/invariant form)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingPositions.statusActive", // "Active" status label kept identical (short/invariant form)
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.descriptionLabel", // "Description" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingCreate.collectionLabel", // "Collection" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.imageLabel", // "Image" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.descriptionLabel", // "Description" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingPositions.statusActive", // "Active" status label kept identical (short/invariant form)
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.curve.volumeLabel", // "Volume" is a genuine cognate (identical French word, same meaning)
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.metricVolume", // "Volume" is a genuine cognate/established loanword in this language
   ],
   de: [
     "adminLiveGifts.colAnimation", // "Animation" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -471,49 +437,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.fieldStatus",
     "adminSubscriptionDetail.planLabel",
     "adminSubscriptionDetail.colPlan",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.nameLabel", // "Name" is a genuine cognate/established loanword in this language
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.createToken.websitePlaceholder", // "Website (optional)" — platform brand name / optional-field label kept identical
-    "launchpad.createToken.twitterPlaceholder", // "Twitter/X (optional)" — platform brand name / optional-field label kept identical
-    "launchpad.createToken.telegramPlaceholder", // "Telegram (optional)" — platform brand name / optional-field label kept identical
-    "launchpad.createToken.discordPlaceholder", // "Discord (optional)" — platform brand name / optional-field label kept identical
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.tokenDetail.website", // "Website" is a genuine cognate/established loanword in this language
-    "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.nameLabel", // "Name" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.scanner.supplyLabel", // "Supply" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   it: [
     "adminLiveGifts.no", // "No" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -617,41 +540,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptionDetail.no",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.curve.volumeLabel", // "Volume" is a genuine cognate (identical spelling, same meaning)
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.metricVolume", // "Volume" is a genuine cognate/established loanword in this language
   ],
   sq: [
     "investors.platform.music.title",
@@ -714,37 +602,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.title",
     "adminNewsNetwork.pilotOnly",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   es: [
     "adminLiveGifts.colTotal", // "Total" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -845,33 +702,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.no",
     "adminSubscriptionDetail.planLabel",
     "adminSubscriptionDetail.colPlan",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   ru: [
     "investors.platform.music.title",
@@ -925,22 +755,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   ar: [
     "investors.platform.music.title",
@@ -975,23 +789,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   zh: [
     "investors.platform.music.title",
@@ -1022,17 +819,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.categoryZrp",
     "trust.outOf100",
     "adminNewsNetwork.title",
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   tr: [
     "investors.platform.music.title",
@@ -1105,35 +891,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.fieldPlan",
     "adminSubscriptionDetail.planLabel",
     "adminSubscriptionDetail.colPlan",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.minStakeLabel", // "Minimum stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.minStakeLabel", // "Minimum stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   id: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -1254,49 +1011,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.dao.proposalCountOne", // "{count} proposal" template — the fixed/label portion is a genuine cognate
-    "launchpad.daoProposalDetail.choiceAbstain", // "ABSTAIN" vote-choice label kept identical (short/invariant form)
-    "launchpad.daoProposalDetail.abstainLabel", // "Abstain" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.curve.volumeLabel", // "Volume" is a genuine cognate (identical spelling, same meaning)
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.metricVolume", // "Volume" is a genuine cognate/established loanword in this language
   ],
   pt: [
     "adminLiveGifts.colTotal", // "Total" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -1355,49 +1069,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.title",
     "adminNewsNetwork.tabFeeds",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.tokenDetail.website", // "Website" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.curve.volumeLabel", // "Volume" is a genuine cognate (identical spelling, same meaning)
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.metricVolume", // "Volume" is a genuine cognate/established loanword in this language
   ],
   ja: [
     "investors.platform.music.title",
@@ -1427,16 +1098,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   ko: [
     "group.lastMessagePrefix",
@@ -1449,16 +1110,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   hi: [
     "adminPayments.tx",
@@ -1473,19 +1124,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   nl: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -1718,55 +1356,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
     "adminNewsNetwork.scoreLabel",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.daoCreate.quorumLabel", // "Quorum (tokens)" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.tokenDetail.website", // "Website" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
-    "launchpad.scanner.supplyLabel", // "Supply" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.statusBonding", // "Bonding" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.curve.volumeLabel", // "Volume" is a genuine cognate (identical spelling, same meaning)
-    "launchpad.home.filterTrending", // "Trending" is a genuine cognate/established loanword in this language
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.metricVolume", // "Volume" is a genuine cognate/established loanword in this language
   ],
   pl: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -1848,39 +1437,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.planLabel",
     "adminSubscriptionDetail.colPlan",
     "adminSubscriptionDetail.actorSystem",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   ro: [
-    "terms.launchpad.calloutBold", // "Important:" - identical spelling/cognate in Romanian, not an untranslated copy
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.colTotal", // "Total" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "liveAudio.visibilityPublic", // legitimate international/borrowed cognate, not an untranslated copy
@@ -2010,43 +1568,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colPlan",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.tokenDetail.website", // "Website" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   cs: [
     "investors.types.familyOffice",
@@ -2119,42 +1640,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   hu: [
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -2211,46 +1696,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.title",
     "adminNewsNetwork.pilotOnly",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.minStakeLabel", // "Minimum stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.poolSubtitle", // "${symbol} farming pool" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.subtitlePoolType", // "NFT staking pool" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.minStakeLabel", // "Minimum stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.poolSuffix", // "staking pool" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   sv: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -2370,52 +1815,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.planLabel",
     "adminSubscriptionDetail.colPlan",
     "adminSubscriptionDetail.actorSystem",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.createToken.supplyLabel", // "Total supply" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.tokenDetail.totalSupply", // "Total supply" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.scanner.supplyLabel", // "Supply" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   da: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -2576,53 +1975,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.colInterval",
     "adminSubscriptionDetail.actorSystem",
     "adminNewsNetwork.scoreLabel",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.daoCreate.submitButton", // "Start DAO" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.daoProposalDetail.choiceFor", // "FOR" vote-choice label kept identical (short/invariant form)
-    "launchpad.daoProposalDetail.forLabel", // "For" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.ido.capRange", // "Cap: ${softCap} - ${hardCap}" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.scanner.supplyLabel", // "Supply" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingPositions.statusUnstaked", // "Unstaked" status label kept identical (short/invariant form)
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   hr: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -2701,46 +2053,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colPlan",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   bg: [
     "investors.types.familyOffice",
@@ -2781,22 +2093,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   el: [
     "investors.types.familyOffice",
@@ -2855,47 +2151,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   // Norwegian, Serbian (Latin), Bosnian and Macedonian: each list below
   // was computed from the real diff against English and hand-reviewed -
@@ -2940,56 +2195,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptions.colStatus",
     "adminSubscriptionDetail.fieldStatus",
     "adminSubscriptionDetail.actorSystem",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.daoCreate.submitButton", // "Start DAO" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.choiceFor", // "FOR" vote-choice label kept identical (short/invariant form)
-    "launchpad.daoProposalDetail.forLabel", // "For" is a genuine cognate/established loanword in this language
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   sr: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -3020,44 +2225,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   bs: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -3099,46 +2266,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colPlan",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.farmingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingPositions.unstakeNftButton", // "Unstake NFT" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingPositions.unstakeButton", // "Unstake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   mk: [
     "investors.platform.music.title",
@@ -3152,22 +2279,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "tipModal.charCount",
     "adminNewsNetwork.title",
     "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   // The 5-language 29->34 expansion (Ukrainian, Finnish, Slovak,
   // Slovenian, Lithuanian): "DuskVorn Market Plus"/"News"/"Music" as
@@ -3184,22 +2295,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "press.emailBadge", "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "ads.dashboard.ctr", "trust.outOf100", "play.xp",
     "music.studio.explicitBadge", "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   fi: [
     "profile.media", "settings.video", "chat.contactVideo", "group.lastMessagePrefix",
@@ -3211,40 +2306,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.duration.minutes", "music.studio.explicitBadge", "tipModal.charCount",
     "professionalCategory.catering", "professionalCategory.freelancer",
     "communities.create.hashtagLabel", "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   sk: [
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -3264,42 +2325,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", "adminSubscriptions.filterInterval",
     "adminSubscriptionDetail.fieldInterval", "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftCreate.symbolLabel", // "Symbol" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   sl: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -3319,61 +2344,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptions.filterInterval", "adminSubscriptions.colStatus",
     "adminSubscriptionDetail.fieldStatus", "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel", "adminSubscriptionDetail.colInterval",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   lt: [
     "group.lastMessagePrefix", "press.emailBadge", "marketplace.heroTitle", "faq.cat.marketPlus",
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "ads.dashboard.ctr",
     "trust.outOf100", "play.xp", "nav.premium", "music.duration.minutes",
     "music.studio.explicitBadge", "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   // The 4-language 34->38 expansion (Estonian, Irish, Latvian, Maltese) -
   // same category of reviewed cognate/format exception as every list
@@ -3393,37 +2369,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "music.studio.explicitBadge",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.title", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nftStaking", // "NFT staking" is a genuine cognate/established loanword in this language
-    "launchpad.home.liquidityFarming", // "Liquidity farming" is a genuine cognate/established loanword in this language
-    "launchpad.home.swap", // "Swap" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   ga: [
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.news.title",
@@ -3437,31 +2382,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   lv: [
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.shorts.title",
@@ -3475,28 +2395,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.duration.minutes", "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "music.studio.explicitBadge",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.curve.progressLabel", // "Progress" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   mt: [
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.shorts.title",
@@ -3516,41 +2414,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptions.filterStatus", "adminSubscriptions.colStatus", "adminSubscriptionDetail.fieldStatus",
     "transparency.reasonSpam", "communityCode.e.category1", "marketplace.heroTitle",
     "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.progressLabel", // "Progress" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   // The 11-language 38->49 expansion (Bangla, Urdu, Vietnamese, Marathi, Telugu, Persian, Swahili, Thai, Tagalog, Amharic, and Romansh / Rumantsch Grischun).
   // Reviewed against French and German precedent for each key: genuine
@@ -3566,67 +2429,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.albumDetail.eyebrow", "tipModal.charCount", "professionalCategory.blockchain",
     "professionalCategory.podcasting", "communities.create.hashtagLabel",
     "adminNewsNetwork.title", "adminNewsNetwork.verificationFailedNamed",
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.createToken.decimalsLabel", // "Decimals" is a genuine cognate/established loanword in this language
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.daoCreate.quorumLabel", // "Quorum (tokens)" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a genuine cognate/established loanword in this language
-    "launchpad.daoDetail.tokenAmount", // "{value} tokens" template — the fixed/label portion is a genuine cognate
-    "launchpad.daoProposalDetail.statusLabel", // "Status: {status}" template — the fixed/label portion is a genuine cognate
-    "launchpad.farming.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.decimalsLabel", // "Decimals" is a genuine cognate/established loanword in this language
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.home.title", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.tokenDetail.decimals", // "Decimals" is a genuine cognate/established loanword in this language
-    "launchpad.tokenDetail.website", // "Website" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template — the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.softCapLabel", // "Soft cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoCreate.hardCapLabel", // "Hard cap (USDC)" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.softCapLabel", // "Soft cap" is a genuine cognate/established loanword in this language
-    "launchpad.idoDetail.hardCapLabel", // "Hard cap" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.nft.title", // "DuskVorn NFTs" is a genuine cognate/established loanword in this language
-    "launchpad.nftCreate.royaltyLabel", // "Royalty (%)" is a genuine cognate/established loanword in this language
-    "launchpad.nftDetail.royalty", // "Royalty: {percent}%" template — the fixed/label portion is a genuine cognate
-    "launchpad.scanner.decimalsLabel", // "Decimals" is a genuine cognate/established loanword in this language
-    "launchpad.staking.apyLabel", // template kept — "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template — the fixed/label portion is a genuine cognate
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.depositSymbolFallback", // "tokens" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated, same precedent as "Launchpad"/"NFT"/"DAO"
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.progressLabel", // "Progress" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range15m", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range1h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range6h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range24h", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range7d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
-    "launchpad.history.range30d", // time-range abbreviation (5m/1h/24h/...) kept identical - a universal unit notation, not translated prose
   ],
   bn: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception (see adminLaunchpad.title precedent)
-    "launchpad.farming.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.staking.apyLabel", // "{value} APY" template - "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "adminPayments.tx", // "Tx:" - standard crypto-UI abbreviation for "transaction", kept untranslated
     "analytics.platformIos", // "iOS" is a proper noun/platform name
@@ -3659,17 +2463,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   am: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.farming.apyLabel", // "{apy} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated
-    "launchpad.curve.heading", // "Bonding Curve" is a specific DeFi mechanism term with no established Amharic equivalent
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
-    "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Amharic tech UI
@@ -3708,38 +2501,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
   ],
   tl: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a DAO governance term with no established Tagalog equivalent
-    "launchpad.farming.apyLabel", // "{apy} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.lockDaysShort", // "{days}d" template - universal chart-axis notation, not prose
-    "launchpad.home.swap", // "Swap" is a standard DeFi/crypto term used as a loanword, no common Tagalog equivalent
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in Filipino crypto UI
-    "launchpad.curve.heading", // "Bonding Curve" is a specific DeFi mechanism term with no established Tagalog equivalent
-    "launchpad.curve.statusBonding", // "Bonding" is the status term for the bonding-curve mechanism above
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in Filipino crypto UI
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range15m", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range1h", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range6h", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range24h", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range7d", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range30d", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.ido.pricePerToken", // "${price} / token" template - the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in Filipino crypto UI
-    "launchpad.nftStakingDetail.subtitlePoolType", // "NFT staking pool" is DeFi liquidity-pool jargon, same tier as Bonding Curve/DEX
-    "launchpad.nftStakingDetail.lockDaysValue", // "{days}d" template - universal chart-axis notation, not prose
-    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
-    "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in Filipino crypto UI
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.poolSuffix", // "staking pool" is DeFi liquidity-pool jargon, same tier as Bonding Curve/DEX
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.lockDaysShort", // "{days}d" template - universal chart-axis notation, not prose
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in Filipino crypto UI
     "auth.email", // "Email" is a fully naturalized loanword GCash/Facebook/Shopee PH never localize
     "auth.password", // "Password" is a fully naturalized loanword never localized in mainstream PH apps
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -3814,15 +2575,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   th: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.swap", // "Swap" is a standard DeFi/crypto term used as a loanword, no common Thai equivalent
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated
-    "launchpad.curve.heading", // "Bonding Curve" is a specific DeFi mechanism term with no established Thai equivalent
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "apiKeys.title", // "API Keys" is a technical term kept in Latin, consistent with "API key" used untranslated elsewhere in this surface
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
@@ -3873,24 +2625,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   sw: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.daoDetail.quorumLabel", // "Quorum" is a DAO governance term with no established Swahili equivalent
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.swap", // "Swap" is a standard DeFi/crypto term used as a loanword, no common Swahili equivalent
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated
-    "launchpad.curve.heading", // "Bonding Curve" is a specific DeFi mechanism term with no established Swahili equivalent
-    "launchpad.curve.statusBonding", // "Bonding" is the status term for the bonding-curve mechanism above
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range15m", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range1h", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range6h", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range24h", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range7d", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.history.range30d", // time-range abbreviation kept identical - universal chart-axis notation, not prose
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "settings.video", // "Video" is a fully naturalized Swahili loanword, identical spelling/pronunciation
     "settings.bio", // "Bio" is the same word in Swahili
     "chat.contactVideo", // "Video" is a fully naturalized Swahili loanword
@@ -3942,7 +2676,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   fa: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
@@ -3981,14 +2714,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   te: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.farming.apyLabel", // "{apy} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "adminPayments.tx", // "Tx:" - standard crypto-UI abbreviation for "transaction", kept untranslated
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
@@ -4049,18 +2774,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   mr: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.farming.apyLabel", // "{apy} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
-    "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "adminPayments.tx", // "Tx:" - standard crypto-UI abbreviation for "transaction", kept untranslated
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
@@ -4122,22 +2835,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   vi: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.apy", // "APY" is a genuine cognate/established loanword in this language
-    "launchpad.farmingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.home.airdrop", // "Airdrop" is an international crypto-native neologism kept untranslated
-    "launchpad.pool.tokenMintLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.curve.poolAddressLabel", // "Pool" is a genuine cognate/established loanword in this language
-    "launchpad.ido.pricePerToken", // "${price} / token" template - the fixed/label portion is a genuine cognate
-    "launchpad.idoCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.nftStakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.apyLabel", // "APY" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeHeading", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.stakingDetail.stakeButton", // "Stake" is a genuine cognate/established loanword in this language
-    "launchpad.vestingCreate.tokenLabel", // "Token" is a genuine cognate/established loanword in this language
     "auth.email", // "Email" is a universal untranslated loanword in Vietnamese UI (same convention Facebook/Google VN use)
     "settings.video", // "Video" is a standard accepted loanword in Vietnamese
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -4213,25 +2910,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   ur: [
-    "nav.launchpad", // "Launchpad" is the established brand-name exception
-    "launchpad.dao.title", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.farming.apyLabel", // "{apy} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.farmingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.farmingDetail.apy", // "APY" is an acronym/industry term, kept untranslated
-    "launchpad.home.nfts", // "NFTs" is an acronym/industry term, kept untranslated
-    "launchpad.home.daos", // "DAOs" is an acronym/industry term, kept untranslated
-    "launchpad.curve.dexLabel", // "DEX" is an acronym/industry term, kept untranslated
-    "launchpad.history.range5m", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.history.range15m", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.history.range1h", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.history.range6h", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.history.range24h", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.history.range7d", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.history.range30d", // time-range abbreviation kept identical - universal unit notation
-    "launchpad.nft.title", // "DuskVorn NFTs" is the established brand-name exception
-    "launchpad.staking.apyLabel", // "{value} APY" - "APY" is the industry-standard acronym, untranslated
-    "launchpad.stakingCreate.apyLabel", // "APY (%)" is an acronym/industry term, kept untranslated
-    "launchpad.stakingDetail.apyLabel", // "APY" is an acronym/industry term, kept untranslated
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
@@ -4298,7 +2976,6 @@ const INTENTIONALLY_EMPTY_VALUES: Record<string, Set<string>> = {
     "faq.howToRegister.step1Prefix",
     "faq.howToLogin.step1Prefix",
     "faq.passwordReset.step1Prefix",
-    "launchpad.vestingCreate.depositAmountFallback",
   ]),
   // Japanese is SOV like Turkish: "Go to the" + "Sign Up" + "page." (en)
   // naturally becomes "" + "サインアップ" + "ページにアクセスします。" (ja) -
@@ -4312,34 +2989,17 @@ const INTENTIONALLY_EMPTY_VALUES: Record<string, Set<string>> = {
     "faq.supportTickets.step1Prefix",
     "faq.trackTickets.step1Prefix",
     "privacy.intro.p1Prefix",
-    "launchpad.vestingCreate.depositAmountFallback",
   ]),
   // Korean is also SOV: "Open the" + "Support" + "page." (en) becomes
   // "" + "지원" + " 페이지를 열어보세요." (ko) for the same reason.
   ko: new Set([
     "faq.supportTickets.step1Prefix",
     "privacy.intro.p1Prefix",
-    "launchpad.vestingCreate.depositAmountFallback",
   ]),
-  // launchpad.vestingCreate.depositAmountFallback is the English filler
   // word "the" in a fallback phrase ("Enter the amount to deposit"-style
   // string); these languages have no direct article and the translators
   // independently converged on dropping the word rather than forcing an
   // ungrammatical placeholder, consistent with the pattern above.
-  ru: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  ar: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  hi: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  ro: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  hu: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  hr: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  bg: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  el: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  sr: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  bs: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  mk: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  uk: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  fi: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
-  et: new Set(["launchpad.vestingCreate.depositAmountFallback"]),
 };
 
 describe("translations dictionary completeness (localization CI gate)", () => {
