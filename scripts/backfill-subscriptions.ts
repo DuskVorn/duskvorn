@@ -6,7 +6,7 @@
  * anyone losing access purely because this migration ran.
  *
  * Deliberately NOT baked into the Prisma migration SQL itself - this is
- * a data backfill, not a schema change, and per CLAUDE.md's
+ * a data backfill, not a schema change, and per docs/engineering-guide.md's
  * expand -> backfill -> verify -> switch policy it needs to be its own
  * reviewable, dry-runnable, re-runnable step. Idempotent: skips any user
  * who already has a Subscription row, so running it twice (or after new
