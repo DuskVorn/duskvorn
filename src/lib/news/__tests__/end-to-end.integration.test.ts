@@ -54,7 +54,7 @@ type ApiArticle = {
  *
  * Every other test covers one link. This covers the claim the system
  * actually makes to a reader: an RSS item published by a real outlet
- * ends up on the right ZRP News category page, and nowhere else.
+ * ends up on the right DuskVorn News category page, and nowhere else.
  *
  *   RSS item -> NewsSource fetch -> NewsStory -> NewsRendition ->
  *   NewsPublication -> Post + NewsArticle -> GET /api/news?category=...
@@ -63,7 +63,7 @@ type ApiArticle = {
  * the test also proves the categories do not bleed into each other -
  * which is what "published in the wrong category" would look like.
  */
-describe.skipIf(!hasRealDatabaseUrl)("ZRP News end to end (integration, real Postgres)", () => {
+describe.skipIf(!hasRealDatabaseUrl)("DuskVorn News end to end (integration, real Postgres)", () => {
   const suffix = randomUUID().slice(0, 8);
   const cryptoSourceKey = `e2e-src-crypto-${suffix}`;
   const sportsSourceKey = `e2e-src-sports-${suffix}`;
@@ -105,15 +105,15 @@ describe.skipIf(!hasRealDatabaseUrl)("ZRP News end to end (integration, real Pos
 
   beforeAll(async () => {
     for (const [feedKey, topic, name] of [
-      [cryptoFeedKey, "CRYPTO", "ZRP Crypto E2E"],
-      [sportsFeedKey, "SPORTS", "ZRP Sports E2E"],
+      [cryptoFeedKey, "CRYPTO", "DuskVorn Crypto E2E"],
+      [sportsFeedKey, "SPORTS", "DuskVorn Sports E2E"],
     ] as const) {
       const user = await db.user.create({
         data: {
-          email: `${feedKey}@zrp-news.invalid`,
+          email: `${feedKey}@duskvorn-news.invalid`,
           username: `zrp_e2e_${topic.toLowerCase()}_${suffix}`,
           name,
-          bio: "Official ZRP editorial feed · automated. Test fixture.",
+          bio: "Official DuskVorn editorial feed · automated. Test fixture.",
           isEditorialFeed: true,
           badgeType: "editorial",
         },
@@ -311,7 +311,7 @@ describe.skipIf(!hasRealDatabaseUrl)("ZRP News end to end (integration, real Pos
 
     const { articles } = await newsApi("?category=CRYPTO&limit=50");
     expect(articles).toHaveLength(1);
-    // The reader sees a ZRP desk with the editorial badge, not a person.
+    // The reader sees a DuskVorn desk with the editorial badge, not a person.
     expect(articles[0].author.username).toContain("zrp_e2e_crypto");
     expect(articles[0].author.badgeType).toBe("editorial");
   });

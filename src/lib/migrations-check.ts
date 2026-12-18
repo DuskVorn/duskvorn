@@ -19,3 +19,10 @@ export {
   fetchAppliedMigrationsWithRetry,
   assertMigrationsApplied,
 } from "../../migrations-check";
+
+// The CommonJS boot entrypoint exports this newer schema guard at runtime;
+// declare its narrow TypeScript surface explicitly for the test suite.
+const migrationRuntime = require("../../migrations-check") as {
+  assertSchemaReady: (prisma: unknown, options?: unknown) => Promise<boolean>;
+};
+export const assertSchemaReady = migrationRuntime.assertSchemaReady;

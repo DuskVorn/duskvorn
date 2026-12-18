@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$d монета</item>
         <item quantity="other">%1$d монети</item>
     </plurals>
+    <string name="child_safety_standards">Стандарти за безопасност на децата</string>
 </resources>

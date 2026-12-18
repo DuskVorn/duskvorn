@@ -120,7 +120,7 @@ export default function ContributeModal({ campaignId, campaignTitle, onClose, on
               <label className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{t("help.step1SendTo")}</label>
               <div className="flex items-center gap-2 rounded-md border border-gray-300 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
                 <span className="flex-1 truncate font-mono text-xs text-gray-700 dark:text-gray-300">{platformWallet}</span>
-                <button type="button" onClick={handleCopyAddress} className="flex-shrink-0 text-gray-500 hover:text-zrp-red transition" title={t("help.copyAddress")}>
+                <button type="button" onClick={handleCopyAddress} className="flex-shrink-0 text-gray-500 hover:text-duskvorn-red transition" title={t("help.copyAddress")}>
                   {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
                 </button>
               </div>
@@ -174,7 +174,7 @@ export default function ContributeModal({ campaignId, campaignTitle, onClose, on
               <button type="button" onClick={onClose} disabled={loading} className="inline-flex items-center justify-center rounded-md border border-gray-300 bg-transparent px-4 py-2 text-sm font-medium hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-gray-800">
                 {t("help.cancel")}
               </button>
-              <button type="submit" disabled={loading} className="inline-flex items-center justify-center rounded-md bg-zrp-red px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600 disabled:opacity-50">
+              <button type="submit" disabled={loading} className="inline-flex items-center justify-center rounded-md bg-duskvorn-red px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-red-600 disabled:opacity-50">
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

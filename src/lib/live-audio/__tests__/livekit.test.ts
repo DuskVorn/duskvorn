@@ -137,7 +137,7 @@ describe("Live Audio / LiveKit integration", () => {
       expect(claims.video?.roomAdmin).toBe(true);
     });
 
-    it("the token's identity is the real ZRP userId, not a client-suppliable value", async () => {
+    it("the token's identity is the real DuskVorn userId, not a client-suppliable value", async () => {
       const { mintLiveKitToken } = await import("../livekit");
       const token = await mintLiveKitToken({
         roomId: "room1",

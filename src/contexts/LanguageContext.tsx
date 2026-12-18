@@ -38,21 +38,6 @@ function detectBrowserLanguage(): Language {
   return "en";
 }
 
-// The translation catalog contains legacy ZRP brand wording in all
-// supported locales. Normalize only catalog copy here so user-visible
-// text consistently uses DuskVorn without rewriting technical identifiers,
-// route names, or user-supplied interpolation values.
-function normalizeBrand(str: string) {
-  return str
-    .replace(/https?:\/\/(?:www\.)?zrp\.one/gi, "https://www.duskvorn.com")
-    // Normalize bare legacy website links, but never rewrite email domains.
-    .replace(/(^|[^A-Z0-9@._-])zrp\.one(?=\/)/gi, "$1www.duskvorn.com")
-    // Replace standalone brand wording without corrupting addresses such as support@zrp.one.
-    .replace(/(^|[^A-Z0-9@._-])zrp(?=$|[^A-Z0-9._-])/gi, "$1DuskVorn")
-    // Remove the legacy product-category suffix after normalizing the brand.
-    .replace(/\bDuskVorn\s+Social\b/gi, "DuskVorn");
-}
-
 function interpolate(str: string, params?: Record<string, string | number>) {
   if (!params) return str;
   return Object.entries(params).reduce(
@@ -98,7 +83,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = (key: TranslationKey, params?: Record<string, string | number>) => {
     const identityCopy = getSwissIdentityCopy(language);
-    const raw = key === "about.subtitle" || key === "footer.tagline" ? identityCopy.subtitle : key === "careers.heroTitle2" ? identityCopy.platform : key === "about.swissTitle" || key === "investors.swiss.heading" ? identityCopy.title : normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key);
+    const raw = key === "about.subtitle" || key === "footer.tagline" ? identityCopy.subtitle : key === "careers.heroTitle2" ? identityCopy.platform : key === "about.swissTitle" || key === "investors.swiss.heading" ? identityCopy.title : (translations[language]?.[key] ?? translations.en[key] ?? key);
     return interpolate(raw, params);
   };
 
@@ -109,7 +94,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         value={{
           language: "en",
           setLanguage,
-          t: (k, p) => interpolate(k === "about.subtitle" || k === "footer.tagline" ? getSwissIdentityCopy("en").subtitle : k === "careers.heroTitle2" ? getSwissIdentityCopy("en").platform : k === "about.swissTitle" || k === "investors.swiss.heading" ? getSwissIdentityCopy("en").title : normalizeBrand(translations.en[k] ?? k), p),
+          t: (k, p) => interpolate(k === "about.subtitle" || k === "footer.tagline" ? getSwissIdentityCopy("en").subtitle : k === "careers.heroTitle2" ? getSwissIdentityCopy("en").platform : k === "about.swissTitle" || k === "investors.swiss.heading" ? getSwissIdentityCopy("en").title : (translations.en[k] ?? k), p),
         }}
       >
         {children}

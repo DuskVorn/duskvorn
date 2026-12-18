@@ -133,7 +133,7 @@ export default function SharePostModal({ postId, onClose }: SharePostModalProps)
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("sharePost.searchPlaceholder")}
             aria-label={t("sharePost.searchPlaceholder")}
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base focus:ring-2 focus:ring-zrp-red focus:border-transparent"
+            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-base focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
           />
         </div>
 
@@ -191,7 +191,7 @@ export default function SharePostModal({ postId, onClose }: SharePostModalProps)
                       <span className="text-sm text-red-500">{t("sharePost.errSendFailed")}</span>
                     )}
                     {!state && (
-                      <span className="text-sm font-medium text-zrp-red">{t("sharePost.send")}</span>
+                      <span className="text-sm font-medium text-duskvorn-red">{t("sharePost.send")}</span>
                     )}
                   </span>
                 </button>

@@ -11,7 +11,7 @@ const db = prisma;
 const NOW = new Date("2026-02-03T12:00:00Z");
 
 /*
- * Every hourly cycle reports how fresh each ZRP News category is, so
+ * Every hourly cycle reports how fresh each DuskVorn News category is, so
  * a starved category is visible in the run's own output rather than
  * only to a reader who opens the site. This is that measurement
  * against a real database.
@@ -24,7 +24,7 @@ describe.skipIf(!hasRealDatabaseUrl)("category coverage (integration, real Postg
     const author = await db.user.create({
       data: {
         username: `zrp_cov_${suffix}`,
-        email: `cov-${suffix}@zrp-news.invalid`,
+        email: `cov-${suffix}@duskvorn-news.invalid`,
         name: "Coverage Fixture",
       },
       select: { id: true },

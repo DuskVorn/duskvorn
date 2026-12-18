@@ -102,7 +102,7 @@ export default function FollowersPage(props: { params: Promise<{ username: strin
   if (loading) {
     return (
       <div className="max-w-2xl mx-auto p-4 flex justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-zrp-red" />
+        <Loader2 className="w-6 h-6 animate-spin text-duskvorn-red" />
       </div>
     );
   }
@@ -169,7 +169,7 @@ export default function FollowersPage(props: { params: Promise<{ username: strin
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium transition ${
                     user.isFollowing
                       ? "bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600"
-                      : "bg-zrp-red text-white hover:bg-duskvorn-darkRed"
+                      : "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                   }`}
                 >
                   {followLoading === user.id ? (
@@ -194,7 +194,7 @@ export default function FollowersPage(props: { params: Promise<{ username: strin
               <button
                 onClick={loadMoreFollowers}
                 disabled={loadingMore}
-                className="text-sm text-zrp-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                className="text-sm text-duskvorn-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loadingMore ? t("feed.loadingMore") : t("feed.loadMore")}
               </button>

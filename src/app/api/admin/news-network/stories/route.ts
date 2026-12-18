@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("ZRP News admin stories error:", error);
+    console.error("DuskVorn News admin stories error:", error);
     return NextResponse.json({ success: false, error: "Failed to load stories" }, { status: 500 });
   }
 }

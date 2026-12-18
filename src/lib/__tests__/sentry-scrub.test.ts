@@ -49,7 +49,7 @@ describe("scrubSentryEvent", () => {
   it("strips request cookies and body, redacts headers/query string, drops the query from the url", () => {
     const event = makeEvent({
       request: {
-        url: "https://zrp.app/api/messages?conversationId=42&search=secret+plan",
+        url: "https://www.duskvorn.com/api/messages?conversationId=42&search=secret+plan",
         cookies: { "next-auth.session-token": "abc123" },
         data: { content: "private DM text" },
         query_string: "conversationId=42&search=secret+plan",
@@ -66,7 +66,7 @@ describe("scrubSentryEvent", () => {
     expect(scrubbed.request?.cookies).toBeUndefined();
     expect(scrubbed.request?.data).toBeUndefined();
     expect(scrubbed.request?.query_string).toBe("[redacted]");
-    expect(scrubbed.request?.url).toBe("https://zrp.app/api/messages");
+    expect(scrubbed.request?.url).toBe("https://www.duskvorn.com/api/messages");
     expect(scrubbed.request?.headers?.authorization).toBe("[redacted]");
     expect(scrubbed.request?.headers?.cookie).toBe("[redacted]");
     expect(scrubbed.request?.headers?.["user-agent"]).toBe("Mozilla/5.0");

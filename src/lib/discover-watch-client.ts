@@ -1,5 +1,5 @@
 /**
- * Pure, client-safe watch-event logic for ZRP Discover
+ * Pure, client-safe watch-event logic for DuskVorn Discover
  * (src/app/discover/page.tsx). Deliberately separate from
  * src/lib/discover/* (which imports `prisma` and is server-only) - this
  * file has zero DOM/timer/network dependencies so it is trivially

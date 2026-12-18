@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d کوائن</item>
         <item quantity="other">%1$d کوائنز</item>
     </plurals>
+    <string name="child_safety_standards">بچوں کے تحفظ کے معیارات</string>
 </resources>

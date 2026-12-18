@@ -51,7 +51,7 @@ export async function DELETE(request: NextRequest, context: { params: Promise<{ 
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("ZRP News admin publication remove error:", error);
+    console.error("DuskVorn News admin publication remove error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to remove publication" },
       { status: 500 }

@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d कॉइन</item>
         <item quantity="other">%1$d कॉइन्स</item>
     </plurals>
+    <string name="child_safety_standards">बाल सुरक्षा मानके</string>
 </resources>

@@ -7,7 +7,7 @@ export type LiveRoomType = "AUDIO" | "VIDEO";
 
 /*
  * ============================================================
- * ZRP Live Replay - LiveKit Egress integration
+ * DuskVorn Live Replay - LiveKit Egress integration
  * ============================================================
  *
  * This is the real, complete Egress code path - not a mock. What it

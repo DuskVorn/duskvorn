@@ -248,7 +248,7 @@ export default function ListingForm({
             onClick={() => imageInputRef.current?.click()}
             disabled={uploadingImages}
             aria-label={t("comment.addImage")}
-            className="w-20 h-20 flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-gray-400 hover:border-zrp-red hover:text-zrp-red transition"
+            className="w-20 h-20 flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-gray-400 hover:border-duskvorn-red hover:text-duskvorn-red transition"
           >
             {uploadingImages ? <Loader2 className="w-5 h-5 animate-spin" /> : <ImagePlus className="w-5 h-5" />}
           </button>
@@ -306,7 +306,7 @@ export default function ListingForm({
       <button
         type="submit"
         disabled={submitting || uploadingImages || uploadingVideo}
-        className="w-full bg-zrp-red text-white py-3 rounded-lg font-semibold hover:bg-red-600 disabled:opacity-50 transition"
+        className="w-full bg-duskvorn-red text-white py-3 rounded-lg font-semibold hover:bg-red-600 disabled:opacity-50 transition"
       >
         {submitting ? submittingLabel : submitLabel}
       </button>

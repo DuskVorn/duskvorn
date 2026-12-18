@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$d новчић</item>
         <item quantity="other">%1$d новчића</item>
     </plurals>
+    <string name="child_safety_standards">Стандарди безбедности деце</string>
 </resources>

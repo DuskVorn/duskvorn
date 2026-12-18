@@ -280,9 +280,9 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
     const element = document.getElementById(`msg-${messageId}`);
     if (!element) return;
     element.scrollIntoView({ behavior: "smooth", block: "center" });
-    element.classList.add("ring-2", "ring-zrp-red");
+    element.classList.add("ring-2", "ring-duskvorn-red");
     setTimeout(() => {
-      element.classList.remove("ring-2", "ring-zrp-red");
+      element.classList.remove("ring-2", "ring-duskvorn-red");
     }, 1200);
   };
 
@@ -950,7 +950,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
           onClick={() => setShowInfoPanel(true)}
           className="flex min-w-0 flex-1 items-center gap-2 text-left transition-opacity hover:opacity-80 focus:outline-none sm:gap-3"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zrp-red/10 font-semibold text-zrp-red sm:h-10 sm:w-10">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-duskvorn-red/10 font-semibold text-duskvorn-red sm:h-10 sm:w-10">
             {conversation.avatarUrl ? (
               <img src={conversation.avatarUrl} alt={groupName} className="h-full w-full object-cover" />
             ) : (
@@ -964,7 +964,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               </span>
             </div>
             {typingLabel.kind !== "none" ? (
-              <p className="truncate text-xs font-medium text-zrp-red">
+              <p className="truncate text-xs font-medium text-duskvorn-red">
                 {typingLabel.kind === "one" && t("group.thread.typingOne", { name: typingLabel.name })}
                 {typingLabel.kind === "two" &&
                   t("group.thread.typingTwo", { name1: typingLabel.name1, name2: typingLabel.name2 })}
@@ -992,7 +992,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
           <button
             type="button"
             onClick={() => setShowInfoPanel(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red dark:text-gray-400 dark:hover:bg-gray-700"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red dark:text-gray-400 dark:hover:bg-gray-700"
             title={t("group.thread.info")}
             aria-label={t("group.thread.info")}
           >
@@ -1014,7 +1014,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               <button
                 type="button"
                 onClick={fetchInitialMessages}
-                className="mt-3 text-sm font-medium text-zrp-red hover:underline"
+                className="mt-3 text-sm font-medium text-duskvorn-red hover:underline"
               >
                 {t("action.retry")}
               </button>
@@ -1023,7 +1023,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
         ) : messages.length === 0 ? (
           <div className="flex min-h-full items-center justify-center px-6">
             <div className="text-center">
-              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-zrp-red/10 text-zrp-red">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-duskvorn-red/10 text-duskvorn-red">
                 <Users className="h-6 w-6" />
               </div>
               <p className="font-medium text-gray-500 dark:text-gray-400">{t("group.thread.noMessagesYet")}</p>
@@ -1124,7 +1124,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
                       <div
                         className={`relative min-w-0 select-text rounded-2xl px-3 py-2 shadow-[0_1px_2px_rgba(0,0,0,0.06)] sm:px-3.5 ${
                           isOwn
-                            ? "rounded-br-md bg-zrp-red text-white"
+                            ? "rounded-br-md bg-duskvorn-red text-white"
                             : "rounded-bl-md bg-gray-100 text-gray-900 dark:bg-gray-700 dark:text-white"
                         }`}
                       >
@@ -1345,7 +1345,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
                               linkClassName={
                                 isOwn
                                   ? "underline decoration-white/70 hover:decoration-white"
-                                  : "text-zrp-red hover:underline"
+                                  : "text-duskvorn-red hover:underline"
                               }
                               urlClassName={
                                 isOwn
@@ -1358,7 +1358,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
                         )}
 
                         {/* LINK PREVIEW - LinkPreviewCard itself renders
-                            a ZRP post/profile link as a real in-app card;
+                            a DuskVorn post/profile link as a real in-app card;
                             see the 1:1 ChatInterface's identical use. */}
                         {previewUrl && (
                           <LinkPreviewCard
@@ -1404,7 +1404,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
                                 title={group.users.map((u) => u.name || u.username).join(", ")}
                                 className={`flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-xs transition ${
                                   reacted
-                                    ? "border-zrp-red bg-zrp-red/10 text-zrp-red"
+                                    ? "border-duskvorn-red bg-duskvorn-red/10 text-duskvorn-red"
                                     : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
                                 }`}
                               >
@@ -1428,9 +1428,9 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
       {/* REPLY PREVIEW (composer bar) */}
       {replyingTo && (
         <div className="relative z-20 flex shrink-0 items-center gap-2 border-t border-gray-200 bg-white px-3 py-2 dark:border-gray-700 dark:bg-duskvorn-deepBlack sm:px-4">
-          <Reply className="h-4 w-4 shrink-0 text-zrp-red" />
+          <Reply className="h-4 w-4 shrink-0 text-duskvorn-red" />
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-medium text-zrp-red">
+            <p className="text-[11px] font-medium text-duskvorn-red">
               Replying to{" "}
               {replyingTo.senderId === userId
                 ? "yourself"
@@ -1480,7 +1480,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
             <button
               type="button"
               onClick={stopAndSendRecording}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zrp-red text-white shadow-sm transition hover:bg-duskvorn-darkRed"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-duskvorn-red text-white shadow-sm transition hover:bg-duskvorn-darkRed"
               title={t("chat.sendVoiceMessage")}
               aria-label={t("chat.sendVoiceMessage")}
             >
@@ -1498,12 +1498,12 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               disabled={uploadingImage}
               aria-haspopup="dialog"
               aria-expanded={showAttachSheet}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:hidden"
               title={t("chat.attachMenu")}
               aria-label={t("chat.attachMenu")}
             >
               {uploadingImage ? (
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-zrp-red border-t-transparent" />
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-duskvorn-red border-t-transparent" />
               ) : (
                 <Plus className="h-5 w-5" />
               )}
@@ -1512,7 +1512,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               type="button"
               onClick={() => cameraInputRef.current?.click()}
               disabled={uploadingImage}
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
               title={t("chat.openCamera")}
               aria-label={t("chat.openCamera")}
             >
@@ -1531,12 +1531,12 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploadingImage}
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
               title={t("chat.uploadImage")}
               aria-label={t("chat.uploadImage")}
             >
               {uploadingImage ? (
-                <div className="h-5 w-5 animate-spin rounded-full border-2 border-zrp-red border-t-transparent" />
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-duskvorn-red border-t-transparent" />
               ) : (
                 <ImageIcon className="h-5 w-5" />
               )}
@@ -1547,7 +1547,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               type="button"
               onClick={() => documentInputRef.current?.click()}
               disabled={uploadingImage}
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
               title={t("chat.uploadDocument")}
               aria-label={t("chat.uploadDocument")}
             >
@@ -1565,7 +1565,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               type="button"
               onClick={() => videoInputRef.current?.click()}
               disabled={uploadingImage}
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
               title={t("chat.uploadVideoAria")}
               aria-label={t("chat.uploadVideoAria")}
             >
@@ -1583,7 +1583,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               type="button"
               onClick={() => setShowGifPicker(true)}
               disabled={uploadingImage}
-              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 sm:flex"
               title={t("composer.addGif")}
               aria-label={t("composer.addGif")}
             >
@@ -1593,7 +1593,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
             <button
               type="button"
               onClick={() => setShowEmojiPicker((prev) => !prev)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-zrp-red dark:text-gray-400 dark:hover:bg-gray-700"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-duskvorn-red dark:text-gray-400 dark:hover:bg-gray-700"
               title={t("chat.addEmoji")}
               aria-label={t("chat.addEmoji")}
             >
@@ -1616,7 +1616,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               rows={1}
               enterKeyHint="send"
               aria-label={t("group.thread.messagePlaceholder", { name: groupName })}
-              className="min-h-[40px] min-w-0 flex-1 resize-none overflow-y-auto rounded-2xl border border-gray-300 bg-white px-3 py-2 text-sm leading-5 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-zrp-red focus:ring-2 focus:ring-zrp-red/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400"
+              className="min-h-[40px] min-w-0 flex-1 resize-none overflow-y-auto rounded-2xl border border-gray-300 bg-white px-3 py-2 text-sm leading-5 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-400"
               style={{ maxHeight: "128px" }}
             />
 
@@ -1624,7 +1624,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
               <button
                 type="submit"
                 disabled={sending}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zrp-red text-white shadow-sm transition hover:bg-duskvorn-darkRed disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-duskvorn-red text-white shadow-sm transition hover:bg-duskvorn-darkRed disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label={t("chat.sendMessageAria")}
               >
                 {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
@@ -1634,7 +1634,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
                 type="button"
                 onClick={startRecording}
                 disabled={uploadingImage}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zrp-red text-white shadow-sm transition hover:bg-duskvorn-darkRed disabled:opacity-50"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-duskvorn-red text-white shadow-sm transition hover:bg-duskvorn-darkRed disabled:opacity-50"
                 title={t("chat.recordVoiceMessage")}
                 aria-label={t("chat.recordVoiceMessage")}
               >
@@ -1689,7 +1689,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
                   }}
                   className="flex min-h-[72px] flex-col items-center justify-center gap-1.5 rounded-xl bg-gray-100 px-2 py-3 text-xs font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
                 >
-                  <Icon className="h-6 w-6 text-zrp-red" aria-hidden="true" />
+                  <Icon className="h-6 w-6 text-duskvorn-red" aria-hidden="true" />
                   <span className="line-clamp-2 text-center leading-tight">{label}</span>
                 </button>
               ))}
@@ -1758,7 +1758,7 @@ export default function GroupChatInterface({ conversationId, onLeftGroup }: Grou
             <button
               type="button"
               onClick={downloadImage}
-              className="absolute bottom-2 right-1 flex h-11 w-11 items-center justify-center rounded-full bg-zrp-red text-white shadow-lg transition hover:bg-duskvorn-darkRed sm:bottom-4 sm:right-2"
+              className="absolute bottom-2 right-1 flex h-11 w-11 items-center justify-center rounded-full bg-duskvorn-red text-white shadow-lg transition hover:bg-duskvorn-darkRed sm:bottom-4 sm:right-2"
               title={t("chat.downloadImage")}
               aria-label={t("chat.downloadImage")}
             >

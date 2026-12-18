@@ -36,7 +36,7 @@ const VALID_BODY = {
   cityRegion: "Zurich",
   languages: ["en", "de"],
   communityLinks: ["https://example.com/community"],
-  motivation: "I want to grow ZRP's community in Switzerland.",
+  motivation: "I want to grow DuskVorn's community in Switzerland.",
   communityDescription: "A group of privacy-minded creators.",
   audienceSize: 500,
   codeOfConductAccepted: true,

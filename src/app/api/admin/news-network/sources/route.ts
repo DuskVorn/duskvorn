@@ -24,7 +24,7 @@ export async function GET() {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("ZRP News admin sources error:", error);
+    console.error("DuskVorn News admin sources error:", error);
     return NextResponse.json({ success: false, error: "Failed to load sources" }, { status: 500 });
   }
 }
@@ -134,7 +134,7 @@ export async function POST(request: NextRequest) {
         { status: 409 }
       );
     }
-    console.error("ZRP News admin source create error:", error);
+    console.error("DuskVorn News admin source create error:", error);
     return NextResponse.json({ success: false, error: "Failed to create source" }, { status: 500 });
   }
 }

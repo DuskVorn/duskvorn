@@ -123,5 +123,3 @@ class DuskVornFirebaseMessagingService : FirebaseMessagingService() {
 }
 
 
-@Deprecated("Use DuskVornFirebaseMessagingService")
-typealias DuskVornFirebaseMessagingService = DuskVornFirebaseMessagingService

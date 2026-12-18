@@ -18,7 +18,7 @@ import { recordDiscoverEvent } from "@/lib/discover/events";
  * dedup and the security reasoning. Same request/response shape family
  * as the existing /api/ads/impression and /api/ads/click routes (the
  * only other "log a client-reported engagement signal" endpoints in
- * ZRP), reused deliberately rather than inventing a third convention.
+ * DuskVorn), reused deliberately rather than inventing a third convention.
  *
  * Body: { postId: string, eventType: DiscoverEventType, watchedMs?: number }
  * Response: { recorded: boolean } - `recorded: false` is not an error

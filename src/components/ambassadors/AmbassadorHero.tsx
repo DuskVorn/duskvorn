@@ -108,7 +108,7 @@ export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorSt
         </motion.div>
 
         {/* Real numbers only - null while loading, never a guess, and
-            no fabricated growth/trend figure since ZRP has no
+            no fabricated growth/trend figure since DuskVorn has no
             historical baseline yet to compute one honestly. */}
         <motion.div
           {...fadeUp}

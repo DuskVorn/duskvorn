@@ -9,7 +9,7 @@ import { isShortProfileUrlPath } from "../middleware";
  * but the middleware's logged-out gate only recognized `/profile`, so a
  * social-preview crawler (no session cookie, no JS) was bounced to
  * /login before ever reaching it, and every profile link shared from
- * ZRP's own UI unfurled as a generic "Log In | ZRP Social" card.
+ * DuskVorn's own UI unfurled as a generic "Log In | DuskVorn" card.
  */
 describe("isShortProfileUrlPath", () => {
   it.each(["/Debbie", "/debbie", "/@Debbie", "/user_name", "/custom-url-123"])(

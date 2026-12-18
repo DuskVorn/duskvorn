@@ -77,7 +77,7 @@ export async function GET(req: NextRequest) {
   // this code. Metered's own docs recommend never relying on a single
   // non-expiring credential in production - "Expiring Credentials" (set
   // expiryInSeconds at creation) plus "Rotating Credentials" (48h
-  // lifetime, rotated every 24h via a scheduled back-end job). ZRP
+  // lifetime, rotated every 24h via a scheduled back-end job). DuskVorn
   // implements neither today. Adding that is real TURN/WebRTC
   // architecture (a secretKey, a scheduled job, dashboard-side credential
   // management) - deliberately not done here; it needs an explicit,

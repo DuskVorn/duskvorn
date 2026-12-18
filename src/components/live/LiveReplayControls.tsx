@@ -132,7 +132,7 @@ export default function LiveReplayControls({
             aria-busy={busy}
             className={`inline-flex items-center gap-1.5 min-h-11 px-4 rounded-full text-sm font-semibold transition disabled:opacity-50 ${
               recording
-                ? "bg-zrp-red text-white hover:bg-duskvorn-darkRed"
+                ? "bg-duskvorn-red text-white hover:bg-duskvorn-darkRed"
                 : "border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-white/10"
             }`}
           >
@@ -141,7 +141,7 @@ export default function LiveReplayControls({
             ) : recording ? (
               <Square className="w-4 h-4" fill="currentColor" aria-hidden="true" />
             ) : (
-              <CircleDot className="w-4 h-4 text-zrp-red" aria-hidden="true" />
+              <CircleDot className="w-4 h-4 text-duskvorn-red" aria-hidden="true" />
             )}
             {recording ? t("liveReplay.stop") : t("liveReplay.start")}
           </button>
@@ -159,7 +159,7 @@ export default function LiveReplayControls({
       ) : listError ? (
         <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
           <p role="alert">{listError}</p>
-          <button type="button" onClick={() => void load()} className="min-h-11 px-2 font-semibold text-zrp-red hover:underline">
+          <button type="button" onClick={() => void load()} className="min-h-11 px-2 font-semibold text-duskvorn-red hover:underline">
             {t("action.retry")}
           </button>
         </div>

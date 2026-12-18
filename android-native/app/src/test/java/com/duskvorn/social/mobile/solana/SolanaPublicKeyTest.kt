@@ -6,7 +6,7 @@ import org.junit.Test
 /**
  * Ground truth computed by this repo's own real @solana/web3.js
  * (PublicKey.findProgramAddressSync), run directly in this sandbox against
- * the real devnet-deployed ZRP Launchpad program ID - not guessed.
+ * the real devnet-deployed DuskVorn Launchpad program ID - not guessed.
  */
 class SolanaPublicKeyTest {
     private val programId = SolanaPublicKey("3vr1SHa9LvEvELb23NBG1J6oFRCSDs8cj8wS55zuoRxK")

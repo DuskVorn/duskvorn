@@ -2685,4 +2685,5 @@
         <item quantity="many">%1$d عملة</item>
         <item quantity="other">%1$d عملة</item>
     </plurals>
+    <string name="child_safety_standards">معايير سلامة الأطفال</string>
 </resources>

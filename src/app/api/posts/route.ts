@@ -157,7 +157,7 @@ function normalizeMediaType(
   // This is required for storage/CDN URLs that have no
   // recognizable video extension.
   //
-  // ⚠️ SECURITY: only for URLs on ZRP's own upload storage.
+  // ⚠️ SECURITY: only for URLs on DuskVorn's own upload storage.
   // The client-declared type is what decides whether a post
   // enters the Shorts/video feed, so an arbitrary host must
   // never be able to claim it - see src/lib/media-url.ts.
@@ -589,7 +589,7 @@ export async function POST(
           ? [imageUrl]
           : [];
 
-    // ⚠️ SECURITY: media URLs are only accepted from the sources ZRP
+    // ⚠️ SECURITY: media URLs are only accepted from the sources DuskVorn
     // itself hands out (UploadThing uploads, the GIPHY picker) - never
     // an arbitrary client-supplied host or scheme. Applied on write
     // only; existing posts are unaffected. See src/lib/media-url.ts.

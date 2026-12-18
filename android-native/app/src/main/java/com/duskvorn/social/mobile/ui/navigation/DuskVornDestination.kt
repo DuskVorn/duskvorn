@@ -64,5 +64,3 @@ enum class DuskVornDestination(
 }
 
 
-@Deprecated("Use DuskVornDestination")
-typealias DuskVornDestination = DuskVornDestination

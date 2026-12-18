@@ -2637,4 +2637,5 @@ Tega dejanja ni mogoče razveljaviti.</string>
         <item quantity="few">%1$d kovanci</item>
         <item quantity="other">%1$d kovancev</item>
     </plurals>
+    <string name="child_safety_standards">Standardi varnosti otrok</string>
 </resources>

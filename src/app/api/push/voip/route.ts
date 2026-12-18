@@ -28,7 +28,7 @@ function resolvePlatform(raw: unknown): string {
 
 // Registers this device's VoIP token against the signed-in user.
 // Upserts on the token itself, not userId + token, matching
-// /api/push/fcm's reasoning: a device that logs into a different ZRP
+// /api/push/fcm's reasoning: a device that logs into a different DuskVorn
 // account correctly moves that one token to the new owner instead of
 // accumulating stale rows.
 export async function POST(req: NextRequest) {

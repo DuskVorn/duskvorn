@@ -2637,4 +2637,5 @@ Túto akciu nemožno vrátiť späť.</string>
         <item quantity="many">%1$d mince</item>
         <item quantity="other">%1$d mincí</item>
     </plurals>
+    <string name="child_safety_standards">Normy bezpečnosti detí</string>
 </resources>

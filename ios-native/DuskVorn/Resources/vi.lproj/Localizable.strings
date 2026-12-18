@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: vi. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Marketplace";
 "nav.settings" = "Cài đặt";
 "nav.signOut" = "Đăng xuất";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Đăng nhập để tham gia cộng đồng";
 "auth.emailOrUsername" = "Email hoặc tên người dùng";
 "auth.emailOrUsernamePlaceholder" = "ban@example.com hoặc tên người dùng";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Không có gợi ý nào.";
 "onboarding.usersSelected" = "Đã chọn {n} người dùng";
 "onboarding.doneTitle" = "Bạn đã sẵn sàng!";
-"onboarding.doneSubtitle" = "Hồ sơ của bạn đã sẵn sàng. Hãy bắt đầu khám phá DuskVorn Social.";
+"onboarding.doneSubtitle" = "Hồ sơ của bạn đã sẵn sàng. Hãy bắt đầu khám phá DuskVorn.";
 "onboarding.goToHome" = "Về Trang chủ";
 "onboarding.stepProfile" = "Hồ sơ";
 "onboarding.stepFollow" = "Theo dõi";

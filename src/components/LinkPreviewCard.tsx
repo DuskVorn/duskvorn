@@ -172,7 +172,7 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
         href={safeHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-zrp-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-duskvorn-deepBlack rounded-2xl"
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-duskvorn-deepBlack rounded-2xl"
         aria-label={accessibleLabel}
       >
         {preview.image && !imageErrored && (
@@ -195,7 +195,7 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
             />
             {(isYouTube || isVideo) && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="bg-zrp-red/90 rounded-full p-3 shadow-lg">
+                <div className="bg-duskvorn-red/90 rounded-full p-3 shadow-lg">
                   <Play className="w-6 h-6 text-white fill-white" />
                 </div>
               </div>

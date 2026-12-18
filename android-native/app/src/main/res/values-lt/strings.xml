@@ -2635,4 +2635,5 @@
         <item quantity="many">%1$d monetos</item>
         <item quantity="other">%1$d monetų</item>
     </plurals>
+    <string name="child_safety_standards">Vaikų saugos standartai</string>
 </resources>

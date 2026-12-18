@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
   const artist = await prisma.musicArtist.findFirst({ where: { id: artistId, userId: session.user.id } });
   if (!artist) return NextResponse.json({ error: "Artist profile not owned by current user" }, { status: 403 });
 
-  // ⚠️ SECURITY: artwork must come from ZRP's own upload storage; the
+  // ⚠️ SECURITY: artwork must come from DuskVorn's own upload storage; the
   // storage key is derived from the URL server-side, never taken from
   // the client (see src/lib/upload-ownership.ts).
   const coverUrl = body.coverUrl ? String(body.coverUrl) : null;

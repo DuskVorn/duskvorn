@@ -64,10 +64,10 @@ describe.skipIf(!hasRealDatabaseUrl)("editorial pipeline (integration, real Post
   beforeAll(async () => {
     const user = await db.user.create({
       data: {
-        email: `${feedKey}@zrp-news.invalid`,
+        email: `${feedKey}@duskvorn-news.invalid`,
         username: `zrp_p_${suffix}`,
-        name: "ZRP News Pipeline Test",
-        bio: "Official ZRP editorial feed · automated. Test fixture.",
+        name: "DuskVorn News Pipeline Test",
+        bio: "Official DuskVorn editorial feed · automated. Test fixture.",
         isEditorialFeed: true,
         badgeType: "editorial",
       },
@@ -78,7 +78,7 @@ describe.skipIf(!hasRealDatabaseUrl)("editorial pipeline (integration, real Post
     const feed = await db.newsFeed.create({
       data: {
         key: feedKey,
-        displayName: "ZRP News Pipeline Test",
+        displayName: "DuskVorn News Pipeline Test",
         userId: feedUserId,
         region: "GLOBAL",
         language: "en",
@@ -558,9 +558,9 @@ describe.skipIf(!hasRealDatabaseUrl)("editorial pipeline (integration, real Post
     // A French desk comes online, and a later cycle runs.
     const frenchUser = await db.user.create({
       data: {
-        email: `${feedKey}-fr@zrp-news.invalid`,
+        email: `${feedKey}-fr@duskvorn-news.invalid`,
         username: `zrp_pfr_${suffix}`,
-        name: "ZRP Travel Français Test",
+        name: "DuskVorn Travel Français Test",
         isEditorialFeed: true,
         badgeType: "editorial",
       },
@@ -570,7 +570,7 @@ describe.skipIf(!hasRealDatabaseUrl)("editorial pipeline (integration, real Post
     const frenchFeed = await db.newsFeed.create({
       data: {
         key: `${feedKey}-fr`,
-        displayName: "ZRP Travel Français Test",
+        displayName: "DuskVorn Travel Français Test",
         userId: frenchUser.id,
         region: "GLOBAL",
         language: "fr",

@@ -198,7 +198,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
     return NextResponse.json({ success: false, error: "Unknown action" }, { status: 400 });
   } catch (error) {
-    console.error("ZRP News admin story action error:", error);
+    console.error("DuskVorn News admin story action error:", error);
     return NextResponse.json({ success: false, error: "Failed to update story" }, { status: 500 });
   }
 }

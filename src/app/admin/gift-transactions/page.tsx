@@ -78,7 +78,7 @@ export default function AdminGiftTransactionsPage() {
   return (
     <div>
       <div className="mb-6 flex items-center gap-2">
-        <Receipt className="h-6 w-6 text-zrp-red" />
+        <Receipt className="h-6 w-6 text-duskvorn-red" />
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t("adminLiveGifts.transactionsTitle")}</h1>
       </div>
 
@@ -169,7 +169,7 @@ export default function AdminGiftTransactionsPage() {
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-zrp-red" />
+          <Loader2 className="h-8 w-8 animate-spin text-duskvorn-red" />
         </div>
       ) : error ? (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-900/40 dark:bg-red-900/10 dark:text-red-400">

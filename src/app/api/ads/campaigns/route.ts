@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
     // ⚠️ SECURITY: targetUrl is where every viewer's click on this ad is
     // sent (AdCard does `window.location.href = redirectUrl`), and the
     // enforced CSP allows inline script - a `javascript:` URL here would
-    // run in every clicking viewer's ZRP session. Only absolute http(s)
+    // run in every clicking viewer's DuskVorn session. Only absolute http(s)
     // URLs are accepted.
     let normalizedTargetUrl: string | null = null;
     if (targetUrl !== undefined && targetUrl !== null && targetUrl !== "") {

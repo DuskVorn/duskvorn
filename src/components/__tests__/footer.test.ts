@@ -87,7 +87,7 @@ describe("Footer is one flat row, not a grouped mega-menu", () => {
   });
 
   it("lists only corporate/legal links, not product features", () => {
-    // Marketplace, Music, Play, Opportunity and ZRP AI already have
+    // Marketplace, Music, Play, Opportunity and DuskVorn AI already have
     // entry points in Header/Sidebar/BottomNav - a footer isn't where
     // a user finds a product surface, only the company/legal pages.
     for (const productHref of ["/marketplace", "/music", "/play", "/opportunity", "/ai"]) {
@@ -121,7 +121,7 @@ describe("Footer labels exist in every language", () => {
 
   it("uses only translated strings, no inline English", () => {
     // Every visible label goes through t(). The only literal text in the
-    // markup is the copyright's "ZRP", which is the brand name.
+    // markup is the copyright's "DuskVorn", which is the brand name.
     expect(keys.length).toBeGreaterThanOrEqual(hrefs.length);
   });
 

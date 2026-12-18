@@ -91,7 +91,7 @@ describe("REGION_BY_CODE covers every country exactly once", () => {
   });
 });
 
-describe("Localization - all 39 ZRP languages", () => {
+describe("Localization - all 39 DuskVorn languages", () => {
   const LANGS = SUPPORTED_LANGUAGES.map((l) => l.code);
 
   it.each(LANGS)("returns a full, complete list in %s with no missing names", (lang) => {
@@ -139,7 +139,7 @@ describe("Country search is robust", () => {
     expect(searchCountries("SWITZERLAND", "en").map((c) => c.code)).toContain("CH");
   });
 
-  it("matches across every ZRP UI language regardless of the language currently displayed", () => {
+  it("matches across every DuskVorn UI language regardless of the language currently displayed", () => {
     // A French-language search box is passed language="fr" for display,
     // but "Morocco" (English) should still find MA.
     expect(searchCountries("Morocco", "fr").map((c) => c.code)).toContain("MA");

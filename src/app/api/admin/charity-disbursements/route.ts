@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { logAdminAction } from "@/lib/audit-log";
 
-// Real, admin-entered records of charity money ZRP actually sent out.
+// Real, admin-entered records of charity money DuskVorn actually sent out.
 // Nothing here is computed or estimated - every record reflects a real
 // disbursement an admin is vouching for. Full ADMIN role required
 // (not just staff/moderator), since this is financial/public-facing data.

@@ -45,7 +45,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         reviewedBy: adminCheck.session.user.id,
         reviewedAt: new Date(),
         // A fresh approval gets a new 90-day expiry window, same as
-        // Listing (ZRP Market Plus).
+        // Listing (DuskVorn Market Plus).
         ...(action === "approve" ? { expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000) } : {}),
       },
     });

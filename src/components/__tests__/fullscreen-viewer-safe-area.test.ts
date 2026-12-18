@@ -43,15 +43,15 @@ describe("StoryViewer close button respects the status bar in a standalone PWA",
   });
 
   it("gives the close button a real, padded hit area of at least 44px", () => {
-    // The bug report was two bugs in one control: a bare top-4 AND a
-    // padding-less 32px icon as the entire hit area. rounded-full + p-2
-    // around a w-8 h-8 icon is 48px - above this repo's 44px floor.
+    // The button explicitly declares a 44px square hit target. The icon
+    // size is visual only; h-11/w-11 is the actual touch area.
     const closeButton = src.slice(
       src.indexOf("onClick={onClose}"),
       src.indexOf("</button>", src.indexOf("onClick={onClose}")),
     );
     expect(closeButton).toContain("rounded-full");
-    expect(closeButton).toMatch(/\bp-2\b/);
+    expect(closeButton).toContain("h-11");
+    expect(closeButton).toContain("w-11");
   });
 
   it("degrades to the exact offset the browser/iPad case already had", () => {

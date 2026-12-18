@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: th. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "มาร์เก็ตเพลส";
 "nav.settings" = "การตั้งค่า";
 "nav.signOut" = "ออกจากระบบ";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "เข้าสู่ระบบเพื่อร่วมเป็นส่วนหนึ่งของคอมมูนิตี้";
 "auth.emailOrUsername" = "อีเมลหรือชื่อผู้ใช้";
 "auth.emailOrUsernamePlaceholder" = "you@example.com หรือชื่อผู้ใช้";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "ไม่มีคำแนะนำในขณะนี้";
 "onboarding.usersSelected" = "เลือกแล้ว {n} คน";
 "onboarding.doneTitle" = "พร้อมใช้งานแล้ว!";
-"onboarding.doneSubtitle" = "โปรไฟล์ของคุณพร้อมแล้ว มาเริ่มสำรวจ DuskVorn Social กันเลย";
+"onboarding.doneSubtitle" = "โปรไฟล์ของคุณพร้อมแล้ว มาเริ่มสำรวจ DuskVorn กันเลย";
 "onboarding.goToHome" = "ไปที่หน้าแรก";
 "onboarding.stepProfile" = "โปรไฟล์";
 "onboarding.stepFollow" = "ติดตาม";

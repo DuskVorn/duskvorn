@@ -1,7 +1,7 @@
 import XCTest
 @testable import ZRPSocial
 
-/// Pure-logic coverage for the ZRP Live engagement layer (chat, gifts,
+/// Pure-logic coverage for the DuskVorn Live engagement layer (chat, gifts,
 /// reactions, replay, reminders) shared by Live Audio and Live Video.
 /// Every rule tested here mirrors a real server-side constant or contract
 /// in `src/lib/live-*`, named in each test.

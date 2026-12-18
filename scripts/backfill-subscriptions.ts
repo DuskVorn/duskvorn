@@ -29,7 +29,7 @@
  *      created instead, so the user's access is preserved rather than
  *      immediately expired by a migration they never took any action
  *      for. The interval used is the historical record's if one exists,
- *      else monthly (the only duration ZRP has ever actually charged
+ *      else monthly (the only duration DuskVorn has ever actually charged
  *      via the crypto route to date).
  *   Every row created by this script is flagged `isLegacyBackfill: true`
  *   and logged with a `backfilled` SubscriptionEvent recording exactly

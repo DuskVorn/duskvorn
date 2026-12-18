@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
 
     // ⚠️ SECURITY: listing photos and video are rendered to every
     // marketplace visitor and deleted from storage with the listing, so
-    // they must come from ZRP's own upload storage (every client uploads
+    // they must come from DuskVorn's own upload storage (every client uploads
     // through the listingMedia UploadThing route) - never an arbitrary
     // host, scheme or someone else's file. See src/lib/media-url.ts.
     const cleanVideoUrl = typeof videoUrl === "string" && videoUrl ? videoUrl : null;

@@ -124,10 +124,10 @@ describe.skipIf(!hasRealDatabaseUrl)(
       for (const language of TRAVEL_LANGUAGES) {
         const user = await db.user.create({
           data: {
-            email: `${feedKeys[language]}@zrp-news.invalid`,
+            email: `${feedKeys[language]}@duskvorn-news.invalid`,
             username: `zrp_ml_${language}_${suffix}`,
-            name: `ZRP Travel Test ${language.toUpperCase()}`,
-            bio: "Official ZRP editorial feed · automated. Test fixture.",
+            name: `DuskVorn Travel Test ${language.toUpperCase()}`,
+            bio: "Official DuskVorn editorial feed · automated. Test fixture.",
             isEditorialFeed: true,
             badgeType: "editorial",
           },
@@ -138,7 +138,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
         const feed = await db.newsFeed.create({
           data: {
             key: feedKeys[language],
-            displayName: `ZRP Travel Test ${language.toUpperCase()}`,
+            displayName: `DuskVorn Travel Test ${language.toUpperCase()}`,
             userId: user.id,
             region: "GLOBAL",
             language,
@@ -484,7 +484,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
     });
 
     it("refuses to enable a language the news system does not support", async () => {
-      // ZRP itself supports many more languages; ZRP News deliberately
+      // DuskVorn itself supports many more languages; DuskVorn News deliberately
       // supports four, and the guard is a real one rather than a convention.
       expect(isNewsLanguage("es")).toBe(false);
       expect(isNewsLanguage("ar")).toBe(false);

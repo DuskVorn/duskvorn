@@ -67,7 +67,7 @@ class PollMathTest {
 
     private fun samplePost(poll: Poll?): Post = Post(
         id = "post-1",
-        content = "A dohet ndryshuar diqka ne ZRP?",
+        content = "A dohet ndryshuar diqka ne DuskVorn?",
         imageUrl = null,
         imageUrls = null,
         mediaType = null,
@@ -84,7 +84,7 @@ class PollMathTest {
         votes: Map<String, Int>? = null,
     ): Poll = Poll(
         id = "poll-1",
-        question = "A dohet ndryshuar diqka ne ZRP?",
+        question = "A dohet ndryshuar diqka ne DuskVorn?",
         options = options,
         votes = votes,
         expiresAt = null,

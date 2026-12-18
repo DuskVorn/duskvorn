@@ -33,7 +33,7 @@ export async function GET() {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("ZRP News admin feeds error:", error);
+    console.error("DuskVorn News admin feeds error:", error);
     return NextResponse.json({ success: false, error: "Failed to load feeds" }, { status: 500 });
   }
 }

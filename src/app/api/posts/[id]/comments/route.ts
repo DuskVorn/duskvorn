@@ -170,7 +170,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
     }
 
     // ⚠️ SECURITY: same rule as post/message media - a comment image must
-    // come from ZRP's own upload storage or the GIF picker, never an
+    // come from DuskVorn's own upload storage or the GIF picker, never an
     // arbitrary client-supplied host or scheme. Comment.imageUrl already
     // existed in the schema and was already rendered by every comment UI;
     // no composer ever wrote to it, so this was previously unreachable

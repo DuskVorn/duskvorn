@@ -15,7 +15,7 @@ describe("resolveOgImages", () => {
     // lost its social preview image entirely (Next.js does not deep-merge
     // openGraph across route segments, so a child with no images gets no
     // image at all, not the root layout's).
-    const images = resolveOgImages({ image: null, title: "ZRP Global Ambassadors" });
+    const images = resolveOgImages({ image: null, title: "DuskVorn Global Ambassadors" });
     expect(images).toHaveLength(1);
     expect(images[0].url).toContain("/api/og?title=");
     expect(images[0].url.startsWith(SITE_URL)).toBe(true);
@@ -75,9 +75,9 @@ describe("buildSocialMetadata", () => {
 
   it("always sets siteName, locale, twitter:card and twitter:creator consistently", () => {
     const meta = buildSocialMetadata({ title: "T", description: "D", path: "/x" });
-    expect((meta.openGraph as any).siteName).toBe("ZRP Social");
+    expect((meta.openGraph as any).siteName).toBe("DuskVorn");
     expect((meta.openGraph as any).locale).toBe("en_US");
     expect((meta.twitter as any)?.card).toBe("summary_large_image");
-    expect((meta.twitter as any)?.creator).toBe("@zrp_social");
+    expect((meta.twitter as any)?.creator).toBe("@duskvorn");
   });
 });

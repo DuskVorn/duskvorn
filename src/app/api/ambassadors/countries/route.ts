@@ -14,7 +14,7 @@ const SUPPORTED_LANGUAGE_CODES: Language[] = SUPPORTED_LANGUAGES.map((l) => l.co
 /**
  * GET /api/ambassadors/countries?lang=en
  *
- * The complete, unfiltered dataset behind the ZRP Global Ambassadors
+ * The complete, unfiltered dataset behind the DuskVorn Global Ambassadors
  * world map and country explorer: every one of the 250 countries and
  * territories in src/lib/ambassadors/countries.ts, left-joined with
  * the REAL count of approved ambassadors per country - never a
@@ -23,7 +23,7 @@ const SUPPORTED_LANGUAGE_CODES: Language[] = SUPPORTED_LANGUAGES.map((l) => l.co
  *
  * `communities` and `activeMembers` are always 0 today - there is no
  * Community model and no reliable per-country membership signal
- * anywhere else in ZRP yet (User.country is free text, not validated
+ * anywhere else in DuskVorn yet (User.country is free text, not validated
  * against an ISO code, so it isn't a safe source for a number this
  * page presents as fact). The fields exist so the map/UI are already
  * shaped for when that data exists; they are real zeros, not invented

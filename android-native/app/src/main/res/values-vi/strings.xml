@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d xu</item>
         <item quantity="other">%1$d xu</item>
     </plurals>
+    <string name="child_safety_standards">Tiêu chuẩn an toàn trẻ em</string>
 </resources>

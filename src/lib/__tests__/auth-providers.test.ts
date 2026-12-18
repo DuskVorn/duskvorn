@@ -43,7 +43,7 @@ describe("authOptions providers (Sign in with Apple addition)", () => {
 
     process.env.APPLE_TEAM_ID = "TEAM123";
     process.env.APPLE_KEY_ID = "KEY123";
-    process.env.APPLE_CLIENT_ID = "one.zrp.social.web";
+    process.env.APPLE_CLIENT_ID = "one.duskvorn.social.web";
     process.env.APPLE_PRIVATE_KEY = pem.replace(/\n/g, "\\n");
 
     vi.resetModules();

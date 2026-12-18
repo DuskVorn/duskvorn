@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: mt. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Suq";
 "nav.settings" = "Issettjar";
 "nav.signOut" = "Oħroġ";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Idħol biex tingħaqad mal-komunità";
 "auth.emailOrUsername" = "Email jew Isem tal-Utent";
 "auth.emailOrUsernamePlaceholder" = "you@example.com jew isem tal-utent";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "L-ebda suġġeriment mhux disponibbli.";
 "onboarding.usersSelected" = "{n} utent(i) magħżul(a)";
 "onboarding.doneTitle" = "Kollox lest!";
-"onboarding.doneSubtitle" = "Il-profil tiegħek lest. Ejja nibdew nesploraw DuskVorn Social.";
+"onboarding.doneSubtitle" = "Il-profil tiegħek lest. Ejja nibdew nesploraw DuskVorn.";
 "onboarding.goToHome" = "Mur għall-Paġna Ewlenija";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Segwi";

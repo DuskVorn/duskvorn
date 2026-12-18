@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: cs. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Tržiště";
 "nav.settings" = "Nastavení";
 "nav.signOut" = "Odhlásit se";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Přihlas se a připoj se ke komunitě";
 "auth.emailOrUsername" = "E-mail nebo uživatelské jméno";
 "auth.emailOrUsernamePlaceholder" = "you@example.com nebo uživatelské jméno";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Nejsou dostupné žádné návrhy.";
 "onboarding.usersSelected" = "Vybráno uživatelů: {n}";
 "onboarding.doneTitle" = "Vše je připraveno!";
-"onboarding.doneSubtitle" = "Tvůj profil je připraven. Pojďme prozkoumat DuskVorn Social.";
+"onboarding.doneSubtitle" = "Tvůj profil je připraven. Pojďme prozkoumat DuskVorn.";
 "onboarding.goToHome" = "Přejít na hlavní stránku";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Sledování";

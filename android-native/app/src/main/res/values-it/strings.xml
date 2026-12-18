@@ -2681,4 +2681,5 @@
         <item quantity="one">%1$d moneta</item>
         <item quantity="other">%1$d monete</item>
     </plurals>
+    <string name="child_safety_standards">Standard di sicurezza dei minori</string>
 </resources>

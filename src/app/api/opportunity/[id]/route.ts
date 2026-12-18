@@ -133,7 +133,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     // create route rejects a malformed URL, but an edit through this
     // one could set literally any string. Same check as create, so an
     // edit can't reintroduce the exact "external URL points back at
-    // ZRP itself" mistake this exists to catch.
+    // DuskVorn itself" mistake this exists to catch.
     if (externalUrl !== undefined && externalUrl !== null && typeof externalUrl === "string" && externalUrl.trim()) {
       const urlError = validateExternalUrl(externalUrl.trim());
       if (urlError) {

@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (validated.value.imageUrl) {
-    // Broadcast images come from ZRP's own upload storage only - same
+    // Broadcast images come from DuskVorn's own upload storage only - same
     // UploadThing-only rule already applied to stories/marketplace
     // media, not an arbitrary external image URL.
     const imageCheck = validateTrustedUploadUrls([validated.value.imageUrl]);

@@ -13,7 +13,7 @@ const hasRealDatabaseUrl =
 const db = prisma;
 
 /*
- * The last link in the ZRP News chain: a published article in the
+ * The last link in the DuskVorn News chain: a published article in the
  * database has to actually come back from /api/news, under the right
  * category, for the category page to show anything at all.
  *
@@ -59,7 +59,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/news (integration, real Postgres)
     const author = await db.user.create({
       data: {
         username: `zrp_api_${suffix}`,
-        email: `api-${suffix}@zrp-news.invalid`,
+        email: `api-${suffix}@duskvorn-news.invalid`,
         name: "News API Fixture",
       },
       select: { id: true },

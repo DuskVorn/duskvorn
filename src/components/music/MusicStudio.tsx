@@ -306,7 +306,7 @@ export default function MusicStudio({
     <section className="rounded-[24px] border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-white/[0.035] p-5 sm:p-7">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
-          <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold">
+          <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold">
             {t("music.shell.studioEyebrow")}
           </div>
           <h2 className="text-2xl font-black mt-1">{t("music.shell.studioLabel")}</h2>
@@ -343,7 +343,7 @@ export default function MusicStudio({
         </div>
       ) : accessLoading ? (
         <div className="py-10 flex justify-center">
-          <div className="animate-spin rounded-full h-7 w-7 border-2 border-zrp-red border-t-transparent" />
+          <div className="animate-spin rounded-full h-7 w-7 border-2 border-duskvorn-red border-t-transparent" />
         </div>
       ) : !access?.allowed ? (
         <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-black/30 p-6">
@@ -365,20 +365,20 @@ export default function MusicStudio({
             <div className="mt-5">
               <p className="text-sm text-gray-500 mb-2">
                 {t("music.shell.applyIntroPrefix")}
-                <Link href="/settings" className="text-zrp-red hover:underline"> {t("music.shell.applyIntroLink")}</Link> {t("music.shell.applyIntroSuffix")}
+                <Link href="/settings" className="text-duskvorn-red hover:underline"> {t("music.shell.applyIntroLink")}</Link> {t("music.shell.applyIntroSuffix")}
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   value={applyName}
                   onChange={(e) => setApplyName(e.target.value)}
                   placeholder={t("music.shell.artistNamePlaceholder")}
-                  className="flex-1 p-3 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+                  className="flex-1 p-3 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
                 />
                 <button
                   type="button"
                   disabled={applyBusy || !applyName.trim()}
                   onClick={applyForArtist}
-                  className="h-11 px-5 rounded-xl bg-zrp-red text-white font-bold disabled:opacity-40 shrink-0"
+                  className="h-11 px-5 rounded-xl bg-duskvorn-red text-white font-bold disabled:opacity-40 shrink-0"
                 >
                   {applyBusy ? t("music.shell.applySubmitting") : t("music.shell.applySubmit")}
                 </button>
@@ -401,7 +401,7 @@ export default function MusicStudio({
                 onClick={() => setTab(key)}
                 className={`shrink-0 h-10 px-4 rounded-full text-sm font-bold flex items-center gap-2 transition ${
                   tab === key
-                    ? "bg-zrp-red text-white"
+                    ? "bg-duskvorn-red text-white"
                     : "bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-white/10"
                 }`}
               >
@@ -711,14 +711,14 @@ function TracksTab({
             onChange={(e) => setArtistName(e.target.value)}
             placeholder={t("music.shell.artistNamePlaceholder")}
             disabled={!!pendingUpload}
-            className="p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50 disabled:opacity-50"
+            className="p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50 disabled:opacity-50"
           />
 
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("music.shell.songTitlePlaceholder")}
-            className="p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+            className="p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
           />
 
           <div>
@@ -727,7 +727,7 @@ function TracksTab({
               onChange={(e) => setGenre(e.target.value)}
               placeholder={t("music.shell.genrePlaceholder")}
               list="zrp-genre-list-upload"
-              className="w-full p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+              className="w-full p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
             />
             {/* A suggestion list, not a closed vocabulary - genre stays
                 free text underneath so an artist can still type
@@ -744,7 +744,7 @@ function TracksTab({
               type="checkbox"
               checked={explicit}
               onChange={(e) => setExplicit(e.target.checked)}
-              className="w-4 h-4 accent-zrp-red"
+              className="w-4 h-4 accent-duskvorn-red"
             />
             {t("music.studio.explicitLabel")}
           </label>
@@ -793,7 +793,7 @@ function TracksTab({
           <button
             disabled={busy || (!pendingUpload && (!audio || !title))}
             onClick={submit}
-            className="sm:col-span-2 h-12 rounded-xl bg-zrp-red text-white font-bold disabled:opacity-40"
+            className="sm:col-span-2 h-12 rounded-xl bg-duskvorn-red text-white font-bold disabled:opacity-40"
           >
             {busy
               ? verifying
@@ -835,7 +835,7 @@ function TracksTab({
 
         {tracksLoading ? (
           <div className="py-8 flex justify-center">
-            <div className="animate-spin rounded-full h-6 w-6 border-2 border-zrp-red border-t-transparent" />
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-duskvorn-red border-t-transparent" />
           </div>
         ) : !tracks.length ? (
           <div className="rounded-2xl border border-dashed border-gray-300 dark:border-white/10 py-10 text-center text-sm text-gray-500">
@@ -979,7 +979,7 @@ function EditTrackModal({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={t("music.shell.songTitlePlaceholder")}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
 
         <textarea
@@ -987,7 +987,7 @@ function EditTrackModal({
           onChange={(e) => setDescription(e.target.value)}
           placeholder={t("music.studio.descriptionPlaceholder")}
           rows={3}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50 resize-none"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50 resize-none"
         />
 
         <input
@@ -995,7 +995,7 @@ function EditTrackModal({
           onChange={(e) => setGenre(e.target.value)}
           placeholder={t("music.shell.genrePlaceholder")}
           list="zrp-genre-list-edit"
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
         <datalist id="zrp-genre-list-edit">
           {MUSIC_GENRES.map((g) => (
@@ -1006,7 +1006,7 @@ function EditTrackModal({
         <select
           value={albumId}
           onChange={(e) => setAlbumId(e.target.value)}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         >
           <option value="">{t("music.studio.noAlbum")}</option>
           {albums.map((al) => (
@@ -1021,7 +1021,7 @@ function EditTrackModal({
             type="checkbox"
             checked={explicit}
             onChange={(e) => setExplicit(e.target.checked)}
-            className="w-4 h-4 accent-zrp-red"
+            className="w-4 h-4 accent-duskvorn-red"
           />
           {t("music.studio.explicitLabel")}
         </label>
@@ -1040,7 +1040,7 @@ function EditTrackModal({
             type="button"
             disabled={saving || coverUploading}
             onClick={save}
-            className="flex-1 h-11 rounded-xl bg-zrp-red text-white font-bold disabled:opacity-40"
+            className="flex-1 h-11 rounded-xl bg-duskvorn-red text-white font-bold disabled:opacity-40"
           >
             {saving ? t("music.studio.saving") : t("music.studio.save")}
           </button>
@@ -1075,7 +1075,7 @@ function AlbumsTab({
         <button
           type="button"
           onClick={onCreate}
-          className="h-10 px-4 rounded-full bg-zrp-red text-white text-sm font-bold flex items-center gap-1.5"
+          className="h-10 px-4 rounded-full bg-duskvorn-red text-white text-sm font-bold flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           {t("music.studio.createAlbum")}
@@ -1084,7 +1084,7 @@ function AlbumsTab({
 
       {albumsLoading ? (
         <div className="py-8 flex justify-center">
-          <div className="animate-spin rounded-full h-6 w-6 border-2 border-zrp-red border-t-transparent" />
+          <div className="animate-spin rounded-full h-6 w-6 border-2 border-duskvorn-red border-t-transparent" />
         </div>
       ) : !albums.length ? (
         <div className="rounded-2xl border border-dashed border-gray-300 dark:border-white/10 py-10 text-center text-sm text-gray-500">
@@ -1227,7 +1227,7 @@ function CreateAlbumModal({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={t("music.studio.albumTitlePlaceholder")}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
 
         <textarea
@@ -1235,7 +1235,7 @@ function CreateAlbumModal({
           onChange={(e) => setDescription(e.target.value)}
           placeholder={t("music.studio.descriptionPlaceholder")}
           rows={3}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50 resize-none"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50 resize-none"
         />
 
         <label className="block text-xs text-gray-500 mb-1">{t("music.studio.releaseDate")}</label>
@@ -1243,7 +1243,7 @@ function CreateAlbumModal({
           type="date"
           value={releaseDate}
           onChange={(e) => setReleaseDate(e.target.value)}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
 
         {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
@@ -1260,7 +1260,7 @@ function CreateAlbumModal({
             type="button"
             disabled={saving || coverUploading}
             onClick={create}
-            className="flex-1 h-11 rounded-xl bg-zrp-red text-white font-bold disabled:opacity-40"
+            className="flex-1 h-11 rounded-xl bg-duskvorn-red text-white font-bold disabled:opacity-40"
           >
             {saving ? t("music.studio.saving") : t("music.studio.createAlbum")}
           </button>
@@ -1411,7 +1411,7 @@ function ManageAlbumModal({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("music.studio.albumTitlePlaceholder")}
-            className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+            className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
           />
 
           <textarea
@@ -1419,14 +1419,14 @@ function ManageAlbumModal({
             onChange={(e) => setDescription(e.target.value)}
             placeholder={t("music.studio.descriptionPlaceholder")}
             rows={2}
-            className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50 resize-none"
+            className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50 resize-none"
           />
 
           <input
             type="date"
             value={releaseDate}
             onChange={(e) => setReleaseDate(e.target.value)}
-            className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+            className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
           />
 
           {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
@@ -1435,7 +1435,7 @@ function ManageAlbumModal({
             type="button"
             disabled={saving || coverUploading}
             onClick={saveMetadata}
-            className="w-full h-11 rounded-xl bg-zrp-red text-white font-bold disabled:opacity-40"
+            className="w-full h-11 rounded-xl bg-duskvorn-red text-white font-bold disabled:opacity-40"
           >
             {saving ? t("music.studio.saving") : t("music.studio.save")}
           </button>
@@ -1444,7 +1444,7 @@ function ManageAlbumModal({
         <div>
           <h4 className="font-bold text-sm mb-2 flex items-center gap-2">
             {t("music.studio.tracksInAlbum")}
-            {reordering && <span className="animate-spin rounded-full h-3.5 w-3.5 border-2 border-zrp-red border-t-transparent" />}
+            {reordering && <span className="animate-spin rounded-full h-3.5 w-3.5 border-2 border-duskvorn-red border-t-transparent" />}
           </h4>
           {!albumTracks.length ? (
             <div className="rounded-xl border border-dashed border-gray-300 dark:border-white/10 py-6 text-center text-sm text-gray-500">
@@ -1498,7 +1498,7 @@ function ManageAlbumModal({
                   <button
                     type="button"
                     onClick={() => addTrack(track)}
-                    className="h-8 px-3 rounded-full bg-zrp-red/10 text-zrp-red text-xs font-bold flex items-center gap-1"
+                    className="h-8 px-3 rounded-full bg-duskvorn-red/10 text-duskvorn-red text-xs font-bold flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     {t("music.studio.add")}
@@ -1585,7 +1585,7 @@ function ArtistTab({ onSaved }: { onSaved: () => void }) {
   if (!loaded) {
     return (
       <div className="py-10 flex justify-center">
-        <div className="animate-spin rounded-full h-6 w-6 border-2 border-zrp-red border-t-transparent" />
+        <div className="animate-spin rounded-full h-6 w-6 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
   }
@@ -1632,7 +1632,7 @@ function ArtistTab({ onSaved }: { onSaved: () => void }) {
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           placeholder={t("music.shell.artistNamePlaceholder")}
-          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50"
+          className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
       </div>
 
@@ -1641,7 +1641,7 @@ function ArtistTab({ onSaved }: { onSaved: () => void }) {
         onChange={(e) => setBio(e.target.value)}
         placeholder={t("music.studio.bioPlaceholder")}
         rows={4}
-        className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-zrp-red/50 resize-none"
+        className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50 resize-none"
       />
 
       {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
@@ -1656,7 +1656,7 @@ function ArtistTab({ onSaved }: { onSaved: () => void }) {
         type="button"
         disabled={saving || avatarUploading || bannerUploading}
         onClick={save}
-        className="h-11 px-6 rounded-xl bg-zrp-red text-white font-bold disabled:opacity-40"
+        className="h-11 px-6 rounded-xl bg-duskvorn-red text-white font-bold disabled:opacity-40"
       >
         {saving ? t("music.studio.saving") : t("music.studio.save")}
       </button>

@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
 
     // ⚠️ SECURITY: a chat attachment is rendered straight into the
     // recipient's conversation, so - exactly as for post media - it must
-    // come from a source ZRP itself hands out (an /api/upload result on
+    // come from a source DuskVorn itself hands out (an /api/upload result on
     // UploadThing, or the GIF picker), never an arbitrary host or
     // scheme. Write-side only; existing messages are untouched.
     if (imageUrl && !isAllowedMediaUrl(imageUrl)) {

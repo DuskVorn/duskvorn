@@ -149,7 +149,7 @@ export async function PATCH(request: NextRequest) {
 
     return NextResponse.json({ success: true, settings });
   } catch (error) {
-    console.error("ZRP News admin settings error:", error);
+    console.error("DuskVorn News admin settings error:", error);
     return NextResponse.json(
       { success: false, error: "Failed to update settings" },
       { status: 500 }

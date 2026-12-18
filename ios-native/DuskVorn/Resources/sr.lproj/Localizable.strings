@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: sr. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Market";
 "nav.settings" = "Podešavanja";
 "nav.signOut" = "Odjava";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Prijavite se i pridružite se zajednici";
 "auth.emailOrUsername" = "Imejl ili korisničko ime";
 "auth.emailOrUsernamePlaceholder" = "vi@primer.com ili korisničko ime";

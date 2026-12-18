@@ -14,7 +14,7 @@
  */
 
 /**
- * Whether the app should run ZRP News cycles itself.
+ * Whether the app should run DuskVorn News cycles itself.
  *
  * On in production, because the GitHub Actions schedule alone does not
  * deliver an hourly cycle (see hourly-runner.ts). Off outside

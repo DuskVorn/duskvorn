@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { applyPremiumGating } from "@/lib/premium-content";
 import { viewablePostAuthorFilter } from "@/lib/permissions";
-// Shared video/GIF/image classifier, also used by ZRP Discover
+// Shared video/GIF/image classifier, also used by DuskVorn Discover
 // (src/lib/discover/candidates.ts) - see src/lib/video-media.ts for
 // the extracted logic and its priority rules. Behavior here is
 // unchanged from before the extraction.

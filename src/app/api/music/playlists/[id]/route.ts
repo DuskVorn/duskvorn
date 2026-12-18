@@ -63,7 +63,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (typeof body.description === "string" || body.description === null) data.description = body.description;
   if (typeof body.isPublic === "boolean") data.isPublic = body.isPublic;
   if (typeof body.coverUrl === "string" || body.coverUrl === null) {
-    // ⚠️ SECURITY: a NEW cover must come from ZRP's own upload storage
+    // ⚠️ SECURITY: a NEW cover must come from DuskVorn's own upload storage
     // (a track's artwork, or an upload); re-sending the stored value is
     // accepted unchanged. See src/lib/media-url.ts.
     if (body.coverUrl && body.coverUrl !== playlist.coverUrl && !isTrustedUploadUrl(body.coverUrl)) {

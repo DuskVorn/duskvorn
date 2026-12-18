@@ -2623,4 +2623,5 @@
         <item quantity="one">%1$d kolikko</item>
         <item quantity="other">%1$d kolikkoa</item>
     </plurals>
+    <string name="child_safety_standards">Lasten turvallisuusstandardit</string>
 </resources>

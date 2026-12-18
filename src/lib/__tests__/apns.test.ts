@@ -71,7 +71,7 @@ vi.mock("node:http2", () => ({ connect, constants: h2Constants }));
 const VALID_ENV = {
   APNS_KEY_ID: "TESTKEY123",
   APNS_TEAM_ID: "TESTTEAM123",
-  APNS_BUNDLE_ID: "one.zrp.social",
+  APNS_BUNDLE_ID: "one.duskvorn.social",
   APNS_PRIVATE_KEY: TEST_PRIVATE_KEY_PEM,
   APNS_ENVIRONMENT: "development",
 };

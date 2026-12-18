@@ -1,5 +1,5 @@
 /**
- * Shared types for the ZRP Discover backend (src/lib/discover/). See
+ * Shared types for the DuskVorn Discover backend (src/lib/discover/). See
  * docs/discover-backend.md for the architecture this supports:
  * DiscoverCandidateService -> DiscoverRankingService -> creator
  * diversity -> DiscoverFeedService (pagination + viewer-state hydration)

@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: ga. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Margadh";
 "nav.settings" = "Socruithe";
 "nav.signOut" = "Logáil Amach";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Logáil isteach chun dul isteach sa phobal";
 "auth.emailOrUsername" = "Ríomhphost nó Ainm Úsáideora";
 "auth.emailOrUsernamePlaceholder" = "tusa@sampla.com nó ainm úsáideora";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Níl aon mholadh ar fáil.";
 "onboarding.usersSelected" = "{n} úsáideoir roghnaithe";
 "onboarding.doneTitle" = "Tá gach rud réidh!";
-"onboarding.doneSubtitle" = "Tá do phróifíl réidh. Ar aghaidh linn ag taiscéaladh DuskVorn Social.";
+"onboarding.doneSubtitle" = "Tá do phróifíl réidh. Ar aghaidh linn ag taiscéaladh DuskVorn.";
 "onboarding.goToHome" = "Téigh go dtí an Baile";
 "onboarding.stepProfile" = "Próifíl";
 "onboarding.stepFollow" = "Lean";

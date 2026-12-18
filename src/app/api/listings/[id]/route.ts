@@ -170,7 +170,7 @@ export async function PUT(
       }
     }
 
-    // ⚠️ SECURITY: any NEW photo or video must come from ZRP's own
+    // ⚠️ SECURITY: any NEW photo or video must come from DuskVorn's own
     // upload storage; values already stored on this listing (which the
     // edit form re-sends) are accepted unchanged. See src/lib/media-url.ts.
     const cleanVideoUrl =

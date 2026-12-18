@@ -85,7 +85,7 @@ export function getDiscoverReason(post: DiscoverCandidatePost, now: number = Dat
 
 /**
  * Scores every candidate and stable-sorts descending. Array.prototype.sort
- * in every JS engine ZRP runs on is a stable sort, so candidates that tie
+ * in every JS engine DuskVorn runs on is a stable sort, so candidates that tie
  * on score keep the DB's own `createdAt desc` order rather than being
  * reshuffled unpredictably - part of what keeps a page's ordering
  * deterministic across otherwise-identical requests.

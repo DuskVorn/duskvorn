@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { ambassadorEntryHref, ambassadorEntryLabelKey, canApplyWithStatus } from "../entry";
 
 // Regression: an APPROVED (or PENDING/SUSPENDED) ambassador was still
-// offered the "Become a ZRP Ambassador" application form from the
+// offered the "Become a DuskVorn Ambassador" application form from the
 // /ambassadors landing page - every entry point must route off the
 // real profile status, exactly mirroring what POST /api/ambassadors/
 // apply accepts (never applied or REJECTED) vs refuses with 409.

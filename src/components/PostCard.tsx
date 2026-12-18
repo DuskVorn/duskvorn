@@ -1842,7 +1842,7 @@ export default function PostCard({
                 </time>
 
                 {/* Quiet hairline chips. These were a filled blue pill
-                    and a filled purple one - purple is not in the ZRP
+                    and a filled purple one - purple is not in the DuskVorn
                     palette at all, and two saturated fills in the
                     byline compete with the post's own content. They
                     also shipped as hardcoded English; composer.* has
@@ -2394,7 +2394,7 @@ export default function PostCard({
 
                     <div className="px-4 py-3 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
                       {/* was text-purple-500 - purple is not in the
-                          ZRP palette. */}
+                          DuskVorn palette. */}
                       <FileText className="w-4 h-4 text-gray-500 dark:text-gray-400" />
 
                       <span className="text-sm font-semibold text-gray-900 dark:text-white">

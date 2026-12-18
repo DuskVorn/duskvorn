@@ -37,7 +37,7 @@ interface QuickGrantUser {
 
 const STATUS_FILTERS = ["ALL", "ACTIVE", "SUSPENDED", "RESTRICTED", "ZERO", "POSITIVE"] as const;
 
-// Scaled down from the amounts shown in other platforms' reference UIs: ZRP's coin
+// Scaled down from the amounts shown in other platforms' reference UIs: DuskVorn's coin
 // peg is a real $0.01 USDC per coin (COIN_VALUE_USDC), so a six-figure chip there
 // would be a five-figure real-dollar click here. These represent $1 / $5 / $10 / $50.
 const QUICK_GRANT_CHIPS = [100, 500, 1000, 5000];

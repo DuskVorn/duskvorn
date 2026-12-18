@@ -13,7 +13,7 @@ import path from "path";
  * and error reporting behind `window.alert()`. Verified live (Playwright,
  * dialogs auto-dismissed to simulate an environment that silently
  * suppresses them - iOS standalone PWA, in-app browsers like Telegram's,
- * Capacitor's WebView - all real ZRP deployment surfaces): the delete
+ * Capacitor's WebView - all real DuskVorn deployment surfaces): the delete
  * button worked and the request never fired, because
  * `if (!confirm(...)) return;` took the early return unconditionally.
  *
@@ -119,7 +119,7 @@ describe("ConfirmModal", () => {
 
   it("marks the confirm button destructive styling only when asked", () => {
     expect(src).toContain("destructive");
-    expect(src).toContain("bg-zrp-red");
+    expect(src).toContain("bg-duskvorn-red");
   });
 });
 

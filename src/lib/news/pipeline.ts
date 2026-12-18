@@ -52,7 +52,7 @@ const MAX_SOURCES_PER_CYCLE = 40;
 /*
  * Stories summarised per cycle, bounding model spend per run.
  *
- * ZRP News runs hourly and is expected to fill twelve categories, so a
+ * DuskVorn News runs hourly and is expected to fill twelve categories, so a
  * cycle has to be able to produce more than a handful of summaries or
  * the categories starve no matter how much real news was ingested.
  */
@@ -179,7 +179,7 @@ export interface CycleResult {
    */
   generationBudgetExhausted: boolean;
   /**
-   * Age in hours of the newest published article in each ZRP News
+   * Age in hours of the newest published article in each DuskVorn News
    * category, or null when that category has none at all.
    *
    * Every hourly cycle reports this so category starvation is visible
@@ -213,7 +213,7 @@ function emptyResult(reason: string): CycleResult {
 }
 
 /**
- * Hours since the newest published article in each ZRP News category,
+ * Hours since the newest published article in each DuskVorn News category,
  * null where a category has none.
  *
  * Read straight from what /news actually serves, so the number reported
@@ -369,7 +369,7 @@ export async function runPipelineCycle(options: RunCycleOptions = {}): Promise<C
         include: { references: { include: { source: true } } },
       });
 
-      /** The ZRP News category a story would end up in once published. */
+      /** The DuskVorn News category a story would end up in once published. */
       const categoryOfStory = (story: (typeof pool)[number]) =>
         mapToArticleCategory({ topic: story.topic, region: story.region, country: story.country });
 

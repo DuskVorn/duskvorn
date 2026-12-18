@@ -6,7 +6,7 @@ vi.mock("../pipeline", () => ({ runPipelineCycle }));
 import { startHourlyNewsCycles } from "../hourly-runner";
 
 /*
- * The app's own hourly timer is the trigger ZRP News actually relies
+ * The app's own hourly timer is the trigger DuskVorn News actually relies
  * on: GitHub's scheduled workflows delivered roughly 43% of their runs
  * in this repository's history, and every other part of the pipeline
  * can be correct while a category sits empty because nothing ran a

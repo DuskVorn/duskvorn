@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
   if ("bannerUrl" in body) profileUpdate.bannerUrl = body.bannerUrl || null;
 
   // ⚠️ SECURITY: an artist's avatar/banner is rendered on every artist
-  // page, so a NEW value must come from ZRP's own upload storage (the
+  // page, so a NEW value must come from DuskVorn's own upload storage (the
   // Artist Profile tab uploads through the avatar/banner UploadThing
   // routes). Re-sending the value already stored is accepted unchanged.
   // See src/lib/media-url.ts.

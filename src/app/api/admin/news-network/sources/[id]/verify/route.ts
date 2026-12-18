@@ -71,7 +71,7 @@ export async function POST(_request: NextRequest, context: { params: Promise<{ i
       })),
     });
   } catch (error) {
-    console.error("ZRP News admin source verify error:", error);
+    console.error("DuskVorn News admin source verify error:", error);
     return NextResponse.json({ success: false, error: "Failed to verify source" }, { status: 500 });
   }
 }

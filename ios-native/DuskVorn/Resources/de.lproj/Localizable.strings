@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: de. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Marktplatz";
 "nav.settings" = "Einstellungen";
 "nav.signOut" = "Abmelden";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Melde dich an, um der Community beizutreten";
 "auth.emailOrUsername" = "E-Mail oder Benutzername";
 "auth.emailOrUsernamePlaceholder" = "du@beispiel.com oder Benutzername";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Keine Vorschläge verfügbar.";
 "onboarding.usersSelected" = "{n} Benutzer ausgewählt";
 "onboarding.doneTitle" = "Alles bereit!";
-"onboarding.doneSubtitle" = "Dein Profil ist fertig. Lass uns DuskVorn Social erkunden.";
+"onboarding.doneSubtitle" = "Dein Profil ist fertig. Lass uns DuskVorn erkunden.";
 "onboarding.goToHome" = "Zur Startseite";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Folgen";
@@ -1088,7 +1088,7 @@
 "ambassadors.hero.title2" = "REPRÄSENTIERE DEIN LAND.";
 "ambassadors.hero.title3" = "VERBINDE DIE WELT.";
 "ambassadors.levels.ambassador" = "Botschafter";
-"ambassadors.levels.ambassadorDesc" = "Genehmigt, dein Land zu vertreten und die Präsenz von DuskVorn dort auszubauen.";
+"ambassadors.levels.ambassadorDesc" = "Genehmigt, dein Land zu vertreten und ZRPs Präsenz dort auszubauen.";
 "ambassadors.levels.communityLeader" = "Community-Leiter";
 "ambassadors.levels.communityLeaderDesc" = "Hat eine echte, aktive Community rund um DuskVorn aufgebaut und am Leben erhalten.";
 "ambassadors.levels.explorer" = "Entdecker";

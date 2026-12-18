@@ -32,15 +32,15 @@ describe("editorial roster", () => {
     expect(new Set(ROSTER.map((feed) => feed.username)).size).toBe(ROSTER.length);
   });
 
-  it("names every feed as a ZRP desk, never as a person", () => {
+  it("names every feed as a DuskVorn desk, never as a person", () => {
     for (const feed of ROSTER) {
-      expect(feed.displayName.startsWith("ZRP ")).toBe(true);
+      expect(feed.displayName.startsWith("DuskVorn ")).toBe(true);
     }
   });
 
-  it("says in every bio that the account is an official automated ZRP feed", () => {
+  it("says in every bio that the account is an official automated DuskVorn feed", () => {
     for (const feed of ROSTER) {
-      expect(feed.description).toContain("Official ZRP editorial feed");
+      expect(feed.description).toContain("Official DuskVorn editorial feed");
       expect(feed.description).toContain("automated");
     }
   });

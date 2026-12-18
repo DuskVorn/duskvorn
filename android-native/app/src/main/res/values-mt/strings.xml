@@ -2636,4 +2636,5 @@
         <item quantity="many">%1$d munita</item>
         <item quantity="other">%1$d munita</item>
     </plurals>
+    <string name="child_safety_standards">Standards tas-sigurtà tat-tfal</string>
 </resources>

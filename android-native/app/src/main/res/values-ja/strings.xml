@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$dコイン</item>
         <item quantity="other">%1$dコイン</item>
     </plurals>
+    <string name="child_safety_standards">児童安全基準</string>
 </resources>

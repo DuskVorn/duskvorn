@@ -2091,7 +2091,7 @@ export const FAQ_CONFIG: PageConfig = {
       title: ["faq.hashtagsMentions.q"],
       body: [
         P("faq.hashtagsMentions.hashtagsBold", "faq.hashtagsMentions.hashtagsText"),
-        P("faq.hashtagsMentions.exampleLabel", "#ZRP"),
+        P("faq.hashtagsMentions.exampleLabel", "#DuskVorn"),
         P("faq.hashtagsMentions.mentionsBold", "faq.hashtagsMentions.mentionsText"),
         P("faq.hashtagsMentions.exampleLabel", "@username"),
         P("faq.hashtagsMentions.note"),

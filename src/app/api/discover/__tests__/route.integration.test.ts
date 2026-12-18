@@ -23,7 +23,7 @@ function sessionFor(userId: string) {
 }
 
 /*
- * Full backend coverage for ZRP Discover's feed endpoint - see
+ * Full backend coverage for DuskVorn Discover's feed endpoint - see
  * docs/discover-backend.md. Mirrors the seeding/cleanup conventions
  * already used by src/app/api/posts/explore/__tests__/route.test.ts and
  * src/app/api/hashtags/search/__tests__/route.test.ts (which this test

@@ -50,7 +50,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     data.explicit = !!body.explicit;
   }
   if (body.coverUrl !== undefined) {
-    // ⚠️ SECURITY: a NEW cover must come from ZRP's own upload storage;
+    // ⚠️ SECURITY: a NEW cover must come from DuskVorn's own upload storage;
     // re-sending the cover already stored on this track (which the
     // Music Studio edit form always does) is accepted unchanged. The
     // key is derived from the URL server-side - never taken from the

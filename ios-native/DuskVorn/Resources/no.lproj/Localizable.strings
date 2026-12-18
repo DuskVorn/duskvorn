@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: no. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "Markedsplass";
 "nav.settings" = "Innstillinger";
 "nav.signOut" = "Logg ut";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "Logg inn for å bli med i fellesskapet";
 "auth.emailOrUsername" = "E-post eller brukernavn";
 "auth.emailOrUsernamePlaceholder" = "deg@eksempel.no eller brukernavn";
@@ -635,7 +635,7 @@
 "marketplace.photos" = "Bilder";
 "marketplace.videoOptional" = "Video (valgfritt)";
 "marketplace.moderationNote" = "Hver annonse gjennomgås av teamet vårt før den publiseres, vanligvis innen 24 timer.";
-"marketplace.createListingNote" = "Legg ut varen din for DuskVorns verifiserte fellesskap av kjøpere og selgere.";
+"marketplace.createListingNote" = "Legg ut varen din for ZRPs verifiserte fellesskap av kjøpere og selgere.";
 "marketplace.submitListing" = "Send inn til gjennomgang";
 "marketplace.submitting" = "Sender inn ...";
 "marketplace.errUpdateFailed" = "Kunne ikke oppdatere annonsen. Prøv igjen.";
@@ -786,7 +786,7 @@
 "onboarding.noSuggestions" = "Ingen forslag tilgjengelig.";
 "onboarding.usersSelected" = "{n} bruker(e) valgt";
 "onboarding.doneTitle" = "Alt er klart!";
-"onboarding.doneSubtitle" = "Profilen din er klar. La oss utforske DuskVorn Social.";
+"onboarding.doneSubtitle" = "Profilen din er klar. La oss utforske DuskVorn.";
 "onboarding.goToHome" = "Gå til Hjem";
 "onboarding.stepProfile" = "Profil";
 "onboarding.stepFollow" = "Følg";
@@ -967,7 +967,7 @@
 "profile.milestoneFollowers1k" = "1K+ følgere";
 "profile.milestoneFollowers100" = "100+ følgere";
 "charity.committedLabel" = "Forpliktet til veldedighet";
-"charity.committedNote" = "Beregnes automatisk fra fullførte tips og kjøp av premiuminnhold: 35 % av DuskVorns plattformgebyr på hvert av dem.";
+"charity.committedNote" = "Beregnes automatisk fra fullførte tips og kjøp av premiuminnhold: 35 % av ZRPs plattformgebyr på hvert av dem.";
 "charity.disbursedLabel" = "Utbetalt så langt";
 "charity.disbursedNote" = "Faktiske utbetalinger DuskVorn har gjort til mottakere, registrert av teamet vårt fortløpende.";
 "charity.ledgerHeading" = "Utbetalingsoversikt";
@@ -1038,7 +1038,7 @@
 "adminReports.actionDeleteComment" = "Slett kommentar";
 "ambassadors.apply.addLanguage" = "Legg til språk";
 "ambassadors.apply.addLink" = "Legg til lenke";
-"ambassadors.apply.codeOfConductCheckbox" = "Jeg har lest og samtykker i å følge DuskVorns retningslinjer for fellesskapet og de etiske retningslinjene for ambassadører.";
+"ambassadors.apply.codeOfConductCheckbox" = "Jeg har lest og samtykker i å følge ZRPs retningslinjer for fellesskapet og de etiske retningslinjene for ambassadører.";
 "ambassadors.apply.codeOfConductLinkLabel" = "de etiske retningslinjene for ambassadører";
 "ambassadors.apply.codeOfConductLinkPrefix" = "Ved å søke bekrefter du at du har lest";
 "ambassadors.apply.errCodeRequired" = "Du må godta de etiske retningslinjene for ambassadører for å kunne søke.";
@@ -1076,25 +1076,25 @@
 "ambassadors.dashboard.reapplyCta" = "Søk på nytt";
 "ambassadors.dashboard.rejectedBody" = "Søknaden din ble ikke godkjent denne gangen. Du er velkommen til å søke igjen.";
 "ambassadors.dashboard.rejectedTitle" = "Søknaden ble ikke godkjent";
-"ambassadors.dashboard.suspendedBody" = "Ambassadørstatusen din er for øyeblikket suspendert. Kontakt DuskVorns kundestøtte for mer informasjon.";
+"ambassadors.dashboard.suspendedBody" = "Ambassadørstatusen din er for øyeblikket suspendert. Kontakt ZRPs kundestøtte for mer informasjon.";
 "ambassadors.dashboard.suspendedTitle" = "Ambassadørstatusen er suspendert";
 "ambassadors.dashboard.title" = "Ambassadøroversikt";
 "ambassadors.hero.badge" = "En global bevegelse";
 "ambassadors.hero.ctaPrimary" = "Bli DuskVorn-ambassadør";
 "ambassadors.hero.statAmbassadors" = "Ambassadører";
 "ambassadors.hero.statCountries" = "Land representert";
-"ambassadors.hero.subtitle" = "DuskVorns globale ambassadører leder fellesskapet i sitt eget land: ekte mennesker, ekte fellesskap, én voksende bevegelse.";
+"ambassadors.hero.subtitle" = "ZRPs globale ambassadører leder fellesskapet i sitt eget land: ekte mennesker, ekte fellesskap, én voksende bevegelse.";
 "ambassadors.hero.title1" = "BYGG FELLESSKAPET DITT.";
 "ambassadors.hero.title2" = "REPRESENTER LANDET DITT.";
 "ambassadors.hero.title3" = "KOBLE SAMMEN VERDEN.";
 "ambassadors.levels.ambassador" = "Ambassadør";
-"ambassadors.levels.ambassadorDesc" = "Godkjent til å representere landet ditt og bygge DuskVorns tilstedeværelse der.";
+"ambassadors.levels.ambassadorDesc" = "Godkjent til å representere landet ditt og bygge ZRPs tilstedeværelse der.";
 "ambassadors.levels.communityLeader" = "Fellesskapsleder";
 "ambassadors.levels.communityLeaderDesc" = "Har bygget og opprettholdt et ekte, aktivt fellesskap rundt DuskVorn.";
 "ambassadors.levels.explorer" = "Utforsker";
 "ambassadors.levels.explorerDesc" = "Alle ambassadører starter her: med å oppdage DuskVorn og fellesskapet rundt.";
 "ambassadors.levels.globalAmbassador" = "Global ambassadør";
-"ambassadors.levels.globalAmbassadorDesc" = "Anerkjent for varig innflytelse på tvers av DuskVorns globale fellesskap.";
+"ambassadors.levels.globalAmbassadorDesc" = "Anerkjent for varig innflytelse på tvers av ZRPs globale fellesskap.";
 "ambassadors.levels.sectionSubtitle" = "Du rykker opp gjennom reell aktivitet i fellesskapet, ikke bare ved å melde deg på.";
 "ambassadors.levels.sectionTitle" = "Din vei til global innflytelse";
 "ambassadors.map.allRegions" = "Alle regioner";
@@ -1645,7 +1645,7 @@
 "ios.live.err.notRecording" = "Dette rommet blir ikke tatt opp.";
 "ios.live.err.notScheduled" = "Dette rommet har allerede startet eller er avsluttet.";
 "ios.live.err.recordingNotFound" = "Dette opptaket er ikke lenger tilgjengelig.";
-"ios.live.err.replayNotConfigured" = "Opptak er ikke tilgjengelig ennå. Det er ikke satt opp på DuskVorns servere ennå.";
+"ios.live.err.replayNotConfigured" = "Opptak er ikke tilgjengelig ennå. Det er ikke satt opp på ZRPs servere ennå.";
 "ios.live.err.roomNotLive" = "Dette rommet er ikke direkte akkurat nå.";
 "ios.live.gift.banner" = "{name} sendte {gift}";
 "ios.live.gift.coins" = "{n} mynter";

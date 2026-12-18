@@ -207,7 +207,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // ⚠️ SECURITY: bind the on-chain sender to the authenticated ZRP
+      // ⚠️ SECURITY: bind the on-chain sender to the authenticated DuskVorn
       // account. Without this, verifying that *a* valid payment arrived
       // says nothing about who sent it - anyone could submit someone
       // else's public transaction signature and claim the tip credit

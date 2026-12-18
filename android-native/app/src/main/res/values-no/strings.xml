@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$d mynt</item>
         <item quantity="other">%1$d mynter</item>
     </plurals>
+    <string name="child_safety_standards">Standarder for barns sikkerhet</string>
 </resources>

@@ -250,7 +250,7 @@ export default function AdminAnnouncementDetailPage() {
   if (sessionStatus === "loading" || !session) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-zrp-red" aria-hidden="true" />
+        <Loader2 className="h-6 w-6 animate-spin text-duskvorn-red" aria-hidden="true" />
       </div>
     );
   }
@@ -262,7 +262,7 @@ export default function AdminAnnouncementDetailPage() {
   if (loading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-zrp-red" aria-hidden="true" />
+        <Loader2 className="h-6 w-6 animate-spin text-duskvorn-red" aria-hidden="true" />
       </div>
     );
   }
@@ -271,7 +271,7 @@ export default function AdminAnnouncementDetailPage() {
     return (
       <div className="py-8 text-center">
         <p className="text-gray-500 dark:text-gray-400">{t("adminAnnouncements.notFound")}</p>
-        <Link href="/admin/announcements" className="mt-4 inline-block text-sm font-medium text-zrp-red hover:underline">
+        <Link href="/admin/announcements" className="mt-4 inline-block text-sm font-medium text-duskvorn-red hover:underline">
           {t("adminAnnouncements.backToList")}
         </Link>
       </div>
@@ -302,7 +302,7 @@ export default function AdminAnnouncementDetailPage() {
 
   return (
     <div>
-      <Link href="/admin/announcements" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-zrp-red hover:underline">
+      <Link href="/admin/announcements" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-duskvorn-red hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         {t("adminAnnouncements.backToList")}
       </Link>
@@ -316,7 +316,7 @@ export default function AdminAnnouncementDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <Megaphone className="h-5 w-5 text-zrp-red" aria-hidden="true" />
+            <Megaphone className="h-5 w-5 text-duskvorn-red" aria-hidden="true" />
             <h1 className="text-xl font-bold text-gray-900 dark:text-white">
               {editing ? t("action.edit") : announcement.title}
             </h1>
@@ -357,7 +357,7 @@ export default function AdminAnnouncementDetailPage() {
                 {announcement.actionUrl && (
                   <>
                     <dt className="text-gray-400">{t("adminAnnouncements.formActionUrlLabel")}</dt>
-                    <dd className="truncate text-zrp-red">{announcement.actionUrl}</dd>
+                    <dd className="truncate text-duskvorn-red">{announcement.actionUrl}</dd>
                   </>
                 )}
               </dl>
@@ -367,7 +367,7 @@ export default function AdminAnnouncementDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowSendModal(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed"
                   >
                     <Megaphone className="h-4 w-4" aria-hidden="true" />
                     {t("adminAnnouncements.sendButton")}
@@ -386,7 +386,7 @@ export default function AdminAnnouncementDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowCancelModal(true)}
-                    className="rounded-full border border-red-300 px-4 py-2 text-sm font-semibold text-zrp-red transition hover:bg-red-50 dark:border-red-800 dark:hover:bg-red-900/20"
+                    className="rounded-full border border-red-300 px-4 py-2 text-sm font-semibold text-duskvorn-red transition hover:bg-red-50 dark:border-red-800 dark:hover:bg-red-900/20"
                   >
                     {t("action.cancel")}
                   </button>
@@ -398,10 +398,10 @@ export default function AdminAnnouncementDetailPage() {
               )}
 
               {sendError && (
-                <p role="alert" className="text-sm text-zrp-red">{sendError}</p>
+                <p role="alert" className="text-sm text-duskvorn-red">{sendError}</p>
               )}
               {cancelError && (
-                <p role="alert" className="text-sm text-zrp-red">{cancelError}</p>
+                <p role="alert" className="text-sm text-duskvorn-red">{cancelError}</p>
               )}
 
               {/* Progress / stats - visible for any status once a send
@@ -413,7 +413,7 @@ export default function AdminAnnouncementDetailPage() {
                   </h2>
                   <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
                     <div
-                      className="h-full rounded-full bg-zrp-red transition-all"
+                      className="h-full rounded-full bg-duskvorn-red transition-all"
                       style={{ width: `${progressPct}%` }}
                       role="progressbar"
                       aria-valuenow={progressPct}
@@ -431,7 +431,7 @@ export default function AdminAnnouncementDetailPage() {
                     {announcement.failedBatchCount > 0 && (
                       <>
                         <dt className="text-gray-400">{t("adminAnnouncements.failedBatches")}</dt>
-                        <dd className="text-zrp-red">{announcement.failedBatchCount}</dd>
+                        <dd className="text-duskvorn-red">{announcement.failedBatchCount}</dd>
                       </>
                     )}
                   </dl>
@@ -534,7 +534,7 @@ export default function AdminAnnouncementDetailPage() {
               </div>
 
               {formError && (
-                <p role="alert" aria-live="polite" className="text-sm text-zrp-red">
+                <p role="alert" aria-live="polite" className="text-sm text-duskvorn-red">
                   {formError}
                 </p>
               )}
@@ -545,7 +545,7 @@ export default function AdminAnnouncementDetailPage() {
                   onClick={handleSave}
                   disabled={saving}
                   aria-busy={saving}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zrp-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {saving ? t("adminAnnouncements.saving") : t("action.save")}

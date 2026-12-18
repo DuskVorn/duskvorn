@@ -18,6 +18,6 @@ describe("getPostUrl", () => {
 
   it("falls back to the production origin when window is unavailable (SSR)", () => {
     vi.stubGlobal("window", undefined);
-    expect(getPostUrl("abc123")).toBe("https://duskvorn.com/post/abc123");
+    expect(getPostUrl("abc123")).toBe("https://www.duskvorn.com/post/abc123");
   });
 });

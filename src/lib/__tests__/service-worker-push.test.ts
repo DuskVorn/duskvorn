@@ -92,7 +92,7 @@ describe("public/sw.js push handler", () => {
 
     expect(showNotification).toHaveBeenCalledTimes(1);
     expect(showNotification).toHaveBeenCalledWith(
-      "ZRP Social",
+      "DuskVorn",
       expect.objectContaining({ body: "You have a new notification.", data: { url: "/" } })
     );
   });

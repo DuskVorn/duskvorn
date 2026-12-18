@@ -150,7 +150,7 @@ describe.skipIf(!hasRealDatabaseUrl)("Global announcement broadcast system (inte
     await prisma.fcmToken.create({ data: { userId: eligible1.id, token: `tok-android-${randomUUID()}`, platform: "android" } });
     await prisma.fcmToken.create({ data: { userId: eligible1.id, token: `tok-ios-${randomUUID()}`, platform: "ios" } });
 
-    const createRes = await createAnnouncement(req("POST", { title: "Big news", body: "ZRP has a new feature.", type: "NEW_FEATURE" }));
+    const createRes = await createAnnouncement(req("POST", { title: "Big news", body: "DuskVorn has a new feature.", type: "NEW_FEATURE" }));
     const created = await createRes.json();
     announcementIds.push(created.id);
 

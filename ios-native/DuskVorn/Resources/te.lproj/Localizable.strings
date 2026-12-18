@@ -1,4 +1,4 @@
-/* DuskVorn Social - GENERATED FILE, DO NOT EDIT BY HAND.
+/* DuskVorn - GENERATED FILE, DO NOT EDIT BY HAND.
    Produced by ios-native/Tools/generate-localizations.py from the
    web app's own dictionary (src/lib/translations.ts), which is the
    single source of truth for DuskVorn copy. Language: te. */
@@ -230,7 +230,7 @@
 "nav.marketplace" = "మార్కెట్‌ప్లేస్";
 "nav.settings" = "సెట్టింగ్‌లు";
 "nav.signOut" = "సైన్ అవుట్";
-"auth.welcomeTitle" = "DuskVorn Social";
+"auth.welcomeTitle" = "DuskVorn";
 "auth.signInSubtitle" = "కమ్యూనిటీలో చేరడానికి సైన్ ఇన్ చేయండి";
 "auth.emailOrUsername" = "ఈమెయిల్ లేదా యూజర్‌నేమ్";
 "auth.emailOrUsernamePlaceholder" = "you@example.com లేదా username";
@@ -396,7 +396,7 @@
 "search.noMusic" = "మ్యూజిక్ కనుగొనబడలేదు.";
 "search.noOpportunities" = "అవకాశాలు కనుగొనబడలేదు.";
 "search.noMarketplace" = "లిస్టింగ్‌లు కనుగొనబడలేదు.";
-"home.trendingOnZrp" = "DuskVornలో ట్రెండింగ్";
+"home.trendingOnZrp" = "ZRPలో ట్రెండింగ్";
 "explore.postCount" = "{n} పోస్ట్‌లు";
 "explore.title" = "ఎక్స్‌ప్లోర్";
 "footer.contactSupport" = "సపోర్ట్‌ని సంప్రదించండి";
@@ -509,7 +509,7 @@
 "music.shell.seeAll" = "అన్నీ చూడండి";
 "music.shell.studioLabel" = "Music Studio";
 "music.shell.studioEyebrow" = "క్రియేటర్ టూల్స్";
-"music.shell.studioDescription" = "మీ మ్యూజిక్‌ను నేరుగా DuskVornకి ప్రచురించండి.";
+"music.shell.studioDescription" = "మీ మ్యూజిక్‌ను నేరుగా ZRPకి ప్రచురించండి.";
 "music.shell.uploadMusic" = "మ్యూజిక్ అప్‌లోడ్ చేయండి";
 "music.shell.signInTitle" = "మ్యూజిక్ ప్రచురించడానికి సైన్ ఇన్ చేయండి";
 "music.shell.signInBody" = "DuskVorn Music వినడం అందరికీ ఓపెన్. పబ్లిషింగ్ యాక్సెస్ కోసం అప్లై చేయడానికి మీరు సైన్ ఇన్ అవ్వాల్సి ఉంటుంది.";
@@ -648,7 +648,7 @@
 "marketplace.nextImage" = "తర్వాతి ఇమేజ్";
 "marketplace.verifiedSeller" = "వెరిఫైడ్ అమ్మకందారు";
 "marketplace.contactSeller" = "అమ్మకందారుని సంప్రదించండి";
-"marketplace.safetyTip" = "మీ భద్రత కోసం, కమ్యూనికేషన్‌ను DuskVornలోనే కొనసాగించండి మరియు ఐటమ్‌ను పర్సనల్‌గా వెరిఫై చేసుకోకముందే ఎప్పుడూ పేమెంట్ పంపకండి.";
+"marketplace.safetyTip" = "మీ భద్రత కోసం, కమ్యూనికేషన్‌ను ZRPలోనే కొనసాగించండి మరియు ఐటమ్‌ను పర్సనల్‌గా వెరిఫై చేసుకోకముందే ఎప్పుడూ పేమెంట్ పంపకండి.";
 "marketplace.confirmDelete" = "ఈ లిస్టింగ్‌ను డిలీట్ చేయాలా? దీనిని తిరిగి పొందలేరు.";
 "marketplace.errDeleteFailed" = "లిస్టింగ్‌ను డిలీట్ చేయడంలో విఫలమైంది.";
 "marketplace.noOwnListings" = "మీరు ఇంకా ఏ లిస్టింగ్‌నూ క్రియేట్ చేయలేదు.";
@@ -767,7 +767,7 @@
 "auth.resendVerificationError" = "వెరిఫికేషన్ ఈమెయిల్ పంపడంలో విఫలమైంది. మళ్ళీ ప్రయత్నించండి.";
 "auth.resendVerificationAlreadyVerified" = "ఈ ఈమెయిల్ ఇప్పటికే వెరిఫై అయింది. దయచేసి సైన్ ఇన్ చేయండి.";
 "auth.resendVerificationUserNotFound" = "ఆ ఈమెయిల్ లేదా యూజర్‌నేమ్‌కు సరిపోలే అకౌంట్ మాకు కనిపించలేదు.";
-"onboarding.welcomeTitle" = "DuskVornకి స్వాగతం! 👋";
+"onboarding.welcomeTitle" = "ZRPకి స్వాగతం! 👋";
 "onboarding.setupSubtitle" = "మొదలుపెట్టడానికి మీ ప్రొఫైల్‌ను సెటప్ చేయండి.";
 "onboarding.displayName" = "డిస్‌ప్లే నేమ్";
 "onboarding.displayNamePlaceholder" = "మీ పేరు";
@@ -877,9 +877,9 @@
 "trust.scoreFootnote" = "అందుబాటులో ఉన్న DuskVorn ట్రస్ట్ సిగ్నల్స్ నుండి స్కోర్ ఆటోమేటిక్‌గా కాలిక్యులేట్ చేయబడుతుంది.";
 "trust.statPosts" = "పోస్ట్‌లు";
 "trust.statFollowers" = "ఫాలోవర్లు";
-"trust.statOnZrp" = "DuskVornలో";
+"trust.statOnZrp" = "ZRPలో";
 "trust.accountHistoryTitle" = "ఖాతా చరిత్ర";
-"trust.joinedIn" = "{date}లో DuskVornలో చేరారు.";
+"trust.joinedIn" = "{date}లో ZRPలో చేరారు.";
 "trust.accountAgeLabel" = "ఖాతా వయస్సు:";
 "trust.daysSuffix" = "{days} రోజులు.";
 "trust.accountAgeFootnote" = "ఖాతా వయస్సు, ఖాతా సృష్టించిన అసలు తేదీ నుండి ఆటోమేటిక్‌గా కాలిక్యులేట్ చేయబడుతుంది.";
@@ -888,8 +888,8 @@
 "trust.additionalSignalsHeading" = "అదనపు సిగ్నల్స్";
 "trust.additionalSignalsNote" = "ఇవి పై స్కోర్‌ను ప్రభావితం చేయవు - అదనపు సందర్భంగా వీటిని వేరుగా చూపిస్తున్నాం.";
 "trust.whatItMeansTitle" = "Trust Passport అంటే ఏమిటి";
-"trust.whatItMeansDesc" = "Trust Passport, DuskVornలో అందుబాటులో ఉన్న సానుకూల ఖాతా సిగ్నల్స్ గురించి ఒక పారదర్శక వీక్షణను అందిస్తుంది. ఇది ఐడెంటిటీ వెరిఫికేషన్ సిస్టమ్ కాదు మరియు ఒక వ్యక్తి యొక్క ఐడెంటిటీ, ఉద్దేశాలు లేదా భవిష్యత్ ప్రవర్తనకు గ్యారంటీ ఇవ్వదు.";
-"trust.transparencyNotice" = "DuskVorn Trust Passport, DuskVornలో అందుబాటులో ఉన్న ఖాతా మరియు కమ్యూనిటీ సిగ్నల్స్ ఆధారంగా ఉంటుంది. అంతర్లీన ఖాతా సమాచారం లేదా యాక్టివిటీ మారినప్పుడు స్కోర్‌లు ఆటోమేటిక్‌గా రీకాలిక్యులేట్ చేయబడతాయి. ఈ పాస్‌పోర్ట్ ఇమెయిల్ అడ్రస్‌లు, IP అడ్రస్‌లు, ప్రైవేట్ మెసేజ్‌లు, మోడరేషన్ రిపోర్ట్‌లు లేదా ఇతర ప్రైవేట్ ఖాతా సమాచారాన్ని బహిర్గతం చేయదు.";
+"trust.whatItMeansDesc" = "Trust Passport, ZRPలో అందుబాటులో ఉన్న సానుకూల ఖాతా సిగ్నల్స్ గురించి ఒక పారదర్శక వీక్షణను అందిస్తుంది. ఇది ఐడెంటిటీ వెరిఫికేషన్ సిస్టమ్ కాదు మరియు ఒక వ్యక్తి యొక్క ఐడెంటిటీ, ఉద్దేశాలు లేదా భవిష్యత్ ప్రవర్తనకు గ్యారంటీ ఇవ్వదు.";
+"trust.transparencyNotice" = "DuskVorn Trust Passport, ZRPలో అందుబాటులో ఉన్న ఖాతా మరియు కమ్యూనిటీ సిగ్నల్స్ ఆధారంగా ఉంటుంది. అంతర్లీన ఖాతా సమాచారం లేదా యాక్టివిటీ మారినప్పుడు స్కోర్‌లు ఆటోమేటిక్‌గా రీకాలిక్యులేట్ చేయబడతాయి. ఈ పాస్‌పోర్ట్ ఇమెయిల్ అడ్రస్‌లు, IP అడ్రస్‌లు, ప్రైవేట్ మెసేజ్‌లు, మోడరేషన్ రిపోర్ట్‌లు లేదా ఇతర ప్రైవేట్ ఖాతా సమాచారాన్ని బహిర్గతం చేయదు.";
 "trust.privateAccountTitle" = "ప్రైవేట్ ఖాతా";
 "trust.privateAccountDesc" = "కొంత ప్రొఫైల్ యాక్టివిటీ ఉద్దేశపూర్వకంగా ప్రైవేట్‌గా ఉంచబడింది. Trust Passport ప్రైవేట్ ఖాతా సమాచారాన్ని బహిర్గతం చేయదు.";
 "trust.unavailableTitle" = "Trust Passport అందుబాటులో లేదు";
@@ -929,7 +929,7 @@
 "opportunity.compensationPlaceholder" = "ఉదా. $50k-70k/సంవత్సరం, అన్‌పెయిడ్ - అకడమిక్ క్రెడిట్";
 "opportunity.externalUrlLabel" = "బాహ్య అప్లికేషన్ లింక్ (ఆప్షనల్)";
 "opportunity.externalUrlPlaceholder" = "https://...";
-"opportunity.externalUrlHint" = "సెట్ చేస్తే, అప్లికెంట్‌లు DuskVornలో అప్లై చేయడానికి బదులు ఈ లింక్‌కు పంపబడతారు.";
+"opportunity.externalUrlHint" = "సెట్ చేస్తే, అప్లికెంట్‌లు ZRPలో అప్లై చేయడానికి బదులు ఈ లింక్‌కు పంపబడతారు.";
 "opportunity.publish" = "లిస్టింగ్ ప్రచురించండి";
 "opportunity.publishing" = "ప్రచురిస్తోంది...";
 "opportunity.saveChanges" = "మార్పులను సేవ్ చేయండి";
@@ -958,8 +958,8 @@
 "opportunity.errDescriptionRequired" = "వివరణ తప్పనిసరి.";
 "profile.impact" = "ప్రభావం: చారిటీకి ${amount} కంట్రిబ్యూట్ చేశారు";
 "profile.charityNote" = "లాభాల్లో {pct}% చారిటీకి వెళ్తుంది";
-"profile.milestoneYearsOnZRP" = "{n}yr DuskVornలో";
-"profile.milestoneSixMonths" = "DuskVornలో 6 నెలలు";
+"profile.milestoneYearsOnZRP" = "{n}yr ZRPలో";
+"profile.milestoneSixMonths" = "ZRPలో 6 నెలలు";
 "profile.milestoneNewMember" = "కొత్త సభ్యుడు";
 "profile.milestonePosts500" = "500+ పోస్టులు";
 "profile.milestonePosts100" = "100+ పోస్టులు";

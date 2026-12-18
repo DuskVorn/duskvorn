@@ -135,7 +135,7 @@ export default function ChatContactDrawer({
 
         {/* ─── Profile summary ────────────────────────────────────── */}
         <div className="flex flex-col items-center px-6 pb-4">
-          <div className="w-20 h-20 rounded-full bg-zrp-red/10 flex items-center justify-center text-zrp-red font-semibold text-2xl overflow-hidden flex-shrink-0">
+          <div className="w-20 h-20 rounded-full bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red font-semibold text-2xl overflow-hidden flex-shrink-0">
             {receiverAvatar ? (
               <img src={receiverAvatar} alt={receiverName} className="w-full h-full object-cover" />
             ) : (

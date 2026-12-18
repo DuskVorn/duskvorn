@@ -7,7 +7,7 @@ import { isTravelTopic } from "./config";
  * Post composition
  * ============================================================
  *
- * Builds the text of the ZRP post from a generated rendition plus the
+ * Builds the text of the DuskVorn post from a generated rendition plus the
  * stored attribution records. Every label is written natively in each
  * of the four languages rather than machine-translated at runtime.
  *

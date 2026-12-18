@@ -18,7 +18,7 @@ interface DiscoverCommentsSheetProps {
  * pattern for this width) and a right-docked panel on desktop, where a
  * bottom sheet would cover most of a wide viewport for no reason. Both
  * are the SAME underlying <Comments> component (src/components/Comments.tsx)
- * ZRP already uses on the full post page - no second comment backend or
+ * DuskVorn already uses on the full post page - no second comment backend or
  * comment UI, only a different container.
  *
  * Locks background scroll while open (useBodyScrollLock's reference

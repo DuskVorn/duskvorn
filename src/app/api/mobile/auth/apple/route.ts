@@ -32,7 +32,7 @@ function secureCookieName(): string {
 // the bundle identifier, while the website's is issued to the Services
 // ID in APPLE_CLIENT_ID. Both are accepted here; neither is trusted
 // without a verified Apple signature.
-const NATIVE_BUNDLE_ID = process.env.APPLE_NATIVE_CLIENT_ID || "one.zrp.social";
+const NATIVE_BUNDLE_ID = process.env.APPLE_NATIVE_CLIENT_ID || "one.duskvorn.social";
 
 export async function POST(req: NextRequest) {
   // ⚠️ SECURITY: same IP limit as the Google and password mobile logins.

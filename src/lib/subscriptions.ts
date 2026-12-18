@@ -20,7 +20,7 @@ import { sendEmail } from "./email";
 // plan for punitive reasons is a separate, pre-existing concern and is
 // intentionally left alone.)
 //
-// ZRP has no auto-charging payment rail today - Solana/USDC payments are
+// DuskVorn has no auto-charging payment rail today - Solana/USDC payments are
 // user-submitted and manually verified (PaymentRequest/UpgradeRequest).
 // So "renewal" here always means "the user paid again", never a
 // server-initiated charge. `nextBillingAt` is the date the user needs to
@@ -393,7 +393,7 @@ export async function sendJ7Reminders(now: Date = new Date(), windowDays = 7) {
     }
 
     const periodEndLabel = (sub.currentPeriodEnd ?? windowEnd).toISOString().slice(0, 10);
-    const title = "Your ZRP plan renews soon";
+    const title = "Your DuskVorn plan renews soon";
     const body = `Your ${sub.plan} plan ends on ${periodEndLabel}. Renew to keep your benefits.`;
 
     let pushOk = true;

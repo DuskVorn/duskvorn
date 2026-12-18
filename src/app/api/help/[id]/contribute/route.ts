@@ -31,7 +31,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Genuinely 100%-passthrough, but ZRP's campaigns are organizer/cause-
+    // Genuinely 100%-passthrough, but DuskVorn's campaigns are organizer/cause-
     // based rather than strictly one individual gifting another as Apple's
     // 3.2.1(vii) exemption is worded - materially ambiguous, so blocked
     // for the native app conservatively. See native-payment-policy.ts.
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         );
       }
 
-      // Bind the on-chain sender to the authenticated ZRP account - same
+      // Bind the on-chain sender to the authenticated DuskVorn account - same
       // wallet-link enforcement as creator-tip (checkPaymentSender also
       // refuses a payment sent from a wallet verified to ANOTHER account,
       // which the claimant-only check here used to miss).

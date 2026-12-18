@@ -5,7 +5,7 @@ import { SUPPORTED_LANGUAGES } from "@/lib/translations";
 
 /*
  * Every Ambassadors-related translation key used anywhere in the
- * feature (public pages, admin, components) must exist in every ZRP
+ * feature (public pages, admin, components) must exist in every DuskVorn
  * language block - same completeness bar as the country dataset
  * itself. This scans the actual source files for `t("ambassadors...")`
  * / `t("adminAmbassadors...")` calls rather than hand-maintaining a

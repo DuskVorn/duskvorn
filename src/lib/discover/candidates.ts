@@ -4,7 +4,7 @@
  *
  * Owns exactly one job: produce the pool of Post rows DiscoverRankingService
  * is allowed to rank, with every moderation/privacy/relationship rule the
- * rest of ZRP already enforces applied in the database query itself -
+ * rest of DuskVorn already enforces applied in the database query itself -
  * never as a client-visible "we filtered this out after the fact" step.
  *
  * Reuses existing infrastructure rather than reimplementing it:

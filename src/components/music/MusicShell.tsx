@@ -72,7 +72,7 @@ function TrackRow({ tracks, onPlay, onLike }: { tracks: MusicTrack[]; onPlay: (t
                   className="shrink-0 w-6 h-6 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center"
                   aria-label={track.liked ? t("music.common.unlike") : t("music.common.like")}
                 >
-                  <Heart className={`w-3.5 h-3.5 ${track.liked ? "fill-zrp-red text-zrp-red" : "text-gray-400"}`} />
+                  <Heart className={`w-3.5 h-3.5 ${track.liked ? "fill-duskvorn-red text-duskvorn-red" : "text-gray-400"}`} />
                 </button>
               )}
             </div>
@@ -87,7 +87,7 @@ function SectionHeading({ title, href, t }: { title: string; href: string; t: (k
   return (
     <div className="flex items-center justify-between mb-3">
       <h2 className="text-lg sm:text-xl font-black">{title}</h2>
-      <Link href={href} className="text-xs font-bold text-zrp-red hover:underline shrink-0">
+      <Link href={href} className="text-xs font-bold text-duskvorn-red hover:underline shrink-0">
         {t("music.shell.seeAll")}
       </Link>
     </div>
@@ -198,7 +198,7 @@ export default function MusicShell() {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-3">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-zrp-red text-white flex items-center justify-center shadow-lg shadow-red-500/20">
+              <div className="w-9 h-9 rounded-xl bg-duskvorn-red text-white flex items-center justify-center shadow-lg shadow-red-500/20">
                 <Music2 className="w-5 h-5" />
               </div>
               <div className="hidden sm:block">
@@ -218,14 +218,14 @@ export default function MusicShell() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={t("music.shell.searchPlaceholder")}
                 aria-label={t("music.shell.searchPlaceholder")}
-                className="w-full h-11 ps-11 pe-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-zrp-red/40 outline-none transition text-sm"
+                className="w-full h-11 ps-11 pe-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setStudio((v) => !v)}
-              className="shrink-0 h-11 px-4 sm:px-5 rounded-full bg-zrp-red text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-red-500/20 active:scale-95 transition"
+              className="shrink-0 h-11 px-4 sm:px-5 rounded-full bg-duskvorn-red text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-red-500/20 active:scale-95 transition"
             >
               <UploadCloud className="w-4 h-4" />
               <span className="hidden sm:inline">{t("music.shell.studioLabel")}</span>
@@ -237,19 +237,19 @@ export default function MusicShell() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
         {/* Hero */}
         <section className="relative overflow-hidden rounded-[28px] bg-[#090909] text-white border border-white/10">
-          <div className="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-zrp-red/30 blur-3xl" />
+          <div className="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-duskvorn-red/30 blur-3xl" />
           <div className="absolute -left-20 -bottom-40 w-80 h-80 rounded-full bg-red-900/20 blur-3xl" />
 
           <div className="relative grid lg:grid-cols-[1.25fr_.75fr] gap-8 p-7 sm:p-10 lg:p-12">
             <div className="flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 w-fit px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs text-white/70">
-                <Sparkles className="w-3.5 h-3.5 text-zrp-red" />
+                <Sparkles className="w-3.5 h-3.5 text-duskvorn-red" />
                 {t("music.shell.heroEyebrow")}
               </div>
 
               <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[0.95]">
                 {t("music.shell.heroTitleLine1")}
-                <span className="block text-zrp-red">{t("music.shell.heroTitleLine2")}</span>
+                <span className="block text-duskvorn-red">{t("music.shell.heroTitleLine2")}</span>
               </h1>
 
               <p className="mt-5 max-w-xl text-white/55 text-sm sm:text-base leading-relaxed">
@@ -261,7 +261,7 @@ export default function MusicShell() {
                   type="button"
                   onClick={() => tracks[0] && play(tracks[0])}
                   disabled={!tracks.length}
-                  className="h-12 px-6 rounded-full bg-zrp-red text-white font-bold flex items-center gap-2 disabled:opacity-40 active:scale-95 transition"
+                  className="h-12 px-6 rounded-full bg-duskvorn-red text-white font-bold flex items-center gap-2 disabled:opacity-40 active:scale-95 transition"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   {t("music.shell.playSomething")}
@@ -280,13 +280,13 @@ export default function MusicShell() {
 
             <div className="hidden lg:flex items-center justify-center">
               <div className="relative w-72 h-72">
-                <div className="absolute inset-8 rounded-full bg-zrp-red/25 blur-3xl" />
+                <div className="absolute inset-8 rounded-full bg-duskvorn-red/25 blur-3xl" />
                 <div className="absolute inset-0 rounded-full border border-white/10 bg-gradient-to-br from-white/[0.08] to-transparent" />
                 <div className="absolute inset-8 rounded-full border border-white/10 bg-[#111] flex items-center justify-center">
                   <Disc3 className="w-28 h-28 text-white/80 animate-[spin_12s_linear_infinite]" />
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-zrp-red flex items-center justify-center shadow-2xl shadow-red-500/30">
+                  <div className="w-14 h-14 rounded-full bg-duskvorn-red flex items-center justify-center shadow-2xl shadow-red-500/30">
                     <Music2 className="w-6 h-6" />
                   </div>
                 </div>
@@ -318,9 +318,9 @@ export default function MusicShell() {
             <Link
               key={String(href)}
               href={String(href)}
-              className="group text-start rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-zrp-red/30 hover:bg-zrp-red/[0.03] transition"
+              className="group text-start rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-duskvorn-red/30 hover:bg-duskvorn-red/[0.03] transition"
             >
-              <div className="w-10 h-10 rounded-xl bg-gray-200 dark:bg-white/10 flex items-center justify-center group-hover:bg-zrp-red group-hover:text-white transition">
+              <div className="w-10 h-10 rounded-xl bg-gray-200 dark:bg-white/10 flex items-center justify-center group-hover:bg-duskvorn-red group-hover:text-white transition">
                 {(() => {
                   const IconComponent = Icon as React.ElementType;
                   return <IconComponent className="w-5 h-5" />;
@@ -341,7 +341,7 @@ export default function MusicShell() {
                 <Link
                   key={album.id}
                   href={`/music/albums/${album.id}`}
-                  className="shrink-0 w-32 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] overflow-hidden hover:border-zrp-red/30 transition"
+                  className="shrink-0 w-32 rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] overflow-hidden hover:border-duskvorn-red/30 transition"
                 >
                   <div className="aspect-square bg-gray-200 dark:bg-white/5">
                     {album.coverUrl ? (
@@ -494,7 +494,7 @@ export default function MusicShell() {
                       </div>
                       <div className="mt-2 flex min-w-0 items-center justify-center gap-1 text-sm font-bold">
                         <span className="truncate">{artist.displayName}</span>
-                        {artist.verified && <ShieldCheck className="w-3.5 h-3.5 text-zrp-red shrink-0" aria-label={t("music.artistDetail.verifiedAria")} />}
+                        {artist.verified && <ShieldCheck className="w-3.5 h-3.5 text-duskvorn-red shrink-0" aria-label={t("music.artistDetail.verifiedAria")} />}
                       </div>
                     </Link>
                   ))}
@@ -510,7 +510,7 @@ export default function MusicShell() {
                     <Link
                       key={g.genre}
                       href={`/music/discover?genre=${encodeURIComponent(g.genre)}`}
-                      className="px-3.5 py-1.5 rounded-full text-sm font-medium bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-zrp-red hover:text-white transition"
+                      className="px-3.5 py-1.5 rounded-full text-sm font-medium bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-duskvorn-red hover:text-white transition"
                     >
                       {g.genre} <span className="opacity-60">({g.count})</span>
                     </Link>
@@ -525,7 +525,7 @@ export default function MusicShell() {
         <section>
           <div className="flex items-end justify-between mb-5">
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-zrp-red font-bold">
+              <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold">
                 {t("music.shell.listenNowEyebrow")}
               </div>
               <h2 className="text-2xl sm:text-3xl font-black mt-1">
@@ -554,7 +554,7 @@ export default function MusicShell() {
                 return (
                   <article
                     key={track.id}
-                    className="group relative overflow-hidden rounded-[22px] border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] hover:-translate-y-1 hover:border-zrp-red/30 transition-all duration-300"
+                    className="group relative overflow-hidden rounded-[22px] border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] hover:-translate-y-1 hover:border-duskvorn-red/30 transition-all duration-300"
                   >
                     <div className="relative aspect-[1.55] overflow-hidden bg-gray-200 dark:bg-white/5">
                       <img
@@ -580,7 +580,7 @@ export default function MusicShell() {
                           play(track);
                           tracks.slice(index + 1).forEach((t) => addToQueue(t));
                         }}
-                        className="absolute bottom-4 start-4 w-12 h-12 rounded-full bg-zrp-red text-white flex items-center justify-center shadow-xl shadow-black/30 active:scale-95 transition"
+                        className="absolute bottom-4 start-4 w-12 h-12 rounded-full bg-duskvorn-red text-white flex items-center justify-center shadow-xl shadow-black/30 active:scale-95 transition"
                         aria-label={t("music.shell.playTrackAria", { title: track.title })}
                       >
                         <Play className="w-5 h-5 fill-current ml-0.5" />
@@ -614,7 +614,7 @@ export default function MusicShell() {
                           <Heart
                             className={`w-4 h-4 ${
                               track.liked
-                                ? "fill-zrp-red text-zrp-red"
+                                ? "fill-duskvorn-red text-duskvorn-red"
                                 : "text-gray-400"
                             }`}
                           />

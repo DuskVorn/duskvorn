@@ -143,16 +143,3 @@ fun DuskVornEmptyState(
         }
     }
 }
-
-
-/** Temporary source-compatibility bridge for screens not yet migrated. */
-@Deprecated("Use DuskVornEmptyState")
-@Composable
-fun DuskVornEmptyState(
-    icon: ImageVector,
-    title: String,
-    body: String? = null,
-    primaryAction: EmptyStateAction? = null,
-    secondaryActions: List<EmptyStateAction> = emptyList(),
-    modifier: Modifier = Modifier,
-) = DuskVornEmptyState(icon, title, body, primaryAction, secondaryActions, modifier)

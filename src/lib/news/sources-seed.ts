@@ -341,7 +341,7 @@ export const SEED_SOURCES: SeedSource[] = [
   },
 
   // ─── Category coverage (tier 2) ───────────────────────────────
-  // Every category ZRP News displays needs a source that actually
+  // Every category DuskVorn News displays needs a source that actually
   // produces stories the classifier will put there. Sports had no
   // source at all, and Culture, Science and Health were relying on
   // whatever a general world/business desk happened to mention. All are
@@ -493,7 +493,7 @@ export const SEED_SOURCES: SeedSource[] = [
   // The general-news sources above cover crypto only when a story is
   // large enough to reach a mainstream business desk, so the CRYPTO
   // topic almost never fired. These are the established crypto trade
-  // press, added so the ZRP Crypto desk has something to publish.
+  // press, added so the DuskVorn Crypto desk has something to publish.
   // Tier 3, not 2: trade press covering an industry it is part of does
   // not corroborate a story the way an established general outlet
   // does, so a story resting on these alone stays DEVELOPING rather

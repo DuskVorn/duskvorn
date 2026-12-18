@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d เหรียญ</item>
         <item quantity="other">%1$d เหรียญ</item>
     </plurals>
+    <string name="child_safety_standards">มาตรฐานความปลอดภัยของเด็ก</string>
 </resources>

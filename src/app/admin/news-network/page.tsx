@@ -16,7 +16,7 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /*
- * ZRP News Network: admin console.
+ * DuskVorn News Network: admin console.
  *
  * Every number on this screen is a live count from
  * /api/admin/news-network/status. Nothing here is estimated, cached or
@@ -137,7 +137,7 @@ function StatTile({ label, value, tone }: { label: string; value: string | numbe
       <p
         className={`mt-1 text-2xl font-semibold ${
           tone === "alert" && Number(value) > 0
-            ? "text-zrp-red"
+            ? "text-duskvorn-red"
             : "text-gray-900 dark:text-white"
         }`}
       >
@@ -356,7 +356,7 @@ export default function AdminNewsNetworkPage() {
   if (loading && !status) {
     return (
       <div className="flex h-64 items-center justify-center" aria-busy="true">
-        <Loader2 className="h-8 w-8 animate-spin text-zrp-red" aria-label={t("adminNewsNetwork.loadingAriaLabel")} />
+        <Loader2 className="h-8 w-8 animate-spin text-duskvorn-red" aria-label={t("adminNewsNetwork.loadingAriaLabel")} />
       </div>
     );
   }
@@ -365,12 +365,12 @@ export default function AdminNewsNetworkPage() {
   if (loadFailed && !status) {
     return (
       <div className="rounded-xl border border-gray-200 bg-white p-8 text-center dark:border-gray-700 dark:bg-gray-800">
-        <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-zrp-red" aria-hidden="true" />
+        <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-duskvorn-red" aria-hidden="true" />
         <p className="mb-4 text-gray-700 dark:text-gray-200">{COPY.loadError}</p>
         <button
           type="button"
           onClick={loadAll}
-          className="rounded-full bg-zrp-red px-4 py-2 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed"
+          className="rounded-full bg-duskvorn-red px-4 py-2 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed"
         >
           {COPY.retry}
         </button>
@@ -404,7 +404,7 @@ export default function AdminNewsNetworkPage() {
                 paused ? t("adminNewsNetwork.toastAutomationResumed") : t("adminNewsNetwork.toastAutomationPaused")
               )
             }
-            className="inline-flex items-center gap-2 rounded-full bg-zrp-red px-4 py-2 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-full bg-duskvorn-red px-4 py-2 text-sm font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-60"
           >
             {busy === "pause" ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -493,7 +493,7 @@ export default function AdminNewsNetworkPage() {
             aria-current={tab === key ? "page" : undefined}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
               tab === key
-                ? "bg-zrp-red text-white"
+                ? "bg-duskvorn-red text-white"
                 : "border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
             }`}
           >
@@ -771,7 +771,7 @@ export default function AdminNewsNetworkPage() {
                         {formatDateTime(source.lastSuccessAt, COPY.never)}
                       </p>
                       {source.lastError && (
-                        <p className="mt-1 text-xs text-zrp-red">{source.lastError}</p>
+                        <p className="mt-1 text-xs text-duskvorn-red">{source.lastError}</p>
                       )}
                     </div>
 
@@ -928,7 +928,7 @@ export default function AdminNewsNetworkPage() {
                           className={
                             rendition.status === "READY"
                               ? "text-gray-600 dark:text-gray-300"
-                              : "text-zrp-red"
+                              : "text-duskvorn-red"
                           }
                         >
                           {rendition.status === "READY"
@@ -1011,7 +1011,7 @@ export default function AdminNewsNetworkPage() {
                       </p>
                     )}
                     {publication.error && (
-                      <p className="mt-1 text-xs text-zrp-red">{publication.error}</p>
+                      <p className="mt-1 text-xs text-duskvorn-red">{publication.error}</p>
                     )}
                   </div>
 
@@ -1041,7 +1041,7 @@ export default function AdminNewsNetworkPage() {
                             t("adminNewsNetwork.toastPostRemoved")
                           );
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-zrp-red transition hover:bg-gray-50 disabled:opacity-60 dark:border-gray-600 dark:hover:bg-gray-700"
+                        className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-duskvorn-red transition hover:bg-gray-50 disabled:opacity-60 dark:border-gray-600 dark:hover:bg-gray-700"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                         {COPY.remove}

@@ -237,7 +237,7 @@ export default function ArticleEditorForm({ mode, article, canSubmit }: ArticleE
           <button
             type="button"
             onClick={() => setPreview(false)}
-            className="mb-4 text-sm font-medium text-zrp-red hover:underline"
+            className="mb-4 text-sm font-medium text-duskvorn-red hover:underline"
           >
             ← {t("journalist.editor.backToEditor")}
           </button>
@@ -246,7 +246,7 @@ export default function ArticleEditorForm({ mode, article, canSubmit }: ArticleE
             <img src={coverImage} alt="" className="mb-4 aspect-video w-full rounded-xl object-cover" />
           )}
 
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zrp-red">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-duskvorn-red">
             {t(CATEGORY_KEYS[category])}
           </p>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{title || t("journalist.editor.untitledArticle")}</h1>
@@ -410,7 +410,7 @@ export default function ArticleEditorForm({ mode, article, canSubmit }: ArticleE
                   onClick={() => handleSave(true)}
                   disabled={saving !== null || !canSubmit}
                   title={canSubmit ? undefined : t("journalist.editor.submitTooltip")}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zrp-red px-4 py-2 text-sm font-semibold text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-duskvorn-red px-4 py-2 text-sm font-semibold text-white hover:bg-duskvorn-darkRed disabled:opacity-60"
                 >
                   {saving === "submit" ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

@@ -46,7 +46,7 @@ describe("getAppleClientSecret", () => {
 
     process.env.APPLE_TEAM_ID = "TEAM123";
     process.env.APPLE_KEY_ID = "KEY123";
-    process.env.APPLE_CLIENT_ID = "one.zrp.social.web";
+    process.env.APPLE_CLIENT_ID = "one.duskvorn.social.web";
     process.env.APPLE_PRIVATE_KEY = pem.replace(/\n/g, "\\n");
 
     const { getAppleClientSecret } = await import("../apple-client-secret");
@@ -60,7 +60,7 @@ describe("getAppleClientSecret", () => {
     const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
     expect(header).toEqual({ alg: "ES256", kid: "KEY123" });
     expect(payload.iss).toBe("TEAM123");
-    expect(payload.sub).toBe("one.zrp.social.web");
+    expect(payload.sub).toBe("one.duskvorn.social.web");
     expect(payload.aud).toBe("https://appleid.apple.com");
     expect(payload.exp).toBeGreaterThan(payload.iat);
 
@@ -80,7 +80,7 @@ describe("getAppleClientSecret", () => {
   it("returns null (never throws) when APPLE_PRIVATE_KEY is present but not a valid key", async () => {
     process.env.APPLE_TEAM_ID = "TEAM123";
     process.env.APPLE_KEY_ID = "KEY123";
-    process.env.APPLE_CLIENT_ID = "one.zrp.social.web";
+    process.env.APPLE_CLIENT_ID = "one.duskvorn.social.web";
     process.env.APPLE_PRIVATE_KEY = "not-a-real-key";
 
     const { getAppleClientSecret } = await import("../apple-client-secret");

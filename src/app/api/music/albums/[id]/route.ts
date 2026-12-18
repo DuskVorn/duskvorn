@@ -74,7 +74,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     data.description = body.description === null ? null : String(body.description).trim().slice(0, DESCRIPTION_MAX);
   }
   if (body.coverUrl !== undefined) {
-    // ⚠️ SECURITY: a NEW cover must come from ZRP's own upload storage;
+    // ⚠️ SECURITY: a NEW cover must come from DuskVorn's own upload storage;
     // re-sending the cover already stored is accepted unchanged. The
     // key is derived server-side, never taken from the client (see
     // src/lib/upload-ownership.ts).

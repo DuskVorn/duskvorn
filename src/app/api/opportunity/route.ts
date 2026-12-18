@@ -83,7 +83,7 @@ export async function GET(req: NextRequest) {
 }
 
 // ─── POST: create an opportunity listing - PENDING_REVIEW gate ──────
-// Same policy as Listing (ZRP Market Plus): live only after staff
+// Same policy as Listing (DuskVorn Market Plus): live only after staff
 // approval, since a fake job/scholarship posting is a real harm
 // vector, not low-risk content like a Post.
 export async function POST(req: NextRequest) {

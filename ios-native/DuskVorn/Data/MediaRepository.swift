@@ -3,7 +3,7 @@ import Foundation
 /// A GIF from the backend's Giphy proxy.
 ///
 /// Giphy returns `width` and `height` as **strings**, not numbers, and
-/// the ZRP route passes them straight through. They are deliberately not
+/// the DuskVorn route passes them straight through. They are deliberately not
 /// modelled: nothing in the app needs them, and decoding a JSON string
 /// into an `Int` would fail the whole response. Unknown keys are ignored
 /// by `Decodable`, so leaving them out is both correct and safer.
@@ -36,7 +36,7 @@ struct MediaRepository: MediaRepositoryProtocol {
         self.uploader = uploader
     }
 
-    /// Both GIF routes proxy through the ZRP backend to Giphy
+    /// Both GIF routes proxy through the DuskVorn backend to Giphy
     /// server-side, exactly as the website's own picker does - the client
     /// never talks to Giphy directly and never holds a Giphy key.
     ///

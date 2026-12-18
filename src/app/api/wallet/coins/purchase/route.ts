@@ -9,7 +9,7 @@ import { purchaseCoins } from "@/lib/live-gifts/gift-service";
 import { LiveAudioError, liveAudioErrorResponseBody } from "@/lib/live-audio/errors";
 
 /**
- * Tops up the caller's ZRP coin balance from a real on-chain USDC
+ * Tops up the caller's DuskVorn coin balance from a real on-chain USDC
  * payment - same verification/idempotency rigor as /api/creator/tip,
  * see gift-service.ts's purchaseCoins() for the shared logic.
  */

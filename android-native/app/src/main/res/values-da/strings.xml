@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$d mønt</item>
         <item quantity="other">%1$d mønter</item>
     </plurals>
+    <string name="child_safety_standards">Standarder for børns sikkerhed</string>
 </resources>

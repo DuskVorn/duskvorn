@@ -117,7 +117,7 @@ function isUsable(candidate: any): boolean {
  * `clientError` that nothing ever cleared, so one transient blip
  * disabled Redis for the entire lifetime of the process: rate limiting
  * silently fell back to its per-instance limiter forever, link-preview
- * caching stopped forever, and the ZRP News pipeline - which fails
+ * caching stopped forever, and the DuskVorn News pipeline - which fails
  * closed when it cannot take its lock - stopped publishing until the
  * next deploy. The error handler also dropped the client reference on
  * every error, so each blip leaked the previous client, which kept

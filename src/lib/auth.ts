@@ -413,7 +413,7 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     // ─── Handle Google/Apple account creation / linking ─────────────
     // Both are OAuth providers verified by the provider itself before
-    // ZRP ever sees the user, so both get the same treatment: link to an
+    // DuskVorn ever sees the user, so both get the same treatment: link to an
     // existing account by email, or create a new pre-verified one. Apple
     // only includes `name` in the very first authorization (not in the
     // id_token on later sign-ins, and not surfaced by NextAuth's built-in
@@ -426,7 +426,7 @@ export const authOptions: NextAuthOptions = {
 
         // ⚠️ SECURITY: reject a provider profile that explicitly claims
         // its email is NOT verified, before it can link to (or create)
-        // any ZRP account by that email address. NextAuth's built-in
+        // any DuskVorn account by that email address. NextAuth's built-in
         // GoogleProvider.profile() mapping (what becomes `user` here)
         // drops the OIDC `email_verified` claim entirely - only the raw
         // `profile` argument still carries it - so this callback used to

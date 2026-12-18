@@ -87,7 +87,7 @@ export default function GroupChatPage(props: { params: Promise<{ id: string }> }
       <div className="lg:hidden flex-shrink-0 px-3 sm:px-0 py-2">
         <Link
           href="/messages"
-          className="inline-flex items-center gap-1.5 text-zrp-red hover:underline text-sm font-medium min-h-[40px]"
+          className="inline-flex items-center gap-1.5 text-duskvorn-red hover:underline text-sm font-medium min-h-[40px]"
         >
           <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
           {t("chat.backToMessages")}

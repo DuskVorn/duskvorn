@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 // ─── Import Sentry config wrapper ──────────────────────────────────
-const { withSentryConfig } = require('@sentry/nextjs');
+const { withSentryConfig } = require('@sentry/nextjs/config');
 
 const nextConfig = {
   images: {
