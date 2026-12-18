@@ -651,8 +651,9 @@ export default function MusicShell() {
             </div>
           )}
         </section>
+        </div>
       </div>
     </div>
-  )
+  );
 
 }
