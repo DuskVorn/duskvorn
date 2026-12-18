@@ -32,52 +32,6 @@ production; Android is versioned independently (see
 [README.md](README.md#android-and-ios-versioning-independent-of-web)) and
 iOS has no build shipped yet.
 
-### DuskVorn Launchpad
-
-DuskVorn's Solana token-creation and DeFi surface, built up over a long
-sequence of merges. **DuskVorn's own launch protocol is the DuskVorn Launch
-Program**, a native, fully independent Anchor/Rust program
-(`programs/duskvorn-launchpad/`); see [README.md](README.md#duskvorn-launchpad) for
-the full picture and the exact capability boundary per platform.
-
-- Server-signed SPL token creation, later replaced by an atomic,
-  wallet-signed fee+mint transaction matching "duskvorn-pad"'s own one-click
-  UX (#422, #435).
-- Token vesting and staking pools (#425); an affiliate/referral program
-  (#427); an admin dashboard (#428); NFT creation and NFT staking
-  (#429); liquidity farming pools (#430); DAO governance (proposals and
-  voting) (#431); IDO scaffolding (#432).
-- Non-custodial DEX swap execution via Jupiter's aggregator (#437);
-  wallet-native token airdrops with on-chain-verified recording (#440);
-  a token-creation template selector (#442); a token scanner (fixed for
-  Token-2022) plus a real price/analytics engine (#443).
-- Real Raydium CPMM liquidity: pool creation, add/remove liquidity, LP
-  burn, holder/volume indexing - Raydium as the **liquidity venue**, not
-  as DuskVorn's launch protocol (#444).
-- The **DuskVorn Launch Program**: a from-scratch Anchor program
-  (`initialize`/`update_config`/`create_and_buy`/`buy`/`sell`/`graduate`)
-  built as DuskVorn's own token-creation/bonding-curve protocol, with
-  server-side verification/schema and a devnet-automatic/mainnet-manual
-  deployment pipeline (`.github/workflows/solana-program-ci.yml`). Fully
-  documented in
-  [`docs/duskvorn-launchpad-deployment.md`](docs/duskvorn-launchpad-deployment.md).
-  **Mainnet has not been deployed**; there is no mainnet program ID in
-  this repository.
-- A policy-grounded cross-platform capability matrix
-  (`src/lib/launchpad/capability-matrix.ts`) tracks what each platform
-  may ship.
-- Localized all Launchpad UI into the then-current 38 supported
-  languages (#441).
-- **Android**: a non-custodial Solana foundation (Base58, Ed25519/PDA
-  derivation, DuskVorn Launch Program PDA derivation, curve math, a
-  transaction compiler, a wallet connector), cross-checked against this
-  repository's own web (`@solana/web3.js`) implementation. No Launchpad
-  screens are wired up to it yet - foundation only.
-- **iOS**: no Launchpad or Solana work has started.
-- **Known limitation**: post-graduation Raydium liquidity is not yet
-  automatic - a graduated bonding curve's swept reserves still need a
-  manually created Raydium pool.
-
 ### DuskVorn Live
 
 Real-time audio and video rooms plus a shared gifts/chat/reactions/
