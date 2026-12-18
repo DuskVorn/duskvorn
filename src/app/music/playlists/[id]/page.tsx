@@ -95,7 +95,7 @@ export default function MusicPlaylistDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white dark:bg-[#050505]">
+      <div className="dark min-h-screen flex items-center justify-center bg-[#080808] text-white">
         <div className="animate-spin rounded-full h-8 w-8 border-2 border-duskvorn-red border-t-transparent" />
       </div>
     );
@@ -103,7 +103,7 @@ export default function MusicPlaylistDetailPage() {
 
   if (!playlist) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#050505] text-gray-950 dark:text-white">
+      <div className="dark min-h-screen flex flex-col items-center justify-center gap-3 bg-[#080808] text-white">
         <div className="font-bold">{t("music.playlistDetail.notFound")}</div>
         <Link href="/music/playlists" className="text-duskvorn-red text-sm">{t("music.playlistDetail.backToPlaylists")}</Link>
       </div>
