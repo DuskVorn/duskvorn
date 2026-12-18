@@ -19,14 +19,14 @@ import java.io.File
  *  B. The shared ImageLightbox (profile avatar/banner, post media,
  *     message attachments) has pinch zoom, real loading/error states,
  *     a 48dp close target and respects safeDrawing insets.
- *  C. Screens hosted inside ZrpNavHost's Scaffold (Stories, Shorts) never
+ *  C. Screens hosted inside DuskVornNavHost's Scaffold (Stories, Shorts) never
  *     add statusBarsPadding()/navigationBarsPadding() on top of the
  *     Scaffold's innerPadding (design-system §6, trap 2).
  *  D. Every password field has a show/hide toggle.
  *  E. Back arrows in the settings/music/shorts screens are auto-mirrored
  *     for RTL (Arabic).
  *  F. Appearance offers the System option and no English-only literal.
- *  G. The music mini player lives once, in ZrpNavHost's Scaffold, and its
+ *  G. The music mini player lives once, in DuskVornNavHost's Scaffold, and its
  *     dismissal is reversible.
  */
 class FrontendFixInvariantsTest {
@@ -36,7 +36,7 @@ class FrontendFixInvariantsTest {
         var found: File? = null
         repeat(6) {
             val candidate = File(dir, "src/main/java/com/duskvorn/social/mobile/ui")
-            if (File(candidate, "navigation/ZrpNavHost.kt").exists()) {
+            if (File(candidate, "navigation/DuskVornNavHost.kt").exists()) {
                 found = candidate
             }
             dir = dir.parentFile ?: dir
@@ -88,14 +88,14 @@ class FrontendFixInvariantsTest {
     }
 
     @Test
-    fun zrpLinksInContentRouteInApp() {
+    fun duskVornLinksInContentRouteInApp() {
         listOf("components/LinkifiedText.kt", "components/LinkPreviewBlock.kt").forEach { path ->
             val src = source(path)
             assertTrue("$path must open URLs through openLink()", src.contains("openLink(context, inAppLinkHandler,"))
             assertFalse("$path must not fire a bare ACTION_VIEW intent", src.contains("Intent.ACTION_VIEW"))
         }
-        val nav = source("navigation/ZrpNavHost.kt")
-        assertTrue("ZrpNavHost must provide the in-app link handler", nav.contains("LocalInAppLinkHandler provides"))
+        val nav = source("navigation/DuskVornNavHost.kt")
+        assertTrue("DuskVornNavHost must provide the in-app link handler", nav.contains("LocalInAppLinkHandler provides"))
         assertTrue("The handler must resolve against the graph's real deep links", nav.contains("navController.graph.hasDeepLink(uri)"))
         assertTrue("Post detail must be reachable by its www.duskvorn.com deep link", nav.contains("uriPattern = \"https://www.duskvorn.com/post/{postId}"))
     }
@@ -184,8 +184,8 @@ class FrontendFixInvariantsTest {
 
     @Test
     fun miniPlayerIsHoistedOnceAndDismissIsReversible() {
-        val nav = source("navigation/ZrpNavHost.kt")
-        assertTrue("ZrpNavHost must render the persistent MiniPlayerBar", nav.contains("MiniPlayerBar("))
+        val nav = source("navigation/DuskVornNavHost.kt")
+        assertTrue("DuskVornNavHost must render the persistent MiniPlayerBar", nav.contains("MiniPlayerBar("))
         assertTrue("Dismissing the bar must offer Show player right away", nav.contains("R.string.music_show_player"))
         assertTrue(nav.contains("musicPlayerViewModel.showPlayer()"))
         // MusicScreen defines the bar but no longer renders its own copy.
