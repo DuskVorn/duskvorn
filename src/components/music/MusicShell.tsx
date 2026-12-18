@@ -44,39 +44,35 @@ type PlaylistSummary = {
 function TrackRow({ tracks, onPlay, onLike }: { tracks: MusicTrack[]; onPlay: (track: MusicTrack, index: number) => void; onLike?: (id: string) => void }) {
   const { t } = useLanguage();
   return (
-    <div className="flex gap-3 overflow-x-auto pb-1 no-scrollbar">
+    <div className="flex gap-5 overflow-x-auto pb-3 -mx-1 px-1 no-scrollbar snap-x snap-mandatory">
       {tracks.map((track, index) => {
         const cover = track.coverUrl || track.album?.coverUrl || "/logo.png";
         return (
-          <div key={track.id} className="group shrink-0 w-36">
+          <article key={track.id} className="group shrink-0 w-[min(42vw,190px)] sm:w-[190px] snap-start">
             <button
               type="button"
               onClick={() => onPlay(track, index)}
-              className="relative w-36 h-36 rounded-2xl overflow-hidden block"
+              className="relative aspect-square w-full rounded-[22px] overflow-hidden block bg-[#151515] ring-1 ring-white/10"
               aria-label={t("music.shell.playTrackAria", { title: track.title })}
             >
-              <img src={cover} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition flex items-center justify-center">
-                <Play className="w-8 h-8 text-white fill-white opacity-0 group-hover:opacity-100 transition" />
+              <img src={cover} alt="" loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-out" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-80" />
+              <span className="absolute bottom-3 end-3 w-11 h-11 rounded-full bg-duskvorn-red text-white flex items-center justify-center shadow-xl shadow-black/40 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 transition-all duration-300">
+                <Play className="w-5 h-5 fill-current ms-0.5" />
               </span>
             </button>
-            <div className="mt-2 flex items-start gap-1">
+            <div className="mt-3 flex items-start gap-2">
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-bold truncate">{track.title}</div>
-                <div className="text-xs text-gray-500 truncate">{track.artist.displayName}</div>
+                <div className="text-[14px] font-semibold text-white truncate">{track.title}</div>
+                <div className="text-xs text-white/45 truncate mt-1">{track.artist.displayName}</div>
               </div>
               {onLike && (
-                <button
-                  type="button"
-                  onClick={() => onLike(track.id)}
-                  className="shrink-0 w-6 h-6 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center"
-                  aria-label={track.liked ? t("music.common.unlike") : t("music.common.like")}
-                >
-                  <Heart className={`w-3.5 h-3.5 ${track.liked ? "fill-duskvorn-red text-duskvorn-red" : "text-gray-400"}`} />
+                <button type="button" onClick={() => onLike(track.id)} className="shrink-0 w-8 h-8 -mt-1 rounded-full text-white/40 hover:text-duskvorn-red hover:bg-white/5 flex items-center justify-center transition" aria-label={track.liked ? t("music.common.unlike") : t("music.common.like")}>
+                  <Heart className={`w-4 h-4 ${track.liked ? "fill-duskvorn-red text-duskvorn-red" : ""}`} />
                 </button>
               )}
             </div>
-          </div>
+          </article>
         );
       })}
     </div>
@@ -86,8 +82,8 @@ function TrackRow({ tracks, onPlay, onLike }: { tracks: MusicTrack[]; onPlay: (t
 function SectionHeading({ title, href, t }: { title: string; href: string; t: (k: any, v?: any) => string }) {
   return (
     <div className="flex items-center justify-between mb-3">
-      <h2 className="text-lg sm:text-xl font-black">{title}</h2>
-      <Link href={href} className="text-xs font-bold text-duskvorn-red hover:underline shrink-0">
+      <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">{title}</h2>
+      <Link href={href} className="text-[11px] uppercase tracking-[0.18em] font-bold text-white/45 hover:text-duskvorn-red transition shrink-0">
         {t("music.shell.seeAll")}
       </Link>
     </div>
@@ -114,6 +110,8 @@ export default function MusicShell() {
   const [q, setQ] = useState("");
   const [studio, setStudio] = useState(false);
   const { play, addToQueue, clearQueue, current, dismissed, resume } = useMusicPlayer();
+  const featuredTrack = current || trending[0] || newReleases[0] || tracks[0] || null;
+  const featuredCover = featuredTrack?.coverUrl || featuredTrack?.album?.coverUrl || "/logo.png";
 
   // Real, database-backed homepage sections - each only renders when
   // it actually has data, never a fake/empty placeholder row. All of
@@ -196,41 +194,32 @@ export default function MusicShell() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] text-gray-950 dark:text-white pb-32">
-      {/* Premium header */}
-      <header className="sticky top-0 z-30 border-b border-gray-200/70 dark:border-white/10 bg-white/85 dark:bg-[#050505]/85 backdrop-blur-2xl">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-duskvorn-red text-white flex items-center justify-center shadow-lg shadow-red-500/20">
-                <Music2 className="w-5 h-5" />
+    <div className="min-h-screen bg-[#080808] text-white pb-32">
+      {/* DuskVorn Music — editorial navigation */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-7">
+          <div className="h-[76px] flex items-center gap-4 sm:gap-8">
+            <Link href="/music" className="flex items-center gap-3 shrink-0" aria-label="DuskVorn Music home">
+              <div className="relative w-10 h-10 rounded-[14px] bg-duskvorn-red flex items-center justify-center shadow-[0_8px_30px_rgba(255,45,45,.25)]">
+                <Music2 className="w-5 h-5 text-white" />
+                <span className="absolute -inset-1 rounded-[17px] border border-duskvorn-red/30" />
               </div>
-              <div className="hidden sm:block">
-                <div className="font-black tracking-tight leading-none">
-                  <span className="text-duskvorn-red">DuskVorn</span> Music
-                </div>
-                <div className="text-[9px] uppercase tracking-[0.22em] text-gray-400 mt-1">
-                  {t("music.shell.tagline")}
-                </div>
+              <div className="hidden sm:block leading-none">
+                <div className="text-[15px] font-black tracking-[-0.04em] text-white">DUSKVORN<span className="text-duskvorn-red">.</span></div>
+                <div className="mt-1.5 text-[9px] uppercase tracking-[0.28em] text-white/40">MUSIC</div>
               </div>
+            </Link>
+            <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-white/45" aria-label="Music navigation">
+              <Link href="/music" className="text-white hover:text-white transition">{t("music.nav.discoverTitle")}</Link>
+              <Link href="/music/artists" className="hover:text-white transition">{t("music.nav.artistsTitle")}</Link>
+              <Link href="/music/albums" className="hover:text-white transition">{t("music.nav.albumsTitle")}</Link>
+              <Link href="/music/playlists" className="hover:text-white transition">{t("music.nav.playlistsTitle")}</Link>
+            </nav>
+            <div className="relative flex-1 max-w-[520px] ms-auto">
+              <Search className="absolute start-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("music.shell.searchPlaceholder")} aria-label={t("music.shell.searchPlaceholder")} className="w-full h-11 ps-11 pe-4 rounded-full bg-white/[0.055] border border-white/[0.09] text-white placeholder:text-white/35 focus:border-duskvorn-red/60 focus:bg-white/[0.08] outline-none transition text-sm" />
             </div>
-
-            <div className="relative flex-1 max-w-2xl mx-auto">
-              <Search className="absolute start-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder={t("music.shell.searchPlaceholder")}
-                aria-label={t("music.shell.searchPlaceholder")}
-                className="w-full h-11 ps-11 pe-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-gray-200 dark:border-white/10 focus:border-duskvorn-red/50 focus:ring-2 focus:ring-duskvorn-red/10 outline-none transition text-sm"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setStudio((v) => !v)}
-              className="shrink-0 h-11 px-4 sm:px-5 rounded-full bg-duskvorn-red hover:bg-duskvorn-red/90 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-red-500/20 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
-            >
+            <button type="button" onClick={() => setStudio((v) => !v)} className="shrink-0 h-11 px-3 sm:px-5 rounded-full bg-white text-black hover:bg-duskvorn-red hover:text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all duration-200">
               <UploadCloud className="w-4 h-4" />
               <span className="hidden sm:inline">{t("music.shell.studioLabel")}</span>
             </button>
@@ -238,87 +227,59 @@ export default function MusicShell() {
         </div>
       </header>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
-        {/* Hero */}
-        <section className="relative overflow-hidden rounded-[28px] bg-[#090909] text-white border border-white/10">
-          <div className="absolute -right-32 -top-32 w-96 h-96 rounded-full bg-duskvorn-red/30 blur-3xl" />
-          <div className="absolute -left-20 -bottom-40 w-80 h-80 rounded-full bg-red-900/20 blur-3xl" />
-
-          <div className="relative grid lg:grid-cols-[1.25fr_.75fr] gap-8 p-7 sm:p-10 lg:p-12">
-            <div className="flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 w-fit px-3 py-1.5 rounded-full bg-white/10 border border-white/10 text-xs text-white/70">
-                <Sparkles className="w-3.5 h-3.5 text-duskvorn-red" />
-                {t("music.shell.heroEyebrow")}
-              </div>
-
-              <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[0.95]">
-                {t("music.shell.heroTitleLine1")}
-                <span className="block text-duskvorn-red">{t("music.shell.heroTitleLine2")}</span>
-              </h1>
-
-              <p className="mt-5 max-w-xl text-white/55 text-sm sm:text-base leading-relaxed">
-                {t("music.shell.heroSubtitle")}
-              </p>
-
-              <div className="flex flex-wrap gap-3 mt-7">
-                <button
-                  type="button"
-                  onClick={() => tracks[0] && play(tracks[0])}
-                  disabled={!tracks.length}
-                  className="h-12 px-6 rounded-full bg-duskvorn-red text-white font-bold flex items-center gap-2 disabled:opacity-40 active:scale-95 transition"
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  {t("music.shell.playSomething")}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setStudio(true)}
-                  className="h-12 px-6 rounded-full bg-white/10 border border-white/10 font-semibold flex items-center gap-2 hover:bg-white/15 transition"
-                >
-                  <UploadCloud className="w-4 h-4" />
-                  {t("music.shell.uploadMusic")}
-                </button>
-
-                {current && dismissed && (
-                  <button
-                    type="button"
-                    onClick={resume}
-                    className="h-14 max-w-full sm:max-w-sm rounded-2xl border border-white/15 bg-white/[0.08] hover:bg-white/[0.13] px-2.5 flex items-center gap-3 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
-                    aria-label={t("music.player.openNowPlayingAria")}
-                  >
-                    <img
-                      src={current.coverUrl || current.album?.coverUrl || "/logo.png"}
-                      alt=""
-                      className="w-10 h-10 rounded-xl object-cover shrink-0"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[10px] uppercase tracking-wider text-white/50">DuskVorn Music</span>
-                      <span className="block text-sm font-semibold text-white truncate">{current.title}</span>
-                      <span className="block text-xs text-white/55 truncate">{current.artist.displayName}</span>
-                    </span>
-                    <Play className="w-4 h-4 shrink-0 fill-current" />
-                  </button>
-                )}
-              </div>
+      <div className="min-h-screen bg-[#080808] text-white pb-36 selection:bg-duskvorn-red/40">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-7 pt-7 sm:pt-10 space-y-12 sm:space-y-16">
+          {/* Cinematic editorial hero */}
+          <section className="relative isolate overflow-hidden min-h-[430px] sm:min-h-[470px] rounded-[28px] sm:rounded-[36px] bg-[#101010] border border-white/[0.09]">
+            <div className="absolute inset-0 -z-20">
+              <img src={featuredCover} alt="" className="w-full h-full object-cover opacity-[0.19] blur-[2px] scale-105" />
             </div>
-
-            <div className="hidden lg:flex items-center justify-center">
-              <div className="relative w-72 h-72">
-                <div className="absolute inset-8 rounded-full bg-duskvorn-red/25 blur-3xl" />
-                <div className="absolute inset-0 rounded-full border border-white/10 bg-gradient-to-br from-white/[0.08] to-transparent" />
-                <div className="absolute inset-8 rounded-full border border-white/10 bg-[#111] flex items-center justify-center">
-                  <Disc3 className="w-28 h-28 text-white/80 animate-[spin_12s_linear_infinite]" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080808] via-[#080808]/95 to-[#080808]/45" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080808]/90 via-transparent to-black/15" />
+            <div className="absolute -top-40 end-0 -z-10 w-[520px] h-[520px] rounded-full bg-duskvorn-red/20 blur-[130px]" />
+            <div className="relative grid lg:grid-cols-[1fr_420px] items-center gap-8 lg:gap-12 p-7 sm:p-12 lg:p-14 min-h-[430px] sm:min-h-[470px]">
+              <div className="max-w-2xl flex flex-col justify-center">
+                <div className="flex items-center gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-white/55">
+                  <span className="w-7 h-px bg-duskvorn-red" />
+                  {t("music.shell.heroEyebrow")}
+                  <span className="text-duskvorn-red"> / EUROPE</span>
                 </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-duskvorn-red flex items-center justify-center shadow-2xl shadow-red-500/30">
-                    <Music2 className="w-6 h-6" />
+                <h1 className="mt-7 text-[clamp(2.8rem,7vw,6.6rem)] font-black tracking-[-0.075em] leading-[0.88]">
+                  {t("music.shell.heroTitleLine1")}
+                  <span className="block text-duskvorn-red">{t("music.shell.heroTitleLine2")}</span>
+                </h1>
+                <p className="mt-7 max-w-lg text-sm sm:text-base leading-7 text-white/55">{t("music.shell.heroSubtitle")}</p>
+                <div className="flex flex-wrap items-center gap-3 mt-8">
+                  <button type="button" onClick={() => featuredTrack && play(featuredTrack)} disabled={!featuredTrack} className="h-12 px-6 rounded-full bg-duskvorn-red text-white font-bold text-sm flex items-center gap-2 shadow-[0_8px_35px_rgba(255,45,45,.24)] hover:shadow-[0_8px_45px_rgba(255,45,45,.4)] hover:-translate-y-0.5 disabled:opacity-40 transition-all">
+                    <Play className="w-4 h-4 fill-current" /> {t("music.shell.playSomething")}
+                  </button>
+                  <Link href="/music/discover?region=europe" className="h-12 px-6 rounded-full border border-white/15 bg-white/[0.045] hover:bg-white/10 text-white font-semibold text-sm flex items-center gap-2 transition">
+                    <Compass className="w-4 h-4" /> Explore Europe <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                  </Link>
+                  {current && dismissed && <button type="button" onClick={resume} className="h-12 px-4 rounded-full border border-white/10 bg-black/25 text-white/75 text-sm flex items-center gap-2 hover:bg-white/10 transition"><Play className="w-4 h-4" /> {t("music.player.continueListening")}</button>}
+                </div>
+                <div className="mt-10 flex items-center gap-4 text-[10px] uppercase tracking-[0.22em] text-white/30">
+                  <span>SWISS ROOTS</span><span className="w-1 h-1 rounded-full bg-duskvorn-red" /><span>EUROPEAN SOUND</span><span className="w-1 h-1 rounded-full bg-duskvorn-red" /><span>INDEPENDENT VOICES</span>
+                </div>
+              </div>
+              <div className="hidden lg:flex items-center justify-center">
+                <div className="relative w-[330px] h-[330px]">
+                  <div className="absolute inset-0 rounded-[32px] rotate-[-9deg] bg-duskvorn-red/25 blur-3xl" />
+                  <div className="absolute inset-5 rounded-[30px] border border-white/15 bg-white/[0.05] rotate-[8deg] backdrop-blur-sm" />
+                  <div className="absolute inset-0 rounded-[28px] overflow-hidden border border-white/15 shadow-[0_35px_100px_rgba(0,0,0,.6)]">
+                    <img src={featuredCover} alt="" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/10" />
+                    <div className="absolute bottom-6 inset-x-6">
+                      <div className="text-[9px] uppercase tracking-[0.28em] text-white/55">NOW IN THE SPOTLIGHT</div>
+                      <div className="mt-2 text-2xl font-black tracking-tight truncate">{featuredTrack?.title || "A new sound is waiting"}</div>
+                      <div className="mt-1 text-sm text-white/60 truncate">{featuredTrack?.artist.displayName || "Discover independent artists"}</div>
+                    </div>
+                    <button type="button" onClick={() => featuredTrack && play(featuredTrack)} disabled={!featuredTrack} aria-label={t("music.shell.playSomething")} className="absolute top-5 end-5 w-12 h-12 rounded-full bg-duskvorn-red text-white flex items-center justify-center shadow-xl hover:scale-105 transition disabled:opacity-40"><Play className="w-5 h-5 fill-current ms-0.5" /></button>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
         {/* Studio */}
         {studio && (
