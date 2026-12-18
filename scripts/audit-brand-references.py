@@ -21,7 +21,7 @@ SKIP_DIRS = {
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
 }
 SKIP_PATHS = (
-    "prisma/migrations/",
+    "prisma/migrations/",\n    "scripts/audit-brand-references.py",
     "docs/",
     # These two source normalizers are removed by the dedicated, guarded
     # translation-cleanup workflow; scanning them concurrently would race.
