@@ -132,7 +132,7 @@ export default function BookmarksPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto py-4 px-4">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-4 sm:px-6 sm:pt-6">
       {/* One page header for the app: same geometry, same 44px back
           target, same truncating title, same trailing slot - instead of
           each surface hand-rolling its own row. The back control keeps
@@ -147,11 +147,11 @@ export default function BookmarksPage() {
             {t("bookmarks.savedCount", { n: bookmarks.length })}
           </span>
         }
-        className="-mx-4 mb-6"
+        className="-mx-4 mb-6 border-b border-gray-200/80 pb-4 dark:border-gray-800/80"
       />
 
       {error ? (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
+        <div role="alert" aria-live="polite" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200">
           {error}
         </div>
       ) : bookmarks.length === 0 ? (
@@ -165,7 +165,7 @@ export default function BookmarksPage() {
           }}
         />
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-5 sm:space-y-6">
           {bookmarks.map((item) => {
             if (item.type === "post" && item.post) {
               return (
@@ -181,7 +181,7 @@ export default function BookmarksPage() {
                 <Link
                   key={item.id}
                   href={`/post/${comment.postId}#comment-${comment.id}`}
-                  className="block bg-white dark:bg-duskvorn-deepBlack rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition border-l-4 border-l-duskvorn-red"
+                  className="block rounded-xl border border-gray-200 bg-white p-4 transition-colors hover:bg-gray-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/40 dark:hover:bg-white/[0.04] sm:p-5"
                 >
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex-shrink-0">
@@ -230,7 +230,7 @@ export default function BookmarksPage() {
               <button
                 onClick={loadMoreBookmarks}
                 disabled={loadingMore}
-                className="text-sm text-duskvorn-red hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-gray-200 px-5 text-sm font-semibold text-duskvorn-red transition-colors hover:border-duskvorn-red/40 hover:bg-duskvorn-red/5 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:hover:bg-duskvorn-red/10"
               >
                 {loadingMore ? t("feed.loadingMore") : t("feed.loadMore")}
               </button>
