@@ -2632,4 +2632,5 @@
         <item quantity="few">%1$d novčića</item>
         <item quantity="other">%1$d novčića</item>
     </plurals>
+    <string name="child_safety_standards">Standardi sigurnosti djece</string>
 </resources>
