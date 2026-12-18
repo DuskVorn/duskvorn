@@ -166,8 +166,6 @@ struct RegisterView: View {
                         .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 }
 
-                ageConfirmationToggle
-
                 termsToggle
 
                 if let errorText = viewModel.errorText {
@@ -253,18 +251,12 @@ struct RegisterView: View {
         }
     }
 
-    private var ageConfirmationToggle: some View {
-        Toggle(isOn: $viewModel.ageConfirmed) {
-            Text(.iosAuthAgeTermsAgree)
-                .font(.footnote)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .toggleStyle(.switch)
-        .tint(DuskVornColor.red)
-    }
     private var termsToggle: some View {
         VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
-            Toggle(isOn: $viewModel.termsAccepted) {
+            Toggle(isOn: Binding(
+                get: { viewModel.ageConfirmed && viewModel.termsAccepted },
+                set: { viewModel.ageConfirmed = $0; viewModel.termsAccepted = $0 }
+            )) {
                 Text(.iosAuthAgeTermsAgree)
                     .font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
