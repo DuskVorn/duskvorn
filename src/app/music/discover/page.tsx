@@ -27,6 +27,7 @@ function MusicDiscoverPageInner() {
   // pre-filtered Discover instead of landing on the unfiltered "All
   // Tracks" view and making the user re-tap the genre.
   const [activeGenre, setActiveGenre] = useState<string | null>(() => searchParams.get("genre"));
+  const europeanOnly = searchParams.get("region") === "europe";
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
   const { play, addToQueue, clearQueue } = useMusicPlayer();
@@ -44,6 +45,7 @@ function MusicDiscoverPageInner() {
     const controller = new AbortController();
     const timeout = setTimeout(() => {
       const params = new URLSearchParams({ limit: "60" });
+      if (europeanOnly) params.set("region", "europe");
       if (term) params.set("q", term);
       fetch(`/api/music/tracks?${params.toString()}`, {
         cache: "no-store",
@@ -58,7 +60,7 @@ function MusicDiscoverPageInner() {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [q, activeGenre]);
+  }, [q, activeGenre, europeanOnly]);
 
   const like = async (id: string) => {
     const res = await fetch("/api/music/tracks/like", {
