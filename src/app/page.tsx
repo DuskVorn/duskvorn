@@ -1046,9 +1046,8 @@ export default function HomePage() {
           heading, and this page had none at all, so a screen reader had
           no way to identify it. Reuses the existing nav.home string,
           already translated into all 25 languages. */}
-      <h1 className="sr-only">{t("nav.home")}</h1>
-
-      <div className="relative max-w-2xl mx-auto px-4 sm:px-5 pt-3 sm:pt-4 pb-8 sm:pb-10">
+      <div className="relative mx-auto w-full max-w-3xl px-4 pb-10 pt-4 sm:px-6 sm:pt-6 lg:px-8">
+        <h1 className="mb-4 pr-14 text-xl font-semibold tracking-tight text-gray-950 dark:text-white sm:mb-5 sm:text-2xl">{t("nav.home")}</h1>
 
         {/* ==========================================================
             REFRESH BUTTON
@@ -1063,7 +1062,7 @@ export default function HomePage() {
             refreshing
           }
           aria-label="Refresh feed"
-          className="absolute right-4 sm:right-5 top-8 z-10 flex items-center justify-center w-10 h-10 rounded-full border border-gray-200/80 bg-white/90 text-gray-500 shadow-sm transition hover:border-duskvorn-red/40 hover:bg-duskvorn-red/5 hover:text-duskvorn-red disabled:opacity-50 dark:border-gray-800 dark:bg-duskvorn-charcoal/90 dark:text-gray-400 dark:hover:border-duskvorn-red/40 dark:hover:bg-duskvorn-red/10"
+          className="absolute right-4 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 transition-colors hover:border-duskvorn-red/40 hover:text-duskvorn-red disabled:opacity-50 dark:border-gray-800 dark:bg-duskvorn-charcoal dark:text-gray-300 sm:right-6 sm:top-5 lg:right-8"
         >
           <RefreshCw
             className={`w-4 h-4 ${
@@ -1084,7 +1083,7 @@ export default function HomePage() {
             hairline is what separates the sections. The inset moves
             onto the scrolling row inside StoriesBar so the rule runs
             the full column width, flush with the composer's. */}
-        <section className="mb-4 sm:mb-5">
+        <section className="mb-5 border-b border-gray-200/80 pb-4 dark:border-gray-800/80 sm:mb-6 sm:pb-5">
           <StoriesBar />
         </section>
 
@@ -1096,7 +1095,7 @@ export default function HomePage() {
             to add a second one - a rounded, filled, bordered card whose
             border sat one pixel outside the composer's own, so the
             composer was boxed twice. */}
-        <section>
+        <section className="mb-5 overflow-hidden rounded-2xl border border-gray-200/90 bg-white dark:border-gray-800 dark:bg-duskvorn-charcoal/50 sm:mb-6">
           <PostComposer
             onPostCreated={
               handlePostCreated
@@ -1108,10 +1107,10 @@ export default function HomePage() {
             FEED CONTROLS
         ========================================================== */}
 
-        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-5 border-t border-gray-200/80 bg-white/95 backdrop-blur-md dark:border-gray-800/80 dark:bg-duskvorn-deepBlack/95">
+        <div className="sticky top-[calc(64px+env(safe-area-inset-top))] z-20 mt-5 rounded-2xl border border-gray-200/90 bg-white/95 px-2 shadow-sm backdrop-blur-md dark:border-gray-800 dark:bg-duskvorn-deepBlack/95 sm:px-3">
 
           <div className="relative">
-            <div className="flex items-center border-b border-gray-200 dark:border-gray-800">
+            <div className="flex min-h-14 items-center gap-1">
 
               {/* FOR YOU */}
 
@@ -1122,11 +1121,11 @@ export default function HomePage() {
                     "for-you"
                   )
                 }
-                className={`relative flex-1 flex items-center justify-center gap-2 py-4 text-sm font-semibold transition ${
+                className={`relative flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-semibold transition-colors ${
                   feedType ===
                   "for-you"
-                    ? "text-duskvorn-red"
-                    : "text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                    ? "bg-duskvorn-red/10 text-duskvorn-red dark:bg-duskvorn-red/15"
+                    : "text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
@@ -1139,7 +1138,7 @@ export default function HomePage() {
 
                 {feedType ===
                   "for-you" && (
-                  <span className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-duskvorn-red" />
+                  <span className="absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-duskvorn-red" />
                 )}
               </button>
 
@@ -1152,11 +1151,11 @@ export default function HomePage() {
                     "following"
                   )
                 }
-                className={`relative flex-1 flex items-center justify-center gap-2 py-4 text-sm font-semibold transition ${
+                className={`relative flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-semibold transition-colors ${
                   feedType ===
                   "following"
-                    ? "text-duskvorn-red"
-                    : "text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                    ? "bg-duskvorn-red/10 text-duskvorn-red dark:bg-duskvorn-red/15"
+                    : "text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
                 }`}
               >
                 <Users className="w-4 h-4" />
@@ -1169,7 +1168,7 @@ export default function HomePage() {
 
                 {feedType ===
                   "following" && (
-                  <span className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-duskvorn-red" />
+                  <span className="absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-duskvorn-red" />
                 )}
               </button>
 
@@ -1183,7 +1182,7 @@ export default function HomePage() {
                       !value
                   )
                 }
-                className="flex items-center justify-center w-12 h-full text-gray-500 dark:text-gray-400 hover:text-duskvorn-red transition"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-gray-500 transition-colors hover:bg-gray-100 hover:text-duskvorn-red dark:text-gray-400 dark:hover:bg-white/5"
                 aria-label="Feed options"
                 aria-expanded={
                   feedMenuOpen
@@ -1300,14 +1299,14 @@ export default function HomePage() {
             FEED
         ========================================================== */}
 
-        <section className="mt-3">
+        <section className="mt-4 sm:mt-5">
           {loading ? (
             <div className="space-y-5 py-6">
               {[1, 2, 3].map(
                 (item) => (
                   <div
                     key={item}
-                    className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm animate-pulse dark:border-gray-800 dark:bg-duskvorn-charcoal/40"
+                    className="border-b border-gray-200/80 py-6 animate-pulse dark:border-gray-800"
                   >
                     <div className="flex gap-3">
                       <div className="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800" />
@@ -1326,7 +1325,7 @@ export default function HomePage() {
             </div>
           ) : posts.length ===
             0 ? (
-            <div className="px-6 py-20 text-center">
+            <div className="mx-auto max-w-lg px-6 py-20 text-center">
               <div className="mx-auto w-16 h-16 rounded-full bg-duskvorn-red/10 flex items-center justify-center">
                 {feedType ===
                 "following" ? (
