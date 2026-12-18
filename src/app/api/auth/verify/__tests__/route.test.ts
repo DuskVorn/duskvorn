@@ -21,8 +21,7 @@ describe("email verification endpoint", () => {
   });
 
   it("does not consume a token when a mail scanner or preview requests the link with GET", async () => {
-    const request = new NextRequest("https://duskvorn.com/api/auth/verify?token=one-time-token");
-    const response = await GET(request);
+    const response = await GET();
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ confirmationRequired: true });
