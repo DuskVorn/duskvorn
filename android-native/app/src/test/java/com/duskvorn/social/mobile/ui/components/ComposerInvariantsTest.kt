@@ -69,7 +69,7 @@ class ComposerInvariantsTest {
         }
         val field = source("components/DuskVornComposer.kt")
         assertTrue("DuskVornComposerField must set the typed text colour explicitly", field.contains("textStyle.copy(color ="))
-        assertTrue("DuskVornComposerField must set an explicit cursor brush", field.contains("cursorBrush = SolidColor(ZrpRed)"))
+        assertTrue("DuskVornComposerField must set an explicit cursor brush", field.contains("cursorBrush = SolidColor(DuskVornRed)"))
     }
 
     @Test
