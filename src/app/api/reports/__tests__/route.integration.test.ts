@@ -19,7 +19,7 @@ import { POST as createReport } from "../route";
  * from `targetUserId`, which is only ever denormalized once an admin
  * actions the report.
  *
- * Real Postgres (see CLAUDE.md: *.integration.test.ts skips itself
+ * Real Postgres (see docs/engineering-guide.md: *.integration.test.ts skips itself
  * without DATABASE_URL) because the interesting behavior is genuine
  * database state - the row actually carrying reportedUserId, and the
  * real duplicate-pending-report / self-report guards.
