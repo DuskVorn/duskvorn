@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$d코인</item>
         <item quantity="other">%1$d코인</item>
     </plurals>
+    <string name="child_safety_standards">아동 안전 기준</string>
 </resources>
