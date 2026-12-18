@@ -2621,4 +2621,5 @@
         <item quantity="one">Sarafu %1$d</item>
         <item quantity="other">Sarafu %1$d</item>
     </plurals>
+    <string name="child_safety_standards">Viwango vya usalama wa watoto</string>
 </resources>
