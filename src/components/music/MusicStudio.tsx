@@ -303,7 +303,7 @@ export default function MusicStudio({
   };
 
   return (
-    <section className="rounded-[24px] border border-gray-200 dark:border-white/10 bg-gray-50/80 dark:bg-white/[0.035] p-5 sm:p-7">
+    <section className="rounded-[30px] border border-white/[0.1] bg-[#101010] p-5 sm:p-8 shadow-[0_25px_80px_rgba(0,0,0,.28)]">
       <div className="flex items-start justify-between gap-4 mb-6">
         <div>
           <div className="text-xs uppercase tracking-[0.2em] text-duskvorn-red font-bold">
@@ -389,7 +389,7 @@ export default function MusicStudio({
       ) : (
         <>
           {/* Tabs */}
-          <div className="flex items-center gap-1.5 mb-6 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-2 mb-7 overflow-x-auto no-scrollbar pb-1">
             {([
               ["tracks", t("music.studio.tabTracks"), Music2],
               ["albums", t("music.studio.tabAlbums"), Disc3],
@@ -399,7 +399,7 @@ export default function MusicStudio({
                 key={key}
                 type="button"
                 onClick={() => setTab(key)}
-                className={`shrink-0 h-10 px-4 rounded-full text-sm font-bold flex items-center gap-2 transition ${
+                className={`shrink-0 h-11 px-5 rounded-full text-sm font-bold flex items-center gap-2 transition-all duration-200 ${
                   tab === key
                     ? "bg-duskvorn-red text-white"
                     : "bg-white dark:bg-white/[0.05] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-white/10"
@@ -726,13 +726,13 @@ function TracksTab({
               value={genre}
               onChange={(e) => setGenre(e.target.value)}
               placeholder={t("music.shell.genrePlaceholder")}
-              list="zrp-genre-list-upload"
+              list="duskvorn-genre-list-upload"
               className="w-full p-3.5 rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
             />
             {/* A suggestion list, not a closed vocabulary - genre stays
                 free text underneath so an artist can still type
                 anything that isn't on this list. */}
-            <datalist id="zrp-genre-list-upload">
+            <datalist id="duskvorn-genre-list-upload">
               {MUSIC_GENRES.map((g) => (
                 <option key={g} value={g} />
               ))}
@@ -994,10 +994,10 @@ function EditTrackModal({
           value={genre}
           onChange={(e) => setGenre(e.target.value)}
           placeholder={t("music.shell.genrePlaceholder")}
-          list="zrp-genre-list-edit"
+          list="duskvorn-genre-list-edit"
           className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
-        <datalist id="zrp-genre-list-edit">
+        <datalist id="duskvorn-genre-list-edit">
           {MUSIC_GENRES.map((g) => (
             <option key={g} value={g} />
           ))}
