@@ -153,7 +153,7 @@ data class MessageReactionRequest(val emoji: String)
 // several distinct emoji from the same person.
 data class MessageReactionResponse(val action: String, val reactions: List<MessageReaction>)
 
-// ─── Group conversations (claude/group-chat-schema's real backend) ───
+// ─── Group conversations (group-chat schema's real backend) ───
 // GET /api/conversations - one row per GROUP conversation this user
 // currently belongs to (see src/lib/conversations.ts's own
 // getUserGroupConversations KDoc). lastMessage is null only for a
