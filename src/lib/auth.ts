@@ -1,4 +1,5 @@
 import { NextAuthOptions } from "next-auth";
+import { headers } from "next/headers";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import AppleProvider from "next-auth/providers/apple";
@@ -450,7 +451,17 @@ export const authOptions: NextAuthOptions = {
           return false;
         }
 
-        const result = await findOrCreateOAuthUser(user.email, user.name, user.image);
+        // NextAuth web OAuth callbacks run inside the incoming request context.
+        // Resolve the trusted proxy IP in memory and persist only its country code.
+        let signupIp: string | null = null;
+        try {
+          const requestHeaders = await headers();
+          signupIp = getClientIpFromHeaders(requestHeaders);
+        } catch {
+          // If the framework does not expose request headers in this callback,
+          // keep the country honestly unknown rather than guessing.
+        }
+        const result = await findOrCreateOAuthUser(user.email, user.name, user.image, signupIp);
         return result !== null;
       }
       return true;
