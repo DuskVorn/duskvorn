@@ -17,7 +17,7 @@ import { assertMigrationsApplied, fetchAppliedMigrationsWithRetry, MIGRATIONS_CH
  * the test process.
  */
 
-const REAL_MIGRATIONS_DIR = path.join(__dirname, "..", "..", "..", "prisma", "migrations");
+const REAL_MIGRATIONS_DIR = path.join(process.cwd(), "prisma", "migrations");
 
 function realMigrationNames(): string[] {
   return fs
