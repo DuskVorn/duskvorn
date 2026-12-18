@@ -113,7 +113,7 @@ describe("GET /api/turn-credentials", () => {
   // A banned user never reaches this route with a truthy session at all:
   // auth.ts's session() callback returns null for token.banned === true,
   // so getServerSession() itself resolves to null. That is the single
-  // authoritative ban model documented in auth.ts and CLAUDE.md - this
+  // authoritative ban model documented in auth.ts and docs/engineering-guide.md - this
   // route deliberately does not re-implement a second ban check, it just
   // proves the existing 401 path is what a banned caller actually hits.
   it("a banned user (no session, per auth.ts's authoritative ban model) is rejected the same way as unauthenticated", async () => {
