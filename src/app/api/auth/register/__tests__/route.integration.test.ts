@@ -184,7 +184,7 @@ describe.skipIf(!hasRealDatabaseUrl)("POST /api/auth/register - privacy-preservi
   });
 
   it("never stores a legacy DOB field even if an old client sends it", async () => {
-    const { res, email } = await attempt("legacy-dob", {
+    const { res, email } = await attempt("legacy_dob", {
       ageConfirmed: true,
       termsAccepted: true,
       birthdate: "1990-01-01",
