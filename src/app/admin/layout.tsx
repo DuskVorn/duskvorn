@@ -26,7 +26,6 @@ import {
   Globe2,
   BarChart3,
   CreditCard,
-  Rocket,
   Gift,
   Coins,
   ShieldCheck,
