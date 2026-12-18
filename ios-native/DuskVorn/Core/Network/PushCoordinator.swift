@@ -170,7 +170,7 @@ final class PushCoordinator: NSObject, ObservableObject {
     /// While the app is active, Socket.IO's realtime handlers already
     /// update the relevant screen live - a system banner on top of that
     /// would be a duplicate notification for the one thing the user is
-    /// already looking at (CLAUDE.md/this task: "Socket.IO and APNs must
+    /// already looking at (docs/engineering-guide.md/this task: "Socket.IO and APNs must
     /// complement each other. Do not replace Socket.IO realtime with
     /// push."). Badge and sound still fire, since those reflect real
     /// state (unread count, an audible cue) that a foregrounded screen

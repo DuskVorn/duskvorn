@@ -1796,7 +1796,7 @@ existing 39-language `L10n`/`ios-extra-strings.json` system (9 new
 **Foreground**: `willPresent` fires; the banner is deliberately
 suppressed (`[.badge, .sound]` only) since Socket.IO's realtime handlers
 already update the visible screen live - a banner on top of that would
-be the exact duplicate-notification anti-pattern CLAUDE.md's own
+be the exact duplicate-notification anti-pattern docs/engineering-guide.md's own
 "Socket.IO and APNs must complement each other" line warns against.
 Badge and sound still fire since neither is otherwise reflected by a
 foregrounded screen. **Background**: iOS shows the system banner itself;

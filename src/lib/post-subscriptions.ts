@@ -134,7 +134,7 @@ async function notifySubscribersOfNewPostInternal({
   // post-creation request never waits on N outbound push calls. Safe
   // here specifically because this app runs as a persistent Node
   // process (server.js on Railway), not a serverless function that gets
-  // torn down the moment the response is sent - see CLAUDE.md.
+  // torn down the moment the response is sent - see docs/engineering-guide.md.
   // sendPushNotification is itself per-recipient (queries that user's
   // FcmToken/PushSubscription rows) since no bulk-push primitive exists
   // in this codebase yet; rewriting that layer is a separate, unrelated

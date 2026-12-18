@@ -3,7 +3,7 @@
  * Server -> client realtime bridge for API routes
  * ============================================================
  *
- * server.js (the custom Node server - see CLAUDE.md) creates the one
+ * server.js (the custom Node server - see docs/engineering-guide.md) creates the one
  * Socket.IO instance for the whole process and hands off everything
  * else to Next's own request handler, which is where every
  * src/app/api/** route actually runs. Both share the same Node

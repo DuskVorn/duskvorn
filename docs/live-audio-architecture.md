@@ -421,7 +421,7 @@ integration" requirement.
   the existing REST routes). Realtime updates come from this repo's
   Socket.IO `live-audio:*` broadcasts (`join-live-audio-room`), not
   polling. DuskVorn has one web codebase for web and PWA/mobile-browser (see
-  CLAUDE.md), so this single implementation covers both. Reachable from
+  docs/engineering-guide.md), so this single implementation covers both. Reachable from
   the Sidebar's primary nav (new `nav.liveAudio` entry, `Radio` icon);
   all new user-facing strings are translated across all 49 supported
   languages, verified by the repo's own translation-completeness CI

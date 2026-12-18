@@ -202,7 +202,7 @@ this design eliminates. If guaranteed-eventually-delivered reminders
 become a real requirement, that needs a proper outbox/retry queue, which
 is out of scope here and called out as a known limitation rather than
 silently assumed away (matching how DuskVorn PLAY's `REACTION` timing
-limitation is documented in the root `CLAUDE.md`).
+limitation is documented in the root `docs/engineering-guide.md`).
 
 ## Renewal lifecycle, worked through
 
@@ -322,7 +322,7 @@ that looks complete but isn't.
 `prisma/migrations/20260915200000_add_subscription_lifecycle/` is purely
 additive (two new enums, three new tables, one new nullable column with
 a default on `PaymentRequest`) and touches zero existing rows - per
-CLAUDE.md's expand → backfill → verify → switch policy, the actual data
+docs/engineering-guide.md's expand → backfill → verify → switch policy, the actual data
 backfill is a separate, reviewable, re-runnable script:
 `scripts/backfill-subscriptions.ts` (`--dry-run` supported).
 

@@ -534,7 +534,7 @@ queries these support):
   media URL, for a non-purchasing viewer vs. the creator vs. a
   purchaser), and `watchedMs` clamping.
   `describe.skipIf`-gated on a real `DATABASE_URL`, per the project's
-  existing integration-test convention (`CLAUDE.md`).
+  existing integration-test convention (`docs/engineering-guide.md`).
 
 See the PR description's "Tests" section for exactly which of the
 above were actually executed against a live database and their exact

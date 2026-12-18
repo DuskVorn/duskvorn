@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
     switch (status) {
       case "PAID":
         // Matches what the app actually grants access on today (User.plan
-        // remains the live feature-gate - see CLAUDE.md "Source of truth").
+        // remains the live feature-gate - see docs/engineering-guide.md "Source of truth").
         return { plan: { not: "free" } };
       case "FREE":
         return { plan: "free" };

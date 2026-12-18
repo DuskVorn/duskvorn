@@ -70,7 +70,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       postIds.push(created.id);
 
       // Fan-out is fire-and-forget (not awaited by the route - see
-      // CLAUDE.md on why that's safe for this persistent-process
+      // docs/engineering-guide.md on why that's safe for this persistent-process
       // deployment), so give the microtask queue a tick to run it before
       // asserting.
       await new Promise((resolve) => setTimeout(resolve, 200));

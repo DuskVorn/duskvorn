@@ -12,7 +12,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
  * GET/POST/PATCH routes this page calls) already existed and is
  * untouched here. This page is the missing operational layer: create
  * the first real gifts (the catalog can genuinely be empty - see
- * CLAUDE.md), edit price/icon/animation, enable/disable, and reorder.
+ * docs/engineering-guide.md), edit price/icon/animation, enable/disable, and reorder.
  * There is deliberately no delete button - GiftDefinition.giftDefinitionId
  * is onDelete: Restrict on LiveGiftTransaction, so a priced gift that's
  * ever been sent can never be removed; disabling is the only supported

@@ -1,6 +1,6 @@
-# CLAUDE.md
+# DuskVorn Engineering Guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This document records repository architecture, development commands, operational constraints, and engineering conventions. It is tool- and vendor-neutral.
 
 ## What this is
 
