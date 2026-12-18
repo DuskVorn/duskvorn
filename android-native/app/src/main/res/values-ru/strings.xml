@@ -2683,4 +2683,5 @@
         <item quantity="many">%1$d монет</item>
         <item quantity="other">%1$d монеты</item>
     </plurals>
+    <string name="child_safety_standards">Стандарты безопасности детей</string>
 </resources>
