@@ -20,9 +20,6 @@ final class RegisterViewModel: ObservableObject {
     @Published var username = ""
     @Published var email = ""
     @Published var password = ""
-    // Defaults to a clearly-adult date (30 years ago) rather than today -
-    // a `DatePicker` defaulting to "today" would silently start someone
-    // off failing the age gate before they have touched it at all.
     @Published var ageConfirmed = false
     @Published var termsAccepted = false
 
@@ -39,9 +36,7 @@ final class RegisterViewModel: ObservableObject {
         self.repository = repository
     }
 
-    /// The route's own rules, checked here so the button is only enabled
-    /// for input the server can actually accept. It re-validates all of
-    /// it regardless - this is a courtesy, not the gate.
+    /// The route independently enforces both required confirmations.
     var canSubmit: Bool {
         !isSubmitting
             && username.count >= 3
