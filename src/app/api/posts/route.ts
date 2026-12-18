@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 // returns null for a banned or deleted account - see src/lib/auth-guards.ts.
 import { getVerifiedToken as getToken } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
+import { invalidateCache } from "@/lib/redis";
 import { Prisma } from "@prisma/client";
 import {
   getPlanLimits,
@@ -1174,6 +1175,12 @@ export async function POST(
           },
         },
       });
+
+    // A newly published post must become visible in every viewer's cached For You feed.
+    // Scheduled posts are added when their publishing job changes their status.
+    if (post.status === "published") {
+      await invalidateCache("explore:*");
+    }
 
     return NextResponse.json(
       {
