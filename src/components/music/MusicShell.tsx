@@ -426,7 +426,10 @@ export default function MusicShell() {
                     <h2 className="text-lg sm:text-xl font-black">{t("music.shell.discoverMusicTitle")}</h2>
                     <span className="px-2 py-1 rounded-full text-[10px] font-bold tracking-[0.16em] bg-duskvorn-red/10 text-duskvorn-red border border-duskvorn-red/20">EUROPE</span>
                   </div>
-                  <span className="text-xs text-gray-500">{europeanDiscoveries.length}</span>
+                  <Link href="/music/discover?region=europe" className="text-xs font-bold text-duskvorn-red hover:underline shrink-0 flex items-center gap-1">
+                    {t("music.shell.seeAll")}
+                    <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                  </Link>
                 </div>
                 <TrackRow
                   tracks={europeanDiscoveries}
