@@ -218,7 +218,7 @@ export async function processBroadcastBatches(
  * atomic DRAFT/SCHEDULED -> SENDING transition succeeds. NOT awaited by
  * the HTTP route - server.js is a long-lived persistent Node process
  * (not a serverless function frozen after the response is sent, see
- * CLAUDE.md), so scheduling this after the response returns is safe and
+ * docs/engineering-guide.md), so scheduling this after the response returns is safe and
  * lets "Send to all" return immediately instead of holding the request
  * open for however long the whole broadcast takes (mission §27). The
  * cron route (/api/cron/broadcasts) is the crash-safety net: if this
