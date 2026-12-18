@@ -265,7 +265,7 @@ export async function sendGift(input: SendGiftInput): Promise<SendGiftResult> {
 
   // ⚠️ SECURITY: the sender's plan is read FRESH from the database, never
   // from a JWT/session snapshot (this repo's auth model requires a
-  // DB-fresh read for anything privileged - see CLAUDE.md's Auth
+  // DB-fresh read for anything privileged - see docs/engineering-guide.md's Auth
   // section) - a plan upgrade/downgrade takes effect on the very next
   // send, not after the sender's token happens to refresh.
   if (giftDefinition.minTier) {
