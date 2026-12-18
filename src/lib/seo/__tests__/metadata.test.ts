@@ -75,7 +75,7 @@ describe("buildSocialMetadata", () => {
 
   it("always sets siteName, locale, twitter:card and twitter:creator consistently", () => {
     const meta = buildSocialMetadata({ title: "T", description: "D", path: "/x" });
-    expect((meta.openGraph as any).siteName).toBe("ZRP Social");
+    expect((meta.openGraph as any).siteName).toBe("DuskVorn");
     expect((meta.openGraph as any).locale).toBe("en_US");
     expect((meta.twitter as any)?.card).toBe("summary_large_image");
     expect((meta.twitter as any)?.creator).toBe("@zrp_social");
