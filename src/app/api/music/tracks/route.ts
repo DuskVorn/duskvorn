@@ -5,6 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { getMusicPublishAccess, MUSIC_PUBLISH_DENIED_MESSAGE } from "@/lib/music/permissions";
 import { isTrustedUploadUrl, UPLOAD_ONLY_ERROR } from "@/lib/media-url";
 import { extractUploadThingKey } from "@/lib/uploadthing";
+import { EUROPEAN_MUSIC_COUNTRY_CODES } from "@/lib/music/europe";
 
 export const dynamic = "force-dynamic";
 
@@ -98,10 +99,14 @@ export async function GET(req: NextRequest) {
   }
 
   const sort = req.nextUrl.searchParams.get("sort") || "popular";
+  const region = req.nextUrl.searchParams.get("region");
 
   const tracks = await prisma.musicTrack.findMany({
     where: {
       status: "PUBLISHED",
+      ...(region === "europe" ? {
+        artist: { user: { countryCode: { in: [...EUROPEAN_MUSIC_COUNTRY_CODES] } } },
+      } : {}),
       ...(q ? {
         OR: [
           { title: { contains: q, mode: "insensitive" } },
