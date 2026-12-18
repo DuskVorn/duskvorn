@@ -2630,4 +2630,5 @@
         <item quantity="one">%1$d monēta</item>
         <item quantity="other">%1$d monētas</item>
     </plurals>
+    <string name="child_safety_standards">Bērnu drošības standarti</string>
 </resources>
