@@ -109,7 +109,7 @@ export default function MusicMiniPlayer() {
 
             {/* Artwork */}
             <div className="flex-1 flex flex-col justify-center px-6 py-6">
-              <div className="relative mx-auto w-full max-w-[min(68vw,460px)] sm:max-w-[420px] aspect-square">
+              <div className="relative mx-auto w-full max-w-[min(84vw,460px)] sm:max-w-[420px] aspect-square">
                 <div className="absolute inset-4 rounded-[32px] bg-duskvorn-red/20 blur-3xl" />
 
                 <img
