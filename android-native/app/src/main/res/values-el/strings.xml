@@ -2626,4 +2626,5 @@
         <item quantity="one">%1$d νόμισμα</item>
         <item quantity="other">%1$d νομίσματα</item>
     </plurals>
+    <string name="child_safety_standards">Πρότυπα ασφάλειας παιδιών</string>
 </resources>
