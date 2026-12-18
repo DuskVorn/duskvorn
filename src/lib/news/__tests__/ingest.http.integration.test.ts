@@ -73,7 +73,7 @@ describe("ingestion over real HTTP", () => {
     await fetchSource(source("/good.xml"));
 
     const request = origin.requests.find((entry) => entry.path.startsWith("/good.xml"));
-    expect(String(request?.headers["user-agent"])).toContain("ZRPNewsBot");
+    expect(String(request?.headers["user-agent"])).toContain("DuskVornNewsBot");
   });
 
   it("decompresses a real gzip-encoded feed", async () => {
