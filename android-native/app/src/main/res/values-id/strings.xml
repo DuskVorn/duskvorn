@@ -2681,4 +2681,5 @@
         <item quantity="one">%1$d koin</item>
         <item quantity="other">%1$d koin</item>
     </plurals>
+    <string name="child_safety_standards">Standar Keamanan Anak</string>
 </resources>
