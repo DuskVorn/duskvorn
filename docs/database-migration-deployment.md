@@ -326,7 +326,7 @@ connected to.
 ## 9. Prisma connection pool footprint (final closure-pass addendum)
 
 PROVEN FROM CODE. Every process this application runs is `node server.js`
-(`npm start`/`npm run dev` both boot through it; see CLAUDE.md), and
+(`npm start`/`npm run dev` both boot through it; see docs/engineering-guide.md), and
 exactly two `PrismaClient` instances exist per such process, confirmed by
 `grep -rn "new PrismaClient" --include=*.js --include=*.ts .` outside
 `node_modules`:
