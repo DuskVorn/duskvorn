@@ -243,7 +243,7 @@ export default function Header() {
       // icon-only from md to lg, full labels from lg up). Music,
       // Discover, Communities and Lists were all added to Sidebar but
       // not here at various points (and later Live Audio, Live Video
-      // and Launchpad repeated the exact same miss), which is exactly
+      // repeated the exact same miss), which is exactly
       // how each went missing from navigation on every screen below the
       // md breakpoint (a user could only reach them by switching their
       // browser to "Desktop site" mode) - add any future nav destination
@@ -276,11 +276,6 @@ export default function Header() {
       href: "/opportunity",
       icon: Briefcase,
       label: t("nav.opportunity"),
-    },
-    {
-      href: "/launchpad",
-      icon: Rocket,
-      label: t("nav.launchpad"),
     },
     {
       href: "/aid",
