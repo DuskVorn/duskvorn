@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d coin</item>
         <item quantity="other">%1$d coin</item>
     </plurals>
+    <string name="child_safety_standards">Mga Pamantayan sa Kaligtasan ng mga Bata</string>
 </resources>
