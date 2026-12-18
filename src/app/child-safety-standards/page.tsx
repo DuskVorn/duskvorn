@@ -123,10 +123,6 @@ export default function ChildSafetyStandardsPage() {
             {t("childSafety.section6.suffix")}
           </p>
         </div>
-      </section>
-    </div>
-  );
-}
         <div>
           <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
             7. Priority handling, escalation and cooperation
@@ -144,3 +140,7 @@ export default function ChildSafetyStandardsPage() {
             Safety reports are assessed by authorized personnel with access limited to what is necessary for the review. Reviewers consider the reported material, account context, available evidence, applicable law, and the risk of ongoing harm. Possible measures include immediate content restriction or removal, account suspension or termination, preservation of relevant records where lawful, and referral to competent authorities. Decisions and escalation steps are documented for accountability, subject to legal requirements and privacy obligations. Appeals or additional information may be sent to security@duskvorn.com.
           </p>
         </div>
+      </section>
+    </div>
+  );
+}
