@@ -37,7 +37,7 @@ describe("textMatchWeight", () => {
 
   it("does not treat a substring inside a longer word as a whole-word match", () => {
     // "DuskVorn" inside "myduskvornaccount" is a plain substring, not word-bounded.
-    const score = textMatchWeight("DuskVorn", "myzrpaccount");
+    const score = textMatchWeight("DuskVorn", "myduskvornaccount");
     expect(score).toBe(25);
   });
 
