@@ -131,9 +131,9 @@ export default function MusicArtistPage() {
   const singles = artist.tracks.filter((tr) => !tr.album);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] text-gray-950 dark:text-white pb-32">
-      <header className="sticky top-0 z-30 border-b border-gray-200/70 dark:border-white/10 bg-white/85 dark:bg-[#050505]/85 backdrop-blur-2xl">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
+    <div className="dark min-h-screen bg-[#080808] text-white pb-36">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#080808]/90 backdrop-blur-2xl">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-3 flex items-center gap-3">
           <Link href="/music" className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10" aria-label={t("music.common.backToMusic")}>
             <ArrowLeft className="w-5 h-5 rtl:-scale-x-100" />
           </Link>
@@ -141,7 +141,7 @@ export default function MusicArtistPage() {
         </div>
       </header>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-7 py-6 sm:py-8 space-y-8">
         <section className="flex flex-col sm:flex-row items-center sm:items-end gap-6 rounded-[28px] overflow-hidden border border-gray-200 dark:border-white/10 p-6 sm:p-8 bg-gradient-to-br from-duskvorn-red/10 via-transparent to-transparent">
           <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-4 border-white dark:border-black shadow-xl shrink-0">
             <Image
