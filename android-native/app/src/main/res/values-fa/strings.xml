@@ -2621,4 +2621,5 @@
         <item quantity="one">%1$d سکه</item>
         <item quantity="other">%1$d سکه</item>
     </plurals>
+    <string name="child_safety_standards">استانداردهای ایمنی کودکان</string>
 </resources>
