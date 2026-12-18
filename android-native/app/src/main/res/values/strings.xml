@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">DuskVorn</string>
-    <string name="child_safety_standards" translatable="false">Child Safety Standards</string>
+    <string name="child_safety_standards">Child Safety Standards</string>
     <string name="default_notification_channel_id" translatable="false">duskvorn_general</string>
     <string name="notification_channel_general_name">General</string>
 
