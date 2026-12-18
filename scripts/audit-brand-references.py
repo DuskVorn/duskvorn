@@ -21,7 +21,8 @@ SKIP_DIRS = {
     "Pods", "DerivedData", ".gradle", "coverage", ".vercel",
 }
 SKIP_PATHS = (
-    "prisma/migrations/",\n    "scripts/audit-brand-references.py",
+    "prisma/migrations/",
+    "scripts/audit-brand-references.py",
     "docs/",
     # These two source normalizers are removed by the dedicated, guarded
     # translation-cleanup workflow; scanning them concurrently would race.
@@ -68,6 +69,10 @@ def main() -> int:
         parts = Path(rel).parts
         if any(part in SKIP_DIRS for part in parts):
             continue
+        # Tests and fixtures are not shipped user-facing copy. Their sample
+        # payloads may intentionally model historical clients or legacy IDs.
+        if "__tests__" in parts or any(part.endswith((".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx")) for part in parts):
+            continue
         if rel.startswith(SKIP_PATHS):
             continue
         path = ROOT / rel
@@ -92,6 +97,10 @@ def main() -> int:
             for candidate in candidates:
                 if is_comment_or_technical(candidate):
                     continue
+                # Tailwind utility names such as text-zrp-red are internal
+                # styling tokens, not public brand copy. Remove only those
+                # complete whitespace-delimited tokens before brand scanning.
+                candidate = re.sub(r"(?i)(?<![a-z0-9])[a-z0-9!:_-]*zrp-red(?:/[0-9.]+)?(?![a-z0-9])", "", candidate)
                 if LEGACY_WORD.search(candidate):
                     print(f"USER_COPY: {rel}:{number}: {candidate[:240]}")
                     hits += 1
