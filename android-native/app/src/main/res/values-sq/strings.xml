@@ -2681,4 +2681,5 @@
         <item quantity="one">%1$d monedhë</item>
         <item quantity="other">%1$d monedha</item>
     </plurals>
+    <string name="child_safety_standards">Standardet e sigurisë së fëmijëve</string>
 </resources>
