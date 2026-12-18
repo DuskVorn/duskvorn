@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const LAST_UPDATED = new Date("2026-12-17T00:00:00Z");
+const LAST_UPDATED = new Date("2026-12-18T00:00:00Z");
 
 export default function ChildSafetyStandardsPage() {
   const { t, language } = useLanguage();
