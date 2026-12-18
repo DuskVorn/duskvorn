@@ -218,14 +218,14 @@ export default function MusicShell() {
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={t("music.shell.searchPlaceholder")}
                 aria-label={t("music.shell.searchPlaceholder")}
-                className="w-full h-11 ps-11 pe-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-transparent focus:border-duskvorn-red/40 outline-none transition text-sm"
+                className="w-full h-11 ps-11 pe-4 rounded-full bg-gray-100 dark:bg-white/[0.07] border border-gray-200 dark:border-white/10 focus:border-duskvorn-red/50 focus:ring-2 focus:ring-duskvorn-red/10 outline-none transition text-sm"
               />
             </div>
 
             <button
               type="button"
               onClick={() => setStudio((v) => !v)}
-              className="shrink-0 h-11 px-4 sm:px-5 rounded-full bg-duskvorn-red text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-red-500/20 active:scale-95 transition"
+              className="shrink-0 h-11 px-4 sm:px-5 rounded-full bg-duskvorn-red hover:bg-duskvorn-red/90 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-red-500/20 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black"
             >
               <UploadCloud className="w-4 h-4" />
               <span className="hidden sm:inline">{t("music.shell.studioLabel")}</span>
@@ -275,6 +275,27 @@ export default function MusicShell() {
                   <UploadCloud className="w-4 h-4" />
                   {t("music.shell.uploadMusic")}
                 </button>
+
+                {current && dismissed && (
+                  <button
+                    type="button"
+                    onClick={resume}
+                    className="h-14 max-w-full sm:max-w-sm rounded-2xl border border-white/15 bg-white/[0.08] hover:bg-white/[0.13] px-2.5 flex items-center gap-3 text-start transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
+                    aria-label={t("music.player.openNowPlayingAria")}
+                  >
+                    <img
+                      src={current.coverUrl || current.album?.coverUrl || "/logo.png"}
+                      alt=""
+                      className="w-10 h-10 rounded-xl object-cover shrink-0"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[10px] uppercase tracking-wider text-white/50">DuskVorn Music</span>
+                      <span className="block text-sm font-semibold text-white truncate">{current.title}</span>
+                      <span className="block text-xs text-white/55 truncate">{current.artist.displayName}</span>
+                    </span>
+                    <Play className="w-4 h-4 shrink-0 fill-current" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -318,7 +339,7 @@ export default function MusicShell() {
             <Link
               key={String(href)}
               href={String(href)}
-              className="group text-start rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.035] p-4 hover:border-duskvorn-red/30 hover:bg-duskvorn-red/[0.03] transition"
+              className="group text-start rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.035] p-4 hover:-translate-y-0.5 hover:border-duskvorn-red/35 hover:shadow-lg hover:shadow-black/[0.04] dark:hover:shadow-black/20 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-duskvorn-red"
             >
               <div className="w-10 h-10 rounded-xl bg-gray-200 dark:bg-white/10 flex items-center justify-center group-hover:bg-duskvorn-red group-hover:text-white transition">
                 {(() => {
