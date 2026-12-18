@@ -35,6 +35,7 @@ import {
   ChevronDown,
   ChevronRight,
   Sparkles,
+  Rocket,
   Bot,
   Info,
   LifeBuoy,
