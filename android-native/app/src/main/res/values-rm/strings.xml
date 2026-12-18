@@ -2624,4 +2624,5 @@
         <item quantity="one">%1$d munaida</item>
         <item quantity="other">%1$d munaidas</item>
     </plurals>
+    <string name="child_safety_standards">Standards da segirezza per uffants</string>
 </resources>
