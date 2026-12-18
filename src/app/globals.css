@@ -327,3 +327,56 @@ summary:focus-visible,
 [data-music-theme="light"] .music-theme-scope textarea::placeholder {
   color: #6b7280;
 }
+
+/* ─── Music theme contrast and fixed dark editorial chrome ──────────
+   The Music hero and its compact navigation are intentionally dark in
+   both appearance modes. The surrounding catalogue follows the user's
+   selected theme. Keep these two dark surfaces readable when the
+   generic light-theme compatibility rules remap text-white utilities. */
+[data-music-theme="light"] .music-dark-chrome {
+  background-color: rgba(8, 8, 8, 0.96) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-music-theme="light"] .music-dark-chrome [class~="text-white"],
+[data-music-theme="light"] .music-dark-chrome .music-brand-dusk {
+  color: #ffffff !important;
+}
+
+[data-music-theme="light"] .music-dark-chrome [class*="text-white/"] {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+[data-music-theme="light"] .music-dark-chrome input {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+[data-music-theme="light"] .music-dark-chrome input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+[data-music-theme="light"] .music-hero {
+  background-color: #101010 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-music-theme="light"] .music-hero [class~="text-white"] {
+  color: #ffffff !important;
+}
+
+[data-music-theme="light"] .music-hero [class*="text-white/"] {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+
+[data-music-theme="light"] .music-hero [class*="border-white"] {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* The catalogue below the hero remains light in light mode. */
+[data-music-theme="light"] .music-theme-content .music-theme-catalogue-muted {
+  color: #6b7280 !important;
+}
+
