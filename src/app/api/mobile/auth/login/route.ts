@@ -50,8 +50,9 @@ export async function POST(req: NextRequest) {
   }
 
   const identifier = body.identifier.trim();
-  const password = body.password.trim();
-
+  // Passwords are opaque secrets: never trim or normalize them.
+  // Leading or trailing spaces may be part of a valid password.
+  const password = body.password;
   if (!identifier || !password) {
     return NextResponse.json(
       { error: "identifier and password are required" },
