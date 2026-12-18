@@ -732,7 +732,7 @@ function TracksTab({
             {/* A suggestion list, not a closed vocabulary - genre stays
                 free text underneath so an artist can still type
                 anything that isn't on this list. */}
-            <datalist id="zrp-genre-list-upload">
+            <datalist id="duskvorn-genre-list-upload">
               {MUSIC_GENRES.map((g) => (
                 <option key={g} value={g} />
               ))}
@@ -997,7 +997,7 @@ function EditTrackModal({
           list="duskvorn-genre-list-edit"
           className="w-full p-3.5 rounded-xl bg-gray-50 dark:bg-white/[0.05] border border-gray-200 dark:border-white/10 outline-none focus:border-duskvorn-red/50"
         />
-        <datalist id="zrp-genre-list-edit">
+        <datalist id="duskvorn-genre-list-edit">
           {MUSIC_GENRES.map((g) => (
             <option key={g} value={g} />
           ))}
