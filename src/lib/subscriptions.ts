@@ -393,7 +393,7 @@ export async function sendJ7Reminders(now: Date = new Date(), windowDays = 7) {
     }
 
     const periodEndLabel = (sub.currentPeriodEnd ?? windowEnd).toISOString().slice(0, 10);
-    const title = "Your ZRP plan renews soon";
+    const title = "Your DuskVorn plan renews soon";
     const body = `Your ${sub.plan} plan ends on ${periodEndLabel}. Renew to keep your benefits.`;
 
     let pushOk = true;
