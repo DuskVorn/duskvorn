@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize every translation source before removing runtime brand fallbacks.
+"""Normalize every translation source before removing runtime brand fallbacks.\n\nThis guarded cleanup is also run automatically for PRs that touch this script.
 
 Only translation string values are rewritten. Keys, locale identifiers,
 interpolation placeholders, email addresses, and API contract identifiers
