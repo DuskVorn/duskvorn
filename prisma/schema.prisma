@@ -893,12 +893,6 @@ model Referral {
 
 
 
-// One row per commission-earning event. Unique on (sourceType, sourceId)
-// so the same fee event (e.g. one LaunchedToken) can never be credited
-// twice, even if the caller is retried - the same idempotency shape as
-// LaunchedToken.feeTransactionId/mintTransactionId elsewhere in this file.
-
-
 model Post {
   id        String   @id @default(cuid())
   content   String   @db.Text
