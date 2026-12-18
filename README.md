@@ -3,7 +3,7 @@
 > A safer, more private and human-centered social platform.
 
 [![Website](https://img.shields.io/badge/Website-duskvorn.com-red?style=flat-square)](https://www.duskvorn.com)
-[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android%20%7C%20iOS-black?style=flat-square)](https://www.duskvorn.com)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20PWA%20%7C%20Mobile%20%26%20Tablet%20Browsers-black?style=flat-square)](https://www.duskvorn.com)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
 
 **DuskVorn** is an independent Swiss social platform designed
@@ -17,6 +17,10 @@ clients from a single backend.
 
 This repository contains the source of that platform. It is publicly
 visible but **not open source**: see [Licence and intellectual property](#licence-and-intellectual-property).
+
+> **Official launch: Friday, 18 December 2026.** DuskVorn is now open for
+> registration on the Web, PWA, mobile browsers and tablet browsers.
+> The native iOS and Android applications are planned for a later release.
 
 ---
 
@@ -78,11 +82,15 @@ single-purpose social application.
 
 DuskVorn is developed as a multi-platform ecosystem sharing one backend:
 
-- **Web application**: Next.js, the primary and most complete client.
+- **Web application**: Next.js, publicly launched on 18 December 2026.
+- **PWA**: available for installation and use through supported browsers.
+- **Mobile browsers**: the web platform is available through mobile browsers.
+- **Tablet browsers and iPad**: the web platform is available through tablet
+  browsers.
 - **Native Android application**: Kotlin / Jetpack Compose
-  (`android-native/`), in active development.
-- **Native iOS application**: Swift / SwiftUI (`ios-native/`), in active
-  development.
+  (`android-native/`), planned for a forthcoming release.
+- **Native iOS application**: Swift / SwiftUI (`ios-native/`), planned for a
+  forthcoming release.
 - **Capacitor shells**: `android/` and `ios/`, which wrap the web
   application and are being superseded by the native clients.
 - **Shared REST API**: `src/app/api/**`, consumed by every client.
@@ -944,20 +952,27 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ## Versioning and releases
 
-### Upcoming public release
+### Official web launch — 18 December 2026
 
-**DuskVorn is preparing for its first official public release. Publication is planned soon.**
+**DuskVorn officially launched on Friday, 18 December 2026.**
 
-The platform is still undergoing final development, technical validation and
-release-readiness checks across the web application, PWA, Android and iOS.
-The publication date will be announced when those checks are complete.
+Public registration is open at [duskvorn.com](https://duskvorn.com). The
+launched experience is available through:
 
-Until the official announcement:
-- No current deployment, test build, CI run or version number should be
-  interpreted as confirmation that DuskVorn has been publicly released.
-- The first official release notes and version tags will be published
-  alongside the release.
-- We will not announce a fixed publication date before the release is ready.
+- Web
+- Progressive Web App (PWA)
+- Mobile browsers
+- Tablet browsers, including iPad browsers
+
+The launch-day platform checks performed by the team included the platform's
+main features and DuskVorn Live. The team reports that these checks were
+successful and that Live is working.
+
+**Native iOS and Android applications are not part of this web launch.**
+They are planned for a forthcoming release and will be announced separately.
+
+Android and iOS maintain independent version numbers and release cadences;
+they are not automatically released when the web application is published.
 
 ### Platform versioning
 
