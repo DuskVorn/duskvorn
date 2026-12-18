@@ -29,7 +29,7 @@ on:
       - "ios-native/**"
       - "docs/**"
       - "public/**"
-      - "CLAUDE.md"
+      - "docs/engineering-guide.md"
       - "README.md"
       - "tailwind.config.js"
       - "prisma/**"
