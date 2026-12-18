@@ -1,35 +1,28 @@
-# DuskVorn Music: full native module
+# DuskVorn Music
 
-This is a real backend integration, not mock data.
+DuskVorn Music is integrated into the main DuskVorn application. It is not a separate package that needs to be copied into the repository or installed with a bootstrap script.
 
-## Storage
-Music audio and artwork use the existing DuskVorn UploadThing endpoint:
-`/api/uploadthing`
+## Implementation
 
-The integration adds a dedicated `musicTrack` UploadThing route. It does not reuse `chatAudio`.
+- Prisma data models are maintained in `prisma/schema.prisma`.
+- Audio and artwork upload handling is part of the shared UploadThing router in `src/lib/uploadthing.ts`.
+- Music API routes live under `src/app/api/music/`.
+- The web Music experience lives under `src/app/music/` and `src/components/music/`.
+- Native client implementations live in `android-native/` and `ios-native/`.
 
-## Database
-Prisma/PostgreSQL models:
-- MusicArtist
-- MusicAlbum
-- MusicTrack
-- MusicPlaylist
-- MusicPlaylistTrack
-- MusicLike
-- MusicFollow
-- MusicHistory
+## Development
 
-## Install
-Copy this package into the root of the DuskVorn repository, then:
+Use the repository's normal workflow:
 
-node integrate-duskvorn-music.mjs
-npx prisma migrate deploy
+```bash
+npm install
 npx prisma generate
 npm run build
+npm test
+```
 
-Then add the Music provider to the global layout and add `/music` to your navigation.
+Do not run an old one-time integration script or apply an ad-hoc schema append. Database schema changes must follow the documented Prisma/Railway deployment process and must never be applied destructively to production.
 
-## Important
-The provider/component files are production-backed. They read/write Prisma APIs and upload to UploadThing. There is no seeded/mock catalogue.
+## Storage
 
-Before production deployment, verify your UploadThing account permits the selected 500MB audio limit. You can lower it in `src/lib/uploadthing.ts` if your storage plan requires it.
+Music audio and artwork use the shared DuskVorn UploadThing integration. The configured audio upload limit is defined in `src/lib/uploadthing.ts`; verify the account's current storage limits before changing it.
