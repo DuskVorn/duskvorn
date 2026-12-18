@@ -67,6 +67,8 @@ export async function GET(req: NextRequest) {
       platformGroups,
       languageGroups,
       unknownCurrentCountry,
+      unknownSignupCountry,
+      totalUsers,
     ] = await Promise.all([
       // "Users by country" - a current snapshot across ALL users
       // (deliberately not range-filtered: this answers "where are our
@@ -82,6 +84,8 @@ export async function GET(req: NextRequest) {
       // Language is a current, mutable preference - not signup-time.
       prisma.user.groupBy({ by: ["languageCode"], _count: true }),
       prisma.user.count({ where: { countryCode: null } }),
+      prisma.user.count({ where: { signupCountryCode: null } }),
+      prisma.user.count(),
     ]);
 
     const currentCountryRows = currentCountryGroups.map((g) => ({
@@ -100,6 +104,11 @@ export async function GET(req: NextRequest) {
         byRegion: toRegionBreakdown(currentCountryRows),
         newUsersByCountry: bucketSmallCohorts(newSignupCountryRows),
         unknownCountryCount: unknownCurrentCountry,
+        totalUsers,
+        knownCountryCount: Math.max(0, totalUsers - unknownCurrentCountry),
+        countryCoveragePercent: totalUsers > 0 ? Math.round(((totalUsers - unknownCurrentCountry) / totalUsers) * 100) : 0,
+        unknownSignupCountryCount: unknownSignupCountry,
+        signupCountryCoveragePercent: totalUsers > 0 ? Math.round(((totalUsers - unknownSignupCountry) / totalUsers) * 100) : 0,
       },
       acquisition: {
         bySource: sourceGroups
