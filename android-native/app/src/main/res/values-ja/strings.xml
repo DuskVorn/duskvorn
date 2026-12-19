@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$dコイン</item>
     </plurals>
     <string name="child_safety_standards">児童安全基準</string>
+    <string name="nav_live">ライブ</string>
+    <string name="live_hub_subtitle">接続方法を選択してください。音声のみのルーム、またはカメラ付きビデオルームを開始できます。</string>
+    <string name="live_hub_audio_description">声だけでライブ配信します。カメラはオフのままです。</string>
+    <string name="live_hub_video_description">カメラとマイクを使ってライブ配信します。</string>
 </resources>
