@@ -22,7 +22,7 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 | Gradle wrappers | Both Android projects carry wrapper files because they are separate Gradle projects. | Preserve both until the Capacitor shells are retired. |
 | Media assets | Large PNG/WebM files under `public/gifts/` and the Open Graph artwork are runtime UI/media assets. | Preserve; file size alone is not evidence of dead code. |
 | Prisma migrations | Migration names and historical schema identifiers retain old project terminology. | Preserve immutable migration history. Never rename or delete applied migrations as a branding cleanup. |
-| API/storage identifiers | Some old prefixes are part of compatibility contracts or persisted client-side keys. | Change only newly issued API-key display prefixes; preserve existing validation and legacy reads/contracts. |
+| API/storage identifiers | Some old prefixes are part of compatibility contracts or persisted client-side keys. | Change newly issued API-key display prefixes and test-only identifiers; preserve the existing local-storage key, Xcode module identity, migrations, and legacy reads/contracts. |
 | Swift source aliases | Legacy `ZrpColor`, `ZrpMetrics`, `ZrpSpacing`, `ZrpRadius`, and `ZrpLog` compatibility aliases had no remaining call-site requirement after updating active references. | Replace active references with DuskVorn types and remove the unused aliases. |
 | Ambassador geography | `ZrpRegion` was an internal type name, not a public API requirement. | Rename to `DuskVornRegion` in its source and consumers. |
 | News crawler | The robots.txt user-agent still advertised the retired brand. | Rename the crawler identity and update its unit/integration fixtures together. |
@@ -34,6 +34,7 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 - Renamed the news crawler user-agent to `DuskVornNewsBot` and updated its tests.
 - Renamed the active FAQ, investor, news, navigation, music, trust, charity, careers, AI and profile translation-key namespaces from ZRP to DuskVorn across all 49 locale dictionaries and their web/native consumers.
 - Changed newly generated API-key display prefixes to `dusk_`; existing stored API keys continue to be validated by their hashes.
+- Renamed old-brand test fixture usernames and design-token test constants; retained the old local-storage view key and native module identity as compatibility/build contracts.
 - Removed the runtime ZRP fallback from the careers page; the 49-language catalog cleanup is run by the dedicated guarded workflow.
 - Removed the remaining historical ZRP mention from the public README while preserving the technical explanation of prior app-store version history.
 - Removed the retired ZRP-token FAQ from the web FAQ and the native legal/help content model.
