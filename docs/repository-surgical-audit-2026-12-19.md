@@ -47,7 +47,7 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 
 ## Deliberately not deleted
 
-No other file or directory is deleted in this first pass. The apparent candidates inspected above are active assets, current app shells, build inputs, compatibility surfaces, or immutable migration history. A file should be deleted only after reference analysis and platform builds demonstrate that it is unreachable.
+Beyond the obsolete database-recovery script/runbook and retired FAQ/catalog entries listed above, no other file or directory is deleted in this first pass. The apparent candidates inspected above are active assets, current app shells, build inputs, compatibility surfaces, or immutable migration history. A file should be deleted only after reference analysis and platform builds demonstrate that it is unreachable.
 
 ## Remaining audit work
 
@@ -56,5 +56,6 @@ No other file or directory is deleted in this first pass. The apparent candidate
 3. Continue the file-level reference audit across route handlers, services, platform-specific screens, generated resources, and build configuration; identify truly unreachable modules with import/route/test evidence.
 4. Review dependency usage before removing any package from `package.json` or either native dependency manifest.
 5. Revisit Capacitor shell removal only after the native applications have replaced the published store builds.
+6. Review the non-blocking Knip report for unused TypeScript/JavaScript files and dependencies; manually validate every finding before any additional deletion.
 
 This report records verified findings from the tracked Git tree and code search; it does not claim that every one of the 2,447 files has already passed a full semantic review.
