@@ -2627,7 +2627,7 @@
         <item quantity="other">%1$d munten</item>
     </plurals>
     <string name="child_safety_standards">Normen voor kinderveiligheid</string>
-    <string name="nav_live">Live</string>
+    <string name="nav_live">Live-uitzendingen</string>
     <string name="live_hub_subtitle">Kies hoe je verbinding wilt maken. Start een audi ruimte of een videoruimte met camera.</string>
     <string name="live_hub_audio_description">Ga live met je stem. Je camera blijft uitgeschakeld.</string>
     <string name="live_hub_video_description">Ga live met je camera en microfoon.</string>
