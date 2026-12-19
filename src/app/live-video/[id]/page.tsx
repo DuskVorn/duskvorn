@@ -143,9 +143,15 @@ export default function LiveVideoRoomPage() {
     };
     const onCameraChanged = (payload: { userId: string; isCameraOff: boolean }) => {
       loadDetail();
-      if (payload.userId === myUserId && payload.isCameraOff) {
-        livekitRoomRef.current?.localParticipant.setCameraEnabled(false).catch(() => {});
-        setCamEnabled(false);
+      if (payload.userId === myUserId) {
+        if (payload.isCameraOff) {
+          livekitRoomRef.current?.localParticipant.setCameraEnabled(false).catch(() => {});
+          setCamEnabled(false);
+        } else {
+          // A moderator may have restored camera permission. Refresh the
+          // participant token before the local camera is enabled again.
+          void reconnectWithFreshToken();
+        }
       }
     };
     const onRoomEnded = () => {
