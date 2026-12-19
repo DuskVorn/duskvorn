@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import re
 from pathlib import Path
 
@@ -194,6 +195,288 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             if new_entry in region:
                 raise ValueError(f"{new_key} already exists; refusing to overwrite")
             region = region.replace(old_entry, new_entry)
+
+    # The profile milestone was already translated in all 49 generated
+    # iOS .strings files, but its shared web-catalog entry was missing.
+    # Restore it from those committed translations rather than inventing
+    # English fallbacks or dropping the native translations during generation.
+    milestone_key = "profile.milestoneYearsOnDuskVorn"
+    if f'"{milestone_key}":' not in region:
+        for code in locale_codes:
+            native_file = (
+                ROOT / "ios-native" / "DuskVorn" / "Resources"
+                / f"{code}.lproj" / "Localizable.strings"
+            )
+            if not native_file.is_file():
+                raise ValueError(
+                    f"cannot preserve {code} milestone translation: {native_file} is missing"
+                )
+            native_source = native_file.read_text(encoding="utf-8")
+            native_match = re.search(
+                r'^"profile\\.milestoneYearsOnZRP"\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)";',
+                native_source,
+                re.MULTILINE,
+            )
+            if not native_match:
+                raise ValueError(
+                    f"cannot preserve {code} milestone translation: legacy key is missing"
+                )
+            value = json.loads(f'"{native_match.group(1)}"')
+            encoded = json.dumps(value, ensure_ascii=False)
+            locale_pattern = re.compile(
+                rf'(^  {re.escape(code)}: \\{{\\n)(.*?)(^  \\}},?$)',
+                re.MULTILINE | re.DOTALL,
+            )
+            locale_match = locale_pattern.search(region)
+            if not locale_match:
+                raise ValueError(f"could not locate {code} locale block")
+            locale_body = locale_match.group(2)
+            if f'"{milestone_key}":' in locale_body:
+                continue
+            charity_line = re.search(
+                r'^([ \\t]*)"profile\\.charityNote":[^\\n]*    # status label still used by announcements is switched to the existing
+    # translated adminNewsNetwork.failed key in the two consuming screens.
+    region, retired_keys = re.subn(
+        r'^[ \t]*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"[ \t]*:[ \t]*[^\n]*(?:\n|$)',
+        "",
+        region,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if 0 < retired_keys < 49:
+        raise ValueError(
+            "expected retired token-launch translation keys to cover all locales; "
+            f"only {retired_keys} entries were found"
+        )
+
+    totals = {"urls": 0, "domains": 0, "brand_words": 0}
+    values_seen = 0
+
+    def replace_line(match: re.Match[str]) -> str:
+        nonlocal values_seen
+        values_seen += 1
+        value, counts = normalize_value(match.group("value"))
+        for key, count in counts.items():
+            totals[key] += count
+        return match.group("prefix") + value + match.group("suffix")
+
+    cleaned = VALUE_LINE.sub(replace_line, region)
+    return source[:object_start] + cleaned + source[export_end:], totals, values_seen
+
+
+def remove_context_fallback(source: str) -> str:
+    start = source.find("// The translation catalog contains legacy")
+    if start < 0 and "normalizeBrand(" not in source:
+        return source
+    end = source.find("function interpolate(", start)
+    if start < 0 or end < 0:
+        raise ValueError("LanguageContext normalizer boundaries not found")
+    source = source[:start] + source[end:]
+    source = source.replace(
+        "normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key)",
+        "(translations[language]?.[key] ?? translations.en[key] ?? key)",
+    )
+    source = source.replace(
+        "normalizeBrand(translations.en[k] ?? k)",
+        "(translations.en[k] ?? k)",
+    )
+    if "normalizeBrand(" in source:
+        raise ValueError("unexpected LanguageContext normalizer reference remains")
+    return source
+
+
+def remove_ios_fallback(source: str) -> str:
+    start = source.find("def normalize_brand(value: str) -> str:")
+    if start < 0 and "normalize_brand(" not in source:
+        return source
+    end = source.find("def parse_translations(", start)
+    if start < 0 or end < 0:
+        raise ValueError("iOS generator normalizer boundaries not found")
+    source = source[:start] + source[end:]
+    source = source.replace(
+        "normalize_brand(json.loads(f'\"{raw_value}\"'))",
+        "json.loads(f'\"{raw_value}\"')",
+    )
+    source = source.replace("normalize_brand(value)", "value")
+    if "normalize_brand(" in source:
+        raise ValueError("unexpected iOS normalizer reference remains")
+    return source
+
+
+SOURCE_EXTENSIONS = {
+    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift", ".txt",
+    ".xml", ".json", ".html", ".css", ".py",
+}
+SKIP_DIRS = {
+    ".git", "node_modules", ".next", "dist", "build", "target", "Pods",
+    "DerivedData", ".gradle", "coverage", ".vercel",
+}
+SKIP_SOURCE_PATHS = {
+    "scripts/clean-translation-catalog.py",
+    "scripts/audit-brand-references.py",
+    "src/lib/translations.ts",
+    "src/contexts/LanguageContext.tsx",
+    "ios-native/Tools/generate-localizations.py",
+}
+
+
+def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
+    """Rename the retired public brand and CSS token in tracked source copy.
+
+    Dotted package identifiers and email/domain components are protected;
+    only explicit legacy app IDs, the old news fixture domain, the old
+    app URL and standalone public-brand words are rewritten.
+    """
+    import subprocess
+
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=ROOT, check=True,
+        stdout=subprocess.PIPE,
+    ).stdout.split(b"\0")
+    changed: list[tuple[Path, str, str]] = []
+    replacements = 0
+    for raw in tracked:
+        if not raw:
+            continue
+        rel = raw.decode("utf-8", errors="surrogateescape")
+        if rel in SKIP_SOURCE_PATHS:
+            continue
+        parts = Path(rel).parts
+        if any(part in SKIP_DIRS for part in parts):
+            continue
+        path = ROOT / rel
+        if path.suffix.lower() not in SOURCE_EXTENSIONS:
+            continue
+        try:
+            before = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        after = before
+        for old, new in (
+            ("one.zrp.social", "one.duskvorn.social"),
+            ("zrp-news.invalid", "duskvorn-news.invalid"),
+            ("https://zrp.app", "https://www.duskvorn.com"),
+            ("one/zrp/social", "com/duskvorn/social"),
+            ("zrp-community-", "duskvorn-community-"),
+            ("zrp-data-export", "duskvorn-data-export"),
+            ("zrp_cov_", "duskvorn_cov_"),
+            ("zrp_api_", "duskvorn_api_"),
+            ("zrp_e2e_", "duskvorn_e2e_"),
+            ("zrp_test_", "duskvorn_test_"),
+            ("zrp_prov_", "duskvorn_prov_"),
+            ("zrp_pfr_", "duskvorn_pfr_"),
+            ("zrp_p_", "duskvorn_p_"),
+            ("zrp_cc_", "duskvorn_cc_"),
+            ("zrp_ml_", "duskvorn_ml_"),
+            ("zrp_img_test_", "duskvorn_img_test_"),
+            ("ZRP_DARK_RED", "DUSKVORN_DARK_RED"),
+            ("@testable import ZRPSocial", "@testable import DuskVorn"),
+            ("ZRPSocial/Models/", "DuskVorn/Models/"),
+            ("ZRPSocialApp", "DuskVornApp"),
+            ("ZRP_RED", "DUSKVORN_RED"),
+            ("what-is-zrp", "what-is-duskvorn"),
+            ("trendingOnZrp", "trendingOnDuskVorn"),
+            ("openZrpMusic", "openDuskVornMusic"),
+            ("zrpNews", "duskVornNews"),
+            ("learnAboutZrp", "learnAboutDuskVorn"),
+            ("whatIsZrp", "whatIsDuskVorn"),
+            ("suggestionWhatIsZrp", "suggestionWhatIsDuskVorn"),
+            ("ctaAboutZrp", "ctaAboutDuskVorn"),
+            ("web3Zrp", "web3DuskVorn"),
+            ("backToZrp", "backToDuskVorn"),
+            ("talkToZrp", "talkToDuskVorn"),
+            ("milestoneYearsOnZRP", "milestoneYearsOnDuskVorn"),
+            ("categoryZrpDesc", "categoryDuskVornDesc"),
+            ("categoryZrp", "categoryDuskVorn"),
+            ("statOnZrp", "statOnDuskVorn"),
+            ("aboutZrp", "aboutDuskVorn"),
+        ):
+            count = after.count(old)
+            if count:
+                replacements += count
+                after = after.replace(old, new)
+        after, count = re.subn(r"(?i)\bzrp-red\b", "duskvorn-red", after)
+        replacements += count
+        after, count = re.subn(
+            r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9._%@+-])",
+            "DuskVorn",
+            after,
+        )
+        replacements += count
+        after, count = re.subn(r"(?i)\bDuskVorn\s+Social\b", "DuskVorn", after)
+        replacements += count
+        if after != before:
+            changed.append((path, before, after))
+    return replacements, changed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+
+    catalog_source = CATALOG.read_text(encoding="utf-8")
+    catalog_clean, counts, values_seen = transform_catalog(catalog_source)
+    context_source = CONTEXT.read_text(encoding="utf-8")
+    context_clean = remove_context_fallback(context_source)
+    ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
+    ios_clean = remove_ios_fallback(ios_source)
+    source_replacements, source_changes = clean_legacy_source_references()
+
+    changes = (
+        (CATALOG, catalog_source, catalog_clean),
+        (CONTEXT, context_source, context_clean),
+        (IOS_GENERATOR, ios_source, ios_clean),
+        *source_changes,
+    )
+    changed = [path for path, before, after in changes if before != after]
+
+    if args.check:
+        if changed:
+            print("ERROR: translation source cleanup is incomplete: " + ", ".join(p.relative_to(ROOT).as_posix() for p in changed))
+            for path, before, after in changes:
+                if before != after and path == CATALOG:
+                    diff = list(difflib.unified_diff(
+                        before.splitlines(), after.splitlines(),
+                        fromfile="current", tofile="normalized", lineterm="",
+                    ))
+                    print("\\n".join(diff[:80]))
+            return 1
+        print(f"OK: checked 49 locale dictionaries and {values_seen} values; source normalizers are retired.")
+        return 0
+
+    for path, before, after in changes:
+        if before != after:
+            path.write_text(after, encoding="utf-8")
+
+    total = sum(counts.values())
+    print(
+        f"Cleaned {total} public-brand occurrences across {values_seen} translation values; "
+        f"updated {len(changed)} source files; normalized {source_replacements} "
+        f"additional legacy source references (URLs={counts['urls']}, "
+        f"domains={counts['domains']}, brand_words={counts['brand_words']})."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+,
+                locale_body,
+                re.MULTILINE,
+            )
+            if not charity_line:
+                raise ValueError(f"could not locate {code}.profile.charityNote insertion point")
+            insert_at = charity_line.end()
+            locale_body = (
+                locale_body[:insert_at]
+                + f'\\n    "{milestone_key}": {encoded},'
+                + locale_body[insert_at:]
+            )
+            region = (
+                region[:locale_match.start(2)]
+                + locale_body
+                + region[locale_match.end(2):]
+            )
 
     # All adminLaunchpad and ZRP-token FAQ keys are orphaned: the only
     # status label still used by announcements is switched to the existing
