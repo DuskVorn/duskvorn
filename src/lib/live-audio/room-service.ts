@@ -198,6 +198,7 @@ export async function getRoomForViewer(roomId: string, viewerId: string) {
       select: {
         role: true,
         isMuted: true,
+        isCameraOff: true,
         // Chat-mute is independent of mic-mute; exposed so the chat
         // panel can show moderators each participant's real state.
         isChatMuted: true,
@@ -327,14 +328,17 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
     // rejoin keeps whatever role the row already had (e.g. a SPEAKER
     // whose connection dropped and reconnected keeps SPEAKER, does not
     // get silently demoted).
-    create: { roomId, userId, role: "LISTENER" },
+    create: { roomId, userId, role: "LISTENER", isCameraOff: true },
     update: { leftAt: null },
   });
 
   await bumpPeakCounts(roomId);
 
   const displayName = await displayNameFor(userId);
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role: participant.role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveAudioErrors.notConfigured();
 
   emitToLiveAudioRoom(roomId, "live-audio:participant-joined", {
@@ -375,11 +379,17 @@ export async function reissueToken(roomId: string, userId: string): Promise<{ to
   const room = await getRoomOrThrow(roomId);
   if (room.status !== "LIVE") throw LiveAudioErrors.roomNotLive();
 
-  const role = await getMyRole(roomId, userId);
-  if (!role) throw LiveAudioErrors.notParticipant();
+  const participant = await prisma.liveAudioParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true, isMuted: true, isCameraOff: true },
+  });
+  if (!participant) throw LiveAudioErrors.notParticipant();
 
   const displayName = await displayNameFor(userId);
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveAudioErrors.notConfigured();
   return { token, livekitUrl: config.url };
 }
