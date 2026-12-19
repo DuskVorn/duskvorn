@@ -1337,30 +1337,6 @@ export default function FAQPage() {
       ),
     },
 
-    {
-      id: "zrp-token",
-      category: "Web3 & Digital",
-      question: t("faq.zrpToken.q"),
-      icon: Zap,
-      answer: (
-        <div className="space-y-3">
-          <p>
-            {t("faq.zrpToken.p1")}
-          </p>
-
-          <p>
-            {t("faq.zrpToken.p2")}
-          </p>
-
-          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
-            <strong className="text-duskvorn-red">
-              {t("faq.zrpToken.calloutBold")}
-            </strong>{" "}
-            {t("faq.zrpToken.calloutText")}
-          </div>
-        </div>
-      ),
-    },
 
     {
       id: "admin-roles",
