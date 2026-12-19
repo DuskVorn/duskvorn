@@ -107,7 +107,7 @@ struct AccountSettingsView: View {
             }
 
             Section {
-                ZrpSecureField(
+                DuskVornSecureField(
                     prompt: L10n.string(.settingsCurrentPasswordPlaceholder),
                     text: $currentPassword,
                     contentType: .password,
