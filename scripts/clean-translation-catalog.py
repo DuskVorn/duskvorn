@@ -102,6 +102,20 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
         )
 
+    # Rename the last active translation key whose identifier still carries
+    # the former brand. Values and placeholders remain unchanged.
+    old_milestone_key = '"profile.milestoneYearsOnZRP":'
+    new_milestone_key = '"profile.milestoneYearsOnDuskVorn":'
+    old_milestone_count = region.count(old_milestone_key)
+    if old_milestone_count != 49:
+        raise ValueError(
+            "expected profile.milestoneYearsOnZRP once in each of 49 locales; "
+            f"found {old_milestone_count}"
+        )
+    if new_milestone_key in region:
+        raise ValueError("profile.milestoneYearsOnDuskVorn already exists; refusing to overwrite")
+    region = region.replace(old_milestone_key, new_milestone_key)
+
     # The retired token-launch feature left orphaned strings in every locale. The one
     # still referenced by the announcements UI was mis-namespaced; rename it
     # before pruning the remaining retired token-launch entries.
