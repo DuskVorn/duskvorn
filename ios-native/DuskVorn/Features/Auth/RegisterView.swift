@@ -20,7 +20,6 @@ final class RegisterViewModel: ObservableObject {
     @Published var username = ""
     @Published var email = ""
     @Published var password = ""
-    @Published var ageConfirmed = false
     @Published var termsAccepted = false
 
     @Published private(set) var availability: UsernameAvailability?
@@ -36,14 +35,15 @@ final class RegisterViewModel: ObservableObject {
         self.repository = repository
     }
 
-    /// The route independently enforces both required confirmations.
+    /// The route's own rules, checked here so the button is only enabled
+    /// for input the server can actually accept. It re-validates all of
+    /// it regardless - this is a courtesy, not the gate.
     var canSubmit: Bool {
         !isSubmitting
             && username.count >= 3
             && email.contains("@")
             && password.count >= 6
             && availability?.available != false
-            && ageConfirmed
             && termsAccepted
     }
 
@@ -79,7 +79,6 @@ final class RegisterViewModel: ObservableObject {
                     username: username.trimmingCharacters(in: .whitespacesAndNewlines),
                     email: trimmedEmail,
                     password: password,
-                    ageConfirmed: ageConfirmed,
                     termsAccepted: termsAccepted
                 )
             )
@@ -144,7 +143,7 @@ struct RegisterView: View {
                     .autocorrectionDisabled()
 
                 VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
-                    ZrpSecureField(
+                    DuskVornSecureField(
                         prompt: L10n.string(.authCreatePassword),
                         text: $viewModel.password,
                         contentType: .newPassword
@@ -248,10 +247,7 @@ struct RegisterView: View {
 
     private var termsToggle: some View {
         VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
-            Toggle(isOn: Binding(
-                get: { viewModel.ageConfirmed && viewModel.termsAccepted },
-                set: { viewModel.ageConfirmed = $0; viewModel.termsAccepted = $0 }
-            )) {
+            Toggle(isOn: $viewModel.termsAccepted) {
                 Text(.iosAuthAgeTermsAgree)
                     .font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)

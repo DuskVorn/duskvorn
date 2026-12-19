@@ -2701,4 +2701,8 @@
     <string name="creator_live_gifts_empty_body">Gifts viewers send during your live rooms will appear here.</string>
     <string name="creator_live_gifts_error">Couldn\'t load your gifts</string>
     <string name="creator_live_gift_row" translatable="false">%1$s × %2$d</string>
+    <string name="nav_live">Live</string>
+    <string name="live_hub_subtitle">Choose how you want to connect. Host an audio-only room or a video room with your camera.</string>
+    <string name="live_hub_audio_description">Go live with your voice. Your camera stays off.</string>
+    <string name="live_hub_video_description">Go live with your camera and microphone.</string>
 </resources>
