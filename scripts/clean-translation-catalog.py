@@ -116,21 +116,9 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         raise ValueError("profile.milestoneYearsOnDuskVorn already exists; refusing to overwrite")
     region = region.replace(old_milestone_key, new_milestone_key)
 
-    # The retired token-launch feature left orphaned strings in every locale. The one
-    # still referenced by the announcements UI was mis-namespaced; rename it
-    # before pruning the remaining retired token-launch entries.
-    legacy_status_key = '"adminLaunchpad.statusFailed":'
-    current_status_key = '"adminAnnouncements.statusFailed":'
-    legacy_status_count = region.count(legacy_status_key)
-    if legacy_status_count != 49:
-        raise ValueError(
-            "expected adminLaunchpad.statusFailed once in each of 49 locales; "
-            f"found {legacy_status_count}"
-        )
-    if current_status_key in region:
-        raise ValueError("adminAnnouncements.statusFailed already exists; refusing to overwrite")
-    region = region.replace(legacy_status_key, current_status_key)
-
+    # All adminLaunchpad and ZRP-token FAQ keys are orphaned: the only
+    # status label still used by announcements is switched to the existing
+    # translated adminNewsNetwork.failed key in the two consuming screens.
     region, retired_keys = re.subn(
         r'^\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"\s*:\s*.*(?:\n|$)',
         "",
