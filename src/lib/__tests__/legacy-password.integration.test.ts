@@ -104,7 +104,7 @@ describe.skipIf(!hasRealDatabaseUrl)("legacy plaintext passwords (integration, r
     expect(everything).not.toContain("boot-pass");
     expect(everything).not.toContain(stored);
 
-    // Only rows this test suite created can be legacy in zrp_test, and
+    // Only rows this test suite created can be legacy in the isolated test database, and
     // they are all hashed now, so the second boot is a pure no-op.
     const second = await runLegacyPasswordMigrationAtStartup(prisma, log);
     expect(second.pending).toBe(0);
