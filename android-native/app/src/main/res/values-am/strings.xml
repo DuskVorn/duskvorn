@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d ኮይኖች</item>
     </plurals>
     <string name="child_safety_standards">የሕፃናት ደህንነት መስፈርቶች</string>
+    <string name="nav_live">ቀጥታ</string>
+    <string name="live_hub_subtitle">እንዴት መገናኘት እንደሚፈልጉ ይምረጡ። ድምፅ ብቻ ወይም ቪዲዮ ክፍል ይክፈቱ።</string>
+    <string name="live_hub_audio_description">በድምፅዎ በቀጥታ ይስተላልፉ። ካሜራዎ ጠፍቶ ይቆያል።</string>
+    <string name="live_hub_video_description">በካሜራዎና በማይክሮፎንዎ በቀጥታ ይስተላልፉ።</string>
 </resources>
