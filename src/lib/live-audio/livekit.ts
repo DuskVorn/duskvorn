@@ -1,6 +1,6 @@
 import { AccessToken, WebhookReceiver, type WebhookEvent } from "livekit-server-sdk";
 import type { LiveAudioParticipantRole } from "@prisma/client";
-import type { TrackSource } from "@livekit/protocol";
+import { TrackSource } from "@livekit/protocol";
 
 /*
  * ============================================================
