@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { parseAnalyticsRange, resolveDateRange } from "@/lib/date-range";
-import { REGION_BY_CODE, type ZrpRegion } from "@/lib/ambassadors/countries";
+import { REGION_BY_CODE, type DuskVornRegion } from "@/lib/ambassadors/countries";
 
 // ─── Admin geography / acquisition / platform / language analytics ──
 //
@@ -42,7 +42,7 @@ function bucketSmallCohorts(rows: { key: string; count: number }[]): { key: stri
 function toRegionBreakdown(countryRows: { key: string; count: number }[]): { key: string; count: number }[] {
   const byRegion = new Map<string, number>();
   for (const row of countryRows) {
-    const region: ZrpRegion | typeof UNKNOWN_BUCKET =
+    const region: DuskVornRegion | typeof UNKNOWN_BUCKET =
       row.key === UNKNOWN_BUCKET ? UNKNOWN_BUCKET : REGION_BY_CODE[row.key] ?? UNKNOWN_BUCKET;
     byRegion.set(region, (byRegion.get(region) ?? 0) + row.count);
   }
