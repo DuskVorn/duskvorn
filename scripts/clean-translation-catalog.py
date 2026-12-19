@@ -10,6 +10,7 @@ guard and has been normalized.
 from __future__ import annotations
 
 import argparse
+import difflib
 import re
 from pathlib import Path
 
@@ -394,6 +395,13 @@ def main() -> int:
     if args.check:
         if changed:
             print("ERROR: translation source cleanup is incomplete: " + ", ".join(p.relative_to(ROOT).as_posix() for p in changed))
+            for path, before, after in changes:
+                if before != after and path == CATALOG:
+                    diff = list(difflib.unified_diff(
+                        before.splitlines(), after.splitlines(),
+                        fromfile="current", tofile="normalized", lineterm="",
+                    ))
+                    print("\\n".join(diff[:80]))
             return 1
         print(f"OK: checked 49 locale dictionaries and {values_seen} values; source normalizers are retired.")
         return 0
