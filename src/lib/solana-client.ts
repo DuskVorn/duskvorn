@@ -55,7 +55,7 @@ export function getConnection(): Connection {
     // Same fail-closed posture as getConnection() in src/lib/solana.ts: a
     // misconfigured production deploy (NEXT_PUBLIC_SOLANA_RPC_URL unset)
     // must not silently build/sign client-side transactions against the
-    // public Devnet endpoint - every Launchpad create/buy/sell transaction
+    // public Devnet endpoint - every Solana transaction
     // built client-side goes through this connection.
     if (process.env.NODE_ENV === "production") {
       throw new Error(
