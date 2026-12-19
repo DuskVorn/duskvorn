@@ -49,6 +49,12 @@ jobs:
       # Informational first pass: Next.js route discovery, generated/native
       # files and dynamic imports can create false positives. Findings are
       # reviewed manually before any deletion; this job never deletes files.
+      - name: Install Knip into the workspace without changing manifests
+        run: npm install --no-save --package-lock=false --ignore-scripts knip@5
+
+      # Informational first pass: Next.js route discovery, generated/native
+      # files and dynamic imports can create false positives. Findings are
+      # reviewed manually before any deletion; this job never deletes files.
       - name: Report unused files, exports and dependencies
         continue-on-error: true
-        run: npx --yes --package knip@5 --package typescript knip --reporter compact
+        run: ./node_modules/.bin/knip --reporter compact
