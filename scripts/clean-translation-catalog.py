@@ -102,9 +102,9 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
         )
 
-    # The retired Launchpad left orphaned strings in every locale. The one
+    # The retired token-launch feature left orphaned strings in every locale. The one
     # still referenced by the announcements UI was mis-namespaced; rename it
-    # before pruning the remaining Launchpad-only entries.
+    # before pruning the remaining retired token-launch entries.
     legacy_status_key = '"adminLaunchpad.statusFailed":'
     current_status_key = '"adminAnnouncements.statusFailed":'
     legacy_status_count = region.count(legacy_status_key)
@@ -125,7 +125,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     )
     if retired_keys < 49:
         raise ValueError(
-            "expected to retire Launchpad-only translation keys across all locales; "
+            "expected to retire token-launch-only translation keys across all locales; "
             f"only {retired_keys} entries were found"
         )
 
