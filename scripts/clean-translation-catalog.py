@@ -280,6 +280,21 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
             ("one/zrp/social", "com/duskvorn/social"),
             ("zrp-community-", "duskvorn-community-"),
             ("zrp-data-export", "duskvorn-data-export"),
+            ("what-is-zrp", "what-is-duskvorn"),
+            ("trendingOnZrp", "trendingOnDuskVorn"),
+            ("openZrpMusic", "openDuskVornMusic"),
+            ("zrpNews", "duskVornNews"),
+            ("learnAboutZrp", "learnAboutDuskVorn"),
+            ("whatIsZrp", "whatIsDuskVorn"),
+            ("ctaAboutZrp", "ctaAboutDuskVorn"),
+            ("web3Zrp", "web3DuskVorn"),
+            ("backToZrp", "backToDuskVorn"),
+            ("talkToZrp", "talkToDuskVorn"),
+            ("milestoneYearsOnZRP", "milestoneYearsOnDuskVorn"),
+            ("categoryZrpDesc", "categoryDuskVornDesc"),
+            ("categoryZrp", "categoryDuskVorn"),
+            ("statOnZrp", "statOnDuskVorn"),
+            ("aboutZrp", "aboutDuskVorn"),
         ):
             count = after.count(old)
             if count:
