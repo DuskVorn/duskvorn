@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d xu</item>
     </plurals>
     <string name="child_safety_standards">Tiêu chuẩn an toàn trẻ em</string>
+    <string name="nav_live">Trực tiếp</string>
+    <string name="live_hub_subtitle">Chọn cách bạn muốn kết nối. Mở phòng chỉ có âm thanh hoặc phòng video có camera.</string>
+    <string name="live_hub_audio_description">Phát trực tiếp bằng giọng nói của bạn. Camera vẫn tắt.</string>
+    <string name="live_hub_video_description">Phát trực tiếp bằng camera và micrô của bạn.</string>
 </resources>
