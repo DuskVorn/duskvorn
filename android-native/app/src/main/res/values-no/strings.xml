@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d mynter</item>
     </plurals>
     <string name="child_safety_standards">Standarder for barns sikkerhet</string>
+    <string name="nav_live">Direkte</string>
+    <string name="live_hub_subtitle">Velg hvordan du vil koble til. Start et rom med bare lyd eller et videorom med kamera.</string>
+    <string name="live_hub_audio_description">Gå direkte med stemmen din. Kameraet forblir av.</string>
+    <string name="live_hub_video_description">Gå direkte med kamera og mikrofon.</string>
 </resources>
