@@ -300,6 +300,7 @@ fun DuskVornNavHost(
     val goToShorts: () -> Unit = { navController.navigate("shorts") }
     val goToDiscover: () -> Unit = { navController.navigate("discover") }
     val goToLive: () -> Unit = { navController.navigate("live") }
+    val goToLiveAudio: () -> Unit = { navController.navigate("live-audio") }
     val goToLiveAudioRoom: (String) -> Unit = { id -> navController.navigate("live-audio/$id") }
     val goToLiveVideo: () -> Unit = { navController.navigate("live-video") }
     val goToLiveVideoRoom: (String) -> Unit = { id -> navController.navigate("live-video/$id") }
