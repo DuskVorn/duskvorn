@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { TranslationKey } from "@/lib/translations";
-import { flagEmoji, REGIONS, type ZrpRegion } from "@/lib/ambassadors/countries";
+import { flagEmoji, REGIONS, type DuskVornRegion } from "@/lib/ambassadors/countries";
 import type { AmbassadorCountryStat } from "@/hooks/useAmbassadorCountries";
 import CountryPanel from "./CountryPanel";
 import type { MyAmbassadorStatus } from "@/lib/ambassadors/entry";
@@ -31,7 +31,7 @@ interface CountryExplorerProps {
   myStatus?: MyAmbassadorStatus | null;
 }
 
-const REGION_LABEL_KEY: Record<ZrpRegion, TranslationKey> = {
+const REGION_LABEL_KEY: Record<DuskVornRegion, TranslationKey> = {
   AFRICA: "ambassadors.region.africa",
   ASIA: "ambassadors.region.asia",
   EUROPE: "ambassadors.region.europe",
@@ -44,7 +44,7 @@ const REGION_LABEL_KEY: Record<ZrpRegion, TranslationKey> = {
 export default function CountryExplorer({ countries, loading, myStatus }: CountryExplorerProps) {
   const { t } = useLanguage();
   const [query, setQuery] = useState("");
-  const [region, setRegion] = useState<ZrpRegion | "ALL">("ALL");
+  const [region, setRegion] = useState<DuskVornRegion | "ALL">("ALL");
   const [selected, setSelected] = useState<AmbassadorCountryStat | null>(null);
 
   const filtered = useMemo(() => {
@@ -82,7 +82,7 @@ export default function CountryExplorer({ countries, loading, myStatus }: Countr
         <select
           id="ambassador-region-filter"
           value={region}
-          onChange={(e) => setRegion(e.target.value as ZrpRegion | "ALL")}
+          onChange={(e) => setRegion(e.target.value as DuskVornRegion | "ALL")}
           className="rounded-full border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-900 focus:border-transparent focus:ring-2 focus:ring-duskvorn-red dark:border-gray-700 dark:bg-duskvorn-charcoal dark:text-white"
         >
           <option value="ALL">{t("ambassadors.map.allRegions")}</option>
