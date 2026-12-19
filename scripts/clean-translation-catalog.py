@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Normalize every translation source before removing runtime brand fallbacks.
 
-Only translation string values and explicitly user-visible legacy source
-copy are rewritten. Keys, locale identifiers, interpolation placeholders,
-email addresses, and API contract identifiers are preserved. The runtime
+Only explicitly mapped legacy translation keys and user-visible legacy source
+copy are rewritten. Locale identifiers, translated values, interpolation
+placeholders, email addresses, and API contract identifiers are preserved. The runtime
 normalizers are removed only after the catalog has passed the 49-locale
 guard and has been normalized.
 """
@@ -131,6 +131,24 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     export_end = source.find("\nexport type { TranslationKey }", object_start)
     if object_start < 0 or export_end < 0:
         raise ValueError("translation object boundaries could not be located")
+
+    # Keep the exported TranslationKey union in sync with the 49 locale
+    # dictionaries. The union appears before the translations object, so
+    # update exactly its first occurrence; the guarded 49-locale pass below
+    # handles every dictionary entry.
+    type_start = source.find("type TranslationKey =")
+    type_end = source.find(";", type_start)
+    if type_start < 0 or type_end < 0 or type_start > object_start:
+        raise ValueError("TranslationKey type declaration could not be located")
+    type_region = source[type_start:type_end]
+    for old_key, new_key in KEY_RENAMES.items():
+        old_token = f'"{old_key}"'
+        new_token = f'"{new_key}"'
+        if old_token in type_region:
+            if new_token in type_region:
+                raise ValueError(f"{new_key} already exists in TranslationKey; refusing to overwrite")
+            type_region = type_region.replace(old_token, new_token)
+    source = source[:type_start] + type_region + source[type_end:]
 
     region = source[object_start:export_end]
     locale_codes = re.findall(r"^  ([a-z]{2}): \{$", region, re.MULTILINE)
