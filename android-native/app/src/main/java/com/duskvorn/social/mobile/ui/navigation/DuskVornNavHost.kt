@@ -105,6 +105,7 @@ import com.duskvorn.social.mobile.ui.lists.ListDetailScreen
 import com.duskvorn.social.mobile.ui.lists.ListsScreen
 import com.duskvorn.social.mobile.ui.create.CreatePostScreen
 import com.duskvorn.social.mobile.ui.discover.DiscoverFeedScreen
+import com.duskvorn.social.mobile.ui.live.LiveHubScreen
 import com.duskvorn.social.mobile.ui.liveaudio.LiveAudioListScreen
 import com.duskvorn.social.mobile.ui.liveaudio.LiveAudioRoomScreen
 import com.duskvorn.social.mobile.ui.livevideo.LiveVideoListScreen
@@ -298,7 +299,7 @@ fun DuskVornNavHost(
     val goToNewsArticle: (String) -> Unit = { slug -> navController.navigate("news/article/${Uri.encode(slug)}") }
     val goToShorts: () -> Unit = { navController.navigate("shorts") }
     val goToDiscover: () -> Unit = { navController.navigate("discover") }
-    val goToLiveAudio: () -> Unit = { navController.navigate("live-audio") }
+    val goToLive: () -> Unit = { navController.navigate("live") }
     val goToLiveAudioRoom: (String) -> Unit = { id -> navController.navigate("live-audio/$id") }
     val goToLiveVideo: () -> Unit = { navController.navigate("live-video") }
     val goToLiveVideoRoom: (String) -> Unit = { id -> navController.navigate("live-video/$id") }
@@ -499,8 +500,7 @@ fun DuskVornNavHost(
                     goNews = goToNews,
                     goShorts = goToShorts,
                     goDiscover = goToDiscover,
-                    goLiveAudio = goToLiveAudio,
-                    goLiveVideo = goToLiveVideo,
+                    goLive = goToLive,
                     goMusic = goToMusic,
                     goMarketplace = goToMarketplace,
                     goOpportunity = goToOpportunity,
@@ -1335,6 +1335,15 @@ fun DuskVornNavHost(
                     onBack = { navController.popBackStack() },
                     onOpenComments = goToComments,
                     onAuthorClick = goToProfile,
+                )
+            }
+            composable(
+                route = "live",
+                deepLinks = listOf(navDeepLink { uriPattern = "https://www.duskvorn.com/live" }),
+            ) {
+                LiveHubScreen(
+                    onOpenAudio = goToLiveAudio,
+                    onOpenVideo = goToLiveVideo,
                 )
             }
             composable(
