@@ -53,7 +53,9 @@ data class LiveAudioRoomUiState(
     val participants: List<LiveAudioParticipant> = emptyList(),
     val myRole: String? = null,
     val myUserId: String? = null,
-    val isMicOn: Boolean = false,\n    val isCameraOn: Boolean = false,\n    val isCameraBusy: Boolean = false,
+    val isMicOn: Boolean = false,
+    val isCameraOn: Boolean = false,
+    val isCameraBusy: Boolean = false,
     val isMicBusy: Boolean = false,
     val speakingUserIds: Set<String> = emptySet(),
     // Only ever populated from `live-audio:speak-request` events heard
