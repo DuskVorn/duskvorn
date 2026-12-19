@@ -230,9 +230,9 @@ describe("robots.txt over real HTTP", () => {
     }
   });
 
-  it("polls a feed the host explicitly allows for ZRPNewsBot", async () => {
+  it("polls a feed the host explicitly allows for DuskVornNewsBot", async () => {
     const permissive = await startOriginServer({
-      robots: "User-agent: *\nDisallow: /\n\nUser-agent: ZRPNewsBot\nDisallow: /private\n",
+      robots: "User-agent: *\nDisallow: /\n\nUser-agent: DuskVornNewsBot\nDisallow: /private\n",
     });
 
     try {

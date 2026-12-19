@@ -981,7 +981,7 @@ they are not automatically released when the web application is published.
 
 - `android-native/` is set for DuskVorn's first public marketing
   version, `1.0.0`. Its internal Google Play `versionCode` is `36`,
-  because the same application ID has prior ZRP-era/testing upload history
+  because the same application ID has prior pre-rebrand/testing upload history
   and Play requires this number to increase monotonically. The internal
   code is not the user-facing app version.
 - `ios-native/` is already set to `MARKETING_VERSION 1.0.0` and

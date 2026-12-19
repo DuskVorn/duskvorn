@@ -16,7 +16,7 @@ describe("validateActionUrl", () => {
 
   it("accepts an internal path", () => {
     expect(validateActionUrl("/settings")).toEqual({ ok: true, url: "/settings" });
-    expect(validateActionUrl("/launchpad/create")).toEqual({ ok: true, url: "/launchpad/create" });
+    expect(validateActionUrl("/marketplace")).toEqual({ ok: true, url: "/marketplace" });
   });
 
   it("rejects a protocol-relative path (open-redirect-shaped internal-looking URL)", () => {
@@ -132,7 +132,7 @@ describe("classifyAnnouncementActionUrl", () => {
 
   it("returns 'internal' for a real internal path", () => {
     expect(classifyAnnouncementActionUrl("/settings")).toBe("internal");
-    expect(classifyAnnouncementActionUrl("/launchpad/create")).toBe("internal");
+    expect(classifyAnnouncementActionUrl("/marketplace")).toBe("internal");
   });
 
   it("returns 'external' for an https URL", () => {

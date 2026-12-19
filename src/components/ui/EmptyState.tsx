@@ -28,7 +28,7 @@ export interface EmptyStateProps {
  * has a small grey icon and a single grey sentence floating in an empty
  * column. Same product, same state, two designs.
  *
- * This is the shape the native app already uses (ZrpEmptyState.kt), so
+ * This is the shape the native app already uses (DuskVornEmptyState.kt), so
  * the two frontends answer an empty screen the same way.
  *
  * Actions are real navigation or a real retry only. An empty state must

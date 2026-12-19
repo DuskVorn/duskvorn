@@ -15,7 +15,7 @@ import { getCached, setCached } from "@/lib/redis";
  * restrictions".
  */
 
-const USER_AGENT = "ZRPNewsBot";
+const USER_AGENT = "DuskVornNewsBot";
 const CACHE_TTL_SECONDS = 6 * 60 * 60;
 
 export interface RobotsRules {
@@ -26,7 +26,7 @@ export interface RobotsRules {
 
 /**
  * Parses robots.txt, honouring the group whose User-agent matches
- * ZRPNewsBot, falling back to the `*` group. Later, more specific
+ * DuskVornNewsBot, falling back to the `*` group. Later, more specific
  * matches win, exactly as the standard describes.
  */
 export function parseRobots(text: string, userAgent = USER_AGENT): RobotsRules {

@@ -998,7 +998,7 @@ opportunity.errTitleRequired
 opportunity.errDescriptionRequired
 profile.impact
 profile.charityNote
-profile.milestoneYearsOnZRP
+profile.milestoneYearsOnDuskVorn
 profile.milestoneSixMonths
 profile.milestoneNewMember
 profile.milestonePosts500

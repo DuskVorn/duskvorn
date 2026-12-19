@@ -92,7 +92,7 @@ struct AiChatView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.navAiAssistant))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) { composer }
@@ -131,30 +131,30 @@ struct AiChatView: View {
 
     private var welcome: some View {
         ScrollView {
-            VStack(spacing: ZrpSpacing.lg) {
+            VStack(spacing: DuskVornSpacing.lg) {
                 Image(systemName: "sparkles")
                     .font(.largeTitle)
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
 
                 Text(.aiChatAskAnything)
                     .font(.headline)
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
 
                 Text(.aiChatGetHelpChat)
                     .font(.subheadline)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .multilineTextAlignment(.center)
 
                 // The website's own two starters, from the same keys.
-                VStack(spacing: ZrpSpacing.sm) {
+                VStack(spacing: DuskVornSpacing.sm) {
                     suggestion(.aiChatSuggestionWhatIsZrp)
                     suggestion(.aiChatSuggestionWriteCharity)
                 }
 
                 footer
             }
-            .padding(ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
     }
@@ -165,12 +165,12 @@ struct AiChatView: View {
         } label: {
             Text(key)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurface)
-                .padding(.horizontal, ZrpSpacing.lg)
+                .foregroundStyle(DuskVornColor.onSurface)
+                .padding(.horizontal, DuskVornSpacing.lg)
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                .background(ZrpColor.surfaceElevated)
-                .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                .background(DuskVornColor.surfaceElevated)
+                .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -178,20 +178,20 @@ struct AiChatView: View {
     private var conversation: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: ZrpSpacing.md) {
+                LazyVStack(alignment: .leading, spacing: DuskVornSpacing.md) {
                     ForEach(viewModel.turns) { turn in
                         bubble(turn).id(turn.id)
                     }
                     if viewModel.isSending {
                         ProgressView()
-                            .tint(ZrpColor.red)
+                            .tint(DuskVornColor.red)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.leading, ZrpSpacing.md)
+                            .padding(.leading, DuskVornSpacing.md)
                     }
                     footer
                 }
-                .padding(ZrpSpacing.lg)
-                .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+                .padding(DuskVornSpacing.lg)
+                .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -207,12 +207,12 @@ struct AiChatView: View {
     private func bubble(_ turn: AiChatViewModel.Turn) -> some View {
         Text(verbatim: turn.content)
             .font(.subheadline)
-            .foregroundStyle(turn.isAssistant ? ZrpColor.onSurface : .white)
+            .foregroundStyle(turn.isAssistant ? DuskVornColor.onSurface : .white)
             .textSelection(.enabled)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(ZrpSpacing.md)
-            .background(turn.isAssistant ? ZrpColor.surfaceElevated : ZrpColor.red)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(turn.isAssistant ? DuskVornColor.surfaceElevated : DuskVornColor.red)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md, style: .continuous))
             .frame(
                 maxWidth: .infinity,
                 alignment: turn.isAssistant ? .leading : .trailing
@@ -222,7 +222,7 @@ struct AiChatView: View {
     /// What the website puts under the same chat: who provides the model,
     /// where the revenue goes, and how many messages are left today.
     private var footer: some View {
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             if let remaining = viewModel.remaining {
                 Text(.aiChatRemainingToday, ["n": CountFormatting.exact(remaining)])
             }
@@ -230,14 +230,14 @@ struct AiChatView: View {
             Text(.aiChatPoweredByDeepseek)
         }
         .font(.caption2)
-        .foregroundStyle(ZrpColor.onSurfaceMuted)
+        .foregroundStyle(DuskVornColor.onSurfaceMuted)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-        .padding(.top, ZrpSpacing.md)
+        .padding(.top, DuskVornSpacing.md)
     }
 
     private var composer: some View {
-        HStack(alignment: .bottom, spacing: ZrpSpacing.sm) {
+        HStack(alignment: .bottom, spacing: DuskVornSpacing.sm) {
             TextField(
                 L10n.string(.aiChatInputPlaceholder),
                 text: $viewModel.draft,
@@ -246,22 +246,22 @@ struct AiChatView: View {
             .focused($isComposerFocused)
             .font(.subheadline)
             .lineLimit(1...5)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.lg, style: .continuous))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.lg, style: .continuous))
 
             Button {
                 Task { await viewModel.send() }
             } label: {
                 Image(systemName: "paperplane.fill")
-                    .foregroundStyle(viewModel.canSend ? ZrpColor.red : ZrpColor.onSurfaceMuted)
-                    .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                    .foregroundStyle(viewModel.canSend ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
+                    .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
             }
             .disabled(!viewModel.canSend)
             .accessibilityLabel(Text(.actionPost))
         }
-        .padding(.horizontal, ZrpSpacing.lg)
-        .padding(.vertical, ZrpSpacing.sm)
+        .padding(.horizontal, DuskVornSpacing.lg)
+        .padding(.vertical, DuskVornSpacing.sm)
         .background(.bar)
     }
 }

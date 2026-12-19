@@ -12,7 +12,7 @@ import crypto from "crypto";
 
 // ─── Helper: Generate a secure API key ─────────────────────────────
 function generateApiKey(): { plain: string; hash: string } {
-  const plain = `zrp_${crypto.randomBytes(24).toString("hex")}`; // 48 chars hex + prefix
+  const plain = `dusk_${crypto.randomBytes(24).toString("hex")}`; // 48 chars hex + prefix
   const hash = crypto.createHash("sha256").update(plain).digest("hex");
   return { plain, hash };
 }

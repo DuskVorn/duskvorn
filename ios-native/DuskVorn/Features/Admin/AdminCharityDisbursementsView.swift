@@ -82,7 +82,7 @@ struct AdminCharityDisbursementsView: View {
 
     var body: some View {
         content
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(verbatim: "Charity disbursements"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -135,37 +135,37 @@ struct AdminCharityDisbursementsView: View {
     }
 
     private func row(_ record: AdminCharityDisbursement) -> some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.xs) {
-            HStack(spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.sm) {
                 Text(verbatim: record.beneficiaryName)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(ZrpColor.onSurface)
+                    .foregroundStyle(DuskVornColor.onSurface)
                 Spacer(minLength: 0)
                 Text(verbatim: "\(record.currency) \(CountFormatting.exact(Int(record.amount)))")
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ZrpColor.green)
+                    .foregroundStyle(DuskVornColor.green)
             }
             Text(verbatim: record.cause.capitalized)
                 .font(.caption)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
             if let note = record.note, !note.isEmpty {
                 Text(verbatim: note)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             }
-            HStack(spacing: ZrpSpacing.xs) {
+            HStack(spacing: DuskVornSpacing.xs) {
                 Text(verbatim: RelativeTime.compact(from: record.disbursedAt))
                 if let by = record.recordedByUsername {
                     Text(verbatim: "\u{00B7} recorded by @\(by)")
                 }
             }
             .font(.caption2)
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
-        .padding(ZrpSpacing.lg)
+        .padding(DuskVornSpacing.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .bottom) {
-            Rectangle().fill(ZrpColor.outlineFaint).frame(height: 0.5)
+            Rectangle().fill(DuskVornColor.outlineFaint).frame(height: 0.5)
         }
     }
 }

@@ -59,7 +59,9 @@
     "tweetnacl": "^1.0.3",
     "uploadthing": "^7.4.4",
     "web-push": "^3.6.7",
-    "world-atlas": "^2.0.2"
+    "world-atlas": "^2.0.2",
+    "@next/env": "^15.5.25",
+    "@livekit/protocol": "^1.50.4"
   },
   "devDependencies": {
     "@capacitor/android": "^8.5.0",
@@ -67,13 +69,6 @@
     "@capacitor/cli": "^8.5.0",
     "@capacitor/ios": "^8.5.0",
     "@types/bcryptjs": "^2.4.6",
-    "@types/bn.js": "^5.2.0",
-    "@types/chai": "^4.3.20",
-    "@types/mocha": "^10.0.10",
-    "chai": "^4.5.0",
-    "mocha": "^10.8.2",
-    "ts-mocha": "^10.0.0",
-    "ts-node": "^10.9.2",
     "@types/geoip-lite": "^1.4.4",
     "@types/node": "^20.0.0",
     "@types/pg": "^8.23.1",

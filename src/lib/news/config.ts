@@ -6,8 +6,8 @@ import type { NewsRegion, NewsTopic } from "@prisma/client";
 import type { Language } from "@/lib/translations";
 import { TRAVEL_LANGUAGES, type NewsLanguage } from "./types";
 
-const _languagesAreSupportedByZrp = TRAVEL_LANGUAGES satisfies readonly Language[];
-void _languagesAreSupportedByZrp;
+const _languagesAreSupportedByDuskVorn = TRAVEL_LANGUAGES satisfies readonly Language[];
+void _languagesAreSupportedByDuskVorn;
 
 export { TRAVEL_LANGUAGES };
 export type { NewsLanguage };

@@ -44,6 +44,43 @@ BRAND = re.compile(
 DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 
 
+# Translation-key renames are explicit so code references, all 49 locale
+# dictionaries, and generated iOS resources move together without changing
+# translated values or interpolation placeholders.
+KEY_RENAMES = {
+    "home.trendingOnZrp": "home.trendingOnDuskVorn",
+    "home.openZrpMusic": "home.openDuskVornMusic",
+    "footer.zrpNews": "footer.duskVornNews",
+    "careers.learnAboutZrp": "careers.learnAboutDuskVorn",
+    "investors.whatIsZrp.heading": "investors.whatIsDuskVorn.heading",
+    "investors.whatIsZrp.p1": "investors.whatIsDuskVorn.p1",
+    "investors.whatIsZrp.p2": "investors.whatIsDuskVorn.p2",
+    "charity.learnAboutZrp": "charity.learnAboutDuskVorn",
+    "faq.ctaAboutZrp": "faq.ctaAboutDuskVorn",
+    "faq.whatIsZrp.q": "faq.whatIsDuskVorn.q",
+    "faq.whatIsZrp.p1Bold": "faq.whatIsDuskVorn.p1Bold",
+    "faq.whatIsZrp.p1": "faq.whatIsDuskVorn.p1",
+    "faq.whatIsZrp.p2": "faq.whatIsDuskVorn.p2",
+    "faq.whatIsZrp.p3": "faq.whatIsDuskVorn.p3",
+    "faq.whatIsZrp.noteBold": "faq.whatIsDuskVorn.noteBold",
+    "faq.whatIsZrp.noteText": "faq.whatIsDuskVorn.noteText",
+    "faq.web3Zrp.q": "faq.web3DuskVorn.q",
+    "faq.web3Zrp.p1": "faq.web3DuskVorn.p1",
+    "faq.web3Zrp.p2": "faq.web3DuskVorn.p2",
+    "faq.web3Zrp.p3": "faq.web3DuskVorn.p3",
+    "faq.web3Zrp.calloutBold": "faq.web3DuskVorn.calloutBold",
+    "faq.web3Zrp.calloutText": "faq.web3DuskVorn.calloutText",
+    "help.backToZrp": "help.backToDuskVorn",
+    "help.corporateAccounts.talkToZrp": "help.corporateAccounts.talkToDuskVorn",
+    "profile.milestoneYearsOnZRP": "profile.milestoneYearsOnDuskVorn",
+    "ai.chat.suggestionWhatIsZrp": "ai.chat.suggestionWhatIsDuskVorn",
+    "trust.statOnZrp": "trust.statOnDuskVorn",
+    "trust.categoryZrp": "trust.categoryDuskVorn",
+    "trust.categoryZrpDesc": "trust.categoryDuskVornDesc",
+    "nav.aboutZrp": "nav.aboutDuskVorn",
+}
+
+
 def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
     counts = {"urls": 0, "domains": 0, "brand_words": 0}
 
@@ -102,6 +139,37 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
         )
 
+    # Rename active legacy-brand keys in lockstep across the complete locale
+    # catalog. Test fixtures may omit these production-only keys; real source
+    # entries must exist in all 49 dictionaries or the cleanup fails closed.
+    for old_key, new_key in KEY_RENAMES.items():
+        old_entry = f'"{old_key}":'
+        new_entry = f'"{new_key}":'
+        count = region.count(old_entry)
+        if count not in (0, 49):
+            raise ValueError(
+                f"expected {old_key} in all 49 locales or none; found {count}"
+            )
+        if count == 49:
+            if new_entry in region:
+                raise ValueError(f"{new_key} already exists; refusing to overwrite")
+            region = region.replace(old_entry, new_entry)
+
+    # All adminLaunchpad and ZRP-token FAQ keys are orphaned: the only
+    # status label still used by announcements is switched to the existing
+    # translated adminNewsNetwork.failed key in the two consuming screens.
+    region, retired_keys = re.subn(
+        r'^\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"\s*:\s*.*(?:\n|$)',
+        "",
+        region,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if 0 < retired_keys < 49:
+        raise ValueError(
+            "expected retired token-launch translation keys to cover all locales; "
+            f"only {retired_keys} entries were found"
+        )
+
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
 
@@ -157,7 +225,7 @@ def remove_ios_fallback(source: str) -> str:
 
 
 SOURCE_EXTENSIONS = {
-    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift",
+    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift", ".txt",
     ".xml", ".json", ".html", ".css", ".py",
 }
 SKIP_DIRS = {
@@ -212,6 +280,37 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
             ("one/zrp/social", "com/duskvorn/social"),
             ("zrp-community-", "duskvorn-community-"),
             ("zrp-data-export", "duskvorn-data-export"),
+            ("zrp_cov_", "duskvorn_cov_"),
+            ("zrp_api_", "duskvorn_api_"),
+            ("zrp_e2e_", "duskvorn_e2e_"),
+            ("zrp_test_", "duskvorn_test_"),
+            ("zrp_prov_", "duskvorn_prov_"),
+            ("zrp_pfr_", "duskvorn_pfr_"),
+            ("zrp_p_", "duskvorn_p_"),
+            ("zrp_cc_", "duskvorn_cc_"),
+            ("zrp_ml_", "duskvorn_ml_"),
+            ("zrp_img_test_", "duskvorn_img_test_"),
+            ("ZRP_DARK_RED", "DUSKVORN_DARK_RED"),
+            ("@testable import ZRPSocial", "@testable import DuskVorn"),
+            ("ZRPSocial/Models/", "DuskVorn/Models/"),
+            ("ZRPSocialApp", "DuskVornApp"),
+            ("ZRP_RED", "DUSKVORN_RED"),
+            ("what-is-zrp", "what-is-duskvorn"),
+            ("trendingOnZrp", "trendingOnDuskVorn"),
+            ("openZrpMusic", "openDuskVornMusic"),
+            ("zrpNews", "duskVornNews"),
+            ("learnAboutZrp", "learnAboutDuskVorn"),
+            ("whatIsZrp", "whatIsDuskVorn"),
+            ("suggestionWhatIsZrp", "suggestionWhatIsDuskVorn"),
+            ("ctaAboutZrp", "ctaAboutDuskVorn"),
+            ("web3Zrp", "web3DuskVorn"),
+            ("backToZrp", "backToDuskVorn"),
+            ("talkToZrp", "talkToDuskVorn"),
+            ("milestoneYearsOnZRP", "milestoneYearsOnDuskVorn"),
+            ("categoryZrpDesc", "categoryDuskVornDesc"),
+            ("categoryZrp", "categoryDuskVorn"),
+            ("statOnZrp", "statOnDuskVorn"),
+            ("aboutZrp", "aboutDuskVorn"),
         ):
             count = after.count(old)
             if count:
