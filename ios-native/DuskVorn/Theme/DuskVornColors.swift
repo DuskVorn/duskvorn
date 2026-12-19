@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// The DuskVorn brand palette. Legacy source aliases are retained until repository-wide reference checks and native builds pass.
+/// The canonical DuskVorn brand palette for the native iOS client.
 ///
 /// Mirrors the DuskVorn design tokens in the web app's `tailwind.config.js`
 /// exactly. This is the single native source of truth for DuskVorn colour on
@@ -89,10 +89,6 @@ enum DuskVornColor {
         })
     }
 }
-
-/// Temporary compatibility alias retained until all Swift call sites are verified.
-@available(*, deprecated, renamed: "DuskVornColor")
-typealias DuskVornColor = DuskVornColor
 
 extension Color {
     /// `Color(hex: 0xFF2D2D)` - opaque sRGB from a packed 24-bit value.
