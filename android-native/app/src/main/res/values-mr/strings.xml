@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d कॉइन्स</item>
     </plurals>
     <string name="child_safety_standards">बाल सुरक्षा मानके</string>
+    <string name="nav_live">थेट</string>
+    <string name="live_hub_subtitle">तुम्हाला कसे जोडायचे आहे ते निवडा. फक्त ऑडिओ रूम किंवा कॅमेरासह व्हिडिओ रूम सुरू करा.</string>
+    <string name="live_hub_audio_description">तुमच्या आवाजासह थेट प्रसारित करा. कॅमेरा बंद राहील.</string>
+    <string name="live_hub_video_description">कॅमेरा आणि मायक्रोफोनसह थेट प्रसारित करा.</string>
 </resources>
