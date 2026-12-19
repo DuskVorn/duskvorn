@@ -22,7 +22,7 @@ struct VerifiedBadge: View {
     private var style: Style? {
         switch badgeType {
         case "verified":
-            // DuskVornColor.blue/red reused from Theme/ZrpColors.swift rather
+            // DuskVornColor.blue/red reused from Theme/DuskVornColors.swift rather
             // than respelling their hex values here (same values,
             // 0x3B82F6 / 0xFF2D2D) - keeps this file from drifting off
             // the palette by hand-edit.
