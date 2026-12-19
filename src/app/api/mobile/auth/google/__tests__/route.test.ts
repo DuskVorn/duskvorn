@@ -122,7 +122,12 @@ describe("POST /api/mobile/auth/google", () => {
     const body = await res.json();
     expect(body.user.id).toBe("user_1");
     expect(body.user.username).toBe("leo");
-    expect(findOrCreateOAuthUser).toHaveBeenCalledWith("leo@duskvorn.com", "Leo", "https://example.com/avatar.jpg");
+    expect(findOrCreateOAuthUser).toHaveBeenCalledTimes(1);
+    expect(findOrCreateOAuthUser.mock.calls[0]?.slice(0, 3)).toEqual([
+      "leo@duskvorn.com",
+      "Leo",
+      "https://example.com/avatar.jpg",
+    ]);
   });
 
   // Scenario: brand-new user - no existing account for this email,
