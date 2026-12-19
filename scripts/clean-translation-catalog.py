@@ -201,7 +201,10 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # Restore it from those committed translations rather than inventing
     # English fallbacks or dropping the native translations during generation.
     milestone_key = "profile.milestoneYearsOnDuskVorn"
-    if f'"{milestone_key}":' not in region:
+    if (
+        f'"{milestone_key}":' not in region
+        and '"profile.charityNote":' in region
+    ):
         for code in locale_codes:
             native_file = (
                 ROOT / "ios-native" / "DuskVorn" / "Resources"
