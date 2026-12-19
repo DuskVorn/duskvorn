@@ -36,6 +36,8 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.VideocamOff
+import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.filled.VideocamOff
 import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -431,8 +433,11 @@ private fun LiveAudioConnectedContent(
             isMicBusy = state.isMicBusy,
             isCameraOn = state.isCameraOn,
             isCameraBusy = state.isCameraBusy,
+            isCameraOn = state.isCameraOn,
+            isCameraBusy = state.isCameraBusy,
             speakRequestSent = state.speakRequestSent,
             onToggleMic = onToggleMic,
+            onToggleCamera = viewModel::toggleCamera,
             onToggleCamera = viewModel::toggleCamera,
             onRequestToSpeak = viewModel::requestToSpeak,
         )
@@ -679,6 +684,19 @@ private fun LiveAudioControlBar(
                         tint = if (isMicOn) MaterialTheme.colorScheme.onSurfaceVariant else Color.White,
                     )
                 }
+            }
+            IconButton(
+                onClick = onToggleCamera,
+                enabled = !isCameraBusy,
+                modifier = Modifier.size(56.dp).clip(CircleShape)
+                    .background(if (isCameraOn) MaterialTheme.colorScheme.surfaceVariant else DuskVornRed),
+            ) {
+                if (isCameraBusy) CircularProgressIndicator(modifier = Modifier.size(20.dp))
+                else Icon(
+                    if (isCameraOn) Icons.Filled.Videocam else Icons.Filled.VideocamOff,
+                    contentDescription = if (isCameraOn) "Turn camera off" else "Turn camera on",
+                    tint = if (isCameraOn) MaterialTheme.colorScheme.onSurfaceVariant else Color.White,
+                )
             }
             IconButton(
                 onClick = onToggleCamera,
