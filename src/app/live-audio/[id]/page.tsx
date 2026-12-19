@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import type { Room as LiveKitRoom } from "livekit-client";
 import {
-  Mic, MicOff, PhoneOff, Radio, Hand, Check, X, UserMinus,
+  Mic, MicOff, Video as VideoIcon, VideoOff, PhoneOff, Radio, Hand, Check, X, UserMinus,
   ArrowUpCircle, ArrowDownCircle, Loader2, ChevronLeft,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -24,6 +24,7 @@ type ParticipantRole = "LISTENER" | "SPEAKER" | "MODERATOR" | "HOST";
 interface ParticipantInfo {
   role: ParticipantRole;
   isMuted: boolean;
+  isCameraOff: boolean;
   isChatMuted?: boolean;
   user: { id: string; username: string; name: string | null; avatarUrl: string | null };
 }
@@ -60,7 +61,9 @@ export default function LiveAudioRoomPage() {
   const [connection, setConnection] = useState<"connecting" | "connected" | "error">("connecting");
   const [connectionError, setConnectionError] = useState<string | null>(null);
   const [micEnabled, setMicEnabled] = useState(false);
+  const [camEnabled, setCamEnabled] = useState(false);
   const [micBusy, setMicBusy] = useState(false);
+  const [camBusy, setCamBusy] = useState(false);
   const [speakingIds, setSpeakingIds] = useState<Set<string>>(new Set());
   const [pendingRequesterIds, setPendingRequesterIds] = useState<string[]>([]);
   const [requestSent, setRequestSent] = useState(false);
@@ -71,6 +74,7 @@ export default function LiveAudioRoomPage() {
 
   const livekitRoomRef = useRef<LiveKitRoom | null>(null);
   const audioContainerRef = useRef<HTMLDivElement>(null);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
 
   const loadDetail = useCallback(() => {
     fetch(`/api/live-audio/rooms/${roomId}`)
@@ -171,10 +175,13 @@ export default function LiveAudioRoomPage() {
         livekitRoomRef.current = room;
 
         room.on(RoomEvent.TrackSubscribed, (track) => {
+          const el = track.attach();
           if (track.kind === Track.Kind.Audio) {
-            const el = track.attach();
             el.autoplay = true;
             audioContainerRef.current?.appendChild(el);
+          } else if (track.kind === Track.Kind.Video) {
+            el.className = "w-full aspect-video rounded-xl object-cover bg-black";
+            videoContainerRef.current?.appendChild(el);
           }
         });
         room.on(RoomEvent.TrackUnsubscribed, (track) => {
@@ -260,6 +267,30 @@ export default function LiveAudioRoomPage() {
       // Permission denied or device unavailable - state simply doesn't flip.
     } finally {
       setMicBusy(false);
+    }
+  };
+
+  const toggleCamera = async () => {
+    const room = livekitRoomRef.current;
+    if (!room || camBusy || !canPublish(detail?.myRole ?? null)) return;
+    setCamBusy(true);
+    try {
+      const nextCameraOff = camEnabled;
+      const res = await fetch(`/api/live-audio/rooms/${roomId}/camera`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cameraOff: nextCameraOff }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error || "Camera update failed");
+      await room.disconnect();
+      await room.connect(data.livekitUrl, data.token);
+      await room.localParticipant.setCameraEnabled(!nextCameraOff);
+      setCamEnabled(!nextCameraOff);
+    } catch {
+      // Keep the previous UI state if permissions or the camera device fail.
+    } finally {
+      setCamBusy(false);
     }
   };
 
@@ -420,6 +451,7 @@ export default function LiveAudioRoomPage() {
   return (
     <div className={`max-w-2xl mx-auto px-4 py-6 ${showLivePanels ? "pb-44" : "pb-28"}`}>
       <div ref={audioContainerRef} className="hidden" aria-hidden="true" />
+      <div ref={videoContainerRef} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4" aria-label="Live video participants" />
 
       <button
         type="button"
@@ -584,6 +616,17 @@ export default function LiveAudioRoomPage() {
         )}
         <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
           {iCanPublish ? (
+            <>
+            <button
+              type="button"
+              onClick={toggleCamera}
+              disabled={camBusy || connection !== "connected"}
+              aria-label={camEnabled ? t("liveVideo.cameraOffSelf") : t("liveVideo.cameraOnSelf")}
+              className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full font-semibold text-sm transition disabled:opacity-50 ${camEnabled ? "bg-gray-900 text-white dark:bg-white dark:text-gray-900" : "bg-duskvorn-red text-white"}`}
+            >
+              {camEnabled ? <VideoIcon className="w-4 h-4" /> : <VideoOff className="w-4 h-4" />}
+              {camEnabled ? t("liveVideo.cameraOffSelf") : t("liveVideo.cameraOnSelf")}
+            </button>
             <button
               type="button"
               onClick={toggleMic}
@@ -598,6 +641,7 @@ export default function LiveAudioRoomPage() {
               {micEnabled ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
               {micEnabled ? t("liveAudio.muteSelf") : t("liveAudio.unmuteSelf")}
             </button>
+            </>
           ) : requestSent ? (
             <span className="text-sm text-gray-500 dark:text-gray-400">{t("liveAudio.requestSent")}</span>
           ) : (
