@@ -158,7 +158,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         # Otherwise Record<TranslationKey, string> still requires hundreds
         # of keys that the guarded cleanup intentionally deletes.
         type_region, retired_type_keys = re.subn(
-            r'(?m)^[ \t]*\|[ \t]*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"',
+            r'\s*\|\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"',
             "",
             type_region,
             flags=re.IGNORECASE,
