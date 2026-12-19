@@ -2397,11 +2397,6 @@ export const FAQ_CONFIG: PageConfig = {
       title: ["faq.digitalIdentity.q"],
       body: [P("faq.digitalIdentity.p1"), P("faq.digitalIdentity.p2"), P("faq.digitalIdentity.note")],
     },
-    {
-      id: "zrp-token",
-      title: ["faq.zrpToken.q"],
-      body: [P("faq.zrpToken.p1"), P("faq.zrpToken.p2"), CALLOUT("faq.zrpToken.calloutBold", "faq.zrpToken.calloutText")],
-    },
     // ── Administration ──
     {
       id: "admin-roles",
