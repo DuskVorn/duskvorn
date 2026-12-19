@@ -286,6 +286,7 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
             ("zrpNews", "duskVornNews"),
             ("learnAboutZrp", "learnAboutDuskVorn"),
             ("whatIsZrp", "whatIsDuskVorn"),
+            ("suggestionWhatIsZrp", "suggestionWhatIsDuskVorn"),
             ("ctaAboutZrp", "ctaAboutDuskVorn"),
             ("web3Zrp", "web3DuskVorn"),
             ("backToZrp", "backToDuskVorn"),
