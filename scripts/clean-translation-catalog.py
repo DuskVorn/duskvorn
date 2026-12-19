@@ -6,7 +6,8 @@ copy are rewritten. Locale identifiers, translated values, interpolation
 placeholders, email addresses, and API contract identifiers are preserved. The runtime
 normalizers are removed only after the catalog has passed the 49-locale
 guard and has been normalized. The pass is idempotent and regenerates the
-native iOS catalog from the shared 49-language source of truth.
+native iOS catalog from the shared 49-language source of truth. The
+native XCTest target imports the same DuskVorn app module as the project.
 """
 from __future__ import annotations
 
