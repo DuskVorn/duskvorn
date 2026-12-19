@@ -79,6 +79,7 @@ final class RegisterViewModel: ObservableObject {
                     username: username.trimmingCharacters(in: .whitespacesAndNewlines),
                     email: trimmedEmail,
                     password: password,
+                    ageConfirmed: termsAccepted,
                     termsAccepted: termsAccepted
                 )
             )
