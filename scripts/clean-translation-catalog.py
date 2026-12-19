@@ -107,14 +107,15 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     old_milestone_key = '"profile.milestoneYearsOnZRP":'
     new_milestone_key = '"profile.milestoneYearsOnDuskVorn":'
     old_milestone_count = region.count(old_milestone_key)
-    if old_milestone_count != 49:
+    if old_milestone_count not in (0, 49):
         raise ValueError(
-            "expected profile.milestoneYearsOnZRP once in each of 49 locales; "
+            "expected profile.milestoneYearsOnZRP either in all 49 locales or none; "
             f"found {old_milestone_count}"
         )
-    if new_milestone_key in region:
-        raise ValueError("profile.milestoneYearsOnDuskVorn already exists; refusing to overwrite")
-    region = region.replace(old_milestone_key, new_milestone_key)
+    if old_milestone_count == 49:
+        if new_milestone_key in region:
+            raise ValueError("profile.milestoneYearsOnDuskVorn already exists; refusing to overwrite")
+        region = region.replace(old_milestone_key, new_milestone_key)
 
     # All adminLaunchpad and ZRP-token FAQ keys are orphaned: the only
     # status label still used by announcements is switched to the existing
@@ -125,9 +126,9 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         region,
         flags=re.IGNORECASE | re.MULTILINE,
     )
-    if retired_keys < 49:
+    if 0 < retired_keys < 49:
         raise ValueError(
-            "expected to retire token-launch-only translation keys across all locales; "
+            "expected retired token-launch translation keys to cover all locales; "
             f"only {retired_keys} entries were found"
         )
 
