@@ -14,7 +14,7 @@ enum DuskVornSpacing {
 }
 
 @available(*, deprecated, renamed: "DuskVornMetrics")
-typealias ZrpMetrics = DuskVornMetrics
+typealias DuskVornMetrics = DuskVornMetrics
 
 enum DuskVornRadius {
     static let sm: CGFloat = 8
@@ -24,9 +24,9 @@ enum DuskVornRadius {
 }
 
 @available(*, deprecated, renamed: "DuskVornSpacing")
-typealias ZrpSpacing = DuskVornSpacing
+typealias DuskVornSpacing = DuskVornSpacing
 @available(*, deprecated, renamed: "DuskVornRadius")
-typealias ZrpRadius = DuskVornRadius
+typealias DuskVornRadius = DuskVornRadius
 
 enum DuskVornMetrics {
     /// Apple's Human Interface Guidelines minimum hit target. Every tap
