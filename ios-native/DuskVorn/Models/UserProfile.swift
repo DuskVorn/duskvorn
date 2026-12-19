@@ -135,7 +135,7 @@ struct ProfileMilestone: Decodable, Equatable, Identifiable {
     /// Chinese; showing nothing is better than showing that.
     var titleKey: L10nKey? {
         switch key {
-        case "years_on_duskvorn": return .profileMilestoneYearsOnDuskVorn
+        case "years_on_duskvorn": return .profileMilestoneYearsOnZRP
         case "six_months": return .profileMilestoneSixMonths
         case "new_member": return .profileMilestoneNewMember
         case "posts_500": return .profileMilestonePosts500

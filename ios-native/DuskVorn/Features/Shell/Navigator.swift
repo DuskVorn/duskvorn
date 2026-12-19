@@ -90,6 +90,9 @@ enum Route: Hashable {
     /// feed (`GET /api/discover`), a distinct backend concern from
     /// Search's own "Discover" pre-search state despite the shared name.
     case discover
+    /// Unified DuskVorn Live hub. Audio and video room destinations remain
+    /// separate during the compatibility-preserving migration.
+    case live
     /// DuskVorn Live Audio - LiveKit-backed audio rooms (Twitter Spaces/
     /// Clubhouse-style), paid-gated to pro/business/enterprise server-side.
     case liveAudio
