@@ -73,6 +73,11 @@ interface GeographyData {
     byRegion: CountBucket[];
     newUsersByCountry: CountBucket[];
     unknownCountryCount: number;
+    totalUsers: number;
+    knownCountryCount: number;
+    countryCoveragePercent: number;
+    unknownSignupCountryCount: number;
+    signupCountryCoveragePercent: number;
   };
   acquisition: { bySource: CountBucket[] };
   platform: { byPlatform: CountBucket[] };
@@ -294,6 +299,13 @@ export default function AnalyticsPage() {
             <Globe className="w-5 h-5 text-duskvorn-red" />
             {t("analytics.geographyTitle")}
           </h2>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"><p className="text-xs text-gray-500 dark:text-gray-400">Country coverage</p><p className="text-2xl font-bold text-gray-900 dark:text-white">{geo.geography.countryCoveragePercent}%</p><p className="text-xs text-gray-500 dark:text-gray-400">{geo.geography.knownCountryCount} / {geo.geography.totalUsers} users</p></div>
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"><p className="text-xs text-gray-500 dark:text-gray-400">Unknown current country</p><p className="text-2xl font-bold text-gray-900 dark:text-white">{geo.geography.unknownCountryCount}</p><p className="text-xs text-gray-500 dark:text-gray-400">Profile country not provided</p></div>
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"><p className="text-xs text-gray-500 dark:text-gray-400">Signup country coverage</p><p className="text-2xl font-bold text-gray-900 dark:text-white">{geo.geography.signupCountryCoveragePercent}%</p><p className="text-xs text-gray-500 dark:text-gray-400">Country estimated at registration</p></div>
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"><p className="text-xs text-gray-500 dark:text-gray-400">Unknown signup country</p><p className="text-2xl font-bold text-gray-900 dark:text-white">{geo.geography.unknownSignupCountryCount}</p><p className="text-xs text-gray-500 dark:text-gray-400">VPN, proxy or unresolvable IP may apply</p></div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4">

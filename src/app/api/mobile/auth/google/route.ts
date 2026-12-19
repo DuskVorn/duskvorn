@@ -3,7 +3,7 @@ import { encode } from "next-auth/jwt";
 import { OAuth2Client } from "google-auth-library";
 import { getFeatureStatus } from "@/lib/permissions";
 import { findOrCreateOAuthUser } from "@/lib/auth";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, getRequestIp } from "@/lib/rate-limit";
 
 // 30 days, matching NextAuth's own default session.maxAge and the
 // same value /api/mobile/auth/login/route.ts uses - a token minted
@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid Google sign-in token" }, { status: 401 });
   }
 
-  const user = await findOrCreateOAuthUser(payload.email, payload.name, payload.picture);
+  const user = await findOrCreateOAuthUser(payload.email, payload.name, payload.picture, getRequestIp(req));
 
   if (!user) {
     return NextResponse.json({ error: "This account has been suspended" }, { status: 403 });
