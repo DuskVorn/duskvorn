@@ -153,7 +153,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # Type-key replacements change the source length; recalculate object
     # boundaries before slicing the locale dictionaries.
     object_start = source.find("{", source.find("export const translations"))
-    export_end = source.find("\\nexport type { TranslationKey }", object_start)
+    export_end = source.find("\nexport type { TranslationKey }", object_start)
     if object_start < 0 or export_end < 0:
         raise ValueError("translation object boundaries changed unexpectedly")
 
