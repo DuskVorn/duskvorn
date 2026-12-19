@@ -71,6 +71,8 @@ export interface MintTokenParams {
   /** Shown to other participants; never used for authorization. */
   displayName: string;
   role: LiveAudioParticipantRole;
+  isMuted?: boolean;
+  isCameraOff?: boolean;
 }
 
 /**
@@ -89,6 +91,12 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
   const { roomId, userId, displayName, role } = params;
   const isElevated = role === "HOST" || role === "MODERATOR";
   const canPublish = isElevated || role === "SPEAKER";
+  const canPublishSources = canPublish
+    ? [
+        ...(!params.isMuted ? ["microphone" as const] : []),
+        ...(params.isCameraOff === false ? ["camera" as const] : []),
+      ]
+    : [];
 
   const token = new AccessToken(config.apiKey, config.apiSecret, {
     identity: userId,
@@ -100,6 +108,7 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
     room: roomId,
     roomJoin: true,
     canPublish,
+    canPublishSources,
     canSubscribe: true,
     // Only a room-authority role may administer the room at the media
     // layer (LiveKit-level force-mute/remove) - defense in depth on top
