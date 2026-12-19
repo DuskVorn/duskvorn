@@ -69,8 +69,6 @@
     "@capacitor/cli": "^8.5.0",
     "@capacitor/ios": "^8.5.0",
     "@types/bcryptjs": "^2.4.6",
-    "@types/bn.js": "^5.2.0",
-    "ts-node": "^10.9.2",
     "@types/geoip-lite": "^1.4.4",
     "@types/node": "^20.0.0",
     "@types/pg": "^8.23.1",
