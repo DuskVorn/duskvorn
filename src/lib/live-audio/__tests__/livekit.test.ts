@@ -138,8 +138,9 @@ describe("Live Audio / LiveKit integration", () => {
       });
       const verifier = new TokenVerifier(TEST_API_KEY, TEST_API_SECRET);
       const claims = await verifier.verify(token!);
-      expect(claims.video?.canPublish).toBe(true);
+      expect(claims.video?.canPublish).toBe(false);
       expect(claims.video?.canPublishSources).toEqual([]);
+      expect(claims.video?.canPublishData).toBe(true);
     });
 
     it("a HOST token carries both canPublish and roomAdmin", async () => {
