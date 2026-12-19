@@ -2639,4 +2639,8 @@
         <item quantity="other">%1$d monety</item>
     </plurals>
     <string name="child_safety_standards">Standardy bezpieczeństwa dzieci</string>
+    <string name="nav_live">Na żywo</string>
+    <string name="live_hub_subtitle">Wybierz sposób połączenia. Uruchom pokój tylko audio lub pokój wideo z kamerą.</string>
+    <string name="live_hub_audio_description">Transmituj na żywo swoim głosem. Kamera pozostaje wyłączona.</string>
+    <string name="live_hub_video_description">Transmituj na żywo z kamerą i mikrofonem.</string>
 </resources>
