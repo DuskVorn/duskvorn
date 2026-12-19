@@ -2638,4 +2638,8 @@ Túto akciu nemožno vrátiť späť.</string>
         <item quantity="other">%1$d mincí</item>
     </plurals>
     <string name="child_safety_standards">Normy bezpečnosti detí</string>
+    <string name="nav_live">Naživo</string>
+    <string name="live_hub_subtitle">Vyberte si spôsob pripojenia. Spustite iba zvukovú miestnosť alebo video miestnosť s kamerou.</string>
+    <string name="live_hub_audio_description">Vysielajte naživo svojím hlasom. Kamera zostane vypnutá.</string>
+    <string name="live_hub_video_description">Vysielajte naživo pomocou kamery a mikrofónu.</string>
 </resources>
