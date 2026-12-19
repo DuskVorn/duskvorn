@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d новчића</item>
     </plurals>
     <string name="child_safety_standards">Стандарди безбедности деце</string>
+    <string name="nav_live">Уживо</string>
+    <string name="live_hub_subtitle">Изаберите како желите да се повежете. Покрените аудио собу или видео собу са камером.</string>
+    <string name="live_hub_audio_description">Емитујте уживо својим гласом. Камера остаје искључена.</string>
+    <string name="live_hub_video_description">Емитујте уживо камером и микрофоном.</string>
 </resources>

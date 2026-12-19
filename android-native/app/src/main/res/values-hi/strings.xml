@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d कॉइन</item>
     </plurals>
     <string name="child_safety_standards">बाल सुरक्षा मानक</string>
+    <string name="nav_live">लाइव</string>
+    <string name="live_hub_subtitle">चुनें कि आप कैसे जुड़ना चाहते हैं। केवल ऑडियो रूम या कैमरे वाला वीडियो रूम शुरू करें।</string>
+    <string name="live_hub_audio_description">अपनी आवाज़ के साथ लाइव जाएँ। आपका कैमरा बंद रहेगा।</string>
+    <string name="live_hub_video_description">अपने कैमरे और माइक्रोफ़ोन के साथ लाइव जाएँ।</string>
 </resources>

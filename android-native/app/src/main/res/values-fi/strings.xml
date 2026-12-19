@@ -2624,4 +2624,8 @@
         <item quantity="other">%1$d kolikkoa</item>
     </plurals>
     <string name="child_safety_standards">Lasten turvallisuusstandardit</string>
+    <string name="nav_live">Suora lähetys</string>
+    <string name="live_hub_subtitle">Valitse, miten haluat liittyä. Aloita vain ääntä sisältävä huone tai videohuone kameralla.</string>
+    <string name="live_hub_audio_description">Lähetä suoraa ääntä. Kamera pysyy pois päältä.</string>
+    <string name="live_hub_video_description">Lähetä suoraa kuvaa kameralla ja mikrofonilla.</string>
 </resources>

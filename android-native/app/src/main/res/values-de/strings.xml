@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d Münzen</item>
     </plurals>
     <string name="child_safety_standards">Kinderschutzstandards</string>
+    <string name="nav_live">Live-Bereiche</string>
+    <string name="live_hub_subtitle">Wähle, wie du dich verbinden möchtest. Starte einen Audio-Raum oder einen Video-Raum mit Kamera.</string>
+    <string name="live_hub_audio_description">Sende live mit deiner Stimme. Deine Kamera bleibt ausgeschaltet.</string>
+    <string name="live_hub_video_description">Sende live mit Kamera und Mikrofon.</string>
 </resources>

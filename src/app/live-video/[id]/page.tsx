@@ -143,9 +143,15 @@ export default function LiveVideoRoomPage() {
     };
     const onCameraChanged = (payload: { userId: string; isCameraOff: boolean }) => {
       loadDetail();
-      if (payload.userId === myUserId && payload.isCameraOff) {
-        livekitRoomRef.current?.localParticipant.setCameraEnabled(false).catch(() => {});
-        setCamEnabled(false);
+      if (payload.userId === myUserId) {
+        if (payload.isCameraOff) {
+          livekitRoomRef.current?.localParticipant.setCameraEnabled(false).catch(() => {});
+          setCamEnabled(false);
+        } else {
+          // A moderator may have restored camera permission. Refresh the
+          // participant token before the local camera is enabled again.
+          void reconnectWithFreshToken();
+        }
       }
     };
     const onRoomEnded = () => {
@@ -304,11 +310,19 @@ export default function LiveVideoRoomPage() {
 
   const toggleCamera = async () => {
     const room = livekitRoomRef.current;
-    if (!room || camBusy) return;
+    if (!room || camBusy || !canPublish(detail?.myRole ?? null)) return;
     setCamBusy(true);
     try {
-      await room.localParticipant.setCameraEnabled(!camEnabled);
-      setCamEnabled(!camEnabled);
+      // Camera state is persisted before the fresh token is issued. The
+      // server grants microphone and camera independently; reconnecting
+      // applies the updated camera source permission without changing
+      // the participant's microphone state.
+      const nextCameraOff = camEnabled;
+      const result = await callAction("camera", { cameraOff: nextCameraOff });
+      await room.disconnect();
+      await room.connect(result.livekitUrl, result.token);
+      await room.localParticipant.setCameraEnabled(!nextCameraOff);
+      setCamEnabled(!nextCameraOff);
     } catch {
       // Permission denied or device unavailable - state simply doesn't flip.
     } finally {

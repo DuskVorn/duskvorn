@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d érme</item>
     </plurals>
     <string name="child_safety_standards">Gyermekbiztonsági szabványok</string>
+    <string name="nav_live">Élő</string>
+    <string name="live_hub_subtitle">Válassza ki, hogyan szeretne csatlakozni. Indítson csak hangos szobát vagy kamerás videoszobát.</string>
+    <string name="live_hub_audio_description">Közvetítsen élőben a hangjával. A kamera kikapcsolva marad.</string>
+    <string name="live_hub_video_description">Közvetítsen élőben kamerával és mikrofonnal.</string>
 </resources>

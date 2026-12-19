@@ -2622,4 +2622,8 @@
         <item quantity="other">Sarafu %1$d</item>
     </plurals>
     <string name="child_safety_standards">Viwango vya usalama wa watoto</string>
+    <string name="nav_live">Moja kwa moja</string>
+    <string name="live_hub_subtitle">Chagua jinsi unavyotaka kuunganishwa. Anzisha chumba cha sauti pekee au chumba cha video chenye kamera.</string>
+    <string name="live_hub_audio_description">Tangaza moja kwa moja kwa sauti yako. Kamera itabaki imezimwa.</string>
+    <string name="live_hub_video_description">Tangaza moja kwa moja kwa kamera na maikrofoni yako.</string>
 </resources>

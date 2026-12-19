@@ -2627,4 +2627,8 @@ Seda tegevust ei saa tagasi võtta.</string>
         <item quantity="other">%1$d münti</item>
     </plurals>
     <string name="child_safety_standards">Laste ohutusstandardid</string>
+    <string name="nav_live">Otseülekanne</string>
+    <string name="live_hub_subtitle">Vali, kuidas soovid ühendust võtta. Loo ainult heliga ruum või kaameraga videoruum.</string>
+    <string name="live_hub_audio_description">Alusta otseülekannet oma häälega. Kaamera jääb väljalülitatuks.</string>
+    <string name="live_hub_video_description">Alusta otseülekannet kaamera ja mikrofoniga.</string>
 </resources>

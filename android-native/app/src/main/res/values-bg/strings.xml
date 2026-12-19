@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d монети</item>
     </plurals>
     <string name="child_safety_standards">Стандарти за безопасност на децата</string>
+    <string name="nav_live">На живо</string>
+    <string name="live_hub_subtitle">Изберете как искате да се свържете. Създайте аудио стая или видео стая с камера.</string>
+    <string name="live_hub_audio_description">Излъчвайте на живо с гласа си. Камерата остава изключена.</string>
+    <string name="live_hub_video_description">Излъчвайте на живо с камера и микрофон.</string>
 </resources>

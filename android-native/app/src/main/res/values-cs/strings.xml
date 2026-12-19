@@ -2639,4 +2639,8 @@
         <item quantity="other">%1$d mincí</item>
     </plurals>
     <string name="child_safety_standards">Standardy bezpečnosti dětí</string>
+    <string name="nav_live">Živě</string>
+    <string name="live_hub_subtitle">Vyberte, jak se chcete spojit. Spusťte pouze zvukovou místnost nebo video místnost s kamerou.</string>
+    <string name="live_hub_audio_description">Vysílejte živě svým hlasem. Kamera zůstane vypnutá.</string>
+    <string name="live_hub_video_description">Vysílejte živě pomocí kamery a mikrofonu.</string>
 </resources>

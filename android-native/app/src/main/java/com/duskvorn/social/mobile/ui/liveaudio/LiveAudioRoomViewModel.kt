@@ -54,6 +54,8 @@ data class LiveAudioRoomUiState(
     val myRole: String? = null,
     val myUserId: String? = null,
     val isMicOn: Boolean = false,
+    val isCameraOn: Boolean = false,
+    val isCameraBusy: Boolean = false,
     val isMicBusy: Boolean = false,
     val speakingUserIds: Set<String> = emptySet(),
     // Only ever populated from `live-audio:speak-request` events heard
@@ -353,6 +355,24 @@ class LiveAudioRoomViewModel(
             // matching toggleMic's own try/catch on web.
             val ok = runCatching { room.localParticipant.setMicrophoneEnabled(turningOn) }.getOrDefault(false)
             _state.update { it.copy(isMicBusy = false, isMicOn = if (ok) turningOn else it.isMicOn) }
+        }
+    }
+
+    /** Enables camera publishing only after the server persists the state and returns a refreshed LiveKit grant. */
+    fun toggleCamera() {
+        val room = livekitRoom ?: return
+        val current = _state.value
+        if (current.isCameraBusy || !canPublishLiveAudio(current.myRole)) return
+        val turningOn = !current.isCameraOn
+        _state.update { it.copy(isCameraBusy = true) }
+        viewModelScope.launch {
+            repository.setOwnCamera(roomId, cameraOff = !turningOn)
+                .onSuccess { token ->
+                    val connected = runCatching { room.connect(token.livekitUrl, token.token) }.isSuccess
+                    val enabled = connected && runCatching { room.localParticipant.setCameraEnabled(turningOn) }.isSuccess
+                    _state.update { it.copy(isCameraBusy = false, isCameraOn = enabled && turningOn) }
+                }
+                .onFailure { error -> _state.update { it.copy(isCameraBusy = false, actionError = error.message) } }
         }
     }
 

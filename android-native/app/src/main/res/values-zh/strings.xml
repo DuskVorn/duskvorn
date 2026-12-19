@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d 个金币</item>
     </plurals>
     <string name="child_safety_standards">儿童安全标准</string>
+    <string name="nav_live">直播</string>
+    <string name="live_hub_subtitle">选择您希望的连接方式。开启纯音频房间或带摄像头的视频房间。</string>
+    <string name="live_hub_audio_description">使用您的声音进行直播。摄像头将保持关闭。</string>
+    <string name="live_hub_video_description">使用摄像头和麦克风进行直播。</string>
 </resources>

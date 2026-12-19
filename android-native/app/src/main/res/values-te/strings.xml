@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d కాయిన్లు</item>
     </plurals>
     <string name="child_safety_standards">పిల్లల భద్రతా ప్రమాణాలు</string>
+    <string name="nav_live">ప్రత్యక్షం</string>
+    <string name="live_hub_subtitle">మీరు ఎలా కనెక్ట్ కావాలనుకుంటున్నారో ఎంచుకోండి. ఆడియో మాత్రమే గది లేదా కెమెరాతో వీడియో గదిని ప్రారంభించండి.</string>
+    <string name="live_hub_audio_description">మీ స్వరంతో ప్రత్యక్ష ప్రసారం చేయండి. కెమెరా ఆఫ్‌లో ఉంటుంది.</string>
+    <string name="live_hub_video_description">కెమెరా మరియు మైక్రోఫోన్‌తో ప్రత్యక్ష ప్రసారం చేయండి.</string>
 </resources>

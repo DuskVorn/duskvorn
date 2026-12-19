@@ -327,7 +327,7 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
     // the host is seeded as HOST at room creation and never goes
     // through this path; a rejoin keeps whatever role the row already
     // had, same as Live Audio.
-    create: { roomId, userId, role: "LISTENER" },
+    create: { roomId, userId, role: "LISTENER", isCameraOff: true },
     update: { leftAt: null },
   });
 
@@ -338,7 +338,10 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
   // covers both audio AND video tracks, so a role that can publish in
   // a Live Audio room can equally publish camera+mic in a Live Video
   // room with no new token logic needed.
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role: participant.role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveVideoErrors.notConfigured();
 
   emitToLiveVideoRoom(roomId, "live-video:participant-joined", {
@@ -347,6 +350,34 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
   });
 
   return { participant: { role: participant.role }, token, livekitUrl: config.url };
+}
+
+/**
+ * Persists the caller's own camera state and returns a refreshed token.
+ * Camera permissions are independent of microphone mute.
+ */
+export async function setOwnCamera(roomId: string, userId: string, cameraOff: boolean): Promise<{ token: string; livekitUrl: string }> {
+  await requireLiveVideoAccess(userId);
+  const room = await getRoomOrThrow(roomId);
+  if (room.status !== "LIVE") throw LiveVideoErrors.roomNotLive();
+
+  const participant = await prisma.liveVideoParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true },
+  });
+  if (!participant) throw LiveVideoErrors.notParticipant();
+  if (participant.role === "LISTENER") {
+    throw LiveVideoErrors.forbidden("You must be a speaker to enable your camera.");
+  }
+
+  const updated = await prisma.liveVideoParticipant.updateMany({
+    where: activeParticipantWhere(roomId, userId),
+    data: { isCameraOff: cameraOff },
+  });
+  if (updated.count !== 1) throw LiveVideoErrors.notParticipant();
+
+  emitToLiveVideoRoom(roomId, "live-video:camera-changed", { userId, isCameraOff: cameraOff });
+  return reissueToken(roomId, userId);
 }
 
 export async function leaveRoom(roomId: string, userId: string): Promise<void> {
@@ -369,11 +400,17 @@ export async function reissueToken(roomId: string, userId: string): Promise<{ to
   const room = await getRoomOrThrow(roomId);
   if (room.status !== "LIVE") throw LiveVideoErrors.roomNotLive();
 
-  const role = await getMyRole(roomId, userId);
-  if (!role) throw LiveVideoErrors.notParticipant();
+  const participant = await prisma.liveVideoParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true, isMuted: true, isCameraOff: true },
+  });
+  if (!participant) throw LiveVideoErrors.notParticipant();
 
   const displayName = await displayNameFor(userId);
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveVideoErrors.notConfigured();
   return { token, livekitUrl: config.url };
 }

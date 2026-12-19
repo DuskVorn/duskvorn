@@ -2625,4 +2625,8 @@
         <item quantity="other">%1$d munaidas</item>
     </plurals>
     <string name="child_safety_standards">Standards da segirezza per uffants</string>
+    <string name="nav_live">En directa</string>
+    <string name="live_hub_subtitle">Tscherna co che ti vuls connectar. Avra ina stanza per audio u ina stanza da video cun camera.</string>
+    <string name="live_hub_audio_description">Transmetta en directa cun tia vusch. La camera resta stizzada.</string>
+    <string name="live_hub_video_description">Transmetta en directa cun tia camera e tes microfon.</string>
 </resources>

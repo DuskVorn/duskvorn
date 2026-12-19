@@ -5,6 +5,7 @@ import com.duskvorn.social.mobile.network.CreateLiveAudioRoomRequest
 import com.duskvorn.social.mobile.network.CreateLiveAudioRoomResponse
 import com.duskvorn.social.mobile.network.LiveAudioJoinResponse
 import com.duskvorn.social.mobile.network.LiveAudioMuteRequest
+import com.duskvorn.social.mobile.network.LiveAudioCameraRequest
 import com.duskvorn.social.mobile.network.LiveAudioRemoveRequest
 import com.duskvorn.social.mobile.network.LiveAudioRoomDetail
 import com.duskvorn.social.mobile.network.LiveAudioRoomsPage
@@ -70,6 +71,10 @@ class LiveAudioRepository {
 
     suspend fun demote(roomId: String, userId: String): Result<LiveAudioSuccessResponse> = wrap {
         ApiClient.liveAudioApi.demote(roomId, LiveAudioUserIdRequest(userId))
+    }
+
+    suspend fun setOwnCamera(roomId: String, cameraOff: Boolean): Result<LiveAudioTokenResponse> = wrap {
+        ApiClient.liveAudioApi.setCamera(roomId, LiveAudioCameraRequest(cameraOff))
     }
 
     suspend fun mute(roomId: String, userId: String, muted: Boolean): Result<LiveAudioSuccessResponse> = wrap {

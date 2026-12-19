@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d pièces</item>
     </plurals>
     <string name="child_safety_standards">Normes de sécurité des enfants</string>
+    <string name="nav_live">En direct</string>
+    <string name="live_hub_subtitle">Choisissez comment vous souhaitez vous connecter. Ouvrez un salon audio ou un salon vidéo avec caméra.</string>
+    <string name="live_hub_audio_description">Diffusez en direct avec votre voix. Votre caméra reste éteinte.</string>
+    <string name="live_hub_video_description">Diffusez en direct avec votre caméra et votre microphone.</string>
 </resources>

@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d سکه</item>
     </plurals>
     <string name="child_safety_standards">استانداردهای ایمنی کودکان</string>
+    <string name="nav_live">زنده</string>
+    <string name="live_hub_subtitle">روش ارتباط دلخواه خود را انتخاب کنید. اتاق فقط صوتی یا اتاق ویدیویی با دوربین ایجاد کنید.</string>
+    <string name="live_hub_audio_description">با صدای خود پخش زنده داشته باشید. دوربین خاموش می‌ماند.</string>
+    <string name="live_hub_video_description">با دوربین و میکروفون خود پخش زنده داشته باشید.</string>
 </resources>

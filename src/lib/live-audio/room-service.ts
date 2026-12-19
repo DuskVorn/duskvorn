@@ -198,6 +198,7 @@ export async function getRoomForViewer(roomId: string, viewerId: string) {
       select: {
         role: true,
         isMuted: true,
+        isCameraOff: true,
         // Chat-mute is independent of mic-mute; exposed so the chat
         // panel can show moderators each participant's real state.
         isChatMuted: true,
@@ -327,14 +328,17 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
     // rejoin keeps whatever role the row already had (e.g. a SPEAKER
     // whose connection dropped and reconnected keeps SPEAKER, does not
     // get silently demoted).
-    create: { roomId, userId, role: "LISTENER" },
+    create: { roomId, userId, role: "LISTENER", isCameraOff: true },
     update: { leftAt: null },
   });
 
   await bumpPeakCounts(roomId);
 
   const displayName = await displayNameFor(userId);
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role: participant.role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveAudioErrors.notConfigured();
 
   emitToLiveAudioRoom(roomId, "live-audio:participant-joined", {
@@ -343,6 +347,35 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
   });
 
   return { participant: { role: participant.role }, token, livekitUrl: config.url };
+}
+
+/**
+ * Persists the caller's camera state independently from microphone mute.
+ * A fresh token is returned because LiveKit permissions are immutable
+ * within an already-issued token.
+ */
+export async function setOwnCamera(roomId: string, userId: string, cameraOff: boolean): Promise<{ token: string; livekitUrl: string }> {
+  await requireLiveAudioAccess(userId);
+  const room = await getRoomOrThrow(roomId);
+  if (room.status !== "LIVE") throw LiveAudioErrors.roomNotLive();
+
+  const participant = await prisma.liveAudioParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true },
+  });
+  if (!participant) throw LiveAudioErrors.notParticipant();
+  if (participant.role === "LISTENER") {
+    throw LiveAudioErrors.forbidden("You must be a speaker to enable your camera.");
+  }
+
+  const updated = await prisma.liveAudioParticipant.updateMany({
+    where: activeParticipantWhere(roomId, userId),
+    data: { isCameraOff: cameraOff },
+  });
+  if (updated.count !== 1) throw LiveAudioErrors.notParticipant();
+
+  emitToLiveAudioRoom(roomId, "live-audio:camera-changed", { userId, isCameraOff: cameraOff });
+  return reissueToken(roomId, userId);
 }
 
 export async function leaveRoom(roomId: string, userId: string): Promise<void> {
@@ -375,11 +408,17 @@ export async function reissueToken(roomId: string, userId: string): Promise<{ to
   const room = await getRoomOrThrow(roomId);
   if (room.status !== "LIVE") throw LiveAudioErrors.roomNotLive();
 
-  const role = await getMyRole(roomId, userId);
-  if (!role) throw LiveAudioErrors.notParticipant();
+  const participant = await prisma.liveAudioParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true, isMuted: true, isCameraOff: true },
+  });
+  if (!participant) throw LiveAudioErrors.notParticipant();
 
   const displayName = await displayNameFor(userId);
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveAudioErrors.notConfigured();
   return { token, livekitUrl: config.url };
 }

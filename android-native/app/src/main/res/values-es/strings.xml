@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d monedas</item>
     </plurals>
     <string name="child_safety_standards">Normas de seguridad infantil</string>
+    <string name="nav_live">En directo</string>
+    <string name="live_hub_subtitle">Elige cómo quieres conectarte. Inicia una sala solo de audio o una sala de vídeo con cámara.</string>
+    <string name="live_hub_audio_description">Transmite en directo con tu voz. La cámara permanecerá apagada.</string>
+    <string name="live_hub_video_description">Transmite en directo con tu cámara y micrófono.</string>
 </resources>

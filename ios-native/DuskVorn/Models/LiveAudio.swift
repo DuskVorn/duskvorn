@@ -147,6 +147,10 @@ struct LiveAudioUserIdRequest: Encodable {
     let userId: String
 }
 
+struct LiveAudioSelfCameraRequest: Encodable {
+    let cameraOff: Bool
+}
+
 struct LiveAudioMuteRequest: Encodable {
     let userId: String
     let muted: Bool

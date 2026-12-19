@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d koin</item>
     </plurals>
     <string name="child_safety_standards">Standar Keamanan Anak</string>
+    <string name="nav_live">Siaran langsung</string>
+    <string name="live_hub_subtitle">Pilih cara Anda ingin terhubung. Mulai ruang audio saja atau ruang video dengan kamera.</string>
+    <string name="live_hub_audio_description">Siaran langsung dengan suara Anda. Kamera tetap mati.</string>
+    <string name="live_hub_video_description">Siaran langsung dengan kamera dan mikrofon Anda.</string>
 </resources>

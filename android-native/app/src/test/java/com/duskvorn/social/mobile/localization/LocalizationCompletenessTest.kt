@@ -1167,6 +1167,8 @@ class LocalizationCompletenessTest {
             "trust_out_of_100",
         ),
         "ro" to setOf(
+            // "Live" is the established borrowed label for live broadcasts in this locale.
+            "nav_live",
             // "Gaming" is the identical Romanian loanword - Task #4's news
             // category string.
             "news_category_gaming",
@@ -1339,6 +1341,8 @@ class LocalizationCompletenessTest {
             "trust_out_of_100",
         ),
         "da" to setOf(
+            // "Live" is the established borrowed label for live broadcasts in this locale.
+            "nav_live",
             // "Gaming" is the identical Danish loanword - Task #4's news
             // category string.
             "news_category_gaming",
@@ -2023,6 +2027,8 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "tl" to setOf(
+            // "Live" is the established borrowed label for live broadcasts in this locale.
+            "nav_live",
             // "Email"/"Password"/"Media" are identical, widely-used
             // Tagalog loanwords in mainstream Filipino apps (Facebook/
             // Shopee/Lazada PH all show these untranslated), used
@@ -2085,6 +2091,27 @@ class LocalizationCompletenessTest {
 
             val missingPlurals = englishResources.plurals.keys - resources.plurals.keys
             if (missingPlurals.isNotEmpty()) failures += "$lang is missing plurals: $missingPlurals"
+        }
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
+    fun `Live hub resources are translated in every language`() {
+        // These four resources are introduced by the Live experience work.
+        // Keep an explicit gate for them while the stacked PRs land in order.
+        val requiredKeys = setOf(
+            "nav_live",
+            "live_hub_subtitle",
+            "live_hub_audio_description",
+            "live_hub_video_description",
+        )
+        val failures = mutableListOf<String>()
+        for (lang in languages) {
+            val strings = parseStringsXml(File(resDir, "values-$lang/strings.xml")).strings
+            val missing = requiredKeys - strings.keys
+            val empty = requiredKeys.filter { strings[it].isNullOrBlank() }
+            if (missing.isNotEmpty()) failures += "$lang is missing Live hub keys: $missing"
+            if (empty.isNotEmpty()) failures += "$lang has empty Live hub values: $empty"
         }
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
