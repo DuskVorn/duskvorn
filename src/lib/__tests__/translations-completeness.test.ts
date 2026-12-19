@@ -30,10 +30,6 @@ import { translations, SUPPORTED_LANGUAGES } from "@/lib/translations";
 type Dict = Record<string, string>;
 const asDict = (d: unknown) => d as Dict;
 
-// Launchpad has been retired. Its orphaned catalog entries are not shipped UI.
-// Keep key-set parity, but exclude these dead keys from translation-quality gates.
-const isRetiredTranslationKey = (key: string) => /launchpad/i.test(key);
-
 const englishDict = asDict(translations.en);
 const englishKeys = Object.keys(englishDict);
 
@@ -119,17 +115,7 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // - none of which translate - the exact same pattern as the JPEG/MP4
   // format lists above.
   "Web, PWA, Android, iOS",
-  // tokenDetail.* venue-identity badge): deliberately shipped as an
-  // accurate English fallback rather than a mechanically-translated string
-  // that could misstate DuskVorn's real on-chain fee model or a token's real
-  // origin - "accurate in English" over "wrong in the user's own
-  // language", same policy already applied elsewhere in this file. Revisit
-  // once these get real per-language review.
-  "Launch a token on DuskVorn's own bonding curve - tradable immediately, no liquidity needed upfront. DuskVorn charges a creation fee and a small protocol fee on every buy/sell, enforced entirely on-chain.",
-  "DuskVorn's creation fee and trading fees are enforced on-chain and shown above before you confirm - never a surprise after the fact.",
-  "Launched on DuskVorn",
-  "Launched on Pump.fun (legacy)",
-  "DuskVorn direct mint",
+
 ]);
 
 /**
@@ -3031,7 +3017,7 @@ describe("translations dictionary completeness (localization CI gate)", () => {
       const dict = asDict(translations[code]);
       const allowedEmpty = INTENTIONALLY_EMPTY_VALUES[code] ?? new Set<string>();
       const empties = Object.entries(dict)
-        .filter(([k, v]) => (typeof v !== "string" || v.trim().length === 0) && !isRetiredTranslationKey(k) && !allowedEmpty.has(k))
+        .filter(([k, v]) => (typeof v !== "string" || v.trim().length === 0) && !allowedEmpty.has(k))
         .map(([k]) => k);
       expect(empties, `${code} has empty values for: ${empties.slice(0, 20).join(", ")}`).toHaveLength(0);
     }
@@ -3056,7 +3042,6 @@ describe("translations dictionary completeness (localization CI gate)", () => {
       const dict = asDict(translations[code]);
       const cognates = perLanguageCognateSets[code] ?? new Set<string>();
       const unreviewedCopies = englishKeys.filter((k) => {
-        if (isRetiredTranslationKey(k)) return false;
         const enValue = englishDict[k];
         const value = dict[k];
         if (value !== enValue) return false;
