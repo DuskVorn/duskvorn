@@ -26,10 +26,15 @@ describe("canonical Live participant contract", () => {
     expect(participant.media.camera).toEqual({ canPublish: true, off: false });
   });
 
-  it("fails closed for camera publishing in audio-origin rooms until camera state is persisted", () => {
-    const participant = toLiveParticipantContract(base, "AUDIO");
+  it("supports camera publishing in an audio-origin room once camera state is enabled", () => {
+    const participant = toLiveParticipantContract({ ...base, isCameraOff: false }, "AUDIO");
 
     expect(participant.media.microphone.canPublish).toBe(true);
+    expect(participant.media.camera).toEqual({ canPublish: true, off: false });
+  });
+
+  it("fails closed when camera state is absent from a legacy participant row", () => {
+    const participant = toLiveParticipantContract(base, "AUDIO");
     expect(participant.media.camera).toEqual({ canPublish: false, off: true });
   });
 
