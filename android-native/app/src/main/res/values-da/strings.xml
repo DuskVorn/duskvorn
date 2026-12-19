@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d mønter</item>
     </plurals>
     <string name="child_safety_standards">Standarder for børns sikkerhed</string>
+    <string name="nav_live">Live</string>
+    <string name="live_hub_subtitle">Vælg, hvordan du vil oprette forbindelse. Start et lydrum eller et videorum med kamera.</string>
+    <string name="live_hub_audio_description">Gå live med din stemme. Dit kamera forbliver slukket.</string>
+    <string name="live_hub_video_description">Gå live med dit kamera og din mikrofon.</string>
 </resources>
