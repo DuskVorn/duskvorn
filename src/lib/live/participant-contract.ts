@@ -47,10 +47,9 @@ const PUBLISHER_ROLES: ReadonlySet<LiveParticipantRole> = new Set([
 ]);
 
 /**
- * A listener cannot publish either track. For an audio-origin room,
- * cameraOff defaults to true until that room's participant storage and
- * moderation path explicitly support camera state. This prevents a
- * newly joined audio participant from unexpectedly publishing video.
+ * A listener cannot publish either track. Older rows that do not yet
+ * expose camera state fail closed with the camera off; the additive
+ * Prisma field now persists this state for audio-origin rooms too.
  */
 export function toLiveParticipantContract(
   row: LiveParticipantRow,
