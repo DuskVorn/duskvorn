@@ -102,6 +102,33 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             f"expected exactly 49 unique locale dictionaries; found {len(locale_codes)}"
         )
 
+    # The retired Launchpad left orphaned strings in every locale. The one
+    # still referenced by the announcements UI was mis-namespaced; rename it
+    # before pruning the remaining Launchpad-only entries.
+    legacy_status_key = '"adminLaunchpad.statusFailed":'
+    current_status_key = '"adminAnnouncements.statusFailed":'
+    legacy_status_count = region.count(legacy_status_key)
+    if legacy_status_count != 49:
+        raise ValueError(
+            "expected adminLaunchpad.statusFailed once in each of 49 locales; "
+            f"found {legacy_status_count}"
+        )
+    if current_status_key in region:
+        raise ValueError("adminAnnouncements.statusFailed already exists; refusing to overwrite")
+    region = region.replace(legacy_status_key, current_status_key)
+
+    region, retired_keys = re.subn(
+        r'^\\s*"[^"\\n]*launchpad[^"\\n]*"\\s*:\\s*.*(?:\\n|$)',
+        "",
+        region,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if retired_keys < 49:
+        raise ValueError(
+            "expected to retire Launchpad-only translation keys across all locales; "
+            f"only {retired_keys} entries were found"
+        )
+
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
 
