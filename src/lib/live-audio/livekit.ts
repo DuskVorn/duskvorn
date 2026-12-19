@@ -91,8 +91,8 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
 
   const { roomId, userId, displayName, role } = params;
   const isElevated = role === "HOST" || role === "MODERATOR";
-  const canPublish = isElevated || role === "SPEAKER";
-  const canPublishSources = canPublish
+  const canPublishRole = isElevated || role === "SPEAKER";
+  const canPublishSources = canPublishRole
     ? [
         ...(!params.isMuted ? ["microphone" as TrackSource] : []),
         ...(params.isCameraOff === false ? ["camera" as TrackSource] : []),
@@ -108,7 +108,11 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
   token.addGrant({
     room: roomId,
     roomJoin: true,
-    canPublish,
+    // An empty canPublishSources list means unrestricted publishing in
+    // LiveKit clients, so deny track publishing explicitly when both
+    // media tracks are disabled while keeping data-channel permissions
+    // independent for reactions/control messages.
+    canPublish: canPublishRole && canPublishSources.length > 0,
     canPublishSources,
     canSubscribe: true,
     // Only a room-authority role may administer the room at the media
@@ -121,7 +125,7 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
     // (POST /speak/request), which is auditable and rate-limited -
     // giving every listener a second, unaudited realtime channel for
     // the same intent isn't needed.
-    canPublishData: canPublish,
+    canPublishData: canPublishRole,
   });
 
   return token.toJwt();
