@@ -2638,4 +2638,8 @@ Tega dejanja ni mogoče razveljaviti.</string>
         <item quantity="other">%1$d kovancev</item>
     </plurals>
     <string name="child_safety_standards">Standardi varnosti otrok</string>
+    <string name="nav_live">V živo</string>
+    <string name="live_hub_subtitle">Izberite, kako se želite povezati. Zaženite samo zvočno sobo ali video sobo s kamero.</string>
+    <string name="live_hub_audio_description">Oddajajte v živo s svojim glasom. Kamera ostane izklopljena.</string>
+    <string name="live_hub_video_description">Oddajajte v živo s kamero in mikrofonom.</string>
 </resources>
