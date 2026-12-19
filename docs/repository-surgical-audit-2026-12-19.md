@@ -1,0 +1,55 @@
+# DuskVorn repository surgical audit
+
+**Audit date:** 2026-12-19  
+**Repository:** `DuskVorn/duskvorn`  
+**Audited baseline:** `main` at `5e7e8933278173b6d2e3b8a1028a934c191a5c9b`  
+**Scope:** tracked Git tree, root architecture, branding references, retired Launchpad remnants, native/mobile project boundaries, and high-risk cleanup candidates.
+
+## Repository inventory
+
+The baseline Git tree contains **3,548 entries: 2,447 files and 1,101 directories**. The tree is not truncated. The repository includes the Next.js/TypeScript web application, Prisma schema and migrations, Redis/realtime services, native Android (Kotlin), native iOS (Swift), Capacitor shells, shared assets, localization resources, tests, scripts, and GitHub Actions workflows.
+
+The central `src/lib/translations.ts` source is approximately **26 MB** and is the shared 49-language source of truth. It is a build/bundle-size optimization candidate, not an unused file.
+
+## Findings and decisions
+
+| Area | Finding | Decision |
+| --- | --- | --- |
+| Launchpad | No Launchpad source directory or Solana program workspace exists in the current tree. Remaining hits were orphaned translation keys, a mis-namespaced announcement status key, a generic URL-validation test fixture, and an obsolete code comment. | Remove retired FAQ/catalog remnants; move the announcement status key into the announcements namespace; keep URL validation coverage using a real internal path. |
+| Solana | Solana libraries are still referenced by wallet linking, creator tips and withdrawal flows. | Preserve. Removing these dependencies would break active wallet/payment functionality, not clean unused Launchpad code. |
+| Capacitor `android/` and `ios/` | README and native build configuration identify these as the existing store shells during the transition to native clients. | Preserve until native Android/iOS releases have fully replaced the current store listings and signing configuration. |
+| Native Android debug keystore | `android-native/debug.keystore` is referenced by the Android build workflow to keep the debug signing fingerprint stable across CI runs. It is not the release signing key. | Preserve for now; do not confuse it with a production signing secret. |
+| Gradle wrappers | Both Android projects carry wrapper files because they are separate Gradle projects. | Preserve both until the Capacitor shells are retired. |
+| Media assets | Large PNG/WebM files under `public/gifts/` and the Open Graph artwork are runtime UI/media assets. | Preserve; file size alone is not evidence of dead code. |
+| Prisma migrations | Migration names and historical schema identifiers retain old project terminology. | Preserve immutable migration history. Never rename or delete applied migrations as a branding cleanup. |
+| API/storage identifiers | Some old prefixes are part of compatibility contracts or persisted client-side keys. | Change only newly issued API-key display prefixes; preserve existing validation and legacy reads/contracts. |
+| Swift source aliases | Legacy `ZrpColor`, `ZrpMetrics`, `ZrpSpacing`, `ZrpRadius`, and `ZrpLog` compatibility aliases had no remaining call-site requirement after updating active references. | Replace active references with DuskVorn types and remove the unused aliases. |
+| Ambassador geography | `ZrpRegion` was an internal type name, not a public API requirement. | Rename to `DuskVornRegion` in its source and consumers. |
+| News crawler | The robots.txt user-agent still advertised the retired brand. | Rename the crawler identity and update its unit/integration fixtures together. |
+
+## Changes in this audit branch
+
+- Replaced native Swift design-token call sites with `DuskVornColor`, `DuskVornMetrics`, `DuskVornSpacing`, and `DuskVornRadius`; removed unused ZRP compatibility aliases.
+- Renamed the ambassador region type to `DuskVornRegion`.
+- Renamed the news crawler user-agent to `DuskVornNewsBot` and updated its tests.
+- Changed newly generated API-key display prefixes to `dusk_`; existing stored API keys continue to be validated by their hashes.
+- Removed the runtime ZRP fallback from the careers page; the 49-language catalog cleanup is run by the dedicated guarded workflow.
+- Removed the retired ZRP-token FAQ from the web FAQ and the native legal/help content model.
+- Removed the obsolete Launchpad URL from a generic URL-validation fixture.
+- Corrected the announcements failure-status translation namespace.
+- Extended the translation cleanup script to rename the announcements key across all 49 locales and prune orphaned Launchpad, ZRP-token FAQ, and token-detail translation entries. The script fails closed if the expected 49-locale key is not present.
+- Removed the retired-key exemption from translation-quality tests so remaining active keys are checked rather than silently excluded.
+
+## Deliberately not deleted
+
+No other file or directory is deleted in this first pass. The apparent candidates inspected above are active assets, current app shells, build inputs, compatibility surfaces, or immutable migration history. A file should be deleted only after reference analysis and platform builds demonstrate that it is unreachable.
+
+## Remaining audit work
+
+1. Run the dedicated 49-locale cleanup workflow and confirm it is idempotent.
+2. Run brand-reference audit, TypeScript, translation completeness, unit/integration tests, Android debug/release builds, and iOS static/native builds.
+3. Continue the file-level reference audit across route handlers, services, platform-specific screens, generated resources, and build configuration; identify truly unreachable modules with import/route/test evidence.
+4. Review dependency usage before removing any package from `package.json` or either native dependency manifest.
+5. Revisit Capacitor shell removal only after the native applications have replaced the published store builds.
+
+This report records verified findings from the tracked Git tree and code search; it does not claim that every one of the 2,447 files has already passed a full semantic review.
