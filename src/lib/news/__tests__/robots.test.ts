@@ -2,12 +2,12 @@ import { describe, it, expect } from "vitest";
 import { isPathAllowed, parseRobots } from "../robots";
 
 describe("parseRobots", () => {
-  it("prefers a group naming ZRPNewsBot over the wildcard group", () => {
+  it("prefers a group naming DuskVornNewsBot over the wildcard group", () => {
     const rules = parseRobots(`
 User-agent: *
 Disallow: /
 
-User-agent: ZRPNewsBot
+User-agent: DuskVornNewsBot
 Disallow: /private
 `);
     expect(rules.disallow).toEqual(["/private"]);
@@ -28,7 +28,7 @@ Disallow: /private
   });
 
   it("applies to several user-agents sharing one group", () => {
-    const rules = parseRobots("User-agent: SomeBot\nUser-agent: ZRPNewsBot\nDisallow: /no\n");
+    const rules = parseRobots("User-agent: SomeBot\nUser-agent: DuskVornNewsBot\nDisallow: /no\n");
     expect(isPathAllowed(rules, "/no/x")).toBe(false);
   });
 
