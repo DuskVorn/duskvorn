@@ -118,7 +118,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     region = region.replace(legacy_status_key, current_status_key)
 
     region, retired_keys = re.subn(
-        r'^\\s*"[^"\\n]*launchpad[^"\\n]*"\\s*:\\s*.*(?:\\n|$)',
+        r'^\s*"[^"\n]*launchpad[^"\n]*"\s*:\s*.*(?:\n|$)',
         "",
         region,
         flags=re.IGNORECASE | re.MULTILINE,
