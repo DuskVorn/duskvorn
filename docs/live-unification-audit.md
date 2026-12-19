@@ -53,3 +53,20 @@ Deleting either room model or rewriting both API trees in one pass would risk ex
 ## Verification status
 
 The branch changes are navigation and hub UI only. Automated CI, TypeScript, Android compilation, iOS compilation, accessibility and end-to-end Live room tests must pass before merge. This document is an implementation audit, not a claim that the full backend unification is complete.
+
+
+## Phase 2: unified backend entry point (compatibility facade)
+
+The follow-up branch adds `GET/POST /api/live/rooms` as a single API entry point:
+
+- `POST` accepts `mediaMode: "AUDIO" | "VIDEO"` and delegates to the existing authoritative room-creation service for that mode.
+- The existing services continue to enforce paid entitlement, title validation, community membership, scheduled-room behavior and participant seeding.
+- `GET` aggregates audio and video discovery in one response and labels each item with `mediaMode`.
+- Pagination cursors remain separate (`audioNextCursor` and `videoNextCursor`) so neither ranking nor existing cursor contracts are silently changed.
+- Existing `/api/live-audio/**` and `/api/live-video/**` endpoints remain in place for clients and older app versions.
+
+This is a backend API unification layer, not yet a single Prisma room table or a shared in-room media session. It deliberately avoids a destructive database migration. The next backend milestone is a shared room identity/participant contract and explicit camera capability for audio-created rooms, followed by native/web client adoption and only then a rehearsed data migration decision.
+
+### Phase 2 verification boundary
+
+The API facade must pass TypeScript/lint and integration tests against Postgres/Redis. Tests must prove both modes preserve their current paywall and visibility rules, invalid modes are rejected, scheduled rooms remain scheduled, and aggregated discovery returns both modes with independent cursors. No production database migration is part of this phase.
