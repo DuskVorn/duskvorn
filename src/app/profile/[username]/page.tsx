@@ -150,6 +150,7 @@ function parseBio(bio: string) {
 // has earned. Only the key -> localized label mapping stays client-side,
 // matching every key computeMilestones() can produce. Every milestone label
 // is present in the shared 49-locale catalog and generated iOS resources.
+// Keep these identifiers stable across the web, Android and native iOS clients.
 const MILESTONE_TRANSLATION_KEYS: Record<string, TranslationKey> = {
   years_on_duskvorn: "profile.milestoneYearsOnDuskVorn",
   six_months: "profile.milestoneSixMonths",
