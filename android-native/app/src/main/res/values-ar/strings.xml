@@ -2686,4 +2686,8 @@
         <item quantity="other">%1$d عملة</item>
     </plurals>
     <string name="child_safety_standards">معايير سلامة الأطفال</string>
+    <string name="nav_live">مباشر</string>
+    <string name="live_hub_subtitle">اختر طريقة التواصل التي تفضلها. استضف غرفة صوتية فقط أو غرفة فيديو مع الكاميرا.</string>
+    <string name="live_hub_audio_description">ابدأ البث بصوتك. ستظل الكاميرا مغلقة.</string>
+    <string name="live_hub_video_description">ابدأ البث باستخدام الكاميرا والميكروفون.</string>
 </resources>
