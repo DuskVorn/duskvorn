@@ -134,7 +134,7 @@ struct TrustPassportView: View {
         HStack(spacing: DuskVornSpacing.xl) {
             stat(.trustStatPosts, value: passport.counts.posts)
             stat(.trustStatFollowers, value: passport.counts.followers)
-            stat(.trustStatOnZrp, value: passport.user.accountAgeMonths)
+            stat(.trustStatOnDuskVorn, value: passport.user.accountAgeMonths)
         }
     }
 
