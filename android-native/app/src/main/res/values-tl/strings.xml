@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d coin</item>
     </plurals>
     <string name="child_safety_standards">Mga Pamantayan sa Kaligtasan ng mga Bata</string>
+    <string name="nav_live">Live</string>
+    <string name="live_hub_subtitle">Piliin kung paano mo gustong kumonekta. Magsimula ng audio-only na kuwarto o video room na may camera.</string>
+    <string name="live_hub_audio_description">Mag-live gamit ang iyong boses. Mananatiling naka-off ang camera.</string>
+    <string name="live_hub_video_description">Mag-live gamit ang iyong camera at mikropono.</string>
 </resources>
