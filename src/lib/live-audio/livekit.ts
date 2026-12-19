@@ -94,8 +94,8 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
   const canPublishRole = isElevated || role === "SPEAKER";
   const canPublishSources = canPublishRole
     ? [
-        ...(!params.isMuted ? ["microphone" as TrackSource] : []),
-        ...(params.isCameraOff === false ? ["camera" as TrackSource] : []),
+        ...(!params.isMuted ? [TrackSource.MICROPHONE] : []),
+        ...(params.isCameraOff === false ? [TrackSource.CAMERA] : []),
       ]
     : [];
 
