@@ -148,7 +148,8 @@ function parseBio(bio: string) {
 // from the API (src/lib/milestones.ts) instead of being recomputed here,
 // so web, Android and iOS can never disagree on which badges a profile
 // has earned. Only the key -> localized label mapping stays client-side,
-// matching every key computeMilestones() can produce.
+// matching every key computeMilestones() can produce. Every milestone label
+// is present in the shared 49-locale catalog and generated iOS resources.
 const MILESTONE_TRANSLATION_KEYS: Record<string, TranslationKey> = {
   years_on_duskvorn: "profile.milestoneYearsOnDuskVorn",
   six_months: "profile.milestoneSixMonths",
