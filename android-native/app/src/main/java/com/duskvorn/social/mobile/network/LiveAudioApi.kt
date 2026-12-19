@@ -104,7 +104,7 @@ data class LiveAudioJoinResponse(
 data class LiveAudioTokenResponse(val token: String, val livekitUrl: String)
 
 data class LiveAudioUserIdRequest(val userId: String)
-data class LiveAudioMuteRequest(val userId: String, val muted: Boolean)
+data class LiveAudioMuteRequest(val userId: String, val muted: Boolean)\ndata class LiveAudioCameraRequest(val cameraOff: Boolean)
 data class LiveAudioRemoveRequest(val userId: String, val reason: String? = null)
 
 data class LiveAudioSuccessResponse(val success: Boolean)
@@ -172,7 +172,7 @@ interface LiveAudioApi {
     @POST("live-audio/rooms/{id}/demote")
     suspend fun demote(@Path("id") roomId: String, @Body request: LiveAudioUserIdRequest): LiveAudioSuccessResponse
 
-    @POST("live-audio/rooms/{id}/mute")
+    @POST("live-audio/rooms/{id}/camera")\n    suspend fun setCamera(@Path("id") roomId: String, @Body request: LiveAudioCameraRequest): LiveAudioTokenResponse\n\n    @POST("live-audio/rooms/{id}/mute")
     suspend fun mute(@Path("id") roomId: String, @Body request: LiveAudioMuteRequest): LiveAudioSuccessResponse
 
     @POST("live-audio/rooms/{id}/remove")
