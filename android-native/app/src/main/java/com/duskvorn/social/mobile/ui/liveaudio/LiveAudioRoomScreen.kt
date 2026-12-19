@@ -433,11 +433,8 @@ private fun LiveAudioConnectedContent(
             isMicBusy = state.isMicBusy,
             isCameraOn = state.isCameraOn,
             isCameraBusy = state.isCameraBusy,
-            isCameraOn = state.isCameraOn,
-            isCameraBusy = state.isCameraBusy,
             speakRequestSent = state.speakRequestSent,
             onToggleMic = onToggleMic,
-            onToggleCamera = viewModel::toggleCamera,
             onToggleCamera = viewModel::toggleCamera,
             onRequestToSpeak = viewModel::requestToSpeak,
         )
