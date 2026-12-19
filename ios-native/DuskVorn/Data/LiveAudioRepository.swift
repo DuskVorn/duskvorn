@@ -18,7 +18,8 @@ protocol LiveAudioRepositoryProtocol: Sendable {
     func cancelRoom(id: String) async throws
     func promote(roomId: String, userId: String) async throws
     func demote(roomId: String, userId: String) async throws
-    func setOwnCamera(roomId: String, cameraOff: Bool) async throws -> LiveAudioTokenResponse\n    func mute(roomId: String, userId: String, muted: Bool) async throws
+    func setOwnCamera(roomId: String, cameraOff: Bool) async throws -> LiveAudioTokenResponse
+    func mute(roomId: String, userId: String, muted: Bool) async throws
     func remove(roomId: String, userId: String, reason: String?) async throws
     func requestToSpeak(roomId: String) async throws
     func approveSpeakRequest(roomId: String, userId: String) async throws
@@ -91,7 +92,14 @@ struct LiveAudioRepository: LiveAudioRepositoryProtocol {
         )
     }
 
-    func setOwnCamera(roomId: String, cameraOff: Bool) async throws -> LiveAudioTokenResponse {\n        try await client.send(try Endpoint.post(\n            "live-audio/rooms/\\(Endpoint.segment(roomId))/camera",\n            body: LiveAudioSelfCameraRequest(cameraOff: cameraOff)\n        ))\n    }\n\n    func mute(roomId: String, userId: String, muted: Bool) async throws {
+    func setOwnCamera(roomId: String, cameraOff: Bool) async throws -> LiveAudioTokenResponse {
+        try await client.send(try Endpoint.post(
+            "live-audio/rooms/\(Endpoint.segment(roomId))/camera",
+            body: LiveAudioSelfCameraRequest(cameraOff: cameraOff)
+        ))
+    }
+
+    func mute(roomId: String, userId: String, muted: Bool) async throws {
         try await client.sendIgnoringResponse(
             try Endpoint.post("live-audio/rooms/\(Endpoint.segment(roomId))/mute", body: LiveAudioMuteRequest(userId: userId, muted: muted))
         )
