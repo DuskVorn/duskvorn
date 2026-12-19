@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d νομίσματα</item>
     </plurals>
     <string name="child_safety_standards">Πρότυπα ασφάλειας παιδιών</string>
+    <string name="nav_live">Ζωντανά</string>
+    <string name="live_hub_subtitle">Επιλέξτε πώς θέλετε να συνδεθείτε. Δημιουργήστε δωμάτιο μόνο ήχου ή δωμάτιο βίντεο με κάμερα.</string>
+    <string name="live_hub_audio_description">Μεταδώστε ζωντανά με τη φωνή σας. Η κάμερα παραμένει απενεργοποιημένη.</string>
+    <string name="live_hub_video_description">Μεταδώστε ζωντανά με την κάμερα και το μικρόφωνό σας.</string>
 </resources>
