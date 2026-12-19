@@ -301,11 +301,14 @@ struct LiveAudioRoomView: View {
                 canPublish: canPublishLiveAudio(viewModel.myRole),
                 isMicOn: viewModel.isMicOn,
                 isMicBusy: viewModel.isMicBusy,
+                isCameraOn: viewModel.isCameraOn,
+                isCameraBusy: viewModel.isCameraBusy,
                 speakRequestSent: viewModel.speakRequestSent,
                 isChatShown: showChat,
                 canGift: !viewModel.amHost,
                 engagement: viewModel.engagement,
                 onToggleMic: { viewModel.toggleMic() },
+                onToggleCamera: { viewModel.toggleCamera() },
                 onRequestToSpeak: { viewModel.requestToSpeak() },
                 onToggleChat: { showChat.toggle() },
                 onGift: { showGifts = true }
@@ -490,11 +493,14 @@ private struct LiveAudioControlBar: View {
     let canPublish: Bool
     let isMicOn: Bool
     let isMicBusy: Bool
+    let isCameraOn: Bool
+    let isCameraBusy: Bool
     let speakRequestSent: Bool
     let isChatShown: Bool
     let canGift: Bool
     let engagement: LiveEngagementViewModel
     let onToggleMic: () -> Void
+    let onToggleCamera: () -> Void
     let onRequestToSpeak: () -> Void
     let onToggleChat: () -> Void
     let onGift: () -> Void
@@ -528,6 +534,18 @@ private struct LiveAudioControlBar: View {
                 }
                 .disabled(isMicBusy)
                 .accessibilityLabel(Text(isMicOn ? L10nKey.liveAudioMuteSelf : L10nKey.liveAudioUnmuteSelf))
+
+                Button(action: onToggleCamera) {
+                    Group {
+                        if isCameraBusy { ProgressView().tint(.white) }
+                        else { Image(systemName: isCameraOn ? "video.fill" : "video.slash.fill")
+                            .foregroundStyle(isCameraOn ? DuskVornColor.onSurface : .white) }
+                    }
+                    .frame(width: 56, height: 56)
+                    .background(isCameraOn ? DuskVornColor.surfaceElevated : DuskVornColor.red, in: Circle())
+                }
+                .disabled(isCameraBusy)
+                .accessibilityLabel(Text(isCameraOn ? "Turn camera off" : "Turn camera on"))
             } else {
                 Button(action: onRequestToSpeak) {
                     Label {
