@@ -92,6 +92,8 @@ final class LiveAudioRoomViewModel: NSObject, ObservableObject {
     @Published private(set) var myRole: String?
     @Published private(set) var myUserId: String?
     @Published private(set) var isMicOn = false
+    @Published private(set) var isCameraOn = false
+    @Published private(set) var isCameraBusy = false
     @Published private(set) var isMicBusy = false
     @Published private(set) var speakingUserIds: Set<String> = []
     @Published var error: String?
@@ -400,6 +402,30 @@ final class LiveAudioRoomViewModel: NSObject, ObservableObject {
             }
             self.isMicBusy = false
             if succeeded { self.isMicOn = turningOn }
+        }
+    }
+
+    // MARK: - Camera
+
+    /// Persist the camera state and obtain a fresh LiveKit grant before publishing video.
+    func toggleCamera() {
+        guard let liveKitRoom, !isCameraBusy, canPublishLiveAudio(myRole) else { return }
+        let turningOn = !isCameraOn
+        isCameraBusy = true
+        Task {
+            do {
+                let token = try await repository.setOwnCamera(roomId: roomId, cameraOff: !turningOn)
+                try await liveKitRoom.connect(url: token.livekitUrl, token: token.token)
+                if turningOn {
+                    _ = try await liveKitRoom.localParticipant.setCamera(enabled: true)
+                } else {
+                    _ = try await liveKitRoom.localParticipant.setCamera(enabled: false)
+                }
+                isCameraOn = turningOn
+            } catch {
+                actionError = roomErrorMessage(error)
+            }
+            isCameraBusy = false
         }
     }
 
