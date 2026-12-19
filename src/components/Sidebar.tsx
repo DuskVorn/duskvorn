@@ -10,7 +10,7 @@ import {
   LayoutDashboard, Settings, Users, Key, LogOut, MoreHorizontal,
   PenSquare, Sun, Moon, Globe, Film, Newspaper, Store, Gamepad2,
   Briefcase, HeartHandshake, Music2, ChevronDown, Sparkles, Rocket,
-  Bot, Info, LifeBuoy, Scale, ListChecks, Megaphone, Zap, Radio, Video,
+  Bot, Info, LifeBuoy, Scale, ListChecks, Megaphone, Zap, Radio,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
