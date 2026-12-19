@@ -2631,4 +2631,8 @@
         <item quantity="other">%1$d monētas</item>
     </plurals>
     <string name="child_safety_standards">Bērnu drošības standarti</string>
+    <string name="nav_live">Tiešraidē</string>
+    <string name="live_hub_subtitle">Izvēlieties, kā vēlaties sazināties. Sāciet tikai audio telpu vai video telpu ar kameru.</string>
+    <string name="live_hub_audio_description">Straumējiet tiešraidē ar savu balsi. Kamera paliek izslēgta.</string>
+    <string name="live_hub_video_description">Straumējiet tiešraidē ar kameru un mikrofonu.</string>
 </resources>
