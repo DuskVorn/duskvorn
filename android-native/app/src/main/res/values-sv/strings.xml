@@ -2627,7 +2627,7 @@
         <item quantity="other">%1$d mynt</item>
     </plurals>
     <string name="child_safety_standards">Standarder för barns säkerhet</string>
-    <string name="nav_live">Live</string>
+    <string name="nav_live">Direktsändning</string>
     <string name="live_hub_subtitle">Välj hur du vill ansluta. Starta ett ljudrum eller ett videorum med kamera.</string>
     <string name="live_hub_audio_description">Sänd live med din röst. Kameran förblir avstängd.</string>
     <string name="live_hub_video_description">Sänd live med kamera och mikrofon.</string>
