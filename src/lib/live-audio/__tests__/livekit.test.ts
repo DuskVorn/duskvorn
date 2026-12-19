@@ -106,7 +106,40 @@ describe("Live Audio / LiveKit integration", () => {
       const verifier = new TokenVerifier(TEST_API_KEY, TEST_API_SECRET);
       const claims = await verifier.verify(token!);
       expect(claims.video?.canPublish).toBe(true);
+      expect(claims.video?.canPublishSources).toEqual(["microphone"]);
       expect(claims.video?.roomAdmin).toBeFalsy();
+    });
+
+    it("a speaker can publish camera and microphone independently when camera is enabled", async () => {
+      const { mintLiveKitToken } = await import("../livekit");
+      const token = await mintLiveKitToken({
+        roomId: "room1",
+        userId: "speaker-camera",
+        displayName: "Speaker Camera",
+        role: "SPEAKER",
+        isMuted: true,
+        isCameraOff: false,
+      });
+      const verifier = new TokenVerifier(TEST_API_KEY, TEST_API_SECRET);
+      const claims = await verifier.verify(token!);
+      expect(claims.video?.canPublish).toBe(true);
+      expect(claims.video?.canPublishSources).toEqual(["camera"]);
+    });
+
+    it("a speaker with camera off and microphone muted receives no media publishing sources", async () => {
+      const { mintLiveKitToken } = await import("../livekit");
+      const token = await mintLiveKitToken({
+        roomId: "room1",
+        userId: "speaker-muted",
+        displayName: "Speaker Muted",
+        role: "SPEAKER",
+        isMuted: true,
+        isCameraOff: true,
+      });
+      const verifier = new TokenVerifier(TEST_API_KEY, TEST_API_SECRET);
+      const claims = await verifier.verify(token!);
+      expect(claims.video?.canPublish).toBe(true);
+      expect(claims.video?.canPublishSources).toEqual([]);
     });
 
     it("a HOST token carries both canPublish and roomAdmin", async () => {
