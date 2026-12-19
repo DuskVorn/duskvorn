@@ -147,7 +147,7 @@ struct AiChatView: View {
 
                 // The website's own two starters, from the same keys.
                 VStack(spacing: DuskVornSpacing.sm) {
-                    suggestion(.aiChatSuggestionWhatIsZrp)
+                    suggestion(.aiChatSuggestionWhatIsDuskVorn)
                     suggestion(.aiChatSuggestionWriteCharity)
                 }
 
