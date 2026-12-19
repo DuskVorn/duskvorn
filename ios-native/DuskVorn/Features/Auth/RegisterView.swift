@@ -200,7 +200,7 @@ struct RegisterView: View {
                     .autocorrectionDisabled()
 
                 VStack(alignment: .leading, spacing: DuskVornSpacing.xs) {
-                    ZrpSecureField(
+                    DuskVornSecureField(
                         prompt: L10n.string(.authCreatePassword),
                         text: $viewModel.password,
                         contentType: .newPassword
