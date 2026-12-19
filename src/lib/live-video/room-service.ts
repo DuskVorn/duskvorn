@@ -327,7 +327,7 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
     // the host is seeded as HOST at room creation and never goes
     // through this path; a rejoin keeps whatever role the row already
     // had, same as Live Audio.
-    create: { roomId, userId, role: "LISTENER" },
+    create: { roomId, userId, role: "LISTENER", isCameraOff: true },
     update: { leftAt: null },
   });
 
@@ -338,7 +338,10 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
   // covers both audio AND video tracks, so a role that can publish in
   // a Live Audio room can equally publish camera+mic in a Live Video
   // room with no new token logic needed.
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role: participant.role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveVideoErrors.notConfigured();
 
   emitToLiveVideoRoom(roomId, "live-video:participant-joined", {
@@ -369,11 +372,17 @@ export async function reissueToken(roomId: string, userId: string): Promise<{ to
   const room = await getRoomOrThrow(roomId);
   if (room.status !== "LIVE") throw LiveVideoErrors.roomNotLive();
 
-  const role = await getMyRole(roomId, userId);
-  if (!role) throw LiveVideoErrors.notParticipant();
+  const participant = await prisma.liveVideoParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true, isMuted: true, isCameraOff: true },
+  });
+  if (!participant) throw LiveVideoErrors.notParticipant();
 
   const displayName = await displayNameFor(userId);
-  const token = await mintLiveKitToken({ roomId, userId, displayName, role });
+  const token = await mintLiveKitToken({
+    roomId, userId, displayName, role: participant.role,
+    isMuted: participant.isMuted, isCameraOff: participant.isCameraOff,
+  });
   if (!token) throw LiveVideoErrors.notConfigured();
   return { token, livekitUrl: config.url };
 }
