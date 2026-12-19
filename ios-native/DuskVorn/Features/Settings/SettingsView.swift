@@ -378,19 +378,19 @@ struct ChangePasswordView: View {
                 // Each field has its own show/hide toggle, so revealing
                 // the new password never reveals the confirmation (or
                 // the current one) with it.
-                ZrpSecureField(
+                DuskVornSecureField(
                     prompt: L10n.string(.settingsCurrentPasswordPlaceholder),
                     text: $current,
                     contentType: .password,
                     label: .settingsCurrentPassword
                 )
-                ZrpSecureField(
+                DuskVornSecureField(
                     prompt: L10n.string(.settingsNewPasswordPlaceholder),
                     text: $newPassword,
                     contentType: .newPassword,
                     label: .settingsNewPassword
                 )
-                ZrpSecureField(
+                DuskVornSecureField(
                     prompt: L10n.string(.settingsConfirmNewPasswordPlaceholder),
                     text: $confirmation,
                     contentType: .newPassword,
