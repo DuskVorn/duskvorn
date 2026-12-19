@@ -36,7 +36,6 @@ struct RegistrationRequest: Encodable, Equatable {
     let username: String
     let email: String
     let password: String
-    let birthdate: String
     let termsAccepted: Bool
 }
 
