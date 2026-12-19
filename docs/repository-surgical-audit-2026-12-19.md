@@ -32,9 +32,11 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 - Replaced native Swift design-token call sites with `DuskVornColor`, `DuskVornMetrics`, `DuskVornSpacing`, and `DuskVornRadius`; removed unused ZRP compatibility aliases.
 - Renamed the ambassador region type to `DuskVornRegion`.
 - Renamed the news crawler user-agent to `DuskVornNewsBot` and updated its tests.
+- Renamed the profile milestone localization key from `profile.milestoneYearsOnZRP` to `profile.milestoneYearsOnDuskVorn` across the 49-language source and native consumers.
 - Changed newly generated API-key display prefixes to `dusk_`; existing stored API keys continue to be validated by their hashes.
 - Removed the runtime ZRP fallback from the careers page; the 49-language catalog cleanup is run by the dedicated guarded workflow.
 - Removed the retired ZRP-token FAQ from the web FAQ and the native legal/help content model.
+- Deleted the one-time empty-Railway-database recovery script and its runbook; they targeted the deleted ZRP-era database and included a guarded `prisma db push --accept-data-loss` operation that has no place in the new DuskVorn database workflow.
 - Removed the obsolete Launchpad URL from a generic URL-validation fixture.
 - Corrected the announcements failure-status translation namespace.
 - Extended the translation cleanup script to rename the announcements key across all 49 locales and prune orphaned Launchpad, ZRP-token FAQ, and token-detail translation entries. The script fails closed if the expected 49-locale key is not present.
