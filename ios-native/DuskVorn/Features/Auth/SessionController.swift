@@ -115,7 +115,7 @@ final class SessionController: ObservableObject {
     func signOut() async {
         // Before the token goes: a socket authenticated as this viewer
         // must not outlive them on a shared device.
-        ZrpSocket.shared.disconnect()
+        DuskVornSocket.shared.disconnect()
         // Before repository.logout() clears the session - the
         // authenticated DELETE /api/push/fcm and /api/push/voip calls
         // this makes would themselves 401 afterward. Matches Android's
