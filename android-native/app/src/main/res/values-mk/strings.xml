@@ -2627,4 +2627,8 @@
         <item quantity="other">%1$d парички</item>
     </plurals>
     <string name="child_safety_standards">Стандарди за безбедност на децата</string>
+    <string name="nav_live">Во живо</string>
+    <string name="live_hub_subtitle">Изберете како сакате да се поврзете. Започнете аудио-соба или видео-соба со камера.</string>
+    <string name="live_hub_audio_description">Емитувајте во живо со вашиот глас. Камерата останува исклучена.</string>
+    <string name="live_hub_video_description">Емитувајте во живо со камера и микрофон.</string>
 </resources>
