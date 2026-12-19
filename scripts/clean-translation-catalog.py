@@ -157,7 +157,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         # Otherwise Record<TranslationKey, string> still requires hundreds
         # of keys that the guarded cleanup intentionally deletes.
         type_region, retired_type_keys = re.subn(
-            r'(?m)^\s*\|\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"',
+            r'(?m)^[ \t]*\|[ \t]*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"',
             "",
             type_region,
             flags=re.IGNORECASE,
@@ -198,7 +198,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # status label still used by announcements is switched to the existing
     # translated adminNewsNetwork.failed key in the two consuming screens.
     region, retired_keys = re.subn(
-        r'^\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"\s*:\s*.*(?:\n|$)',
+        r'^[ \t]*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"[ \t]*:[ \t]*[^\n]*(?:\n|$)',
         "",
         region,
         flags=re.IGNORECASE | re.MULTILINE,
