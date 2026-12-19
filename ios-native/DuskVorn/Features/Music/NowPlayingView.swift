@@ -22,7 +22,7 @@ struct NowPlayingView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: ZrpSpacing.xl) {
+            VStack(spacing: DuskVornSpacing.xl) {
                 artwork
                 titles
                 scrubber
@@ -30,10 +30,10 @@ struct NowPlayingView: View {
                 secondaryControls
                 Spacer(minLength: 0)
             }
-            .padding(ZrpSpacing.xl)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .padding(DuskVornSpacing.xl)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(ZrpColor.background.ignoresSafeArea())
+            .background(DuskVornColor.background.ignoresSafeArea())
             .navigationTitle(Text(.musicPlayerNowPlayingLabel))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -65,31 +65,31 @@ struct NowPlayingView: View {
         TrackArtworkView(
             url: player.current?.artworkURL,
             side: 280,
-            cornerRadius: ZrpRadius.lg
+            cornerRadius: DuskVornRadius.lg
         )
         .shadow(color: .black.opacity(0.25), radius: 20, y: 10)
     }
 
     private var titles: some View {
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             Text(verbatim: player.current?.title ?? "")
                 .font(.title3.weight(.bold))
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
 
             Text(verbatim: player.current?.artistName ?? "")
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .lineLimit(1)
 
             if player.current?.explicit == true {
                 Text(.iosMusicExplicit)
                     .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, ZrpSpacing.sm)
+                    .padding(.horizontal, DuskVornSpacing.sm)
                     .padding(.vertical, 2)
-                    .background(ZrpColor.surfaceHighest)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .background(DuskVornColor.surfaceHighest)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
                     .clipShape(Capsule())
             }
         }
@@ -97,7 +97,7 @@ struct NowPlayingView: View {
     }
 
     private var scrubber: some View {
-        VStack(spacing: ZrpSpacing.xs) {
+        VStack(spacing: DuskVornSpacing.xs) {
             Slider(
                 value: Binding(
                     get: { scrubTarget ?? player.elapsed },
@@ -112,7 +112,7 @@ struct NowPlayingView: View {
                     }
                 }
             )
-            .tint(ZrpColor.red)
+            .tint(DuskVornColor.red)
             // A track with no known duration cannot be scrubbed
             // meaningfully - the slider would span an invented range.
             .disabled(player.duration <= 0)
@@ -123,12 +123,12 @@ struct NowPlayingView: View {
                 Text(verbatim: Self.timeLabel(player.duration))
             }
             .font(.caption2.monospacedDigit())
-            .foregroundStyle(ZrpColor.onSurfaceMuted)
+            .foregroundStyle(DuskVornColor.onSurfaceMuted)
         }
     }
 
     private var transport: some View {
-        HStack(spacing: ZrpSpacing.xxl) {
+        HStack(spacing: DuskVornSpacing.xxl) {
             Button { player.previous() } label: {
                 Image(systemName: "backward.fill").font(.title2)
             }
@@ -137,7 +137,7 @@ struct NowPlayingView: View {
             Button { player.togglePlayPause() } label: {
                 Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                     .font(.system(size: 64))
-                    .foregroundStyle(ZrpColor.red)
+                    .foregroundStyle(DuskVornColor.red)
             }
             .accessibilityLabel(
                 Text(player.isPlaying ? L10nKey.musicCommonPause : L10nKey.musicCommonPlay)
@@ -148,15 +148,15 @@ struct NowPlayingView: View {
             }
             .accessibilityLabel(Text(.musicCommonNext))
         }
-        .foregroundStyle(ZrpColor.onSurface)
-        .frame(minHeight: ZrpMetrics.minTouchTarget)
+        .foregroundStyle(DuskVornColor.onSurface)
+        .frame(minHeight: DuskVornMetrics.minTouchTarget)
     }
 
     private var secondaryControls: some View {
-        HStack(spacing: ZrpSpacing.xxl) {
+        HStack(spacing: DuskVornSpacing.xxl) {
             Button { player.toggleShuffle() } label: {
                 Image(systemName: "shuffle")
-                    .foregroundStyle(player.isShuffled ? ZrpColor.red : ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(player.isShuffled ? DuskVornColor.red : DuskVornColor.onSurfaceMuted)
             }
             .accessibilityLabel(Text(.musicCommonShuffle))
             .accessibilityAddTraits(player.isShuffled ? [.isSelected, .isButton] : .isButton)
@@ -164,7 +164,7 @@ struct NowPlayingView: View {
             Button { player.cycleRepeatMode() } label: {
                 Image(systemName: player.repeatMode == .one ? "repeat.1" : "repeat")
                     .foregroundStyle(
-                        player.repeatMode == .off ? ZrpColor.onSurfaceMuted : ZrpColor.red
+                        player.repeatMode == .off ? DuskVornColor.onSurfaceMuted : DuskVornColor.red
                     )
             }
             .accessibilityLabel(Text(.musicCommonRepeat))
@@ -174,11 +174,11 @@ struct NowPlayingView: View {
             // only control that can enumerate and switch audio routes,
             // and it already reflects what is currently connected.
             RoutePickerButton()
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .accessibilityLabel(Text(.iosMusicAirPlay))
         }
         .font(.title3)
-        .frame(minHeight: ZrpMetrics.minTouchTarget)
+        .frame(minHeight: DuskVornMetrics.minTouchTarget)
     }
 
     /// `m:ss`, or `--:--` when the duration is genuinely unknown - which
