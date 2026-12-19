@@ -150,6 +150,13 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             type_region = type_region.replace(old_token, new_token)
     source = source[:type_start] + type_region + source[type_end:]
 
+    # Type-key replacements change the source length; recalculate object
+    # boundaries before slicing the locale dictionaries.
+    object_start = source.find("{", source.find("export const translations"))
+    export_end = source.find("\\nexport type { TranslationKey }", object_start)
+    if object_start < 0 or export_end < 0:
+        raise ValueError("translation object boundaries changed unexpectedly")
+
     region = source[object_start:export_end]
     locale_codes = re.findall(r"^  ([a-z]{2}): \{$", region, re.MULTILINE)
     if len(locale_codes) != 49 or len(set(locale_codes)) != 49:
