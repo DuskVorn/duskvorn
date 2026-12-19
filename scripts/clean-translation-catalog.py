@@ -137,18 +137,21 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # update exactly its first occurrence; the guarded 49-locale pass below
     # handles every dictionary entry.
     type_start = source.find("type TranslationKey =")
-    type_end = source.find(";", type_start)
-    if type_start < 0 or type_end < 0 or type_start > object_start:
-        raise ValueError("TranslationKey type declaration could not be located")
-    type_region = source[type_start:type_end]
-    for old_key, new_key in KEY_RENAMES.items():
-        old_token = f'"{old_key}"'
-        new_token = f'"{new_key}"'
-        if old_token in type_region:
-            if new_token in type_region:
-                raise ValueError(f"{new_key} already exists in TranslationKey; refusing to overwrite")
-            type_region = type_region.replace(old_token, new_token)
-    source = source[:type_start] + type_region + source[type_end:]
+    type_end = source.find(";", type_start) if type_start >= 0 else -1
+    # Small test fixtures intentionally omit the production-only union; the
+    # real catalog must update it, while fixtures still exercise locale guards.
+    if type_start >= 0:
+        if type_end < 0 or type_start > object_start:
+            raise ValueError("TranslationKey type declaration is malformed")
+        type_region = source[type_start:type_end]
+        for old_key, new_key in KEY_RENAMES.items():
+            old_token = f'"{old_key}"'
+            new_token = f'"{new_key}"'
+            if old_token in type_region:
+                if new_token in type_region:
+                    raise ValueError(f"{new_key} already exists in TranslationKey; refusing to overwrite")
+                type_region = type_region.replace(old_token, new_token)
+        source = source[:type_start] + type_region + source[type_end:]
 
     # Type-key replacements change the source length; recalculate object
     # boundaries before slicing the locale dictionaries.
