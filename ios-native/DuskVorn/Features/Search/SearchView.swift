@@ -516,7 +516,7 @@ struct SearchView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if !viewModel.trending.isEmpty {
-                    section(title: .homeTrendingOnZrp) {
+                    section(title: .homeTrendingOnDuskVorn) {
                         ForEach(viewModel.trending) { hashtag in
                             Button {
                                 navigator.push(.hashtag(tag: hashtag.tag))
