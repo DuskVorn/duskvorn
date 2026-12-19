@@ -1,5 +1,6 @@
 import { AccessToken, WebhookReceiver, type WebhookEvent } from "livekit-server-sdk";
 import type { LiveAudioParticipantRole } from "@prisma/client";
+import type { TrackSource } from "@livekit/protocol";
 
 /*
  * ============================================================
@@ -93,8 +94,8 @@ export async function mintLiveKitToken(params: MintTokenParams): Promise<string 
   const canPublish = isElevated || role === "SPEAKER";
   const canPublishSources = canPublish
     ? [
-        ...(!params.isMuted ? ["microphone" as const] : []),
-        ...(params.isCameraOff === false ? ["camera" as const] : []),
+        ...(!params.isMuted ? ["microphone" as TrackSource] : []),
+        ...(params.isCameraOff === false ? ["camera" as TrackSource] : []),
       ]
     : [];
 
