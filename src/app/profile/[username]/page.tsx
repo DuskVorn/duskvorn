@@ -152,6 +152,7 @@ function parseBio(bio: string) {
 // is present in the shared 49-locale catalog and generated iOS resources.
 // Keep these identifiers stable across the web, Android and native iOS clients. The
 // native app's generated L10nKey cases are derived from this same catalog.
+// XCTest targets import the DuskVorn app module, not a legacy module name.
 const MILESTONE_TRANSLATION_KEYS: Record<string, TranslationKey> = {
   years_on_duskvorn: "profile.milestoneYearsOnDuskVorn",
   six_months: "profile.milestoneSixMonths",
