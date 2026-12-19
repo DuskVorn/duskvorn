@@ -109,6 +109,8 @@ struct RouteDestinationView: View {
             ShortsView(startId: startId)
         case .discover:
             DiscoverView()
+        case .live:
+            LiveHubView()
         case .liveAudio:
             LiveAudioListView()
         case .liveAudioRoom(let id):
