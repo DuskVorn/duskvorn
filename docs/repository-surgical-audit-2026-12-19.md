@@ -21,7 +21,7 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 | Native Android debug keystore | `android-native/debug.keystore` is referenced by the Android build workflow to keep the debug signing fingerprint stable across CI runs. It is not the release signing key. | Preserve for now; do not confuse it with a production signing secret. |
 | Gradle wrappers | Both Android projects carry wrapper files because they are separate Gradle projects. | Preserve both until the Capacitor shells are retired. |
 | Media assets | Large PNG/WebM files under `public/gifts/` and the Open Graph artwork are runtime UI/media assets. | Preserve; file size alone is not evidence of dead code. |
-| npm dependency graph | The first `npm ci` audit summary reported 60 advisories: 34 moderate, 20 high, and 6 critical. | Do not run `npm audit fix --force`; collect the package-level advisory paths and update compatible dependency ranges in a separate reviewed change. |
+| npm dependency graph | Baseline audit reported 69 advisories (35 moderate, 28 high, 6 critical). The lockfile also contained 40 unreachable packages from retired Launchpad/DEX trees. | Removed the 40 unreachable lockfile entries; the dependency graph now has 1,394/1,394 reachable package entries. Re-run npm audit on the pruned graph and remediate remaining advisories by compatible, tested upgrades. |
 | Prisma migrations | Migration names and historical schema identifiers retain old project terminology. | Preserve immutable migration history. Never rename or delete applied migrations as a branding cleanup. |
 | API/storage identifiers | Some old prefixes are part of compatibility contracts or persisted client-side keys. | Change newly issued API-key display prefixes and test-only identifiers; preserve migration names and legacy API reads/contracts; migrate the one active session-storage key with a one-time legacy read. Align native test imports with the actual DuskVorn Xcode module. |
 | Swift source aliases | Legacy `ZrpColor`, `ZrpMetrics`, `ZrpSpacing`, `ZrpRadius`, and `ZrpLog` compatibility aliases had no remaining call-site requirement after updating active references. | Replace active references with DuskVorn types and remove the unused aliases. |
@@ -54,7 +54,7 @@ Beyond the obsolete database-recovery script/runbook and retired FAQ/catalog ent
 
 1. Run the dedicated 49-locale cleanup workflow and confirm it is idempotent.
 2. Run brand-reference audit, TypeScript, translation completeness, unit/integration tests, Android debug/release builds, and iOS static/native builds.
-3. Review the 60 npm advisories, prioritizing the 6 critical and 20 high findings; upgrade only compatible, tested dependency ranges and regenerate the lockfile.
+3. Re-run npm audit after pruning the 40 orphaned lockfile entries; prioritize remaining critical/high advisories and upgrade only compatible, tested dependency ranges.
 4. Continue the file-level reference audit across route handlers, services, platform-specific screens, generated resources, and build configuration; identify truly unreachable modules with import/route/test evidence.
 5. Review dependency usage before removing any package from `package.json` or either native dependency manifest.
 6. Revisit Capacitor shell removal only after the native applications have replaced the published store builds.
