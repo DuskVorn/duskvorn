@@ -352,6 +352,34 @@ export async function joinRoom(roomId: string, userId: string): Promise<JoinResu
   return { participant: { role: participant.role }, token, livekitUrl: config.url };
 }
 
+/**
+ * Persists the caller's own camera state and returns a refreshed token.
+ * Camera permissions are independent of microphone mute.
+ */
+export async function setOwnCamera(roomId: string, userId: string, cameraOff: boolean): Promise<{ token: string; livekitUrl: string }> {
+  await requireLiveVideoAccess(userId);
+  const room = await getRoomOrThrow(roomId);
+  if (room.status !== "LIVE") throw LiveVideoErrors.roomNotLive();
+
+  const participant = await prisma.liveVideoParticipant.findFirst({
+    where: activeParticipantWhere(roomId, userId),
+    select: { role: true },
+  });
+  if (!participant) throw LiveVideoErrors.notParticipant();
+  if (participant.role === "LISTENER") {
+    throw LiveVideoErrors.forbidden("You must be a speaker to enable your camera.");
+  }
+
+  const updated = await prisma.liveVideoParticipant.updateMany({
+    where: activeParticipantWhere(roomId, userId),
+    data: { isCameraOff: cameraOff },
+  });
+  if (updated.count !== 1) throw LiveVideoErrors.notParticipant();
+
+  emitToLiveVideoRoom(roomId, "live-video:camera-changed", { userId, isCameraOff: cameraOff });
+  return reissueToken(roomId, userId);
+}
+
 export async function leaveRoom(roomId: string, userId: string): Promise<void> {
   const result = await prisma.liveVideoParticipant.updateMany({
     where: activeParticipantWhere(roomId, userId),
