@@ -129,7 +129,7 @@ final class SessionController: ObservableObject {
 
     private func handleSessionExpired() {
         guard state != .signedOut else { return }
-        ZrpSocket.shared.disconnect()
+        DuskVornSocket.shared.disconnect()
         // Best-effort only here: the session is already invalid by the
         // time this fires (comment above), so the unregister calls will
         // likely 401 themselves - each one fails soft and is logged,
