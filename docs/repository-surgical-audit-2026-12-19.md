@@ -43,7 +43,7 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 - Deleted the one-time empty-Railway-database recovery script and its runbook; they targeted the deleted ZRP-era database and included a guarded `prisma db push --accept-data-loss` operation that has no place in the new DuskVorn database workflow.
 - Removed the obsolete Launchpad URL from a generic URL-validation fixture.
 - Replaced the nonexistent `adminLaunchpad.statusFailed` reference with the existing translated `adminNewsNetwork.failed` label.
-- Extended the translation cleanup script to rename 29 active legacy-brand keys across all 49 locale dictionaries, prune 833 orphaned Launchpad/ZRP-token FAQ entries, and regenerate iOS strings. The cleanup is idempotent and validates the generated resources before commit.
+- Extended the translation cleanup script to rename 29 active legacy-brand keys across all 49 locale dictionaries, prune 685 orphaned Launchpad/ZRP-token FAQ keys per locale (33,565 entries across 49 locales), and regenerate iOS strings. The cleanup is idempotent and validates the generated resources before commit.
 - Removed the retired-key exemption from translation-quality tests so remaining active keys are checked rather than silently excluded.
 
 ## Deliberately not deleted
