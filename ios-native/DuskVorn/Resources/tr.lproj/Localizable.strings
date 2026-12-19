@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Gönderilerinizle ilgili yardım alın, DuskVorn hakkında bilgi edinin ya da sohbet edin!";
 "ai.chat.newChat" = "Yeni sohbet";
 "ai.chat.inputPlaceholder" = "DuskVorn AI'a her şeyi sorun...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn nedir?";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn nedir?";
 "ai.chat.suggestionWriteCharity" = "Hayır işleri hakkında yaz";
 "ai.chat.charityFooter" = "🧡 DuskVorn AI gelirinin %35'i hayır kurumlarına gidiyor.";
 "ai.chat.poweredByDeepseek" = "DeepSeek tarafından desteklenmektedir";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Yer imi simgesine tıklayarak tekrar görmek istediğiniz gönderileri ve yorumları kaydedin.";
 "bookmarks.replyingTo" = "Yanıtlanan";
 "nav.more" = "Daha Fazla";
-"nav.aboutZrp" = "DuskVorn Hakkında";
+"nav.aboutDuskVorn" = "DuskVorn Hakkında";
 "footer.legalHeading" = "Yasal";
 "footer.termsOfService" = "Kullanım Koşulları";
 "footer.privacyPolicy" = "Gizlilik Politikası";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Müzik bulunamadı.";
 "search.noOpportunities" = "Fırsat bulunamadı.";
 "search.noMarketplace" = "İlan bulunamadı.";
-"home.trendingOnZrp" = "DuskVorn'de gündemde";
+"home.trendingOnDuskVorn" = "DuskVorn'de gündemde";
 "explore.postCount" = "{n} gönderi";
 "explore.title" = "Keşfet";
 "footer.contactSupport" = "Destek ile İletişime Geçin";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Puan, mevcut DuskVorn güven sinyallerinden otomatik olarak hesaplanır.";
 "trust.statPosts" = "Gönderi";
 "trust.statFollowers" = "Takipçi";
-"trust.statOnZrp" = "DuskVorn'de";
+"trust.statOnDuskVorn" = "DuskVorn'de";
 "trust.accountHistoryTitle" = "Hesap geçmişi";
 "trust.joinedIn" = "{date} tarihinde DuskVorn'ye katıldı.";
 "trust.accountAgeLabel" = "Hesap yaşı:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Bir açıklama gerekli.";
 "profile.impact" = "Etki: Hayır kurumuna {amount} $ bağışlandı";
 "profile.charityNote" = "Kârın %{pct}'si hayır kurumuna bağışlanıyor";
-"profile.milestoneYearsOnZRP" = "DuskVorn'de {n} yıl";
+"profile.milestoneYearsOnDuskVorn" = "DuskVorn'de {n} yıl";
 "profile.milestoneSixMonths" = "DuskVorn'de 6 ay";
 "profile.milestoneNewMember" = "Yeni üye";
 "profile.milestonePosts500" = "500+ gönderi";

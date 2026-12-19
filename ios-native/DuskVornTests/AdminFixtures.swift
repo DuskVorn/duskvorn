@@ -1,5 +1,5 @@
 import Foundation
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Small builders for the admin models' many-field memberwise
 /// initializers, so each test only states the fields it actually varies.

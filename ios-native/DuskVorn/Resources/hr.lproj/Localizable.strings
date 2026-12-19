@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Zatraži pomoć s objavama, saznaj više o DuskVorn-u ili se samo pozdravi!";
 "ai.chat.newChat" = "Novi razgovor";
 "ai.chat.inputPlaceholder" = "Pitaj DuskVorn AI bilo što...";
-"ai.chat.suggestionWhatIsZrp" = "Što je DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Što je DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Napiši o dobrotvornom radu";
 "ai.chat.charityFooter" = "🧡 35% prihoda DuskVorn AI-ja ide u dobrotvorne svrhe.";
 "ai.chat.poweredByDeepseek" = "Pokreće DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Spremi objave i komentare kojima se želiš vratiti klikom na ikonu za spremanje.";
 "bookmarks.replyingTo" = "Odgovara na";
 "nav.more" = "Više";
-"nav.aboutZrp" = "O DuskVorn-u";
+"nav.aboutDuskVorn" = "O DuskVorn-u";
 "footer.legalHeading" = "Pravno";
 "footer.termsOfService" = "Uvjeti korištenja";
 "footer.privacyPolicy" = "Pravila privatnosti";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nije pronađena glazba.";
 "search.noOpportunities" = "Nisu pronađene prilike.";
 "search.noMarketplace" = "Nisu pronađeni oglasi.";
-"home.trendingOnZrp" = "U trendu na DuskVorn-u";
+"home.trendingOnDuskVorn" = "U trendu na DuskVorn-u";
 "explore.postCount" = "Objava: {n}";
 "explore.title" = "Istraži";
 "footer.contactSupport" = "Kontaktiraj podršku";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Ocjena se automatski izračunava iz dostupnih DuskVorn signala povjerenja.";
 "trust.statPosts" = "Objave";
 "trust.statFollowers" = "Pratitelji";
-"trust.statOnZrp" = "Na DuskVorn-u";
+"trust.statOnDuskVorn" = "Na DuskVorn-u";
 "trust.accountHistoryTitle" = "Povijest računa";
 "trust.joinedIn" = "Pridružio/la se DuskVorn-u u {date}.";
 "trust.accountAgeLabel" = "Starost računa:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Opis je obavezan.";
 "profile.impact" = "Doprinos: ${amount} uplaćeno u dobrotvorne svrhe";
 "profile.charityNote" = "{pct}% dobiti ide u dobrotvorne svrhe";
-"profile.milestoneYearsOnZRP" = "{n} god. na DuskVorn-u";
+"profile.milestoneYearsOnDuskVorn" = "{n} god. na DuskVorn-u";
 "profile.milestoneSixMonths" = "6 mjeseci na DuskVorn-u";
 "profile.milestoneNewMember" = "Novi član";
 "profile.milestonePosts500" = "500+ objava";

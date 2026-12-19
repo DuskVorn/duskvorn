@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Primește ajutor cu postările, află despre DuskVorn sau pur și simplu discută!";
 "ai.chat.newChat" = "Chat nou";
 "ai.chat.inputPlaceholder" = "Întreabă DuskVorn AI orice...";
-"ai.chat.suggestionWhatIsZrp" = "Ce este DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Ce este DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Scrie despre caritate";
 "ai.chat.charityFooter" = "🧡 35% din veniturile DuskVorn AI merg către caritate.";
 "ai.chat.poweredByDeepseek" = "Susținut de DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Salvează postări și comentarii la care vrei să revii apăsând pe pictograma de marcaj.";
 "bookmarks.replyingTo" = "Răspunde la";
 "nav.more" = "Mai multe";
-"nav.aboutZrp" = "Despre DuskVorn";
+"nav.aboutDuskVorn" = "Despre DuskVorn";
 "footer.legalHeading" = "Legal";
 "footer.termsOfService" = "Termenii și condițiile";
 "footer.privacyPolicy" = "Politica de confidențialitate";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nicio piesă găsită.";
 "search.noOpportunities" = "Nicio oportunitate găsită.";
 "search.noMarketplace" = "Niciun anunț găsit.";
-"home.trendingOnZrp" = "În tendințe pe DuskVorn";
+"home.trendingOnDuskVorn" = "În tendințe pe DuskVorn";
 "explore.postCount" = "{n} postări";
 "explore.title" = "Explorează";
 "footer.contactSupport" = "Contactează asistența";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Scorul este calculat automat din semnalele de încredere DuskVorn disponibile.";
 "trust.statPosts" = "Postări";
 "trust.statFollowers" = "Urmăritori";
-"trust.statOnZrp" = "Pe DuskVorn";
+"trust.statOnDuskVorn" = "Pe DuskVorn";
 "trust.accountHistoryTitle" = "Istoricul contului";
 "trust.joinedIn" = "S-a alăturat DuskVorn în {date}.";
 "trust.accountAgeLabel" = "Vechimea contului:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "O descriere este obligatorie.";
 "profile.impact" = "Impact: {amount} $ donați către caritate";
 "profile.charityNote" = "{pct}% din profituri merg către caritate";
-"profile.milestoneYearsOnZRP" = "{n} ani pe DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} ani pe DuskVorn";
 "profile.milestoneSixMonths" = "6 luni pe DuskVorn";
 "profile.milestoneNewMember" = "Membru nou";
 "profile.milestonePosts500" = "500+ postări";

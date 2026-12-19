@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Coverage for `ExploreViewModel`'s three independent sections
 /// (suggested people, trending hashtags, "people near you") - Task #3's

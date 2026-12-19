@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Få hjælp med opslag, lær om DuskVorn, eller chat bare løs!";
 "ai.chat.newChat" = "Ny chat";
 "ai.chat.inputPlaceholder" = "Spørg DuskVorn AI om alt...";
-"ai.chat.suggestionWhatIsZrp" = "Hvad er DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Hvad er DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Skriv om velgørenhed";
 "ai.chat.charityFooter" = "🧡 35 % af DuskVorn AI's indtægt går til velgørenhed.";
 "ai.chat.poweredByDeepseek" = "Drevet af DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Gem opslag og kommentarer, du vil se igen, ved at klikke på bogmærkeikonet.";
 "bookmarks.replyingTo" = "Svarer til";
 "nav.more" = "Mere";
-"nav.aboutZrp" = "Om DuskVorn";
+"nav.aboutDuskVorn" = "Om DuskVorn";
 "footer.legalHeading" = "Jura";
 "footer.termsOfService" = "Servicevilkår";
 "footer.privacyPolicy" = "Privatlivspolitik";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Ingen musik fundet.";
 "search.noOpportunities" = "Ingen muligheder fundet.";
 "search.noMarketplace" = "Ingen annoncer fundet.";
-"home.trendingOnZrp" = "Populært på DuskVorn";
+"home.trendingOnDuskVorn" = "Populært på DuskVorn";
 "explore.postCount" = "{n} opslag";
 "explore.title" = "Udforsk";
 "footer.contactSupport" = "Kontakt support";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Scoren beregnes automatisk ud fra tilgængelige DuskVorn-tillidssignaler.";
 "trust.statPosts" = "Opslag";
 "trust.statFollowers" = "Følgere";
-"trust.statOnZrp" = "På DuskVorn";
+"trust.statOnDuskVorn" = "På DuskVorn";
 "trust.accountHistoryTitle" = "Kontohistorik";
 "trust.joinedIn" = "Tilmeldt DuskVorn i {date}.";
 "trust.accountAgeLabel" = "Kontoalder:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "En beskrivelse er påkrævet.";
 "profile.impact" = "Effekt: ${amount} doneret til velgørenhed";
 "profile.charityNote" = "{pct}% af overskuddet går til velgørenhed";
-"profile.milestoneYearsOnZRP" = "{n} år på DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} år på DuskVorn";
 "profile.milestoneSixMonths" = "6 måneder på DuskVorn";
 "profile.milestoneNewMember" = "Nyt medlem";
 "profile.milestonePosts500" = "500+ opslag";

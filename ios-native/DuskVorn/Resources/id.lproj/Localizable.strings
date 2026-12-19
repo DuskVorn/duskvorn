@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Dapatkan bantuan untuk postingan, pelajari tentang DuskVorn, atau sekadar mengobrol!";
 "ai.chat.newChat" = "Obrolan baru";
 "ai.chat.inputPlaceholder" = "Tanyakan apa saja ke DuskVorn AI...";
-"ai.chat.suggestionWhatIsZrp" = "Apa itu DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Apa itu DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Tulis tentang amal";
 "ai.chat.charityFooter" = "🧡 35% dari pendapatan DuskVorn AI disumbangkan untuk amal.";
 "ai.chat.poweredByDeepseek" = "Didukung oleh DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Simpan postingan dan komentar yang ingin Anda kunjungi kembali dengan mengklik ikon markah.";
 "bookmarks.replyingTo" = "Membalas";
 "nav.more" = "Lainnya";
-"nav.aboutZrp" = "Tentang DuskVorn";
+"nav.aboutDuskVorn" = "Tentang DuskVorn";
 "footer.legalHeading" = "Legalitas";
 "footer.termsOfService" = "Ketentuan Layanan";
 "footer.privacyPolicy" = "Kebijakan Privasi";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Musik tidak ditemukan.";
 "search.noOpportunities" = "Peluang tidak ditemukan.";
 "search.noMarketplace" = "Listing tidak ditemukan.";
-"home.trendingOnZrp" = "Sedang tren di DuskVorn";
+"home.trendingOnDuskVorn" = "Sedang tren di DuskVorn";
 "explore.postCount" = "{n} postingan";
 "explore.title" = "Jelajahi";
 "footer.contactSupport" = "Hubungi Dukungan";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Skor dihitung secara otomatis dari sinyal kepercayaan DuskVorn yang tersedia.";
 "trust.statPosts" = "Postingan";
 "trust.statFollowers" = "Pengikut";
-"trust.statOnZrp" = "Di DuskVorn";
+"trust.statOnDuskVorn" = "Di DuskVorn";
 "trust.accountHistoryTitle" = "Riwayat akun";
 "trust.joinedIn" = "Bergabung dengan DuskVorn pada {date}.";
 "trust.accountAgeLabel" = "Usia akun:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Deskripsi wajib diisi.";
 "profile.impact" = "Dampak: {amount} $ disumbangkan untuk amal";
 "profile.charityNote" = "{pct}% dari keuntungan disumbangkan untuk amal";
-"profile.milestoneYearsOnZRP" = "{n} tahun di DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} tahun di DuskVorn";
 "profile.milestoneSixMonths" = "6 bulan di DuskVorn";
 "profile.milestoneNewMember" = "Anggota baru";
 "profile.milestonePosts500" = "500+ postingan";

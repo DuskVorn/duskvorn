@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "احصل على مساعدة في المنشورات، تعرّف على DuskVorn، أو تحدث فقط!";
 "ai.chat.newChat" = "محادثة جديدة";
 "ai.chat.inputPlaceholder" = "اسأل DuskVorn AI أي شيء...";
-"ai.chat.suggestionWhatIsZrp" = "ما هو DuskVorn؟";
+"ai.chat.suggestionWhatIsDuskVorn" = "ما هو DuskVorn؟";
 "ai.chat.suggestionWriteCharity" = "اكتب عن الأعمال الخيرية";
 "ai.chat.charityFooter" = "🧡 يذهب 35% من عائدات DuskVorn AI إلى الأعمال الخيرية.";
 "ai.chat.poweredByDeepseek" = "مدعوم بواسطة DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "احفظ المنشورات والتعليقات التي تريد الرجوع إليها بالنقر على أيقونة الإشارة المرجعية.";
 "bookmarks.replyingTo" = "الرد على";
 "nav.more" = "المزيد";
-"nav.aboutZrp" = "عن DuskVorn";
+"nav.aboutDuskVorn" = "عن DuskVorn";
 "footer.legalHeading" = "قانوني";
 "footer.termsOfService" = "شروط الخدمة";
 "footer.privacyPolicy" = "سياسة الخصوصية";
@@ -396,7 +396,7 @@
 "search.noMusic" = "لم يتم العثور على موسيقى.";
 "search.noOpportunities" = "لم يتم العثور على فرص.";
 "search.noMarketplace" = "لم يتم العثور على إعلانات.";
-"home.trendingOnZrp" = "الأكثر رواجاً على DuskVorn";
+"home.trendingOnDuskVorn" = "الأكثر رواجاً على DuskVorn";
 "explore.postCount" = "{n} منشورات";
 "explore.title" = "استكشاف";
 "footer.contactSupport" = "تواصل مع الدعم";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "يتم احتساب النتيجة تلقائيًا بناءً على إشارات الثقة المتاحة في DuskVorn.";
 "trust.statPosts" = "المنشورات";
 "trust.statFollowers" = "المتابعون";
-"trust.statOnZrp" = "على DuskVorn";
+"trust.statOnDuskVorn" = "على DuskVorn";
 "trust.accountHistoryTitle" = "سجل الحساب";
 "trust.joinedIn" = "انضم إلى DuskVorn في {date}.";
 "trust.accountAgeLabel" = "عمر الحساب:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "الوصف مطلوب.";
 "profile.impact" = "الأثر: تم التبرع بـ {amount}$ للأعمال الخيرية";
 "profile.charityNote" = "يذهب {pct}% من الأرباح إلى الأعمال الخيرية";
-"profile.milestoneYearsOnZRP" = "{n} سنة على DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} سنة على DuskVorn";
 "profile.milestoneSixMonths" = "6 أشهر على DuskVorn";
 "profile.milestoneNewMember" = "عضو جديد";
 "profile.milestonePosts500" = "500+ منشور";

@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Faigh cabhair le postálacha, foghlaim faoi DuskVorn, nó déan comhrá amháin!";
 "ai.chat.newChat" = "Comhrá nua";
 "ai.chat.inputPlaceholder" = "Cuir aon rud faoi DuskVorn AI...";
-"ai.chat.suggestionWhatIsZrp" = "Cad é DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Cad é DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Scríobh faoi charthanacht";
 "ai.chat.charityFooter" = "🧡 Téann 35% d'ioncam DuskVorn AI chuig carthanacht.";
 "ai.chat.poweredByDeepseek" = "Cumhachtaithe ag DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Sábháil postálacha agus tuairimí ar mhaith leat filleadh orthu tríd an deilbhín leabharmhairc a chliceáil.";
 "bookmarks.replyingTo" = "Ag freagairt do";
 "nav.more" = "Tuilleadh";
-"nav.aboutZrp" = "Maidir le DuskVorn";
+"nav.aboutDuskVorn" = "Maidir le DuskVorn";
 "footer.legalHeading" = "Dlíthiúil";
 "footer.termsOfService" = "Téarmaí Seirbhíse";
 "footer.privacyPolicy" = "Polasaí Príobháideachais";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Níor aimsíodh aon cheol.";
 "search.noOpportunities" = "Níor aimsíodh aon deis.";
 "search.noMarketplace" = "Níor aimsíodh aon liostú.";
-"home.trendingOnZrp" = "Ag treochtáil ar DuskVorn";
+"home.trendingOnDuskVorn" = "Ag treochtáil ar DuskVorn";
 "explore.postCount" = "{n} phostáil";
 "explore.title" = "Taiscéal";
 "footer.contactSupport" = "Déan Teagmháil leis an Tacaíocht";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Ríomhtar an scór go huathoibríoch ó chomharthaí iontaoibhe DuskVorn atá ar fáil.";
 "trust.statPosts" = "Postálacha";
 "trust.statFollowers" = "Leantóirí";
-"trust.statOnZrp" = "Ar DuskVorn";
+"trust.statOnDuskVorn" = "Ar DuskVorn";
 "trust.accountHistoryTitle" = "Stair an chuntais";
 "trust.joinedIn" = "Chláraigh sé/sí le DuskVorn i {date}.";
 "trust.accountAgeLabel" = "Aois an chuntais:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Tá cur síos riachtanach.";
 "profile.impact" = "Tionchar: ${amount} tugtha do charthanacht";
 "profile.charityNote" = "Téann {pct}% de na brabúis chuig carthanacht";
-"profile.milestoneYearsOnZRP" = "{n}bl ar DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n}bl ar DuskVorn";
 "profile.milestoneSixMonths" = "6 mhí ar DuskVorn";
 "profile.milestoneNewMember" = "Ball nua";
 "profile.milestonePosts500" = "500+ postáil";

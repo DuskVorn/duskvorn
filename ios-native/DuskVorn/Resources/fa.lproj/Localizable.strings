@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "در نوشتن پست کمک بگیرید، درباره DuskVorn بیاموزید یا فقط گپ بزنید!";
 "ai.chat.newChat" = "گفت‌وگوی جدید";
 "ai.chat.inputPlaceholder" = "هر چیزی از DuskVorn AI بپرس...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn چیست؟";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn چیست؟";
 "ai.chat.suggestionWriteCharity" = "درباره خیریه بنویس";
 "ai.chat.charityFooter" = "🧡 35 درصد از درآمد DuskVorn AI به خیریه اختصاص می‌یابد.";
 "ai.chat.poweredByDeepseek" = "قدرت‌گرفته از DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "با کلیک روی آیکون نشان، پست‌ها و نظراتی را که می‌خواهید دوباره ببینید ذخیره کنید.";
 "bookmarks.replyingTo" = "در پاسخ به";
 "nav.more" = "بیشتر";
-"nav.aboutZrp" = "درباره DuskVorn";
+"nav.aboutDuskVorn" = "درباره DuskVorn";
 "footer.legalHeading" = "قوانین";
 "footer.termsOfService" = "شرایط استفاده از خدمات";
 "footer.privacyPolicy" = "خط‌مشی حریم خصوصی";
@@ -396,7 +396,7 @@
 "search.noMusic" = "موسیقی‌ای یافت نشد.";
 "search.noOpportunities" = "فرصتی یافت نشد.";
 "search.noMarketplace" = "آگهی‌ای یافت نشد.";
-"home.trendingOnZrp" = "پرطرفدار در DuskVorn";
+"home.trendingOnDuskVorn" = "پرطرفدار در DuskVorn";
 "explore.postCount" = "{n} پست";
 "explore.title" = "کاوش";
 "footer.contactSupport" = "تماس با پشتیبانی";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "امتیاز به‌طور خودکار از نشانه‌های اعتماد موجود DuskVorn محاسبه می‌شود.";
 "trust.statPosts" = "پست‌ها";
 "trust.statFollowers" = "دنبال‌کنندگان";
-"trust.statOnZrp" = "عضویت در DuskVorn";
+"trust.statOnDuskVorn" = "عضویت در DuskVorn";
 "trust.accountHistoryTitle" = "تاریخچه حساب";
 "trust.joinedIn" = "عضویت در DuskVorn از {date}.";
 "trust.accountAgeLabel" = "قدمت حساب:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "توضیحات الزامی است.";
 "profile.impact" = "تأثیرگذاری: ${amount} به خیریه اهدا شده است";
 "profile.charityNote" = "{pct}% از سود به خیریه اختصاص می‌یابد";
-"profile.milestoneYearsOnZRP" = "{n} سال در DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} سال در DuskVorn";
 "profile.milestoneSixMonths" = "6 ماه در DuskVorn";
 "profile.milestoneNewMember" = "عضو جدید";
 "profile.milestonePosts500" = "بیش از 500 پست";

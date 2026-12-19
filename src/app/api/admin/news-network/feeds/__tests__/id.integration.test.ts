@@ -56,7 +56,7 @@ describe.skipIf(!hasRealDatabaseUrl)("admin feed image upload (integration, real
     await provisionFeeds(db, [
       {
         key: feedKey,
-        username: `zrp_img_test_${suffix}`,
+        username: `duskvorn_img_test_${suffix}`,
         displayName: "DuskVorn Image Test Desk",
         description: "Official DuskVorn editorial feed · automated. Test fixture.",
         region: "GLOBAL",

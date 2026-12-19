@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Kérj segítséget bejegyzésekhez, tudj meg többet a DuskVorn-ről, vagy csak csevegj!";
 "ai.chat.newChat" = "Új csevegés";
 "ai.chat.inputPlaceholder" = "Kérdezz bármit a DuskVorn AI-tól...";
-"ai.chat.suggestionWhatIsZrp" = "Mi az a DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Mi az a DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Írj a jótékonyságról";
 "ai.chat.charityFooter" = "🧡 A DuskVorn AI bevételének 35%-a jótékony célra megy.";
 "ai.chat.poweredByDeepseek" = "DeepSeek által működtetve";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Mentsd el a bejegyzéseket és megjegyzéseket, amelyekhez később vissza szeretnél térni, a könyvjelző ikonra kattintva.";
 "bookmarks.replyingTo" = "Válasz neki:";
 "nav.more" = "Több";
-"nav.aboutZrp" = "A DuskVorn-ről";
+"nav.aboutDuskVorn" = "A DuskVorn-ről";
 "footer.legalHeading" = "Jogi információk";
 "footer.termsOfService" = "Felhasználási feltételek";
 "footer.privacyPolicy" = "Adatvédelmi irányelvek";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nem található zene.";
 "search.noOpportunities" = "Nem található lehetőség.";
 "search.noMarketplace" = "Nem található hirdetés.";
-"home.trendingOnZrp" = "Felkapott a DuskVorn-n";
+"home.trendingOnDuskVorn" = "Felkapott a DuskVorn-n";
 "explore.postCount" = "{n} bejegyzés";
 "explore.title" = "Felfedezés";
 "footer.contactSupport" = "Ügyfélszolgálat elérése";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "A pontszámot automatikusan számítjuk az elérhető DuskVorn bizalmi jelzésekből.";
 "trust.statPosts" = "Bejegyzések";
 "trust.statFollowers" = "Követők";
-"trust.statOnZrp" = "A DuskVorn-n";
+"trust.statOnDuskVorn" = "A DuskVorn-n";
 "trust.accountHistoryTitle" = "Fiók előélete";
 "trust.joinedIn" = "Csatlakozott a DuskVorn-hez: {date}.";
 "trust.accountAgeLabel" = "Fiók életkora:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "A leírás megadása kötelező.";
 "profile.impact" = "Hatás: {amount} $ jótékony célra adományozva";
 "profile.charityNote" = "A profit {pct}%-a jótékony célra megy";
-"profile.milestoneYearsOnZRP" = "{n} éve a DuskVorn-n";
+"profile.milestoneYearsOnDuskVorn" = "{n} éve a DuskVorn-n";
 "profile.milestoneSixMonths" = "6 hónapja a DuskVorn-n";
 "profile.milestoneNewMember" = "Új tag";
 "profile.milestonePosts500" = "500+ bejegyzés";

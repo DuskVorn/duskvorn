@@ -58,7 +58,7 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/news (integration, real Postgres)
   beforeAll(async () => {
     const author = await db.user.create({
       data: {
-        username: `zrp_api_${suffix}`,
+        username: `duskvorn_api_${suffix}`,
         email: `api-${suffix}@duskvorn-news.invalid`,
         name: "News API Fixture",
       },

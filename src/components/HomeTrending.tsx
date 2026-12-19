@@ -54,7 +54,7 @@ export default function HomeTrending() {
       <div className="flex items-center justify-between mb-3">
         <h2 className="flex items-center gap-1.5 text-base font-bold text-gray-900 dark:text-white">
           <TrendingUp className="w-4 h-4 text-duskvorn-blue" />
-          {t("home.trendingOnZrp")}
+          {t("home.trendingOnDuskVorn")}
         </h2>
 
         <Link

@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// `POST /api/reports` accepts ten polymorphic targets (src/app/api/
 /// reports/route.ts); this app's `ReportRequest.Target` only ever had

@@ -18,7 +18,7 @@ export default function NewsError({
         </div>
 
         <h1 className="text-2xl font-bold">
-          {t("footer.zrpNews")}
+          {t("footer.duskVornNews")}
         </h1>
 
         <p className="mt-3 text-sm leading-6 text-muted-foreground">

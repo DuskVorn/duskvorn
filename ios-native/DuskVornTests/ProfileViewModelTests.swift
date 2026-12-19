@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Coverage for the "Requested" follow-button state (Task #5, iOS parity
 /// audit): `UserProfile` never decoded the backend's `followRequestStatus`

@@ -111,7 +111,7 @@ describe.skipIf(!hasRealDatabaseUrl)("DuskVorn News end to end (integration, rea
       const user = await db.user.create({
         data: {
           email: `${feedKey}@duskvorn-news.invalid`,
-          username: `zrp_e2e_${topic.toLowerCase()}_${suffix}`,
+          username: `duskvorn_e2e_${topic.toLowerCase()}_${suffix}`,
           name,
           bio: "Official DuskVorn editorial feed · automated. Test fixture.",
           isEditorialFeed: true,
@@ -312,7 +312,7 @@ describe.skipIf(!hasRealDatabaseUrl)("DuskVorn News end to end (integration, rea
     const { articles } = await newsApi("?category=CRYPTO&limit=50");
     expect(articles).toHaveLength(1);
     // The reader sees a DuskVorn desk with the editorial badge, not a person.
-    expect(articles[0].author.username).toContain("zrp_e2e_crypto");
+    expect(articles[0].author.username).toContain("duskvorn_e2e_crypto");
     expect(articles[0].author.badgeType).toBe("editorial");
   });
 

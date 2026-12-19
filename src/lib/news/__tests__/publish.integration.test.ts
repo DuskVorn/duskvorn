@@ -40,7 +40,7 @@ describe.skipIf(!hasRealDatabaseUrl)("news publication (integration, real Postgr
     const result = await provisionFeeds(db, [
       {
         key: feedKey,
-        username: `zrp_test_${suffix}`,
+        username: `duskvorn_test_${suffix}`,
         displayName: "DuskVorn News Test Desk",
         description: "Official DuskVorn editorial feed · automated. Test fixture.",
         region: "EUROPE",
@@ -429,7 +429,7 @@ describe.skipIf(!hasRealDatabaseUrl)("news publication (integration, real Postgr
 describe.skipIf(!hasRealDatabaseUrl)("feed provisioning (integration, real Postgres)", () => {
   const suffix = randomUUID().slice(0, 8);
   const key = `test-provision-${suffix}`;
-  const username = `zrp_prov_${suffix}`;
+  const username = `duskvorn_prov_${suffix}`;
 
   const definition = {
     key,

@@ -156,7 +156,7 @@ export default function CharityPage() {
                 href="/about"
                 className="px-8 py-3 border-2 border-white text-white font-semibold rounded-full hover:bg-white/10 transition font-inter"
               >
-                {t("charity.learnAboutZrp")}
+                {t("charity.learnAboutDuskVorn")}
               </Link>
             </div>
           </div>

@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "投稿のサポート、ZRPについての情報収集、雑談まで!";
 "ai.chat.newChat" = "新しいチャット";
 "ai.chat.inputPlaceholder" = "DuskVorn AIに何でも聞いてください...";
-"ai.chat.suggestionWhatIsZrp" = "ZRPとは?";
+"ai.chat.suggestionWhatIsDuskVorn" = "ZRPとは?";
 "ai.chat.suggestionWriteCharity" = "慈善活動について書いて";
 "ai.chat.charityFooter" = "🧡 DuskVorn AIの収益の35%は慈善活動に寄付されます。";
 "ai.chat.poweredByDeepseek" = "DeepSeek搭載";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "ブックマークアイコンをクリックして、後で見返したい投稿やコメントを保存しましょう。";
 "bookmarks.replyingTo" = "返信先";
 "nav.more" = "その他";
-"nav.aboutZrp" = "ZRPについて";
+"nav.aboutDuskVorn" = "ZRPについて";
 "footer.legalHeading" = "法的情報";
 "footer.termsOfService" = "利用規約";
 "footer.privacyPolicy" = "プライバシーポリシー";
@@ -396,7 +396,7 @@
 "search.noMusic" = "音楽が見つかりませんでした。";
 "search.noOpportunities" = "案件が見つかりませんでした。";
 "search.noMarketplace" = "出品が見つかりませんでした。";
-"home.trendingOnZrp" = "ZRPのトレンド";
+"home.trendingOnDuskVorn" = "ZRPのトレンド";
 "explore.postCount" = "{n}件の投稿";
 "explore.title" = "話題を検索";
 "footer.contactSupport" = "サポートに問い合わせる";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "スコアは、利用可能なZRPトラストシグナルから自動的に算出されます。";
 "trust.statPosts" = "投稿";
 "trust.statFollowers" = "フォロワー";
-"trust.statOnZrp" = "ZRP利用歴";
+"trust.statOnDuskVorn" = "ZRP利用歴";
 "trust.accountHistoryTitle" = "アカウント履歴";
 "trust.joinedIn" = "{date}にZRPに登録しました。";
 "trust.accountAgeLabel" = "アカウント登録期間:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "説明は必須です。";
 "profile.impact" = "インパクト：${amount}を慈善団体に寄付";
 "profile.charityNote" = "収益の{pct}%を慈善団体に寄付しています";
-"profile.milestoneYearsOnZRP" = "ZRP歴{n}年";
+"profile.milestoneYearsOnDuskVorn" = "ZRP歴{n}年";
 "profile.milestoneSixMonths" = "ZRP歴6か月";
 "profile.milestoneNewMember" = "新規メンバー";
 "profile.milestonePosts500" = "投稿500件以上";

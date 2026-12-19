@@ -45,7 +45,7 @@ export default function CareersPage() {
                 href="/about"
                 className="px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-full shadow-lg hover:bg-white/10 transition font-inter"
               >
-                {t("careers.learnAboutZrp")}
+                {t("careers.learnAboutDuskVorn")}
               </Link>
             </div>
           </div>

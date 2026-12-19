@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Coverage for `PlayCreateChallengeViewModel.buildContent` - the same
 /// per-type content-shape switch as `POST /api/play/challenges` expects

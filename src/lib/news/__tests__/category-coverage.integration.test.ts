@@ -23,7 +23,7 @@ describe.skipIf(!hasRealDatabaseUrl)("category coverage (integration, real Postg
   beforeAll(async () => {
     const author = await db.user.create({
       data: {
-        username: `zrp_cov_${suffix}`,
+        username: `duskvorn_cov_${suffix}`,
         email: `cov-${suffix}@duskvorn-news.invalid`,
         name: "Coverage Fixture",
       },

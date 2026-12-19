@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "รับความช่วยเหลือเกี่ยวกับโพสต์ เรียนรู้เกี่ยวกับ DuskVorn หรือแค่พูดคุยกัน!";
 "ai.chat.newChat" = "แชทใหม่";
 "ai.chat.inputPlaceholder" = "ถาม DuskVorn AI ได้ทุกเรื่อง...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn คืออะไร";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn คืออะไร";
 "ai.chat.suggestionWriteCharity" = "เขียนเกี่ยวกับการกุศล";
 "ai.chat.charityFooter" = "🧡 35% ของรายได้จาก DuskVorn AI มอบให้การกุศล";
 "ai.chat.poweredByDeepseek" = "ขับเคลื่อนโดย DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "บันทึกโพสต์และความคิดเห็นที่อยากกลับมาดูอีกครั้งด้วยการแตะไอคอนบุ๊กมาร์ก";
 "bookmarks.replyingTo" = "กำลังตอบกลับ";
 "nav.more" = "เพิ่มเติม";
-"nav.aboutZrp" = "เกี่ยวกับ DuskVorn";
+"nav.aboutDuskVorn" = "เกี่ยวกับ DuskVorn";
 "footer.legalHeading" = "กฎหมาย";
 "footer.termsOfService" = "ข้อกำหนดการใช้บริการ";
 "footer.privacyPolicy" = "นโยบายความเป็นส่วนตัว";
@@ -396,7 +396,7 @@
 "search.noMusic" = "ไม่พบเพลง";
 "search.noOpportunities" = "ไม่พบโอกาสงาน";
 "search.noMarketplace" = "ไม่พบรายการขาย";
-"home.trendingOnZrp" = "กำลังเป็นที่นิยมบน DuskVorn";
+"home.trendingOnDuskVorn" = "กำลังเป็นที่นิยมบน DuskVorn";
 "explore.postCount" = "{n} โพสต์";
 "explore.title" = "สำรวจ";
 "footer.contactSupport" = "ติดต่อฝ่ายสนับสนุน";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "คะแนนคำนวณโดยอัตโนมัติจากสัญญาณความน่าเชื่อถือของ DuskVorn ที่มีอยู่";
 "trust.statPosts" = "โพสต์";
 "trust.statFollowers" = "ผู้ติดตาม";
-"trust.statOnZrp" = "บน DuskVorn";
+"trust.statOnDuskVorn" = "บน DuskVorn";
 "trust.accountHistoryTitle" = "ประวัติบัญชี";
 "trust.joinedIn" = "เข้าร่วม DuskVorn เมื่อ {date}";
 "trust.accountAgeLabel" = "อายุบัญชี:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "ต้องกรอกคำอธิบาย";
 "profile.impact" = "ผลกระทบ: สมทบทุนเพื่อการกุศลไปแล้ว ${amount}";
 "profile.charityNote" = "{pct}% ของกำไรนำไปบริจาคเพื่อการกุศล";
-"profile.milestoneYearsOnZRP" = "{n} ปีบน DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} ปีบน DuskVorn";
 "profile.milestoneSixMonths" = "6 เดือนบน DuskVorn";
 "profile.milestoneNewMember" = "สมาชิกใหม่";
 "profile.milestonePosts500" = "โพสต์มากกว่า 500 ครั้ง";

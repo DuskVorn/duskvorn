@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Nhận trợ giúp viết bài, tìm hiểu về DuskVorn, hoặc chỉ đơn giản là trò chuyện!";
 "ai.chat.newChat" = "Trò chuyện mới";
 "ai.chat.inputPlaceholder" = "Hỏi DuskVorn AI bất cứ điều gì...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn là gì?";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn là gì?";
 "ai.chat.suggestionWriteCharity" = "Viết về hoạt động từ thiện";
 "ai.chat.charityFooter" = "🧡 35% doanh thu từ DuskVorn AI được dùng cho từ thiện.";
 "ai.chat.poweredByDeepseek" = "Được vận hành bởi DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Lưu bài viết và bình luận bạn muốn xem lại bằng cách nhấp vào biểu tượng đánh dấu.";
 "bookmarks.replyingTo" = "Đang trả lời";
 "nav.more" = "Thêm";
-"nav.aboutZrp" = "Giới thiệu về DuskVorn";
+"nav.aboutDuskVorn" = "Giới thiệu về DuskVorn";
 "footer.legalHeading" = "Pháp lý";
 "footer.termsOfService" = "Điều khoản dịch vụ";
 "footer.privacyPolicy" = "Chính sách bảo mật";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Không tìm thấy nhạc nào.";
 "search.noOpportunities" = "Không tìm thấy cơ hội nào.";
 "search.noMarketplace" = "Không tìm thấy tin đăng nào.";
-"home.trendingOnZrp" = "Thịnh hành trên DuskVorn";
+"home.trendingOnDuskVorn" = "Thịnh hành trên DuskVorn";
 "explore.postCount" = "{n} bài viết";
 "explore.title" = "Khám phá";
 "footer.contactSupport" = "Liên hệ hỗ trợ";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Điểm số được tự động tính toán dựa trên các tín hiệu tin cậy hiện có của DuskVorn.";
 "trust.statPosts" = "Bài viết";
 "trust.statFollowers" = "Người theo dõi";
-"trust.statOnZrp" = "Trên DuskVorn";
+"trust.statOnDuskVorn" = "Trên DuskVorn";
 "trust.accountHistoryTitle" = "Lịch sử tài khoản";
 "trust.joinedIn" = "Đã tham gia DuskVorn vào {date}.";
 "trust.accountAgeLabel" = "Tuổi tài khoản:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Vui lòng nhập mô tả.";
 "profile.impact" = "Tác động: đã đóng góp ${amount} cho từ thiện";
 "profile.charityNote" = "{pct}% lợi nhuận được dùng cho từ thiện";
-"profile.milestoneYearsOnZRP" = "{n} năm trên DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} năm trên DuskVorn";
 "profile.milestoneSixMonths" = "6 tháng trên DuskVorn";
 "profile.milestoneNewMember" = "Thành viên mới";
 "profile.milestonePosts500" = "500+ bài đăng";

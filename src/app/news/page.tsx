@@ -238,7 +238,7 @@ export default function NewsPage() {
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                {t("footer.zrpNews")}
+                {t("footer.duskVornNews")}
               </h1>
 
               <p className="mt-1 max-w-2xl text-sm text-muted-foreground sm:text-base">

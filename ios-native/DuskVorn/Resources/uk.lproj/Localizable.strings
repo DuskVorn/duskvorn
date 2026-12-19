@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Отримайте допомогу з дописами, дізнайтеся про DuskVorn або просто поспілкуйтеся!";
 "ai.chat.newChat" = "Новий чат";
 "ai.chat.inputPlaceholder" = "Запитайте що завгодно у DuskVorn AI...";
-"ai.chat.suggestionWhatIsZrp" = "Що таке DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Що таке DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Написати про благодійність";
 "ai.chat.charityFooter" = "🧡 35% доходу DuskVorn AI спрямовується на благодійність.";
 "ai.chat.poweredByDeepseek" = "Працює на DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Зберігайте дописи й коментарі, до яких хочете повернутися, натискаючи іконку закладки.";
 "bookmarks.replyingTo" = "У відповідь";
 "nav.more" = "Більше";
-"nav.aboutZrp" = "Про DuskVorn";
+"nav.aboutDuskVorn" = "Про DuskVorn";
 "footer.legalHeading" = "Юридична інформація";
 "footer.termsOfService" = "Умови надання послуг";
 "footer.privacyPolicy" = "Політика конфіденційності";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Музику не знайдено.";
 "search.noOpportunities" = "Можливостей не знайдено.";
 "search.noMarketplace" = "Оголошень не знайдено.";
-"home.trendingOnZrp" = "Популярне на DuskVorn";
+"home.trendingOnDuskVorn" = "Популярне на DuskVorn";
 "explore.postCount" = "Дописів: {n}";
 "explore.title" = "Огляд";
 "footer.contactSupport" = "Зв'язатися з підтримкою";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Показник автоматично розраховується на основі доступних сигналів довіри DuskVorn.";
 "trust.statPosts" = "Дописи";
 "trust.statFollowers" = "Підписники";
-"trust.statOnZrp" = "На DuskVorn";
+"trust.statOnDuskVorn" = "На DuskVorn";
 "trust.accountHistoryTitle" = "Історія акаунта";
 "trust.joinedIn" = "Приєднався(лася) до DuskVorn у {date}.";
 "trust.accountAgeLabel" = "Вік акаунта:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Потрібен опис.";
 "profile.impact" = "Вплив: ${amount} спрямовано на благодійність";
 "profile.charityNote" = "{pct}% прибутку йде на благодійність";
-"profile.milestoneYearsOnZRP" = "{n} р. на DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} р. на DuskVorn";
 "profile.milestoneSixMonths" = "6 місяців на DuskVorn";
 "profile.milestoneNewMember" = "Новий учасник";
 "profile.milestonePosts500" = "500+ дописів";

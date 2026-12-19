@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Saņem palīdzību ar ierakstiem, uzzini par DuskVorn vai vienkārši parunājies!";
 "ai.chat.newChat" = "Jauna saruna";
 "ai.chat.inputPlaceholder" = "Jautā DuskVorn AI jebko...";
-"ai.chat.suggestionWhatIsZrp" = "Kas ir DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Kas ir DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Raksti par labdarību";
 "ai.chat.charityFooter" = "🧡 35% no DuskVorn AI ieņēmumiem tiek novirzīti labdarībai.";
 "ai.chat.poweredByDeepseek" = "Darbina DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Saglabā ierakstus un komentārus, pie kuriem vēlies atgriezties, noklikšķinot uz grāmatzīmes ikonas.";
 "bookmarks.replyingTo" = "Atbild lietotājam";
 "nav.more" = "Vairāk";
-"nav.aboutZrp" = "Par DuskVorn";
+"nav.aboutDuskVorn" = "Par DuskVorn";
 "footer.legalHeading" = "Juridiskā informācija";
 "footer.termsOfService" = "Lietošanas noteikumi";
 "footer.privacyPolicy" = "Privātuma politika";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Mūzika nav atrasta.";
 "search.noOpportunities" = "Iespējas nav atrastas.";
 "search.noMarketplace" = "Sludinājumi nav atrasti.";
-"home.trendingOnZrp" = "Populārais DuskVorn";
+"home.trendingOnDuskVorn" = "Populārais DuskVorn";
 "explore.postCount" = "{n} ieraksti";
 "explore.title" = "Atklāt";
 "footer.contactSupport" = "Sazināties ar atbalstu";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Rādītājs tiek automātiski aprēķināts no pieejamiem DuskVorn uzticamības signāliem.";
 "trust.statPosts" = "Ieraksti";
 "trust.statFollowers" = "Sekotāji";
-"trust.statOnZrp" = "DuskVorn kopš";
+"trust.statOnDuskVorn" = "DuskVorn kopš";
 "trust.accountHistoryTitle" = "Konta vēsture";
 "trust.joinedIn" = "Pievienojās DuskVorn {date}.";
 "trust.accountAgeLabel" = "Konta vecums:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Jānorāda apraksts.";
 "profile.impact" = "Ietekme: {amount} USD ziedoti labdarībai";
 "profile.charityNote" = "{pct}% no peļņas tiek novirzīti labdarībai";
-"profile.milestoneYearsOnZRP" = "{n} gadi DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} gadi DuskVorn";
 "profile.milestoneSixMonths" = "6 mēneši DuskVorn";
 "profile.milestoneNewMember" = "Jauns dalībnieks";
 "profile.milestonePosts500" = "500+ ieraksti";

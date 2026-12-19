@@ -27,16 +27,16 @@ function contrastRatio(a: string, b: string): number {
 }
 
 const WHITE = "#FFFFFF";
-const ZRP_RED = "#FF2D2D";
-const ZRP_DARK_RED = "#B10000";
+const DUSKVORN_RED = "#FF2D2D";
+const DUSKVORN_DARK_RED = "#B10000";
 
 describe("brand colour contrast (the reason primary is darkRed)", () => {
   it("white on duskvorn-red fails AA for normal text, so it cannot be the resting fill", () => {
-    expect(contrastRatio(WHITE, ZRP_RED)).toBeLessThan(4.5);
+    expect(contrastRatio(WHITE, DUSKVORN_RED)).toBeLessThan(4.5);
   });
 
   it("white on duskvorn-darkRed passes AA comfortably", () => {
-    expect(contrastRatio(WHITE, ZRP_DARK_RED)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(WHITE, DUSKVORN_DARK_RED)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("primary resting fill is duskvorn-darkRed, with duskvorn-red kept for hover", () => {

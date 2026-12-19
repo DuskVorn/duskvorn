@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Pure-function coverage for `LiveAudioRoomViewModel`'s role/queue logic -
 /// mirrors `src/lib/live-audio/room-service.ts`'s own `canPromoteSpeaker`/

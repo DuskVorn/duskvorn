@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "पोस्ट में मदद पाएं, DuskVorn के बारे में जानें, या बस बातचीत करें!";
 "ai.chat.newChat" = "नई चैट";
 "ai.chat.inputPlaceholder" = "DuskVorn AI से कुछ भी पूछें...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn क्या है?";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn क्या है?";
 "ai.chat.suggestionWriteCharity" = "दान के बारे में लिखें";
 "ai.chat.charityFooter" = "🧡 DuskVorn AI की कमाई का 35% दान में जाता है।";
 "ai.chat.poweredByDeepseek" = "DeepSeek द्वारा संचालित";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "बुकमार्क आइकन पर क्लिक करके वे पोस्ट और कमेंट सेव करें जिन्हें आप दोबारा देखना चाहते हैं।";
 "bookmarks.replyingTo" = "जवाब दे रहे हैं";
 "nav.more" = "और";
-"nav.aboutZrp" = "DuskVorn के बारे में";
+"nav.aboutDuskVorn" = "DuskVorn के बारे में";
 "footer.legalHeading" = "कानूनी जानकारी";
 "footer.termsOfService" = "सेवा की शर्तें";
 "footer.privacyPolicy" = "गोपनीयता नीति";
@@ -396,7 +396,7 @@
 "search.noMusic" = "कोई संगीत नहीं मिला।";
 "search.noOpportunities" = "कोई अवसर नहीं मिला।";
 "search.noMarketplace" = "कोई लिस्टिंग नहीं मिली।";
-"home.trendingOnZrp" = "DuskVorn पर ट्रेंडिंग";
+"home.trendingOnDuskVorn" = "DuskVorn पर ट्रेंडिंग";
 "explore.postCount" = "{n} पोस्ट";
 "explore.title" = "एक्सप्लोर";
 "footer.contactSupport" = "सहायता से संपर्क करें";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "स्कोर उपलब्ध DuskVorn ट्रस्ट संकेतों से अपने आप निकाला जाता है।";
 "trust.statPosts" = "पोस्ट";
 "trust.statFollowers" = "फॉलोअर्स";
-"trust.statOnZrp" = "DuskVorn पर";
+"trust.statOnDuskVorn" = "DuskVorn पर";
 "trust.accountHistoryTitle" = "खाते का इतिहास";
 "trust.joinedIn" = "{date} में DuskVorn से जुड़े।";
 "trust.accountAgeLabel" = "खाते की उम्र:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "विवरण आवश्यक है।";
 "profile.impact" = "प्रभाव: ${amount} चैरिटी में दान किए गए";
 "profile.charityNote" = "मुनाफ़े का {pct}% चैरिटी में जाता है";
-"profile.milestoneYearsOnZRP" = "DuskVorn पर {n} साल";
+"profile.milestoneYearsOnDuskVorn" = "DuskVorn पर {n} साल";
 "profile.milestoneSixMonths" = "DuskVorn पर 6 महीने";
 "profile.milestoneNewMember" = "नया सदस्य";
 "profile.milestonePosts500" = "500+ पोस्ट";

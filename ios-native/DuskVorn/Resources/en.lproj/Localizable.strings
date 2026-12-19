@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Get help with posts, learn about DuskVorn, or just chat!";
 "ai.chat.newChat" = "New chat";
 "ai.chat.inputPlaceholder" = "Ask DuskVorn AI anything...";
-"ai.chat.suggestionWhatIsZrp" = "What is DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "What is DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Write about charity";
 "ai.chat.charityFooter" = "🧡 35% of DuskVorn AI revenue goes to charity.";
 "ai.chat.poweredByDeepseek" = "Powered by DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Save posts and comments you want to revisit by clicking the bookmark icon.";
 "bookmarks.replyingTo" = "Replying to";
 "nav.more" = "More";
-"nav.aboutZrp" = "About DuskVorn";
+"nav.aboutDuskVorn" = "About DuskVorn";
 "footer.legalHeading" = "Legal";
 "footer.termsOfService" = "Terms of Service";
 "footer.privacyPolicy" = "Privacy Policy";
@@ -396,7 +396,7 @@
 "search.noMusic" = "No music found.";
 "search.noOpportunities" = "No opportunities found.";
 "search.noMarketplace" = "No listings found.";
-"home.trendingOnZrp" = "Trending on DuskVorn";
+"home.trendingOnDuskVorn" = "Trending on DuskVorn";
 "explore.postCount" = "{n} posts";
 "explore.title" = "Explore";
 "footer.contactSupport" = "Contact Support";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Score is automatically calculated from available DuskVorn trust signals.";
 "trust.statPosts" = "Posts";
 "trust.statFollowers" = "Followers";
-"trust.statOnZrp" = "On DuskVorn";
+"trust.statOnDuskVorn" = "On DuskVorn";
 "trust.accountHistoryTitle" = "Account history";
 "trust.joinedIn" = "Joined DuskVorn in {date}.";
 "trust.accountAgeLabel" = "Account age:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "A description is required.";
 "profile.impact" = "Impact: ${amount} contributed to charity";
 "profile.charityNote" = "{pct}% of profits go to charity";
-"profile.milestoneYearsOnZRP" = "{n}yr on DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n}yr on DuskVorn";
 "profile.milestoneSixMonths" = "6 months on DuskVorn";
 "profile.milestoneNewMember" = "New member";
 "profile.milestonePosts500" = "500+ posts";

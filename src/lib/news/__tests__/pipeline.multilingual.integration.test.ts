@@ -125,7 +125,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
         const user = await db.user.create({
           data: {
             email: `${feedKeys[language]}@duskvorn-news.invalid`,
-            username: `zrp_ml_${language}_${suffix}`,
+            username: `duskvorn_ml_${language}_${suffix}`,
             name: `DuskVorn Travel Test ${language.toUpperCase()}`,
             bio: "Official DuskVorn editorial feed · automated. Test fixture.",
             isEditorialFeed: true,

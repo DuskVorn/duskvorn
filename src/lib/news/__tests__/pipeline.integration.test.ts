@@ -65,7 +65,7 @@ describe.skipIf(!hasRealDatabaseUrl)("editorial pipeline (integration, real Post
     const user = await db.user.create({
       data: {
         email: `${feedKey}@duskvorn-news.invalid`,
-        username: `zrp_p_${suffix}`,
+        username: `duskvorn_p_${suffix}`,
         name: "DuskVorn News Pipeline Test",
         bio: "Official DuskVorn editorial feed · automated. Test fixture.",
         isEditorialFeed: true,
@@ -559,7 +559,7 @@ describe.skipIf(!hasRealDatabaseUrl)("editorial pipeline (integration, real Post
     const frenchUser = await db.user.create({
       data: {
         email: `${feedKey}-fr@duskvorn-news.invalid`,
-        username: `zrp_pfr_${suffix}`,
+        username: `duskvorn_pfr_${suffix}`,
         name: "DuskVorn Travel Français Test",
         isEditorialFeed: true,
         badgeType: "editorial",

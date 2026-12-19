@@ -507,7 +507,7 @@ export default function AdminNewsPage() {
             </Link>
 
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-              {t("footer.zrpNews")}
+              {t("footer.duskVornNews")}
             </h1>
 
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">

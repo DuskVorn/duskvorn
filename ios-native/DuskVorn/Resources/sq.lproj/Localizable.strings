@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Merr ndihmë me postimet, mëso për DuskVorn-në, ose thjesht bisedo!";
 "ai.chat.newChat" = "Bisedë e re";
 "ai.chat.inputPlaceholder" = "Pyet DuskVorn AI çfarëdo...";
-"ai.chat.suggestionWhatIsZrp" = "Çfarë është DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Çfarë është DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Shkruaj për bamirësinë";
 "ai.chat.charityFooter" = "🧡 35% e të ardhurave të DuskVorn AI shkojnë për bamirësi.";
 "ai.chat.poweredByDeepseek" = "Mundësuar nga DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Ruani postimet dhe komentet që dëshironi t'i rioxhoni duke klikuar ikonën e ruajtjes.";
 "bookmarks.replyingTo" = "Duke iu përgjigjur";
 "nav.more" = "Më shumë";
-"nav.aboutZrp" = "Rreth DuskVorn";
+"nav.aboutDuskVorn" = "Rreth DuskVorn";
 "footer.legalHeading" = "Ligjore";
 "footer.termsOfService" = "Kushtet e Shërbimit";
 "footer.privacyPolicy" = "Politika e Privatësisë";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nuk u gjet asnjë muzikë.";
 "search.noOpportunities" = "Nuk u gjet asnjë mundësi.";
 "search.noMarketplace" = "Nuk u gjet asnjë njoftim.";
-"home.trendingOnZrp" = "Në trend në DuskVorn";
+"home.trendingOnDuskVorn" = "Në trend në DuskVorn";
 "explore.postCount" = "{n} postime";
 "explore.title" = "Eksploro";
 "footer.contactSupport" = "Kontakto Mbështetjen";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Rezultati llogaritet automatikisht nga sinjalet e disponueshme të besimit DuskVorn.";
 "trust.statPosts" = "Postime";
 "trust.statFollowers" = "Ndjekës";
-"trust.statOnZrp" = "Në DuskVorn";
+"trust.statOnDuskVorn" = "Në DuskVorn";
 "trust.accountHistoryTitle" = "Historia e llogarisë";
 "trust.joinedIn" = "U bashkua me DuskVorn në {date}.";
 "trust.accountAgeLabel" = "Mosha e llogarisë:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Kërkohet një përshkrim.";
 "profile.impact" = "Ndikimi: {amount} $ dhuruar për bamirësi";
 "profile.charityNote" = "{pct}% e fitimeve shkojnë për bamirësi";
-"profile.milestoneYearsOnZRP" = "{n} vjet në DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} vjet në DuskVorn";
 "profile.milestoneSixMonths" = "6 muaj në DuskVorn";
 "profile.milestoneNewMember" = "Anëtar i ri";
 "profile.milestonePosts500" = "500+ postime";

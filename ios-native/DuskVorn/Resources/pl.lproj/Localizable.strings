@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Uzyskaj pomoc z postami, dowiedz się więcej o DuskVorn lub po prostu porozmawiaj!";
 "ai.chat.newChat" = "Nowy czat";
 "ai.chat.inputPlaceholder" = "Zapytaj DuskVorn AI o cokolwiek...";
-"ai.chat.suggestionWhatIsZrp" = "Czym jest DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Czym jest DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Napisz o działalności charytatywnej";
 "ai.chat.charityFooter" = "🧡 35% przychodów DuskVorn AI trafia na cele charytatywne.";
 "ai.chat.poweredByDeepseek" = "Napędzane przez DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "Zapisuj posty i komentarze, do których chcesz wrócić, klikając ikonę zakładki.";
 "bookmarks.replyingTo" = "Odpowiadasz na";
 "nav.more" = "Więcej";
-"nav.aboutZrp" = "O DuskVorn";
+"nav.aboutDuskVorn" = "O DuskVorn";
 "footer.legalHeading" = "Informacje prawne";
 "footer.termsOfService" = "Regulamin";
 "footer.privacyPolicy" = "Polityka prywatności";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Nie znaleziono muzyki.";
 "search.noOpportunities" = "Nie znaleziono ofert.";
 "search.noMarketplace" = "Nie znaleziono ogłoszeń.";
-"home.trendingOnZrp" = "Popularne na DuskVorn";
+"home.trendingOnDuskVorn" = "Popularne na DuskVorn";
 "explore.postCount" = "Posty: {n}";
 "explore.title" = "Odkrywaj";
 "footer.contactSupport" = "Skontaktuj się z pomocą techniczną";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Wynik jest obliczany automatycznie na podstawie dostępnych sygnałów zaufania DuskVorn.";
 "trust.statPosts" = "Posty";
 "trust.statFollowers" = "Obserwujący";
-"trust.statOnZrp" = "Na DuskVorn";
+"trust.statOnDuskVorn" = "Na DuskVorn";
 "trust.accountHistoryTitle" = "Historia konta";
 "trust.joinedIn" = "Dołączył(a) do DuskVorn w {date}.";
 "trust.accountAgeLabel" = "Wiek konta:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Opis jest wymagany.";
 "profile.impact" = "Wpływ: ${amount} przekazane na cele charytatywne";
 "profile.charityNote" = "{pct}% zysków trafia na cele charytatywne";
-"profile.milestoneYearsOnZRP" = "{n} lat na DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n} lat na DuskVorn";
 "profile.milestoneSixMonths" = "6 miesięcy na DuskVorn";
 "profile.milestoneNewMember" = "Nowy członek";
 "profile.milestonePosts500" = "500+ postów";

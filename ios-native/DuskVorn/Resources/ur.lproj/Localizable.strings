@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "پوسٹس میں مدد لیں، DuskVorn کے بارے میں جانیں، یا بس بات چیت کریں!";
 "ai.chat.newChat" = "نئی چیٹ";
 "ai.chat.inputPlaceholder" = "DuskVorn AI سے کچھ بھی پوچھیں...";
-"ai.chat.suggestionWhatIsZrp" = "DuskVorn کیا ہے؟";
+"ai.chat.suggestionWhatIsDuskVorn" = "DuskVorn کیا ہے؟";
 "ai.chat.suggestionWriteCharity" = "خیرات کے بارے میں لکھیں";
 "ai.chat.charityFooter" = "🧡 DuskVorn AI کی آمدنی کا 35% خیرات میں جاتا ہے۔";
 "ai.chat.poweredByDeepseek" = "DeepSeek کی مدد سے";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "جن پوسٹس اور تبصروں کو آپ دوبارہ دیکھنا چاہتے ہیں، انہیں بک مارک آئیکن پر کلک کرکے محفوظ کریں۔";
 "bookmarks.replyingTo" = "جواب دے رہے ہیں";
 "nav.more" = "مزید";
-"nav.aboutZrp" = "DuskVorn کے بارے میں";
+"nav.aboutDuskVorn" = "DuskVorn کے بارے میں";
 "footer.legalHeading" = "قانونی";
 "footer.termsOfService" = "شرائط خدمت";
 "footer.privacyPolicy" = "پرائیویسی پالیسی";
@@ -396,7 +396,7 @@
 "search.noMusic" = "کوئی میوزک نہیں ملا۔";
 "search.noOpportunities" = "کوئی موقع نہیں ملا۔";
 "search.noMarketplace" = "کوئی فہرست نہیں ملی۔";
-"home.trendingOnZrp" = "DuskVorn پر ٹرینڈنگ";
+"home.trendingOnDuskVorn" = "DuskVorn پر ٹرینڈنگ";
 "explore.postCount" = "{n} پوسٹس";
 "explore.title" = "دریافت کریں";
 "footer.contactSupport" = "سپورٹ سے رابطہ کریں";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "اسکور دستیاب DuskVorn اعتماد کے اشاروں سے خودکار طور پر شمار کیا جاتا ہے۔";
 "trust.statPosts" = "پوسٹس";
 "trust.statFollowers" = "فالوورز";
-"trust.statOnZrp" = "DuskVorn پر";
+"trust.statOnDuskVorn" = "DuskVorn پر";
 "trust.accountHistoryTitle" = "اکاؤنٹ کی تاریخ";
 "trust.joinedIn" = "DuskVorn میں {date} میں شامل ہوئے۔";
 "trust.accountAgeLabel" = "اکاؤنٹ کی عمر:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "تفصیل درکار ہے۔";
 "profile.impact" = "اثر: خیراتی کاموں میں ${amount} کا تعاون دیا گیا";
 "profile.charityNote" = "{pct}% منافع خیراتی کاموں میں جاتا ہے";
-"profile.milestoneYearsOnZRP" = "DuskVorn پر {n} سال";
+"profile.milestoneYearsOnDuskVorn" = "DuskVorn پر {n} سال";
 "profile.milestoneSixMonths" = "DuskVorn پر 6 ماہ";
 "profile.milestoneNewMember" = "نیا ممبر";
 "profile.milestonePosts500" = "500+ پوسٹس";

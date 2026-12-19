@@ -10,7 +10,7 @@ import { rateLimit } from "@/lib/rate-limit";
 // ⚠️ CONTRACT: the response body is, and must stay, a bare JSON array -
 // both the web client (`Array.isArray(data)`) and the iOS app
 // (`JSONDecoder` decoding `[AppNotification]` directly, see
-// ios-native/ZRPSocial/Models/AppNotification.swift) depend on that
+// ios-native/DuskVorn/Models/AppNotification.swift) depend on that
 // exact shape, and there is no version negotiation to change it safely.
 // Cursor pagination is added without touching the body at all: an
 // optional `?cursor=`/`?limit=` query param (the same convention

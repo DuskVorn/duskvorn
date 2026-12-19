@@ -167,7 +167,7 @@
 "ai.chat.getHelpChat" = "Humingi ng tulong sa mga post, alamin pa ang tungkol sa DuskVorn, o mag-chat lang!";
 "ai.chat.newChat" = "Bagong chat";
 "ai.chat.inputPlaceholder" = "Magtanong ng kahit ano sa DuskVorn AI...";
-"ai.chat.suggestionWhatIsZrp" = "Ano ang DuskVorn?";
+"ai.chat.suggestionWhatIsDuskVorn" = "Ano ang DuskVorn?";
 "ai.chat.suggestionWriteCharity" = "Sumulat tungkol sa charity";
 "ai.chat.charityFooter" = "🧡 35% ng kita ng DuskVorn AI napupunta sa charity.";
 "ai.chat.poweredByDeepseek" = "Pinapagana ng DeepSeek";
@@ -220,7 +220,7 @@
 "bookmarks.emptyDesc" = "I-save ang mga post at komento na gusto mong balikan sa pag-click ng bookmark icon.";
 "bookmarks.replyingTo" = "Sumasagot kay";
 "nav.more" = "Higit Pa";
-"nav.aboutZrp" = "Tungkol sa DuskVorn";
+"nav.aboutDuskVorn" = "Tungkol sa DuskVorn";
 "footer.legalHeading" = "Ukol sa Batas";
 "footer.termsOfService" = "Mga Tuntunin ng Serbisyo";
 "footer.privacyPolicy" = "Patakaran sa Privacy";
@@ -396,7 +396,7 @@
 "search.noMusic" = "Walang nahanap na musika.";
 "search.noOpportunities" = "Walang nahanap na oportunidad.";
 "search.noMarketplace" = "Walang nahanap na listing.";
-"home.trendingOnZrp" = "Trending sa DuskVorn";
+"home.trendingOnDuskVorn" = "Trending sa DuskVorn";
 "explore.postCount" = "{n} post";
 "explore.title" = "Tuklasin";
 "footer.contactSupport" = "Makipag-ugnayan sa Suporta";
@@ -877,7 +877,7 @@
 "trust.scoreFootnote" = "Awtomatikong kinakalkula ang score mula sa mga available na DuskVorn trust signal.";
 "trust.statPosts" = "Mga Post";
 "trust.statFollowers" = "Mga Tagasubaybay";
-"trust.statOnZrp" = "Sa DuskVorn";
+"trust.statOnDuskVorn" = "Sa DuskVorn";
 "trust.accountHistoryTitle" = "History ng Account";
 "trust.joinedIn" = "Sumali sa DuskVorn noong {date}.";
 "trust.accountAgeLabel" = "Edad ng account:";
@@ -958,7 +958,7 @@
 "opportunity.errDescriptionRequired" = "Kinakailangan ng deskripsyon.";
 "profile.impact" = "Epekto: ${amount} naibigay sa charity";
 "profile.charityNote" = "{pct}% ng kita ay napupunta sa charity";
-"profile.milestoneYearsOnZRP" = "{n}taon sa DuskVorn";
+"profile.milestoneYearsOnDuskVorn" = "{n}taon sa DuskVorn";
 "profile.milestoneSixMonths" = "6 buwan sa DuskVorn";
 "profile.milestoneNewMember" = "Bagong member";
 "profile.milestonePosts500" = "500+ post";

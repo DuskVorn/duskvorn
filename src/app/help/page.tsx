@@ -569,7 +569,7 @@ export default function HelpPage() {
               href="/contact"
               className="inline-flex items-center gap-2 mt-2 text-duskvorn-red font-semibold text-sm hover:underline"
             >
-              {t("help.corporateAccounts.talkToZrp")}
+              {t("help.corporateAccounts.talkToDuskVorn")}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

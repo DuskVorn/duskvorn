@@ -197,11 +197,11 @@ export default function InvestorsPage() {
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="py-16 px-4 max-w-4xl mx-auto">
-          <SectionHeading title={t("investors.whatIsZrp.heading")} />
+          <SectionHeading title={t("investors.whatIsDuskVorn.heading")} />
 
           <div className="space-y-5 text-duskvorn-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
-            <p>{t("investors.whatIsZrp.p1")}</p>
-            <p>{t("investors.whatIsZrp.p2")}</p>
+            <p>{t("investors.whatIsDuskVorn.p1")}</p>
+            <p>{t("investors.whatIsDuskVorn.p2")}</p>
           </div>
         </section>
 

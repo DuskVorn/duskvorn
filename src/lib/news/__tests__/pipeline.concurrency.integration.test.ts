@@ -92,7 +92,7 @@ describe.skipIf(!hasRealDatabaseUrl || !hasRedis)(
       const user = await db.user.create({
         data: {
           email: `${feedKey}@duskvorn-news.invalid`,
-          username: `zrp_cc_${suffix}`,
+          username: `duskvorn_cc_${suffix}`,
           name: "DuskVorn News Concurrency Test",
           isEditorialFeed: true,
           badgeType: "editorial",
