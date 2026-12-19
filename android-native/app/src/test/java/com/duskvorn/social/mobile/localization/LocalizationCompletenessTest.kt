@@ -1167,6 +1167,8 @@ class LocalizationCompletenessTest {
             "trust_out_of_100",
         ),
         "ro" to setOf(
+            // "Live" is the established borrowed label for live broadcasts in this locale.
+            "nav_live",
             // "Gaming" is the identical Romanian loanword - Task #4's news
             // category string.
             "news_category_gaming",
@@ -1339,6 +1341,8 @@ class LocalizationCompletenessTest {
             "trust_out_of_100",
         ),
         "da" to setOf(
+            // "Live" is the established borrowed label for live broadcasts in this locale.
+            "nav_live",
             // "Gaming" is the identical Danish loanword - Task #4's news
             // category string.
             "news_category_gaming",
@@ -2023,6 +2027,8 @@ class LocalizationCompletenessTest {
             "communities_create_hashtag_placeholder",
         ),
         "tl" to setOf(
+            // "Live" is the established borrowed label for live broadcasts in this locale.
+            "nav_live",
             // "Email"/"Password"/"Media" are identical, widely-used
             // Tagalog loanwords in mainstream Filipino apps (Facebook/
             // Shopee/Lazada PH all show these untranslated), used
