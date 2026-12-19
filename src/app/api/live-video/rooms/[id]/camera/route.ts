@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { setParticipantCamera } from "@/lib/live-video/room-service";
+import { setParticipantCamera, setOwnCamera } from "@/lib/live-video/room-service";
 import { withLiveAudioAuth as withLiveVideoAuth } from "@/lib/live-video/route-helpers";
 import { LiveVideoErrors } from "@/lib/live-video/errors";
 
@@ -12,10 +12,18 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
   const { id } = await props.params;
   return withLiveVideoAuth(async (userId) => {
     const body = await req.json().catch(() => null);
-    if (!body || typeof body.userId !== "string") throw LiveVideoErrors.validation("userId is required.");
-    const cameraOff = body.cameraOff !== false; // defaults to forcing off; cameraOff:false explicitly restores
+    if (!body || typeof body.cameraOff !== "boolean") {
+      throw LiveVideoErrors.validation("cameraOff must be a boolean.");
+    }
 
-    await setParticipantCamera(id, userId, body.userId, cameraOff);
+    // Without a target userId, this is the authenticated participant's
+    // own camera toggle and returns a refreshed token with updated grants.
+    if (typeof body.userId !== "string") {
+      const result = await setOwnCamera(id, userId, body.cameraOff);
+      return NextResponse.json({ success: true, ...result });
+    }
+
+    await setParticipantCamera(id, userId, body.userId, body.cameraOff);
     return NextResponse.json({ success: true });
   });
 }
