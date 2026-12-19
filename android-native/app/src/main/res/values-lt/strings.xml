@@ -2636,4 +2636,8 @@
         <item quantity="other">%1$d monetų</item>
     </plurals>
     <string name="child_safety_standards">Vaikų saugos standartai</string>
+    <string name="nav_live">Tiesiogiai</string>
+    <string name="live_hub_subtitle">Pasirinkite, kaip norite prisijungti. Sukurkite tik garso kambarį arba vaizdo kambarį su kamera.</string>
+    <string name="live_hub_audio_description">Tiesiogiai transliuokite savo balsu. Kamera liks išjungta.</string>
+    <string name="live_hub_video_description">Tiesiogiai transliuokite naudodami kamerą ir mikrofoną.</string>
 </resources>
