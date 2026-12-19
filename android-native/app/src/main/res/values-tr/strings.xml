@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d jeton</item>
     </plurals>
     <string name="child_safety_standards">Çocuk Güvenliği Standartları</string>
+    <string name="nav_live">Canlı</string>
+    <string name="live_hub_subtitle">Nasıl bağlanmak istediğinizi seçin. Yalnızca ses odası veya kameralı video odası başlatın.</string>
+    <string name="live_hub_audio_description">Sesinizle canlı yayın yapın. Kameranız kapalı kalır.</string>
+    <string name="live_hub_video_description">Kameranız ve mikrofonunuzla canlı yayın yapın.</string>
 </resources>
