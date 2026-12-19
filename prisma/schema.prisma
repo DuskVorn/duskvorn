@@ -3685,6 +3685,9 @@ model LiveAudioParticipant {
   joinedAt DateTime  @default(now())
   leftAt   DateTime?
   isMuted  Boolean   @default(false)
+  // Camera is an independent media capability even in rooms originally
+  // created as audio. Existing and new audio participants start camera-off.
+  isCameraOff Boolean @default(true)
 
   // Independent of isMuted (which mutes the LiveKit audio track) - a
   // chat-muted participant can still speak/listen, just can't post
