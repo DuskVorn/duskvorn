@@ -2622,4 +2622,8 @@
         <item quantity="other">%1$d کوائنز</item>
     </plurals>
     <string name="child_safety_standards">بچوں کے تحفظ کے معیارات</string>
+    <string name="nav_live">براہِ راست</string>
+    <string name="live_hub_subtitle">منتخب کریں کہ آپ کیسے جڑنا چاہتے ہیں۔ صرف آڈیو روم یا کیمرے کے ساتھ ویڈیو روم شروع کریں۔</string>
+    <string name="live_hub_audio_description">اپنی آواز کے ساتھ براہِ راست نشر کریں۔ کیمرا بند رہے گا۔</string>
+    <string name="live_hub_video_description">اپنے کیمرے اور مائیکروفون کے ساتھ براہِ راست نشر کریں۔</string>
 </resources>
