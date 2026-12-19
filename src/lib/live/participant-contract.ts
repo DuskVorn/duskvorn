@@ -73,7 +73,7 @@ export function toLiveParticipantContract(
       },
       camera: {
         canPublish: canPublish && (origin === "VIDEO" || hasPersistedCameraState),
-        off: hasPersistedCameraState ? row.isCameraOff! : true,
+        off: row.isCameraOff ?? true,
       },
     },
   };
