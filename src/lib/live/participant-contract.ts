@@ -40,7 +40,7 @@ export interface LiveParticipantRow {
   isCameraOff?: boolean;
 }
 
-const PUBLISHER_ROLES: ReadonlySet<LiveParticipantRole> = new Set([
+const PUBLISHER_ROLES: ReadonlySet<LiveParticipantRole> = new Set<LiveParticipantRole>([
   "HOST",
   "MODERATOR",
   "SPEAKER",
