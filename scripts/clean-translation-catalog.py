@@ -151,6 +151,17 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
                 if new_token in type_region:
                     raise ValueError(f"{new_key} already exists in TranslationKey; refusing to overwrite")
                 type_region = type_region.replace(old_token, new_token)
+
+        # Retired Launchpad/token-detail keys are removed from every locale
+        # dictionary below, so they must also be removed from the key union.
+        # Otherwise Record<TranslationKey, string> still requires hundreds
+        # of keys that the guarded cleanup intentionally deletes.
+        type_region, retired_type_keys = re.subn(
+            r'(?m)^\\s*\\|\\s*"[^"\\n]*(?:launchpad|faq\\.zrpToken|tokenDetail\\.)[^"\\n]*"',
+            "",
+            type_region,
+            flags=re.IGNORECASE,
+        )
         source = source[:type_start] + type_region + source[type_end:]
 
     # Type-key replacements change the source length; recalculate object
