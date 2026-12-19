@@ -2682,4 +2682,8 @@
         <item quantity="other">%1$d monete</item>
     </plurals>
     <string name="child_safety_standards">Standard di sicurezza dei minori</string>
+    <string name="nav_live">In diretta</string>
+    <string name="live_hub_subtitle">Scegli come vuoi connetterti. Avvia una stanza solo audio o una stanza video con la videocamera.</string>
+    <string name="live_hub_audio_description">Trasmetti in diretta con la tua voce. La videocamera resta spenta.</string>
+    <string name="live_hub_video_description">Trasmetti in diretta con videocamera e microfono.</string>
 </resources>
