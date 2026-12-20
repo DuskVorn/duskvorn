@@ -27,7 +27,7 @@ data class AdminStats(
 
 // ─── Reports (GET/PUT /admin/reports) ────────────────────────────────
 // A report's target is polymorphic - post, comment, marketplace
-// listing, PLAY challenge, opportunity, or aid campaign - matching the
+// listing, PLAY challenge, opportunity listing - matching the
 // real Report model's own six mutually-exclusive optional relations
 // (see the route's own include). Exactly one is ever non-null.
 data class AdminReportAuthor(val id: String, val username: String, val name: String?)
@@ -243,34 +243,6 @@ data class AdminOpportunityListing(
 )
 data class AdminOpportunityResponse(
     val listings: List<AdminOpportunityListing>,
-    val total: Int,
-    val page: Int,
-    val totalPages: Int,
-)
-
-// ─── HELP campaign review (GET/PUT /admin/help) ──────────────────────
-data class AdminHelpOrganizer(
-    val id: String,
-    val username: String,
-    val name: String?,
-    val avatarUrl: String?,
-    val badgeType: String?,
-)
-data class AdminHelpCampaign(
-    val id: String,
-    val category: String,
-    val title: String,
-    val location: String?,
-    val goalAmount: Double?,
-    val currency: String,
-    val raisedAmount: Double,
-    val status: String,
-    val rejectionReason: String?,
-    val createdAt: String,
-    val organizer: AdminHelpOrganizer,
-)
-data class AdminHelpResponse(
-    val campaigns: List<AdminHelpCampaign>,
     val total: Int,
     val page: Int,
     val totalPages: Int,
@@ -714,13 +686,7 @@ data class AdminPaymentRequest(
 data class VerifyPaymentRequest(val paymentId: String)
 
 // ─── Withdrawals (/admin/withdrawals) ────────────────────────────────
-// Creator earnings payouts - NOT /admin/help-withdrawals, which is the
-// separate HELP-campaign fund release. Status is the real UPPERCASE
-// WithdrawalStatus enum (PENDING/PROCESSING/COMPLETED/FAILED/REJECTED);
-// amount is again a Decimal arriving as a plain number. Approving one
-// executes a real on-chain USDC transfer to walletAddress and cannot be
-// undone; rejecting releases the reserved amount back to the creator's
-// balance. Both are requireAdmin.
+// Creator earnings payouts.
 data class AdminWithdrawalUser(
     val id: String,
     val username: String,
@@ -740,7 +706,6 @@ data class AdminWithdrawal(
     val user: AdminWithdrawalUser,
 )
 
-// ─── HELP campaign withdrawals (/admin/help-withdrawals) ─────────────
 // The separate HELP-campaign fund release queue referenced in
 // AdminWithdrawal's own note above - NOT /admin/withdrawals. Same real
 // WithdrawalStatus enum and the same claim-then-transfer approve/reject
@@ -1578,14 +1543,6 @@ interface AdminApi {
     @PUT("admin/opportunity/{id}")
     suspend fun reviewOpportunityListing(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
 
-    @GET("admin/help")
-    suspend fun getAdminHelpCampaigns(
-        @Query("status") status: String,
-        @Query("page") page: Int,
-    ): AdminHelpResponse
-
-    @PUT("admin/help/{id}")
-    suspend fun reviewHelpCampaign(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
 
     // status/search are nullable because "all" on this route means
     // omitting the parameter entirely (the route only filters on a
@@ -1726,14 +1683,6 @@ interface AdminApi {
 
     // status defaults to PENDING server-side, same as admin/withdrawals -
     // the screen always sends one explicitly.
-    @GET("admin/help-withdrawals")
-    suspend fun getHelpWithdrawals(@Query("status") status: String): List<AdminHelpWithdrawal>
-
-    @POST("admin/help-withdrawals/{id}/approve")
-    suspend fun approveHelpWithdrawal(@Path("id") id: String)
-
-    @POST("admin/help-withdrawals/{id}/reject")
-    suspend fun rejectHelpWithdrawal(@Path("id") id: String)
 
     // Not "admin/upgrade-requests" - this route really does live at the
     // API root (see AdminUpgradeRequest's own note).
