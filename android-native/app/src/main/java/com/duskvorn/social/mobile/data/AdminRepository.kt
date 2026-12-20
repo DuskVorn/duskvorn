@@ -10,8 +10,6 @@ import com.duskvorn.social.mobile.network.AdminAnalyticsResponse
 import com.duskvorn.social.mobile.network.AdminAppealsResponse
 import com.duskvorn.social.mobile.network.AdminAuditLogResponse
 import com.duskvorn.social.mobile.network.AdminCharityDisbursementsResponse
-import com.duskvorn.social.mobile.network.AdminHelpResponse
-import com.duskvorn.social.mobile.network.AdminHelpWithdrawal
 import com.duskvorn.social.mobile.network.AdminJournalistsResponse
 import com.duskvorn.social.mobile.network.AdminMarketplaceResponse
 import com.duskvorn.social.mobile.network.AdminMusicArtistsResponse
