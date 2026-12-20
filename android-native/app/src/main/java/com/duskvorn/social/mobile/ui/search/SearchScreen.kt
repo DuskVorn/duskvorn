@@ -184,7 +184,6 @@ undefined    onOpenListing: (String) -> Unit = {},
                 onOpenMarketplace = onOpenMarketplace,
                 onOpenOpportunity = onOpenOpportunity,
                 onOpenPlay = onOpenPlay,
-                onOpenNews = onOpenNews,
                 onOpenShorts = onOpenShorts,
                 onOpenAi = onOpenAi,
                 onOpenTrending = onOpenTrending,
@@ -307,7 +306,6 @@ private class SearchResultCallbacks(
     val onAuthorClick: (String) -> Unit,
     val onOpenHashtag: (String) -> Unit,
     val onOpenCommunity: (String) -> Unit,
-    val onOpenNewsArticle: (String) -> Unit,
     val onOpenListing: (String) -> Unit,
     val onOpenOpportunityListing: (String) -> Unit,
     val onOpenMusicArtist: (String) -> Unit,
@@ -915,7 +913,6 @@ private fun DiscoverContent(
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
     onOpenPlay: () -> Unit,
-    onOpenNews: () -> Unit,
     onOpenShorts: () -> Unit,
     onOpenAi: () -> Unit,
     onOpenTrending: () -> Unit,
@@ -932,7 +929,7 @@ private fun DiscoverContent(
         // Previously these 7 rows opened directly with no heading at all -
         // immediately followed by the Trending/Who-to-follow sections,
         // which DO have their own headers - so nothing signalled that
-        // Music, Marketplace, a job board, games, News,
+        // Music, Marketplace, a job board and games,
         // Shorts and an AI chatbot all live behind the Search tab. This
         // is the actual "menu is too complicated" complaint: not tap
         // depth (most things are 1-2 taps away already), but zero
