@@ -26,9 +26,7 @@ data class AdminWithdrawalsUiState(
 /**
  * The creator earnings payout queue (GET /admin/withdrawals) - the one
  * financial admin surface the website has no page for yet, so this is
- * the first client of these routes. Not to be confused with
- * /admin/help-withdrawals, the separate HELP-campaign fund release the
- * web admin nav does carry.
+ * the first client of these routes.
  *
  * Approving executes a real on-chain USDC transfer to the creator's
  * wallet and records the signature; rejecting releases the reserved
