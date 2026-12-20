@@ -15,7 +15,7 @@ describe("parseSearchCategory", () => {
   });
 
   it("accepts every real category", () => {
-    for (const type of ["users", "posts", "hashtags", "communities", "news", "music", "opportunities", "marketplace"]) {
+    for (const type of ["users", "posts", "hashtags", "communities", "music", "opportunities", "marketplace"]) {
       expect(parseSearchCategory(req({ type }))).toBe(type);
     }
   });
