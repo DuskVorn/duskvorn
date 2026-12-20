@@ -28,7 +28,7 @@ data class AdminStats(
 // ─── Reports (GET/PUT /admin/reports) ────────────────────────────────
 // A report's target is polymorphic - post, comment, marketplace
 // listing, PLAY challenge, opportunity listing - matching the
-// real Report model's own six mutually-exclusive optional relations
+// real Report model's mutually-exclusive optional relations
 // (see the route's own include). Exactly one is ever non-null.
 data class AdminReportAuthor(val id: String, val username: String, val name: String?)
 data class AdminReportPost(val id: String, val content: String, val author: AdminReportAuthor)
@@ -36,7 +36,6 @@ data class AdminReportComment(val id: String, val content: String, val postId: S
 data class AdminReportListing(val id: String, val title: String, val category: String?, val seller: AdminReportAuthor)
 data class AdminReportChallenge(val id: String, val title: String, val creator: AdminReportAuthor?)
 data class AdminReportOpportunity(val id: String, val title: String, val poster: AdminReportAuthor)
-data class AdminReportCampaign(val id: String, val title: String, val organizer: AdminReportAuthor)
 
 data class AdminReport(
     val id: String,
@@ -53,7 +52,6 @@ data class AdminReport(
     val listing: AdminReportListing?,
     val challenge: AdminReportChallenge?,
     val opportunity: AdminReportOpportunity?,
-    val campaign: AdminReportCampaign?,
 )
 
 data class AdminReportsResponse(val reports: List<AdminReport>, val total: Int, val page: Int, val totalPages: Int)
