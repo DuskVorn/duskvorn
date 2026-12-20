@@ -1146,7 +1146,7 @@ private fun DiscoverEntryRow(icon: ImageVector, label: String, onClick: () -> Un
 // "See all" link pairing exactly - both compact Discover teasers get
 // the same click-through to their real full-list page.
 // Sits above the 8 feature-vertical entry rows (Music/Marketplace/
-// Opportunity/Aid/Play/News/Shorts/AI) so they read as a distinct,
+// Opportunity/Play/News/Shorts/AI) so they read as a distinct,
 // labeled group rather than blending into whatever comes above or
 // below them on this tab.
 @Composable
