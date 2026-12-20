@@ -1,6 +1,6 @@
 // In-app deep-link target for a stored Notification row, used by the
 // /notifications page. The Notification model only stores type,
-// fromUserId, postId and commentId (no ticket/duel/listing/campaign id),
+// fromUserId, postId and commentId (no ticket/duel/listing id),
 // so types without a post link to the recipient's own dashboard for that
 // feature. Every path returned here must be a real page under src/app
 // (enforced by src/lib/__tests__/notification-links.test.ts); falling back
@@ -43,12 +43,6 @@ export function getNotificationHref(n: {
     case "opportunity_application_accepted":
     case "opportunity_application_rejected":
       return "/opportunity/my-applications";
-    case "help_campaign_approved":
-    case "help_campaign_rejected":
-    case "help_campaign_removed":
-    case "help_new_offer":
-      // DuskVorn HELP campaign pages live under /aid (/help is the FAQ page).
-      return "/aid/my-campaigns";
     case "music_artist_verified":
       return "/music";
     case "TIP":
@@ -80,10 +74,6 @@ export const NOTIFICATION_FALLBACK_ACTION: Record<string, string> = {
   opportunity_new_application: "applied to your DuskVorn OPPORTUNITY listing",
   opportunity_application_accepted: "accepted your DuskVorn OPPORTUNITY application",
   opportunity_application_rejected: "didn't move forward with your DuskVorn OPPORTUNITY application",
-  help_campaign_approved: "approved your DuskVorn HELP campaign",
-  help_campaign_rejected: "didn't approve your DuskVorn HELP campaign",
-  help_campaign_removed: "removed your DuskVorn HELP campaign",
-  help_new_offer: "offered to help with your DuskVorn HELP campaign",
   music_artist_verified: "verified your DuskVorn Music Artist profile",
   TIP: "sent you a tip",
   PURCHASE: "unlocked your premium post",
