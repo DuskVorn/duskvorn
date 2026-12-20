@@ -118,9 +118,8 @@ export async function POST(req: NextRequest) {
     // payment record, of any type, ever - checked here against the
     // single shared ConsumedPaymentTransaction table (see schema.prisma)
     // rather than against Tip/PremiumPurchase individually. Checking
-    // per-table used to miss reuse against HelpContribution entirely (a
-    // signature already spent as a HELP contribution could still be
-    // claimed here), and even a complete set of pairwise checks would
+    // per-table checks alone cannot prevent cross-product reuse, and even a
+    // complete set of pairwise checks would
     // still be a plain read-then-write race: two concurrent requests
     // across two different payment types could both pass every check
     // above before either had written its row. This pre-check is only
