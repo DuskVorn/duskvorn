@@ -13,7 +13,6 @@ export type SearchCategory =
   | "posts"
   | "hashtags"
   | "communities"
-  | "news"
   | "music"
   | "opportunities"
   | "marketplace";
@@ -23,7 +22,6 @@ export const SEARCH_CATEGORIES: SearchCategory[] = [
   "posts",
   "hashtags",
   "communities",
-  "news",
   "music",
   "opportunities",
   "marketplace",
