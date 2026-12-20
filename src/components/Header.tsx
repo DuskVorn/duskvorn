@@ -1226,8 +1226,6 @@ export default function Header() {
                         { href: "/charity", label: t("footer.charity") },
                         { href: "/transparency", label: t("footer.transparency") },
                         { href: "/press", label: t("footer.pressKit") },
-                        { href: "/news", label: t("footer.duskVornNews") },
-                        { href: "/journalist", label: t("footer.becomeJournalist") },
                         { href: "/ambassadors", label: t("ambassadors.navLabel") },
                         { href: "/community-code", label: t("communityCode.navLabel") },
                         { href: "/investors", label: t("footer.investors") },
