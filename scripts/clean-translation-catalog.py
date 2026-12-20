@@ -306,7 +306,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
 
     # Remove every HELP, News, and journalist translation from all 49 locales.
     module_keys = {
-        key for key in re.findall(r'"([^"\n]+)"', type_region)
+        key for key in re.findall(r'^\s*"([^"\n]+)"\s*:', region, re.MULTILINE)
         if is_retired_module_translation_key(key)
     }
     for key in module_keys:
