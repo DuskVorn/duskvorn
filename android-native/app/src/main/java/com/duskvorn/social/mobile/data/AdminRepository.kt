@@ -10,19 +10,8 @@ import com.duskvorn.social.mobile.network.AdminAnalyticsResponse
 import com.duskvorn.social.mobile.network.AdminAppealsResponse
 import com.duskvorn.social.mobile.network.AdminAuditLogResponse
 import com.duskvorn.social.mobile.network.AdminCharityDisbursementsResponse
-import com.duskvorn.social.mobile.network.AdminJournalistsResponse
 import com.duskvorn.social.mobile.network.AdminMarketplaceResponse
 import com.duskvorn.social.mobile.network.AdminMusicArtistsResponse
-import com.duskvorn.social.mobile.network.AdminNewsCycleResult
-import com.duskvorn.social.mobile.network.AdminNewsFeedsResponse
-import com.duskvorn.social.mobile.network.AdminNewsNetworkStatusResponse
-import com.duskvorn.social.mobile.network.AdminNewsProvisionResponse
-import com.duskvorn.social.mobile.network.AdminNewsPublicationsResponse
-import com.duskvorn.social.mobile.network.AdminNewsResponse
-import com.duskvorn.social.mobile.network.AdminNewsSeedResponse
-import com.duskvorn.social.mobile.network.AdminNewsSourceVerifyResponse
-import com.duskvorn.social.mobile.network.AdminNewsSourcesResponse
-import com.duskvorn.social.mobile.network.AdminNewsStoriesResponse
 import com.duskvorn.social.mobile.network.AdminOpportunityResponse
 import com.duskvorn.social.mobile.network.AdminPaymentRequest
 import com.duskvorn.social.mobile.network.AdminPostsResponse
@@ -45,24 +34,14 @@ import com.duskvorn.social.mobile.network.AdminUsersResponse
 import com.duskvorn.social.mobile.network.AdminWithdrawal
 import com.duskvorn.social.mobile.network.ApiClient
 import com.duskvorn.social.mobile.network.CancelSubscriptionRequest
-import com.duskvorn.social.mobile.network.GrantJournalistRequest
 import com.duskvorn.social.mobile.network.GrantSubscriptionRequest
-import com.duskvorn.social.mobile.network.JournalistActionRequest
-import com.duskvorn.social.mobile.network.NewsStoryActionRequest
-import com.duskvorn.social.mobile.network.ProvisionNewsFeedsRequest
-import com.duskvorn.social.mobile.network.RemoveNewsPublicationRequest
 import com.duskvorn.social.mobile.network.ResolveAppealRequest
 import com.duskvorn.social.mobile.network.ResolveTicketRequest
 import com.duskvorn.social.mobile.network.RecordCharityDisbursementRequest
 import com.duskvorn.social.mobile.network.ReviewAdRequest
-import com.duskvorn.social.mobile.network.ReviewNewsArticleRequest
 import com.duskvorn.social.mobile.network.ReviewSubmissionRequest
-import com.duskvorn.social.mobile.network.SaveNewsArticleRequest
 import com.duskvorn.social.mobile.network.SubscriptionActionResponse
 import com.duskvorn.social.mobile.network.ToggleBanResponse
-import com.duskvorn.social.mobile.network.UpdateNewsAutomationRequest
-import com.duskvorn.social.mobile.network.UpdateNewsFeedRequest
-import com.duskvorn.social.mobile.network.UpdateNewsSourceRequest
 import com.duskvorn.social.mobile.network.UpdateReportRequest
 import com.duskvorn.social.mobile.network.UpdateSupportTicketRequest
 import com.duskvorn.social.mobile.network.UpdateUserPlanRequest
@@ -70,7 +49,6 @@ import com.duskvorn.social.mobile.network.UpdateUserRoleRequest
 import com.duskvorn.social.mobile.network.UpgradeRequestActionRequest
 import com.duskvorn.social.mobile.network.VerifyArtistRequest
 import com.duskvorn.social.mobile.network.VerifyPaymentRequest
-import com.duskvorn.social.mobile.network.buildNamedFileMultipart
 import com.duskvorn.social.mobile.network.duskvornErrorMessage
 import org.json.JSONObject
 import retrofit2.HttpException
@@ -244,14 +222,12 @@ class AdminRepository {
         }
     }
 
-    suspend fun getJournalistProfiles(status: String?, search: String?, page: Int): Result<AdminJournalistsResponse> =
         runCatching { ApiClient.adminApi.getJournalistProfiles(status, search, page) }
 
     // userId, not the JournalistProfile id - the route keys off the
     // target user (see AdminApi's own note).
     suspend fun updateJournalistStatus(userId: String, action: String, reason: String?): Result<Unit> {
         return try {
-            ApiClient.adminApi.updateJournalistStatus(userId, JournalistActionRequest(action, reason))
             Result.success(Unit)
         } catch (e: HttpException) {
             Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this journalist."))
@@ -262,7 +238,6 @@ class AdminRepository {
 
     suspend fun grantJournalistStatus(username: String): Result<Unit> {
         return try {
-            ApiClient.adminApi.grantJournalistStatus(GrantJournalistRequest(username))
             Result.success(Unit)
         } catch (e: HttpException) {
             Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to grant journalist status."))
@@ -517,71 +492,6 @@ class AdminRepository {
         }
     }
 
-    // ─── DuskVorn News CMS (STAFF, server-side) ───────────────────────────
-    // requireStaff, not requireAdmin - a MODERATOR really can run the
-    // News desk, same as reports/posts/appeals (see AdminApi's own
-    // note), so nothing here is gated client-side either.
-    suspend fun getNewsArticles(
-        status: String,
-        category: String,
-        search: String,
-        page: Int,
-        limit: Int,
-    ): Result<AdminNewsResponse> = runCatching {
-        ApiClient.adminApi.getNewsArticles(status, category, search, page, limit)
-    }
-
-    // The route 409s on a slug another article already owns and 400s on
-    // an authorId that isn't a real user - both messages name the exact
-    // problem and have to reach the editor verbatim, which is why
-    // duskvornErrorMessage() leads here as it does for every other write.
-    suspend fun createNewsArticle(request: SaveNewsArticleRequest): Result<Unit> {
-        return try {
-            ApiClient.adminApi.createNewsArticle(request)
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to create this article."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun updateNewsArticle(id: String, request: SaveNewsArticleRequest): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsArticle(id, request)
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this article."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // status is "PUBLISHED" (approve) or "REJECTED" (send back);
-    // reviewNote is left null on approve so the route never touches the
-    // stored note - see ReviewNewsArticleRequest's own KDoc.
-    suspend fun reviewNewsArticle(id: String, status: String, reviewNote: String?): Result<Unit> {
-        return try {
-            ApiClient.adminApi.reviewNewsArticle(id, ReviewNewsArticleRequest(status, reviewNote))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this article."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun deleteNewsArticle(id: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.deleteNewsArticle(id)
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to delete this article."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
     // ─── Plan management (ADMIN only, server-side) ───────────────────
     suspend fun updateUserPlan(userId: String, plan: String): Result<AdminUserPlanResponse> {
         return try {
@@ -642,181 +552,5 @@ class AdminRepository {
         }
     }
 
-    // ─── News Network (reads staff-wide, every write ADMIN-only) ─────
-    // The five reads the console opens with are requireStaff; every
-    // write below is requireAdmin server-side (see AdminApi's own note),
-    // so a MODERATOR who somehow reached this screen would still be
-    // refused by the route on any action.
-    suspend fun getNewsNetworkStatus(): Result<AdminNewsNetworkStatusResponse> = runCatching {
-        ApiClient.adminApi.getNewsNetworkStatus()
-    }
 
-    suspend fun getNewsNetworkFeeds(): Result<AdminNewsFeedsResponse> = runCatching {
-        ApiClient.adminApi.getNewsNetworkFeeds()
-    }
-
-    suspend fun getNewsNetworkSources(): Result<AdminNewsSourcesResponse> = runCatching {
-        ApiClient.adminApi.getNewsNetworkSources()
-    }
-
-    suspend fun getNewsNetworkStories(limit: Int): Result<AdminNewsStoriesResponse> = runCatching {
-        ApiClient.adminApi.getNewsNetworkStories(limit)
-    }
-
-    suspend fun getNewsNetworkPublications(limit: Int): Result<AdminNewsPublicationsResponse> = runCatching {
-        ApiClient.adminApi.getNewsNetworkPublications(limit)
-    }
-
-    suspend fun setNewsAutomationPaused(paused: Boolean): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsAutomation(UpdateNewsAutomationRequest(paused))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update the automation setting."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // 429s once four manual cycles have been run in an hour, and that
-    // message ("Too many requests...") is exactly what the admin needs
-    // to see - hence duskvornErrorMessage ahead of the fallback, as
-    // everywhere else. A 200 can still carry ran=false with a reason
-    // (paused, or another cycle holds the lock), which is a real result
-    // the caller reports rather than an error.
-    suspend fun runNewsNetworkCycle(): Result<AdminNewsCycleResult> {
-        return try {
-            Result.success(ApiClient.adminApi.runNewsNetworkCycle().result)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "The cycle failed to run."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // scope is "pilot" or "all". Both create every feed DISABLED, and
-    // re-running is safe: existing feeds are refreshed without losing an
-    // admin's enable/disable or cadence choices.
-    suspend fun provisionNewsFeeds(scope: String): Result<AdminNewsProvisionResponse> {
-        return try {
-            Result.success(ApiClient.adminApi.provisionNewsFeeds(ProvisionNewsFeedsRequest(scope)))
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to provision the editorial feeds."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun setNewsFeedEnabled(feedId: String, enabled: Boolean): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsFeed(feedId, UpdateNewsFeedRequest(enabled))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this feed."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // field is "avatarFile" or "coverFile" - the route decides which
-    // image it is from which form field arrives, so this is passed
-    // through rather than inferred anywhere else.
-    suspend fun uploadNewsFeedImage(
-        feedId: String,
-        contentResolver: ContentResolver,
-        uri: Uri,
-        field: String,
-    ): Result<Unit> {
-        return try {
-            ApiClient.adminApi.uploadNewsFeedImage(feedId, buildNamedFileMultipart(contentResolver, uri, field))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            // The route's own validation messages (wrong type, over 5MB)
-            // are the useful ones here.
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "That upload failed."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun seedNewsSources(): Result<AdminNewsSeedResponse> {
-        return try {
-            Result.success(ApiClient.adminApi.seedNewsSources())
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to install the starter sources."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun setNewsSourceEnabled(sourceId: String, enabled: Boolean): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsSource(sourceId, UpdateNewsSourceRequest(enabled = enabled))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this source."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun clearNewsSourceBackoff(sourceId: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsSource(sourceId, UpdateNewsSourceRequest(clearBackoff = true))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to clear the backoff."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // A failed verification comes back as a 200 with ok=false, so this
-    // succeeds with the report and lets the caller present it - only a
-    // transport/auth failure is a Result.failure here.
-    suspend fun verifyNewsSource(sourceId: String): Result<AdminNewsSourceVerifyResponse> {
-        return try {
-            Result.success(ApiClient.adminApi.verifyNewsSource(sourceId))
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Verification failed."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun rejectNewsStory(storyId: String, reason: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsStory(storyId, NewsStoryActionRequest(action = "reject", reason = reason))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to reject this story."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // The note is appended visibly to every live post for the story
-    // rather than the original being rewritten, so this changes what
-    // readers already saw - never fired without a confirmation.
-    suspend fun correctNewsStory(storyId: String, note: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.updateNewsStory(storyId, NewsStoryActionRequest(action = "correct", note = note))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to publish the correction."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun removeNewsPublication(publicationId: String, reason: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.removeNewsPublication(publicationId, RemoveNewsPublicationRequest(reason))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to remove this post."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
 }
