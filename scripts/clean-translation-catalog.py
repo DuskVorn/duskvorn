@@ -179,13 +179,13 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         # Otherwise Record<TranslationKey, string> still requires hundreds
         # of keys that the guarded cleanup intentionally deletes.
         type_region, retired_type_keys = re.subn(
-            r'\\s*\\|\\s*"[^"\\n]*(?:launchpad|faq\\.zrpToken|tokenDetail\\.)[^"\\n]*"',
+            r'\s*\|\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"',
             "",
             type_region,
             flags=re.IGNORECASE,
         )
         type_region, retired_module_type_keys = re.subn(
-            r'\\s*\\|\\s*"([^"\\n]+)"',
+            r'\s*\|\s*"([^"\n]+)"',
             lambda match: "" if is_retired_module_translation_key(match.group(1)) else match.group(0),
             type_region,
         )
@@ -481,7 +481,7 @@ def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
     tracked = subprocess.run(
         ["git", "ls-files", "-z", "android-native/app/src/main/res"],
         cwd=ROOT, check=True, stdout=subprocess.PIPE,
-    ).stdout.split(b"\\0")
+    ).stdout.split(b"\0")
     changed: list[tuple[Path, str, str]] = []
     retired_name = re.compile(
         r"^(?:aid_|news_|journalist_|admin_help|admin_journalists|admin_news|"
@@ -499,10 +499,10 @@ def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
         before = path.read_text(encoding="utf-8")
         kept: list[str] = []
         for line in before.splitlines(keepends=True):
-            match = re.match(r'\\s*<string\\s+name="([^"]+)"', line)
+            match = re.match(r'\s*<string\s+name="([^"]+)"', line)
             if match and retired_name.match(match.group(1)):
                 continue
-            if re.match(r"\\s*<!--.*(?:DuskVorn News|DuskVorn Journalist).*-->\\s*$", line, re.IGNORECASE):
+            if re.match(r"\s*<!--.*(?:DuskVorn News|DuskVorn Journalist).*-->\s*$", line, re.IGNORECASE):
                 continue
             kept.append(line)
         after = "".join(kept)
