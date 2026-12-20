@@ -133,10 +133,6 @@ struct RouteDestinationView: View {
             SupportTicketDetailView(ticketId: id)
         case .aiChat:
             AiChatView()
-        case .aid:
-            AidView()
-        case .aidCampaign(let id):
-            AidCampaignView(campaignId: id)
         case .opportunity:
             OpportunityView()
         case .opportunityDetail(let id):
@@ -195,10 +191,6 @@ struct RouteDestinationView: View {
             AdminMarketplaceView()
         case .adminOpportunity:
             AdminOpportunityView()
-        case .adminHelpCampaigns:
-            AdminHelpCampaignsView()
-        case .adminHelpWithdrawals:
-            AdminHelpWithdrawalsView()
         case .adminWithdrawals:
             AdminWithdrawalsView()
         case .adminJournalists:
