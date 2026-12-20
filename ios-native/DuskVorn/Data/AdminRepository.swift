@@ -857,4 +857,4 @@ struct AdminRepository: AdminRepositoryProtocol {
     func cleanUpStorage() async throws -> AdminStorageCleanupResult {
         try await client.send(Endpoint.post("admin/cleanup-uploadthing"))
     }
-
+}
