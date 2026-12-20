@@ -42,10 +42,6 @@ interface CreateNotificationParams {
     | "opportunity_new_application"
     | "opportunity_application_accepted"
     | "opportunity_application_rejected"
-    | "help_campaign_approved"
-    | "help_campaign_rejected"
-    | "help_campaign_removed"
-    | "help_new_offer"
     | "music_artist_verified"
     | "post_from_subscription"
     // A community you're a member of started a Live Audio room - never
@@ -88,7 +84,6 @@ interface CreateNotificationParams {
   listingId?: string; // DuskVorn Market Plus - links a listing approval/rejection email to the listing
   duelId?: string; // DuskVorn PLAY - links a duel notification email to the duel
   opportunityId?: string; // DuskVorn OPPORTUNITY - links a listing/application email to the listing
-  campaignId?: string; // DuskVorn HELP - links a campaign/offer email to the campaign
 }
 
 const defaultPreferences = {
@@ -122,7 +117,6 @@ export async function createNotification({
   listingId,
   duelId,
   opportunityId,
-  campaignId,
 }: CreateNotificationParams): Promise<boolean> {
   if (userId === fromUserId) return false;
 
@@ -189,7 +183,6 @@ export async function createNotification({
       "play_duel_challenge",
       "play_duel_accepted",
       "opportunity_new_application",
-      "help_new_offer",
       // Same reasoning: a subscriber already sees the in-app
       // notification the moment they open the app, and an account with
       // many subscribers posting often would otherwise turn this into a
@@ -286,10 +279,6 @@ export async function createNotification({
       opportunity_new_application: { action: "applied to your DuskVorn OPPORTUNITY listing", emoji: "📄" },
       opportunity_application_accepted: { action: "accepted your DuskVorn OPPORTUNITY application", emoji: "🎉" },
       opportunity_application_rejected: { action: "didn't move forward with your DuskVorn OPPORTUNITY application", emoji: "📭" },
-      help_campaign_approved: { action: "approved your DuskVorn HELP campaign", emoji: "✅" },
-      help_campaign_rejected: { action: "didn't approve your DuskVorn HELP campaign", emoji: "🚫" },
-      help_campaign_removed: { action: "removed your DuskVorn HELP campaign", emoji: "⚠️" },
-      help_new_offer: { action: "offered to help with your DuskVorn HELP campaign", emoji: "🤝" },
       music_artist_verified: { action: "verified your DuskVorn Music Artist profile", emoji: "🎵" },
       live_audio_started: { action: "started a Live Audio room", emoji: "🎙️" },
       live_audio_speaker_invited: { action: "invited you to speak", emoji: "🎙️" },
@@ -521,49 +510,6 @@ export async function createNotification({
       `;
     }
 
-    // HELP campaign approval/rejection/removal and new-offer - same
-    // dedicated-block pattern as opportunities above.
-    if (
-      type === "help_campaign_approved" ||
-      type === "help_campaign_rejected" ||
-      type === "help_campaign_removed" ||
-      type === "help_new_offer"
-    ) {
-      const campaignUrl =
-        (type === "help_campaign_approved" || type === "help_new_offer") && campaignId
-          ? `${process.env.NEXTAUTH_URL}/aid/campaign/${campaignId}`
-          : `${process.env.NEXTAUTH_URL}/aid/my-campaigns`;
-      const heading =
-        type === "help_campaign_approved"
-          ? "Your HELP campaign is live"
-          : type === "help_campaign_rejected"
-            ? "Your HELP campaign needs changes"
-            : type === "help_campaign_removed"
-              ? "Your HELP campaign was removed"
-              : `${actorName} offered to help with your campaign`;
-      const body =
-        type === "help_campaign_approved"
-          ? "It's now visible to the DuskVorn HELP community."
-          : type === "help_campaign_rejected"
-            ? "Check your campaigns dashboard for the reviewer's note, then resubmit."
-            : type === "help_campaign_removed"
-              ? "It was taken down by our moderation team for violating community guidelines."
-              : "Review their offer from your campaign dashboard.";
-      customHtml = `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb;">
-          <div style="text-align: center; margin-bottom: 24px;">
-            <img src="https://duskvorn.com/logo.png" alt="DuskVorn" style="height: 40px;" />
-          </div>
-          <div style="font-size: 48px; text-align: center; margin-bottom: 16px;">${emoji}</div>
-          <h1 style="font-size: 22px; font-weight: 700; color: #111827; margin: 0 0 8px 0; text-align: center;">${heading}</h1>
-          <p style="font-size: 14px; color: #6b7280; text-align: center; margin: 0 0 24px 0;">${body}</p>
-          <a href="${campaignUrl}" style="display: inline-block; background-color: #FF2D2D; color: #ffffff; font-weight: 600; padding: 12px 24px; border-radius: 8px; text-decoration: none; text-align: center; margin: 0 auto; display: table;">
-            View
-          </a>
-        </div>
-      `;
-    }
-
     // ─── 7. Subject ──────────────────────────────────────────────────
     const subjectMap: Record<string, string> = {
       like: `${actorName} liked your post`,
@@ -593,10 +539,6 @@ export async function createNotification({
       opportunity_new_application: `${actorName} applied to your DuskVorn OPPORTUNITY listing`,
       opportunity_application_accepted: "Your DuskVorn OPPORTUNITY application was accepted",
       opportunity_application_rejected: "An update on your DuskVorn OPPORTUNITY application",
-      help_campaign_approved: "Your DuskVorn HELP campaign is live",
-      help_campaign_rejected: "Your DuskVorn HELP campaign needs changes",
-      help_campaign_removed: "Your DuskVorn HELP campaign was removed",
-      help_new_offer: `${actorName} offered to help with your DuskVorn HELP campaign`,
     };
     const subject = subjectMap[type] || "New notification from DuskVorn";
 
