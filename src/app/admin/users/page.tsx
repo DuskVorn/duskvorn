@@ -385,16 +385,7 @@ export default function AdminUsers() {
                             {user.role === "USER" && <User className="w-3 h-3" />}
                             {user.role}
                           </span>
-                          {user.role === "JOURNALIST" ? (
-                            <Link
-                              href="/admin/journalists"
-                              className="text-xs text-gray-500 dark:text-gray-400 hover:underline whitespace-nowrap"
-                              title="Manage journalist status from the Journalists page"
-                            >
-                              Manage in Journalists →
-                            </Link>
-                          ) : (
-                            <select
+                          <select
                               value={user.role}
                               onChange={(e) => updateRole(user.id, e.target.value)}
                               className="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-duskvorn-red focus:border-transparent"
