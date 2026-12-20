@@ -308,7 +308,7 @@ with the real matrix.
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
 | Search (users + posts, `type=all`) | `GET /api/search?q=&type=all` (min 2 chars; 10 users / 20 posts, unpaginated) | ✅ | ✅ | ✅ | IMPLEMENTED |
-| Advanced Search (Task #2): categories, sort, filters, pagination | `GET /api/search?q=&type=<category>&sort=&dateRange=&language=&country=&media=&verified=&professional=&creator=&community=&cursor=` - see `docs/advanced-search-architecture.md` | ✅ | ✅ | ✅ 8 category tabs (People/Posts/Hashtags/Communities/News/Music/Opportunities/Marketplace), a sort menu (Relevance/Recent/Most engaged/Trending), a filter panel (date range incl. custom, language/country, media type for Posts, verified/professional/creator), and real cursor-based pagination once a single category is selected; `type=all` keeps its pre-existing teaser layout with "See all" links into single-category mode. Reuses `Community`/`NewsArticle`/`Opportunity`/`Listing`/`PostAuthor` directly (all already Decodable with graceful defaults for the fields Advanced Search's leaner SELECT omits); Music is a new flat, kind-discriminated `SearchMusicResult` type since the backend merges 4 heterogeneous models with no shared table to decode polymorphically. The existing hashtag search-as-you-type mode (row below) is unchanged and untouched by this | IMPLEMENTED |
+| Advanced Search (Task #2): categories, sort, filters, pagination | `GET /api/search?q=&type=<category>&sort=&dateRange=&language=&country=&media=&verified=&professional=&creator=&community=&cursor=` - see `docs/advanced-search-architecture.md` | ✅ | ✅ | ✅ 7 category tabs (People/Posts/Hashtags/Communities/Music/Opportunities/Marketplace), a sort menu (Relevance/Recent/Most engaged/Trending), a filter panel (date range incl. custom, language/country, media type for Posts, verified/professional/creator), and real cursor-based pagination once a single category is selected; `type=all` keeps its pre-existing teaser layout with "See all" links into single-category mode. Reuses `Community`/`NewsArticle`/`Opportunity`/`Listing`/`PostAuthor` directly (all already Decodable with graceful defaults for the fields Advanced Search's leaner SELECT omits); Music is a new flat, kind-discriminated `SearchMusicResult` type since the backend merges 4 heterogeneous models with no shared table to decode polymorphically. The existing hashtag search-as-you-type mode (row below) is unchanged and untouched by this | IMPLEMENTED |
 | Trending hashtags | `GET /api/hashtags/trending` (bare array, server-cached, limit clamped 1-50) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Hashtag search | `GET /api/hashtags/search?q=` (prefix match against every real hashtag, ranked by usage, `{items,nextCursor}`, cursor-paginated; distinct from the row above, which only exact-matches a tag already typed out in full as part of a broader post search) | ⬜ no search-as-you-type hashtag UI yet | ⬜ | ✅ typing "#" into the Search tab's own search field switches it from the ordinary users/posts search to this one - a live, debounced, cursor-paginated list of matching hashtags, each opening the same hashtag timeline the trending-tags row already does. Built here first since no other client had it | IMPLEMENTED |
 | Hashtag timeline | `GET /api/posts/hashtag/{tag}`: now cursor-paginated on request, same `?cursor=`/`?limit=` → `{items,nextCursor}` convention as every other paginated route; a request with neither still gets the unchanged bare array capped at 50 (**FIXED server-side**) | ✅ (unchanged, legacy shape) | ✅ | ✅ same field available to consume; older posts under a popular hashtag were previously unreachable past the first 50 | IMPLEMENTED |
@@ -563,14 +563,6 @@ what those platforms ship today.
 | People near you (country-based) | `GET /api/discover/people` - a real, tested backend endpoint that had **no frontend consumer on any platform** before Task #3 | ⬜ no web UI built for this endpoint yet | ✅ a "People near you" section inside `ExplorePeopleScreen`, added in Task #3 | ✅ a "People near you" section inside `ExploreView`'s people tab, added in Task #3 | IMPLEMENTED (Android/iOS only) |
 | Follow from a list | `POST /api/users/{username}/follow` | ✅ | ✅ | ✅ the route is a toggle and its own answer is what is recorded, never an assumption about what the tap did | IMPLEMENTED |
 
-### DuskVorn News
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| News feed | `GET /api/news` (`category`, `cursor`, `limit`; the cursor is a `publishedAt` timestamp, not an opaque token, and an unparseable one is a 400) | ✅ | ✅ | ✅ cursor-paginated, public; the route serves it without a session, exactly as www.duskvorn.com/news does | IMPLEMENTED |
-| Category filter | same route, `?category=` against the schema's twelve `NewsArticleCategory` values (GAMING was added after this row was first written; iOS already covers it - `1835d72f` - corrected the stale "eleven" count here, Task #5) | ✅ | ✅ | ✅ same twelve chips and the same "All" default; an unknown category decodes to a value that is never sent back as a filter, so a category added server-side cannot break an older build | IMPLEMENTED |
-| Article | `GET /api/news/{slug}`: reading it is what increments the view tally, server-side | ✅ | ✅ | ✅ cover, category, byline (linking to the author's profile), excerpt, body, and the original source opened in the browser | IMPLEMENTED |
-| Article body formatting | N/A | rich | ✅ | 🔶 rendered as stored plain text. The route defines no markup, and interpreting one would be inventing a format the backend does not have | PARTIAL (by design) |
 
 ### Notifications
 
@@ -787,20 +779,6 @@ category would be worse than an untranslated word.
 
 Android has no ambassador surface at all; iOS is now ahead of it here.
 
-### DuskVorn Journalist
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| Dashboard | `GET /api/journalist/profile` | ✅ | ⬜ | ✅ one screen for every state the route reports: not a journalist, pending, rejected (with the reviewer's reason), suspended, verified. `isJournalist` is read from the user's real role, not inferred from the profile's presence; the two can differ and the role is what the article routes check | IMPLEMENTED |
-| Apply | `POST /api/journalist/apply` | ✅ | ⬜ | ✅ outlet, portfolio and pitch. Grants the JOURNALIST **role** immediately but **not** verification and **not** a badge: that gap is the route's and is load-bearing: an unverified journalist may write drafts and may not submit them | IMPLEMENTED |
-| My articles | `GET /api/journalist/articles` | ✅ | ⬜ | ✅ counts by status plus the ten most recently touched, each with its state. A rejected article's `reviewNote` is shown **in the list**: it is the only feedback a journalist gets, and burying it a tap deep means opening each one to find out why | IMPLEMENTED |
-| Write / edit an article | `POST /api/journalist/articles`, `PATCH /api/journalist/articles/{id}` | ✅ | ⬜ | ✅ title, slug (auto-derived from the title until typed by hand, because the server requires one and generates none), category, excerpt, body, cover image, source. **Only DRAFT and REJECTED articles are editable**: PATCH answers 409 otherwise, so the form goes read-only and says which state locked it | IMPLEMENTED |
-| Submit for review | `submit: true` on PATCH, `status` on POST | ✅ | ⬜ | ✅ offered **only to a VERIFIED journalist**, which the route enforces with a 403. POST takes `status` and PATCH takes `submit`, and sending the wrong one is not cosmetic: PATCH ignores `status` entirely, so a submit sent that way would silently save a draft and nobody would know | IMPLEMENTED |
-| Delete an article | `DELETE /api/journalist/articles/{id}` | ✅ | ⬜ | ✅ **drafts only**. Anything ever submitted stays for the editorial record; the control is absent rather than refused | IMPLEMENTED |
-| Cover image upload | UploadThing `newsCoverImage` | ✅ | ⬜ | ✅ the same router entry the web editor uses, with its own server-side cap | IMPLEMENTED |
-| `GAMING` news category | `NewsArticleCategory.GAMING` | ✅ | ✅ | ✅ **fixed here**: the iOS enum never listed it, so a GAMING article decoded as `unknown` and rendered with no category label at all, and the editor could not select it. `newsCategory.gaming` was already translated in all 39 languages | IMPLEMENTED |
-
-Android has no journalist surface; iOS is ahead of it here too.
 
 ### Team and API keys (Business / Enterprise)
 
@@ -867,7 +845,7 @@ not be until they exist in DuskVorn:
 | Reference item | Status |
 | --- | --- |
 | **Messages filters** (All / Unread / Groups / Requests) | `NOT APPLICABLE`: the web inbox has no filters at all, and there is no message-request feature anywhere in DuskVorn: no `MessageRequest` model, no route, no page. Unread and group state do exist in the data, but a filter web does not have is new product design rather than parity, and this branch is a parity branch. |
-| **Explore chips** (For You / Trending / People / Communities) | `NOT APPLICABLE` as drawn: `/explore` on the web has no tabs of its own. `/search` now has 8 Advanced Search category tabs (People/Posts/Hashtags/Communities/News/Music/Opportunities/Marketplace, see the Discovery table above) and iOS `SearchView` mirrors that set exactly - so Communities as a *search category* does exist now; this row is specifically about `/explore`'s own (nonexistent) chip row, not `/search`'s tabs. |
+| **Explore chips** (For You / Trending / People / Communities) | `NOT APPLICABLE` as drawn: `/explore` on the web has no tabs of its own. `/search` now has 8 Advanced Search category tabs (People/Posts/Hashtags/Communities/Music/Opportunities/Marketplace, see the Discovery table above) and iOS `SearchView` mirrors that set exactly - so Communities as a *search category* does exist now; this row is specifically about `/explore`'s own (nonexistent) chip row, not `/search`'s tabs. |
 | **Composer: Location** | `NOT APPLICABLE`: a plain post cannot carry one. `POST /api/posts` writes `location: type === "RECRUITMENT" ? location : null`, so the web composer's location field belongs to the recruitment form, not to posting generally. There is no check-in feature to be missing. |
 | **Premium** | Excluded by store policy, not by absence: `/pricing` is a purchase surface (`PricingCards.tsx` renders upgrade buttons and `CryptoPaymentModal`). Same rule as tips and premium posts. |
 
