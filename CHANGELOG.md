@@ -317,7 +317,7 @@ merged GitHub history at the time of this release.
 - Native (Android and/or iOS) feature build-out reaching parity with
   several web surfaces this period, including: group chat (schema,
   backend, Socket.IO, Web UI, Android UI) (#197, #200, #201); Trust
-  Passport, Journalist tools, Creator Studio and an AI chat assistant on
+  Passport, Creator Studio and an AI chat assistant on
   native (#104, #105, #102, #106); native Admin parity: dashboard, reports,
   users, posts, and later seven additional moderation/verification
   queues (Appeals, Ads, Marketplace, Opportunity, Journalists,
@@ -331,8 +331,6 @@ merged GitHub history at the time of this release.
   presence indicators on Web and Android, consuming `server.js`'s
   existing socket events (#195, #196); a "Delete conversation" action for
   1:1 DMs (#280).
-- A live crypto market data section on DuskVorn News's Crypto tab, and a
-  GAMING news category (#276, #221).
 - A quiet, X-style footer on Web/PWA (#254, later trimmed to
   About/Help/Contact/Charity/Transparency/Legal in #259).
 
@@ -350,14 +348,6 @@ merged GitHub history at the time of this release.
 - A broad frontend "surgical polish" pass across Web/Android/iOS: RTL and
   SSR-safe internationalization, consistent error states, accessibility
   fixes and motion polish (#306).
-- DuskVorn News now runs primarily from an in-process hourly timer inside the
-  running application (`src/lib/news/hourly-runner.ts`, started from
-  `src/instrumentation.ts`) rather than relying solely on the GitHub
-  Actions cron schedule, which this repository's own run history showed
-  delivering only ~43% of its scheduled runs. The GitHub Actions workflow
-  remains as a backup trigger (now firing twice hourly). See
-  [docs/duskvorn-news-network.md](docs/duskvorn-news-network.md#schedule) (#239,
-  #244).
 
 ### Fixed
 
@@ -380,9 +370,6 @@ merged GitHub history at the time of this release.
   automatically, double-paying if the transfer had actually landed. It
   is no longer auto-refunded, and an unfinalized transfer is never
   reported as a success (#317).
-- The DuskVorn News pipeline's distributed lock used an unconditional `DEL`
-  on release, which could let two cycles run concurrently if a lock
-  expired mid-cycle; the release is now atomic and token-scoped (#303).
 - `socket-off` listener clobbering, missing disconnect diagnostics, and a
   deprecated UploadThing field read (also separately found and fixed a
   second time in a different component during a later closure pass)
