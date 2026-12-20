@@ -69,8 +69,6 @@ import com.duskvorn.social.mobile.ui.admin.AdminAppealsScreen
 import com.duskvorn.social.mobile.ui.admin.AdminAuditLogScreen
 import com.duskvorn.social.mobile.ui.admin.AdminCharityDisbursementsScreen
 import com.duskvorn.social.mobile.ui.admin.AdminDashboardScreen
-import com.duskvorn.social.mobile.ui.admin.AdminHelpScreen
-import com.duskvorn.social.mobile.ui.admin.AdminHelpWithdrawalsScreen
 import com.duskvorn.social.mobile.ui.admin.AdminJournalistsScreen
 import com.duskvorn.social.mobile.ui.admin.AdminMarketplaceScreen
 import com.duskvorn.social.mobile.ui.admin.AdminMusicArtistsScreen
@@ -147,11 +145,6 @@ import com.duskvorn.social.mobile.ui.music.MusicScreen
 import com.duskvorn.social.mobile.ui.music.PlaylistDetailScreen
 import com.duskvorn.social.mobile.ui.music.PlaylistsScreen
 import com.duskvorn.social.mobile.ui.notifications.NotificationsScreen
-import com.duskvorn.social.mobile.ui.aid.AidDetailScreen
-import com.duskvorn.social.mobile.ui.aid.AidFormScreen
-import com.duskvorn.social.mobile.ui.aid.AidOffersScreen
-import com.duskvorn.social.mobile.ui.aid.AidScreen
-import com.duskvorn.social.mobile.ui.aid.MyAidCampaignsScreen
 import com.duskvorn.social.mobile.ui.opportunity.MyApplicationsScreen
 import com.duskvorn.social.mobile.ui.opportunity.MyOpportunityListingsScreen
 import com.duskvorn.social.mobile.ui.opportunity.OpportunityApplicantsScreen
@@ -282,11 +275,6 @@ fun DuskVornNavHost(
     val goToMyOpportunityListings: () -> Unit = { navController.navigate("opportunity/my-listings") }
     val goToOpportunityApplicants: (String) -> Unit = { id -> navController.navigate("opportunity/listing/$id/applicants") }
     val goToMyApplications: () -> Unit = { navController.navigate("opportunity/my-applications") }
-    val goToAid: () -> Unit = { navController.navigate("aid") }
-    val goToAidCampaign: (String) -> Unit = { id -> navController.navigate("aid/campaign/$id") }
-    val goToNewCampaign: () -> Unit = { navController.navigate("aid/new") }
-    val goToMyCampaigns: () -> Unit = { navController.navigate("aid/my-campaigns") }
-    val goToAidOffers: (String) -> Unit = { id -> navController.navigate("aid/campaign/$id/offers") }
     val goToPlay: () -> Unit = { navController.navigate("play") }
     val goToPlayChallenge: (String) -> Unit = { id -> navController.navigate("play/challenge/$id") }
     val goToPlayDuels: () -> Unit = { navController.navigate("play/duels") }
@@ -354,7 +342,6 @@ fun DuskVornNavHost(
     val goToAdminAds: () -> Unit = { navController.navigate("admin/ads") }
     val goToAdminMarketplace: () -> Unit = { navController.navigate("admin/marketplace") }
     val goToAdminOpportunity: () -> Unit = { navController.navigate("admin/opportunity") }
-    val goToAdminHelp: () -> Unit = { navController.navigate("admin/help") }
     val goToAdminJournalists: () -> Unit = { navController.navigate("admin/journalists") }
     val goToAdminAmbassadors: () -> Unit = { navController.navigate("admin/ambassadors") }
     val goToAdminMusicArtists: () -> Unit = { navController.navigate("admin/music-artists") }
@@ -367,7 +354,6 @@ fun DuskVornNavHost(
     val goToAdminSupportTicket: (String) -> Unit = { id -> navController.navigate("admin/support/$id") }
     val goToAdminPayments: () -> Unit = { navController.navigate("admin/payments") }
     val goToAdminWithdrawals: () -> Unit = { navController.navigate("admin/withdrawals") }
-    val goToAdminHelpWithdrawals: () -> Unit = { navController.navigate("admin/help-withdrawals") }
     val goToAdminUpgradeRequests: () -> Unit = { navController.navigate("admin/upgrade-requests") }
     val goToAdminNewsNetwork: () -> Unit = { navController.navigate("admin/news-network") }
     val goToAdminSubscriptions: () -> Unit = { navController.navigate("admin/subscriptions") }
@@ -505,7 +491,6 @@ fun DuskVornNavHost(
                     goMusic = goToMusic,
                     goMarketplace = goToMarketplace,
                     goOpportunity = goToOpportunity,
-                    goAid = goToAid,
                     goAmbassadors = goToAmbassadors,
                     goAi = goToAi,
                     goCreatorStudio = goToCreator,
@@ -646,7 +631,6 @@ fun DuskVornNavHost(
                     onOpenMusic = goToMusic,
                     onOpenMarketplace = goToMarketplace,
                     onOpenOpportunity = goToOpportunity,
-                    onOpenAid = goToAid,
                     onOpenPlay = goToPlay,
                     onOpenNews = goToNews,
                     onOpenShorts = goToShorts,
@@ -1171,56 +1155,6 @@ fun DuskVornNavHost(
                     onOpenListing = goToOpportunityListing,
                 )
             }
-            composable("aid") {
-                AidScreen(
-                    onBack = { navController.popBackStack() },
-                    onCampaignClick = goToAidCampaign,
-                    onCreateCampaign = goToNewCampaign,
-                    onOpenMyCampaigns = goToMyCampaigns,
-                )
-            }
-            composable(
-                route = "aid/campaign/{id}",
-                arguments = listOf(navArgument("id") { type = NavType.StringType }),
-            ) { backStackEntry ->
-                val id = backStackEntry.arguments?.getString("id")
-                if (id != null) {
-                    AidDetailScreen(
-                        campaignId = id,
-                        onBack = { navController.popBackStack() },
-                        onOpenOrganizer = goToProfile,
-                        onOpenOffers = { goToAidOffers(id) },
-                    )
-                }
-            }
-            composable(
-                route = "aid/campaign/{id}/offers",
-                arguments = listOf(navArgument("id") { type = NavType.StringType }),
-            ) { backStackEntry ->
-                val id = backStackEntry.arguments?.getString("id")
-                if (id != null) {
-                    AidOffersScreen(
-                        campaignId = id,
-                        onBack = { navController.popBackStack() },
-                        onOpenOfferer = goToProfile,
-                    )
-                }
-            }
-            composable("aid/new") {
-                AidFormScreen(
-                    onBack = { navController.popBackStack() },
-                    onSaved = { campaignId ->
-                        navController.popBackStack()
-                        goToAidCampaign(campaignId)
-                    },
-                )
-            }
-            composable("aid/my-campaigns") {
-                MyAidCampaignsScreen(
-                    onBack = { navController.popBackStack() },
-                    onOpenCampaign = goToAidCampaign,
-                )
-            }
             composable("play") {
                 PlayScreen(
                     onBack = { navController.popBackStack() },
@@ -1609,7 +1543,6 @@ fun DuskVornNavHost(
                     onOpenAds = goToAdminAds,
                     onOpenMarketplace = goToAdminMarketplace,
                     onOpenOpportunity = goToAdminOpportunity,
-                    onOpenHelp = goToAdminHelp,
                     onOpenJournalists = goToAdminJournalists,
                     onOpenMusicArtists = goToAdminMusicArtists,
                     onOpenNews = goToAdminNews,
@@ -1618,7 +1551,7 @@ fun DuskVornNavHost(
                     // are the admin sections the website itself gates
                     // on the real ADMIN role instead of staff (every
                     // /api/admin/support, /api/admin/payments,
-                    // /api/admin/withdrawals, /api/admin/help-withdrawals
+                    // /api/admin/withdrawals,
                     // and /api/upgrade-requests route is requireAdmin),
                     // so a MODERATOR never gets their quick actions or
                     // the screens below.
@@ -1630,7 +1563,6 @@ fun DuskVornNavHost(
                     onOpenCharityDisbursements = goToAdminCharityDisbursements,
                     onOpenPayments = goToAdminPayments,
                     onOpenWithdrawals = goToAdminWithdrawals,
-                    onOpenHelpWithdrawals = goToAdminHelpWithdrawals,
                     onOpenUpgradeRequests = goToAdminUpgradeRequests,
                     onOpenNewsNetwork = goToAdminNewsNetwork,
                     onOpenSubscriptions = goToAdminSubscriptions,
@@ -1665,9 +1597,6 @@ fun DuskVornNavHost(
             }
             composable("admin/opportunity") {
                 AdminOpportunityScreen(onBack = { navController.popBackStack() })
-            }
-            composable("admin/help") {
-                AdminHelpScreen(onBack = { navController.popBackStack() })
             }
             composable("admin/journalists") {
                 AdminJournalistsScreen(
@@ -1739,7 +1668,7 @@ fun DuskVornNavHost(
                 )
             }
             // The four financial queues, all requireAdmin server-side
-            // (verifying a payment, paying a creator or HELP-campaign
+            // (verifying a payment, paying a creator or campaign
             // organizer out, and approving a plan upgrade all move real
             // money), so each takes the same isAdmin flag the support
             // tools do.
@@ -1748,9 +1677,6 @@ fun DuskVornNavHost(
             }
             composable("admin/withdrawals") {
                 AdminWithdrawalsScreen(isAdmin = isAdminRole, onBack = { navController.popBackStack() })
-            }
-            composable("admin/help-withdrawals") {
-                AdminHelpWithdrawalsScreen(isAdmin = isAdminRole, onBack = { navController.popBackStack() })
             }
             composable("admin/upgrade-requests") {
                 AdminUpgradeRequestsScreen(isAdmin = isAdminRole, onBack = { navController.popBackStack() })
