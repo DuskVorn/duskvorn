@@ -901,9 +901,6 @@ near-copies; Ads keeps its own screen because it has extra actions
 | Creator withdrawals: queue | `GET /api/admin/withdrawals?status=`: **ADMIN only** | ✅ | ✅ | ✅ unpaginated (the route itself isn't), defaults to PENDING | IMPLEMENTED |
 | Creator withdrawals: approve | `POST /api/admin/withdrawals/{id}/approve`: **ADMIN only** | ✅ | ✅ | ✅ **the confirmation copy states explicitly that this sends a real on-chain USDC transfer from the platform wallet and cannot be recalled** - never undersold as a generic "approve?". The route's rare ambiguous-outcome (202) response is shown as an information alert distinct from an error, matching what the route itself is actually saying ("do not resubmit", not "this failed") | IMPLEMENTED |
 | Creator withdrawals: reject | `POST /api/admin/withdrawals/{id}/reject`: **ADMIN only** | ✅ | ✅ | ✅ confirmed; refunds the reserved amount to the creator's balance | IMPLEMENTED |
-| Journalists: review queue + search | `GET /api/admin/journalists?status=&search=`: STAFF | ✅ | ✅ | ✅ status filter, debounced search, the PENDING/VERIFIED/REJECTED/SUSPENDED stat counts the route computes | IMPLEMENTED |
-| Journalists: direct grant | `POST /api/admin/journalists {username}`: STAFF | ✅ | ✅ | ✅ by username; the route's own "already verified"/"user not found" messages are shown as given | IMPLEMENTED |
-| Journalists: approve/reject/suspend/restore/remove | `PATCH /api/admin/journalists/{id}` `{action, reason?}`: STAFF | ✅ | ✅ | ✅ `AdminJournalistProfile.availableActions` mirrors the route's own required-status gate per action | IMPLEMENTED |
 | Music artists: list + search | `GET /api/admin/music/artists?status=&q=&page=`: STAFF | ✅ | ✅ | ✅ verified/unverified/all filter, track and follower counts | IMPLEMENTED |
 | Music artists: verify/unverify | `POST /api/admin/music/artists/{id}/verify {verified}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Music artists: delete | `DELETE /api/admin/music/artists/{id}`: STAFF | ✅ | ✅ | ✅ confirmed with copy naming the real cascade - every track and album, not just the profile - matching the route's own deliberately destructive design | IMPLEMENTED |
@@ -940,7 +937,6 @@ Every route in this section is `requireAdmin` (full admin only), not
 
 | Area | Reason |
 | --- | --- |
-| **Admin console: News Network's Feeds/Sources/editorial-queue/Publications sub-areas** | Not built in this pass - see the **Admin Console (phase 2c)** section above. The overview/control-panel (status, pause/resume, manual run) is built; these four management surfaces are not. |
 | **Admin console: Support ticket assignment** (`PUT .../tickets/{id}` `{assignedTo}`) | Would need a staff-member picker this pass didn't build. The field is read (an already-assigned admin shows) but not writable from iOS. |
 | Tips, plan upgrade, premium-post purchase, creator withdrawals | Blocked in native apps by `rejectNativePayment()` (Apple 3.1.1). iOS **must** send `x-duskvorn-native-app: 1` and must not surface this UI. See [Store policy](#store-policy-constraint). |
 | **Ads**: advertiser side (`/api/ads/campaigns`, `src/app/ads`, `src/app/ads/new`) | Campaign creation is ad *spend*: money leaving an advertiser's account for placement. That is a commerce surface with the same store-policy exposure as the payment routes above, and it is a desk task besides. **The viewing side is a different question and is now built** (see the Ads section below). |
