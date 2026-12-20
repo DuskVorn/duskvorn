@@ -135,5 +135,17 @@ final class PlayCreateChallengeViewModelTests: XCTestCase {
         func generateChallenge(topic: String, type: String, difficulty: String) async throws -> GeneratedChallenge {
             fatalError("not exercised by these tests")
         }
+        func duels(status: PlayDuelStatus?) async throws -> [PlayDuel] {
+            fatalError("not exercised by these tests")
+        }
+        func duel(id: String) async throws -> PlayDuelDetail {
+            fatalError("not exercised by these tests")
+        }
+        func createDuel(challengeId: String, opponentId: String) async throws -> PlayDuel {
+            fatalError("not exercised by these tests")
+        }
+        func respondToDuel(id: String, accept: Bool) async throws -> PlayDuelDetail {
+            fatalError("not exercised by these tests")
+        }
     }
 }
