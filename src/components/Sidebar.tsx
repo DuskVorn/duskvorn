@@ -9,7 +9,7 @@ import {
   Home, Compass, Search, MessageSquare, Bell, Bookmark, User,
   LayoutDashboard, Settings, Users, Key, LogOut, MoreHorizontal,
   PenSquare, Sun, Moon, Globe, Film, Newspaper, Store, Gamepad2,
-  Briefcase, HeartHandshake, Music2, ChevronDown, Sparkles, Rocket,
+  Briefcase, Music2, ChevronDown, Sparkles, Rocket,
   Bot, Info, LifeBuoy, Scale, ListChecks, Megaphone, Zap, Radio,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -169,7 +169,6 @@ export default function Sidebar() {
     { href: "/live", icon: Radio, label: "Live" },
     { href: "/play", icon: Gamepad2, label: t("nav.play") },
     { href: "/opportunity", icon: Briefcase, label: t("nav.opportunity") },
-    { href: "/aid", icon: HeartHandshake, label: t("nav.help") },
     { href: "/search", icon: Search, label: t("nav.search") },
     {
       href: "/messages",
@@ -203,7 +202,7 @@ export default function Sidebar() {
   // it into feed/discovery, the verticals, and what belongs to you -
   // grouping only, so nothing is reordered and no new label copy is
   // introduced that would need translating into all 25 languages.
-  const GROUP_BREAK_AFTER = new Set(["/news", "/aid"]);
+  const GROUP_BREAK_AFTER = new Set(["/news"]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
