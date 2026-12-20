@@ -8,7 +8,7 @@ import { useSession, signOut } from "next-auth/react";
 import {
   Home, Compass, Search, MessageSquare, Bell, Bookmark, User,
   LayoutDashboard, Settings, Users, Key, LogOut, MoreHorizontal,
-  PenSquare, Sun, Moon, Globe, Film, Newspaper, Store, Gamepad2,
+  PenSquare, Sun, Moon, Globe, Film, Store, Gamepad2,
   Briefcase, Music2, ChevronDown, Sparkles, Rocket,
   Bot, Info, LifeBuoy, Scale, ListChecks, Megaphone, Zap, Radio,
 } from "lucide-react";
@@ -200,7 +200,7 @@ export default function Sidebar() {
   // The vertical rail uses consistent row sizing. Its section divider
   // separates feed/discovery from the product verticals; ordering and
   // labels remain unchanged, so the 49-language catalog needs no new copy.
-  const GROUP_BREAK_AFTER = new Set(["/news"]);
+  const GROUP_BREAK_AFTER = new Set<string>();
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -341,36 +341,6 @@ export default function Sidebar() {
             />
 
             <span className="hidden lg:inline">{t("nav.admin")}</span>
-          </Link>
-        )}
-
-        {/* Journalist */}
-        {session?.user?.role === "JOURNALIST" && (
-          <Link
-            href="/journalist"
-            aria-current={isActive("/journalist") ? "page" : undefined}
-            aria-label={t("nav.journalist")}
-            className={`relative flex min-h-11 items-center justify-center lg:justify-start gap-0 lg:gap-3 px-2.5 py-2.5 rounded-xl text-sm transition-colors duration-150 ${
-              isActive("/journalist")
-                ? "font-semibold text-gray-950 bg-duskvorn-red/5 dark:text-white dark:bg-duskvorn-red/10"
-                : "font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-900"
-            }`}
-          >
-            {isActive("/journalist") && (
-              <span
-                aria-hidden="true"
-                className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-duskvorn-red"
-              />
-            )}
-
-            <Newspaper
-              className={`w-6 h-6 flex-shrink-0 ${
-                isActive("/journalist") ? "text-duskvorn-red" : ""
-              }`}
-              strokeWidth={isActive("/journalist") ? 2.5 : 2}
-            />
-
-            <span className="hidden lg:inline">{t("nav.journalist")}</span>
           </Link>
         )}
 
