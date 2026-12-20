@@ -77,7 +77,6 @@ export default function InvestorsPage() {
     { icon: Store, title: t("investors.platform.marketplace.title"), description: t("investors.platform.marketplace.desc") },
     { icon: Megaphone, title: t("investors.platform.advertising.title"), description: t("investors.platform.advertising.desc") },
     { icon: Gamepad2, title: t("investors.platform.play.title"), description: t("investors.platform.play.desc") },
-    { icon: Newspaper, title: t("investors.platform.news.title"), description: t("investors.platform.news.desc") },
     { icon: Music2, title: t("investors.platform.music.title"), description: t("investors.platform.music.desc") },
     { icon: Award, title: t("investors.platform.ambassadors.title"), description: t("investors.platform.ambassadors.desc") },
   ];
