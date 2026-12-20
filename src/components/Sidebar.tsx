@@ -162,7 +162,6 @@ export default function Sidebar() {
     { href: "/shorts", icon: Film, label: t("nav.shorts") },
     { href: "/discover", icon: Zap, label: t("nav.discover") },
     { href: "/explore", icon: Compass, label: t("nav.explore") },
-    { href: "/news", icon: Newspaper, label: t("nav.news") },
     { href: "/marketplace", icon: Store, label: t("nav.marketplace") },
     { href: "/music", icon: Music2, label: t("nav.music") },
     { href: "/communities", icon: Users, label: t("nav.communities") },
