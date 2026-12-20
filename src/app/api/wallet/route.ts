@@ -6,8 +6,8 @@ import { prisma } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 // GET /api/wallet - the signed-in user's own ownership-verified Solana
-// wallet (set by /api/wallet/link-verify), which is where creator and
-// HELP withdrawals are paid. Owner-only; never another user's.
+// wallet (set by /api/wallet/link-verify), which is where creator
+// withdrawals are paid. Owner-only; never another user's.
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
