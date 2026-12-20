@@ -529,7 +529,7 @@ def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
         document.get("strings", {}).pop("ios.badge.journalist", None)
         for values in document.get("translations", {}).values():
             values.pop("ios.badge.journalist", None)
-        after = json.dumps(document, ensure_ascii=False, indent=2) + "\\n"
+        after = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
         if after != before:
             changed.append((extras_path, before, after))
     return changed
