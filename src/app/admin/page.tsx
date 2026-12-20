@@ -15,7 +15,6 @@ import {
   CheckCircle,
   CreditCard,
   Ticket,
-  Newspaper,
   Radio,
   Video,
   BellRing,
