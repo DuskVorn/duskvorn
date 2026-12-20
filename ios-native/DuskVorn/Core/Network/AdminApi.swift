@@ -273,7 +273,6 @@ struct AdminReport: Decodable, Identifiable, Equatable {
     let listing: AdminReportedListing?
     let challenge: AdminReportedChallenge?
     let opportunity: AdminReportedOpportunity?
-    let campaign: AdminReportedCampaign?
     let reportedUser: AdminActorRef?
 
     var target: AdminReportTarget {
