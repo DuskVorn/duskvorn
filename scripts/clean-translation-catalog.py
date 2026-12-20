@@ -57,6 +57,7 @@ RETIRED_TRANSLATION_EXACT = {
     "nav.help", "footer.duskVornNews", "footer.becomeJournalist", "footer.helpCenter",
     "contact.moreHelp", "contact.moreHelpDesc", "contact.helpCenterLabel",
     "adminDash.manageNews", "verifiedBadge.journalist", "verifiedBadge.newsAutomated",
+    "ios.badge.journalist",
 }
 RETIRED_TRANSLATION_PREFIXES = (
     "help.", "adminHelp.", "adminHelpWithdrawals.", "news.", "newsCategory.",
@@ -487,7 +488,7 @@ def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
         r"^(?:aid_|news_|journalist_|admin_help|admin_journalists|admin_news|"
         r"nav_news$|nav_journalist$|nav_aid$|nav_help_center$|search_no_news$|"
         r"admin_dash_review_help$|admin_dash_manage_journalists$|"
-        r"admin_dash_news_network$|admin_dash_process_help_withdrawals$|legal_help$)",
+        r"admin_dash_news_network$|admin_dash_manage_news$|admin_dash_process_help_withdrawals$|legal_help$)",
         re.IGNORECASE,
     )
     for raw in tracked:
@@ -508,6 +509,29 @@ def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
         after = "".join(kept)
         if after != before:
             changed.append((path, before, after))
+    # The iOS generator consumes these two canonical lists; remove the
+    # retired editorial badge and all retired module keys before regeneration.
+    keys_path = ROOT / "ios-native" / "Tools" / "ios-string-keys.txt"
+    if keys_path.is_file():
+        before = keys_path.read_text(encoding="utf-8")
+        after = "".join(
+            line for line in before.splitlines(keepends=True)
+            if not is_retired_module_translation_key(line.strip())
+            and not line.strip().startswith("# DuskVorn Journalist")
+        )
+        if after != before:
+            changed.append((keys_path, before, after))
+
+    extras_path = ROOT / "ios-native" / "Tools" / "ios-extra-strings.json"
+    if extras_path.is_file():
+        before = extras_path.read_text(encoding="utf-8")
+        document = json.loads(before)
+        document.get("strings", {}).pop("ios.badge.journalist", None)
+        for values in document.get("translations", {}).values():
+            values.pop("ios.badge.journalist", None)
+        after = json.dumps(document, ensure_ascii=False, indent=2) + "\\n"
+        if after != before:
+            changed.append((extras_path, before, after))
     return changed
 
 
