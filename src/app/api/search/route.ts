@@ -9,7 +9,6 @@ import { searchUsers } from "@/lib/search/categories/users";
 import { searchPosts } from "@/lib/search/categories/posts";
 import { searchHashtags } from "@/lib/search/categories/hashtags";
 import { searchCommunities } from "@/lib/search/categories/communities";
-import { searchNews } from "@/lib/search/categories/news";
 import { searchMusic } from "@/lib/search/categories/music";
 import { searchOpportunities } from "@/lib/search/categories/opportunities";
 import { searchMarketplace } from "@/lib/search/categories/marketplace";
@@ -19,7 +18,7 @@ import { rateLimit } from "@/lib/rate-limit";
 // See docs/advanced-search-architecture.md for the full contract.
 //
 // ?q=<query>                          required, min 2 chars
-// &type=all|users|posts|hashtags|communities|news|music|opportunities|marketplace
+// &type=all|users|posts|hashtags|communities|music|opportunities|marketplace
 // &sort=relevance|recent|engagement|trending
 // &dateRange=any|24h|7d|30d|custom    (&dateFrom=, &dateTo= for custom)
 // &language=<ISO 639-1>  &country=<ISO 3166-1 alpha-2>
@@ -64,7 +63,6 @@ const CATEGORY_SEARCHERS: Record<SearchCategory, (params: SearchQueryParams) => 
   posts: searchPosts,
   hashtags: searchHashtags,
   communities: searchCommunities,
-  news: searchNews,
   music: searchMusic,
   opportunities: searchOpportunities,
   marketplace: searchMarketplace,
