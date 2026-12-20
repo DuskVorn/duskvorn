@@ -3,6 +3,16 @@
 -- posts, messages, support tickets, creator payments and other platform data
 -- remain untouched.
 
+-- Remove feature-only records before removing their owning tables/columns.
+DELETE FROM "Report" WHERE "campaignId" IS NOT NULL;
+DELETE FROM "Notification" WHERE "type" IN (
+  'help_campaign_approved',
+  'help_campaign_rejected',
+  'help_campaign_removed',
+  'help_new_offer'
+);
+DELETE FROM "ConsumedPaymentTransaction" WHERE "paymentType" = 'help_contribution';
+
 ALTER TABLE IF EXISTS "Report" DROP CONSTRAINT IF EXISTS "Report_campaignId_fkey";
 DROP INDEX IF EXISTS "Report_campaignId_idx";
 ALTER TABLE IF EXISTS "Report" DROP COLUMN IF EXISTS "campaignId";
