@@ -154,16 +154,14 @@ data class CreatorWithdrawResponse(val withdrawal: CreatorWithdrawal, val messag
  * src/lib/native-payment-policy.ts's own documented reasoning (Apple
  * 3.1.1 / Google Play Payments), this codebase has never built a
  * crypto money-payment flow into the native Android app - not Tips,
- * not Premium purchase, not the plan-upgrade flow, and not tip-sending or premium-post purchasing
- * here either. Both of those server routes
+ * Premium purchases or plan upgrades. Both server routes
  * independently enforce this via rejectNativePayment() regardless of
  * what any client sends, so this is belt-and-suspenders, not the only
  * guard.
  *
  * Requesting a withdrawal (a creator cashing out earnings the
  * platform already credited them) is NOT payment-restricted - it's a
- * payout, not a purchase -
- * so it's fully wrapped here. Likewise, creating a premium post
+ * payout, not a purchase, so it's fully wrapped here. Likewise, creating a premium post
  * (POST /api/creator/premium-post - a creator pricing their own post)
  * is not itself a payment and isn't native-payment-gated server-side
  * either, but it has no reachable trigger anywhere on the website's
