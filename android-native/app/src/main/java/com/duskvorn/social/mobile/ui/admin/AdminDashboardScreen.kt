@@ -65,7 +65,7 @@ import com.duskvorn.social.mobile.util.localizedError
  * The native surface onto /admin (src/app/admin/page.tsx) - stat cards
  * from GET /admin/stats plus a quick action per admin section the
  * website's own admin nav offers (Users/Posts/Reports, the Appeals/Ads/
- * Marketplace/Opportunity/HELP/Journalists/Music review queues, Support
+ * Marketplace/Opportunity/Journalists/Music review queues, Support
  * Tickets, and the Payments/Withdrawals/Upgrade Requests financial
  * queues). Entry point is gated at the Settings row (see
  * SettingsScreen), never shown to a non-staff user - every action here
@@ -100,7 +100,6 @@ fun AdminDashboardScreen(
     onOpenAds: () -> Unit,
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
-    onOpenHelp: () -> Unit,
     onOpenJournalists: () -> Unit,
     onOpenMusicArtists: () -> Unit,
     onOpenNews: () -> Unit,
@@ -113,7 +112,6 @@ fun AdminDashboardScreen(
     onOpenCharityDisbursements: () -> Unit,
     onOpenPayments: () -> Unit,
     onOpenWithdrawals: () -> Unit,
-    onOpenHelpWithdrawals: () -> Unit,
     onOpenUpgradeRequests: () -> Unit,
     onOpenNewsNetwork: () -> Unit,
     onOpenSubscriptions: () -> Unit,
@@ -244,14 +242,6 @@ fun AdminDashboardScreen(
                     Icon(Icons.Filled.Work, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
                     Text(stringResource(R.string.admin_dash_review_opportunity))
                 }
-                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
-                    Icon(
-                        Icons.Filled.VolunteerActivism,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = Spacing.sm),
-                    )
-                    Text(stringResource(R.string.admin_dash_review_help))
-                }
                 OutlinedButton(onClick = onOpenJournalists, modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
                     Icon(Icons.Filled.Newspaper, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
                     Text(stringResource(R.string.admin_dash_manage_journalists))
@@ -349,17 +339,6 @@ fun AdminDashboardScreen(
                             modifier = Modifier.padding(end = Spacing.sm),
                         )
                         Text(stringResource(R.string.admin_dash_process_withdrawals))
-                    }
-                    OutlinedButton(
-                        onClick = onOpenHelpWithdrawals,
-                        modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
-                    ) {
-                        Icon(
-                            Icons.Filled.AccountBalance,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = Spacing.sm),
-                        )
-                        Text(stringResource(R.string.admin_dash_process_help_withdrawals))
                     }
                     OutlinedButton(
                         onClick = onOpenUpgradeRequests,
