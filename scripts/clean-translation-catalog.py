@@ -54,20 +54,28 @@ DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 # translated values or interpolation placeholders.
 RETIRED_TRANSLATION_EXACT = {
     "search.noNews", "nav.news", "nav.journalist", "nav.journalistDashboard",
-    "nav.help", "footer.duskVornNews", "footer.becomeJournalist", "footer.helpCenter",
-    "contact.moreHelp", "contact.moreHelpDesc", "contact.helpCenterLabel",
+    "nav.help", "footer.duskVornNews", "footer.becomeJournalist",
     "adminDash.manageNews", "verifiedBadge.journalist", "verifiedBadge.newsAutomated",
     "ios.badge.journalist",
 }
 RETIRED_TRANSLATION_PREFIXES = (
-    "help.", "adminHelp.", "adminHelpWithdrawals.", "news.", "newsCategory.",
+    "help.aid.", "help.section.aid.", "adminHelp.", "adminHelpWithdrawals.", "news.", "newsCategory.",
     "adminNews.", "adminNewsNetwork.", "journalist.", "journalistDash.",
     "adminJournalists.", "newsError.", "newsNotFound.", "investors.platform.news.",
 )
 
 
 def is_retired_module_translation_key(key: str) -> bool:
-    return key in RETIRED_TRANSLATION_EXACT or key.startswith(RETIRED_TRANSLATION_PREFIXES)
+    return (
+        key in RETIRED_TRANSLATION_EXACT
+        or key.startswith(RETIRED_TRANSLATION_PREFIXES)
+        or key in {
+            "help.faqSection.q33", "help.faqSection.a33",
+            "help.faqSection.q34", "help.faqSection.a34",
+            "help.faqSection.q35", "help.faqSection.a35",
+            "help.faqSection.q36", "help.faqSection.a36",
+        }
+    )
 
 
 KEY_RENAMES = {
@@ -486,9 +494,9 @@ def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
     changed: list[tuple[Path, str, str]] = []
     retired_name = re.compile(
         r"^(?:aid_|news_|journalist_|admin_help|admin_journalists|admin_news|"
-        r"nav_news$|nav_journalist$|nav_aid$|nav_help_center$|search_no_news$|"
+        r"nav_news$|nav_journalist$|nav_aid$|search_no_news$|search_discover_section_subtitle$|"
         r"admin_dash_review_help$|admin_dash_manage_journalists$|"
-        r"admin_dash_news_network$|admin_dash_manage_news$|admin_dash_process_help_withdrawals$|legal_help$)",
+        r"admin_dash_news_network$|admin_dash_manage_news$|admin_dash_process_help_withdrawals$)",
         re.IGNORECASE,
     )
     for raw in tracked:
