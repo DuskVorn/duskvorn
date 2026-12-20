@@ -304,7 +304,6 @@ func targetSummary(_ target: AdminReportTarget) -> String {
         let by = challenge.creator.map { "@\($0.username)" } ?? "unknown"
         return "PLAY challenge by \(by): \(challenge.title)"
     case .opportunity(let opportunity): return "Opportunity by @\(opportunity.poster.username): \(opportunity.title)"
-    case .campaign(let campaign): return "HELP campaign by @\(campaign.organizer.username): \(campaign.title)"
     case .user(let user): return "Profile report: @\(user.username)"
     case .none: return "Target no longer available"
     }
