@@ -32,7 +32,6 @@ import androidx.compose.material.icons.filled.SmartDisplay
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.AlertDialog
@@ -99,7 +98,6 @@ fun SearchScreen(
     onOpenMusic: () -> Unit,
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
-    onOpenAid: () -> Unit,
     onOpenPlay: () -> Unit,
     onOpenNews: () -> Unit,
     onOpenShorts: () -> Unit,
@@ -190,7 +188,6 @@ fun SearchScreen(
                 onOpenMusic = onOpenMusic,
                 onOpenMarketplace = onOpenMarketplace,
                 onOpenOpportunity = onOpenOpportunity,
-                onOpenAid = onOpenAid,
                 onOpenPlay = onOpenPlay,
                 onOpenNews = onOpenNews,
                 onOpenShorts = onOpenShorts,
@@ -958,7 +955,6 @@ private fun DiscoverContent(
     onOpenMusic: () -> Unit,
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
-    onOpenAid: () -> Unit,
     onOpenPlay: () -> Unit,
     onOpenNews: () -> Unit,
     onOpenShorts: () -> Unit,
@@ -977,7 +973,7 @@ private fun DiscoverContent(
         // Previously these 8 rows opened directly with no heading at all -
         // immediately followed by the Trending/Who-to-follow sections,
         // which DO have their own headers - so nothing signalled that
-        // Music, Marketplace, a job board, a charity flow, games, News,
+        // Music, Marketplace, a job board, games, News,
         // Shorts and an AI chatbot all live behind the Search tab. This
         // is the actual "menu is too complicated" complaint: not tap
         // depth (most things are 1-2 taps away already), but zero
@@ -1004,13 +1000,6 @@ private fun DiscoverContent(
                 icon = Icons.Filled.Work,
                 label = stringResource(R.string.opportunity_discover_entry),
                 onClick = onOpenOpportunity,
-            )
-        }
-        item {
-            DiscoverEntryRow(
-                icon = Icons.Filled.VolunteerActivism,
-                label = stringResource(R.string.aid_discover_entry),
-                onClick = onOpenAid,
             )
         }
         item {
@@ -1145,7 +1134,7 @@ private fun DiscoverEntryRow(icon: ImageVector, label: String, onClick: () -> Un
 // Matches HomeTrending.tsx/HomeCreatorsRow.tsx's own section-header +
 // "See all" link pairing exactly - both compact Discover teasers get
 // the same click-through to their real full-list page.
-// Sits above the 8 feature-vertical entry rows (Music/Marketplace/
+// Sits above the 7 feature-vertical entry rows (Music/Marketplace/
 // Opportunity/Play/News/Shorts/AI) so they read as a distinct,
 // labeled group rather than blending into whatever comes above or
 // below them on this tab.
