@@ -974,13 +974,6 @@ private fun DiscoverContent(
         }
         item {
             DiscoverEntryRow(
-                icon = Icons.Filled.Newspaper,
-                label = stringResource(R.string.news_discover_entry),
-                onClick = onOpenNews,
-            )
-        }
-        item {
-            DiscoverEntryRow(
                 icon = Icons.Filled.SmartDisplay,
                 label = stringResource(R.string.shorts_discover_entry),
                 onClick = onOpenShorts,
