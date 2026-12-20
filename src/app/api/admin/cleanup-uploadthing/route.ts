@@ -40,8 +40,6 @@ const ORPHAN_GRACE_PERIOD_MS = 24 * 60 * 60 * 1000; // 24 hours
 // model/field(s) listed below:
 //   postMedia       -> Post.imageUrl, Post.imageUrls
 //   listingMedia     -> Listing.imageUrls, Listing.videoUrl,
-//                        HelpCampaign.imageUrls, HelpCampaign.proofUrls
-//                        (HELP campaign creation reuses this route)
 //   newsCoverImage   -> NewsArticle.coverImage
 //   avatar           -> User.avatarUrl
 //   banner           -> User.coverUrl
@@ -76,7 +74,6 @@ async function collectReferencedKeys(): Promise<Set<string>> {
     articles,
     opportunityApplications,
     listings,
-    helpCampaigns,
     musicArtists,
     musicAlbums,
     musicTracks,
@@ -94,7 +91,6 @@ async function collectReferencedKeys(): Promise<Set<string>> {
       select: { resumeUrl: true },
     }),
     prisma.listing.findMany({ select: { imageUrls: true, videoUrl: true } }),
-    prisma.helpCampaign.findMany({ select: { imageUrls: true, proofUrls: true } }),
     prisma.musicArtist.findMany({ select: { avatarUrl: true, bannerUrl: true } }),
     prisma.musicAlbum.findMany({ select: { coverUrl: true, coverKey: true } }),
     prisma.musicTrack.findMany({ select: { audioUrl: true, audioKey: true, coverUrl: true, coverKey: true } }),
@@ -122,10 +118,6 @@ async function collectReferencedKeys(): Promise<Set<string>> {
   listings.forEach((l) => {
     l.imageUrls.forEach(addUrl);
     addUrl(l.videoUrl);
-  });
-  helpCampaigns.forEach((c) => {
-    c.imageUrls.forEach(addUrl);
-    c.proofUrls.forEach(addUrl);
   });
   musicArtists.forEach((a) => {
     addUrl(a.avatarUrl);
