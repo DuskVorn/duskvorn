@@ -320,7 +320,7 @@ merged GitHub history at the time of this release.
   Passport, Creator Studio and an AI chat assistant on
   native (#104, #105, #102, #106); native Admin parity: dashboard, reports,
   users, posts, and later seven additional moderation/verification
-  queues (Appeals, Ads, Marketplace, Opportunity, Journalists,
+  queues (Appeals, Ads, Marketplace, Opportunity, 
   Music Artists) plus a Support Tickets admin (#116, #211, #210); native
   Team Management and API Keys settings (#149, #151); native Data Export,
   email notification preferences, and Moderation Appeals (#139, #140,
