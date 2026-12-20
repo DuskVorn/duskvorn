@@ -351,7 +351,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     source_key = "adminNewsNetwork.failed"
     for code in locale_codes:
         locale_pattern = re.compile(
-            rf'(^  {re.escape(code)}: \\{{\\n)(.*?)(^  \\}},?$)',
+            rf'(^  {re.escape(code)}: \{\n)(.*?)(^  \},?$)',
             re.MULTILINE | re.DOTALL,
         )
         locale_match = locale_pattern.search(region)
@@ -361,318 +361,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         if f'"{announcement_key}":' in locale_body:
             continue
         source_line = re.search(
-            rf'^([ \\t]*)"{re.escape(source_key)}":([^\\n]*)        nonlocal values_seen
-        values_seen += 1
-        value, counts = normalize_value(match.group("value"))
-        for key, count in counts.items():
-            totals[key] += count
-        return match.group("prefix") + value + match.group("suffix")
-
-    cleaned = VALUE_LINE.sub(replace_line, region)
-
-    # Rebuild the exported TranslationKey union from the cleaned source of
-    # truth. This prevents stale/retired keys and keeps renamed ambassador and
-    # announcement keys type-safe across all 49 locale dictionaries.
-    locale_key_sets: dict[str, set[str]] = {}
-    for code in locale_codes:
-        locale_pattern = re.compile(
-            rf'^  {re.escape(code)}: \\{{\\n(.*?)(^  \\}},?$)',
-            re.MULTILINE | re.DOTALL,
-        )
-        locale_match = locale_pattern.search(cleaned)
-        if not locale_match:
-            raise ValueError(f"could not locate cleaned {code} locale block")
-        locale_key_sets[code] = set(re.findall(
-            r'^    "([^"\\n]+)":',
-            locale_match.group(1),
-            re.MULTILINE,
-        ))
-    canonical_keys = locale_key_sets[locale_codes[0]]
-    mismatched = {
-        code: len(keys.symmetric_difference(canonical_keys))
-        for code, keys in locale_key_sets.items()
-        if keys != canonical_keys
-    }
-    if mismatched:
-        raise ValueError(f"locale dictionaries do not share one key set: {mismatched}")
-    type_lines = [
-        "type TranslationKey = " + " | ".join(
-            f'"{key}"' for key in sorted(canonical_keys)
-        ) + ";"
-    ]
-    rebuilt_type = "\\n".join(type_lines)
-    type_start = source.find("type TranslationKey =")
-    type_end = source.find(";", type_start)
-    if type_start < 0 or type_end < 0:
-        raise ValueError("TranslationKey union cannot be rebuilt")
-    source = source[:type_start] + rebuilt_type + source[type_end + 1:]
-    object_start = source.find("{", source.find("export const translations"))
-    export_end = source.find("\\nexport type { TranslationKey }", object_start)
-    if object_start < 0 or export_end < 0:
-        raise ValueError("translation object boundaries changed after rebuilding key union")
-    return source[:object_start] + cleaned + source[export_end:], totals, values_seen
-
-
-def remove_context_fallback(source: str) -> str:
-    start = source.find("// The translation catalog contains legacy")
-    if start < 0 and "normalizeBrand(" not in source:
-        return source
-    end = source.find("function interpolate(", start)
-    if start < 0 or end < 0:
-        raise ValueError("LanguageContext normalizer boundaries not found")
-    source = source[:start] + source[end:]
-    source = source.replace(
-        "normalizeBrand(translations[language]?.[key] ?? translations.en[key] ?? key)",
-        "(translations[language]?.[key] ?? translations.en[key] ?? key)",
-    )
-    source = source.replace(
-        "normalizeBrand(translations.en[k] ?? k)",
-        "(translations.en[k] ?? k)",
-    )
-    if "normalizeBrand(" in source:
-        raise ValueError("unexpected LanguageContext normalizer reference remains")
-    return source
-
-
-def remove_ios_fallback(source: str) -> str:
-    start = source.find("def normalize_brand(value: str) -> str:")
-    if start < 0 and "normalize_brand(" not in source:
-        return source
-    end = source.find("def parse_translations(", start)
-    if start < 0 or end < 0:
-        raise ValueError("iOS generator normalizer boundaries not found")
-    source = source[:start] + source[end:]
-    source = source.replace(
-        "normalize_brand(json.loads(f'\"{raw_value}\"'))",
-        "json.loads(f'\"{raw_value}\"')",
-    )
-    source = source.replace("normalize_brand(value)", "value")
-    if "normalize_brand(" in source:
-        raise ValueError("unexpected iOS normalizer reference remains")
-    return source
-
-
-SOURCE_EXTENSIONS = {
-    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".kt", ".swift", ".txt",
-    ".xml", ".json", ".html", ".css", ".py",
-}
-SKIP_DIRS = {
-    ".git", "node_modules", ".next", "dist", "build", "target", "Pods",
-    "DerivedData", ".gradle", "coverage", ".vercel",
-}
-SKIP_SOURCE_PATHS = {
-    "scripts/clean-translation-catalog.py",
-    "scripts/audit-brand-references.py",
-    "src/lib/translations.ts",
-    "src/contexts/LanguageContext.tsx",
-    "ios-native/Tools/generate-localizations.py",
-}
-
-
-def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
-    """Rename the retired public brand and CSS token in tracked source copy.
-
-    Dotted package identifiers and email/domain components are protected;
-    only explicit legacy app IDs, the old news fixture domain, the old
-    app URL and standalone public-brand words are rewritten.
-    """
-    import subprocess
-
-    tracked = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=ROOT, check=True,
-        stdout=subprocess.PIPE,
-    ).stdout.split(b"\0")
-    changed: list[tuple[Path, str, str]] = []
-    replacements = 0
-    for raw in tracked:
-        if not raw:
-            continue
-        rel = raw.decode("utf-8", errors="surrogateescape")
-        if rel in SKIP_SOURCE_PATHS:
-            continue
-        parts = Path(rel).parts
-        if any(part in SKIP_DIRS for part in parts):
-            continue
-        path = ROOT / rel
-        if path.suffix.lower() not in SOURCE_EXTENSIONS:
-            continue
-        try:
-            before = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        after = before
-        for old, new in (
-            ("one.zrp.social", "one.duskvorn.social"),
-            ("zrp-news.invalid", "duskvorn-news.invalid"),
-            ("https://zrp.app", "https://www.duskvorn.com"),
-            ("one/zrp/social", "com/duskvorn/social"),
-            ("zrp-community-", "duskvorn-community-"),
-            ("zrp-data-export", "duskvorn-data-export"),
-            ("zrp_cov_", "duskvorn_cov_"),
-            ("zrp_api_", "duskvorn_api_"),
-            ("zrp_e2e_", "duskvorn_e2e_"),
-            ("zrp_test_", "duskvorn_test_"),
-            ("zrp_prov_", "duskvorn_prov_"),
-            ("zrp_pfr_", "duskvorn_pfr_"),
-            ("zrp_p_", "duskvorn_p_"),
-            ("zrp_cc_", "duskvorn_cc_"),
-            ("zrp_ml_", "duskvorn_ml_"),
-            ("zrp_img_test_", "duskvorn_img_test_"),
-            ("ZRP_DARK_RED", "DUSKVORN_DARK_RED"),
-            ("@testable import ZRPSocial", "@testable import DuskVorn"),
-            ("ZRPSocial/Models/", "DuskVorn/Models/"),
-            ("ZRPSocialApp", "DuskVornApp"),
-            ("ZRP_RED", "DUSKVORN_RED"),
-            ("what-is-zrp", "what-is-duskvorn"),
-            ("trendingOnZrp", "trendingOnDuskVorn"),
-            ("openZrpMusic", "openDuskVornMusic"),
-            ("zrpNews", "duskVornNews"),
-            ("learnAboutZrp", "learnAboutDuskVorn"),
-            ("whatIsZrp", "whatIsDuskVorn"),
-            ("suggestionWhatIsZrp", "suggestionWhatIsDuskVorn"),
-            ("ctaAboutZrp", "ctaAboutDuskVorn"),
-            ("web3Zrp", "web3DuskVorn"),
-            ("backToZrp", "backToDuskVorn"),
-            ("talkToZrp", "talkToDuskVorn"),
-            ("milestoneYearsOnZRP", "milestoneYearsOnDuskVorn"),
-            ("categoryZrpDesc", "categoryDuskVornDesc"),
-            ("categoryZrp", "categoryDuskVorn"),
-            ("statOnZrp", "statOnDuskVorn"),
-            ("aboutZrp", "aboutDuskVorn"),
-        ):
-            count = after.count(old)
-            if count:
-                replacements += count
-                after = after.replace(old, new)
-        after, count = re.subn(r"(?i)\bzrp-red\b", "duskvorn-red", after)
-        replacements += count
-        after, count = re.subn(
-            r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9._%@+-])",
-            "DuskVorn",
-            after,
-        )
-        replacements += count
-        after, count = re.subn(r"(?i)\bDuskVorn\s+Social\b", "DuskVorn", after)
-        replacements += count
-        if after != before:
-            changed.append((path, before, after))
-    return replacements, changed
-
-
-def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
-    """Remove HELP, News and journalist strings from every Android locale."""
-    import subprocess
-
-    tracked = subprocess.run(
-        ["git", "ls-files", "-z", "android-native/app/src/main/res"],
-        cwd=ROOT, check=True, stdout=subprocess.PIPE,
-    ).stdout.split(b"\0")
-    changed: list[tuple[Path, str, str]] = []
-    retired_name = re.compile(
-        r"^(?:aid_|news_|journalist_|admin_help|admin_journalists|admin_news|"
-        r"nav_news$|nav_journalist$|nav_aid$|search_no_news$|search_discover_section_subtitle$|"
-        r"admin_dash_review_help$|admin_dash_manage_journalists$|"
-        r"admin_dash_news_network$|admin_dash_manage_news$|admin_dash_process_help_withdrawals$)",
-        re.IGNORECASE,
-    )
-    for raw in tracked:
-        if not raw:
-            continue
-        path = ROOT / raw.decode("utf-8", errors="surrogateescape")
-        if path.name != "strings.xml":
-            continue
-        before = path.read_text(encoding="utf-8")
-        kept: list[str] = []
-        for line in before.splitlines(keepends=True):
-            match = re.match(r'\s*<string\s+name="([^"]+)"', line)
-            if match and retired_name.match(match.group(1)):
-                continue
-            if re.match(r"\s*<!--.*(?:DuskVorn News|DuskVorn Journalist).*-->\s*$", line, re.IGNORECASE):
-                continue
-            kept.append(line)
-        after = "".join(kept)
-        if after != before:
-            changed.append((path, before, after))
-    # The iOS generator consumes these two canonical lists; remove the
-    # retired editorial badge and all retired module keys before regeneration.
-    keys_path = ROOT / "ios-native" / "Tools" / "ios-string-keys.txt"
-    if keys_path.is_file():
-        before = keys_path.read_text(encoding="utf-8")
-        after = "".join(
-            line for line in before.splitlines(keepends=True)
-            if not is_retired_module_translation_key(line.strip())
-            and not line.strip().startswith("# DuskVorn Journalist")
-        )
-        if after != before:
-            changed.append((keys_path, before, after))
-
-    extras_path = ROOT / "ios-native" / "Tools" / "ios-extra-strings.json"
-    if extras_path.is_file():
-        before = extras_path.read_text(encoding="utf-8")
-        document = json.loads(before)
-        document.get("strings", {}).pop("ios.badge.journalist", None)
-        for values in document.get("translations", {}).values():
-            values.pop("ios.badge.journalist", None)
-        after = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
-        if after != before:
-            changed.append((extras_path, before, after))
-    return changed
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-
-    catalog_source = CATALOG.read_text(encoding="utf-8")
-    catalog_clean, counts, values_seen = transform_catalog(catalog_source)
-    context_source = CONTEXT.read_text(encoding="utf-8")
-    context_clean = remove_context_fallback(context_source)
-    ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
-    ios_clean = remove_ios_fallback(ios_source)
-    source_replacements, source_changes = clean_legacy_source_references()
-    android_changes = clean_android_retired_module_translations()
-
-    changes = (
-        (CATALOG, catalog_source, catalog_clean),
-        (CONTEXT, context_source, context_clean),
-        (IOS_GENERATOR, ios_source, ios_clean),
-        *source_changes,
-        *android_changes,
-    )
-    changed = [path for path, before, after in changes if before != after]
-
-    if args.check:
-        if changed:
-            print("ERROR: translation source cleanup is incomplete: " + ", ".join(p.relative_to(ROOT).as_posix() for p in changed))
-            for path, before, after in changes:
-                if before != after and path == CATALOG:
-                    diff = list(difflib.unified_diff(
-                        before.splitlines(), after.splitlines(),
-                        fromfile="current", tofile="normalized", lineterm="",
-                    ))
-                    print("\\n".join(diff[:80]))
-            return 1
-        print(f"OK: checked 49 locale dictionaries and {values_seen} values; source normalizers are retired.")
-        return 0
-
-    for path, before, after in changes:
-        if before != after:
-            path.write_text(after, encoding="utf-8")
-
-    total = sum(counts.values())
-    print(
-        f"Cleaned {total} public-brand occurrences across {values_seen} translation values; "
-        f"updated {len(changed)} source files; normalized {source_replacements} "
-        f"additional legacy source references (URLs={counts['urls']}, "
-        f"domains={counts['domains']}, brand_words={counts['brand_words']})."
-    )
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-,
+            rf'^([ \t]*)"{re.escape(source_key)}":([^\n]*)$',
             locale_body,
             re.MULTILINE,
         )
@@ -680,7 +369,7 @@ if __name__ == "__main__":
             raise ValueError(f"cannot preserve {code}.{announcement_key}: source key is missing")
         locale_body = (
             locale_body[:source_line.end()]
-            + "\\n" + source_line.group(1) + f'"{announcement_key}":' + source_line.group(2)
+            + "\n" + source_line.group(1) + f'"{announcement_key}":' + source_line.group(2)
             + locale_body[source_line.end():]
         )
         region = region[:locale_match.start(2)] + locale_body + region[locale_match.end(2):]
@@ -697,6 +386,44 @@ if __name__ == "__main__":
         return match.group("prefix") + value + match.group("suffix")
 
     cleaned = VALUE_LINE.sub(replace_line, region)
+
+    # Rebuild the exported TranslationKey union from the cleaned source of
+    # truth. This prevents stale/retired keys and keeps renamed ambassador and
+    # announcement keys type-safe across all 49 locale dictionaries.
+    locale_key_sets: dict[str, set[str]] = {}
+    for code in locale_codes:
+        locale_pattern = re.compile(
+            rf'^  {re.escape(code)}: \{\n(.*?)(^  \},?$)',
+            re.MULTILINE | re.DOTALL,
+        )
+        locale_match = locale_pattern.search(cleaned)
+        if not locale_match:
+            raise ValueError(f"could not locate cleaned {code} locale block")
+        locale_key_sets[code] = set(re.findall(
+            r'^    "([^"\n]+)":',
+            locale_match.group(1),
+            re.MULTILINE,
+        ))
+    canonical_keys = locale_key_sets[locale_codes[0]]
+    mismatched = {
+        code: len(keys.symmetric_difference(canonical_keys))
+        for code, keys in locale_key_sets.items()
+        if keys != canonical_keys
+    }
+    if mismatched:
+        raise ValueError(f"locale dictionaries do not share one key set: {mismatched}")
+    rebuilt_type = "type TranslationKey = " + " | ".join(
+        f'"{key}"' for key in sorted(canonical_keys)
+    ) + ";"
+    type_start = source.find("type TranslationKey =")
+    type_end = source.find(";", type_start)
+    if type_start < 0 or type_end < 0:
+        raise ValueError("TranslationKey union cannot be rebuilt")
+    source = source[:type_start] + rebuilt_type + source[type_end + 1:]
+    object_start = source.find("{", source.find("export const translations"))
+    export_end = source.find("\nexport type { TranslationKey }", object_start)
+    if object_start < 0 or export_end < 0:
+        raise ValueError("translation object boundaries changed after rebuilding key union")
     return source[:object_start] + cleaned + source[export_end:], totals, values_seen
 
 
