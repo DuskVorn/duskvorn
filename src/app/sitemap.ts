@@ -17,7 +17,6 @@ export const revalidate = 3600;
 // on a large, growing platform. Older content remains crawlable via
 // normal link-following from newer pages and profiles; it just isn't
 // listed explicitly here.
-const MAX_ARTICLES = 1000;
 const MAX_PROFILES = 5000;
 const MAX_POSTS = 2000;
 
@@ -28,7 +27,6 @@ const STATIC_PAGES: Array<{
 }> = [
   { path: "", changeFrequency: "daily", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/news", changeFrequency: "hourly", priority: 0.9 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.7 },
   { path: "/help", changeFrequency: "monthly", priority: 0.7 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.6 },
@@ -88,13 +86,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   ]);
 
-  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/news/${article.slug}`,
-    lastModified: article.updatedAt,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
-
   const profileEntries: MetadataRoute.Sitemap = profiles.map((profile) => ({
     url: `${baseUrl}/profile/${profile.username}`,
     lastModified: profile.updatedAt,
@@ -111,7 +102,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticEntries,
-    ...articleEntries,
     ...profileEntries,
     ...postEntries,
   ];
