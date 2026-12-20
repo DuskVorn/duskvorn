@@ -59,18 +59,15 @@ async function isKeyReferencedInTextColumns(key: string): Promise<boolean> {
 // are read-only parameterised queries (no interpolation of the key).
 async function isKeyReferencedInArrayColumns(key: string): Promise<boolean> {
   const pattern = `%${key}%`;
-  const [posts, listings, campaigns] = await Promise.all([
+  const [posts, listings] = await Promise.all([
     prisma.$queryRaw<{ found: number }[]>(
       Prisma.sql`SELECT 1 AS found FROM "Post" WHERE EXISTS (SELECT 1 FROM unnest("imageUrls") AS u WHERE u LIKE ${pattern}) LIMIT 1`
     ),
     prisma.$queryRaw<{ found: number }[]>(
       Prisma.sql`SELECT 1 AS found FROM "Listing" WHERE EXISTS (SELECT 1 FROM unnest("imageUrls") AS u WHERE u LIKE ${pattern}) LIMIT 1`
     ),
-    prisma.$queryRaw<{ found: number }[]>(
-      Prisma.sql`SELECT 1 AS found FROM "HelpCampaign" WHERE EXISTS (SELECT 1 FROM unnest("imageUrls") AS u WHERE u LIKE ${pattern}) OR EXISTS (SELECT 1 FROM unnest("proofUrls") AS u WHERE u LIKE ${pattern}) LIMIT 1`
-    ),
   ]);
-  return posts.length > 0 || listings.length > 0 || campaigns.length > 0;
+  return posts.length > 0 || listings.length > 0;
 }
 
 /** True when any database row still references this upload key. */
