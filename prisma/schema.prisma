@@ -2702,6 +2702,22 @@ model MusicHistory {
 
 // ════════════════════════════════════════════════════════════════════
 
+enum CommunityCategory {
+  TRAVEL
+  PHOTOGRAPHY
+  NATURE
+  TECHNOLOGY
+  HEALTH_FITNESS
+  ART_DESIGN
+  GENERAL
+}
+
+enum CommunityRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
 model Community {
   id          String            @id @default(cuid())
   slug        String            @unique
