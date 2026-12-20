@@ -137,7 +137,7 @@ You" feed and Trending also carry an opt-in country signal: see
 [Geography, discovery and analytics](#geography-discovery-and-analytics).
 
 **Advanced Search** (`GET /api/search`, `src/lib/search/`) covers eight
-categories in one contract: people, posts, hashtags, communities, news,
+categories in one contract: people, posts, hashtags, communities,
 music, opportunities and marketplace listings, each backed by a real
 Prisma model (no fabricated entity), with filters, sort options and
 cursor pagination. Web, Android and iOS were all rebuilt against this
@@ -527,8 +527,8 @@ DeepSeek, accessed through the OpenAI-compatible SDK
 ### Blockchain
 
 Solana (`@solana/web3.js`, `@solana/spl-token`) with USDC support, used for
-tips, premium-post purchases, Help contributions, plan upgrade requests,
-creator/campaign withdrawal approvals, and DuskVorn Live coin purchases. On-chain
+tips, premium-post purchases, plan upgrade requests,
+creator withdrawal approvals, and DuskVorn Live coin purchases. On-chain
 transactions are verified independently server-side. This functionality is
 maintained separately from the core social experience and can evolve
 independently.
@@ -831,7 +831,7 @@ is not counted there as implementation.
 ### Payments in the native apps
 
 Certain crypto-payment surfaces (tips, the crypto plan-upgrade flow,
-premium-post purchase and Help contributions) are disabled inside the
+premium-post purchase) are disabled inside the
 native apps, conservatively, to stay within Apple and Google store payment
 policy. The restriction is applied both by hiding the triggering UI and by
 rejecting the request server-side. Marketplace and creator withdrawals are
