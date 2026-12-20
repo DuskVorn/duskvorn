@@ -29,14 +29,6 @@ enum Role {
   USER
   MODERATOR
   ADMIN
-  JOURNALIST
-}
-
-enum JournalistStatus {
-  PENDING
-  VERIFIED
-  REJECTED
-  SUSPENDED
 }
 
 enum AmbassadorStatus {
@@ -523,18 +515,6 @@ model User {
   adImpressions AdImpression[] @relation("AdImpressionUser")
   adClicks      AdClick[]      @relation("AdClickUser")
 
-  // ─── Journalist program ─────────────────────────────────────
-  // A user's own journalist application/profile (present only if
-  // they have ever applied to become a DuskVorn Journalist).
-  journalistProfile JournalistProfile?
-
-  // Journalist applications this user (an admin/moderator) has reviewed.
-  journalistReviewsGiven JournalistProfile[] @relation("JournalistReviewedBy")
-
-  // News articles this user (an admin/moderator) has reviewed
-  // (approved/rejected) as part of the journalist submission workflow.
-  newsReviewsGiven NewsArticle[] @relation("NewsReviewedBy")
-
   // ─── DuskVorn Global Ambassadors ─────────────────────────────────
   // A user's own ambassador application/profile (present only if
   // they have ever applied), same one-model-covers-application-and-
@@ -615,35 +595,6 @@ model User {
   @@index([signupSource])
   @@index([signupPlatform])
   @@index([languageCode])
-}
-
-model JournalistProfile {
-  id String @id @default(cuid())
-
-  userId String @unique
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  status JournalistStatus @default(PENDING)
-
-  // Application details supplied by the applicant.
-  outlet       String? @db.Text
-  pitch        String? @db.Text
-  portfolioUrl String?
-
-  appliedAt DateTime @default(now())
-
-  reviewedAt   DateTime?
-  reviewedById String?
-  reviewedBy   User?     @relation("JournalistReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
-
-  rejectionReason  String? @db.Text
-  suspensionReason String? @db.Text
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([status])
-  @@index([reviewedById])
 }
 
 // DuskVorn Global Ambassadors. One model covers both the application and
@@ -2325,16 +2276,7 @@ model RepostDailyUsage {
   @@index([date])
 }
 
-// ─── DuskVorn NEWS ────────────────────────────────────────────────────────
-// Dedicated editorial news system.
-// Completely separate from Post, Shorts and Video systems.
 
-// ─── Admin Audit Log ────────────────────────────────────────────────
-// Immutable record of sensitive administrator actions (moderation,
-// role changes, payment/withdrawal decisions, account security
-// events). Deliberately has no relation/FK to User: an audit trail
-// must survive the actor or target account being deleted later, so it
-// is never cascade-deleted along with them.
 model AuditLog {
   id String @id @default(cuid())
 
@@ -2771,62 +2713,6 @@ model MusicHistory {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// DuskVorn NEWS NETWORK
-// ════════════════════════════════════════════════════════════════════
-//
-// An automated *editorial* system, not a bot farm. Every identity it
-// publishes through is an openly-labelled DuskVorn editorial feed backed by
-// a normal User row, so following, liking, commenting, reporting,
-// blocking and moderation all work exactly as they do for any other
-// account - there is no parallel social system here, and no fabricated
-// human personas.
-//
-// Content flows: NewsSource -> NewsStorySource -> NewsStory (a
-// deduplicated real-world event) -> NewsRendition (one per language)
-// -> NewsPublication -> Post.
-
-// An official DuskVorn editorial identity (e.g. "DuskVorn News World"). One-to-one
-// with a User so it reuses the whole existing profile/social stack
-// rather than introducing a second account architecture.
-// A publicly available feed (RSS/Atom) or official announcement channel
-// we are permitted to summarise and link to. Full article text is never
-// stored or republished - see src/lib/news/ingest.ts.
-// One real-world event, after deduplication. Several sources reporting
-// the same thing collapse into a single story with several references,
-// which is what stops the feed filling with fifteen near-identical
-// posts about one airport closure.
-// A single source's report of a story: the attribution record. `url` is
-// unique, which also makes re-ingesting the same article idempotent.
-// The generated, publishable text for one story in one language. Always
-// an original concise summary written from `NewsStory.sourceMaterial`,
-// never a copy of a source article.
-// One rendition, published once, through one feed. `idempotencyKey` is
-// what makes a retried or overlapping pipeline run incapable of posting
-// the same story twice.
-// Telemetry for one pipeline cycle. Powers the admin dashboard's real
-// numbers - there is no estimated or hard-coded figure on that screen.
-// Single-row global control panel for the automation. Ships paused.
-// ─── DuskVorn Communities ───────────────────────────────────────────
-// A real, database-backed community: membership, category and a
-// creator - not the trending-hashtag reskin the native apps shipped
-// before this. A community's "feed" is derived from its `hashtag`
-// field via the existing Post.hashtags array (no new post-tagging
-// system needed) rather than a separate community-post join table.
-enum CommunityCategory {
-  TRAVEL
-  PHOTOGRAPHY
-  NATURE
-  TECHNOLOGY
-  HEALTH_FITNESS
-  ART_DESIGN
-  GENERAL
-}
-
-enum CommunityRole {
-  OWNER
-  ADMIN
-  MEMBER
-}
 
 model Community {
   id          String            @id @default(cuid())
