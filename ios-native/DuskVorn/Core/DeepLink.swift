@@ -165,13 +165,6 @@ enum DeepLink {
         case "live-video":
             return DeepLinkTarget(.home, second.map { .liveVideoRoom(id: $0) } ?? .liveVideo)
 
-        case "aid":
-            // /aid is the list; /aid/campaign/{id} is one campaign.
-            if second == "campaign", let id = third {
-                return DeepLinkTarget(.home, .aidCampaign(id: id))
-            }
-            return DeepLinkTarget(.home, .aid)
-
         case "ai":
             return DeepLinkTarget(.home, .aiChat)
 
