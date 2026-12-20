@@ -2102,12 +2102,12 @@ model PremiumPurchase {
 model ConsumedPaymentTransaction {
   transactionId String @id
 
-  // "tip" | "premium_purchase" | "help_contribution" | "ad_campaign" -
+  // "tip" | "premium_purchase" | "ad_campaign" -
   // which table actually holds the payment record, purely for
   // diagnostics/audit.
   paymentType String
 
-  // id of the Tip/PremiumPurchase/HelpContribution row this accompanies.
+  // id of the Tip or PremiumPurchase row this accompanies.
   paymentId String
 
   createdAt DateTime @default(now())
