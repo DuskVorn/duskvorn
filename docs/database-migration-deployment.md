@@ -41,7 +41,7 @@ Every conclusion below is tagged with how it was established:
 - **The only documented migration step is a manual, human-run command** in
   `README.md:438` (`npx prisma migrate deploy`, part of the *local dev
   setup* instructions, not a production runbook) and
-  `README-DUSKVORN-MUSIC.md:26`. `docs/duskvorn-news-network.md:128` documents a
+  `README-DUSKVORN-MUSIC.md:26`. a
   production requirement as **"`prisma migrate deploy` (or `db push`)"**:
   i.e. the two are treated as interchangeable in existing project
   documentation. Section 3 below shows why that is dangerous.
@@ -98,7 +98,7 @@ Database error: ERROR: relation "User" does not exist
 schema on a truly fresh database.** It only ever "worked" on top of a
 database that already had the ~73 tables the migrations don't create,
 which is only possible if those tables were created some other way (most
-likely `prisma db push`, which `docs/duskvorn-news-network.md` itself lists as
+likely `prisma db push`, which the repository documentation itself lists as
 an accepted alternative to `migrate deploy`).
 
 That fact produces two mutually exclusive possibilities for what
