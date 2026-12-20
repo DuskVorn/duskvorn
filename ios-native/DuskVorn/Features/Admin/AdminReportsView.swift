@@ -134,7 +134,7 @@ final class AdminReportsViewModel: ObservableObject {
 /// Staff report review - the native answer to `/admin/reports`.
 ///
 /// Every polymorphic target (post/comment/listing/challenge/opportunity/
-/// campaign/bare-profile) is handled - see `AdminReportTarget` - because
+/// bare-profile) is handled - see `AdminReportTarget` - because
 /// `Report` really can point at any of the seven.
 struct AdminReportsView: View {
 
