@@ -77,14 +77,14 @@ feature list and current platform status.
   crash the server. OAuth sign-in into an unverified password account
   clears the attacker-set password. Moderators can no longer ban or
   demote admins. Staff notes are hidden from ticket owners. Payment
-  signatures can't be claimed twice across plan/tip/purchase/ad/HELP,
+  signatures can't be claimed twice across plan/tip/purchase/ad,
   and payments from another account's verified wallet are refused.
   Ad budgets can't be raised after payment. API keys need an
   API-capable plan. `/api/internal/*` is loopback-only at the socket.
 - **Races:** PLAY XP/duels, poll votes, appeals, ad status, HELP
   withdrawal reject, AI quota and duplicate-toggle 500s.
 - **Flows:** withdrawals now work via a wallet ownership check in
-  Settings, the creator dashboard and HELP campaigns. Fixed support
+  Settings and the creator dashboard. Fixed support
   ticket page crashes, the PWA manifest link, dead notification, email
   and push links, pending follow requests after reload, ambassador
   referral attribution, and AI chat context (it now sends the latest 20
@@ -320,13 +320,13 @@ merged GitHub history at the time of this release.
   Passport, Journalist tools, Creator Studio and an AI chat assistant on
   native (#104, #105, #102, #106); native Admin parity: dashboard, reports,
   users, posts, and later seven additional moderation/verification
-  queues (Appeals, Ads, Marketplace, Opportunity, HELP, Journalists,
+  queues (Appeals, Ads, Marketplace, Opportunity, Journalists,
   Music Artists) plus a Support Tickets admin (#116, #211, #210); native
   Team Management and API Keys settings (#149, #151); native Data Export,
   email notification preferences, and Moderation Appeals (#139, #140,
   #147); native polls, link previews, post view counts and unread-message
   navigation badges (#133, #134, #135, #136); a native Pricing screen and
-  a HELP-campaign-withdrawal admin screen (#290, #291); Google Sign-In on
+  Google Sign-In on
   native via Credential Manager, verified server-side (#115); real
   presence indicators on Web and Android, consuming `server.js`'s
   existing socket events (#195, #196); a "Delete conversation" action for
