@@ -198,7 +198,7 @@ export default function Sidebar() {
     },
   ];
 
-  // The column is 13 rows of identical shape. Its section divider
+  // The vertical rail uses consistent row sizing. Its section divider
   // separates the main verticals from personal navigation; ordering and
   // labels remain unchanged, so the 49-language catalog needs no new copy.
   const GROUP_BREAK_AFTER = new Set(["/news"]);
