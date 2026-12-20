@@ -926,12 +926,9 @@ generic implementation (`AdminWithdrawalQueueView`) the same way.
 | Marketplace: approve/reject/remove | `PUT /api/admin/marketplace/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ approve/reject only from PENDING_REVIEW, remove only from ACTIVE, matching each route's own gate | IMPLEMENTED |
 | Opportunity: review queue | `GET /api/admin/opportunity?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Opportunity: approve/reject/remove | `PUT /api/admin/opportunity/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
-| : review queue | `GET /api/admin/help?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
-| : approve/reject/remove | `PUT /api/admin/help/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Creator withdrawals: queue | `GET /api/admin/withdrawals?status=`: **ADMIN only** | ✅ | ✅ | ✅ unpaginated (the route itself isn't), defaults to PENDING | IMPLEMENTED |
 | Creator withdrawals: approve | `POST /api/admin/withdrawals/{id}/approve`: **ADMIN only** | ✅ | ✅ | ✅ **the confirmation copy states explicitly that this sends a real on-chain USDC transfer from the platform wallet and cannot be recalled** - never undersold as a generic "approve?". The route's rare ambiguous-outcome (202) response is shown as an information alert distinct from an error, matching what the route itself is actually saying ("do not resubmit", not "this failed") | IMPLEMENTED |
 | Creator withdrawals: reject | `POST /api/admin/withdrawals/{id}/reject`: **ADMIN only** | ✅ | ✅ | ✅ confirmed; refunds the reserved amount to the creator's balance | IMPLEMENTED |
-| : queue + approve/reject | `GET /api/admin/help-withdrawals`, `POST .../approve`, `POST .../reject`: **ADMIN only** | ✅ | ✅ | ✅ same shape and same explicit on-chain confirmation copy as creator withdrawals | IMPLEMENTED |
 | Journalists: review queue + search | `GET /api/admin/journalists?status=&search=`: STAFF | ✅ | ✅ | ✅ status filter, debounced search, the PENDING/VERIFIED/REJECTED/SUSPENDED stat counts the route computes | IMPLEMENTED |
 | Journalists: direct grant | `POST /api/admin/journalists {username}`: STAFF | ✅ | ✅ | ✅ by username; the route's own "already verified"/"user not found" messages are shown as given | IMPLEMENTED |
 | Journalists: approve/reject/suspend/restore/remove | `PATCH /api/admin/journalists/{id}` `{action, reason?}`: STAFF | ✅ | ✅ | ✅ `AdminJournalistProfile.availableActions` mirrors the route's own required-status gate per action | IMPLEMENTED |
