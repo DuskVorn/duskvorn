@@ -17,7 +17,7 @@ datasource db {
 // Post.content, Community.name/description, MusicArtist.displayName,
 // MusicAlbum.title, MusicTrack.title, MusicPlaylist.name,
 // OpportunityListing.title/description, Listing.title/description, and
-// NewsArticle.title/excerpt (plus a plain GIN index on Post.hashtags
+// Searchable text columns (plus a plain GIN index on Post.hashtags
 // and OpportunityListing.skills for array-containment filters). These
 // are hand-authored raw SQL, not `@@index` here: expressing a non-
 // default operator class requires the `postgresqlExtensions`/
@@ -586,7 +586,7 @@ model User {
 }
 
 // DuskVorn Global Ambassadors. One model covers both the application and
-// the ongoing profile, same shape as JournalistProfile above - a
+// the ongoing profile, same one-model application/profile shape as this model - a
 // PENDING application becomes the profile itself once APPROVED,
 // rather than living in a separate table that would need to be kept
 // in sync with it.
