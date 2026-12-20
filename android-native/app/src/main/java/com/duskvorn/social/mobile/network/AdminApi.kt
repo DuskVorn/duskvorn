@@ -706,39 +706,6 @@ data class AdminWithdrawal(
     val user: AdminWithdrawalUser,
 )
 
-// The separate HELP-campaign fund release queue referenced in
-// AdminWithdrawal's own note above - NOT /admin/withdrawals. Same real
-// WithdrawalStatus enum and the same claim-then-transfer approve/reject
-// shape (funds were already reserved off the campaign's balance when the
-// organizer requested the withdrawal, so approving moves them on-chain
-// with no further balance change, and rejecting/failing releases the
-// reservation back), but the payee is a campaign organizer drawing down
-// a specific HelpCampaign's balance rather than a creator's own earnings.
-data class AdminHelpWithdrawalOrganizer(
-    val id: String,
-    val username: String,
-    val name: String? = null,
-    val email: String? = null,
-)
-
-data class AdminHelpWithdrawalCampaign(
-    val id: String,
-    val title: String,
-)
-
-data class AdminHelpWithdrawal(
-    val id: String,
-    val amount: Double,
-    val currency: String,
-    val walletAddress: String,
-    val status: String,
-    val transactionHash: String?,
-    val processedAt: String?,
-    val createdAt: String,
-    val organizer: AdminHelpWithdrawalOrganizer,
-    val campaign: AdminHelpWithdrawalCampaign,
-)
-
 // ─── Upgrade requests (/upgrade-requests) ────────────────────────────
 // Deliberately not under /admin: this is the same route a user POSTs
 // their own upgrade request to, whose GET (the queue) and PUT (the
