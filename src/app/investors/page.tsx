@@ -10,7 +10,6 @@ import {
   Coins,
   Briefcase,
   Megaphone,
-  Newspaper,
   Music2,
   Gamepad2,
   Store,
