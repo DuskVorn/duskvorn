@@ -2080,7 +2080,7 @@ model PremiumPurchase {
 
 // ⚠️ SECURITY: cross-payment-type transaction-signature reuse guard. A
 // single verified on-chain transaction may fund exactly ONE DuskVorn payment
-// record - a Tip, a PremiumPurchase, or a HelpContribution - never more
+// record - a Tip or a PremiumPurchase - never more
 // than one, and never more than once. Each of those tables already has
 // its own @unique transactionId, which stops reuse *within* that one
 // table, but does nothing to stop the SAME signature being claimed by a
@@ -2091,8 +2091,8 @@ model PremiumPurchase {
 //
 // This row is created as the FIRST statement inside the exact same
 // prisma.$transaction([...]) array that creates the accompanying Tip/
-// PremiumPurchase/HelpContribution row (see creator/tip,
-// creator/premium-purchase, help/[id]/contribute). Two requests racing
+// PremiumPurchase row (see creator/tip and creator/premium-purchase).
+// Two requests racing
 // to claim the same signature - even across two different payment
 // types - can therefore never both succeed: whichever transaction
 // commits first wins this row, and the loser's entire transaction,
