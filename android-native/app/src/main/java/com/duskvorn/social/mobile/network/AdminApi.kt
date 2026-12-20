@@ -658,7 +658,7 @@ data class RecordCharityDisbursementRequest(
 // they paid with, and an admin verifies it - verifying is what actually
 // moves that user onto payment.plan. amount is a Prisma Decimal
 // server-side and reaches the client as a plain JSON number, the same
-// jsonWithDecimals convention as the ads/marketplace/HELP money fields
+// jsonWithDecimals convention as the ads/marketplace money fields
 // above. Every route here is requireAdmin (real ADMIN role only).
 data class AdminPaymentUser(
     val id: String,
