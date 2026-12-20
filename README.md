@@ -35,7 +35,6 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [Creator Studio](#creator-studio)
 - [DuskVorn AI](#duskvorn-ai)
 - [DuskVorn News Network](#duskvorn-news-network)
-- [DuskVorn Help](#duskvorn-help)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
 - [Geography, discovery and analytics](#geography-discovery-and-analytics)
@@ -349,15 +348,6 @@ material behind every summary, publish corrections, and take posts down.
 
 Full documentation, including pilot activation steps, is in
 [`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md).
-
----
-
-## DuskVorn Help
-
-DuskVorn Help is a community support layer inside the platform. It allows users
-and communities to discover assistance campaigns, contribute to them, offer
-help, report inappropriate campaign content, and request withdrawals for a
-campaign.
 
 ---
 
