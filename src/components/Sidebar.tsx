@@ -198,10 +198,9 @@ export default function Sidebar() {
     },
   ];
 
-  // The column is 14 rows of identical shape. These two hairlines cut
-  // it into feed/discovery, the verticals, and what belongs to you -
-  // grouping only, so nothing is reordered and no new label copy is
-  // introduced that would need translating into all 25 languages.
+  // The column is 13 rows of identical shape. Its section divider
+  // separates the main verticals from personal navigation; ordering and
+  // labels remain unchanged, so the 49-language catalog needs no new copy.
   const GROUP_BREAK_AFTER = new Set(["/news"]);
 
   const isActive = (href: string) => {
