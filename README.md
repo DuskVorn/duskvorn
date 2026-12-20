@@ -34,7 +34,6 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [DuskVorn Music](#duskvorn-music)
 - [Creator Studio](#creator-studio)
 - [DuskVorn AI](#duskvorn-ai)
-- [DuskVorn News Network](#duskvorn-news-network)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
 - [Geography, discovery and analytics](#geography-discovery-and-analytics)
@@ -317,39 +316,6 @@ server-side.
 
 ---
 
-## DuskVorn News Network
-
-An automated editorial system that publishes concise original news
-summaries through openly labelled DuskVorn news desks, such as DuskVorn
-News World, DuskVorn News Switzerland and DuskVorn Travel.
-
-Each desk is a normal DuskVorn account flagged as an editorial feed, so news
-posts can be followed, liked, commented on, reposted, reported and
-moderated exactly like any other post. None of them impersonates a
-person: they are named as DuskVorn desks, they say in their own bios that they
-are automated, they carry a distinct editorial badge, and they have no
-password, so no sign-in flow can authenticate as one.
-
-The pipeline polls publishers' own syndication feeds (obeying robots.txt,
-using conditional GETs, backing off on failure), collapses the same event
-reported by several outlets into one story with several attributions,
-writes an original summary (never a copy of an article) and publishes
-it with the source named and linked. Travel news is produced natively in
-English, French, German and Italian.
-
-Nothing is ever invented: every generated summary is validated against
-the source material for unsupported figures, fabricated quotations and
-model-written links, and a summary that fails is discarded rather than
-published. A cycle with no qualifying news publishes nothing.
-
-Administrators control the system from `/admin/news-network`: pause and
-resume, enable feeds and sources one at a time, inspect the source
-material behind every summary, publish corrections, and take posts down.
-
-Full documentation, including pilot activation steps, is in
-[`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md).
-
----
 
 ## Opportunities
 
@@ -878,7 +844,7 @@ withdrawal is a payout rather than a purchase.
 
 - **Server-side authorization.** Every protected route checks the session
   server-side. Client-supplied signals are never the security boundary.
-- **Sanitize at write time.** User- and journalist-authored HTML is
+- **Sanitize at write time.** User-authored HTML is
   sanitized against a strict allowlist before it is stored, so every
   consumer receives safe content.
 - **Rate limit sensitive endpoints.** Redis-backed limiting with a
@@ -1010,7 +976,6 @@ Full terms: [LICENSE](LICENSE).
 - [CONTRIBUTING.md](CONTRIBUTING.md): development workflow
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): participation standards
 - [CHANGELOG.md](CHANGELOG.md): notable changes over time
-- [`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md): DuskVorn News
   Network architecture and operations
 - [`docs/database-migration-deployment.md`](docs/database-migration-deployment.md):
   database migration/deployment procedure
