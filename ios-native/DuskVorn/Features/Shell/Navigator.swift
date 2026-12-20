@@ -110,8 +110,6 @@ enum Route: Hashable {
     case supportTickets
     case supportTicket(id: String)
     case aiChat
-    case aid
-    case aidCampaign(id: String)
     case opportunity
     case opportunityDetail(id: String)
     /// The composer. Carries the whole listing when editing rather than
@@ -181,8 +179,6 @@ enum Route: Hashable {
     case adminAds
     case adminMarketplace
     case adminOpportunity
-    case adminHelpCampaigns
-    case adminHelpWithdrawals
     case adminWithdrawals
     case adminJournalists
     case adminMusicArtists
