@@ -65,7 +65,6 @@ export async function POST(req: NextRequest) {
       listingId,
       challengeId,
       opportunityId,
-      campaignId,
       liveAudioRoomId,
       liveVideoRoomId,
       liveChatMessageId,
