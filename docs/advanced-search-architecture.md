@@ -29,7 +29,6 @@ fabricated entities):
 | `posts` | `Post` | `src/lib/search/categories/posts.ts` |
 | `hashtags` | `Post.hashtags` (no dedicated table) | `src/lib/search/categories/hashtags.ts` |
 | `communities` | `Community` | `src/lib/search/categories/communities.ts` |
-| `news` | `NewsArticle` | `src/lib/search/categories/news.ts` |
 | `music` | `MusicArtist`/`MusicAlbum`/`MusicTrack`/`MusicPlaylist` | `src/lib/search/categories/music.ts` |
 | `opportunities` | `OpportunityListing` | `src/lib/search/categories/opportunities.ts` |
 | `marketplace` | `Listing` | `src/lib/search/categories/marketplace.ts` |
@@ -39,10 +38,7 @@ fabricated entities):
 its output as ordinary `Post` rows via editorial-feed accounts
 (`User.isEditorialFeed`), which the `posts` category already covers.
 Searching `NewsStory` too would surface the same content twice under two
-different categories. `NewsArticle` (journalist-authored, admin-reviewed) is
-the actual distinct, publicly browsable "News" entity, and this category
-matches `GET /api/news`'s own visibility rule exactly
-(`status: PUBLISHED`, `publishedAt` not null).
+different categories. (`status: PUBLISHED`, `publishedAt` not null).
 
 **Music** is the one category spanning four heterogeneous models with no
 shared table: a search for an artist's name should surface the artist and
@@ -237,9 +233,9 @@ future migration.
 
 | Platform | Status |
 | --- | --- |
-| Web | Rebuilt (`src/app/search/page.tsx`): all 8 categories, filters, sort, cursor pagination via "Load more", loading/empty/error states, reuses `PostCard`/`ListingCard`/`opportunity/ListingCard` rather than duplicating result rendering. |
+| Web | Rebuilt (`src/app/search/page.tsx`): all 7 categories, filters, sort, cursor pagination via "Load more", loading/empty/error states, reuses `PostCard`/`ListingCard`/`opportunity/ListingCard` rather than duplicating result rendering. |
 | Android | Rebuilt (`SearchViewModel`/`SearchScreen`): all 8 categories, sort dropdown, filter panel, real cursor pagination via `loadMore()` (following `OpportunityViewModel`'s own pattern), reuses `PostCard`/`OpportunityCardView`/`ListingCardView`. Music uses a new flat, kind-discriminated `SearchMusicResult` since Gson has no polymorphic dispatch and the backend merges 4 models with no shared table. |
-| iOS | Rebuilt (`SearchViewModel`/`SearchView`): same 8 categories/sort/filters/pagination, reuses `Community`/`NewsArticle`/`Opportunity`/`Listing`/`PostAuthor` (already `Decodable` with graceful defaults for the fields Advanced Search's leaner `SELECT` omits) and adds the same kind-discriminated `SearchMusicResult` for Music. The pre-existing hashtag search-as-you-type mode (`GET /api/hashtags/search`) is untouched and still takes priority for a "#"-led query. |
+| iOS | Rebuilt (`SearchViewModel`/`SearchView`): same 7 categories/sort/filters/pagination, reuses `Community`/`Opportunity`/`Listing`/`PostAuthor` (already `Decodable` with graceful defaults for the fields Advanced Search's leaner `SELECT` omits) and adds the same kind-discriminated `SearchMusicResult` for Music. The pre-existing hashtag search-as-you-type mode (`GET /api/hashtags/search`) is untouched and still takes priority for a "#"-led query. |
 
 ## 9. Known limitations (honestly documented, not hidden)
 
