@@ -21,7 +21,6 @@ data class CreateReportRequest(
     // Android reporting UI on a PLAY challenge to reach it.
     val challengeId: String? = null,
     val opportunityId: String? = null,
-    val campaignId: String? = null,
     // Live Audio rooms (abusive/illegal content spoken in a room,
     // harassment by a host/speaker) - same gap as challengeId above.
     val liveAudioRoomId: String? = null,
