@@ -99,11 +99,6 @@ export default function AdminLayout({
       icon: FileText,
     },
     {
-      href: "/admin/journalists",
-      labelKey: "adminJournalists.title",
-      icon: BadgeCheck,
-    },
-    {
       href: "/admin/ambassadors",
       labelKey: "adminAmbassadors.title",
       icon: Globe2,
