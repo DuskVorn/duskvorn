@@ -252,7 +252,6 @@ private fun ReportTargetSummary(report: AdminReport) {
         report.listing != null -> "${report.listing.title} - @${report.listing.seller.username}"
         report.challenge != null -> "${stringResource(R.string.admin_reports_view_challenge)}: ${report.challenge.title}"
         report.opportunity != null -> "${report.opportunity.title} - @${report.opportunity.poster.username}"
-        report.campaign != null -> "${report.campaign.title} - @${report.campaign.organizer.username}"
         else -> null
     }
     if (label != null) {
