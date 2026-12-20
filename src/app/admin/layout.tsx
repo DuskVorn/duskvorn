@@ -18,7 +18,6 @@ import {
   Scale,
   Store,
   Briefcase,
-  Wallet,
   Banknote,
   Music2,
   Rss,
