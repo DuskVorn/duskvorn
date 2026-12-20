@@ -1,5 +1,8 @@
 # Database migration & deployment safety (P0-B audit)
 
+> **2026-12-20 update — retired HELP subsystem.** The current branch supersedes the earlier migration discussion below for this specific deletion. `railway.json` now runs the idempotent, reviewed SQL at `prisma/migrations/20261220150000_remove_help_feature/migration.sql` using `prisma db execute`, then runs `prisma db push`. This removes only HELP-owned tables and HELP-only report, notification and consumed-payment rows before syncing the schema without `--accept-data-loss`. It does not reset the database or touch unrelated platform data. The previous statements describing the pre-deploy command as `prisma migrate deploy` are historical and no longer describe the active config.
+
+
 Audit of how the Prisma schema reaches production and what happens when a
 migration is added, fails, or runs against a database in an unknown state.
 Every conclusion below is tagged with how it was established:
