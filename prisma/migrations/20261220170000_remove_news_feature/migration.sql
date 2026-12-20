@@ -15,6 +15,13 @@ CASCADE;
 
 ALTER TABLE "User" DROP COLUMN IF EXISTS "isEditorialFeed";
 
+-- Journalist accounts become ordinary user accounts as the editorial program retires.
+UPDATE "User" SET "role" = 'USER' WHERE "role"::text = 'JOURNALIST';
+CREATE TYPE "Role_new" AS ENUM ('USER', 'MODERATOR', 'ADMIN');
+ALTER TABLE "User" ALTER COLUMN "role" TYPE "Role_new" USING "role"::text::"Role_new";
+DROP TYPE "Role";
+ALTER TYPE "Role_new" RENAME TO "Role";
+
 DROP TYPE IF EXISTS
   "NewsArticleStatus",
   "NewsArticleCategory",
