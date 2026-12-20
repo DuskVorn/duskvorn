@@ -970,7 +970,7 @@ private fun DiscoverContent(
     }
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
-        // Previously these 8 rows opened directly with no heading at all -
+        // Previously these 7 rows opened directly with no heading at all -
         // immediately followed by the Trending/Who-to-follow sections,
         // which DO have their own headers - so nothing signalled that
         // Music, Marketplace, a job board, games, News,
