@@ -684,19 +684,6 @@ private fun SingleCategoryResults(state: SearchUiState, onLoadMore: () -> Unit, 
                 }
             }
         }
-        SearchCategory.NEWS -> {
-            LoadMoreEffect(listState, state.news.size, onLoadMore)
-            if (state.news.isEmpty()) {
-                EmptyState(stringResource(R.string.search_no_news))
-            } else {
-                LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                    items(state.news, key = { it.id }) { article ->
-                        NewsResultRow(article = article, onClick = { callbacks.onOpenNewsArticle(article.slug) })
-                    }
-                    item { LoadMoreFooter(state.isLoadingMore) }
-                }
-            }
-        }
         SearchCategory.MUSIC -> {
             LoadMoreEffect(listState, state.music.size, onLoadMore)
             if (state.music.isEmpty()) {
@@ -764,7 +751,7 @@ private fun EmptyState(message: String) {
 @Composable
 private fun AllModeSections(state: SearchUiState, onCategorySelect: (SearchCategory) -> Unit, callbacks: SearchResultCallbacks) {
     val hasAnyResults = state.users.isNotEmpty() || state.posts.isNotEmpty() || state.hashtags.isNotEmpty() ||
-        state.communities.isNotEmpty() || state.news.isNotEmpty() || state.music.isNotEmpty() ||
+        state.communities.isNotEmpty() || state.music.isNotEmpty() ||
         state.opportunities.isNotEmpty() || state.marketplace.isNotEmpty()
 
     if (!hasAnyResults) {
@@ -809,10 +796,6 @@ private fun AllModeSections(state: SearchUiState, onCategorySelect: (SearchCateg
         if (state.communities.isNotEmpty()) {
             item { SectionHeaderWithSeeAll(title = categoryLabel(SearchCategory.COMMUNITIES), onSeeAllClick = { onCategorySelect(SearchCategory.COMMUNITIES) }) }
             items(state.communities, key = { "c:${it.id}" }) { community -> CommunityResultRow(community = community, onClick = { callbacks.onOpenCommunity(community.id) }) }
-        }
-        if (state.news.isNotEmpty()) {
-            item { SectionHeaderWithSeeAll(title = categoryLabel(SearchCategory.NEWS), onSeeAllClick = { onCategorySelect(SearchCategory.NEWS) }) }
-            items(state.news, key = { "n:${it.id}" }) { article -> NewsResultRow(article = article, onClick = { callbacks.onOpenNewsArticle(article.slug) }) }
         }
         if (state.music.isNotEmpty()) {
             item { SectionHeaderWithSeeAll(title = categoryLabel(SearchCategory.MUSIC), onSeeAllClick = { onCategorySelect(SearchCategory.MUSIC) }) }
