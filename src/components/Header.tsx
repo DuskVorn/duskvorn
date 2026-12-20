@@ -30,7 +30,6 @@ import {
   Store,
   Gamepad2,
   Briefcase,
-  HeartHandshake,
   Music2,
   ChevronDown,
   ChevronRight,
@@ -276,11 +275,6 @@ export default function Header() {
       href: "/opportunity",
       icon: Briefcase,
       label: t("nav.opportunity"),
-    },
-    {
-      href: "/aid",
-      icon: HeartHandshake,
-      label: t("nav.help"),
     },
     {
       href: "/search",
