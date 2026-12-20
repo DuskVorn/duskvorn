@@ -82,7 +82,7 @@ feature list and current platform status.
   Ad budgets can't be raised after payment. API keys need an
   API-capable plan. `/api/internal/*` is loopback-only at the socket.
 - **Races:** PLAY XP/duels, poll votes, appeals, ad status, HELP
-  withdrawal reject, AI quota and duplicate-toggle 500s.
+  AI quota and duplicate-toggle 500s.
 - **Flows:** withdrawals now work via a wallet ownership check in
   Settings and the creator dashboard. Fixed support
   ticket page crashes, the PWA manifest link, dead notification, email
