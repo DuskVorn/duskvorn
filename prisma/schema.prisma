@@ -275,6 +275,2539 @@ enum OpportunityApplicationStatus {
   WITHDRAWN
 }
 
+// ─── DuskVorn NEWS NETWORK ────────────────────────────────────────────────
+// Enums for the automated editorial system. Deliberately separate from
+// NewsArticleCategory: that enum is the vocabulary of the *human*
+// journalist workflow and is hard-wired into the /news page filters and
+// their translation keys. Widening it to the 25 automation topics would
+// churn that UI (and eleven translation files) for no benefit, so the
+// automation gets its own topic vocabulary and leaves the journalist
+// one untouched.
+
+enum NewsRegion {
+  GLOBAL
+  NORTH_AMERICA
+  SOUTH_AMERICA
+  EUROPE
+  AFRICA
+  ASIA
+  MIDDLE_EAST
+  OCEANIA
+}
+
+enum NewsTopic {
+  WORLD
+  POLITICS
+  BUSINESS
+  ECONOMY
+  TECHNOLOGY
+  AI
+  SCIENCE
+  HEALTH
+  CRYPTO
+  FINANCE
+  SPORTS
+  ENTERTAINMENT
+  CULTURE
+  ENVIRONMENT
+  CLIMATE
+  SECURITY
+  EDUCATION
+  TRAVEL
+  TOURISM
+  TRANSPORTATION
+  AVIATION
+  AUTOMOTIVE
+  LIFESTYLE
+  LOCAL
+  BREAKING
+  GAMING
+}
+
+enum NewsSourceStatus {
+  HEALTHY
+  WARNING
+  FAILED
+  DISABLED
+}
+
+enum NewsStoryStatus {
+  NEW
+  READY
+  PUBLISHED
+  REJECTED
+  SUPERSEDED
+}
+
+// How well corroborated a story is. Never inferred optimistically: a
+// story only reaches CONFIRMED when independent sources of sufficient
+// trust agree, and the label is rendered verbatim in the published post
+// so a developing story is never presented as settled fact.
+enum NewsConfidence {
+  CONFIRMED
+  DEVELOPING
+  UNCONFIRMED
+}
+
+enum NewsRenditionStatus {
+  PENDING
+  READY
+  FAILED
+  REJECTED
+}
+
+enum NewsPublicationStatus {
+  SCHEDULED
+  PUBLISHED
+  FAILED
+  REMOVED
+}
+
+enum NewsJobStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+  SKIPPED
+}
+
+model User {
+  id       String  @id @default(cuid())
+  email    String  @unique
+  username String  @unique
+  password String?
+
+  // ⚠️ SECURITY: bumped on every password change (see PUT
+  // /api/user/password) and baked into every JWT/session token at
+  // mint/refresh time (src/lib/auth.ts, src/app/api/mobile/auth/*) -
+  // applyAuthStateToToken() (src/lib/auth-state.ts) treats a token
+  // whose version no longer matches the database's current value
+  // exactly like a banned session, forcing an immediate sign-out.
+  // Without this, changing a password never invalidated any other
+  // already-issued session/token - a stolen cookie or leaked native
+  // sessionToken stayed valid for up to 30 days even after the
+  // legitimate user "secured" the account.
+  credentialsVersion Int @default(0)
+
+  resetToken       String?   @unique
+  resetTokenExpiry DateTime?
+
+  emailVerified           DateTime?
+  verificationToken       String?   @unique
+  verificationTokenExpiry DateTime?
+  pendingEmail            String?   @unique
+
+  deletionRequestedAt  DateTime?
+  deletionScheduledFor DateTime?
+
+  name      String?
+  bio       String? @db.Text
+  avatarUrl String? @db.Text
+  coverUrl  String? @db.Text
+  isPrivate Boolean @default(false)
+  isAdmin   Boolean @default(false)
+  badgeType String?
+
+  // ⚠️ Marks an account as an official DuskVorn editorial/automated feed
+  // (DuskVorn News World, DuskVorn Travel, ...) rather than a person. Set only by
+  // the admin-gated provisioning endpoint; never by signup. The UI uses
+  // it to label these accounts as automated editorial feeds so they can
+  // never be mistaken for a human user - see src/lib/news/feeds.ts.
+  isEditorialFeed Boolean @default(false)
+
+  category     String?
+  showCategory Boolean @default(true)
+
+  location          String?
+  country           String?
+  website           String?
+  usernameChangedAt DateTime?
+
+  // ⚠️ Normalized ISO 3166-1 alpha-2 mirror of the free-text `country`
+  // above, derived via src/lib/geo/country.ts every time `country` is
+  // written (PUT /api/user). `country` stays free text for display/
+  // back-compat with existing profiles; every query that needs to
+  // compare countries (analytics, ad targeting, feed ranking, "people
+  // near you") must use `countryCode`, never `country` - a free-text
+  // "Switzerland"/"Suisse"/"Schweiz"/"CH" would otherwise never match
+  // each other. Null until the user's country is set/re-saved once
+  // this field exists (existing rows need the backfill script in
+  // scripts/backfill-country-codes.ts).
+  countryCode String?
+
+  // ─── Immutable signup snapshot (Phase 6: historical integrity) ─────
+  // Set exactly once, in POST /api/auth/register, and never touched by
+  // any other route - so a later profile country change (e.g. someone
+  // relocates from Switzerland to France) never rewrites the history of
+  // where signups actually came from. `createdAt` above already serves
+  // as the immutable signup timestamp; these fields are its geographic/
+  // acquisition counterparts. See docs/user-geography-and-acquisition.md.
+  //
+  // signupCountryCode: derived from the registering request's IP via a
+  // local (no external network call, no raw-IP retention) lookup in
+  // src/lib/geo/ip-lookup.ts - the raw IP itself is never persisted
+  // here, only the resolved two-letter code. Null when resolution
+  // fails (e.g. localhost/private-range IP in dev) - never guessed.
+  signupCountryCode String?
+
+  // signupSource: DIRECT (no ref/utm param present at registration) |
+  // REFERRAL (a `ref` param matched a real AmbassadorProfile
+  // invitationCode) | CAMPAIGN (a utm_source/utm_campaign param was
+  // present) | UNKNOWN. Never "ORGANIC" - see the module doc on
+  // src/app/api/auth/register/route.ts for why that distinction isn't
+  // measurable today and is never guessed.
+  //
+  // The DB default below is deliberately "UNKNOWN", not "DIRECT": it
+  // only ever applies to rows created before this column existed, whose
+  // real acquisition source is genuinely unknown - defaulting them to
+  // DIRECT would fabricate history that was never observed. Every row
+  // created through POST /api/auth/register from here on always sets
+  // this explicitly (DIRECT/REFERRAL/CAMPAIGN), never relying on the
+  // column default.
+  signupSource String @default("UNKNOWN")
+
+  // Raw utm_source/utm_campaign or ambassador invitationCode value that
+  // produced the signupSource above, kept for admin drill-down. Null
+  // when signupSource is DIRECT or UNKNOWN.
+  signupCampaign String?
+
+  // "web" | "android" | "ios" | "UNKNOWN", read from the new
+  // X-DuskVorn-Platform header native clients send (absent => "web").
+  // Immutable once set. Same reasoning as signupSource above: the
+  // column default is "UNKNOWN" so pre-migration rows aren't
+  // fabricated as "web"; every new registration sets this explicitly.
+  signupPlatform String @default("UNKNOWN")
+
+  // ─── Language (mutable) ─────────────────────────────────────────
+  // Synced from the client's chosen UI language (the same value already
+  // held client-side in the `duskvorn-lang` cookie / LanguageContext) via
+  // PUT /api/user and captured once at registration from that cookie
+  // when present. Unlike signup* above this is NOT immutable - it
+  // reflects the user's current language preference, for admin
+  // analytics and (future) language-aware ranking.
+  languageCode String?
+
+  // ─── Legacy privacy compatibility ─────────────────────────────────
+  // DuskVorn no longer collects dates of birth. Keep this nullable legacy
+  // column temporarily so Railway's non-destructive db push does not drop
+  // historical data. New registration code never reads or writes it.
+  birthdate       DateTime? @db.Date
+  termsAcceptedAt DateTime?
+
+  // ─── Professional profile (Phase 12/14) ─────────────────────────
+  // `category` (existing field, see src/lib/professionalCategories.ts)
+  // already serves as the industry taxonomy - deliberately not
+  // duplicated here. These four are the genuinely missing fields.
+  headline String?  @db.Text
+  company  String?
+  position String?
+  skills   String[] @default([])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  role                Role    @default(USER)
+  plan                String  @default("free")
+  onboardingCompleted Boolean @default(false)
+  banned              Boolean @default(false)
+
+  publicLikes     Boolean @default(true)
+  publicFollowing Boolean @default(true)
+
+  customUrl String? @unique
+
+  solanaWallet String?
+
+  // ⚠️ SECURITY: cryptographically verified wallet ownership, used to
+  // bind on-chain payments (tips, purchases) to the authenticated
+  // account that actually controls the paying wallet - unlike
+  // `solanaWallet` above, which is just an unverified payout address a
+  // creator types into settings. Set only via the sign-a-nonce flow in
+  // /api/wallet/link (see src/lib/wallet-link.ts).
+  verifiedSolanaWallet  String?   @unique
+  walletLinkNonce       String?
+  walletLinkNonceExpiry DateTime?
+
+  emailPreferences Json?
+
+  pinnedPostId String? @unique
+  pinnedPost   Post?   @relation("PinnedPost", fields: [pinnedPostId], references: [id], onDelete: SetNull)
+
+  posts    Post[]
+  comments Comment[]
+
+  following Follow[] @relation("Following")
+  followers Follow[] @relation("Followers")
+
+  likes     Like[]
+  reposts   Repost[]
+  reactions Reaction[]
+
+  muter   Mute[] @relation("Muter")
+  mutedBy Mute[] @relation("Muted")
+
+  // "Notify me when this account posts" - see PostSubscription below.
+  // Named to match Follow's own naming shape (subscriber/author, not
+  // Mute's muter/muted) since this is a directional "get notified about
+  // X's posts" relationship, not a mutual/symmetric one.
+  postSubscriptionsGiven  PostSubscription[] @relation("PostSubscriptionSubscriber")
+  postSubscriptionsGained PostSubscription[] @relation("PostSubscriptionAuthor")
+
+  notifications     Notification[] @relation("Notification_user")
+  sentNotifications Notification[] @relation("Notification_fromUser")
+
+  fcmTokens  FcmToken[]
+  voipTokens VoipToken[]
+
+  sentMessages     Message[] @relation("Message_sender")
+  receivedMessages Message[] @relation("Message_receiver")
+
+  messageReactions MessageReaction[]
+
+  createdConversations     Conversation[]            @relation("Conversation_createdBy")
+  conversationParticipants ConversationParticipant[]
+
+  pollVotes PollVote[]
+  bookmarks Bookmark[]
+
+  pushSubscriptions PushSubscription[]
+
+  stories    Story[]
+  storyViews StoryView[]
+  storyLikes StoryLike[]
+
+  commentLikes     CommentLike[]
+  commentReposts   CommentRepost[]
+  commentBookmarks CommentBookmark[]
+
+  upgradeRequests UpgradeRequest[]
+  paymentRequests PaymentRequest[]
+  subscription    Subscription?
+
+  blockedUsers Blocked[] @relation("Blocker")
+  blockedBy    Blocked[] @relation("Blocked")
+
+  conversationClearances     ConversationClearance[] @relation("ConversationClearanceUser")
+  conversationClearancesOfMe ConversationClearance[] @relation("ConversationClearanceOtherUser")
+
+  reports                 Report[] @relation("Reporter")
+  reportsAgainstMe        Report[] @relation("ReportTarget")
+  profileReportsAgainstMe Report[] @relation("ReportedUser")
+  appeals                 Appeal[]
+
+  listings         Listing[]         @relation("ListingSeller")
+  listingFavorites ListingFavorite[]
+
+  // ─── DuskVorn PLAY ──────────────────────────────────────────────
+  playProfile          PlayProfile?
+  playChallenges       PlayChallenge[]       @relation("PlayChallengeCreator")
+  playAttempts         PlayAttempt[]
+  playUserAchievements PlayUserAchievement[]
+  duelsChallenged      PlayDuel[]            @relation("DuelChallenger")
+  duelsReceived        PlayDuel[]            @relation("DuelOpponent")
+
+  teamAccount TeamMember[] @relation("TeamAccount")
+  teamMembers TeamMember[] @relation("TeamMemberUser")
+
+  apiKeys ApiKey[]
+
+  creatorProfile CreatorProfile?
+
+  sentTips     Tip[] @relation("TipSender")
+  receivedTips Tip[] @relation("TipRecipient")
+
+  premiumPurchases PremiumPurchase[]
+
+  withdrawalRequests WithdrawalRequest[]
+
+
+  followRequestsSent     FollowRequest[] @relation("FollowRequester")
+  followRequestsReceived FollowRequest[] @relation("FollowTarget")
+
+  supportTickets  SupportTicket[]
+  assignedTickets SupportTicket[] @relation("AssignedTickets")
+  ticketReplies   TicketReply[]
+
+  aiConversations  AIConversation[]
+  aiDailyUsage     AIDailyUsage[]
+  repostDailyUsage RepostDailyUsage[]
+
+  adCampaigns   AdCampaign[]   @relation("AdAdvertiser")
+  adImpressions AdImpression[] @relation("AdImpressionUser")
+  adClicks      AdClick[]      @relation("AdClickUser")
+
+  newsArticles NewsArticle[] @relation("NewsAuthor")
+
+  // ─── Journalist program ─────────────────────────────────────
+  // A user's own journalist application/profile (present only if
+  // they have ever applied to become a DuskVorn Journalist).
+  journalistProfile JournalistProfile?
+
+  // Journalist applications this user (an admin/moderator) has reviewed.
+  journalistReviewsGiven JournalistProfile[] @relation("JournalistReviewedBy")
+
+  // News articles this user (an admin/moderator) has reviewed
+  // (approved/rejected) as part of the journalist submission workflow.
+  newsReviewsGiven NewsArticle[] @relation("NewsReviewedBy")
+
+  // ─── DuskVorn Global Ambassadors ─────────────────────────────────
+  // A user's own ambassador application/profile (present only if
+  // they have ever applied), same one-model-covers-application-and-
+  // profile shape as journalistProfile above.
+  ambassadorProfile AmbassadorProfile?
+
+  // Ambassador applications this user (an admin/moderator) has reviewed.
+  ambassadorReviewsGiven AmbassadorProfile[] @relation("AmbassadorReviewedBy")
+
+  // Present only if this user signed up via an ambassador's invitation
+  // link - see the Referral model.
+  referredBy Referral? @relation("ReferralReferredUser")
+
+  // ─── DuskVorn OPPORTUNITY ─────────────────────────────────────────
+  opportunityListings     OpportunityListing[]      @relation("OpportunityPoster")
+  opportunityApplications OpportunityApplication[]  @relation("OpportunityApplicant")
+  opportunitySaved        OpportunitySavedListing[] @relation("OpportunitySaver")
+
+  // ─── DuskVorn MUSIC ─────────────────────────────────────────────
+  musicArtist    MusicArtist?
+  musicPlaylists MusicPlaylist[]
+  musicLikes     MusicLike[]
+  musicFollows   MusicFollow[]
+  musicHistory   MusicHistory[]
+
+  // ─── DuskVorn NEWS NETWORK ──────────────────────────────────────
+  newsFeed NewsFeed? @relation("EditorialFeedUser")
+
+  // ─── DuskVorn Communities ─────────────────────────────────────────
+  communitiesCreated   Community[]       @relation("CommunityCreator")
+  communityMemberships CommunityMember[] @relation("CommunityMemberUser")
+
+  // ─── DuskVorn Lists ───────────────────────────────────────────────
+  ownedLists      List[]       @relation("ListOwner")
+  listMemberships ListMember[] @relation("ListMemberUser")
+
+  // ─── DuskVorn Discover ────────────────────────────────────────────
+  discoverEvents     DiscoverEvent[]     @relation("DiscoverEventUser")
+  discoverDismissals DiscoverDismissal[]
+
+  // ─── DuskVorn Live Audio ──────────────────────────────────────────
+  liveAudioRoomsHosted                LiveAudioRoom[]             @relation("LiveAudioHost")
+  liveAudioParticipations             LiveAudioParticipant[]      @relation("LiveAudioParticipantUser")
+  liveAudioParticipantsRemoved        LiveAudioParticipant[]      @relation("LiveAudioParticipantRemovedBy")
+  liveAudioSpeakerRequests            LiveAudioSpeakerRequest[]   @relation("LiveAudioSpeakerRequestUser")
+  liveAudioSpeakerRequestsResolved    LiveAudioSpeakerRequest[]   @relation("LiveAudioSpeakerRequestResolvedBy")
+  liveAudioModerationActionsPerformed LiveAudioModerationAction[] @relation("LiveAudioModerationActor")
+  liveAudioModerationActionsReceived  LiveAudioModerationAction[] @relation("LiveAudioModerationTarget")
+
+  // ─── DuskVorn Live Video ──────────────────────────────────────────
+  liveVideoRoomsHosted                LiveVideoRoom[]             @relation("LiveVideoHost")
+  liveVideoParticipations             LiveVideoParticipant[]      @relation("LiveVideoParticipantUser")
+  liveVideoParticipantsRemoved        LiveVideoParticipant[]      @relation("LiveVideoParticipantRemovedBy")
+  liveVideoSpeakerRequests            LiveVideoSpeakerRequest[]   @relation("LiveVideoSpeakerRequestUser")
+  liveVideoSpeakerRequestsResolved    LiveVideoSpeakerRequest[]   @relation("LiveVideoSpeakerRequestResolvedBy")
+  liveVideoModerationActionsPerformed LiveVideoModerationAction[] @relation("LiveVideoModerationActor")
+  liveVideoModerationActionsReceived  LiveVideoModerationAction[] @relation("LiveVideoModerationTarget")
+
+  // ─── DuskVorn Live Gifts ──────────────────────────────────────────
+  coinWallet      CoinWallet?
+  coinPurchases   CoinPurchase[]
+  liveGiftsSent     LiveGiftTransaction[] @relation("LiveGiftSender")
+  liveGiftsReceived LiveGiftTransaction[] @relation("LiveGiftRecipient")
+  giftPolicy        UserGiftPolicy?
+  coinAdjustmentsReceived CoinAdjustment[] @relation("CoinAdjustmentUser")
+  coinAdjustmentsMade     CoinAdjustment[] @relation("CoinAdjustmentAdmin")
+
+  // ─── DuskVorn Live chat / reminders ───────────────────────────────
+  liveChatMessages        LiveChatMessage[] @relation("LiveChatAuthor")
+  liveChatMessagesDeleted LiveChatMessage[] @relation("LiveChatMessageDeletedBy")
+  liveReminders           LiveReminder[]
+
+  // Admin Subscriptions & Billing (list/KPI queries filter and group by
+  // plan directly on User, since a legacy-paid user may have no
+  // Subscription row yet - see docs/subscriptions.md "Legacy users").
+  @@index([plan])
+  // Geography/acquisition analytics + feed geo-relevance + ad targeting
+  // all groupBy/filter on these - see docs/user-geography-and-acquisition.md.
+  @@index([countryCode])
+  @@index([signupCountryCode])
+  @@index([signupSource])
+  @@index([signupPlatform])
+  @@index([languageCode])
+}
+
+model JournalistProfile {
+  id String @id @default(cuid())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  status JournalistStatus @default(PENDING)
+
+  // Application details supplied by the applicant.
+  outlet       String? @db.Text
+  pitch        String? @db.Text
+  portfolioUrl String?
+
+  appliedAt DateTime @default(now())
+
+  reviewedAt   DateTime?
+  reviewedById String?
+  reviewedBy   User?     @relation("JournalistReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  rejectionReason  String? @db.Text
+  suspensionReason String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([reviewedById])
+}
+
+// DuskVorn Global Ambassadors. One model covers both the application and
+// the ongoing profile, same shape as JournalistProfile above - a
+// PENDING application becomes the profile itself once APPROVED,
+// rather than living in a separate table that would need to be kept
+// in sync with it.
+model AmbassadorProfile {
+  id String @id @default(cuid())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  status AmbassadorStatus @default(PENDING)
+  level  AmbassadorLevel  @default(EXPLORER)
+
+  // ISO 3166-1 alpha-2, validated server-side against the canonical
+  // dataset in src/lib/ambassadors/countries.ts on every write - this
+  // is the stable identifier the world map, country stats and the
+  // explorer all key off.
+  countryCode String
+  cityRegion  String? @db.Text
+
+  languages            String[] @default([])
+  communityLinks       String[] @default([]) // https:// URLs only, validated on write
+  motivation           String   @db.Text
+  communityDescription String?  @db.Text
+  audienceSize         Int? // approximate, self-reported at application time
+
+  // Stable per-profile referral identifier for "My Invitation Link" on
+  // the dashboard. Points signups at /signup?ref=<code> today; nothing
+  // downstream credits a signup back to the referring ambassador yet -
+  // there is no referral/invite system elsewhere in DuskVorn to hook into,
+  // and building one is outside this feature's scope (see the PR).
+  invitationCode String @unique @default(cuid())
+
+  appliedAt DateTime @default(now())
+
+  reviewedAt   DateTime?
+  reviewedById String?
+  reviewedBy   User?     @relation("AmbassadorReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  rejectionReason  String? @db.Text
+  suspensionReason String? @db.Text
+
+  // Server-authoritative acceptance of the Ambassador Code of Conduct
+  // (DuskVorn Community & Leadership Code, section B) - set once at
+  // application time and re-set whenever the applicant/ambassador
+  // accepts a newer version after CURRENT_CODE_OF_CONDUCT_VERSION
+  // (src/lib/ambassadors/codeOfConduct.ts) changes. Never trust a
+  // client-only "accepted" flag: acceptedAt is stamped server-side by
+  // the API route at the moment of acceptance, not supplied by the client.
+  codeOfConductVersion    String?
+  codeOfConductAcceptedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  referrals Referral[]
+
+  @@index([status])
+  @@index([countryCode])
+  @@index([reviewedById])
+}
+
+// Ambassador signup attribution. This records first-touch referral links.
+model Referral {
+  id String @id @default(cuid())
+
+  ambassadorProfileId String
+  ambassadorProfile   AmbassadorProfile @relation(fields: [ambassadorProfileId], references: [id], onDelete: Cascade)
+
+  // One attribution per referred account, ever - the unique constraint is
+  // what makes this first-touch (a second ambassador's ref link on an
+  // already-attributed signup is simply not recorded).
+  referredUserId String @unique
+  referredUser   User   @relation("ReferralReferredUser", fields: [referredUserId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([ambassadorProfileId])
+}
+
+
+
+model Post {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  imageUrl  String?
+  imageUrls String[] @default([])
+  mediaType String?
+  linkUrl   String?
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quotePostId String?
+  quotePost   Post?   @relation("QuotePost", fields: [quotePostId], references: [id], onDelete: SetNull)
+  quotedBy    Post[]  @relation("QuotePost")
+
+  views       Int       @default(0)
+  scheduledAt DateTime?
+  status      String    @default("published")
+
+  hashtags String[]
+  mentions String[]
+
+  pollId String? @unique
+  poll   Poll?   @relation(fields: [pollId], references: [id])
+  isPoll Boolean @default(false)
+
+  commentsEnabled Boolean @default(true)
+
+  type     PostType @default(POST)
+  company  String?
+  location String?
+  applyUrl String?
+  body     String?  @db.Text
+
+  pinnedBy User? @relation("PinnedPost")
+
+  comments  Comment[]
+  likes     Like[]
+  reposts   Repost[]
+  reactions Reaction[]
+
+  notifications Notification[] @relation("Notification_post")
+
+  reports   Report[]
+  bookmarks Bookmark[]
+
+  premiumPost PremiumPost?
+  adCampaign  AdCampaign?
+
+  // Set when this post was published by the DuskVorn News Network
+  // automation, linking it back to its story, sources and rendition.
+  newsPublication NewsPublication?
+
+  // ─── DuskVorn Discover ────────────────────────────────────────────
+  discoverEvents     DiscoverEvent[]
+  discoverDismissals DiscoverDismissal[]
+
+  @@index([createdAt])
+  @@index([authorId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([quotePostId])
+  @@index([type])
+}
+
+model Comment {
+  id       String  @id @default(cuid())
+  content  String  @db.Text
+  imageUrl String?
+
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  parentId String?
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  reports Report[]
+
+  likes     CommentLike[]
+  reposts   CommentRepost[]
+  bookmarks CommentBookmark[]
+
+  notifications Notification[] @relation("Notification_comment")
+
+  @@index([postId])
+  @@index([createdAt])
+  @@index([parentId])
+  @@index([authorId])
+}
+
+model Follow {
+  id String @id @default(cuid())
+
+  followerId String
+  follower   User   @relation("Following", fields: [followerId], references: [id], onDelete: Cascade)
+
+  followingId String
+  following   User   @relation("Followers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([followerId, followingId])
+  @@index([followerId])
+  @@index([followingId])
+}
+
+model FollowRequest {
+  id String @id @default(cuid())
+
+  requesterId String
+  requester   User   @relation("FollowRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+
+  targetId String
+  target   User   @relation("FollowTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  status String @default("pending")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([requesterId, targetId])
+  @@index([requesterId])
+  @@index([targetId])
+  @@index([status])
+}
+
+model Like {
+  id String @id @default(cuid())
+
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId])
+  @@index([postId])
+  @@index([userId])
+}
+
+model Repost {
+  id String @id @default(cuid())
+
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  quoteContent String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId])
+  @@index([postId])
+  @@index([userId])
+}
+
+model Reaction {
+  id    String @id @default(cuid())
+  emoji String
+
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId, emoji])
+  @@index([postId])
+  @@index([userId])
+}
+
+model Mute {
+  id String @id @default(cuid())
+
+  muterId String
+  muter   User   @relation("Muter", fields: [muterId], references: [id], onDelete: Cascade)
+
+  mutedId String
+  muted   User   @relation("Muted", fields: [mutedId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([muterId, mutedId])
+  @@index([muterId])
+  @@index([mutedId])
+}
+
+// "Notify me when this account posts" - a per-viewer, per-author opt-in,
+// independent of Follow (you can subscribe to someone you don't follow -
+// e.g. a public account - and following someone does not imply a
+// subscription). Row existence IS the enabled state, same convention as
+// Follow/Mute/Blocked: there is no `enabled` column to keep in sync,
+// unsubscribing just deletes the row, so "subscribed" and "has a row"
+// can never drift apart.
+model PostSubscription {
+  id String @id @default(cuid())
+
+  subscriberId String
+  subscriber   User   @relation("PostSubscriptionSubscriber", fields: [subscriberId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation("PostSubscriptionAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([subscriberId, authorId])
+  @@index([subscriberId])
+  @@index([authorId])
+}
+
+// One row per device that has registered for native push (Firebase
+// Cloud Messaging) - separate from PushSubscription above, which is
+// browser Web Push (VAPID) and uses a completely different delivery
+// mechanism. The token itself is what's unique (a re-login on the same
+// device re-registers the same token under whichever account is
+// signed in then, which is why registration is an upsert keyed on
+// `token` rather than on `userId`). Sending from these tokens goes
+// through src/lib/fcm.ts, using the Firebase service-account
+// credential configured server-side (FIREBASE_SERVICE_ACCOUNT_JSON).
+model FcmToken {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  token    String @unique
+  // "android" or "ios" - caller-supplied via POST /api/push/fcm, and
+  // defaults to "android" for any request (or client build) that
+  // doesn't send one, since that was the only platform this ever
+  // supported until the iOS app existed.
+  platform String @default("android")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// A PushKit VoIP token, distinct from FcmToken: it comes from
+// PKPushRegistry (not UNUserNotificationCenter/FCM), is delivered over
+// the APNs "voip" topic instead of the ordinary alert topic, and a
+// device that has one still separately registers an FcmToken for
+// ordinary pushes - the two are independent subscriptions on iOS.
+// "ios" is the only platform today (Android/Web have no VoIP-push
+// equivalent - see ios-native/PARITY.md), but the column exists for
+// the same reason FcmToken.platform does.
+model VoipToken {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  token    String @unique
+  platform String @default("ios")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Notification {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation("Notification_user", fields: [userId], references: [id], onDelete: Cascade)
+
+  type String
+
+  fromUserId String
+  fromUser   User   @relation("Notification_fromUser", fields: [fromUserId], references: [id], onDelete: Cascade)
+
+  postId String?
+  post   Post?   @relation("Notification_post", fields: [postId], references: [id], onDelete: Cascade)
+
+  // Disambiguates a comment-level notification (comment_like,
+  // comment_repost) from another comment on the SAME post by the SAME
+  // actor - without this, retracting one comment's notification on
+  // unlike/un-repost could delete the wrong comment's notification,
+  // since both only had postId+type+fromUserId to match on. Nullable:
+  // most notification types aren't comment-scoped at all.
+  commentId String?
+  comment   Comment? @relation("Notification_comment", fields: [commentId], references: [id], onDelete: Cascade)
+
+  // Links an "announcement"-type notification back to the broadcast
+  // that produced it. Nullable: every other notification type leaves
+  // this null, and Postgres does not enforce uniqueness across NULLs,
+  // so @@unique([announcementId, userId]) below only ever constrains
+  // the announcement rows - it has no effect on ordinary notifications.
+  // That uniqueness is what makes batch re-processing after a crash/
+  // restart idempotent (see dispatch.ts): re-inserting the same
+  // (announcementId, userId) pair is a no-op via createMany's
+  // skipDuplicates rather than a duplicate notification.
+  announcementId String?
+  announcement   Announcement? @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+
+  read Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@unique([announcementId, userId])
+  @@index([userId])
+  @@index([userId, read])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@index([fromUserId])
+  @@index([commentId])
+}
+
+// A single admin-authored message broadcast to all eligible DuskVorn
+// members (today's only supported target - see dispatch.ts/eligibility.ts
+// for what "eligible" excludes). Sits ON TOP of the existing
+// Notification + push (FCM/APNs/Web Push) infrastructure rather than
+// duplicating it: sending a broadcast creates one Notification row per
+// eligible recipient (announcementId set, fromUserId set to a single
+// reserved system account - see announcements/system-user.ts) and
+// calls the existing sendPushNotification() per recipient, exactly as
+// any other notification type would. No second push pipeline, no
+// second notification center.
+model Announcement {
+  id    String @id @default(cuid())
+  title String
+  body  String @db.Text
+
+  // Plain string + a TS union (src/lib/announcements/types.ts), not a
+  // Prisma enum - matching Notification.type's own established
+  // convention in this codebase rather than introducing the first
+  // Prisma enum for this domain.
+  type String @default("ANNOUNCEMENT")
+
+  status AnnouncementStatus @default(DRAFT)
+
+  imageUrl  String?
+  actionUrl String?
+
+  // Loose reference, not a Prisma relation/FK - same convention as
+  // AuditLog.actorId. A real FK with onDelete:Cascade here would mean
+  // deleting the admin's account later cascade-deletes this
+  // Announcement row and, via Notification.announcementId's own
+  // cascade, every recipient's Notification row with it - a single
+  // account deletion silently wiping a broadcast's entire history for
+  // everyone else. A loose id avoids that blast radius entirely.
+  createdById String
+
+  scheduledAt   DateTime?
+  sendStartedAt DateTime?
+  completedAt   DateTime?
+  cancelledAt   DateTime?
+
+  // Progress/resume cursor for the batch processor - set once eligibility
+  // is computed at send time, then advanced by each batch. See
+  // src/lib/announcements/dispatch.ts.
+  totalRecipients   Int     @default(0)
+  processedCount    Int     @default(0)
+  failedBatchCount  Int     @default(0)
+  lastProcessedUserId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notifications Notification[]
+
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([createdAt])
+  @@index([createdById])
+}
+
+model Message {
+  id String @id @default(cuid())
+
+  content  String  @db.Text
+  imageUrl String?
+
+  senderId String
+  sender   User   @relation("Message_sender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  // Nullable, not removed: a real GROUP message has no single receiver
+  // (see ConversationParticipant's own KDoc), so receiverId is null on
+  // those rows going forward. Every EXISTING 1:1 message row already
+  // has a real receiverId and keeps it - this relaxation only widens
+  // what a NEW row is allowed to omit, it never touches existing data.
+  // GET /messages/{userId}'s own 1:1 query (senderId/receiverId based)
+  // is completely unaffected either way.
+  receiverId String?
+  receiver   User?   @relation("Message_receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  // Null for every existing (and every future) 1:1 message - those
+  // keep working through senderId/receiverId exactly as before. Set
+  // only on a message sent inside a real GROUP (or, in principle, a
+  // DIRECT) Conversation - see Conversation's own KDoc for why 1:1
+  // history was deliberately NOT backfilled onto this column.
+  conversationId String?
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  read   Boolean @default(false)
+  edited Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  replyToId String?
+  replyTo   Message?  @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies   Message[] @relation("MessageReplies")
+
+  // Set when this message is a reply to someone's Story, sent through
+  // this same DM channel rather than a separate story-reply system -
+  // the story is never publicly commented on, only privately replied to
+  // its owner, mirroring StoryLike's private/per-viewer shape. SetNull
+  // (not Cascade), same reasoning as replyToId: a Story is never
+  // hard-deleted by any job in this codebase (it just stops being
+  // served once expired), but if it ever is removed, the reply itself
+  // is a real conversation message and must survive that.
+  storyId String?
+  story   Story?  @relation(fields: [storyId], references: [id], onDelete: SetNull)
+
+  reactions MessageReaction[]
+
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([createdAt])
+  @@index([senderId, receiverId])
+  @@index([replyToId])
+  @@index([conversationId, createdAt])
+  @@index([storyId])
+}
+
+enum ConversationType {
+  DIRECT
+  GROUP
+}
+
+enum ConversationParticipantRole {
+  OWNER
+  MEMBER
+}
+
+// A real GROUP conversation - deliberately NOT used to represent
+// existing 1:1 messaging retroactively. Every 1:1 message already in
+// this database (and every new one - see Message's own KDoc) keeps
+// working through senderId/receiverId with zero Conversation row
+// involved; backfilling one Conversation per historical DM pair was
+// considered and rejected as unnecessary migration risk for no real
+// benefit, since senderId/receiverId already fully identifies a DM
+// pair. This model exists purely to give a GROUP conversation the
+// participant list, name and read-state a plain sender/receiver pair
+// structurally cannot express.
+model Conversation {
+  id   String           @id @default(cuid())
+  type ConversationType
+
+  // GROUP-only presentation - always null for the DIRECT value this
+  // enum allows for future use, since a direct thread's name/avatar is
+  // always derived from the other participant instead, matching how
+  // 1:1 messaging already renders.
+  name      String?
+  avatarUrl String? @db.Text
+
+  createdById String?
+  createdBy   User?   @relation("Conversation_createdBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  participants ConversationParticipant[]
+  messages     Message[]
+
+  @@index([type])
+}
+
+model ConversationParticipant {
+  id String @id @default(cuid())
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  role ConversationParticipantRole @default(MEMBER)
+
+  joinedAt DateTime @default(now())
+
+  // Per-participant read pointer, not a per-message Boolean fan-out:
+  // a GROUP message's read state genuinely differs per participant, so
+  // "unread" is computed server-side as messages in this conversation
+  // newer than lastReadAt, the same efficient pattern real group-chat
+  // products use instead of one row per (message, participant) pair.
+  lastReadAt DateTime?
+
+  // Removing a participant (kick, or leaving) deletes this row, which
+  // is the actual authorization boundary every group message-read/
+  // send/participant-list check queries against - it is never a soft
+  // "active: false" flag to remember to filter on. Their past messages
+  // stay in the conversation (Message.senderId is untouched), only
+  // their own future access is revoked.
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model MessageReaction {
+  id String @id @default(cuid())
+
+  messageId String
+  message   Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  emoji String
+
+  createdAt DateTime @default(now())
+
+  @@unique([messageId, userId])
+  @@index([messageId])
+}
+
+model Poll {
+  id String @id @default(cuid())
+
+  question String   @db.Text
+  options  String[]
+
+  votes Json?
+
+  post Post?
+
+  expiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  votes_user PollVote[]
+}
+
+model PollVote {
+  id String @id @default(cuid())
+
+  pollId String
+  poll   Poll   @relation(fields: [pollId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  optionIndex Int
+
+  createdAt DateTime @default(now())
+
+  @@unique([pollId, userId])
+  @@index([pollId])
+  @@index([userId])
+}
+
+model Gif {
+  id String @id @default(cuid())
+
+  url    String
+  title  String?
+  width  Int?
+  height Int?
+
+  createdAt DateTime @default(now())
+}
+
+model Blocked {
+  id String @id @default(cuid())
+
+  blockerId String
+  blocker   User   @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+
+  blockedId String
+  blocked   User   @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([blockerId, blockedId])
+  @@index([blockerId])
+  @@index([blockedId])
+}
+
+// "Delete conversation" on a 1:1 DM (DELETE /api/messages/conversation/
+// [userId]) used to hard-delete every Message row between the two users -
+// destroying the OTHER participant's copy of the conversation too, with
+// no consent, no undo, and UI copy ("Delete your conversation with
+// {name}") that only ever promised to affect the caller's own view. This
+// row makes that promise real: it marks everything up to clearedBefore as
+// hidden from userId's own view only. otherUserId's messages, and the
+// underlying Message rows themselves, are never touched - a message sent
+// after clearedBefore makes the conversation reappear normally.
+model ConversationClearance {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation("ConversationClearanceUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  otherUserId String
+  otherUser   User   @relation("ConversationClearanceOtherUser", fields: [otherUserId], references: [id], onDelete: Cascade)
+
+  clearedBefore DateTime @default(now())
+
+  @@unique([userId, otherUserId])
+  @@index([otherUserId])
+}
+
+model Report {
+  id String @id @default(cuid())
+
+  reporterId String
+  reporter   User   @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+
+  // SetNull rather than Cascade: a moderation action that deletes the
+  // reported post/comment must NOT also delete the Report row recording
+  // why - that would erase the moderation-transparency audit trail (and
+  // any appeal referencing it) at the exact moment the action it
+  // describes is carried out.
+  postId String?
+  post   Post?   @relation(fields: [postId], references: [id], onDelete: SetNull)
+
+  commentId String?
+  comment   Comment? @relation(fields: [commentId], references: [id], onDelete: SetNull)
+
+  reason  String
+  details String? @db.Text
+
+  status String @default("pending")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  actionType String?
+  actionNote String?   @db.Text
+  actionedAt DateTime?
+
+  // Denormalized at the moment an action is taken (see PUT
+  // /api/admin/reports/[id]): the post/comment author may become
+  // unreachable later (content deleted, SetNull above), but the person
+  // an action was actually taken against must still be identifiable so
+  // they can be shown - and file - an appeal.
+  targetUserId String?
+  targetUser   User?   @relation("ReportTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+
+  // Third optional polymorphic target, same pattern as postId/commentId
+  // above - reuses this entire reporting/moderation/appeals/transparency
+  // system for marketplace listings instead of building a parallel one.
+  listingId String?
+  listing   Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+
+  // Fourth polymorphic target, same pattern again - reuses the same
+  // reporting/moderation system for DuskVorn PLAY user-created challenges.
+  challengeId String?
+  challenge   PlayChallenge? @relation(fields: [challengeId], references: [id], onDelete: SetNull)
+
+  // Fifth polymorphic target - DuskVorn OPPORTUNITY listings.
+  opportunityId String?
+  opportunity   OpportunityListing? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  // Seventh polymorphic target - a bare profile/account report (e.g.
+  // harassment, impersonation, fake account, ban evasion) that isn't
+  // about any single post/comment/listing. Distinct from targetUserId
+  // above: that field is only populated once an admin takes action and
+  // a post/comment's own author has become unreachable, whereas
+  // reportedUserId is the report's actual subject from the moment it's
+  // filed - set whenever every other polymorphic target above is null.
+  // SetNull (not Cascade) for the same audit-trail reason as postId/
+  // commentId: deleting the reported account must not erase the record
+  // of why they were reported.
+  reportedUserId String?
+  reportedUser   User?   @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: SetNull)
+
+  // Eighth polymorphic target - a Live Audio room (e.g. abusive/illegal
+  // content spoken in a room, harassment by a host/speaker). SetNull,
+  // same audit-trail reasoning as every other target above: a room
+  // being cleaned up/deleted must not erase why it was reported.
+  liveAudioRoomId String?
+  liveAudioRoom   LiveAudioRoom? @relation(fields: [liveAudioRoomId], references: [id], onDelete: SetNull)
+
+  // Ninth polymorphic target - a Live Video room, same reasoning as
+  // liveAudioRoomId above. Closes the "no Report-model integration"
+  // gap Live Video shipped with (see docs/live-video-architecture.md).
+  liveVideoRoomId String?
+  liveVideoRoom   LiveVideoRoom? @relation(fields: [liveVideoRoomId], references: [id], onDelete: SetNull)
+
+  // Tenth polymorphic target - a single Live Audio/Video chat message.
+  // SetNull, same audit-trail reasoning as every target above: deleting
+  // (moderating) the message must not erase why it was reported.
+  liveChatMessageId String?
+  liveChatMessage   LiveChatMessage? @relation(fields: [liveChatMessageId], references: [id], onDelete: SetNull)
+
+  appeals Appeal[]
+
+  @@index([postId])
+  @@index([commentId])
+  @@index([listingId])
+  @@index([challengeId])
+  @@index([opportunityId])
+  @@index([reportedUserId])
+  @@index([liveAudioRoomId])
+  @@index([liveVideoRoomId])
+  @@index([liveChatMessageId])
+  @@index([status])
+  @@index([reporterId])
+  @@index([targetUserId])
+}
+
+model Appeal {
+  id String @id @default(cuid())
+
+  reportId String
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  message String @db.Text
+
+  status String @default("pending") // pending | upheld | overturned
+
+  resolutionNote     String?   @db.Text
+  resolvedById       String?
+  resolvedByUsername String?
+  resolvedAt         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // One appeal per user per actioned report - resubmission isn't how
+  // this is meant to work; a denied appeal is final unless staff reopen
+  // the underlying report.
+  @@unique([reportId, userId])
+  @@index([userId])
+  @@index([status])
+}
+
+model Bookmark {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, postId])
+  @@index([userId])
+  @@index([postId])
+}
+
+model PushSubscription {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  endpoint String @unique
+  keys     Json
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model UpgradeRequest {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  requestedPlan String
+  paymentMethod String?
+  message       String? @db.Text
+
+  status String @default("pending")
+
+  approvedBy String?
+  approvedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model PaymentRequest {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  plan     String
+  amount   Decimal @db.Decimal(18, 6)
+  currency String  @default("USDC")
+
+  // Which of the plan's two published durations (see PLANS.priceMonthly /
+  // priceYearly in src/lib/limits.ts) this payment is for. Nullable only
+  // because every row created before this column existed predates billing
+  // intervals entirely - those are all treated as "monthly" when backfilled
+  // into a Subscription (it's the only duration the crypto route ever
+  // charged). Every new row always sets this explicitly.
+  billingInterval String? @default("monthly")
+
+  transactionId String?
+
+  status String @default("pending")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+// ─── Subscription lifecycle ──────────────────────────────────────────
+//
+// The single authoritative, time-bounded record of a user's paid
+// entitlement. `User.plan` remains a denormalized display/compatibility
+// cache (existing code all over the app reads it directly) but is never
+// itself the source of truth from here on - every write to it must be
+// accompanied by a Subscription write in the same transaction, and the
+// expiration engine is what forces it back down when a period lapses.
+//
+// DuskVorn has no auto-charging payment method today (Solana/USDC payments are
+// user-initiated, manually verified - see PaymentRequest/UpgradeRequest
+// and src/lib/solana.ts). So this models a MANUAL renewal lifecycle: a
+// user pays again before/after their period ends and the period is
+// extended or restarted; nothing here ever charges anyone automatically.
+// `nextBillingAt` is therefore "the date the user needs to pay again by
+// to keep uninterrupted access", not a scheduled auto-charge.
+enum SubscriptionStatus {
+  PENDING // created but never granted a paid period yet (should be rare/transient)
+  ACTIVE // currentPeriodEnd is in the future and entitlement is granted
+  EXPIRED // currentPeriodEnd passed and the expiration engine has revoked entitlement
+  CANCELED // an admin canceled remaining paid time (e.g. chargeback/abuse)
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+}
+
+model Subscription {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Mirrors User.plan while ACTIVE; kept here too so a lapsed/canceled
+  // subscription still records what plan it *was* for.
+  plan            String
+  status          SubscriptionStatus @default(PENDING)
+  billingInterval BillingInterval?
+
+  // The current continuous paid period. `currentPeriodStart` only moves
+  // when a fresh period starts (first grant, plan change, or renewal
+  // after a lapse); extending an already-active period only pushes
+  // `currentPeriodEnd` forward. `nextBillingAt` always mirrors
+  // `currentPeriodEnd` while ACTIVE and is cleared on expiry/cancel.
+  startedAt          DateTime?
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  nextBillingAt      DateTime?
+
+  canceledAt DateTime?
+  expiredAt  DateTime?
+
+  lastPaymentAt DateTime?
+
+  // Durable dedup marker for the J-7 reminder: set the instant the
+  // reminder is claimed for the CURRENT period, reset to null whenever
+  // the period changes (extend/renew/plan-change), so a subscription can
+  // never receive more than one reminder per billing period no matter how
+  // many times the reminder worker runs.
+  reminderSentAt DateTime?
+
+  // True for a Subscription row created by the migration's historical
+  // backfill (see docs/subscriptions.md) rather than by a real payment
+  // event, so admin UI and reporting can label it distinctly and never
+  // mistake it for a real, dated purchase.
+  isLegacyBackfill Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payments SubscriptionPayment[]
+  events   SubscriptionEvent[]
+
+  @@index([status])
+  @@index([currentPeriodEnd])
+  @@index([plan])
+  @@index([status, currentPeriodEnd])
+}
+
+// One durable, append-only row per period-granting payment (a verified
+// PaymentRequest, an approved UpgradeRequest, or a manual admin grant).
+// Exactly one of paymentRequestId / upgradeRequestId / adminGrantRef is
+// set, and each carries its own @unique constraint - this is the actual
+// idempotency guard: submitting the same verified payment twice hits a
+// database unique-constraint violation on the second insert, inside the
+// same transaction that claims the source row, so it can never silently
+// grant a second period. An application-level "does one already exist"
+// check is only ever a fast path in front of this.
+model SubscriptionPayment {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  userId         String
+
+  plan            String
+  billingInterval BillingInterval
+  amount          Decimal         @db.Decimal(18, 6)
+  currency        String          @default("USDC")
+
+  // "crypto" | "admin_grant" | "legacy_backfill"
+  paymentMethod String
+
+  paymentRequestId String? @unique
+  upgradeRequestId String? @unique
+  adminGrantRef    String? @unique
+
+  periodStart DateTime
+  periodEnd   DateTime
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([subscriptionId])
+  @@index([createdAt])
+}
+
+// Billing audit log: every state transition a Subscription goes through,
+// who caused it (null actor = system/cron), and the before/after snapshot.
+// Deliberately does not duplicate raw payment details already on
+// SubscriptionPayment (no card/wallet data ever lands here).
+model SubscriptionEvent {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  userId         String
+
+  // "payment_verified" | "subscription_created" | "subscription_renewed" |
+  // "subscription_extended" | "plan_changed" | "subscription_expired" |
+  // "subscription_canceled" | "subscription_restored" |
+  // "admin_entitlement_change" | "reminder_sent" | "reminder_failed" |
+  // "payment_failed" | "backfilled"
+  action String
+
+  actorId       String?
+  actorUsername String?
+
+  prevState Json?
+  newState  Json?
+  metadata  Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([subscriptionId])
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model CommentLike {
+  id String @id @default(cuid())
+
+  commentId String
+  comment   Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([commentId, userId])
+  @@index([commentId])
+  @@index([userId])
+}
+
+model CommentRepost {
+  id String @id @default(cuid())
+
+  commentId String
+  comment   Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([commentId, userId])
+  @@index([commentId])
+  @@index([userId])
+}
+
+model CommentBookmark {
+  id String @id @default(cuid())
+
+  commentId String
+  comment   Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([commentId, userId])
+  @@index([commentId])
+  @@index([userId])
+}
+
+model Story {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  content   String? @db.Text
+  mediaUrl  String?
+  mediaType String?
+
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  views   StoryView[]
+  likes   StoryLike[]
+  replies Message[]
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([expiresAt])
+}
+
+model StoryView {
+  id String @id @default(cuid())
+
+  storyId String
+  story   Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  viewerId String
+  viewer   User   @relation(fields: [viewerId], references: [id], onDelete: Cascade)
+
+  viewedAt DateTime @default(now())
+
+  @@unique([storyId, viewerId])
+  @@index([storyId])
+  @@index([viewerId])
+}
+
+model StoryLike {
+  id String @id @default(cuid())
+
+  storyId String
+  story   Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  likerId String
+  liker   User   @relation(fields: [likerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([storyId, likerId])
+  @@index([storyId])
+  @@index([likerId])
+}
+
+model TeamMember {
+  id String @id @default(cuid())
+
+  accountId String
+  userId    String
+
+  role TeamRole @default(VIEWER)
+
+  createdAt DateTime @default(now())
+
+  account User @relation("TeamAccount", fields: [accountId], references: [id], onDelete: Cascade)
+  user    User @relation("TeamMemberUser", fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, userId])
+  @@index([accountId])
+  @@index([userId])
+}
+
+model ApiKey {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  keyHash String @unique
+  name    String
+
+  lastUsed  DateTime?
+  expiresAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  revoked Boolean @default(false)
+
+  @@index([userId])
+}
+
+model CreatorProfile {
+  id String @id @default(cuid())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  tipsEnabled Boolean @default(true)
+  tipsMessage String? @db.Text
+
+  premiumPostsEnabled Boolean @default(true)
+
+  totalTips           Decimal @default(0) @db.Decimal(18, 6)
+  totalPremiumRevenue Decimal @default(0) @db.Decimal(18, 6)
+  totalEarnings       Decimal @default(0) @db.Decimal(18, 6)
+  totalWithdrawn      Decimal @default(0) @db.Decimal(18, 6)
+  balance             Decimal @default(0) @db.Decimal(18, 6)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tips                 Tip[]
+  premiumPosts         PremiumPost[]
+  withdrawalRequests   WithdrawalRequest[]
+  liveGiftTransactions LiveGiftTransaction[]
+}
+
+model Tip {
+  id String @id @default(cuid())
+
+  senderId String
+  sender   User   @relation("TipSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  recipientId String
+  recipient   User   @relation("TipRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  creatorProfileId String
+  creatorProfile   CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  amount   Decimal @db.Decimal(18, 6)
+  currency String  @default("USDC")
+
+  message String? @db.Text
+
+  transactionId String? @unique
+
+  status TransactionStatus @default(PENDING)
+
+  platformFee   Decimal @default(0) @db.Decimal(18, 6)
+  charityAmount Decimal @default(0) @db.Decimal(18, 6)
+  creatorAmount Decimal @default(0) @db.Decimal(18, 6)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([recipientId])
+  @@index([senderId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([creatorProfileId])
+}
+
+model PremiumPost {
+  id String @id @default(cuid())
+
+  postId String @unique
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  creatorProfileId String
+  creatorProfile   CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  price    Decimal @default(1.0) @db.Decimal(18, 6)
+  currency String  @default("USDC")
+
+  previewContent String? @db.Text
+
+  totalPurchases Int     @default(0)
+  totalRevenue   Decimal @default(0) @db.Decimal(18, 6)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  purchases PremiumPurchase[]
+
+  @@index([postId])
+  @@index([price])
+  @@index([creatorProfileId])
+}
+
+model PremiumPurchase {
+  id String @id @default(cuid())
+
+  premiumPostId String
+  premiumPost   PremiumPost @relation(fields: [premiumPostId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  amount   Decimal @db.Decimal(18, 6)
+  currency String  @default("USDC")
+
+  transactionId String? @unique
+
+  status TransactionStatus @default(PENDING)
+
+  platformFee   Decimal @default(0) @db.Decimal(18, 6)
+  charityAmount Decimal @default(0) @db.Decimal(18, 6)
+  creatorAmount Decimal @default(0) @db.Decimal(18, 6)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([premiumPostId, userId])
+  @@index([userId])
+  @@index([premiumPostId])
+  @@index([status])
+}
+
+// ⚠️ SECURITY: cross-payment-type transaction-signature reuse guard. A
+// single verified on-chain transaction may fund exactly ONE DuskVorn payment
+// record - a Tip, a PremiumPurchase, or a HelpContribution - never more
+// than one, and never more than once. Each of those tables already has
+// its own @unique transactionId, which stops reuse *within* that one
+// table, but does nothing to stop the SAME signature being claimed by a
+// *different* table - Tip.transactionId and PremiumPurchase.transactionId
+// are two separate constraints on two separate tables, so nothing at the
+// database level ever stopped the same payment being credited once as
+// each.
+//
+// This row is created as the FIRST statement inside the exact same
+// prisma.$transaction([...]) array that creates the accompanying Tip/
+// PremiumPurchase/HelpContribution row (see creator/tip,
+// creator/premium-purchase, help/[id]/contribute). Two requests racing
+// to claim the same signature - even across two different payment
+// types - can therefore never both succeed: whichever transaction
+// commits first wins this row, and the loser's entire transaction,
+// including its own payment row, rolls back on the unique-constraint
+// conflict. This is the atomic guard; each route's own pre-check
+// against this table is only a fast path, not the actual protection.
+model ConsumedPaymentTransaction {
+  transactionId String @id
+
+  // "tip" | "premium_purchase" | "help_contribution" | "ad_campaign" -
+  // which table actually holds the payment record, purely for
+  // diagnostics/audit.
+  paymentType String
+
+  // id of the Tip/PremiumPurchase/HelpContribution row this accompanies.
+  paymentId String
+
+  createdAt DateTime @default(now())
+}
+
+model WithdrawalRequest {
+  id String @id @default(cuid())
+
+  creatorProfileId String
+  creatorProfile   CreatorProfile @relation(fields: [creatorProfileId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  amount   Decimal @db.Decimal(18, 6)
+  currency String  @default("USDC")
+
+  walletAddress String
+
+  status WithdrawalStatus @default(PENDING)
+
+  transactionHash String?
+
+  processedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([creatorProfileId])
+}
+
+model Listing {
+  id String @id @default(cuid())
+
+  sellerId String
+  seller   User   @relation("ListingSeller", fields: [sellerId], references: [id], onDelete: Cascade)
+
+  category    ListingCategory
+  title       String
+  description String          @db.Text
+
+  // Either a real price or priceOnRequest - validated together at the
+  // API layer, not enforceable as a DB constraint with Prisma alone.
+  price          Decimal? @db.Decimal(18, 2)
+  currency       String   @default("USD")
+  priceOnRequest Boolean  @default(false)
+
+  location String?
+
+  imageUrls String[] @default([])
+  videoUrl  String?
+
+  status          ListingStatus @default(PENDING_REVIEW)
+  rejectionReason String?       @db.Text
+  reviewedBy      String?
+  reviewedAt      DateTime?
+
+  views Int @default(0)
+
+  // Listings aren't meant to sit forever - a stale "for sale" luxury
+  // asset is exactly the kind of thing that erodes trust in a
+  // marketplace. Set on approval (90 days out); expired listings stop
+  // showing in browse/search but aren't deleted.
+  expiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  favorites ListingFavorite[]
+  reports   Report[]
+
+  @@index([sellerId])
+  @@index([status])
+  @@index([category])
+  @@index([status, category])
+  @@index([status, expiresAt])
+  @@index([createdAt])
+}
+
+model ListingFavorite {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  listingId String
+  listing   Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, listingId])
+  @@index([userId])
+  @@index([listingId])
+}
+
+model AdCampaign {
+  id String @id @default(cuid())
+
+  advertiserId String
+  advertiser   User   @relation("AdAdvertiser", fields: [advertiserId], references: [id], onDelete: Cascade)
+
+  postId String @unique
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  name   String
+  status AdCampaignStatus @default(DRAFT)
+
+  bidType   AdBidType
+  bidAmount Decimal   @db.Decimal(18, 6)
+
+  budgetTotal Decimal @db.Decimal(18, 6)
+  budgetSpent Decimal @default(0) @db.Decimal(18, 6)
+
+  targetUrl String?
+
+  startDate DateTime?
+  endDate   DateTime?
+
+  rejectionReason String? @db.Text
+
+  reviewedBy String?
+  reviewedAt DateTime?
+
+  // Verified on-chain USDC payment that funded budgetTotal - set once,
+  // by POST /api/ads/campaigns/[id]/pay, the same verifyUsdcTransaction +
+  // ConsumedPaymentTransaction pattern src/app/api/creator/tip already
+  // uses. Never trust a client-claimed "paid" state without this.
+  paymentTransactionId String?   @unique
+  paidAt               DateTime?
+  paymentFailureReason String?   @db.Text
+
+  // Staff-only, never returned on advertiser-facing routes - separate
+  // from rejectionReason, which IS shown to the advertiser.
+  adminNote String? @db.Text
+
+  // Minimal, privacy-respecting targeting: ISO-3166-1 alpha-2 codes,
+  // matched against the normalized User.countryCode (never the
+  // free-text User.country, which a user could type as "Switzerland"/
+  // "Suisse"/"CH" - see src/lib/geo/country.ts and
+  // docs/user-geography-and-acquisition.md). Empty means untargeted/all
+  // countries.
+  targetCountries String[] @default([])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  impressions AdImpression[]
+  clicks      AdClick[]
+
+  @@index([advertiserId])
+  @@index([status])
+  @@index([status, startDate, endDate])
+}
+
+model AdImpression {
+  id String @id @default(cuid())
+
+  campaignId String
+  campaign   AdCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  userId String?
+  user   User?   @relation("AdImpressionUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([campaignId])
+  @@index([campaignId, createdAt])
+  @@index([userId])
+}
+
+model AdClick {
+  id String @id @default(cuid())
+
+  campaignId String
+  campaign   AdCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  userId String?
+  user   User?   @relation("AdClickUser", fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([campaignId])
+  @@index([campaignId, createdAt])
+  @@index([userId])
+}
+
+model SupportTicket {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  subject String
+
+  category TicketCategory @default(GENERAL)
+  priority TicketPriority @default(NORMAL)
+  status   TicketStatus   @default(OPEN)
+
+  message String @db.Text
+
+  attachments String[]
+
+  assignedTo String?
+
+  assignedAdmin User? @relation("AssignedTickets", fields: [assignedTo], references: [id], onDelete: SetNull)
+
+  resolvedAt DateTime?
+  resolution String?   @db.Text
+
+  userAgent String?
+  ipAddress String?
+  referrer  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  replies  TicketReply[]
+  feedback TicketFeedback?
+
+  @@index([userId])
+  @@index([status])
+  @@index([priority])
+  @@index([category])
+  @@index([assignedTo])
+  @@index([createdAt])
+  @@index([status, priority])
+}
+
+model TicketReply {
+  id String @id @default(cuid())
+
+  ticketId String
+  ticket   SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  message String @db.Text
+
+  isInternal Boolean @default(false)
+
+  attachments String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ticketId])
+  @@index([userId])
+  @@index([createdAt])
+  @@index([isInternal])
+}
+
+model TicketFeedback {
+  id String @id @default(cuid())
+
+  ticketId String        @unique
+  ticket   SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  rating   Int?
+  comment  String?  @db.Text
+  resolved Boolean?
+
+  createdAt DateTime @default(now())
+}
+
+model AIConversation {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  title String @default("New Conversation")
+
+  messages AIMessage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model AIMessage {
+  id String @id @default(cuid())
+
+  conversationId String
+  conversation   AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  role    String
+  content String @db.Text
+  model   String
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model AIDailyUsage {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  date DateTime @default(now())
+
+  messages   Int @default(0)
+  tokensUsed Int @default(0)
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+}
+
+// Repost daily quota - atomic reservation, same shape and pattern as
+// AIDailyUsage/reserveAiMessage (src/lib/ai-quota.ts): a single
+// conditional UPDATE the database serialises, so N concurrent repost
+// requests can never all pass a stale pre-increment read. See
+// src/lib/repost-quota.ts for the reservation logic and
+// docs/notifications-social-interactions.md for why this exists (no
+// repost quota existed anywhere in the codebase before this model).
+model RepostDailyUsage {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  date DateTime @default(now())
+
+  reposts Int @default(0)
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+}
+
+// ─── DuskVorn NEWS ────────────────────────────────────────────────────────
+// Dedicated editorial news system.
+// Completely separate from Post, Shorts and Video systems.
+
+model NewsArticle {
+  id String @id @default(cuid())
+
+  title String @db.Text
+  slug  String @unique
+
+  excerpt String? @db.Text
+  content String  @db.Text
+
+  coverImage String?
+
+  sourceName String?
+  sourceUrl  String?
+
+  category NewsArticleCategory @default(WORLD)
+  status   NewsArticleStatus   @default(DRAFT)
+
+  authorId String
+  author   User   @relation("NewsAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  views Int @default(0)
+
+  featured Boolean @default(false)
+
+  publishedAt DateTime?
+
+  // ─── Journalist editorial workflow ──────────────────────────
+  // Set when a journalist submits a DRAFT for admin review.
+  submittedAt DateTime?
+
+  // Feedback left by the admin/moderator who reviewed the
+  // submission: shown to the journalist, especially on rejection.
+  reviewNote String? @db.Text
+
+  reviewedAt   DateTime?
+  reviewedById String?
+  reviewedBy   User?     @relation("NewsReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([category])
+  @@index([publishedAt])
+  @@index([featured])
+  @@index([authorId])
+  @@index([status, publishedAt])
+  @@index([category, publishedAt])
+  @@index([reviewedById])
+}
+
+// ─── Admin Audit Log ────────────────────────────────────────────────
+// Immutable record of sensitive administrator actions (moderation,
+// role changes, payment/withdrawal decisions, account security
+// events). Deliberately has no relation/FK to User: an audit trail
+// must survive the actor or target account being deleted later, so it
+// is never cascade-deleted along with them.
+model AuditLog {
+  id String @id @default(cuid())
+
+  actorId       String
+  actorUsername String?
+
+  action     String // e.g. "user.ban", "user.role_change", "withdrawal.approve"
+  targetType String? // e.g. "User", "WithdrawalRequest"
+  targetId   String?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([actorId])
+  @@index([targetType, targetId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+// A real, admin-recorded record of a charity disbursement DuskVorn actually
+// made - never auto-generated, never estimated. This is deliberately
+// separate from the automatically-computed "committed" figure (the sum
+// of Tip.charityAmount / PremiumPurchase.charityAmount on completed
+// transactions): committed is what the 35% policy owes so far, disbursed
+// is proof money actually left DuskVorn and reached a real beneficiary.
+model CharityDisbursement {
+  id String @id @default(cuid())
+
+  beneficiaryName String
+  cause           String // matches one of the four /charity page categories
+  amount          Decimal @db.Decimal(18, 2)
+  currency        String  @default("USD")
+
+  disbursedAt DateTime
+  note        String?  @db.Text
+  proofUrl    String? // link to a receipt/confirmation the admin can point to
+
+  recordedById       String
+  recordedByUsername String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([disbursedAt])
+  @@index([cause])
+}
+
+// ─── DuskVorn PLAY ────────────────────────────────────────────────────────
+// Social entertainment/gaming hub: quick challenges (trivia, memory,
+// logic), 1v1 duels, XP/levels/streaks, achievements and leaderboards.
+// Reuses User, Follow, Notification, Report/Appeal, Message and Post
+// rather than building parallel systems for any of those.
+
+model PlayChallenge {
+  id String @id @default(cuid())
+
+  // Null for system/daily challenges (including AI-generated ones with
+  // no specific human author); SetNull rather than Cascade so a
+  // deleted account doesn't take other players' history/leaderboard
+  // entries with it - same reasoning as Post.author-adjacent deletes
+  // elsewhere in this schema.
+  creatorId String?
+  creator   User?   @relation("PlayChallengeCreator", fields: [creatorId], references: [id], onDelete: SetNull)
+
+  type        PlayChallengeType
+  title       String
+  description String?           @db.Text
+  difficulty  String            @default("medium") // easy | medium | hard
+
+  // Shape depends on `type` instead of one table per mini-game - see
+  // src/lib/play/scoring.ts (validate/strip/score) and src/lib/play/registry.ts
+  // (metadata + score dispatch) for the authoritative per-type contract:
+  // TRIVIA:   { questions: [{ q, options: string[], correctIndex }] }
+  // MEMORY:   { pairs: string[] } (each value appears twice, shuffled client-side)
+  // LOGIC:    { prompt, options: string[], correctIndex } or { prompt, answer } for free text
+  // REACTION: { rounds: number } - stimulus/tap round count, no other content
+  // SEQUENCE: { sequence: string[] } - ordered items the player reproduces (Simon-says)
+  content Json
+
+  maxScore      Int       @default(100)
+  isDaily       Boolean   @default(false)
+  activeDate    DateTime? // date-only marker (UTC midnight) for the daily-challenge slot
+  isAiGenerated Boolean   @default(false)
+
+  status        PlayChallengeStatus @default(ACTIVE)
+  removedReason String?             @db.Text
+
+  playCount Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attempts PlayAttempt[]
+  duels    PlayDuel[]
+  reports  Report[]
+
+  @@index([type])
+  @@index([status])
+  @@index([isDaily, activeDate])
+  @@index([creatorId])
+  @@index([createdAt])
+  @@index([playCount])
+}
+
+model PlayAttempt {
+  id String @id @default(cuid())
+
+  challengeId String
+  challenge   PlayChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  score    Int
+  timeMs   Int
+  xpEarned Int @default(0)
+
+  // Set when this attempt is one side of a duel rather than a solo play.
+  duelId String?
+  duel   PlayDuel? @relation(fields: [duelId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([challengeId])
+  @@index([userId])
+  @@index([duelId])
+  @@index([userId, createdAt])
+}
+
+model PlayDuel {
+  id String @id @default(cuid())
+
+  challengeId String
+  challenge   PlayChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  challengerId String
+  challenger   User   @relation("DuelChallenger", fields: [challengerId], references: [id], onDelete: Cascade)
+
+  opponentId String
+  opponent   User   @relation("DuelOpponent", fields: [opponentId], references: [id], onDelete: Cascade)
+
+  status PlayDuelStatus @default(PENDING)
+
+  challengerScore Int?
+  opponentScore   Int?
+  winnerId        String?
+
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+  completedAt DateTime?
+  expiresAt   DateTime
+
+  attempts PlayAttempt[]
+
+  @@index([challengerId])
+  @@index([opponentId])
+  @@index([status])
+  @@index([challengeId])
+}
+
+// One row per user - their overall PLAY stats. Kept separate from User
+// itself (like CreatorProfile) so the core User model doesn't grow a
+// gamification-specific column set.
+model PlayProfile {
+  id String @id @default(cuid())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  totalXp Int @default(0)
+  level   Int @default(1)
+
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  lastPlayedAt  DateTime?
+
+  challengesCompleted Int @default(0)
+  duelsWon            Int @default(0)
+  duelsPlayed         Int @default(0)
+
+  updatedAt DateTime @updatedAt
+
+  @@index([totalXp])
+}
+
+// Unlocked achievements only - the achievement catalog itself (name,
+// description, icon, XP reward, unlock criteria) is small, static and
+// versioned in code (src/lib/play/achievements.ts), not the database,
+// so shipping a new achievement never needs a data migration.
+model PlayUserAchievement {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  achievementKey String
+  unlockedAt     DateTime @default(now())
+
+  @@unique([userId, achievementKey])
+  @@index([userId])
+}
+
+// ─── DuskVorn OPPORTUNITY ──────────────────────────────────────────────
+// Connects creators, developers, students, employees, businesses,
+// universities, hotels, hospitals and organizations with real
+// opportunities: jobs, remote work, internships, scholarships,
+// mentorship, freelance projects, partnerships, sponsorships,
+// hackathons, training and collaboration. Same PENDING_REVIEW ->
+// staff approve/reject -> live, reportable-after-the-fact shape as
+// Listing (see the comment on Listing above) - not a payments system,
+// applying happens on-platform (OpportunityApplication) or via an
+// external link (externalUrl); no money changes hands here.
+model OpportunityListing {
+  id String @id @default(cuid())
+
+  posterId String
+  poster   User   @relation("OpportunityPoster", fields: [posterId], references: [id], onDelete: Cascade)
+
+  type OpportunityType
+
+  title            String
+  description      String  @db.Text
+  organizationName String?
+
+  skills   String[] @default([])
+  location String?
+  remote   Boolean  @default(false)
+
+  // Compensation is informational only, same reasoning as
+  // Listing.price/priceOnRequest - DuskVorn never verifies or escrows pay.
+  isPaid           Boolean @default(true)
+  compensationInfo String?
+
+  // If set, "Apply" sends the applicant to the poster's own site/ATS
+  // instead of creating an OpportunityApplication row.
+  externalUrl String?
+
+  deadline DateTime?
+
+  status          OpportunityStatus @default(PENDING_REVIEW)
+  rejectionReason String?           @db.Text
+  reviewedBy      String?
+  reviewedAt      DateTime?
+
+  views     Int       @default(0)
+  expiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  applications OpportunityApplication[]
+  savedBy      OpportunitySavedListing[]
+  reports      Report[]
+
+  @@index([posterId])
+  @@index([status])
+  @@index([type])
+  @@index([status, type])
+  @@index([status, expiresAt])
+  @@index([createdAt])
+}
+
+model OpportunityApplication {
+  id String @id @default(cuid())
+
+  listingId String
+  listing   OpportunityListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  applicantId String
+  applicant   User   @relation("OpportunityApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+
+  coverNote String? @db.Text
+  resumeUrl String? // uploaded via the chatFile-shaped {pdf,text,blob} route
+
+  status OpportunityApplicationStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([listingId, applicantId])
+  @@index([listingId])
+  @@index([applicantId])
+  @@index([status])
+}
+
+model OpportunitySavedListing {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation("OpportunitySaver", fields: [userId], references: [id], onDelete: Cascade)
+
+  listingId String
+  listing   OpportunityListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, listingId])
+  @@index([userId])
+}
+
 model MusicArtist {
   id          String        @id @default(cuid())
   userId      String        @unique
