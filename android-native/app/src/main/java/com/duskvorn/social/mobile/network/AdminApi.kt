@@ -248,7 +248,7 @@ data class AdminOpportunityResponse(
     val totalPages: Int,
 )
 
-// The one request shape shared by marketplace/opportunity/help review:
+// The one request shape shared by marketplace/opportunity review:
 // action is "approve" | "reject" | "remove". approve/reject require the
 // row to be PENDING_REVIEW, remove requires it to be ACTIVE - the
 // routes enforce that and 400 otherwise, which is exactly why each
