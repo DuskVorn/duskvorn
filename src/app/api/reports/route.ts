@@ -27,7 +27,6 @@ export async function POST(req: NextRequest) {
       listingId,
       challengeId,
       opportunityId,
-      campaignId,
       liveAudioRoomId,
       liveVideoRoomId,
       liveChatMessageId,
@@ -50,7 +49,6 @@ export async function POST(req: NextRequest) {
       listingId,
       challengeId,
       opportunityId,
-      campaignId,
       liveAudioRoomId,
       liveVideoRoomId,
       liveChatMessageId,
@@ -78,7 +76,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "One of postId, commentId, listingId, challengeId, opportunityId, campaignId, liveAudioRoomId, liveVideoRoomId, liveChatMessageId, or userId is required",
+            "One of postId, commentId, listingId, challengeId, opportunityId, liveAudioRoomId, liveVideoRoomId, liveChatMessageId, or userId is required",
         },
         { status: 400 }
       );
@@ -120,9 +118,7 @@ export async function POST(req: NextRequest) {
             ? { challengeId }
             : opportunityId
               ? { opportunityId }
-              : campaignId
-                ? { campaignId }
-                : liveAudioRoomId
+              : liveAudioRoomId
                   ? { liveAudioRoomId }
                   : liveVideoRoomId
                     ? { liveVideoRoomId }
@@ -153,7 +149,6 @@ export async function POST(req: NextRequest) {
         listingId: listingId || null,
         challengeId: challengeId || null,
         opportunityId: opportunityId || null,
-        campaignId: campaignId || null,
         liveAudioRoomId: liveAudioRoomId || null,
         liveVideoRoomId: liveVideoRoomId || null,
         liveChatMessageId: liveChatMessageId || null,
