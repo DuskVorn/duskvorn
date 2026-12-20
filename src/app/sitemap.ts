@@ -61,13 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: page.priority,
   }));
 
-  const [articles, profiles, posts] = await Promise.all([
-    prisma.newsArticle.findMany({
-      where: { status: "PUBLISHED", publishedAt: { not: null } },
-      select: { slug: true, updatedAt: true },
-      orderBy: { publishedAt: "desc" },
-      take: MAX_ARTICLES,
-    }),
+  const [profiles, posts] = await Promise.all([
     prisma.user.findMany({
       where: { isPrivate: false, banned: false },
       select: { username: true, updatedAt: true },
