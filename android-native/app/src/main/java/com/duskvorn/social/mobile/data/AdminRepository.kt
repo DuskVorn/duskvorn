@@ -1,7 +1,5 @@
 package com.duskvorn.social.mobile.data
 
-import android.content.ContentResolver
-import android.net.Uri
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.RequestBody.Companion.toRequestBody
 import com.duskvorn.social.mobile.network.AdminAdsResponse
