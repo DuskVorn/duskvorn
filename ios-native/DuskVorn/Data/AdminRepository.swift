@@ -66,8 +66,6 @@ protocol AdminRepositoryProtocol: Sendable {
     func reviewMarketplaceListing(id: String, action: AdminReviewAction, rejectionReason: String?) async throws
     func opportunityListings(status: AdminReviewStatusFilter, page: Int) async throws -> AdminPageResult<AdminOpportunityListing>
     func reviewOpportunityListing(id: String, action: AdminReviewAction, rejectionReason: String?) async throws
-    func helpCampaigns(status: AdminReviewStatusFilter, page: Int) async throws -> AdminPageResult<AdminHelpCampaignReview>
-    func reviewHelpCampaign(id: String, action: AdminReviewAction, rejectionReason: String?) async throws
 
     // Ads
     func adCampaigns(status: AdminAdStatusFilter, page: Int) async throws -> AdminPageResult<AdminAdCampaign>
@@ -77,9 +75,6 @@ protocol AdminRepositoryProtocol: Sendable {
     func creatorWithdrawals(status: AdminWithdrawalStatusFilter) async throws -> [AdminCreatorWithdrawal]
     func approveCreatorWithdrawal(id: String) async throws -> ApiResult
     func rejectCreatorWithdrawal(id: String) async throws
-    func helpWithdrawals(status: AdminWithdrawalStatusFilter) async throws -> [AdminHelpWithdrawal]
-    func approveHelpWithdrawal(id: String) async throws -> ApiResult
-    func rejectHelpWithdrawal(id: String) async throws
 
     // Journalists
     func journalists(status: AdminJournalistStatusFilter, search: String, page: Int) async throws -> AdminJournalistsPage
@@ -457,24 +452,6 @@ struct AdminRepository: AdminRepositoryProtocol {
         )
     }
 
-    func helpCampaigns(status: AdminReviewStatusFilter, page: Int) async throws -> AdminPageResult<AdminHelpCampaignReview> {
-        struct Raw: Decodable { let campaigns: [AdminHelpCampaignReview]; let total: Int; let page: Int; let totalPages: Int }
-        let raw: Raw = try await client.send(
-            Endpoint.get("admin/help", query: [("status", status.rawValue), ("page", String(page)), ("limit", String(Self.pageSize))])
-        )
-        return AdminPageResult(items: raw.campaigns, total: raw.total, page: raw.page, totalPages: raw.totalPages)
-    }
-
-    /// `PUT /api/admin/help/{id}` - staff.
-    func reviewHelpCampaign(id: String, action: AdminReviewAction, rejectionReason: String?) async throws {
-        try await client.sendIgnoringResponse(
-            try Endpoint.put(
-                "admin/help/\(Endpoint.segment(id))",
-                body: ReviewActionRequest(action: action.rawValue, rejectionReason: rejectionReason)
-            )
-        )
-    }
-
     // MARK: - Ads
 
     func adCampaigns(status: AdminAdStatusFilter, page: Int) async throws -> AdminPageResult<AdminAdCampaign> {
@@ -540,28 +517,6 @@ struct AdminRepository: AdminRepositoryProtocol {
     func rejectCreatorWithdrawal(id: String) async throws {
         try await client.sendIgnoringResponse(
             Endpoint.post("admin/withdrawals/\(Endpoint.segment(id))/reject")
-        )
-    }
-
-    func helpWithdrawals(status: AdminWithdrawalStatusFilter) async throws -> [AdminHelpWithdrawal] {
-        try await client.send(Endpoint.get("admin/help-withdrawals", query: [("status", status.rawValue)]))
-    }
-
-    /// `POST /api/admin/help-withdrawals/{id}/approve` - **admin-only**.
-    /// Same real on-chain transfer as the creator withdrawal above.
-    func approveHelpWithdrawal(id: String) async throws -> ApiResult {
-        let response: WithdrawalApproveResponse = try await client.send(
-            Endpoint.post("admin/help-withdrawals/\(Endpoint.segment(id))/approve")
-        )
-        return response.success == true
-            ? .success
-            : .pending(message: response.error ?? "Transfer outcome is uncertain and requires manual review.")
-    }
-
-    /// `POST /api/admin/help-withdrawals/{id}/reject` - **admin-only**.
-    func rejectHelpWithdrawal(id: String) async throws {
-        try await client.sendIgnoringResponse(
-            Endpoint.post("admin/help-withdrawals/\(Endpoint.segment(id))/reject")
         )
     }
 
