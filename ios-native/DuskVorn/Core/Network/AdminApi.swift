@@ -239,13 +239,7 @@ struct AdminReportedOpportunity: Decodable, Equatable {
     let poster: AdminActorRef
 }
 
-struct AdminReportedCampaign: Decodable, Equatable {
-    let id: String
-    let title: String
-    let organizer: AdminActorRef
-}
-
-/// Which of the report's seven polymorphic targets is actually set. At
+/// Which of the report's six polymorphic targets is actually set. At
 /// most one of these is non-nil on any given `AdminReport` - see
 /// `schema.prisma`'s own comments on `Report` for why there are seven.
 enum AdminReportTarget: Equatable {
@@ -254,7 +248,6 @@ enum AdminReportTarget: Equatable {
     case listing(AdminReportedListing)
     case challenge(AdminReportedChallenge)
     case opportunity(AdminReportedOpportunity)
-    case campaign(AdminReportedCampaign)
     /// A bare-profile report - harassment, impersonation, ban evasion -
     /// naming no single post/comment/listing.
     case user(AdminActorRef)
@@ -289,7 +282,6 @@ struct AdminReport: Decodable, Identifiable, Equatable {
         if let listing { return .listing(listing) }
         if let challenge { return .challenge(challenge) }
         if let opportunity { return .opportunity(opportunity) }
-        if let campaign { return .campaign(campaign) }
         if let reportedUser { return .user(reportedUser) }
         return .none
     }
@@ -735,7 +727,7 @@ struct AdminAdsPage: Decodable {
 
 // MARK: - Withdrawals (Creator)
 
-/// What a creator payout and a HELP campaign payout have in common -
+/// What a creator payout and a creator payout has in common -
 /// see `AdminReviewableItem`'s own doc comment for why this is a
 /// protocol rather than three near-identical screens.
 protocol AdminWithdrawalRequest: Decodable, Identifiable, Equatable where ID == String {
@@ -747,7 +739,7 @@ protocol AdminWithdrawalRequest: Decodable, Identifiable, Equatable where ID == 
     var createdAt: Date { get }
     var withdrawalOwner: AdminActorRef { get }
     /// One extra line under the amount - nothing for a creator payout,
-    /// the campaign name for a HELP one.
+    /// Optional secondary detail for the payout.
     var withdrawalDetailLine: String? { get }
 }
 
