@@ -1141,7 +1141,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.admin",
     "nav.aiAssistant",
     "nav.communities",
-    "nav.help",
     "nav.home",
     "nav.marketplace",
     "nav.platform",
@@ -1377,7 +1376,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.track.columnAlbum",
     "nav.admin",
     "nav.aiAssistant",
-    "nav.help",
     "nav.marketplace",
     "nav.premium",
     "opportunity.heroTitle",
@@ -1727,7 +1725,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.admin",
     "nav.administration",
     "nav.aiAssistant",
-    "nav.help",
     "nav.platform",
     "nav.premium",
     "onboarding.bio",
@@ -2640,7 +2637,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.play", // "Play" is the nav short form of the "DuskVorn PLAY" sub-brand, kept in Latin to match
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
     "nav.opportunity", // "Opportunity" is the nav short form of the "DuskVorn OPPORTUNITY" sub-brand, kept in Latin to match
-    "nav.help", // "Help" is the nav short form of the "DuskVorn HELP" sub-brand, kept in Latin to match
     "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
     "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
