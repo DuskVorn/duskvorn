@@ -810,7 +810,7 @@ enum AdminMusicArtistStatusFilter: String, CaseIterable, Identifiable {
 
 // MARK: - Ambassadors (`/api/admin/ambassadors`)
 
-/// Same shape as `AdminJournalistProfile` - `id` is the user's id.
+/// The ambassador profile's `id` is the user's id.
 struct AdminAmbassadorProfile: Decodable, Identifiable, Equatable {
     let userId: String
     let status: String
