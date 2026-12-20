@@ -109,6 +109,21 @@ KEY_RENAMES = {
     "trust.categoryZrp": "trust.categoryDuskVorn",
     "trust.categoryZrpDesc": "trust.categoryDuskVornDesc",
     "nav.aboutZrp": "nav.aboutDuskVorn",
+    "adminJournalists.tabPending": "adminAmbassadors.tabPending",
+    "adminJournalists.tabSuspended": "adminAmbassadors.tabSuspended",
+    "adminJournalists.tabRejected": "adminAmbassadors.tabRejected",
+    "adminJournalists.tabAll": "adminAmbassadors.tabAll",
+    "adminJournalists.promptRejectReason": "adminAmbassadors.promptRejectReason",
+    "adminJournalists.backToAdmin": "adminAmbassadors.backToAdmin",
+    "adminJournalists.searchPlaceholder": "adminAmbassadors.searchPlaceholder",
+    "adminJournalists.loading": "adminAmbassadors.loading",
+    "adminJournalists.rejectedPrefix": "adminAmbassadors.rejectedPrefix",
+    "adminJournalists.suspendedPrefix": "adminAmbassadors.suspendedPrefix",
+    "adminJournalists.approve": "adminAmbassadors.approve",
+    "adminJournalists.reject": "adminAmbassadors.reject",
+    "adminJournalists.suspend": "adminAmbassadors.suspend",
+    "adminJournalists.restore": "adminAmbassadors.restore",
+    "adminNewsNetwork.failed": "adminAnnouncements.statusFailed",
 }
 
 
