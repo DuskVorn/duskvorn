@@ -133,10 +133,7 @@ section is the single place to see the whole pass at a glance.
 not just incomplete): Communities and Lists were marked `NOT APPLICABLE`
 ("no communities feature anywhere in DuskVorn") five days *after* PR #299
 shipped both features for real, across all three clients - replaced with
-a real matrix (see "Communities & Lists" below). The News category count
-said "eleven" in three places (this file, `NewsArticle.swift`,
-`NewsView.swift`) after a twelfth (`GAMING`) was added and iOS already
-covered it - all three corrected. The admin Reports queue's "seven
+a real matrix (see "Communities & Lists" below). covered it - all three corrected. The admin Reports queue's "seven
 polymorphic targets" claim was stale by one - the schema now has eight
 (`liveAudioRoomId`), unhandled on every platform's admin UI, not just
 iOS. Creator dashboard (`GET /api/creator/dashboard`) and withdrawals
@@ -308,7 +305,7 @@ with the real matrix.
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
 | Search (users + posts, `type=all`) | `GET /api/search?q=&type=all` (min 2 chars; 10 users / 20 posts, unpaginated) | ✅ | ✅ | ✅ | IMPLEMENTED |
-| Advanced Search (Task #2): categories, sort, filters, pagination | `GET /api/search?q=&type=<category>&sort=&dateRange=&language=&country=&media=&verified=&professional=&creator=&community=&cursor=` - see `docs/advanced-search-architecture.md` | ✅ | ✅ | ✅ 7 category tabs (People/Posts/Hashtags/Communities/Music/Opportunities/Marketplace), a sort menu (Relevance/Recent/Most engaged/Trending), a filter panel (date range incl. custom, language/country, media type for Posts, verified/professional/creator), and real cursor-based pagination once a single category is selected; `type=all` keeps its pre-existing teaser layout with "See all" links into single-category mode. Reuses `Community`/`NewsArticle`/`Opportunity`/`Listing`/`PostAuthor` directly (all already Decodable with graceful defaults for the fields Advanced Search's leaner SELECT omits); Music is a new flat, kind-discriminated `SearchMusicResult` type since the backend merges 4 heterogeneous models with no shared table to decode polymorphically. The existing hashtag search-as-you-type mode (row below) is unchanged and untouched by this | IMPLEMENTED |
+| Advanced Search (Task #2): categories, sort, filters, pagination | `GET /api/search?q=&type=<category>&sort=&dateRange=&language=&country=&media=&verified=&professional=&creator=&community=&cursor=` - see `docs/advanced-search-architecture.md` | ✅ | ✅ | ✅ 7 category tabs (People/Posts/Hashtags/Communities/Music/Opportunities/Marketplace), a sort menu (Relevance/Recent/Most engaged/Trending), a filter panel (date range incl. custom, language/country, media type for Posts, verified/professional/creator), and real cursor-based pagination once a single category is selected; `type=all` keeps its pre-existing teaser layout with "See all" links into single-category mode. Reuses `Community`/`Opportunity`/`Listing`/`PostAuthor` directly (all already Decodable with graceful defaults for the fields Advanced Search's leaner SELECT omits); Music is a new flat, kind-discriminated `SearchMusicResult` type since the backend merges 4 heterogeneous models with no shared table to decode polymorphically. The existing hashtag search-as-you-type mode (row below) is unchanged and untouched by this | IMPLEMENTED |
 | Trending hashtags | `GET /api/hashtags/trending` (bare array, server-cached, limit clamped 1-50) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Hashtag search | `GET /api/hashtags/search?q=` (prefix match against every real hashtag, ranked by usage, `{items,nextCursor}`, cursor-paginated; distinct from the row above, which only exact-matches a tag already typed out in full as part of a broader post search) | ⬜ no search-as-you-type hashtag UI yet | ⬜ | ✅ typing "#" into the Search tab's own search field switches it from the ordinary users/posts search to this one - a live, debounced, cursor-paginated list of matching hashtags, each opening the same hashtag timeline the trending-tags row already does. Built here first since no other client had it | IMPLEMENTED |
 | Hashtag timeline | `GET /api/posts/hashtag/{tag}`: now cursor-paginated on request, same `?cursor=`/`?limit=` → `{items,nextCursor}` convention as every other paginated route; a request with neither still gets the unchanged bare array capped at 50 (**FIXED server-side**) | ✅ (unchanged, legacy shape) | ✅ | ✅ same field available to consume; older posts under a popular hashtag were previously unreachable past the first 50 | IMPLEMENTED |
@@ -827,9 +824,9 @@ to the DuskVorn design reference:
 
 **This corrects the previous shell.** Notifications was a sixth tab, and
 ten whole feature areas (Music, Marketplace, Play, Opportunity,
-News, Shorts, AI, Creator Studio, Bookmarks) were reachable only through
+Shorts, AI, Creator Studio, Bookmarks) were reachable only through
 an `ellipsis.circle` overflow menu in Home's toolbar. Ambassadors,
-Journalist, Team, API keys, Music Studio, Charity and Transparency each
+Team, API keys, Music Studio, Charity and Transparency each
 had exactly one entry point, buried in Settings. Every one of them now
 has a labelled row in the menu. Notifications lost its tab and gained
 two ways in: the bell, and a menu row.
@@ -869,8 +866,8 @@ own message for 403).
 | --- | --- | --- | --- | --- | --- |
 | Dashboard | `GET /api/admin/stats`: STAFF | ✅ | ✅ | ✅ the same seven stat cards (users, posts, comments, reports, pending reports, admins, moderators) as a landing screen, plus four rows linking to Users/Reports/Appeals/Posts. A failed stat-grid load shows nothing rather than an error banner - it is a convenience summary, not this screen's job | IMPLEMENTED |
 | Users: search + filter | `GET /api/admin/users?search=&page=&role=&badge=&status=`: STAFF | ✅ | ✅ | ✅ debounced search plus role/badge/status filters, each a real server-side query parameter (not a client-side re-filter of one page), with the same search-only stat cards (total/active/banned/admins/mods) the web page keeps stable while the table filters move | IMPLEMENTED |
-| Users: change role | `PUT /api/admin/users/{id}` `{role}`: **ADMIN only** | ✅ | ✅ | ✅ USER/MODERATOR/ADMIN picker, matching `VALID_ROLES`. `JOURNALIST` is **not** offered here, exactly as web withholds it: a user already carrying that role sees a read-only badge and a note pointing at the (web-only) Journalists admin page, since granting it needs a `JournalistProfile` this generic endpoint does not create | IMPLEMENTED |
-| Users: change badge | `PUT /api/admin/users/{id}` `{badgeType}`: **ADMIN only** | ✅ | ✅ | ✅ verified/organization/government/team/journalist, or none. Clearing a badge sends a literal JSON `null`, not an omitted field - Swift's default `Encodable` synthesis would silently omit it instead, which the route reads as "leave it unchanged", so `AdminRepository.BadgeRequest` encodes it by hand (see its own doc comment, and `AdminRepositoryTests`) | IMPLEMENTED |
+| Users: change role | `PUT /api/admin/users/{id}` `{role}`: **ADMIN only** | ✅ | ✅ | ✅ USER/MODERATOR/ADMIN picker, matching `VALID_ROLES`. Only USER/MODERATOR/ADMIN roles are available | IMPLEMENTED |
+| Users: change badge | `PUT /api/admin/users/{id}` `{badgeType}`: **ADMIN only** | ✅ | ✅ | ✅ verified/organization/government/team, or none. Clearing a badge sends a literal JSON `null`, not an omitted field - Swift's default `Encodable` synthesis would silently omit it instead, which the route reads as "leave it unchanged", so `AdminRepository.BadgeRequest` encodes it by hand (see its own doc comment, and `AdminRepositoryTests`) | IMPLEMENTED |
 | Users: ban / unban | `POST /api/admin/users/{id}/ban`: STAFF | ✅ | ✅ | ✅ toggle, confirmed with a dialog explaining it takes effect immediately and on every device | IMPLEMENTED |
 | Users: delete | `DELETE /api/admin/users/{id}`: **ADMIN only** | ✅ | ✅ | ✅ confirmed with explicit "irreversible, cascades to everything they own" copy; the route itself uses the same `deleteUserAccountAndFiles` helper as self-service account deletion | IMPLEMENTED |
 | Reports: review queue | `GET /api/admin/reports?status=&page=`: STAFF | ✅ | ✅ | 🔶 status filter (pending/reviewed/dismissed/actioned/all), defaulting to pending like web; native target summaries cover posts, comments, listings, PLAY challenges, Opportunity listings and bare profiles | PARTIAL |
@@ -881,7 +878,7 @@ own message for 403).
 | Posts: search | `GET /api/admin/posts?search=&page=`: STAFF | ✅ | ✅ | ✅ debounced content search, with author, type, counts and a preview of the content itself | IMPLEMENTED |
 | Posts: delete | `DELETE /api/admin/posts/{id}`: STAFF | ✅ | ✅ | ✅ confirmed, irreversible; the route itself cleans up now-orphaned UploadThing media, same as the user-facing delete path | IMPLEMENTED |
 
-Phase 1 covered the four-screen content-moderation core. **Phase 2a below adds nine more sections** - every review queue and payout queue the web admin console has, plus the three staff-reviewed profile types (journalists/ambassadors/music artists). Phase 2b (Support Tickets, Analytics, Audit Log, Charity Disbursements, Subscriptions/Billing, Storage cleanup) and phase 2c (News CMS, News Network automation) are tracked separately below, in that same order, so this document reflects exactly what exists at whatever point work on this pass stops.
+Phase 1 covered the four-screen content-moderation core. **Phase 2a below adds nine more sections** - every review queue and payout queue the web admin console has, plus the staff-reviewed profile types (ambassadors/music artists). Phase 2b (Support Tickets, Analytics, Audit Log, Charity Disbursements, Subscriptions/Billing, Storage cleanup) is tracked separately below.
 
 ### Admin Console (phase 2a): review queues, payouts, people
 
@@ -938,44 +935,6 @@ Every route in this section is `requireAdmin` (full admin only), not
 | Storage cleanup: scan (dry run) | `GET /api/admin/cleanup-uploadthing`: ADMIN | ✅ | ✅ | ✅ file/size counts, the held-for-review (< 24h) bucket kept visibly separate from what's actually eligible | IMPLEMENTED |
 | Storage cleanup: delete orphans | `POST /api/admin/cleanup-uploadthing`: ADMIN | ✅ | ✅ | ✅ **irreversible** - confirmation copy says so plainly and names what's held back (files under 24h old); re-scans and shows the real "deleted" count from the route's own response afterward rather than assuming the prior scan's number still holds | IMPLEMENTED |
 
-### Admin Console (phase 2c): News CMS, News Network automation
-
-This completes the admin console pass: every section from the original
-17-item plan is now built, several deliberately narrower than web where
-noted below.
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| News CMS: list + search + filter | `GET /api/admin/news?status=&category=&search=&page=`: STAFF | ✅ | ✅ | ✅ debounced search, status filter (category filter not exposed as its own control, but search matches title/slug/excerpt/content same as the route) | IMPLEMENTED |
-| News CMS: create | `POST /api/admin/news`: STAFF | ✅ | ✅ | ✅ full editor form (title, auto-derived slug you can still hand-edit, excerpt, body, category, status, featured, cover image, source name/URL, review note). **No author-search picker**: the author field is a raw user-id text field defaulting to the signed-in staff member's own id - see the field's own footer copy | PARTIAL (deliberately narrower) |
-| News CMS: edit | `PUT /api/admin/news/{id}` (aliased to `PATCH` server-side): STAFF | ✅ | ✅ | ✅ same form, pre-filled; approving/rejecting a journalist's PENDING_REVIEW submission is two quick buttons that just set `status` and save, exactly as it is server-side - not a separate action | IMPLEMENTED |
-| News CMS: delete | `DELETE /api/admin/news/{id}`: STAFF | ✅ | ✅ | ✅ confirmed, irreversible | IMPLEMENTED |
-| News Network: status overview | `GET /api/admin/news-network/status`: STAFF | ✅ | ✅ | ✅ paused/running state, next cycle time, feed/publication/story counts, duplicates prevented today, source health breakdown (healthy/warning/failed/disabled) | IMPLEMENTED |
-| News Network: pause / resume | `PATCH /api/admin/news-network/settings {paused}`: **ADMIN only** | ✅ | ✅ | ✅ confirmed - explained as the platform-wide kill switch, taking effect on the next cycle | IMPLEMENTED |
-| News Network: run a cycle now | `POST /api/admin/news-network/run`: **ADMIN only** | ✅ | ✅ | ✅ confirmed - copy states this can publish real posts immediately; the route's own rate limit (a few per hour) is the real backstop | IMPLEMENTED |
-| News Network: feed roster (list/enable/disable/cadence/provision) | `GET/PATCH /api/admin/news-network/feeds`, `POST .../feeds/provision` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| News Network: sources (list/create/seed/verify/edit/delete) | `GET/POST /api/admin/news-network/sources`, `.../seed`, `.../{id}/verify`, `PATCH/DELETE .../{id}` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| News Network: editorial story queue (reject/correct) | `GET /api/admin/news-network/stories`, `PATCH .../{id}` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| News Network: publications (list/unpublish) | `GET /api/admin/news-network/publications`, `DELETE .../{id}` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| Payments: list pending manual crypto verifications | `GET /api/admin/payments`: ADMIN | ✅ | ✅ | ✅ no filters or pagination, matching the route - it is always pre-filtered to pending and meant to stay a short queue | IMPLEMENTED |
-| Payments: verify | `POST /api/admin/payments/verify {paymentId}`: ADMIN | ✅ | ✅ | ✅ confirmed - grants/extends the user's plan in the same transaction as the server-side claim; a flat POST with the id in the body, not a `[id]` path segment, matching the route | IMPLEMENTED |
-| Upgrade requests: list + status filter | `GET /api/upgrade-requests?status=`: ADMIN | ✅ | ✅ | ✅ pending/approved/denied | IMPLEMENTED |
-| Upgrade requests: approve/deny | `PUT /api/upgrade-requests/{id} {action, billingInterval?}`: ADMIN | ✅ | ✅ | ✅ approve picks a billing interval (this legacy request never collects one) then confirms; deny confirms separately. Both grant/deny actions match the route's crash-safe claim pattern - a 409 means another admin/tab already processed it | IMPLEMENTED |
-
-**News Network is deliberately the overview/control-panel slice only**
-(status, pause/resume, manual run) - the four sub-areas above (Feeds,
-Sources, the editorial Stories queue, Publications) are real, separate
-management surfaces this pass did not build, given this was explicitly
-flagged as the largest remaining section and the last one in the build
-order. The overview screen says so in its own footer, not just here.
-
-Payments (manual crypto verification) and Upgrade Requests, the legacy
-admin tools for the pre-Solana manual payment flow
-(`UpgradeRequest`/`PaymentRequest` in `schema.prisma`), were not part of
-this pass's original 17-item plan but have since been built - see the
-two rows above.
-
----
 
 ### Deliberately out of scope for the consumer iOS app
 
