@@ -40,7 +40,6 @@ async function isKeyReferencedInTextColumns(key: string): Promise<boolean> {
     prisma.comment.findFirst({ where: { imageUrl: c }, select: { id: true } }),
     prisma.message.findFirst({ where: { imageUrl: c }, select: { id: true } }),
     prisma.story.findFirst({ where: { mediaUrl: c }, select: { id: true } }),
-    prisma.newsArticle.findFirst({ where: { coverImage: c }, select: { id: true } }),
     prisma.opportunityApplication.findFirst({ where: { resumeUrl: c }, select: { id: true } }),
     prisma.listing.findFirst({ where: { videoUrl: c }, select: { id: true } }),
     prisma.musicArtist.findFirst({ where: { OR: [{ avatarUrl: c }, { bannerUrl: c }] }, select: { id: true } }),
