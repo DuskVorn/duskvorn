@@ -64,13 +64,6 @@ export async function GET(req: NextRequest) {
               poster: { select: { id: true, username: true, name: true } },
             },
           },
-          campaign: {
-            select: {
-              id: true,
-              title: true,
-              organizer: { select: { id: true, username: true, name: true } },
-            },
-          },
           reportedUser: {
             select: { id: true, username: true, name: true },
           },
