@@ -109,9 +109,6 @@ struct AdminHomeView: View {
             }
 
             Section {
-                NavigationLink(value: Route.adminJournalists) {
-                    Label { Text(verbatim: "Journalists") } icon: { Image(systemName: "newspaper") }
-                }
                 NavigationLink(value: Route.adminAmbassadors) {
                     Label { Text(verbatim: "Ambassadors") } icon: { Image(systemName: "globe") }
                 }
@@ -152,14 +149,8 @@ struct AdminHomeView: View {
             }
 
             Section {
-                NavigationLink(value: Route.adminNews) {
-                    Label { Text(verbatim: "News") } icon: { Image(systemName: "newspaper") }
-                }
-                NavigationLink(value: Route.adminNewsNetwork) {
-                    Label { Text(verbatim: "News Network automation") } icon: { Image(systemName: "antenna.radiowaves.left.and.right") }
-                }
             } header: {
-                Text(verbatim: "News")
+
             } footer: {
                 // Deliberately explains itself rather than pretending to
                 // be the entire web admin console - see this view's own
