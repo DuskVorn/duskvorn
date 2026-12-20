@@ -86,16 +86,11 @@ struct AdminUsersPage: Decodable {
     let stats: AdminUserStats
 }
 
-/// `role=` query value. `journalist` is a valid **filter** even though it
-/// is not a settable role from this screen (see `AdminAssignableRole`) -
-/// the route's own `roleFilter` accepts it unmodified as a `Role` enum
-/// value.
 enum AdminRoleFilter: String, CaseIterable, Identifiable {
     case all = "ALL"
     case user = "USER"
     case moderator = "MODERATOR"
     case admin = "ADMIN"
-    case journalist = "JOURNALIST"
 
     var id: String { rawValue }
 
@@ -105,7 +100,6 @@ enum AdminRoleFilter: String, CaseIterable, Identifiable {
         case .user: return "User"
         case .moderator: return "Moderator"
         case .admin: return "Admin"
-        case .journalist: return "Journalist"
         }
     }
 }
@@ -152,12 +146,6 @@ enum AdminStatusFilter: String, CaseIterable, Identifiable {
 
 /// The three roles `PUT /api/admin/users/[id]` will actually accept.
 ///
-/// `JOURNALIST` is deliberately excluded - that role is only ever granted
-/// through `/api/admin/journalists/[id]` in the same transaction that
-/// creates its `JournalistProfile`, and this endpoint has no such
-/// transaction. A user already carrying `JOURNALIST` is shown as a
-/// read-only badge instead of this picker (see `AdminUserDetailSheet`),
-/// exactly as the web admin page does.
 enum AdminAssignableRole: String, CaseIterable, Identifiable {
     case user = "USER"
     case moderator = "MODERATOR"
@@ -181,7 +169,6 @@ enum AdminBadgeType: String, CaseIterable, Identifiable {
     case organization
     case government
     case team
-    case journalist
 
     var id: String { rawValue }
 
@@ -191,7 +178,6 @@ enum AdminBadgeType: String, CaseIterable, Identifiable {
         case .organization: return "Organization"
         case .government: return "Government"
         case .team: return "DuskVorn Team"
-        case .journalist: return "Journalist"
         }
     }
 }
