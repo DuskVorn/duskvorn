@@ -306,21 +306,29 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
 
     # Remove every HELP, News, and journalist translation from all 49 locales.
     module_keys = {
-        key for key in re.findall(r'^\s*"([^"\n]+)"\s*:', region, re.MULTILINE)
+        key for key in re.findall(r'^\\s*"([^"\\n]+)"\\s*:', region, re.MULTILINE)
         if is_retired_module_translation_key(key)
     }
-    for key in module_keys:
-        count = region.count(f'"{key}":')
-        if count != 49:
-            raise ValueError(
-                f"expected retired module key {key} in all 49 locales; found {count}"
-            )
-        region = re.sub(
-            rf'^[ \t]*"{re.escape(key)}"[ \t]*:[^\n]*(?:\n|$)',
+    counts = {key: 0 for key in module_keys}
+    for match in re.finditer(r'^\\s*"([^"\\n]+)"\\s*:', region, re.MULTILINE):
+        key = match.group(1)
+        if key in counts:
+            counts[key] += 1
+    incomplete = {key: count for key, count in counts.items() if count != 49}
+    if incomplete:
+        key, count = next(iter(incomplete.items()))
+        raise ValueError(
+            f"expected retired module key {key} in all 49 locales; found {count}"
+        )
+    if module_keys:
+        key_pattern = "|".join(re.escape(key) for key in sorted(module_keys))
+        region, removed_module_entries = re.subn(
+            rf'^[ \\t]*"(?:{key_pattern})"[ \\t]*:[^\\n]*(?:\\n|$)',
             "",
             region,
             flags=re.MULTILINE,
         )
+
 
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
