@@ -121,10 +121,6 @@ struct RouteDestinationView: View {
             LiveVideoRoomView(roomId: id)
         case .liveGiftsReceived:
             LiveGiftsReceivedView()
-        case .news:
-            NewsView()
-        case .newsArticle(let slug):
-            NewsArticleView(slug: slug)
         case .explore:
             ExploreView()
         case .supportTickets:
@@ -167,10 +163,6 @@ struct RouteDestinationView: View {
             AmbassadorApplyView()
         case .ambassadorDashboard:
             AmbassadorDashboardView()
-        case .journalistDashboard:
-            JournalistDashboardView()
-        case .journalistArticle(let id, let canSubmit):
-            JournalistArticleEditorView(articleId: id, canSubmitForReview: canSubmit)
         case .team:
             TeamView()
         case .apiKeys:
@@ -193,8 +185,6 @@ struct RouteDestinationView: View {
             AdminOpportunityView()
         case .adminWithdrawals:
             AdminWithdrawalsView()
-        case .adminJournalists:
-            AdminJournalistsView()
         case .adminMusicArtists:
             AdminMusicArtistsView()
         case .adminAmbassadors:
@@ -219,10 +209,6 @@ struct RouteDestinationView: View {
             AdminUpgradeRequestsView()
         case .adminStorageCleanup:
             AdminStorageCleanupView()
-        case .adminNews:
-            AdminNewsView()
-        case .adminNewsNetwork:
-            AdminNewsNetworkView()
         case .listingConversation(let partner, let draft):
             ConversationView(
                 partner: partner,
