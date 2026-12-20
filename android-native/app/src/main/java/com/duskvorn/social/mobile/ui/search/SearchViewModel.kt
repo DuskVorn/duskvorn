@@ -258,22 +258,6 @@ class SearchViewModel(private val repository: SearchRepository) : ViewModel() {
                     }
                     .onFailure { onCategoryError(it, append) }
             }
-            SearchCategory.NEWS -> {
-                val s = _state.value
-                repository.searchNewsPage(query, s.sort, s.filters, cursor)
-                    .onSuccess { page ->
-                        _state.update {
-                            it.copy(
-                                isSearching = false,
-                                isLoadingMore = false,
-                                news = if (append) it.news + page.results else page.results,
-                                nextCursor = page.nextCursor,
-                                endReached = page.nextCursor == null,
-                            )
-                        }
-                    }
-                    .onFailure { onCategoryError(it, append) }
-            }
             SearchCategory.MUSIC -> {
                 val s = _state.value
                 repository.searchMusicPage(query, s.sort, s.filters, cursor)
