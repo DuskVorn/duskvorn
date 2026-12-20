@@ -11,7 +11,6 @@ import {
   RefreshCw,
   Hash,
   MessageSquare,
-  Newspaper,
   Music2,
   Briefcase,
   ShoppingBag,
@@ -42,7 +41,7 @@ import type { TranslationKey } from "@/lib/translations";
 // (compact) row here, since no shared component exists for those.
 
 type SearchCategory =
-  | "users" | "posts" | "hashtags" | "communities" | "news" | "music" | "opportunities" | "marketplace";
+  | "users" | "posts" | "hashtags" | "communities" | "music" | "opportunities" | "marketplace";
 type SearchSort = "relevance" | "recent" | "engagement" | "trending";
 type DateRange = "any" | "24h" | "7d" | "30d" | "custom";
 type MediaFilter = "" | "image" | "video" | "gif" | "poll" | "none";
@@ -53,7 +52,6 @@ const CATEGORIES: { value: SearchCategory | "all"; labelKey: TranslationKey; ico
   { value: "posts", labelKey: "analytics.posts", icon: FileText },
   { value: "hashtags", labelKey: "search.hashtagsTab", icon: Hash },
   { value: "communities", labelKey: "nav.communities", icon: MessageSquare },
-  { value: "news", labelKey: "nav.news", icon: Newspaper },
   { value: "music", labelKey: "nav.music", icon: Music2 },
   { value: "opportunities", labelKey: "nav.opportunity", icon: Briefcase },
   { value: "marketplace", labelKey: "nav.marketplace", icon: ShoppingBag },
@@ -141,16 +139,6 @@ interface CommunityResult {
   memberCount: number;
 }
 
-interface NewsResult {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string | null;
-  coverImage: string | null;
-  sourceName: string | null;
-  publishedAt: string | null;
-}
-
 type MusicResult =
   | { kind: "artist"; id: string; displayName: string; avatarUrl: string | null; verified: boolean }
   | { kind: "album"; id: string; title: string; coverUrl: string | null; artist: { id: string; displayName: string } }
@@ -171,7 +159,6 @@ interface AllModeResults {
   posts: any[];
   hashtags: HashtagResult[];
   communities: CommunityResult[];
-  news: NewsResult[];
   music: MusicResult[];
   opportunities: OpportunitySummary[];
   marketplace: ListingSummary[];
@@ -310,7 +297,6 @@ export default function SearchPage() {
           allResults.posts.length +
           allResults.hashtags.length +
           allResults.communities.length +
-          allResults.news.length +
           allResults.music.length +
           allResults.opportunities.length +
           allResults.marketplace.length >
@@ -591,8 +577,6 @@ function emptyIconFor(category: SearchCategory | "all") {
       return Hash;
     case "communities":
       return MessageSquare;
-    case "news":
-      return Newspaper;
     case "music":
       return Music2;
     case "opportunities":
@@ -612,8 +596,6 @@ function emptyTitleFor(category: SearchCategory | "all", t: (k: TranslationKey) 
       return t("search.noHashtags");
     case "communities":
       return t("search.noCommunities");
-    case "news":
-      return t("search.noNews");
     case "music":
       return t("search.noMusic");
     case "opportunities":
@@ -686,30 +668,6 @@ function CommunityRow({ community, t }: { community: CommunityResult; t: (k: Tra
         {t(community.memberCount === 1 ? "communities.memberCountOne" : "communities.memberCountOther", {
           n: String(community.memberCount),
         })}
-      </div>
-    </Link>
-  );
-}
-
-function NewsRow({ article }: { article: NewsResult }) {
-  return (
-    <Link
-      href={`/news/${article.slug}`}
-      className="flex gap-3 p-3 rounded-xl border border-gray-200 dark:border-white/10 hover:border-duskvorn-red/50 transition"
-    >
-      <div className="w-16 h-16 rounded-lg bg-gray-100 dark:bg-gray-800 overflow-hidden flex-shrink-0">
-        {article.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={article.coverImage} alt={article.title} className="w-full h-full object-cover" />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
-            <Newspaper className="w-5 h-5" aria-hidden="true" />
-          </div>
-        )}
-      </div>
-      <div className="min-w-0">
-        <div className="font-semibold text-gray-900 dark:text-white line-clamp-2">{article.title}</div>
-        {article.sourceName && <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{article.sourceName}</div>}
       </div>
     </Link>
   );
@@ -851,14 +809,6 @@ function SingleCategoryResults({
           ))}
         </div>
       );
-    case "news":
-      return (
-        <div className="space-y-2">
-          {results.map((a: NewsResult) => (
-            <NewsRow key={a.id} article={a} />
-          ))}
-        </div>
-      );
     case "music":
       return (
         <div className="space-y-1">
@@ -902,7 +852,6 @@ function AllModeSections({
     { key: "posts", labelKey: "search.postsTab", items: results.posts },
     { key: "hashtags", labelKey: "search.hashtagsTab", items: results.hashtags },
     { key: "communities", labelKey: "nav.communities", items: results.communities },
-    { key: "news", labelKey: "nav.news", items: results.news },
     { key: "music", labelKey: "nav.music", items: results.music },
     { key: "opportunities", labelKey: "nav.opportunity", items: results.opportunities },
     { key: "marketplace", labelKey: "nav.marketplace", items: results.marketplace },
