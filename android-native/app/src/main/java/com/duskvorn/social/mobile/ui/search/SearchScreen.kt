@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SmartDisplay
@@ -63,7 +62,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.SearchRepository
 import com.duskvorn.social.mobile.network.CommunitySummary
-import com.duskvorn.social.mobile.network.NewsArticleSummary
 import com.duskvorn.social.mobile.network.SearchMusicResult
 import com.duskvorn.social.mobile.ui.components.EditPostDialog
 import com.duskvorn.social.mobile.ui.components.ReportDialog
@@ -875,24 +873,6 @@ private fun CommunityResultRow(community: CommunitySummary, onClick: () -> Unit)
 }
 
 @Composable
-private fun NewsResultRow(article: NewsArticleSummary, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick, role = Role.Button)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Filled.Newspaper, contentDescription = null, modifier = Modifier.size(28.dp))
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(text = article.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (!article.sourceName.isNullOrBlank()) {
-                Text(text = article.sourceName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
-}
 
 @Composable
 private fun MusicResultRow(item: SearchMusicResult, onClick: () -> Unit) {
