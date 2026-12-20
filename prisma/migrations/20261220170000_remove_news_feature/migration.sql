@@ -9,7 +9,8 @@ DROP TABLE IF EXISTS
   "NewsFeed",
   "NewsJobRun",
   "NewsAutomationSetting",
-  "NewsArticle"
+  "NewsArticle",
+  "JournalistProfile"
 CASCADE;
 
 ALTER TABLE "User" DROP COLUMN IF EXISTS "isEditorialFeed";
@@ -24,5 +25,6 @@ DROP TYPE IF EXISTS
   "NewsConfidence",
   "NewsRenditionStatus",
   "NewsPublicationStatus",
-  "NewsJobStatus"
+  "NewsJobStatus",
+  "JournalistStatus"
 CASCADE;
