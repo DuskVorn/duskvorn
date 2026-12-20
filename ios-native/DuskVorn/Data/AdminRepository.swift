@@ -504,8 +504,6 @@ struct AdminRepository: AdminRepositoryProtocol {
         )
     }
 
-    // MARK: - Journalists
-
     // MARK: - Music artist verification
 
     func musicArtists(status: AdminMusicArtistStatusFilter, search: String, page: Int) async throws -> AdminMusicArtistsPage {
@@ -546,6 +544,11 @@ struct AdminRepository: AdminRepositoryProtocol {
     }
 
     // MARK: - Ambassadors
+
+    private struct ActionReasonRequest: Encodable {
+        let action: String
+        let reason: String?
+    }
 
     func ambassadors(status: AdminAmbassadorStatusFilter, search: String, page: Int) async throws -> AdminAmbassadorsPage {
         try await client.send(
