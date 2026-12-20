@@ -284,7 +284,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # status label still used by announcements is switched to the existing
     # translated adminNewsNetwork.failed key in the two consuming screens.
     region, retired_keys = re.subn(
-        r'^[ \\t]*"[^"\\n]*(?:launchpad|faq\\.zrpToken|tokenDetail\\.)[^"\\n]*"[ \\t]*:[ \\t]*[^\\n]*(?:\\n|$)',
+        r'^[ \t]*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"[ \t]*:[ \t]*[^\n]*(?:\n|$)',
         "",
         region,
         flags=re.IGNORECASE | re.MULTILINE,
@@ -297,7 +297,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
 
     # Remove every HELP, News, and journalist translation from all 49 locales.
     module_keys = {
-        key for key in re.findall(r'"([^"\\n]+)"', type_region)
+        key for key in re.findall(r'"([^"\n]+)"', type_region)
         if is_retired_module_translation_key(key)
     }
     for key in module_keys:
@@ -307,7 +307,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
                 f"expected retired module key {key} in all 49 locales; found {count}"
             )
         region = re.sub(
-            rf'^[ \\t]*"{re.escape(key)}"[ \\t]*:[^\\n]*(?:\\n|$)',
+            rf'^[ \t]*"{re.escape(key)}"[ \t]*:[^\n]*(?:\n|$)',
             "",
             region,
             flags=re.MULTILINE,
