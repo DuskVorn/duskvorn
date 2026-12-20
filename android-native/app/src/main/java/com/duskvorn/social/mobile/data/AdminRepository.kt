@@ -222,31 +222,7 @@ class AdminRepository {
         }
     }
 
-        runCatching { ApiClient.adminApi.getJournalistProfiles(status, search, page) }
-
-    // userId, not the JournalistProfile id - the route keys off the
-    // target user (see AdminApi's own note).
-    suspend fun updateJournalistStatus(userId: String, action: String, reason: String?): Result<Unit> {
-        return try {
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to update this journalist."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun grantJournalistStatus(username: String): Result<Unit> {
-        return try {
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to grant journalist status."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun getMusicArtists(status: String, query: String?, page: Int): Result<AdminMusicArtistsResponse> =
+        suspend fun getMusicArtists(status: String, query: String?, page: Int): Result<AdminMusicArtistsResponse> =
         runCatching { ApiClient.adminApi.getMusicArtists(status, query, page) }
 
     suspend fun setMusicArtistVerified(artistId: String, verified: Boolean): Result<Unit> {
