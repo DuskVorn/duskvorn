@@ -638,34 +638,6 @@ struct SearchView: View {
         .buttonStyle(.plain)
     }
 
-    private func newsRow(_ article: NewsArticle) -> some View {
-        Button {
-            navigator.push(.newsArticle(slug: article.slug))
-        } label: {
-            HStack(spacing: DuskVornSpacing.md) {
-                Image(systemName: "newspaper")
-                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: article.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(DuskVornColor.onSurface)
-                        .lineLimit(2)
-                    if let sourceName = article.sourceName, !sourceName.isEmpty {
-                        Text(verbatim: sourceName)
-                            .font(.footnote)
-                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
-                    }
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, DuskVornSpacing.lg)
-            .padding(.vertical, DuskVornSpacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
     /// Tapping a track surfaces its artist page (where it can be played
     /// from) rather than wiring a dedicated track detail/playback route
     /// into Search - there is no such route today (tracks play from a
