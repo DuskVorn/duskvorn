@@ -801,6 +801,138 @@ data class AdminUpgradeRequest(
 // on a request that isn't still "pending".
 data class UpgradeRequestActionRequest(val action: String)
 
+// ─── DuskVorn News CMS (/admin/news) ──────────────────────────────────────
+// The editorial back office behind DuskVorn News: the full NewsArticle CRUD
+// the website's own /admin/news page drives, plus the approve/reject
+// half of the journalist submission workflow (a journalist's article
+// arrives here as PENDING_REVIEW and an editor moves it to PUBLISHED or
+// REJECTED with a note the journalist sees on their own dashboard).
+//
+// Both routes are requireStaff (ADMIN *or* MODERATOR), NOT requireAdmin
+// - see the SECURITY FIX comment at the top of the real route.ts. That
+// is the same bar as reports/posts/appeals, so this screen takes no
+// isAdmin flag.
+//
+// Nothing here is money-carrying: the only numeric field on the model is
+// `views`, a plain Prisma Int, so no Decimal/jsonWithDecimals
+// string-vs-number question arises. The route returns the article rows
+// straight from Prisma (no serializer), so every field below is the raw
+// model field.
+data class AdminNewsAuthor(
+    val id: String,
+    val username: String,
+    val name: String?,
+    val avatarUrl: String?,
+    val badgeType: String?,
+)
+
+// The GET list/detail responses use `include: { author: {...} }` with no
+// `select` on the article itself, so every scalar column of NewsArticle
+// comes back - including the four journalist-workflow columns
+// (submittedAt/reviewNote/reviewedAt/reviewedById) the website's own page
+// type only declares two of.
+data class AdminNewsArticle(
+    val id: String,
+    val title: String,
+    val slug: String,
+    val excerpt: String?,
+    val content: String,
+    val coverImage: String?,
+    val sourceName: String?,
+    val sourceUrl: String?,
+    // The real UPPERCASE NewsArticleCategory enum - the same 12 values
+    // NewsApi's own NEWS_CATEGORIES already lists.
+    val category: String,
+    // The real UPPERCASE NewsArticleStatus enum:
+    // DRAFT/PENDING_REVIEW/PUBLISHED/REJECTED/ARCHIVED.
+    val status: String,
+    val authorId: String,
+    val views: Int,
+    val featured: Boolean,
+    val publishedAt: String?,
+    val submittedAt: String?,
+    val reviewNote: String?,
+    val reviewedAt: String?,
+    val reviewedById: String?,
+    val createdAt: String,
+    val updatedAt: String,
+    val author: AdminNewsAuthor,
+)
+
+data class AdminNewsPagination(
+    val page: Int = 1,
+    val limit: Int = 20,
+    val total: Int = 0,
+    val totalPages: Int = 1,
+    val hasMore: Boolean = false,
+)
+
+data class AdminNewsResponse(
+    val success: Boolean = false,
+    val articles: List<AdminNewsArticle> = emptyList(),
+    val pagination: AdminNewsPagination? = null,
+)
+
+/**
+ * The create/update body, sent verbatim to POST /admin/news and
+ * PUT /admin/news/{id} (which the route aliases to its PATCH handler).
+ *
+ * Every optional text field here is a NON-NULL String carrying "" for
+ * "empty" rather than a nullable one carrying null, and that is
+ * load-bearing rather than stylistic: Retrofit's Gson converter is built
+ * with plain `GsonConverterFactory.create()` (see ApiClient), which
+ * OMITS null fields entirely. On the update half, an omitted field reads
+ * as `undefined` server-side and means "leave this column untouched",
+ * while an explicit empty value is coerced to NULL by the route's own
+ * `typeof x === "string" && x.trim() ? x.trim() : null` branches. So
+ * sending null for a cleared excerpt/cover image/source would silently
+ * fail to clear it, whereas "" clears it exactly the way the website's
+ * own editor (which posts an explicit null) does. The same "" is
+ * indistinguishable from null on the create half, which treats both as
+ * "not provided".
+ *
+ * publishedAt follows the same rule: "" means "no publish date", which
+ * the route reads as null on update and, on create, lets fall through to
+ * its "status is PUBLISHED, so stamp now()" branch - identical to the
+ * website posting null. When set it must be a full ISO-8601 instant.
+ *
+ * `views` is deliberately absent: the website's own editor never sends
+ * it either, so the counter is left to the public article page.
+ */
+data class SaveNewsArticleRequest(
+    val title: String,
+    val slug: String,
+    val excerpt: String,
+    val content: String,
+    val coverImage: String,
+    val sourceName: String,
+    val sourceUrl: String,
+    val category: String,
+    val status: String,
+    val authorId: String,
+    val featured: Boolean,
+    val publishedAt: String,
+)
+
+/**
+ * The one-field editorial decision on a journalist's PENDING_REVIEW
+ * submission - PATCH /admin/news/{id} with nothing but the new status,
+ * exactly what the website's own reviewArticle() posts.
+ *
+ * reviewNote is nullable here on purpose, the mirror image of the rule
+ * above: on approve the website sends no reviewNote key at all, so the
+ * journalist's existing note is left untouched, and Gson dropping a null
+ * reproduces that exactly. On reject it is always sent - as the typed
+ * feedback, or as "" when the editor left the box empty, which the route
+ * coerces to null just as the website's own `reviewNote || null` does.
+ *
+ * Moving a PENDING_REVIEW article to PUBLISHED or REJECTED is also what
+ * makes the route stamp reviewedAt/reviewedById and write the
+ * `news_article.update_status` audit-log entry - server-side, from the
+ * session, never from anything this client sends.
+ */
+data class ReviewNewsArticleRequest(val status: String, val reviewNote: String? = null)
+
 // ─── Plan management (PUT /admin/users/{id}/plan) ────────────────────
 // plan must be one of free/pro/business/enterprise - the route 400s on
 // anything else (see its own validPlans). ADMIN-only server-side
@@ -967,60 +1099,485 @@ data class SubscriptionActionResponse(
     val periodEnd: String? = null,
 )
 
-    // ─── Internal ops tooling (every route below is requireAdmin) ────
-    @GET("admin/analytics")
-    suspend fun getAnalytics(): AdminAnalyticsResponse
+// ─── News Network (/admin/news-network) ──────────────────────────────
+// The automated editorial pipeline: RSS/source ingestion -> story
+// clustering -> per-language summaries -> scheduled publication to
+// provisioned editorial feed accounts. This is NOT the journalist news
+// CMS (/admin/news, NewsArticle) - a different feature on different
+// models entirely.
+//
+// Auth here is deliberately split and NOT uniform: every read
+// (status/feeds/sources/stories/publications) is requireStaff, while
+// every write - pausing automation, running a cycle, provisioning feeds,
+// enabling a feed or source, seeding/verifying sources, rejecting or
+// correcting a story, removing a publication - is requireAdmin. The GET
+// half of the settings route is the one read that is requireAdmin too,
+// which is why nothing here calls it: the same values it returns already
+// come back inside the status response, under requireStaff.
+//
+// Every date is a Prisma DateTime serialised as an ISO-8601 string, and
+// every enum arrives as its real UPPERCASE Prisma value.
 
-    // The companion breakdown - see AdminAnalyticsGeographyResponse's own
-    // KDoc. No range query here: this screen has no range selector (its
-    // core /admin/analytics call above doesn't either), so the route's
-    // own default window applies.
-    @GET("admin/analytics/geography")
-    suspend fun getAnalyticsGeography(): AdminAnalyticsGeographyResponse
+data class AdminNewsAutomationStatus(
+    val paused: Boolean = true,
+    val lastCycleAt: String? = null,
+    val nextCycleAt: String? = null,
+    val requireHumanReviewForSensitive: Boolean = true,
+    val enabledLanguages: List<String> = emptyList(),
+    val maxPublicationsPerCycle: Int = 0,
+    val maxPublicationsPerDay: Int = 0,
+    val minMinutesBetweenPublications: Int = 0,
+)
 
-    // Every filter here is nullable because this route reads an absent
-    // parameter as "no filter" (`searchParams.get(...) || undefined`),
-    // and Retrofit drops a null @Query instead of sending an empty one
-    // - an empty string would be a filter for the empty string. cursor
-    // is likewise null on the first page.
-    @GET("admin/audit-log")
-    suspend fun getAuditLog(
-        @Query("action") action: String?,
-        @Query("targetType") targetType: String?,
-        @Query("targetId") targetId: String?,
-        @Query("cursor") cursor: String?,
-    ): AdminAuditLogResponse
+// The whole NewsJobRun row (the route sends findFirst() unfiltered), of
+// which the console reads the status and, on a FAILED run, the error.
+data class AdminNewsJobRun(
+    val id: String,
+    val trigger: String? = null,
+    val status: String,
+    val startedAt: String,
+    val finishedAt: String? = null,
+    val sourcesFetched: Int = 0,
+    val sourcesFailed: Int = 0,
+    val itemsIngested: Int = 0,
+    val storiesCreated: Int = 0,
+    val duplicatesPrevented: Int = 0,
+    val renditionsGenerated: Int = 0,
+    val renditionsFailed: Int = 0,
+    val published: Int = 0,
+    val publishFailures: Int = 0,
+    val error: String? = null,
+)
 
-    @GET("admin/cleanup-uploadthing")
-    suspend fun scanStorage(): AdminStorageScan
+data class AdminNewsFeedCounts(val total: Int = 0, val enabled: Int = 0)
+data class AdminNewsPublicationCounts(
+    val today: Int = 0,
+    val travelToday: Int = 0,
+    val scheduled: Int = 0,
+    val failed: Int = 0,
+)
+data class AdminNewsStoryCounts(val ready: Int = 0, val pendingSensitiveReview: Int = 0)
+data class AdminNewsRenditionCounts(val failedToday: Int = 0)
 
-    // No request body - the route re-runs its own scan and deletes what
-    // that finds, so there is nothing for the client to send (and
-    // nothing it could send to widen the deletion set).
-    @POST("admin/cleanup-uploadthing")
-    suspend fun cleanUpStorage(): AdminStorageCleanupResult
+data class AdminNewsLanguageCount(val language: String, val count: Int = 0)
+data class AdminNewsCountryCount(val country: String? = null, val count: Int = 0)
+data class AdminNewsTopicCount(val topic: String, val count: Int = 0)
+data class AdminNewsDistribution(
+    val languages: List<AdminNewsLanguageCount> = emptyList(),
+    val countries: List<AdminNewsCountryCount> = emptyList(),
+    val topics: List<AdminNewsTopicCount> = emptyList(),
+)
 
-    @GET("admin/charity-disbursements")
-    suspend fun getCharityDisbursements(): AdminCharityDisbursementsResponse
+// The route seeds all four keys at zero before merging the real groupBy
+// counts in, so every one of them is always present.
+data class AdminNewsSourceHealth(
+    val HEALTHY: Int = 0,
+    val WARNING: Int = 0,
+    val FAILED: Int = 0,
+    val DISABLED: Int = 0,
+)
 
-    // The 201 response is the created row without anything the list
-    // doesn't already carry, so nothing here parses it - the screen
-    // reloads the ledger instead, same as every other write above.
-    @POST("admin/charity-disbursements")
-    suspend fun recordCharityDisbursement(@Body request: RecordCharityDisbursementRequest)
+data class AdminNewsNetworkStatusResponse(
+    val status: AdminNewsAutomationStatus = AdminNewsAutomationStatus(),
+    val lastRun: AdminNewsJobRun? = null,
+    val feeds: AdminNewsFeedCounts = AdminNewsFeedCounts(),
+    val publications: AdminNewsPublicationCounts = AdminNewsPublicationCounts(),
+    val stories: AdminNewsStoryCounts = AdminNewsStoryCounts(),
+    val renditions: AdminNewsRenditionCounts = AdminNewsRenditionCounts(),
+    val duplicatesPreventedToday: Int = 0,
+    val distribution: AdminNewsDistribution = AdminNewsDistribution(),
+    val sourceHealth: AdminNewsSourceHealth = AdminNewsSourceHealth(),
+)
 
-    // The five financial queues below answer with a bare JSON array
-    // rather than the {rows,total,page,totalPages} envelope the rest of
-    // the admin API uses - the routes take no page parameter at all and
-    // return the whole queue, so their screens have no pager either.
-    @GET("admin/payments")
-    suspend fun getPendingPayments(): List<AdminPaymentRequest>
+// ── Feeds ──
+// A feed's account is created with no password and can never sign in,
+// which is why `banned` is worth showing and why its avatar/banner can
+// only ever be changed through the admin PATCH below.
+data class AdminNewsFeedUser(
+    val id: String,
+    val username: String,
+    val avatarUrl: String? = null,
+    val banned: Boolean = false,
+)
+data class AdminNewsFeedPublicationCount(val publications: Int = 0)
 
-    @POST("admin/payments/verify")
-    suspend fun verifyPayment(@Body request: VerifyPaymentRequest)
+data class AdminNewsFeed(
+    val id: String,
+    val key: String,
+    val displayName: String,
+    val description: String? = null,
+    val region: String,
+    val country: String? = null,
+    val language: String,
+    val timezone: String? = null,
+    val topics: List<String> = emptyList(),
+    val enabled: Boolean = false,
+    val isPilot: Boolean = false,
+    val minMinutesBetweenPosts: Int = 0,
+    val maxPostsPerDay: Int = 0,
+    val lastPublishedAt: String? = null,
+    val user: AdminNewsFeedUser,
+    val _count: AdminNewsFeedPublicationCount = AdminNewsFeedPublicationCount(),
+)
 
-    // status defaults to PENDING server-side; the screen always sends
-    // one explicitly so the filter chips and the queue stay in step.
+// `defined` is how many feeds the roster defines in code, `provisioned`
+// how many rows exist - the console shows enabled/defined, so it never
+// claims a feed exists that has not been provisioned yet.
+data class AdminNewsFeedRoster(val defined: Int = 0, val provisioned: Int = 0)
+
+data class AdminNewsFeedsResponse(
+    val feeds: List<AdminNewsFeed> = emptyList(),
+    val roster: AdminNewsFeedRoster? = null,
+)
+
+// enabled is the only field the console sends: the cadence fields the
+// route also accepts (minMinutesBetweenPosts 30-1440, maxPostsPerDay
+// 0-24) are display-only on the website's own console too.
+data class UpdateNewsFeedRequest(val enabled: Boolean)
+
+// scope is "pilot" or "all" - anything else is read as "pilot"
+// server-side. Every feed is created DISABLED either way.
+data class ProvisionNewsFeedsRequest(val scope: String)
+
+data class AdminNewsProvisionSkip(val key: String, val reason: String? = null)
+data class AdminNewsProvisionResponse(
+    val scope: String? = null,
+    val requested: Int = 0,
+    val created: List<String> = emptyList(),
+    val updated: List<String> = emptyList(),
+    val skipped: List<AdminNewsProvisionSkip> = emptyList(),
+)
+
+// ── Sources ──
+data class AdminNewsSourceReferenceCount(val references: Int = 0)
+
+data class AdminNewsSource(
+    val id: String,
+    val key: String,
+    val name: String,
+    val publisher: String,
+    val feedUrl: String,
+    val homepageUrl: String? = null,
+    val region: String,
+    val country: String? = null,
+    val language: String,
+    val topics: List<String> = emptyList(),
+    val trustTier: Int = 2,
+    val official: Boolean = false,
+    val allowImages: Boolean = false,
+    val attribution: String? = null,
+    val enabled: Boolean = true,
+    // The real NewsSourceStatus enum: HEALTHY/WARNING/FAILED/DISABLED.
+    val status: String,
+    val fetchIntervalMinutes: Int = 60,
+    val lastFetchedAt: String? = null,
+    val lastSuccessAt: String? = null,
+    val lastErrorAt: String? = null,
+    val lastError: String? = null,
+    val consecutiveFailures: Int = 0,
+    val backoffUntil: String? = null,
+    val itemsIngested: Int = 0,
+    val _count: AdminNewsSourceReferenceCount = AdminNewsSourceReferenceCount(),
+)
+
+data class AdminNewsSourcesResponse(val sources: List<AdminNewsSource> = emptyList())
+
+// Both halves are nullable and Gson omits nulls, so this sends exactly
+// one field per call - the same two separate PATCH bodies the website's
+// console sends ({enabled} and {clearBackoff:true}). Clearing backoff
+// also resets consecutiveFailures/lastError and puts the source back to
+// HEALTHY server-side.
+data class UpdateNewsSourceRequest(
+    val enabled: Boolean? = null,
+    val clearBackoff: Boolean? = null,
+)
+
+data class AdminNewsSeedResponse(
+    val created: List<String> = emptyList(),
+    val existing: List<String> = emptyList(),
+)
+
+// Verification answers 200 with ok=false for a feed that could not be
+// fetched or parsed - a failed verification is a real result, not an
+// HTTP error, and nothing about the source's health is touched by it.
+data class AdminNewsVerifySample(
+    val title: String? = null,
+    val link: String? = null,
+    val publishedAt: String? = null,
+    val hasSummary: Boolean = false,
+    val hasImage: Boolean = false,
+)
+data class AdminNewsVerifiedSource(
+    val id: String,
+    val key: String,
+    val name: String,
+    val feedUrl: String,
+)
+data class AdminNewsSourceVerifyResponse(
+    val source: AdminNewsVerifiedSource? = null,
+    val robotsAllowed: Boolean = false,
+    val ok: Boolean = false,
+    val error: String? = null,
+    val itemCount: Int = 0,
+    val sample: List<AdminNewsVerifySample> = emptyList(),
+)
+
+// ── Editorial queue (stories) ──
+data class AdminNewsReferenceSource(
+    val id: String,
+    val name: String,
+    val publisher: String,
+    val trustTier: Int = 2,
+)
+data class AdminNewsStoryReference(
+    val id: String,
+    val url: String,
+    val title: String,
+    val excerpt: String? = null,
+    val publishedAt: String? = null,
+    val source: AdminNewsReferenceSource,
+)
+
+// One generated summary in one language. status is the real
+// NewsRenditionStatus enum (PENDING/READY/FAILED/REJECTED); a
+// non-READY rendition carries the reason in `error`.
+data class AdminNewsRendition(
+    val id: String,
+    val language: String,
+    val headline: String = "",
+    val body: String = "",
+    val status: String,
+    val model: String? = null,
+    val error: String? = null,
+)
+
+data class AdminNewsStoryPublication(
+    val id: String,
+    val language: String,
+    val status: String,
+    val publishedAt: String? = null,
+    val postId: String? = null,
+    val feedId: String? = null,
+)
+
+data class AdminNewsStory(
+    val id: String,
+    val title: String,
+    // The verbatim source material handed to the summariser, kept so an
+    // admin can compare what the sources said against what was written.
+    val sourceMaterial: String = "",
+    val topic: String,
+    val region: String,
+    val country: String? = null,
+    val language: String? = null,
+    // NewsConfidence: CONFIRMED/DEVELOPING/UNCONFIRMED.
+    val confidence: String,
+    val sensitive: Boolean = false,
+    val isBreaking: Boolean = false,
+    val isTravel: Boolean = false,
+    // Prisma Float, so a JSON number - the console shows it to 2dp.
+    val importance: Double = 0.0,
+    val sourceCount: Int = 0,
+    // NewsStoryStatus: NEW/READY/PUBLISHED/REJECTED/SUPERSEDED.
+    val status: String,
+    val rejectionReason: String? = null,
+    val firstSeenAt: String,
+    val publishedAt: String? = null,
+    val correctionNote: String? = null,
+    val correctedAt: String? = null,
+    val references: List<AdminNewsStoryReference> = emptyList(),
+    val renditions: List<AdminNewsRendition> = emptyList(),
+    val publications: List<AdminNewsStoryPublication> = emptyList(),
+)
+
+data class AdminNewsStoriesResponse(val stories: List<AdminNewsStory> = emptyList())
+
+// action is "reject" (reason required, stored as rejectionReason) or
+// "correct" (note required, appended visibly to every live post for the
+// story). The route's third action, "publish" (language + feedId, the
+// manual human-review path for a sensitive story), is not offered here
+// because the website's own console does not offer it either.
+data class NewsStoryActionRequest(
+    val action: String,
+    val reason: String? = null,
+    val note: String? = null,
+)
+
+// ── Publications ──
+data class AdminNewsPublicationFeedUser(val username: String)
+data class AdminNewsPublicationFeed(
+    val key: String,
+    val displayName: String,
+    val user: AdminNewsPublicationFeedUser,
+)
+data class AdminNewsPublicationRendition(
+    val headline: String = "",
+    val language: String,
+    val status: String? = null,
+)
+data class AdminNewsPublicationStory(
+    val id: String,
+    val title: String,
+    val topic: String,
+    val region: String? = null,
+    val country: String? = null,
+    val confidence: String,
+    val sensitive: Boolean = false,
+    val correctionNote: String? = null,
+)
+
+data class AdminNewsPublication(
+    val id: String,
+    val language: String,
+    // NewsPublicationStatus: SCHEDULED/PUBLISHED/FAILED/REMOVED.
+    val status: String,
+    val scheduledFor: String,
+    val publishedAt: String? = null,
+    // Null for anything not published (or whose post was deleted) - the
+    // "view the post" action only exists when this is set.
+    val postId: String? = null,
+    val attempts: Int = 0,
+    val error: String? = null,
+    val removedAt: String? = null,
+    val removedReason: String? = null,
+    val feed: AdminNewsPublicationFeed,
+    val rendition: AdminNewsPublicationRendition,
+    val story: AdminNewsPublicationStory,
+)
+
+data class AdminNewsPublicationsResponse(
+    val publications: List<AdminNewsPublication> = emptyList(),
+)
+
+// The reason is stored on the publication record permanently; the route
+// falls back to "Removed by an administrator" for an empty one.
+data class RemoveNewsPublicationRequest(val reason: String)
+
+// ── Automation settings / manual cycle ──
+// Only `paused` is sent: it is the platform kill switch, and the numeric
+// limits the same route accepts are bounded server-side and left to the
+// website's settings surface.
+data class UpdateNewsAutomationRequest(val paused: Boolean)
+
+// A manual cycle answers 200 even when it did not run (paused, or the
+// distributed lock was held) - `ran` says which, and `reason` says why
+// not, so the console reports what actually happened instead of
+// claiming a cycle finished.
+data class AdminNewsCycleResult(
+    val ran: Boolean = false,
+    val jobRunId: String? = null,
+    val reason: String? = null,
+    val sourcesFetched: Int = 0,
+    val sourcesFailed: Int = 0,
+    val itemsIngested: Int = 0,
+    val storiesCreated: Int = 0,
+    val duplicatesPrevented: Int = 0,
+    val renditionsGenerated: Int = 0,
+    val renditionsFailed: Int = 0,
+    val published: Int = 0,
+    val publishFailures: Int = 0,
+    val scheduled: Int = 0,
+    val storiesExpired: Int = 0,
+    val generationBudgetExhausted: Boolean = false,
+)
+
+data class AdminNewsCycleResponse(val result: AdminNewsCycleResult = AdminNewsCycleResult())
+
+/**
+ * The same real DuskVorn admin backend the website's own /admin pages call -
+ * this is a native surface onto the exact same routes, not a parallel
+ * moderation system. Every route here is server-side gated by
+ * requireStaff (ADMIN or MODERATOR - stats/reports/users-list/posts) or
+ * requireAdmin (ADMIN only - role changes, plan changes, user deletion,
+ * every support-ticket route, the four financial queues - payments,
+ * withdrawals and upgrade requests - and all four internal ops routes:
+ * analytics, audit log, storage cleanup and charity disbursements)
+ * regardless of what this client sends; AdminRepository's own KDoc
+ * covers how that maps to what the UI shows/hides.
+ */
+interface AdminApi {
+    @GET("admin/stats")
+    suspend fun getStats(): AdminStats
+
+    @GET("admin/reports")
+    suspend fun getReports(@Query("status") status: String, @Query("page") page: Int): AdminReportsResponse
+
+    @PUT("admin/reports/{id}")
+    suspend fun updateReport(@Path("id") id: String, @Body request: UpdateReportRequest): AdminReport
+
+    @GET("admin/users")
+    suspend fun getUsers(
+        @Query("search") search: String,
+        @Query("page") page: Int,
+        @Query("role") role: String,
+        @Query("status") status: String,
+    ): AdminUsersResponse
+
+    @POST("admin/users/{id}/ban")
+    suspend fun toggleBan(@Path("id") id: String): ToggleBanResponse
+
+    @PUT("admin/users/{id}")
+    suspend fun updateUserRole(@Path("id") id: String, @Body request: UpdateUserRoleRequest): AdminUser
+
+    // The same PUT admin/users/{id} route as updateUserRole above, but for
+    // the badgeType field - a raw RequestBody rather than a Gson-backed
+    // @Body type, and that's load-bearing, not a stylistic choice: Gson
+    // omits null fields entirely (see ApiClient's default GsonConverterFactory,
+    // no serializeNulls()), so a Kotlin-null badgeType would never reach
+    // the wire as a real JSON `null` - it would simply be dropped, which
+    // the route reads as "field not present, leave badgeType untouched"
+    // (`if (badgeType !== undefined)`), not "clear the badge". Clearing a
+    // badge genuinely needs a literal JSON null on the wire, so
+    // AdminRepository.updateUserBadge() builds the body itself via
+    // org.json.JSONObject (JSONObject.NULL serialises to the bare `null`
+    // token), bypassing Gson for this one call.
+    @PUT("admin/users/{id}")
+    suspend fun updateUserBadge(@Path("id") id: String, @Body request: RequestBody): AdminUser
+
+    @DELETE("admin/users/{id}")
+    suspend fun deleteUser(@Path("id") id: String)
+
+    @GET("admin/posts")
+    suspend fun getPosts(@Query("search") search: String, @Query("page") page: Int): AdminPostsResponse
+
+    @DELETE("admin/posts/{id}")
+    suspend fun deletePost(@Path("id") id: String)
+
+    @GET("admin/appeals")
+    suspend fun getAppeals(@Query("status") status: String, @Query("page") page: Int): AdminAppealsResponse
+
+    // Every mutating route below returns the bare updated row without
+    // the relations its list response includes (or just {success:true}),
+    // so nothing here parses a response body - the calling ViewModel
+    // reloads the page instead, exactly like each of these screens'
+    // website counterparts does after a successful action.
+    @PUT("admin/appeals/{id}")
+    suspend fun resolveAppeal(@Path("id") id: String, @Body request: ResolveAppealRequest)
+
+    @GET("admin/ads")
+    suspend fun getAdCampaigns(@Query("status") status: String, @Query("page") page: Int): AdminAdsResponse
+
+    @PUT("admin/ads/{id}")
+    suspend fun reviewAdCampaign(@Path("id") id: String, @Body request: ReviewAdRequest)
+
+    @GET("admin/marketplace")
+    suspend fun getAdminListings(
+        @Query("status") status: String,
+        @Query("page") page: Int,
+    ): AdminMarketplaceResponse
+
+    @PUT("admin/marketplace/{id}")
+    suspend fun reviewListing(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
+
+    @GET("admin/opportunity")
+    suspend fun getAdminOpportunityListings(
+        @Query("status") status: String,
+        @Query("page") page: Int,
+    ): AdminOpportunityResponse
+
+    @PUT("admin/opportunity/{id}")
+    suspend fun reviewOpportunityListing(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
+
     @GET("admin/withdrawals")
     suspend fun getWithdrawals(@Query("status") status: String): List<AdminWithdrawal>
 
@@ -1032,52 +1589,76 @@ data class SubscriptionActionResponse(
     @POST("admin/withdrawals/{id}/reject")
     suspend fun rejectWithdrawal(@Path("id") id: String)
 
-    // Not "admin/upgrade-requests" - this route really does live at the
-    // API root (see AdminUpgradeRequest's own note).
-    @GET("upgrade-requests")
-    suspend fun getUpgradeRequests(@Query("status") status: String): List<AdminUpgradeRequest>
+    // status defaults to PENDING server-side, same as admin/withdrawals -
+    // the screen always sends one explicitly.
+}")
+    suspend fun updateNewsFeed(@Path("id") id: String, @Body request: UpdateNewsFeedRequest)
 
-    @PUT("upgrade-requests/{id}")
-    suspend fun reviewUpgradeRequest(
+    // Same path, multipart body: the route branches on the content type
+    // and reads either "avatarFile" or "coverFile" from the form. This
+    // is the ONLY way an editorial feed's avatar/banner can be changed -
+    // its account has no password and can never sign in to use the
+    // ordinary self-service /user/update-avatar route.
+    @Multipart
+    @PATCH("admin/news-network/feeds/{id}")
+    suspend fun uploadNewsFeedImage(@Path("id") id: String, @Part part: MultipartBody.Part)
+
+    @POST("admin/news-network/sources/seed")
+    suspend fun seedNewsSources(): AdminNewsSeedResponse
+
+    @PATCH("admin/news-network/sources/{id}")
+    suspend fun updateNewsSource(@Path("id") id: String, @Body request: UpdateNewsSourceRequest)
+
+    // One live fetch and parse, reported back. Ingests nothing, creates
+    // no story, publishes nothing, and deliberately leaves the source's
+    // health fields alone.
+    @POST("admin/news-network/sources/{id}/verify")
+    suspend fun verifyNewsSource(@Path("id") id: String): AdminNewsSourceVerifyResponse
+
+    @PATCH("admin/news-network/stories/{id}")
+    suspend fun updateNewsStory(@Path("id") id: String, @Body request: NewsStoryActionRequest)
+
+    // A DELETE that carries a body - the removal reason is stored on the
+    // publication record - which @DELETE cannot express, hence @HTTP
+    // (the same shape PushApi already uses for its own DELETE + body).
+    @HTTP(method = "DELETE", path = "admin/news-network/publications/{id}", hasBody = true)
+    suspend fun removeNewsPublication(
         @Path("id") id: String,
-        @Body request: UpgradeRequestActionRequest,
+        @Body request: RemoveNewsPublicationRequest,
     )
 
-    @PUT("admin/users/{id}/plan")
-    suspend fun updateUserPlan(
-        @Path("id") id: String,
-        @Body request: UpdateUserPlanRequest,
-    ): AdminUserPlanResponse
-
-    // ─── Subscriptions & Billing (every route below is requireAdmin) ──
-    // search/plan/status are always sent explicitly ("" / "ALL" for "no
-    // filter", matching the route's own `params.get(...) || "ALL"`
-    // fallback), so nothing here is a nullable @Query.
-    @GET("admin/subscriptions")
-    suspend fun getSubscriptions(
+    // ─── DuskVorn News CMS ────────────────────────────────────────────────
+    // An empty status/category/search is sent as an empty query value:
+    // the route only applies status/category when the value is a real
+    // NewsArticleStatus/NewsArticleCategory and reads search through
+    // `?.trim() || ""`, so "" is "no filter" for all three - exactly
+    // what the website's own empty <select> options and empty search box
+    // send. limit is sent explicitly at the website's own 20.
+    @GET("admin/news")
+    suspend fun getNewsArticles(
+        @Query("status") status: String,
+        @Query("category") category: String,
         @Query("search") search: String,
         @Query("page") page: Int,
-        @Query("plan") plan: String,
-        @Query("status") status: String,
-    ): AdminSubscriptionsResponse
+        @Query("limit") limit: Int,
+    ): AdminNewsResponse
 
-    @GET("admin/subscriptions/{userId}")
-    suspend fun getSubscriptionDetail(@Path("userId") userId: String): AdminSubscriptionDetailResponse
+    // Create/update/review/delete all answer with {success, article} (or
+    // {success, message}) rather than a bare row, but nothing here
+    // consumes that: the list screen reloads the current page after
+    // every write, exactly like the website's own page does.
+    @POST("admin/news")
+    suspend fun createNewsArticle(@Body request: SaveNewsArticleRequest)
 
-    @POST("admin/subscriptions/{userId}/grant")
-    suspend fun grantSubscription(
-        @Path("userId") userId: String,
-        @Body request: GrantSubscriptionRequest,
-    ): SubscriptionActionResponse
+    // PUT, not PATCH - the website's own editor sends PUT and the route
+    // aliases `export { PATCH as PUT }` for it (see the BUG FIX note in
+    // the real route). Both verbs hit the identical handler.
+    @PUT("admin/news/{id}")
+    suspend fun updateNewsArticle(@Path("id") id: String, @Body request: SaveNewsArticleRequest)
 
-    @POST("admin/subscriptions/{userId}/cancel")
-    suspend fun cancelSubscription(
-        @Path("userId") userId: String,
-        @Body request: CancelSubscriptionRequest,
-    ): SubscriptionActionResponse
+    @PATCH("admin/news/{id}")
+    suspend fun reviewNewsArticle(@Path("id") id: String, @Body request: ReviewNewsArticleRequest)
 
-    // No body - the route takes nothing but the user id in the path,
-    // same shape as approveWithdrawal/rejectWithdrawal above.
-    @POST("admin/subscriptions/{userId}/restore")
-    suspend fun restoreSubscription(@Path("userId") userId: String): SubscriptionActionResponse
+    @DELETE("admin/news/{id}")
+    suspend fun deleteNewsArticle(@Path("id") id: String)
 }
