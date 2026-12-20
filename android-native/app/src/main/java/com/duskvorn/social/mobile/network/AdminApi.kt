@@ -1578,6 +1578,141 @@ interface AdminApi {
     @PUT("admin/opportunity/{id}")
     suspend fun reviewOpportunityListing(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
 
+    @GET("admin/help")
+    suspend fun getAdminHelpCampaigns(
+        @Query("status") status: String,
+        @Query("page") page: Int,
+    ): AdminHelpResponse
+
+    @PUT("admin/help/{id}")
+    suspend fun reviewHelpCampaign(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
+
+    // status/search are nullable because "all" on this route means
+    // omitting the parameter entirely (the route only filters on a
+    // value that's a real JournalistStatus) - Retrofit drops a null
+    // @Query rather than sending an empty one.
+    @GET("admin/journalists")
+    suspend fun getJournalistProfiles(
+        @Query("status") status: String?,
+        @Query("search") search: String?,
+        @Query("page") page: Int,
+    ): AdminJournalistsResponse
+
+    @PATCH("admin/journalists/{id}")
+    suspend fun updateJournalistStatus(
+        @Path("id") userId: String,
+        @Body request: JournalistActionRequest,
+    )
+
+    @POST("admin/journalists")
+    suspend fun grantJournalistStatus(@Body request: GrantJournalistRequest)
+
+    // This route's search parameter is `q` (not `search`, as everywhere
+    // else in the admin API) and its status filter is
+    // all/verified/unverified - matching the real route verbatim.
+    @GET("admin/music/artists")
+    suspend fun getMusicArtists(
+        @Query("status") status: String,
+        @Query("q") q: String?,
+        @Query("page") page: Int,
+    ): AdminMusicArtistsResponse
+
+    @POST("admin/music/artists/{id}/verify")
+    suspend fun setMusicArtistVerified(@Path("id") id: String, @Body request: VerifyArtistRequest)
+
+    @DELETE("admin/music/artists/{id}")
+    suspend fun deleteMusicArtist(@Path("id") id: String)
+
+    // An empty status/priority/category is sent as an empty query value
+    // and read as falsy server-side (`if (status) where.status = ...`),
+    // i.e. "no filter" - exactly what the website's own admin support
+    // page sends from its own empty <select> options.
+    @GET("admin/support/tickets")
+    suspend fun getSupportTickets(
+        @Query("status") status: String,
+        @Query("priority") priority: String,
+        @Query("category") category: String,
+        @Query("page") page: Int,
+    ): AdminSupportTicketsResponse
+
+    @GET("admin/support/tickets/stats")
+    suspend fun getSupportTicketStats(): AdminSupportStats
+
+    @GET("admin/support/tickets/{id}")
+    suspend fun getSupportTicket(@Path("id") id: String): AdminSupportTicketDetail
+
+    // The PUT/resolve responses come back without the replies include,
+    // so nothing here consumes them - the detail screen re-reads the
+    // ticket after every write instead of patching a partial row in.
+    @PUT("admin/support/tickets/{id}")
+    suspend fun updateSupportTicket(@Path("id") id: String, @Body request: UpdateSupportTicketRequest)
+
+    @DELETE("admin/support/tickets/{id}")
+    suspend fun deleteSupportTicket(@Path("id") id: String)
+
+    @POST("admin/support/tickets/{id}/reply")
+    suspend fun replyToSupportTicket(
+        @Path("id") id: String,
+        @Body request: AdminTicketReplyRequest,
+    ): AdminTicketReply
+
+    @POST("admin/support/tickets/{id}/resolve")
+    suspend fun resolveSupportTicket(@Path("id") id: String, @Body request: ResolveTicketRequest)
+
+    // ─── Internal ops tooling (every route below is requireAdmin) ────
+    @GET("admin/analytics")
+    suspend fun getAnalytics(): AdminAnalyticsResponse
+
+    // The companion breakdown - see AdminAnalyticsGeographyResponse's own
+    // KDoc. No range query here: this screen has no range selector (its
+    // core /admin/analytics call above doesn't either), so the route's
+    // own default window applies.
+    @GET("admin/analytics/geography")
+    suspend fun getAnalyticsGeography(): AdminAnalyticsGeographyResponse
+
+    // Every filter here is nullable because this route reads an absent
+    // parameter as "no filter" (`searchParams.get(...) || undefined`),
+    // and Retrofit drops a null @Query instead of sending an empty one
+    // - an empty string would be a filter for the empty string. cursor
+    // is likewise null on the first page.
+    @GET("admin/audit-log")
+    suspend fun getAuditLog(
+        @Query("action") action: String?,
+        @Query("targetType") targetType: String?,
+        @Query("targetId") targetId: String?,
+        @Query("cursor") cursor: String?,
+    ): AdminAuditLogResponse
+
+    @GET("admin/cleanup-uploadthing")
+    suspend fun scanStorage(): AdminStorageScan
+
+    // No request body - the route re-runs its own scan and deletes what
+    // that finds, so there is nothing for the client to send (and
+    // nothing it could send to widen the deletion set).
+    @POST("admin/cleanup-uploadthing")
+    suspend fun cleanUpStorage(): AdminStorageCleanupResult
+
+    @GET("admin/charity-disbursements")
+    suspend fun getCharityDisbursements(): AdminCharityDisbursementsResponse
+
+    // The 201 response is the created row without anything the list
+    // doesn't already carry, so nothing here parses it - the screen
+    // reloads the ledger instead, same as every other write above.
+    @POST("admin/charity-disbursements")
+    suspend fun recordCharityDisbursement(@Body request: RecordCharityDisbursementRequest)
+
+    // The five financial queues below answer with a bare JSON array
+    // rather than the {rows,total,page,totalPages} envelope the rest of
+    // the admin API uses - the routes take no page parameter at all and
+    // return the whole queue, so their screens have no pager either.
+    @GET("admin/payments")
+    suspend fun getPendingPayments(): List<AdminPaymentRequest>
+
+    @POST("admin/payments/verify")
+    suspend fun verifyPayment(@Body request: VerifyPaymentRequest)
+
+    // status defaults to PENDING server-side; the screen always sends
+    // one explicitly so the filter chips and the queue stay in step.
     @GET("admin/withdrawals")
     suspend fun getWithdrawals(@Query("status") status: String): List<AdminWithdrawal>
 
@@ -1591,7 +1726,99 @@ interface AdminApi {
 
     // status defaults to PENDING server-side, same as admin/withdrawals -
     // the screen always sends one explicitly.
-}")
+    @GET("admin/help-withdrawals")
+    suspend fun getHelpWithdrawals(@Query("status") status: String): List<AdminHelpWithdrawal>
+
+    @POST("admin/help-withdrawals/{id}/approve")
+    suspend fun approveHelpWithdrawal(@Path("id") id: String)
+
+    @POST("admin/help-withdrawals/{id}/reject")
+    suspend fun rejectHelpWithdrawal(@Path("id") id: String)
+
+    // Not "admin/upgrade-requests" - this route really does live at the
+    // API root (see AdminUpgradeRequest's own note).
+    @GET("upgrade-requests")
+    suspend fun getUpgradeRequests(@Query("status") status: String): List<AdminUpgradeRequest>
+
+    @PUT("upgrade-requests/{id}")
+    suspend fun reviewUpgradeRequest(
+        @Path("id") id: String,
+        @Body request: UpgradeRequestActionRequest,
+    )
+
+    @PUT("admin/users/{id}/plan")
+    suspend fun updateUserPlan(
+        @Path("id") id: String,
+        @Body request: UpdateUserPlanRequest,
+    ): AdminUserPlanResponse
+
+    // ─── Subscriptions & Billing (every route below is requireAdmin) ──
+    // search/plan/status are always sent explicitly ("" / "ALL" for "no
+    // filter", matching the route's own `params.get(...) || "ALL"`
+    // fallback), so nothing here is a nullable @Query.
+    @GET("admin/subscriptions")
+    suspend fun getSubscriptions(
+        @Query("search") search: String,
+        @Query("page") page: Int,
+        @Query("plan") plan: String,
+        @Query("status") status: String,
+    ): AdminSubscriptionsResponse
+
+    @GET("admin/subscriptions/{userId}")
+    suspend fun getSubscriptionDetail(@Path("userId") userId: String): AdminSubscriptionDetailResponse
+
+    @POST("admin/subscriptions/{userId}/grant")
+    suspend fun grantSubscription(
+        @Path("userId") userId: String,
+        @Body request: GrantSubscriptionRequest,
+    ): SubscriptionActionResponse
+
+    @POST("admin/subscriptions/{userId}/cancel")
+    suspend fun cancelSubscription(
+        @Path("userId") userId: String,
+        @Body request: CancelSubscriptionRequest,
+    ): SubscriptionActionResponse
+
+    // No body - the route takes nothing but the user id in the path,
+    // same shape as approveWithdrawal/rejectWithdrawal above.
+    @POST("admin/subscriptions/{userId}/restore")
+    suspend fun restoreSubscription(@Path("userId") userId: String): SubscriptionActionResponse
+
+    // ─── News Network (the automated editorial pipeline) ─────────────
+    // The five reads the console opens with, exactly as the website's
+    // own console loads them (all five in parallel, no pagination, the
+    // two list routes capped at the same limit it asks for).
+    @GET("admin/news-network/status")
+    suspend fun getNewsNetworkStatus(): AdminNewsNetworkStatusResponse
+
+    @GET("admin/news-network/feeds")
+    suspend fun getNewsNetworkFeeds(): AdminNewsFeedsResponse
+
+    @GET("admin/news-network/sources")
+    suspend fun getNewsNetworkSources(): AdminNewsSourcesResponse
+
+    // limit is capped at 100 server-side and falls back to 50.
+    @GET("admin/news-network/stories")
+    suspend fun getNewsNetworkStories(@Query("limit") limit: Int): AdminNewsStoriesResponse
+
+    @GET("admin/news-network/publications")
+    suspend fun getNewsNetworkPublications(@Query("limit") limit: Int): AdminNewsPublicationsResponse
+
+    // The kill switch. Takes effect on the very next cycle, and anything
+    // already scheduled stops publishing while paused.
+    @PATCH("admin/news-network/settings")
+    suspend fun updateNewsAutomation(@Body request: UpdateNewsAutomationRequest)
+
+    // Rate limited to 4 an hour server-side on top of the pipeline's own
+    // distributed lock, and it respects `paused` exactly like the cron
+    // route - this is not a way to publish while paused.
+    @POST("admin/news-network/run")
+    suspend fun runNewsNetworkCycle(): AdminNewsCycleResponse
+
+    @POST("admin/news-network/feeds/provision")
+    suspend fun provisionNewsFeeds(@Body request: ProvisionNewsFeedsRequest): AdminNewsProvisionResponse
+
+    @PATCH("admin/news-network/feeds/{id}")
     suspend fun updateNewsFeed(@Path("id") id: String, @Body request: UpdateNewsFeedRequest)
 
     // Same path, multipart body: the route branches on the content type
