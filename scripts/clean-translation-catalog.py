@@ -306,11 +306,11 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
 
     # Remove every HELP, News, and journalist translation from all 49 locales.
     module_keys = {
-        key for key in re.findall(r'^\\s*"([^"\\n]+)"\\s*:', region, re.MULTILINE)
+        key for key in re.findall(r'^\s*"([^"\n]+)"\s*:', region, re.MULTILINE)
         if is_retired_module_translation_key(key)
     }
     counts = {key: 0 for key in module_keys}
-    for match in re.finditer(r'^\\s*"([^"\\n]+)"\\s*:', region, re.MULTILINE):
+    for match in re.finditer(r'^\s*"([^"\n]+)"\s*:', region, re.MULTILINE):
         key = match.group(1)
         if key in counts:
             counts[key] += 1
@@ -323,12 +323,11 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     if module_keys:
         key_pattern = "|".join(re.escape(key) for key in sorted(module_keys))
         region, removed_module_entries = re.subn(
-            rf'^[ \\t]*"(?:{key_pattern})"[ \\t]*:[^\\n]*(?:\\n|$)',
+            rf'^[ \t]*"(?:{key_pattern})"[ \t]*:[^\n]*(?:\n|$)',
             "",
             region,
             flags=re.MULTILINE,
         )
-
 
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
