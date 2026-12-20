@@ -1146,11 +1146,6 @@ private fun DiscoverSectionHeader() {
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
         )
-        Text(
-            text = stringResource(R.string.search_discover_section_subtitle),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
