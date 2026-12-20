@@ -420,6 +420,6 @@ merged GitHub history at the time of this release.
 Everything before the [1.0.0](#100-2026-09-13) entry above is fully
 preserved in this repository's Git history (`git log`) and in the merged
 pull requests on GitHub, including the initial build-out of every native
-(Android and iOS) product module, the original DuskVorn News Network
+(Android and iOS) product module, the original automated editorial
 architecture, the initial 11-language localization pass, and the core
 web platform itself. It is not reproduced here.
