@@ -182,9 +182,6 @@ enum DeepLink {
             // the same screen here - it carries both lists.
             return DeepLinkTarget(.search, .explore)
 
-        case "news":
-            return DeepLinkTarget(.home, second.map { .newsArticle(slug: $0) } ?? .news)
-
         case "bookmarks":
             return DeepLinkTarget(.home, .bookmarks)
 
@@ -207,13 +204,6 @@ enum DeepLink {
             case nil: return DeepLinkTarget(.home, .ambassadors)
             default: return nil
             }
-
-        case "journalist":
-            // /journalist and /journalist/dashboard both land on the
-            // one screen that serves every state. The web article
-            // editor's own URLs are not linked to: an article id is
-            // meaningless without knowing whether it is editable.
-            return DeepLinkTarget(.home, .journalistDashboard)
 
         case "creator":
             // Only /creator/dashboard exists on the web, and it opens on
