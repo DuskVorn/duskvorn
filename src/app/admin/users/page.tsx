@@ -396,7 +396,6 @@ export default function AdminUsers() {
                                 </option>
                               ))}
                             </select>
-                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
