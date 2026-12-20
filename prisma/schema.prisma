@@ -29,6 +29,7 @@ enum Role {
   USER
   MODERATOR
   ADMIN
+  JOURNALIST
 }
 
 enum AmbassadorStatus {
