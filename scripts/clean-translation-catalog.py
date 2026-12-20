@@ -319,7 +319,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             f"only {retired_keys} entries were found"
         )
 
-    # Remove every HELP, News, and journalist translation from all 49 locales.
+    # Remove every retired HELP campaign, News, and journalist translation from all 49 locales; generic support-centre copy remains separate.
     module_keys = {
         key for key in re.findall(r'^\s*"([^"\n]+)"\s*:', region, re.MULTILINE)
         if is_retired_module_translation_key(key)
