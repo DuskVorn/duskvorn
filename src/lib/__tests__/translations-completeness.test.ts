@@ -1975,6 +1975,15 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptions.colStatus",
     "adminSubscriptionDetail.fieldStatus",
     "adminSubscriptionDetail.actorSystem",
+    "adminUsers.colStatus",
+    "transparency.reasonSpam",
+    "help.section.opportunity.title",
+    "help.music.studioHeading",
+    "profile.trustPassportTitle",
+    "stories.video",
+    "nav.shorts",
+    "pricing.supportStandard",
+    "creatorDash.studioTitle",
   ],
   sr: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
