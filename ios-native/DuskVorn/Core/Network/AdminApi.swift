@@ -504,14 +504,14 @@ struct AdminPageResult<Item> {
     let totalPages: Int
 }
 
-// MARK: - Review queues (Ads, Marketplace, Opportunity, HELP campaigns)
+// MARK: - Review queues (Ads, Marketplace, Opportunity)
 
 /// What every "user-submitted content awaiting staff approval" queue
 /// has in common - see `schema.prisma`'s own comment on `Listing`
-/// ("mirrors AdCampaign's moderation shape") and on `HelpCampaign`
+/// ("mirrors AdCampaign's moderation shape") 
 /// ("same ... shape as Listing"). `AdminReviewQueueView`/
 /// `AdminReviewQueueViewModel` are generic over this, so Marketplace,
-/// Opportunity and HELP campaigns - which really are the same screen
+/// Opportunity listings - which really are the same screen
 /// with different fields - share one implementation rather than three
 /// near-identical copies. Ads has extra actions (suspend/resume/cancel)
 /// and its own lifecycle gate, so it gets its own screen instead of
@@ -529,7 +529,7 @@ protocol AdminReviewableItem: Decodable, Identifiable, Equatable where ID == Str
     var reviewDetailLine: String { get }
 }
 
-/// `status=` query value shared by Marketplace/Opportunity/HELP - all
+/// `status=` query value shared by Marketplace/Opportunity - both
 /// three default to `PENDING_REVIEW` and accept `all`. The full set of
 /// terminal/live statuses differs per kind, so this only lists the ones
 /// every review queue actually filters by in practice; a status this
@@ -555,7 +555,7 @@ enum AdminReviewStatusFilter: String, CaseIterable, Identifiable {
     }
 }
 
-/// The three actions `PUT` on a Marketplace/Opportunity/HELP listing
+/// The three actions `PUT` on a Marketplace/Opportunity listing
 /// accepts. `approve`/`reject` only from `PENDING_REVIEW`; `remove`
 /// only from `ACTIVE` - enforced server-side, mirrored client-side so
 /// the right buttons show for the right status (see each route's own
@@ -629,27 +629,6 @@ struct AdminOpportunityListing: AdminReviewableItem {
         parts.append(remote ? "Remote" : (location ?? "On-site"))
         parts.append(isPaid ? (compensationInfo?.isEmpty == false ? compensationInfo! : "Paid") : "Unpaid")
         return parts.joined(separator: " Â· ")
-    }
-}
-
-struct AdminHelpCampaignReview: AdminReviewableItem {
-    let id: String
-    let title: String
-    let category: String
-    let goalAmount: Double?
-    let raisedAmount: Double
-    let currency: String
-    let status: String
-    let rejectionReason: String?
-    let createdAt: Date
-    let organizer: AdminActorRef
-
-    var reviewTitle: String { title }
-    var reviewOwner: AdminActorRef { organizer }
-    var reviewDetailLine: String {
-        let categoryLabel = category.replacingOccurrences(of: "_", with: " ").capitalized
-        guard let goalAmount, goalAmount > 0 else { return categoryLabel }
-        return "\(categoryLabel) Â· \(currency) \(CountFormatting.exact(Int(raisedAmount))) of \(CountFormatting.exact(Int(goalAmount)))"
     }
 }
 
@@ -754,7 +733,7 @@ struct AdminAdsPage: Decodable {
     let totalPages: Int
 }
 
-// MARK: - Withdrawals (Creator + HELP campaign)
+// MARK: - Withdrawals (Creator)
 
 /// What a creator payout and a HELP campaign payout have in common -
 /// see `AdminReviewableItem`'s own doc comment for why this is a
@@ -804,26 +783,6 @@ struct AdminCreatorWithdrawal: AdminWithdrawalRequest {
 
     var withdrawalOwner: AdminActorRef { user }
     var withdrawalDetailLine: String? { nil }
-}
-
-struct AdminHelpCampaignRef: Decodable, Equatable {
-    let id: String
-    let title: String
-}
-
-struct AdminHelpWithdrawal: AdminWithdrawalRequest {
-    let id: String
-    let amount: Double
-    let currency: String
-    let walletAddress: String
-    let status: String
-    let transactionHash: String?
-    let createdAt: Date
-    let organizer: AdminActorRef
-    let campaign: AdminHelpCampaignRef
-
-    var withdrawalOwner: AdminActorRef { organizer }
-    var withdrawalDetailLine: String? { "For: \(campaign.title)" }
 }
 
 // MARK: - Journalists (`/api/admin/journalists`)
