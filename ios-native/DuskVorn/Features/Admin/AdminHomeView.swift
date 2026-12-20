@@ -33,7 +33,7 @@ final class AdminHomeViewModel: ObservableObject {
 /// content-moderation core every staff role (`requireStaff` - ADMIN or
 /// MODERATOR) can already reach on web. The other ~20 admin sections
 /// (financial queues, the review queues for Ads/Marketplace/Opportunity/
-/// HELP/Journalists/Music, Support Tickets, News, Ambassadors, the audit
+/// Journalists/Music, Support Tickets, News, Ambassadors, the audit
 /// log, analytics, storage cleanup) stay web-only for now - see
 /// `ios-native/PARITY.md`.
 ///
@@ -94,9 +94,6 @@ struct AdminHomeView: View {
                 NavigationLink(value: Route.adminOpportunity) {
                     Label { Text(verbatim: "Opportunity") } icon: { Image(systemName: "briefcase") }
                 }
-                NavigationLink(value: Route.adminHelpCampaigns) {
-                    Label { Text(verbatim: "HELP campaigns") } icon: { Image(systemName: "heart") }
-                }
             } header: {
                 Text(verbatim: "Review queues")
             }
@@ -104,9 +101,6 @@ struct AdminHomeView: View {
             Section {
                 NavigationLink(value: Route.adminWithdrawals) {
                     Label { Text(verbatim: "Creator withdrawals") } icon: { Image(systemName: "banknote") }
-                }
-                NavigationLink(value: Route.adminHelpWithdrawals) {
-                    Label { Text(verbatim: "HELP withdrawals") } icon: { Image(systemName: "banknote") }
                 }
             } header: {
                 Text(verbatim: "Payouts")
