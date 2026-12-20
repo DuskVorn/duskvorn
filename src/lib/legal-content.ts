@@ -1581,32 +1581,10 @@ export const HELP_CONFIG: PageConfig = {
       ],
     },
     {
-      id: "aid",
-      number: "16",
-      title: ["help.section.aid.title"],
-      body: [
-        P("help.aid.intro"),
-        P("help.aid.categoriesIntro"),
-        H("help.aid.publishingHeading"),
-        CALLOUT("help.aid.publishingIntro"),
-        CARDS(card(["help.aid.verifiedHowTitle"], ["help.aid.verifiedHowText"])),
-        H("help.aid.campaignHeading"),
-        BULLETS(
-          ["help.aid.campaignC1"],
-          ["help.aid.campaignC2"],
-          ["help.aid.campaignC3"],
-          ["help.aid.campaignC4"]
-        ),
-        H("help.aid.supportingHeading"),
-        P("help.aid.supportingIntro"),
-        CALLOUT("help.aid.reportIntro"),
-      ],
-    },
-    {
       id: "faq",
-      number: "17",
+      number: "16",
       title: ["help.section.faq.title"],
-      body: [{ type: "faq", items: faqItems(36) }],
+      body: [{ type: "faq", items: faqItems(32) }],
     },
   ],
 };
@@ -1749,7 +1727,6 @@ export const INVESTORS_CONFIG: PageConfig = {
           card(["investors.platform.marketplace.title"], ["investors.platform.marketplace.desc"]),
           card(["investors.platform.advertising.title"], ["investors.platform.advertising.desc"]),
           card(["investors.platform.play.title"], ["investors.platform.play.desc"]),
-          card(["investors.platform.news.title"], ["investors.platform.news.desc"]),
           card(["investors.platform.music.title"], ["investors.platform.music.desc"]),
           card(["investors.platform.ambassadors.title"], ["investors.platform.ambassadors.desc"])
         ),
