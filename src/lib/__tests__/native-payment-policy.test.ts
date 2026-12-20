@@ -9,23 +9,21 @@ import {
 import { rejectNativePayment } from "../native-payment-policy.server";
 
 // Regression coverage for the store-remediation policy: Tips, premium-post
-// unlocks, the crypto plan-upgrade request, and Help contributions must be
+// unlocks, the crypto plan-upgrade request, must be
 // blocked when the request originates from the native iOS/Android app, and
 // never blocked on web - see native-payment-policy.ts for the reasoning
 // behind which features are restricted.
 describe("isNativeStoreRestrictedPayment", () => {
-  it("restricts tips, premium-post, plan-upgrade, and help-contribution on native", () => {
+  it("restricts tips, premium-post and plan-upgrade on native", () => {
     expect(isNativeStoreRestrictedPayment("tips", true)).toBe(true);
     expect(isNativeStoreRestrictedPayment("premium-post", true)).toBe(true);
     expect(isNativeStoreRestrictedPayment("plan-upgrade", true)).toBe(true);
-    expect(isNativeStoreRestrictedPayment("help-contribution", true)).toBe(true);
   });
 
   it("never restricts anything on web (isNative = false)", () => {
     expect(isNativeStoreRestrictedPayment("tips", false)).toBe(false);
     expect(isNativeStoreRestrictedPayment("premium-post", false)).toBe(false);
     expect(isNativeStoreRestrictedPayment("plan-upgrade", false)).toBe(false);
-    expect(isNativeStoreRestrictedPayment("help-contribution", false)).toBe(false);
   });
 });
 
@@ -36,7 +34,7 @@ describe("nativePaymentHeaders", () => {
   });
 });
 
-describe("rejectNativePayment (server-side enforcement used by tip/premium-purchase/crypto-payment/help-contribute routes)", () => {
+describe("rejectNativePayment (server-side enforcement used by tip/premium-purchase/crypto-payment routes)", () => {
   it("lets a normal web request through (no native header) - money-moving routes stay usable on web", () => {
     const req = new NextRequest("https://www.duskvorn.com/api/creator/tip", { method: "POST" });
     expect(rejectNativePayment(req)).toBeNull();
