@@ -237,7 +237,6 @@ struct ReportRequest: Encodable {
         // backend field and working web + Android UI but no case here at
         // all - an Opportunity listing and a DuskVorn HELP campaign.
         case opportunity(String)
-        case campaign(String)
         // The remaining four of the route's ten polymorphic targets
         // (src/app/api/reports/route.ts): a PLAY challenge, a DuskVorn Live
         // Audio room, a DuskVorn Live Video room, and one message inside
