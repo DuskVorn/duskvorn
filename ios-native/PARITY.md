@@ -907,16 +907,13 @@ Phase 1 covered the four-screen content-moderation core. **Phase 2a below adds n
 
 ### Admin Console (phase 2a): review queues, payouts, people
 
-Three of these four screens (Marketplace, Opportunity) are
-genuinely one screen with different fields - `schema.prisma`'s own
-comments call HELP's moderation shape a mirror of Listing's, which mirrors
-AdCampaign's. iOS shares one generic implementation
+Marketplace and Opportunity are genuinely one screen with different
+fields. iOS shares one generic implementation
 (`AdminReviewQueueView`/`AdminReviewQueueViewModel<Item>` in
-`Features/Admin/AdminReviewQueueView.swift`) across all three rather than
-three near-copies; Ads keeps its own screen because it has extra actions
+`Features/Admin/AdminReviewQueueView.swift`) across both rather than
+near-copies; Ads keeps its own screen because it has extra actions
 (suspend/resume/cancel) and a real lifecycle gate
-(`src/lib/ads/lifecycle.ts`). Creator and  share a second
-generic implementation (`AdminWithdrawalQueueView`) the same way.
+(`src/lib/ads/lifecycle.ts`). Creator withdrawals have their own queue.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
