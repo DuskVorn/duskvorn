@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 import com.duskvorn.social.mobile.data.SearchRepository
 import com.duskvorn.social.mobile.network.CommunitySummary
 import com.duskvorn.social.mobile.network.ListingSummary
-import com.duskvorn.social.mobile.network.NewsArticleSummary
 import com.duskvorn.social.mobile.network.OpportunitySummary
 import com.duskvorn.social.mobile.network.Post
 import com.duskvorn.social.mobile.network.PollVoteUser
@@ -44,7 +43,6 @@ data class SearchUiState(
     val posts: List<Post> = emptyList(),
     val hashtags: List<TrendingHashtag> = emptyList(),
     val communities: List<CommunitySummary> = emptyList(),
-    val news: List<NewsArticleSummary> = emptyList(),
     val music: List<SearchMusicResult> = emptyList(),
     val opportunities: List<OpportunitySummary> = emptyList(),
     val marketplace: List<ListingSummary> = emptyList(),
@@ -149,7 +147,6 @@ class SearchViewModel(private val repository: SearchRepository) : ViewModel() {
                     posts = emptyList(),
                     hashtags = emptyList(),
                     communities = emptyList(),
-                    news = emptyList(),
                     music = emptyList(),
                     opportunities = emptyList(),
                     marketplace = emptyList(),
@@ -180,7 +177,6 @@ class SearchViewModel(private val repository: SearchRepository) : ViewModel() {
                             posts = r.posts,
                             hashtags = r.hashtags,
                             communities = r.communities,
-                            news = r.news,
                             music = r.music,
                             opportunities = r.opportunities,
                             marketplace = r.marketplace,
