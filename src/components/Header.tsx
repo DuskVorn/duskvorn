@@ -226,11 +226,6 @@ export default function Header() {
       label: t("nav.explore"),
     },
     {
-      href: "/news",
-      icon: Newspaper,
-      label: t("nav.news"),
-    },
-    {
       href: "/marketplace",
       icon: Store,
       label: t("nav.marketplace"),
