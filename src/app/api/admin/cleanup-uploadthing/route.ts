@@ -71,7 +71,6 @@ async function collectReferencedKeys(): Promise<Set<string>> {
     comments,
     messages,
     stories,
-    articles,
     opportunityApplications,
     listings,
     musicArtists,
@@ -85,7 +84,6 @@ async function collectReferencedKeys(): Promise<Set<string>> {
     prisma.comment.findMany({ where: { imageUrl: { not: null } }, select: { imageUrl: true } }),
     prisma.message.findMany({ where: { imageUrl: { not: null } }, select: { imageUrl: true } }),
     prisma.story.findMany({ where: { mediaUrl: { not: null } }, select: { mediaUrl: true } }),
-    prisma.newsArticle.findMany({ where: { coverImage: { not: null } }, select: { coverImage: true } }),
     prisma.opportunityApplication.findMany({
       where: { resumeUrl: { not: null } },
       select: { resumeUrl: true },
@@ -113,7 +111,6 @@ async function collectReferencedKeys(): Promise<Set<string>> {
   comments.forEach((c) => addUrl(c.imageUrl));
   messages.forEach((m) => addUrl(m.imageUrl));
   stories.forEach((s) => addUrl(s.mediaUrl));
-  articles.forEach((a) => addUrl(a.coverImage));
   opportunityApplications.forEach((a) => addUrl(a.resumeUrl));
   listings.forEach((l) => {
     l.imageUrls.forEach(addUrl);
