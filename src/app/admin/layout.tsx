@@ -12,7 +12,6 @@ import {
   Megaphone,
   BellRing,
   DollarSign,
-  Newspaper,
   BadgeCheck,
   HardDrive,
   Scale,
@@ -98,16 +97,6 @@ export default function AdminLayout({
       href: "/admin/posts",
       labelKey: "adminPosts.title",
       icon: FileText,
-    },
-    {
-      href: "/admin/news",
-      labelKey: "nav.news",
-      icon: Newspaper,
-    },
-    {
-      href: "/admin/news-network",
-      label: "DuskVorn News Network",
-      icon: Rss,
     },
     {
       href: "/admin/journalists",
