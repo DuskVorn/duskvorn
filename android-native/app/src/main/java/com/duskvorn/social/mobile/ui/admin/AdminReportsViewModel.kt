@@ -25,7 +25,7 @@ data class AdminReportsUiState(
 /**
  * Ported from src/app/admin/reports/page.tsx - the review queue for the
  * real polymorphic Report model (post/comment/listing/challenge/
- * opportunity/campaign, see AdminApi's own KDoc). Reviewing here only
+ * opportunity, see AdminApi's own KDoc). Reviewing here only
  * records a status/actionType/actionNote on the Report row itself, the
  * same as web - it does not itself delete the reported content or ban
  * anyone, matching the real PUT /admin/reports/{id} route exactly. An
