@@ -59,7 +59,6 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
   const postIds: string[] = [];
   const premiumPostIds: string[] = [];
   const txIds: string[] = [];
-  const helpCampaignIds: string[] = [];
 
   async function createUser(label: string, verifiedSolanaWallet?: string) {
     const user = await prisma.user.create({
