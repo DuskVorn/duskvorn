@@ -80,7 +80,7 @@ import com.duskvorn.social.mobile.util.localizedError
  * already use. No fake results, no separate search index.
  *
  * Advanced Search (Task #2) adds: 8 category tabs (People/Posts/
- * Hashtags/Communities/News/Music/Opportunities/Marketplace), a sort
+ * Hashtags/Communities/Music/Opportunities/Marketplace), a sort
  * dropdown (Relevance/Recent/Most engaged/Trending), a filter panel
  * (date range, language/country, media type, verified/professional/
  * creator), and real cursor-based pagination once a single category is
@@ -97,7 +97,6 @@ fun SearchScreen(
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
     onOpenPlay: () -> Unit,
-    onOpenNews: () -> Unit,
     onOpenShorts: () -> Unit,
     onOpenAi: () -> Unit,
     onOpenComments: (postId: String) -> Unit,
@@ -112,8 +111,7 @@ fun SearchScreen(
     onOpenTrending: () -> Unit = {},
     onOpenExplorePeople: () -> Unit = {},
     onOpenCommunity: (String) -> Unit = {},
-    onOpenNewsArticle: (String) -> Unit = {},
-    onOpenListing: (String) -> Unit = {},
+undefined    onOpenListing: (String) -> Unit = {},
     onOpenOpportunityListing: (String) -> Unit = {},
     onOpenMusicArtist: (String) -> Unit = {},
     onOpenMusicAlbum: (String) -> Unit = {},
@@ -137,7 +135,6 @@ fun SearchScreen(
             onAuthorClick = onAuthorClick,
             onOpenHashtag = onOpenHashtag,
             onOpenCommunity = onOpenCommunity,
-            onOpenNewsArticle = onOpenNewsArticle,
             onOpenListing = onOpenListing,
             onOpenOpportunityListing = onOpenOpportunityListing,
             onOpenMusicArtist = onOpenMusicArtist,
@@ -339,7 +336,6 @@ private fun categoryLabel(category: SearchCategory): String = stringResource(
         SearchCategory.POSTS -> R.string.search_category_posts
         SearchCategory.HASHTAGS -> R.string.search_category_hashtags
         SearchCategory.COMMUNITIES -> R.string.nav_communities
-        SearchCategory.NEWS -> R.string.nav_news
         SearchCategory.MUSIC -> R.string.nav_music
         SearchCategory.OPPORTUNITIES -> R.string.nav_opportunity
         SearchCategory.MARKETPLACE -> R.string.nav_marketplace
