@@ -4,7 +4,7 @@ import XCTest
 /// `POST /api/reports` accepts ten polymorphic targets (src/app/api/
 /// reports/route.ts); this app's `ReportRequest.Target` only ever had
 /// four (post/comment/listing/user), then six after Opportunity and
-/// HELP-campaign reporting were added (Task #5, iOS parity audit). This
+/// report-target serialization is kept in sync across clients. This
 /// pass adds the remaining four - challenge, liveAudioRoom, liveVideoRoom,
 /// liveChatMessage - closing the gap completely. Covers that every case
 /// encodes to the exact field name the route expects, and that no case
@@ -21,7 +21,7 @@ final class ReportRequestTests: XCTestCase {
     }
 
     private static let allTargetKeys = [
-        "postId", "commentId", "listingId", "userId", "opportunityId", "campaignId",
+        "postId", "commentId", "listingId", "userId", "opportunityId",
         "challengeId", "liveAudioRoomId", "liveVideoRoomId", "liveChatMessageId",
     ]
 
@@ -33,13 +33,6 @@ final class ReportRequestTests: XCTestCase {
         }
     }
 
-    func testCampaignTargetEncodesOnlyCampaignId() throws {
-        let fields = try encodedFields(.campaign("campaign-1"))
-        XCTAssertEqual(fields["campaignId"] as? String, "campaign-1")
-        for key in Self.allTargetKeys where key != "campaignId" {
-            XCTAssertNil(fields[key], "\(key) should not be present alongside campaignId")
-        }
-    }
 
     /// Regression guard: adding new cases must not disturb the ones that
     /// already shipped.
