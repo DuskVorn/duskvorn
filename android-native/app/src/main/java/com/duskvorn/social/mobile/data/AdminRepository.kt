@@ -244,21 +244,6 @@ class AdminRepository {
         }
     }
 
-    suspend fun getAdminHelpCampaigns(status: String, page: Int): Result<AdminHelpResponse> = runCatching {
-        ApiClient.adminApi.getAdminHelpCampaigns(status, page)
-    }
-
-    suspend fun reviewHelpCampaign(campaignId: String, action: String, rejectionReason: String?): Result<Unit> {
-        return try {
-            ApiClient.adminApi.reviewHelpCampaign(campaignId, ReviewSubmissionRequest(action, rejectionReason))
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to review this campaign."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
     suspend fun getJournalistProfiles(status: String?, search: String?, page: Int): Result<AdminJournalistsResponse> =
         runCatching { ApiClient.adminApi.getJournalistProfiles(status, search, page) }
 
@@ -507,33 +492,6 @@ class AdminRepository {
     suspend fun rejectWithdrawal(id: String): Result<Unit> {
         return try {
             ApiClient.adminApi.rejectWithdrawal(id)
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to reject this withdrawal."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    // ─── HELP campaign withdrawals (ADMIN only, server-side) ─────────
-    suspend fun getHelpWithdrawals(status: String): Result<List<AdminHelpWithdrawal>> = runCatching {
-        ApiClient.adminApi.getHelpWithdrawals(status)
-    }
-
-    suspend fun approveHelpWithdrawal(id: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.approveHelpWithdrawal(id)
-            Result.success(Unit)
-        } catch (e: HttpException) {
-            Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to approve this withdrawal."))
-        } catch (e: Exception) {
-            Result.failure(Exception(DuskVornErrors.NETWORK))
-        }
-    }
-
-    suspend fun rejectHelpWithdrawal(id: String): Result<Unit> {
-        return try {
-            ApiClient.adminApi.rejectHelpWithdrawal(id)
             Result.success(Unit)
         } catch (e: HttpException) {
             Result.failure(Exception(e.duskvornErrorMessage() ?: "Failed to reject this withdrawal."))
