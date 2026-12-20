@@ -26,7 +26,6 @@ import {
   Settings,
   Users,
   Key,
-  Newspaper,
   Store,
   Gamepad2,
   Briefcase,
@@ -108,7 +107,6 @@ export default function Header() {
       session?.user?.role === "ADMIN" ||
       session?.user?.role === "MODERATOR");
 
-  const isJournalist = isAuthenticated && session?.user?.role === "JOURNALIST";
 
   /*
    * Keep the language handler compatible with whatever Language type
@@ -498,21 +496,6 @@ export default function Header() {
 
                   <span>
                     {t("nav.admin")}
-                  </span>
-                </Link>
-              )}
-
-              {/* Journalist */}
-
-              {isJournalist && (
-                <Link
-                  href="/journalist"
-                  className="flex items-center gap-2 h-11 px-3 rounded-xl text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900"
-                >
-                  <Newspaper className="w-5 h-5" />
-
-                  <span>
-                    {t("nav.journalist")}
                   </span>
                 </Link>
               )}
@@ -1044,32 +1027,6 @@ export default function Header() {
 
                     <span className="flex-1 font-medium">
                       {t("nav.admin")}
-                    </span>
-
-                    <ChevronRight className="w-4 h-4 text-gray-400 rtl:-scale-x-100" />
-                  </Link>
-                </div>
-              )}
-
-              {/* =================================================
-                  JOURNALIST
-              ================================================= */}
-
-              {isJournalist && (
-                <div className="mt-5 pt-5 border-t border-gray-200 dark:border-gray-800">
-                  <p className="px-4 mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-                    {t("nav.journalist")}
-                  </p>
-
-                  <Link
-                    href="/journalist"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-4 px-4 py-3.5 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-                  >
-                    <Newspaper className="w-5 h-5 text-duskvorn-red" />
-
-                    <span className="flex-1 font-medium">
-                      {t("nav.journalistDashboard")}
                     </span>
 
                     <ChevronRight className="w-4 h-4 text-gray-400 rtl:-scale-x-100" />
