@@ -244,19 +244,7 @@ enum OpportunityApplicationStatus {
   WITHDRAWN
 }
 
-// ─── DuskVorn NEWS NETWORK ────────────────────────────────────────────────
-// Enums for the automated editorial system. Deliberately separate from
-// NewsArticleCategory: that enum is the vocabulary of the *human*
-// journalist workflow and is hard-wired into the /news page filters and
-// their translation keys. Widening it to the 25 automation topics would
-// churn that UI (and eleven translation files) for no benefit, so the
-// automation gets its own topic vocabulary and leaves the journalist
-// one untouched.
 
-// How well corroborated a story is. Never inferred optimistically: a
-// story only reaches CONFIRMED when independent sources of sufficient
-// trust agree, and the label is rendered verbatim in the published post
-// so a developing story is never presented as settled fact.
 model User {
   id       String  @id @default(cuid())
   email    String  @unique
@@ -518,7 +506,7 @@ model User {
   // ─── DuskVorn Global Ambassadors ─────────────────────────────────
   // A user's own ambassador application/profile (present only if
   // they have ever applied), same one-model-covers-application-and-
-  // profile shape as journalistProfile above.
+  // profile shape as the user's ambassador profile above.
   ambassadorProfile AmbassadorProfile?
 
   // Ambassador applications this user (an admin/moderator) has reviewed.
