@@ -124,7 +124,7 @@ section is the single place to see the whole pass at a glance.
   `Route.playDuelDetail(id:)` already existing and being used internally
   from `PlayDuelsView`.
 - `ReportRequest.Target` only covered 4 of the backend's 8 polymorphic
-  report targets - Opportunity listings and HELP campaigns had a real
+  report targets - Opportunity listings and  had a real
   backend field and working web + Android UI but no iOS case or entry
   point at all. Added `.opportunity`/`.campaign` plus a toolbar flag
   button on each detail screen, reusing the existing `ReportSheet`.
@@ -534,19 +534,6 @@ what those platforms ship today.
 | Decide on an application | `PUT /api/opportunity/applications/{id}` | ✅ | ✅ | ✅ the route splits by role: an applicant may set only `WITHDRAWN` on their own application, an owner only `REVIEWED`/`ACCEPTED`/`REJECTED`. Each side is offered only its own statuses, so the 403 explaining the rule is never how anyone finds out | IMPLEMENTED |
 | Report a listing | `POST /api/reports` (`opportunityId` - the fifth polymorphic target) | ✅ | ✅ | ✅ toolbar flag button on the detail screen, hidden for the poster's own listing (`ReportRequest.Target.opportunity`, Task #5 fix - the route and the field had existed since the type shipped, but no client-side case or UI ever called it) | IMPLEMENTED |
 
-### DuskVorn HELP (Aid)
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| Browse campaigns | `GET /api/help` (`category`, `needType`, cursor) | ✅ | ✅ | ✅ public; the route serves it without a session | IMPLEMENTED |
-| Category filter | same route, the five `HELP_CATEGORIES` | ✅ | ✅ | ✅ | IMPLEMENTED |
-| Campaign detail | `GET /api/help/{id}`: reading it counts a view for anyone but the organiser | ✅ | ✅ | ✅ gallery, organiser, needs, description, and progress when money is one of the needs | IMPLEMENTED |
-| Offer supplies / skills / time | `POST /api/help/{id}/offer`: accepts exactly those three, refuses `MONEY` | ✅ | ✅ | ✅ one button per need the campaign actually asks for; a money-only campaign gets none rather than a control that cannot work | IMPLEMENTED |
-| **Contribute money** | `POST /api/help/{id}/contribute`: calls `rejectNativePayment()` | ✅ | ⬜ | ❌ **deliberately absent.** Every request from this app carries `x-duskvorn-native-app`, so that route can only refuse it (Apple 3.1.1). A button could produce nothing but that refusal | OUT OF SCOPE (store policy) |
-| Report a campaign | `POST /api/reports` (`campaignId`) | ✅ | ✅ | ✅ toolbar flag button on the campaign screen, hidden for the organizer's own campaign (`ReportRequest.Target.campaign`, Task #5 fix) | IMPLEMENTED |
-| Create a campaign | `POST /api/help`: `organization` badge only | ✅ | ✅ | ⬜ the badge is granted by manual verification off the app, so a composer would refuse almost everyone who opened it. The website's own `help.orgOnlyNote` is shown instead | MISSING (by design) |
-| Raised / goal figures | serialised as decimal strings by `jsonWithDecimals` | ✅ | ✅ | ✅ shown exactly as the server formatted them; a float is derived only for the progress bar's width, never for a figure on screen | IMPLEMENTED |
-
 ### DuskVorn AI
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
@@ -655,7 +642,7 @@ what those platforms ship today.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
-| Report post / comment / listing / opportunity / campaign / bare profile | `POST /api/reports` (six of the route's eight polymorphic targets) | ✅ | ✅ | ✅ `ReportRequest.Target` covers `.post`/`.comment`/`.listing`/`.user`/`.opportunity`/`.campaign` (the last two added Task #5 - previously only four of six were wired, despite web and Android already having Opportunity/HELP-campaign reporting); the site's exact stored reason strings. The remaining two targets (a PLAY challenge, a Live Audio room) have no report UI on **any** platform - see the DuskVorn PLAY and Admin Console tables | IMPLEMENTED |
+| Report post / comment / listing / opportunity / campaign / bare profile | `POST /api/reports` (six of the route's eight polymorphic targets) | ✅ | ✅ | ✅ `ReportRequest.Target` covers `.post`/`.comment`/`.listing`/`.user`/`.opportunity`/`.campaign` (the last two added Task #5 - previously only four of six were wired, despite web and Android already having Opportunity/campaign reporting); the site's exact stored reason strings. The remaining two targets (a PLAY challenge, a Live Audio room) have no report UI on **any** platform - see the DuskVorn PLAY and Admin Console tables | IMPLEMENTED |
 | Report a comment | `POST /api/reports` (`commentId`) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Report a profile (bare account report - harassment, impersonation, fake account) | `POST /api/reports` (`userId` → `reportedUserId`, a seventh polymorphic target distinct from the action-only `targetUserId`) | ✅ | ✅ | ✅ from the profile menu, not offered on your own profile (same guard as Block/Mute) | IMPLEMENTED |
 | Block / unblock | `POST /api/users/{username}/block` | ✅ | ✅ | ✅ toggle from the blocked list | IMPLEMENTED |
@@ -861,7 +848,7 @@ to the DuskVorn design reference:
 | **Navigation menu** (`DuskVornMenuView`) | Every remaining destination, in four groups. A sliding drawer on iPhone, a permanent column on a regular-width iPad. |
 
 **This corrects the previous shell.** Notifications was a sixth tab, and
-ten whole feature areas (Music, Marketplace, Play, Opportunity, Aid,
+ten whole feature areas (Music, Marketplace, Play, Opportunity,
 News, Shorts, AI, Creator Studio, Bookmarks) were reachable only through
 an `ellipsis.circle` overflow menu in Home's toolbar. Ambassadors,
 Journalist, Team, API keys, Music Studio, Charity and Transparency each
@@ -920,7 +907,7 @@ Phase 1 covered the four-screen content-moderation core. **Phase 2a below adds n
 
 ### Admin Console (phase 2a): review queues, payouts, people
 
-Three of these four screens (Marketplace, Opportunity, HELP campaigns) are
+Three of these four screens (Marketplace, Opportunity) are
 genuinely one screen with different fields - `schema.prisma`'s own
 comments call HELP's moderation shape a mirror of Listing's, which mirrors
 AdCampaign's. iOS shares one generic implementation
@@ -928,7 +915,7 @@ AdCampaign's. iOS shares one generic implementation
 `Features/Admin/AdminReviewQueueView.swift`) across all three rather than
 three near-copies; Ads keeps its own screen because it has extra actions
 (suspend/resume/cancel) and a real lifecycle gate
-(`src/lib/ads/lifecycle.ts`). Creator and HELP withdrawals share a second
+(`src/lib/ads/lifecycle.ts`). Creator and  share a second
 generic implementation (`AdminWithdrawalQueueView`) the same way.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
@@ -939,12 +926,12 @@ generic implementation (`AdminWithdrawalQueueView`) the same way.
 | Marketplace: approve/reject/remove | `PUT /api/admin/marketplace/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ approve/reject only from PENDING_REVIEW, remove only from ACTIVE, matching each route's own gate | IMPLEMENTED |
 | Opportunity: review queue | `GET /api/admin/opportunity?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Opportunity: approve/reject/remove | `PUT /api/admin/opportunity/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
-| HELP campaigns: review queue | `GET /api/admin/help?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
-| HELP campaigns: approve/reject/remove | `PUT /api/admin/help/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
+| : review queue | `GET /api/admin/help?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
+| : approve/reject/remove | `PUT /api/admin/help/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Creator withdrawals: queue | `GET /api/admin/withdrawals?status=`: **ADMIN only** | ✅ | ✅ | ✅ unpaginated (the route itself isn't), defaults to PENDING | IMPLEMENTED |
 | Creator withdrawals: approve | `POST /api/admin/withdrawals/{id}/approve`: **ADMIN only** | ✅ | ✅ | ✅ **the confirmation copy states explicitly that this sends a real on-chain USDC transfer from the platform wallet and cannot be recalled** - never undersold as a generic "approve?". The route's rare ambiguous-outcome (202) response is shown as an information alert distinct from an error, matching what the route itself is actually saying ("do not resubmit", not "this failed") | IMPLEMENTED |
 | Creator withdrawals: reject | `POST /api/admin/withdrawals/{id}/reject`: **ADMIN only** | ✅ | ✅ | ✅ confirmed; refunds the reserved amount to the creator's balance | IMPLEMENTED |
-| HELP withdrawals: queue + approve/reject | `GET /api/admin/help-withdrawals`, `POST .../approve`, `POST .../reject`: **ADMIN only** | ✅ | ✅ | ✅ same shape and same explicit on-chain confirmation copy as creator withdrawals | IMPLEMENTED |
+| : queue + approve/reject | `GET /api/admin/help-withdrawals`, `POST .../approve`, `POST .../reject`: **ADMIN only** | ✅ | ✅ | ✅ same shape and same explicit on-chain confirmation copy as creator withdrawals | IMPLEMENTED |
 | Journalists: review queue + search | `GET /api/admin/journalists?status=&search=`: STAFF | ✅ | ✅ | ✅ status filter, debounced search, the PENDING/VERIFIED/REJECTED/SUSPENDED stat counts the route computes | IMPLEMENTED |
 | Journalists: direct grant | `POST /api/admin/journalists {username}`: STAFF | ✅ | ✅ | ✅ by username; the route's own "already verified"/"user not found" messages are shown as given | IMPLEMENTED |
 | Journalists: approve/reject/suspend/restore/remove | `PATCH /api/admin/journalists/{id}` `{action, reason?}`: STAFF | ✅ | ✅ | ✅ `AdminJournalistProfile.availableActions` mirrors the route's own required-status gate per action | IMPLEMENTED |
@@ -1034,7 +1021,7 @@ two rows above.
 
 `src/lib/native-payment-policy.ts` + `.server.ts` reject requests carrying
 `x-duskvorn-native-app: 1` on `/api/creator/tip`, `/api/creator/premium-purchase`,
-`/api/payment/crypto`, and `/api/help/{id}/contribute` with HTTP 403 and code
+`/api/payment/crypto`, and `/api/` with HTTP 403 and code
 `NATIVE_PAYMENT_DISABLED`. The iOS `ApiClient` sends that header on **every**
 request, and the iOS app surfaces none of those four flows. Server-side
 enforcement remains the real boundary; the header is defense in depth.
