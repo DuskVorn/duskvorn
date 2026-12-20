@@ -52,7 +52,6 @@ import {
   History,
   Play,
   Copyright,
-  HeartHandshake,
   UserCheck,
 } from "lucide-react";
 
@@ -1235,64 +1234,6 @@ export default function HelpPage() {
 
           <Link href="/opportunity" className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline">
             {t("help.opportunity.browseLink")}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      ),
-    },
-
-    {
-      id: "aid",
-      number: "16",
-      title: t("help.section.aid.title"),
-      subtitle: t("help.section.aid.subtitle"),
-      icon: HeartHandshake,
-      content: (
-        <div className="space-y-6">
-          <p className="help-text">{t("help.aid.intro")}</p>
-          <p className="help-text">{t("help.aid.categoriesIntro")}</p>
-
-          <div>
-            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
-              {t("help.aid.publishingHeading")}
-            </h3>
-            <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4 mb-4">
-              <div className="flex items-start gap-3">
-                <UserCheck className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
-                <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">{t("help.aid.publishingIntro")}</p>
-              </div>
-            </div>
-            <InfoCard icon={Mail} title={t("help.aid.verifiedHowTitle")} text={t("help.aid.verifiedHowText")} />
-          </div>
-
-          <div>
-            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
-              {t("help.aid.campaignHeading")}
-            </h3>
-            <div className="grid md:grid-cols-2 gap-3">
-              <ChecklistItem text={t("help.aid.campaignC1")} />
-              <ChecklistItem text={t("help.aid.campaignC2")} />
-              <ChecklistItem text={t("help.aid.campaignC3")} />
-              <ChecklistItem text={t("help.aid.campaignC4")} />
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white mb-4">
-              {t("help.aid.supportingHeading")}
-            </h3>
-            <p className="help-text">{t("help.aid.supportingIntro")}</p>
-          </div>
-
-          <div className="rounded-xl border border-duskvorn-red/20 bg-duskvorn-red/5 p-4">
-            <div className="flex items-start gap-3">
-              <Flag className="w-5 h-5 text-duskvorn-red flex-shrink-0" />
-              <p className="text-sm leading-6 text-duskvorn-charcoal/75 dark:text-white/70">{t("help.aid.reportIntro")}</p>
-            </div>
-          </div>
-
-          <Link href="/aid" className="inline-flex items-center gap-2 text-sm font-semibold text-duskvorn-red hover:underline">
-            {t("help.aid.browseLink")}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
