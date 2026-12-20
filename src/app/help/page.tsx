@@ -1332,10 +1332,6 @@ export default function HelpPage() {
           <FaqItem question={t("help.faqSection.q30")} answer={t("help.faqSection.a30")} />
           <FaqItem question={t("help.faqSection.q31")} answer={t("help.faqSection.a31")} />
           <FaqItem question={t("help.faqSection.q32")} answer={t("help.faqSection.a32")} />
-          <FaqItem question={t("help.faqSection.q33")} answer={t("help.faqSection.a33")} />
-          <FaqItem question={t("help.faqSection.q34")} answer={t("help.faqSection.a34")} />
-          <FaqItem question={t("help.faqSection.q35")} answer={t("help.faqSection.a35")} />
-          <FaqItem question={t("help.faqSection.q36")} answer={t("help.faqSection.a36")} />
         </div>
       ),
     },
