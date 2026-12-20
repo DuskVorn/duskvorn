@@ -14,31 +14,6 @@
  */
 
 /**
- * Whether the app should run DuskVorn News cycles itself.
- *
- * On in production, because the GitHub Actions schedule alone does not
- * deliver an hourly cycle (see hourly-runner.ts). Off outside
- * production so `npm run dev` does not start fetching live feeds and
- * spending model calls in the background.
- *
- * NEWS_SCHEDULER=off is the production kill switch and NEWS_SCHEDULER=on
- * enables it locally. Independent of the automation pause in
- * /admin/news-network, which still stops anything being published at
- * all.
- */
-function newsSchedulerEnabled(): boolean {
-  // `next build` also runs with NODE_ENV=production. Next does not call
-  // register() during a build, but a timer started inside a build would
-  // be silent and awkward to diagnose, so this is not left to trust.
-  if (process.env.NEXT_PHASE === "phase-production-build") return false;
-
-  const setting = process.env.NEWS_SCHEDULER;
-  if (setting === "on") return true;
-  if (setting === "off") return false;
-  return process.env.NODE_ENV === "production";
-}
-
-/**
  * Whether this process should periodically reconcile stuck withdrawals
  * (see src/lib/withdrawals.ts and withdrawals-reconcile-runner.ts).
  *
@@ -54,11 +29,6 @@ function withdrawalReconcilerEnabled(): boolean {
 }
 
 export async function register() {
-  if (process.env.NEXT_RUNTIME === "nodejs" && newsSchedulerEnabled()) {
-    const { startHourlyNewsCycles } = await import("@/lib/news/hourly-runner");
-    startHourlyNewsCycles();
-  }
-
   if (process.env.NEXT_RUNTIME === "nodejs" && withdrawalReconcilerEnabled()) {
     const { startWithdrawalReconciliation } = await import("@/lib/withdrawals-reconcile-runner");
     startWithdrawalReconciliation();
