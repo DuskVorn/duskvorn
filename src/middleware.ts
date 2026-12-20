@@ -65,7 +65,6 @@ const PUBLIC_PATHS = [
   "/pricing",
   "/privacy",
   "/terms",
-  "/news",
   "/transparency",
 ];
 
@@ -141,7 +140,6 @@ const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   "hashtag",
   "help",
   "investors",
-  "journalist",
   "lists",
   "live-audio",
   "live-video",
@@ -149,7 +147,6 @@ const RESERVED_TOP_LEVEL_SEGMENTS = new Set([
   "marketplace",
   "messages",
   "music",
-  "news",
   "notifications",
   "onboarding",
   "opportunity",
