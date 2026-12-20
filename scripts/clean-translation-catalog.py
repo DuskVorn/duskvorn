@@ -52,6 +52,23 @@ DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 # Translation-key renames are explicit so code references, all 49 locale
 # dictionaries, and generated iOS resources move together without changing
 # translated values or interpolation placeholders.
+RETIRED_TRANSLATION_EXACT = {
+    "search.noNews", "nav.news", "nav.journalist", "nav.journalistDashboard",
+    "nav.help", "footer.duskVornNews", "footer.becomeJournalist", "footer.helpCenter",
+    "contact.moreHelp", "contact.moreHelpDesc", "contact.helpCenterLabel",
+    "adminDash.manageNews", "verifiedBadge.journalist", "verifiedBadge.newsAutomated",
+}
+RETIRED_TRANSLATION_PREFIXES = (
+    "help.", "adminHelp.", "adminHelpWithdrawals.", "news.", "newsCategory.",
+    "adminNews.", "adminNewsNetwork.", "journalist.", "journalistDash.",
+    "adminJournalists.", "newsError.", "newsNotFound.", "investors.platform.news.",
+)
+
+
+def is_retired_module_translation_key(key: str) -> bool:
+    return key in RETIRED_TRANSLATION_EXACT or key.startswith(RETIRED_TRANSLATION_PREFIXES)
+
+
 KEY_RENAMES = {
     "home.trendingOnZrp": "home.trendingOnDuskVorn",
     "home.openZrpMusic": "home.openDuskVornMusic",
@@ -162,10 +179,15 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         # Otherwise Record<TranslationKey, string> still requires hundreds
         # of keys that the guarded cleanup intentionally deletes.
         type_region, retired_type_keys = re.subn(
-            r'\s*\|\s*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"',
+            r'\\s*\\|\\s*"[^"\\n]*(?:launchpad|faq\\.zrpToken|tokenDetail\\.)[^"\\n]*"',
             "",
             type_region,
             flags=re.IGNORECASE,
+        )
+        type_region, retired_module_type_keys = re.subn(
+            r'\\s*\\|\\s*"([^"\\n]+)"',
+            lambda match: "" if is_retired_module_translation_key(match.group(1)) else match.group(0),
+            type_region,
         )
         source = source[:type_start] + type_region + source[type_end:]
 
@@ -262,7 +284,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # status label still used by announcements is switched to the existing
     # translated adminNewsNetwork.failed key in the two consuming screens.
     region, retired_keys = re.subn(
-        r'^[ \t]*"[^"\n]*(?:launchpad|faq\.zrpToken|tokenDetail\.)[^"\n]*"[ \t]*:[ \t]*[^\n]*(?:\n|$)',
+        r'^[ \\t]*"[^"\\n]*(?:launchpad|faq\\.zrpToken|tokenDetail\\.)[^"\\n]*"[ \\t]*:[ \\t]*[^\\n]*(?:\\n|$)',
         "",
         region,
         flags=re.IGNORECASE | re.MULTILINE,
@@ -271,6 +293,24 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         raise ValueError(
             "expected retired token-launch translation keys to cover all locales; "
             f"only {retired_keys} entries were found"
+        )
+
+    # Remove every HELP, News, and journalist translation from all 49 locales.
+    module_keys = {
+        key for key in re.findall(r'"([^"\\n]+)"', type_region)
+        if is_retired_module_translation_key(key)
+    }
+    for key in module_keys:
+        count = region.count(f'"{key}":')
+        if count != 49:
+            raise ValueError(
+                f"expected retired module key {key} in all 49 locales; found {count}"
+            )
+        region = re.sub(
+            rf'^[ \\t]*"{re.escape(key)}"[ \\t]*:[^\\n]*(?:\\n|$)',
+            "",
+            region,
+            flags=re.MULTILINE,
         )
 
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
@@ -434,6 +474,43 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
     return replacements, changed
 
 
+def clean_android_retired_module_translations() -> list[tuple[Path, str, str]]:
+    """Remove HELP, News and journalist strings from every Android locale."""
+    import subprocess
+
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z", "android-native/app/src/main/res"],
+        cwd=ROOT, check=True, stdout=subprocess.PIPE,
+    ).stdout.split(b"\\0")
+    changed: list[tuple[Path, str, str]] = []
+    retired_name = re.compile(
+        r"^(?:aid_|news_|journalist_|admin_help|admin_journalists|admin_news|"
+        r"nav_news$|nav_journalist$|nav_aid$|nav_help_center$|search_no_news$|"
+        r"admin_dash_review_help$|admin_dash_manage_journalists$|"
+        r"admin_dash_news_network$|admin_dash_process_help_withdrawals$|legal_help$)",
+        re.IGNORECASE,
+    )
+    for raw in tracked:
+        if not raw:
+            continue
+        path = ROOT / raw.decode("utf-8", errors="surrogateescape")
+        if path.name != "strings.xml":
+            continue
+        before = path.read_text(encoding="utf-8")
+        kept: list[str] = []
+        for line in before.splitlines(keepends=True):
+            match = re.match(r'\\s*<string\\s+name="([^"]+)"', line)
+            if match and retired_name.match(match.group(1)):
+                continue
+            if re.match(r"\\s*<!--.*(?:DuskVorn News|DuskVorn Journalist).*-->\\s*$", line, re.IGNORECASE):
+                continue
+            kept.append(line)
+        after = "".join(kept)
+        if after != before:
+            changed.append((path, before, after))
+    return changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -446,12 +523,14 @@ def main() -> int:
     ios_source = IOS_GENERATOR.read_text(encoding="utf-8")
     ios_clean = remove_ios_fallback(ios_source)
     source_replacements, source_changes = clean_legacy_source_references()
+    android_changes = clean_android_retired_module_translations()
 
     changes = (
         (CATALOG, catalog_source, catalog_clean),
         (CONTEXT, context_source, context_clean),
         (IOS_GENERATOR, ios_source, ios_clean),
         *source_changes,
+        *android_changes,
     )
     changed = [path for path, before, after in changes if before != after]
 
