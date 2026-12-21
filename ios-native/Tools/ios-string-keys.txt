@@ -19,9 +19,7 @@ nav.bookmarks
 nav.creatorStudio
 nav.shorts
 nav.discover
-nav.news
 nav.aiAssistant
-nav.help
 nav.opportunity
 nav.play
 play.todaysChallenge
@@ -180,22 +178,6 @@ ai.chat.charityFooter
 ai.chat.poweredByDeepseek
 ai.chat.remainingToday
 ai.chat.errFailedResponse
-news.categoryAll
-news.noNewsTitle
-news.noNewsDesc
-news.featured
-news.viewsCount
-newsCategory.world
-newsCategory.europe
-newsCategory.switzerland
-newsCategory.politics
-newsCategory.business
-newsCategory.technology
-newsCategory.crypto
-newsCategory.science
-newsCategory.sports
-newsCategory.culture
-newsCategory.community
 shorts.noShortsYet
 shorts.like
 shorts.repost
@@ -428,7 +410,6 @@ search.clearFilters
 search.seeAll
 search.noHashtags
 search.noCommunities
-search.noNews
 search.noMusic
 search.noOpportunities
 search.noMarketplace
@@ -1170,64 +1151,7 @@ ambassadors.region.oceania
 ambassadors.region.southAmerica
 
 # The category the iOS enum was missing.
-newsCategory.gaming
 
-# DuskVorn Journalist: dashboard, application, article editor.
-journalist.editor.category
-journalist.editor.content
-journalist.editor.contentPlaceholder
-journalist.editor.coverImage
-journalist.editor.editTitle
-journalist.editor.errCoverUploadFailed
-journalist.editor.errSaveFailed
-journalist.editor.errSubmitRestricted
-journalist.editor.excerpt
-journalist.editor.excerptPlaceholder
-journalist.editor.lockedNotice
-journalist.editor.newTitle
-journalist.editor.rejectedHint
-journalist.editor.rejectedTitle
-journalist.editor.resubmitForReview
-journalist.editor.saveDraft
-journalist.editor.slug
-journalist.editor.slugPlaceholder
-journalist.editor.sourceName
-journalist.editor.sourceUrl
-journalist.editor.statusPendingReview
-journalist.editor.statusPublished
-journalist.editor.submitForReview
-journalist.editor.submitTooltip
-journalist.editor.title
-journalist.editor.titlePlaceholder
-journalist.editor.untitledArticle
-journalist.editor.uploadImage
-journalist.editor.uploading
-journalistDash.becomeSubtitle
-journalistDash.becomeTitle
-journalistDash.createArticle
-journalistDash.errFailedSubmit
-journalistDash.errPitchRequired
-journalistDash.noArticlesYet
-journalistDash.outletLabel
-journalistDash.pendingDesc
-journalistDash.pendingTitle
-journalistDash.pitchLabel
-journalistDash.pitchPlaceholder
-journalistDash.portfolioLabel
-journalistDash.recentArticles
-journalistDash.rejectedNoticeHint
-journalistDash.rejectedNoticeTitle
-journalistDash.statDrafts
-journalistDash.statPendingReview
-journalistDash.statPublished
-journalistDash.statRejected
-journalistDash.statTotalArticles
-journalistDash.statusArchived
-journalistDash.statusDraft
-journalistDash.submitApplication
-journalistDash.suspendedDefaultReason
-journalistDash.suspendedTitle
-journalistDash.title
 
 # Team management and API keys (Business/Enterprise).
 apiKeys.cancel
@@ -1306,7 +1230,6 @@ nav.platform
 nav.account
 nav.openMenu
 nav.closeMenu
-nav.journalistDashboard
 nav.teamManagement
 nav.apiKeys
 footer.supportHeading
@@ -1411,7 +1334,6 @@ lists.errorRemoveMember
 # ── Mission: password visibility toggles, editorial badge (web keys) ─
 auth.showPassword
 auth.hidePassword
-verifiedBadge.newsAutomated
 profile.errLoadPosts
 
 # ── Keys used by the Ambassador/Communities screens (added here because the key list is owned centrally) ─
