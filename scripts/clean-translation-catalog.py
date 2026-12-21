@@ -385,10 +385,12 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         f'"{key}"' for key in sorted(canonical_keys)
     ) + ";"
     type_start = source.find("type TranslationKey =")
-    type_end = source.find(";", type_start)
-    if type_start < 0 or type_end < 0:
-        raise ValueError("TranslationKey union cannot be rebuilt")
-    source = source[:type_start] + rebuilt_type + source[type_end + 1:]
+    # Production source exports the union; compact unit-test fixtures may omit it.
+    if type_start >= 0:
+        type_end = source.find(";", type_start)
+        if type_end < 0:
+            raise ValueError("TranslationKey union cannot be rebuilt")
+        source = source[:type_start] + rebuilt_type + source[type_end + 1:]
     object_start = source.find("{", source.find("export const translations"))
     export_end = source.find("\nexport type { TranslationKey }", object_start)
     if object_start < 0 or export_end < 0:
