@@ -56,6 +56,20 @@ jobs:
       - name: Verify generated iOS localizations are current
         run: python3 ios-native/Tools/generate-localizations.py --check
 
+      - name: Commit validated translation source before dependency installation
+        run: |
+          if git diff --quiet; then
+            echo "Translation catalog source is already clean."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Regenerate clean 49-language translation catalog"
+          git fetch origin "${{ github.event.pull_request.head.ref }}"
+          git rebase FETCH_HEAD
+          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -79,17 +93,3 @@ jobs:
 
       - name: Run translation completeness tests
         run: npx vitest run src/lib/__tests__/translations-completeness.test.ts
-
-      - name: Commit cleaned source to the PR branch
-        run: |
-          if git diff --quiet; then
-            echo "Translation catalog source is already clean."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Clean legacy brand wording from all translation source values"
-          git fetch origin "${{ github.event.pull_request.head.ref }}"
-          git rebase FETCH_HEAD
-          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
