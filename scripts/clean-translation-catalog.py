@@ -351,7 +351,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     source_key = "adminNewsNetwork.failed"
     for code in locale_codes:
         locale_pattern = re.compile(
-            rf'(^  {re.escape(code)}: \{\n)(.*?)(^  \},?$)',
+            rf'^  {re.escape(code)}: \{{\n(.*?)(^  \}},?$)',
             re.MULTILINE | re.DOTALL,
         )
         locale_match = locale_pattern.search(region)
@@ -393,7 +393,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     locale_key_sets: dict[str, set[str]] = {}
     for code in locale_codes:
         locale_pattern = re.compile(
-            rf'^  {re.escape(code)}: \{\n(.*?)(^  \},?$)',
+            rf'^  {re.escape(code)}: \{{\n(.*?)(^  \}},?$)',
             re.MULTILINE | re.DOTALL,
         )
         locale_match = locale_pattern.search(cleaned)
