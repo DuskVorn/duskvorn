@@ -80,16 +80,13 @@ data class DuskVornDrawerActions(
     val goLive: () -> Unit,
     val goCommunities: () -> Unit,
     val goPlay: () -> Unit,
-    val goNews: () -> Unit,
     val goShorts: () -> Unit,
     val goMusic: () -> Unit,
     val goMarketplace: () -> Unit,
     val goOpportunity: () -> Unit,
-    val goAid: () -> Unit,
     val goAmbassadors: () -> Unit,
     val goAi: () -> Unit,
     val goCreatorStudio: () -> Unit,
-    val goJournalist: () -> Unit,
     val goAdmin: () -> Unit,
     val goBookmarks: () -> Unit,
     val goLists: () -> Unit,
@@ -170,7 +167,6 @@ fun DuskVornDrawerContent(
                     DrawerRow(Icons.Filled.Podcasts, R.string.nav_live, onClick = select(actions.goLive)),
                     DrawerRow(Icons.Filled.Groups, R.string.nav_communities, onClick = select(actions.goCommunities)),
                     DrawerRow(Icons.Filled.SportsEsports, R.string.nav_play, onClick = select(actions.goPlay)),
-                    DrawerRow(Icons.Filled.Newspaper, R.string.nav_news, onClick = select(actions.goNews)),
                     DrawerRow(Icons.Filled.VideoLibrary, R.string.nav_shorts, onClick = select(actions.goShorts)),
                     DrawerRow(Icons.Filled.MusicNote, R.string.nav_music, onClick = select(actions.goMusic)),
                 ),
@@ -181,7 +177,6 @@ fun DuskVornDrawerContent(
                 rows = listOf(
                     DrawerRow(Icons.Filled.Store, R.string.nav_marketplace, onClick = select(actions.goMarketplace)),
                     DrawerRow(Icons.Filled.Work, R.string.nav_opportunity, onClick = select(actions.goOpportunity)),
-                    DrawerRow(Icons.Filled.VolunteerActivism, R.string.nav_aid, onClick = select(actions.goAid)),
                     DrawerRow(Icons.Filled.Public, R.string.nav_ambassadors, onClick = select(actions.goAmbassadors)),
                 ),
             )
@@ -190,7 +185,6 @@ fun DuskVornDrawerContent(
                 add(DrawerRow(Icons.Filled.AutoAwesome, R.string.nav_ai, onClick = select(actions.goAi)))
                 add(DrawerRow(Icons.Filled.RocketLaunch, R.string.nav_creator_studio, onClick = select(actions.goCreatorStudio)))
                 if (isJournalist) {
-                    add(DrawerRow(Icons.Filled.Article, R.string.nav_journalist, onClick = select(actions.goJournalist)))
                 }
                 if (isStaff) {
                     add(DrawerRow(Icons.Filled.AdminPanelSettings, R.string.nav_admin, onClick = select(actions.goAdmin)))
