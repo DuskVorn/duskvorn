@@ -319,40 +319,6 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             f"only {retired_keys} entries were found"
         )
 
-    # Preserve the ambassador admin UI by migrating its localized copy from
-    # the parallel journalist admin catalog before the latter is retired.
-    ambassador_migrations = {
-        "adminJournalists.tabPending": "adminAmbassadors.tabPending",
-        "adminJournalists.tabSuspended": "adminAmbassadors.tabSuspended",
-        "adminJournalists.tabRejected": "adminAmbassadors.tabRejected",
-        "adminJournalists.tabAll": "adminAmbassadors.tabAll",
-        "adminJournalists.promptRejectReason": "adminAmbassadors.promptRejectReason",
-        "adminJournalists.backToAdmin": "adminAmbassadors.backToAdmin",
-        "adminJournalists.searchPlaceholder": "adminAmbassadors.searchPlaceholder",
-        "adminJournalists.loading": "adminAmbassadors.loading",
-        "adminJournalists.rejectedPrefix": "adminAmbassadors.rejectedPrefix",
-        "adminJournalists.suspendedPrefix": "adminAmbassadors.suspendedPrefix",
-        "adminJournalists.approve": "adminAmbassadors.approve",
-        "adminJournalists.reject": "adminAmbassadors.reject",
-        "adminJournalists.suspend": "adminAmbassadors.suspend",
-        "adminJournalists.restore": "adminAmbassadors.restore",
-    }
-    for old_key, new_key in ambassador_migrations.items():
-        old_entry = re.search(
-            rf'^([ \t]*)"{re.escape(old_key)}":([^\n]*)$',
-            region,
-            re.MULTILINE,
-        )
-        if not old_entry:
-            raise ValueError(f"cannot preserve localized ambassador label {old_key}")
-        if re.search(rf'^[ \t]*"{re.escape(new_key)}":', region, re.MULTILINE):
-            continue
-        region = (
-            region[:old_entry.end()]
-            + "\n" + old_entry.group(1) + f'"{new_key}":' + old_entry.group(2)
-            + region[old_entry.end():]
-        )
-
     module_keys = {
         key for key in re.findall(r'^\s*"([^"\n]+)"\s*:', region, re.MULTILINE)
         if is_retired_module_translation_key(key)
