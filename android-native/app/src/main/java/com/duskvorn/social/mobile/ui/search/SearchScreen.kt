@@ -111,7 +111,7 @@ fun SearchScreen(
     onOpenTrending: () -> Unit = {},
     onOpenExplorePeople: () -> Unit = {},
     onOpenCommunity: (String) -> Unit = {},
-undefined    onOpenListing: (String) -> Unit = {},
+    onOpenListing: (String) -> Unit = {},
     onOpenOpportunityListing: (String) -> Unit = {},
     onOpenMusicArtist: (String) -> Unit = {},
     onOpenMusicAlbum: (String) -> Unit = {},
