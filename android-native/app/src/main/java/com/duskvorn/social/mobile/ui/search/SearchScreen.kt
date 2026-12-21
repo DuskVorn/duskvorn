@@ -867,8 +867,6 @@ private fun CommunityResultRow(community: CommunitySummary, onClick: () -> Unit)
 }
 
 @Composable
-
-@Composable
 private fun MusicResultRow(item: SearchMusicResult, onClick: () -> Unit) {
     val (title, subtitle) = when (item.kind) {
         "artist" -> (item.displayName ?: "") to null
