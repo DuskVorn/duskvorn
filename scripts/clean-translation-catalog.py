@@ -344,36 +344,6 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
             flags=re.MULTILINE,
         )
 
-    # Preserve the shared announcement status label before retiring the
-    # News Network namespace. Copy each locale's existing translation rather
-    # than introducing English fallbacks or losing localized wording.
-    announcement_key = "adminAnnouncements.statusFailed"
-    source_key = "adminNewsNetwork.failed"
-    for code in locale_codes:
-        locale_pattern = re.compile(
-            rf'^  {re.escape(code)}: \{{\n(.*?)(^  \}},?$)',
-            re.MULTILINE | re.DOTALL,
-        )
-        locale_match = locale_pattern.search(region)
-        if not locale_match:
-            raise ValueError(f"could not locate {code} locale block")
-        locale_body = locale_match.group(2)
-        if f'"{announcement_key}":' in locale_body:
-            continue
-        source_line = re.search(
-            rf'^([ \t]*)"{re.escape(source_key)}":([^\n]*)$',
-            locale_body,
-            re.MULTILINE,
-        )
-        if not source_line:
-            raise ValueError(f"cannot preserve {code}.{announcement_key}: source key is missing")
-        locale_body = (
-            locale_body[:source_line.end()]
-            + "\n" + source_line.group(1) + f'"{announcement_key}":' + source_line.group(2)
-            + locale_body[source_line.end():]
-        )
-        region = region[:locale_match.start(2)] + locale_body + region[locale_match.end(2):]
-
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     values_seen = 0
 
