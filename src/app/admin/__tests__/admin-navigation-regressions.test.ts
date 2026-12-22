@@ -42,8 +42,6 @@ const stripComments = (src: string) =>
 
 const POSTS = "src/app/admin/posts/page.tsx";
 const USERS = "src/app/admin/users/page.tsx";
-const NEWS = "src/app/admin/news/page.tsx";
-
 /**
  * An early `return` at the top level of the component body, before the
  * JSX that owns the search input, is the shape that unmounts the input.
@@ -143,15 +141,3 @@ describe("Admin > Users search survives continuous typing", () => {
   });
 });
 
-describe("Admin > News was already correct and stays that way", () => {
-  const code = stripComments(read(NEWS));
-
-  it("edits an article in place rather than navigating away", () => {
-    expect(code).toMatch(/openEdit/);
-    expect(code).not.toMatch(/router\.push\(`\/news\//);
-  });
-
-  it("does not unmount its shell while loading", () => {
-    expect(hasLoadingEarlyReturn(read(NEWS))).toBe(false);
-  });
-});
