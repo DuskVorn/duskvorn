@@ -2076,6 +2076,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   uk: [
     "press.emailBadge", "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "ads.dashboard.ctr", "trust.outOf100", "play.xp",
+    "group.lastMessagePrefix", // Placeholder-only template ({name}: {msg}); no translatable English words.
+    "music.studio.explicitBadge", // Single-letter international explicit-content marker.
+    "tipModal.charCount", // Numeric placeholder template ({count}/1000), not English prose.
   ],
   fi: [
     "profile.media", "settings.video", "chat.contactVideo", "group.lastMessagePrefix",
