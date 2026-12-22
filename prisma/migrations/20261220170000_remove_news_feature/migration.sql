@@ -18,7 +18,7 @@ ALTER TABLE "User" DROP COLUMN IF EXISTS "isEditorialFeed";
 -- Journalist accounts become ordinary user accounts as the editorial program retires.
 -- Guard the enum rewrite so this SQL can safely be re-run by Railway if a later
 -- pre-deploy step (for example prisma db push) fails after this migration.
-DO $
+DO $$
 BEGIN
   IF EXISTS (
     SELECT 1
@@ -35,7 +35,7 @@ BEGIN
     ALTER TYPE "Role_new" RENAME TO "Role";
     ALTER TABLE "User" ALTER COLUMN "role" SET DEFAULT 'USER'::"Role";
   END IF;
-END $;
+END $$;
 
 DROP TYPE IF EXISTS
   "NewsArticleStatus",
