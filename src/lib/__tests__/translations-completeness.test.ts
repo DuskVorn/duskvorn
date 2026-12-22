@@ -1994,6 +1994,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminUsers.roleModerator", "adminUsers.colStatus", "investors.platform2Title",
     "press.emailBadge", "press.logoLabel", "faq.adminRoles.modLabel",
     "help.section.music.title", "marketplace.heroTitle", "faq.cat.marketPlus",
+    "help.section.opportunity.title", // Established DuskVorn product name.
+    "help.music.studioHeading", // Established Music Studio sub-brand.
+    "adminTicket.statusFieldLabel", // "Status" is a standard Serbian cognate in admin interfaces.
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "stories.video",
     "nav.shorts", "support.ticketDetail.statusLabel", "pricing.support247",
     "ads.dashboard.ctr", "trust.outOf100", "adminSupport.colStatus",
@@ -2001,6 +2004,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.heroTitle", "nav.aiAssistant", "music.shell.studioLabel", "music.duration.minutes",
     "music.studio.explicitBadge", "music.track.columnAlbum", "music.albumDetail.eyebrow",
     "tipModal.charCount",
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established product name
+    "help.music.studioHeading", // "Music Studio" is a product sub-brand name
+    "adminTicket.statusFieldLabel", // "Status" is a standard Serbian cognate
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
     "adminSubscriptions.colStatus",
@@ -2021,6 +2027,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communityCode.e.category1", "investors.platform2Title", "press.emailBadge",
     "press.logoLabel", "press.faviconLabel", "faq.adminRoles.modLabel",
     "help.music.studioHeading", "help.section.music.title", "marketplace.heroTitle",
+    "help.hero.cardStatus", // "ONLINE" is a common international digital-status label in Bosnian UI
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established product name
+    "ads.dashboard.ctr", // CTR is a standard advertising-industry acronym
     "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title",
     "stories.video", "nav.shorts", "support.ticketDetail.statusLabel",
     "trust.outOf100", "shorts.premiumLockedTitle",
@@ -2047,6 +2056,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform.music.title",
     "group.lastMessagePrefix", "investors.platform2Title", "press.emailBadge",
     "help.section.music.title", "marketplace.heroTitle", "faq.cat.marketPlus",
+    "help.section.opportunity.title", // Established DuskVorn product name.
+    "help.music.studioHeading", // Established Music Studio sub-brand.
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "pricing.support247",
     "ads.dashboard.ctr", "trust.outOf100", "play.heroTitle", "play.xp",
     "opportunity.heroTitle", "help.heroTitle", "nav.aiAssistant", "music.shell.studioLabel",
@@ -2065,6 +2076,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   uk: [
     "press.emailBadge", "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "ads.dashboard.ctr", "trust.outOf100", "play.xp",
+    "investors.platform.music.title", // Official DuskVorn Music product label in the investor-facing platform catalogue.
+    "group.lastMessagePrefix", // Placeholder-only template ({name}: {msg}); no translatable English words.
+    "music.studio.explicitBadge", // Single-letter international explicit-content marker.
+    "tipModal.charCount", // Numeric placeholder template ({count}/1000), not English prose.
   ],
   fi: [
     "profile.media", "settings.video", "chat.contactVideo", "group.lastMessagePrefix",
@@ -2074,6 +2089,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "opportunity.typeHackathon", "nav.premium", "music.shell.genrePlaceholder",
     "music.duration.minutes", "music.studio.explicitBadge", "tipModal.charCount",
     "professionalCategory.catering", "professionalCategory.freelancer",
+    "play.vs", // Common international match abbreviation used in Finnish interfaces.
+    "play.xp", // Standard game-experience abbreviation.
+    "opportunity.typeFreelance", // Established loanword used for freelance work.
+    "communities.create.hashtagLabel", // Widely used Finnish digital-media loanword in product interfaces.
   ],
   sk: [
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
