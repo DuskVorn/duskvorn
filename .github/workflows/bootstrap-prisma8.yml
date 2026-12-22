@@ -1,4 +1,4 @@
-name: Bootstrap Prisma 8 contract
+name: Bootstrap Prisma 8 contract (aligned toolchain)
 
 on:
   push:
