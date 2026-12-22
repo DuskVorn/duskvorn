@@ -2092,7 +2092,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "play.vs", // Common international match abbreviation used in Finnish interfaces.
     "play.xp", // Standard game-experience abbreviation.
     "opportunity.typeFreelance", // Established loanword used for freelance work.
-    "communities.create.hashtagLabel", // Commonly used Finnish digital-media loanword.
+    "communities.create.hashtagLabel", // Widely used Finnish digital-media loanword in product interfaces.
   ],
   sk: [
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
