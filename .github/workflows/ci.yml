@@ -33,7 +33,7 @@ on:
       - "README.md"
       - "tailwind.config.js"
       - "prisma/**"
-      - "prisma.config.ts"
+      - "prisma7.config.ts"
       - "server.js"
       - "socket-authz.js"
       - "presence.js"
@@ -51,7 +51,7 @@ on:
       - "docs/**"
       - "public/**"
       - "prisma/**"
-      - "prisma.config.ts"
+      - "prisma7.config.ts"
       - "server.js"
       - "socket-authz.js"
       - "presence.js"
@@ -104,7 +104,7 @@ jobs:
       # it explicitly means a failure here is unambiguous rather than
       # showing up as a thousand "Property does not exist" errors.
       - name: Generate Prisma client
-        run: npx prisma generate
+        run: npx prisma7 generate
 
       - name: Typecheck
         run: npx tsc --noEmit
@@ -180,10 +180,10 @@ jobs:
       # across a `db push` run). The explicit "Generate Prisma client"
       # step below still does the necessary work either way.
       - name: Create the test schema
-        run: npx prisma db push --accept-data-loss
+        run: npx prisma7 db push --accept-data-loss
 
       - name: Generate Prisma client
-        run: npx prisma generate
+        run: npx prisma7 generate
 
       - name: Run tests
         # NO_COLOR so the summary this step's assertion reads is plain
