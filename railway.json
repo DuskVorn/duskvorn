@@ -1,6 +1,6 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
   "deploy": {
-    "preDeployCommand": "npx prisma db execute --file prisma/migrations/20261220150000_remove_help_feature/migration.sql && npx prisma db push"
+    "preDeployCommand": "npx prisma db execute --file prisma/migrations/20261220150000_remove_help_feature/migration.sql && npx prisma db execute --file prisma/migrations/20261220170000_remove_news_feature/migration.sql && npx prisma db push"
   }
 }
