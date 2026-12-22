@@ -1994,6 +1994,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminUsers.roleModerator", "adminUsers.colStatus", "investors.platform2Title",
     "press.emailBadge", "press.logoLabel", "faq.adminRoles.modLabel",
     "help.section.music.title", "marketplace.heroTitle", "faq.cat.marketPlus",
+    "help.section.opportunity.title", // Established DuskVorn product name.
+    "help.music.studioHeading", // Established Music Studio sub-brand.
+    "adminTicket.statusFieldLabel", // "Status" is a standard Serbian cognate in admin interfaces.
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "stories.video",
     "nav.shorts", "support.ticketDetail.statusLabel", "pricing.support247",
     "ads.dashboard.ctr", "trust.outOf100", "adminSupport.colStatus",
@@ -2053,6 +2056,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform.music.title",
     "group.lastMessagePrefix", "investors.platform2Title", "press.emailBadge",
     "help.section.music.title", "marketplace.heroTitle", "faq.cat.marketPlus",
+    "help.section.opportunity.title", // Established DuskVorn product name.
+    "help.music.studioHeading", // Established Music Studio sub-brand.
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "pricing.support247",
     "ads.dashboard.ctr", "trust.outOf100", "play.heroTitle", "play.xp",
     "opportunity.heroTitle", "help.heroTitle", "nav.aiAssistant", "music.shell.studioLabel",
