@@ -2001,6 +2001,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.heroTitle", "nav.aiAssistant", "music.shell.studioLabel", "music.duration.minutes",
     "music.studio.explicitBadge", "music.track.columnAlbum", "music.albumDetail.eyebrow",
     "tipModal.charCount",
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established product name
+    "help.music.studioHeading", // "Music Studio" is a product sub-brand name
+    "adminTicket.statusFieldLabel", // "Status" is a standard Serbian cognate
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
     "adminSubscriptions.colStatus",
