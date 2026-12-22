@@ -65,7 +65,7 @@ export default function HomeMusicTeaser() {
           href="/music"
           className="text-xs font-semibold text-duskvorn-red hover:underline"
         >
-          {t("home.openZrpMusic")}
+          {t("home.openDuskVornMusic")}
         </Link>
       </div>
 

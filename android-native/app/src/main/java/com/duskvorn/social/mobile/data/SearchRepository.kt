@@ -6,7 +6,6 @@ import com.duskvorn.social.mobile.network.CommunitySummary
 import com.duskvorn.social.mobile.network.CreateReportRequest
 import com.duskvorn.social.mobile.network.LikeResponse
 import com.duskvorn.social.mobile.network.ListingSummary
-import com.duskvorn.social.mobile.network.NewsArticleSummary
 import com.duskvorn.social.mobile.network.OpportunitySummary
 import com.duskvorn.social.mobile.network.Post
 import com.duskvorn.social.mobile.network.PollVoteRequest
@@ -129,24 +128,6 @@ class SearchRepository {
         limit: Int? = null,
     ): Result<SearchPage<CommunitySummary>> = runCatching {
         ApiClient.searchApi.searchCommunitiesPage(
-            query = query,
-            sort = sort.wireValue,
-            dateRange = filters.dateRange.wireValue,
-            dateFrom = filters.dateFrom,
-            dateTo = filters.dateTo,
-            cursor = cursor,
-            limit = limit,
-        )
-    }
-
-    suspend fun searchNewsPage(
-        query: String,
-        sort: SearchSort,
-        filters: SearchFilters,
-        cursor: String?,
-        limit: Int? = null,
-    ): Result<SearchPage<NewsArticleSummary>> = runCatching {
-        ApiClient.searchApi.searchNewsPage(
             query = query,
             sort = sort.wireValue,
             dateRange = filters.dateRange.wireValue,

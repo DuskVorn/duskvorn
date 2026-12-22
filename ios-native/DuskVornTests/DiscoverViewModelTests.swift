@@ -1,5 +1,5 @@
 import XCTest
-@testable import DuskVornSocial
+@testable import DuskVorn
 
 /// Coverage for `DiscoverViewModel` (the vertical video feed, `GET
 /// /api/discover`) - pagination, optimistic like/repost/save/follow, and

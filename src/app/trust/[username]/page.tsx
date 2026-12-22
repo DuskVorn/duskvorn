@@ -521,7 +521,7 @@ export default function TrustPassportPage(
               </div>
 
               <div className="text-xs text-gray-500 dark:text-gray-400">
-                {t("trust.statOnZrp")}
+                {t("trust.statOnDuskVorn")}
               </div>
             </div>
           </div>

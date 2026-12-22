@@ -1,5 +1,5 @@
 import XCTest
-@testable import DuskVornSocial
+@testable import DuskVorn
 
 /// `DeepLink.swift` had no test coverage at all before this (Task #5,
 /// iOS parity audit) despite being a from-scratch URL parser with real

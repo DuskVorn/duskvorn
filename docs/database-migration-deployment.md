@@ -1,5 +1,8 @@
 # Database migration & deployment safety (P0-B audit)
 
+> **2026-12-20 update — retired HELP subsystem.** The current branch supersedes the earlier migration discussion below for this specific deletion. `railway.json` now runs the idempotent, reviewed SQL at `prisma/migrations/20261220150000_remove_help_feature/migration.sql` using `prisma db execute`, then runs `prisma db push`. This removes only HELP-owned tables and HELP-only report, notification and consumed-payment rows before syncing the schema without `--accept-data-loss`. It does not reset the database or touch unrelated platform data. The previous statements describing the pre-deploy command as `prisma migrate deploy` are historical and no longer describe the active config.
+
+
 Audit of how the Prisma schema reaches production and what happens when a
 migration is added, fails, or runs against a database in an unknown state.
 Every conclusion below is tagged with how it was established:
@@ -38,7 +41,7 @@ Every conclusion below is tagged with how it was established:
 - **The only documented migration step is a manual, human-run command** in
   `README.md:438` (`npx prisma migrate deploy`, part of the *local dev
   setup* instructions, not a production runbook) and
-  `README-DUSKVORN-MUSIC.md:26`. `docs/duskvorn-news-network.md:128` documents a
+  `README-DUSKVORN-MUSIC.md:26`. a
   production requirement as **"`prisma migrate deploy` (or `db push`)"**:
   i.e. the two are treated as interchangeable in existing project
   documentation. Section 3 below shows why that is dangerous.
@@ -95,7 +98,7 @@ Database error: ERROR: relation "User" does not exist
 schema on a truly fresh database.** It only ever "worked" on top of a
 database that already had the ~73 tables the migrations don't create,
 which is only possible if those tables were created some other way (most
-likely `prisma db push`, which `docs/duskvorn-news-network.md` itself lists as
+likely `prisma db push`, which the repository documentation itself lists as
 an accepted alternative to `migrate deploy`).
 
 That fact produces two mutually exclusive possibilities for what

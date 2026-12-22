@@ -11,7 +11,6 @@ enum SearchCategory: String, CaseIterable, Identifiable {
     case posts
     case hashtags
     case communities
-    case news
     case music
     case opportunities
     case marketplace
@@ -29,7 +28,6 @@ enum SearchCategory: String, CaseIterable, Identifiable {
         case .posts: return "posts"
         case .hashtags: return "hashtags"
         case .communities: return "communities"
-        case .news: return "news"
         case .music: return "music"
         case .opportunities: return "opportunities"
         case .marketplace: return "marketplace"
@@ -43,7 +41,6 @@ enum SearchCategory: String, CaseIterable, Identifiable {
         case .posts: return .searchPostsTab
         case .hashtags: return .searchHashtagsTab
         case .communities: return .navCommunities
-        case .news: return .navNews
         case .music: return .navMusic
         case .opportunities: return .navOpportunity
         case .marketplace: return .navMarketplace

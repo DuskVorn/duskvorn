@@ -233,11 +233,7 @@ struct ReportRequest: Encodable {
         // account) with no single post/comment/listing attached - see
         // the backend's reportedUserId field in prisma/schema.prisma.
         case user(String)
-        // Two more of the route's ten polymorphic targets that had a
-        // backend field and working web + Android UI but no case here at
-        // all - an Opportunity listing and a DuskVorn HELP campaign.
         case opportunity(String)
-        case campaign(String)
         // The remaining four of the route's ten polymorphic targets
         // (src/app/api/reports/route.ts): a PLAY challenge, a DuskVorn Live
         // Audio room, a DuskVorn Live Video room, and one message inside
@@ -263,7 +259,6 @@ struct ReportRequest: Encodable {
         case .listing(let id): try container.encode(id, forKey: .listingId)
         case .user(let id): try container.encode(id, forKey: .userId)
         case .opportunity(let id): try container.encode(id, forKey: .opportunityId)
-        case .campaign(let id): try container.encode(id, forKey: .campaignId)
         case .challenge(let id): try container.encode(id, forKey: .challengeId)
         case .liveAudioRoom(let id): try container.encode(id, forKey: .liveAudioRoomId)
         case .liveVideoRoom(let id): try container.encode(id, forKey: .liveVideoRoomId)
@@ -274,7 +269,7 @@ struct ReportRequest: Encodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case postId, commentId, listingId, userId, opportunityId, campaignId
+        case postId, commentId, listingId, userId, opportunityId
         case challengeId, liveAudioRoomId, liveVideoRoomId, liveChatMessageId
         case reason, details
     }

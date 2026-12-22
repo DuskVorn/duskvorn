@@ -40,8 +40,6 @@ const ORPHAN_GRACE_PERIOD_MS = 24 * 60 * 60 * 1000; // 24 hours
 // model/field(s) listed below:
 //   postMedia       -> Post.imageUrl, Post.imageUrls
 //   listingMedia     -> Listing.imageUrls, Listing.videoUrl,
-//                        HelpCampaign.imageUrls, HelpCampaign.proofUrls
-//                        (HELP campaign creation reuses this route)
 //   newsCoverImage   -> NewsArticle.coverImage
 //   avatar           -> User.avatarUrl
 //   banner           -> User.coverUrl
@@ -73,10 +71,8 @@ async function collectReferencedKeys(): Promise<Set<string>> {
     comments,
     messages,
     stories,
-    articles,
     opportunityApplications,
     listings,
-    helpCampaigns,
     musicArtists,
     musicAlbums,
     musicTracks,
@@ -88,13 +84,11 @@ async function collectReferencedKeys(): Promise<Set<string>> {
     prisma.comment.findMany({ where: { imageUrl: { not: null } }, select: { imageUrl: true } }),
     prisma.message.findMany({ where: { imageUrl: { not: null } }, select: { imageUrl: true } }),
     prisma.story.findMany({ where: { mediaUrl: { not: null } }, select: { mediaUrl: true } }),
-    prisma.newsArticle.findMany({ where: { coverImage: { not: null } }, select: { coverImage: true } }),
     prisma.opportunityApplication.findMany({
       where: { resumeUrl: { not: null } },
       select: { resumeUrl: true },
     }),
     prisma.listing.findMany({ select: { imageUrls: true, videoUrl: true } }),
-    prisma.helpCampaign.findMany({ select: { imageUrls: true, proofUrls: true } }),
     prisma.musicArtist.findMany({ select: { avatarUrl: true, bannerUrl: true } }),
     prisma.musicAlbum.findMany({ select: { coverUrl: true, coverKey: true } }),
     prisma.musicTrack.findMany({ select: { audioUrl: true, audioKey: true, coverUrl: true, coverKey: true } }),
@@ -117,15 +111,10 @@ async function collectReferencedKeys(): Promise<Set<string>> {
   comments.forEach((c) => addUrl(c.imageUrl));
   messages.forEach((m) => addUrl(m.imageUrl));
   stories.forEach((s) => addUrl(s.mediaUrl));
-  articles.forEach((a) => addUrl(a.coverImage));
   opportunityApplications.forEach((a) => addUrl(a.resumeUrl));
   listings.forEach((l) => {
     l.imageUrls.forEach(addUrl);
     addUrl(l.videoUrl);
-  });
-  helpCampaigns.forEach((c) => {
-    c.imageUrls.forEach(addUrl);
-    c.proofUrls.forEach(addUrl);
   });
   musicArtists.forEach((a) => {
     addUrl(a.avatarUrl);

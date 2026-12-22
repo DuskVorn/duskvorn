@@ -38,7 +38,6 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/search (integration, real Postgre
   const communityIds: string[] = [];
   const listingIds: string[] = [];
   const opportunityIds: string[] = [];
-  const newsArticleIds: string[] = [];
   const musicArtistIds: string[] = [];
   const musicTrackIds: string[] = [];
   const premiumPostIds: string[] = [];
@@ -76,7 +75,6 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/search (integration, real Postgre
     await prisma.post.deleteMany({ where: { id: { in: postIds } } });
     await prisma.musicTrack.deleteMany({ where: { id: { in: musicTrackIds } } });
     await prisma.musicArtist.deleteMany({ where: { id: { in: musicArtistIds } } });
-    await prisma.newsArticle.deleteMany({ where: { id: { in: newsArticleIds } } });
     await prisma.opportunityListing.deleteMany({ where: { id: { in: opportunityIds } } });
     await prisma.listing.deleteMany({ where: { id: { in: listingIds } } });
     await prisma.communityMember.deleteMany({ where: { communityId: { in: communityIds } } });
@@ -328,38 +326,6 @@ describe.skipIf(!hasRealDatabaseUrl)("GET /api/search (integration, real Postgre
     });
   });
 
-  describe("News", () => {
-    it("⚠️ SECURITY: only returns a PUBLISHED article, never a DRAFT one", async () => {
-      const journalist = await createUser(`journalist${runId}`);
-      const published = await prisma.newsArticle.create({
-        data: {
-          title: `Published Story ${runId}`,
-          slug: `published-story-${runId}`,
-          content: "body",
-          authorId: journalist.id,
-          status: "PUBLISHED",
-          publishedAt: new Date(),
-        },
-      });
-      const draft = await prisma.newsArticle.create({
-        data: {
-          title: `Draft Story ${runId}`,
-          slug: `draft-story-${runId}`,
-          content: "body",
-          authorId: journalist.id,
-          status: "DRAFT",
-        },
-      });
-      newsArticleIds.push(published.id, draft.id);
-      getServerSession.mockResolvedValueOnce(null);
-
-      const res = await GET(req({ q: `Story ${runId}`, type: "news" }));
-      const body = await res.json();
-      const ids = body.results.map((a: { id: string }) => a.id);
-      expect(ids).toContain(published.id);
-      expect(ids).not.toContain(draft.id);
-    });
-  });
 
   describe("Opportunities", () => {
     it("⚠️ SECURITY: only returns an ACTIVE listing, never one PENDING_REVIEW", async () => {

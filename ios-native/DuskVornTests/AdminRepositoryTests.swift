@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Captures the single most recent request `ApiClient` sent, and answers
 /// it with a scripted response, without touching the network.

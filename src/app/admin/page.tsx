@@ -15,7 +15,6 @@ import {
   CheckCircle,
   CreditCard,
   Ticket,
-  Newspaper,
   Radio,
   Video,
   BellRing,
@@ -376,17 +375,6 @@ export default function AdminDashboard() {
 
               <span>{t("adminDash.managePosts")}</span>
             </Link>
-
-            {/* NEWS */}
-            <Link
-              href="/admin/news"
-              className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-gray-700 transition hover:bg-red-50 hover:text-red-600 dark:text-gray-300 dark:hover:bg-red-950/30 dark:hover:text-red-400"
-            >
-              <Newspaper className="h-5 w-5 text-red-500" />
-
-              <span>{t("adminDash.manageNews")}</span>
-            </Link>
-
             {/* Reports */}
             <Link
               href="/admin/reports"

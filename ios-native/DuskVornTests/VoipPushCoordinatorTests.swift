@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Coverage for `VoipPushCoordinator`'s VoIP-token lifecycle - the same
 /// register/unregister-on-sign-out contract as `PushCoordinatorTests`,

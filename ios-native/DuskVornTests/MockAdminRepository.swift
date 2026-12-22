@@ -1,5 +1,5 @@
 import Foundation
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// A scriptable stand-in for `AdminRepository`, used by the admin
 /// ViewModel tests so they exercise paging/mutation/error-handling logic
@@ -148,12 +148,6 @@ final class MockAdminRepository: AdminRepositoryProtocol, @unchecked Sendable {
     func reviewOpportunityListing(id: String, action: AdminReviewAction, rejectionReason: String?) async throws {
         if let reviewQueueError { throw reviewQueueError }
     }
-    func helpCampaigns(status: AdminReviewStatusFilter, page: Int) async throws -> AdminPageResult<AdminHelpCampaignReview> {
-        AdminPageResult(items: [], total: 0, page: 1, totalPages: 1)
-    }
-    func reviewHelpCampaign(id: String, action: AdminReviewAction, rejectionReason: String?) async throws {
-        if let reviewQueueError { throw reviewQueueError }
-    }
 
     func adCampaigns(status: AdminAdStatusFilter, page: Int) async throws -> AdminPageResult<AdminAdCampaign> {
         AdminPageResult(items: [], total: 0, page: 1, totalPages: 1)
@@ -165,9 +159,6 @@ final class MockAdminRepository: AdminRepositoryProtocol, @unchecked Sendable {
     func creatorWithdrawals(status: AdminWithdrawalStatusFilter) async throws -> [AdminCreatorWithdrawal] { [] }
     func approveCreatorWithdrawal(id: String) async throws -> ApiResult { .success }
     func rejectCreatorWithdrawal(id: String) async throws {}
-    func helpWithdrawals(status: AdminWithdrawalStatusFilter) async throws -> [AdminHelpWithdrawal] { [] }
-    func approveHelpWithdrawal(id: String) async throws -> ApiResult { .success }
-    func rejectHelpWithdrawal(id: String) async throws {}
 
     func journalists(status: AdminJournalistStatusFilter, search: String, page: Int) async throws -> AdminJournalistsPage {
         AdminJournalistsPage(profiles: [], counts: [:], pagination: .init(page: 1, totalPages: 1, total: 0))

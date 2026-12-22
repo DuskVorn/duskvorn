@@ -200,7 +200,7 @@ export default function AIChat() {
                 onClick={() => setInput("What is DuskVorn?")}
                 className="px-3 py-1.5 text-xs bg-gray-100 dark:bg-gray-800 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition"
               >
-                {t("ai.chat.suggestionWhatIsZrp")}
+                {t("ai.chat.suggestionWhatIsDuskVorn")}
               </button>
               <button
                 onClick={() => setInput("Write a post about charity")}

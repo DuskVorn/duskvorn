@@ -15,7 +15,6 @@ struct SearchResults: Decodable, Equatable {
     let posts: [Post]
     let hashtags: [TrendingHashtag]
     let communities: [Community]
-    let news: [NewsArticle]
     let music: [SearchMusicResult]
     let opportunities: [Opportunity]
     let marketplace: [Listing]
@@ -29,7 +28,6 @@ struct SearchResults: Decodable, Equatable {
         posts: [Post],
         hashtags: [TrendingHashtag] = [],
         communities: [Community] = [],
-        news: [NewsArticle] = [],
         music: [SearchMusicResult] = [],
         opportunities: [Opportunity] = [],
         marketplace: [Listing] = [],
@@ -39,7 +37,6 @@ struct SearchResults: Decodable, Equatable {
         self.posts = posts
         self.hashtags = hashtags
         self.communities = communities
-        self.news = news
         self.music = music
         self.opportunities = opportunities
         self.marketplace = marketplace
@@ -52,7 +49,6 @@ struct SearchResults: Decodable, Equatable {
         posts = try container.decodeIfPresent([Post].self, forKey: .posts) ?? []
         hashtags = try container.decodeIfPresent([TrendingHashtag].self, forKey: .hashtags) ?? []
         communities = try container.decodeIfPresent([Community].self, forKey: .communities) ?? []
-        news = try container.decodeIfPresent([NewsArticle].self, forKey: .news) ?? []
         music = try container.decodeIfPresent([SearchMusicResult].self, forKey: .music) ?? []
         opportunities = try container.decodeIfPresent([Opportunity].self, forKey: .opportunities) ?? []
         marketplace = try container.decodeIfPresent([Listing].self, forKey: .marketplace) ?? []
@@ -60,7 +56,7 @@ struct SearchResults: Decodable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case users, posts, hashtags, communities, news, music, opportunities, marketplace, sort
+        case users, posts, hashtags, communities, music, opportunities, marketplace, sort
     }
 
     /// Only reflects users/posts - the two categories the plain users/
@@ -172,7 +168,6 @@ protocol SearchRepositoryProtocol: Sendable {
     func searchPostsCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<Post>
     func searchHashtagsCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<TrendingHashtag>
     func searchCommunitiesCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<Community>
-    func searchNewsCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<NewsArticle>
     func searchMusicCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<SearchMusicResult>
     func searchOpportunitiesCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<Opportunity>
     func searchMarketplaceCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<Listing>
@@ -221,10 +216,6 @@ struct SearchRepository: SearchRepositoryProtocol {
 
     func searchCommunitiesCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String? = nil) async throws -> SearchPage<Community> {
         try await client.send(Self.categoryEndpoint("communities", query: query, sort: sort, filters: filters, cursor: cursor, includeMedia: false, includeCommunity: false, includePersonFilters: false))
-    }
-
-    func searchNewsCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String? = nil) async throws -> SearchPage<NewsArticle> {
-        try await client.send(Self.categoryEndpoint("news", query: query, sort: sort, filters: filters, cursor: cursor, includeMedia: false, includeCommunity: false, includePersonFilters: false))
     }
 
     func searchMusicCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String? = nil) async throws -> SearchPage<SearchMusicResult> {

@@ -34,8 +34,6 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [DuskVorn Music](#duskvorn-music)
 - [Creator Studio](#creator-studio)
 - [DuskVorn AI](#duskvorn-ai)
-- [DuskVorn News Network](#duskvorn-news-network)
-- [DuskVorn Help](#duskvorn-help)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
 - [Geography, discovery and analytics](#geography-discovery-and-analytics)
@@ -139,7 +137,7 @@ You" feed and Trending also carry an opt-in country signal: see
 [Geography, discovery and analytics](#geography-discovery-and-analytics).
 
 **Advanced Search** (`GET /api/search`, `src/lib/search/`) covers eight
-categories in one contract: people, posts, hashtags, communities, news,
+categories in one contract: people, posts, hashtags, communities,
 music, opportunities and marketplace listings, each backed by a real
 Prisma model (no fabricated entity), with filters, sort options and
 cursor pagination. Web, Android and iOS were all rebuilt against this
@@ -318,48 +316,6 @@ server-side.
 
 ---
 
-## DuskVorn News Network
-
-An automated editorial system that publishes concise original news
-summaries through openly labelled DuskVorn news desks, such as DuskVorn
-News World, DuskVorn News Switzerland and DuskVorn Travel.
-
-Each desk is a normal DuskVorn account flagged as an editorial feed, so news
-posts can be followed, liked, commented on, reposted, reported and
-moderated exactly like any other post. None of them impersonates a
-person: they are named as DuskVorn desks, they say in their own bios that they
-are automated, they carry a distinct editorial badge, and they have no
-password, so no sign-in flow can authenticate as one.
-
-The pipeline polls publishers' own syndication feeds (obeying robots.txt,
-using conditional GETs, backing off on failure), collapses the same event
-reported by several outlets into one story with several attributions,
-writes an original summary (never a copy of an article) and publishes
-it with the source named and linked. Travel news is produced natively in
-English, French, German and Italian.
-
-Nothing is ever invented: every generated summary is validated against
-the source material for unsupported figures, fabricated quotations and
-model-written links, and a summary that fails is discarded rather than
-published. A cycle with no qualifying news publishes nothing.
-
-Administrators control the system from `/admin/news-network`: pause and
-resume, enable feeds and sources one at a time, inspect the source
-material behind every summary, publish corrections, and take posts down.
-
-Full documentation, including pilot activation steps, is in
-[`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md).
-
----
-
-## DuskVorn Help
-
-DuskVorn Help is a community support layer inside the platform. It allows users
-and communities to discover assistance campaigns, contribute to them, offer
-help, report inappropriate campaign content, and request withdrawals for a
-campaign.
-
----
 
 ## Opportunities
 
@@ -571,8 +527,8 @@ DeepSeek, accessed through the OpenAI-compatible SDK
 ### Blockchain
 
 Solana (`@solana/web3.js`, `@solana/spl-token`) with USDC support, used for
-tips, premium-post purchases, Help contributions, plan upgrade requests,
-creator/campaign withdrawal approvals, and DuskVorn Live coin purchases. On-chain
+tips, premium-post purchases, plan upgrade requests,
+creator withdrawal approvals, and DuskVorn Live coin purchases. On-chain
 transactions are verified independently server-side. This functionality is
 maintained separately from the core social experience and can evolve
 independently.
@@ -875,7 +831,7 @@ is not counted there as implementation.
 ### Payments in the native apps
 
 Certain crypto-payment surfaces (tips, the crypto plan-upgrade flow,
-premium-post purchase and Help contributions) are disabled inside the
+premium-post purchase) are disabled inside the
 native apps, conservatively, to stay within Apple and Google store payment
 policy. The restriction is applied both by hiding the triggering UI and by
 rejecting the request server-side. Marketplace and creator withdrawals are
@@ -888,7 +844,7 @@ withdrawal is a payout rather than a purchase.
 
 - **Server-side authorization.** Every protected route checks the session
   server-side. Client-supplied signals are never the security boundary.
-- **Sanitize at write time.** User- and journalist-authored HTML is
+- **Sanitize at write time.** User-authored HTML is
   sanitized against a strict allowlist before it is stored, so every
   consumer receives safe content.
 - **Rate limit sensitive endpoints.** Redis-backed limiting with a
@@ -981,7 +937,7 @@ they are not automatically released when the web application is published.
 
 - `android-native/` is set for DuskVorn's first public marketing
   version, `1.0.0`. Its internal Google Play `versionCode` is `36`,
-  because the same application ID has prior ZRP-era/testing upload history
+  because the same application ID has prior pre-rebrand/testing upload history
   and Play requires this number to increase monotonically. The internal
   code is not the user-facing app version.
 - `ios-native/` is already set to `MARKETING_VERSION 1.0.0` and
@@ -1020,7 +976,6 @@ Full terms: [LICENSE](LICENSE).
 - [CONTRIBUTING.md](CONTRIBUTING.md): development workflow
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): participation standards
 - [CHANGELOG.md](CHANGELOG.md): notable changes over time
-- [`docs/duskvorn-news-network.md`](docs/duskvorn-news-network.md): DuskVorn News
   Network architecture and operations
 - [`docs/database-migration-deployment.md`](docs/database-migration-deployment.md):
   database migration/deployment procedure

@@ -30,10 +30,6 @@ import { translations, SUPPORTED_LANGUAGES } from "@/lib/translations";
 type Dict = Record<string, string>;
 const asDict = (d: unknown) => d as Dict;
 
-// Launchpad has been retired. Its orphaned catalog entries are not shipped UI.
-// Keep key-set parity, but exclude these dead keys from translation-quality gates.
-const isRetiredTranslationKey = (key: string) => /launchpad/i.test(key);
-
 const englishDict = asDict(translations.en);
 const englishKeys = Object.keys(englishDict);
 
@@ -119,17 +115,7 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   // - none of which translate - the exact same pattern as the JPEG/MP4
   // format lists above.
   "Web, PWA, Android, iOS",
-  // tokenDetail.* venue-identity badge): deliberately shipped as an
-  // accurate English fallback rather than a mechanically-translated string
-  // that could misstate DuskVorn's real on-chain fee model or a token's real
-  // origin - "accurate in English" over "wrong in the user's own
-  // language", same policy already applied elsewhere in this file. Revisit
-  // once these get real per-language review.
-  "Launch a token on DuskVorn's own bonding curve - tradable immediately, no liquidity needed upfront. DuskVorn charges a creation fee and a small protocol fee on every buy/sell, enforced entirely on-chain.",
-  "DuskVorn's creation fee and trading fees are enforced on-chain and shown above before you confirm - never a surprise after the fact.",
-  "Launched on DuskVorn",
-  "Launched on Pump.fun (legacy)",
-  "DuskVorn direct mint",
+
 ]);
 
 /**
@@ -162,13 +148,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.traction.heading",
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "action.message",
-    "adminJournalists.portfolio",
-    "adminNews.colActions",
-    "adminNews.colArticle",
-    "adminNews.colDate",
-    "adminNews.urlPlaceholder",
     "adminReports.action",
     "adminReports.total",
     "adminSupport.colTicket",
@@ -218,7 +198,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.formatsVal",
     "faq.questionsCount",
     "faq.whatIsMarketPlus.p1Bold",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "footer.contact",
     "footer.faq",
     "help.contributionsCount",
@@ -233,7 +213,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.statusActive",
     "investors.platform2Title",
     "investors.type4",
-    "journalistDash.portfolioPlaceholder",
     "marketplace.description",
     "marketplace.heroTitle",
     "marketplace.photos",
@@ -258,11 +237,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.messages",
     "nav.notifications",
     "nav.premium",
-    "news.source",
-    "newsCategory.crypto",
-    "newsCategory.culture",
-    "newsCategory.europe",
-    "newsCategory.science",
     "notifications.title",
     "opportunity.descriptionLabel",
     "opportunity.externalUrlPlaceholder",
@@ -307,7 +281,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.nav.introduction",
     "tipModal.charCount",
     "transparency.reasonSpam",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
     // "vote"/"votes" and "Mentions" are the actual French words for
     // these concepts (regular -s plural, same spelling as English) -
@@ -316,14 +290,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "poll.totalVotePlural",
     "poll.optionVoteCount",
     "emailPreferences.prefMentions",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.sourceHealth",
-    "adminNewsNetwork.tabSources",
-    "adminNewsNetwork.tabPublications",
-    "adminNewsNetwork.sourcesUnit",
     "adminSubscriptions.colActions",
     "adminSubscriptionDetail.colDate",
-    "adminNewsNetwork.scoreLabel",
   ],
   de: [
     "adminLiveGifts.colAnimation", // "Animation" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -338,8 +306,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform.marketplace.title",
     "investors.traction.heading",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.urlPlaceholder",
     "adminStorage.statInUploadThing",
     "adminUsers.badgeTeam",
     "adminUsers.planBusiness",
@@ -380,7 +346,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.encodingVal",
     "faq.postVideoSize.formatsVal",
     "faq.postVideoSize.maxFileSizeVal",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "footer.faq",
     "group.lastMessagePrefix",
     "help.hero.tagModeration",
@@ -388,7 +354,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.plan.enterprise",
     "help.plan.pro",
     "investors.platform2Title",
-    "journalistDash.portfolioPlaceholder",
     "lists.create.nameLabel",
     "music.albumDetail.eyebrow",
     "music.artistDetail.singlesHeading",
@@ -425,14 +390,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.intro.p1Bold",
     "tipModal.charCount",
     "transparency.reasonSpam",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
     // "Bank" is the same word in German.
     "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.tabFeeds",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.colPlan",
@@ -451,10 +412,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.traction.heading",
     "investors.types.vc",
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "hashtag.postSingular",
-    "adminNews.slugLabel",
-    "adminNews.urlPlaceholder",
     "adminPayments.tx",
     "adminStorage.statInUploadThing",
     "adminUsers.planBusiness",
@@ -499,25 +457,20 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle",
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "footer.faq",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.heroTitle",
     "help.plan.business",
     "help.plan.enterprise",
     "help.plan.pro",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
     "investors.platform2Title",
-    "journalist.editor.slug",
-    "journalistDash.portfolioPlaceholder",
     "marketplace.heroTitle",
     "music.duration.minutes",
     "music.studio.explicitBadge",
-    "news.change24h",
     "opportunity.externalUrlPlaceholder",
     "opportunity.heroTitle",
     "opportunity.typeHackathon",
@@ -539,16 +492,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.intro.p1Bold",
     "tipModal.charCount",
     "transparency.reasonSpam",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptionDetail.no",
   ],
   sq: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.urlPlaceholder",
     "adminUsers.planBusiness",
     "adminUsers.planEnterprise",
     "adminUsers.planPro",
@@ -577,15 +526,13 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.encodingVal",
     "faq.postVideoSize.formatsVal",
     "faq.postVideoSize.maxFileSizeVal",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "group.lastMessagePrefix",
     "help.plan.business",
     "help.plan.enterprise",
     "help.plan.pro",
-    "journalistDash.portfolioPlaceholder",
     "music.duration.minutes",
     "music.studio.explicitBadge",
-    "news.change24h",
     "opportunity.externalUrlPlaceholder",
     "play.xp",
     "press.emailBadge",
@@ -601,20 +548,14 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "professionalCategory.freelancer",
     "terms.intro.p1Bold",
     "tipModal.charCount",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   es: [
     "adminLiveGifts.colTotal", // "Total" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.no", // "No" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.slugLabel",
-    "adminNews.urlPlaceholder",
     "adminPayments.tx",
     "adminReports.total",
     "adminSupport.colTicket",
@@ -655,7 +596,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.formatsVal",
     "faq.postVideoSize.maxFileSizeVal",
     "faq.trustNotPopularity.noBold",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "feed.error",
     "footer.legalHeading",
     "group.lastMessagePrefix",
@@ -665,12 +606,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.plan.popular",
     "help.plan.pro",
     "investors.platform2Title",
-    "journalist.editor.slug",
-    "journalistDash.portfolioPlaceholder",
     "music.duration.minutes",
     "music.studio.explicitBadge",
     "nav.premium",
-    "news.change24h",
     "opportunity.externalUrlPlaceholder",
     "play.scopeGlobal",
     "play.typeTrivia",
@@ -695,11 +633,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.intro.p1Bold",
     "tipModal.charCount",
     "transparency.reasonSpam",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.tabFeeds",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.colPlan",
     "adminSubscriptionDetail.fieldPlan",
@@ -709,8 +644,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   ],
   ru: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.urlPlaceholder",
     "adminUsers.planBusiness",
     "adminUsers.planEnterprise",
     "adminUsers.planPro",
@@ -733,12 +666,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postImageSize.resolutionVal",
     "faq.postVideoSize.encodingVal",
     "faq.postVideoSize.formatsVal",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "group.lastMessagePrefix",
     "help.plan.business",
     "help.plan.enterprise",
     "help.plan.pro",
-    "journalistDash.portfolioPlaceholder",
     "music.studio.explicitBadge",
     "onboarding.websitePlaceholder",
     "opportunity.externalUrlPlaceholder",
@@ -755,15 +687,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "team.emailPlaceholder",
     "terms.intro.p1Bold",
     "tipModal.charCount",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   ar: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.urlPlaceholder",
     "adminUsers.planBusiness",
     "adminUsers.planEnterprise",
     "adminUsers.planPro",
@@ -779,7 +707,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.plan.business",
     "help.plan.enterprise",
     "help.plan.pro",
-    "journalistDash.portfolioPlaceholder",
     "music.studio.explicitBadge",
     "opportunity.externalUrlPlaceholder",
     "play.xp",
@@ -789,15 +716,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "pricing.planPro",
     "team.emailPlaceholder",
     "tipModal.charCount",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   zh: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.urlPlaceholder",
     "adminUsers.planBusiness",
     "adminUsers.planEnterprise",
     "adminUsers.planPro",
@@ -811,7 +734,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postImageSize.ratioVal",
     "faq.postVideoSize.encodingVal",
     "faq.postVideoSize.maxFileSizeVal",
-    "journalistDash.portfolioPlaceholder",
     "music.studio.explicitBadge",
     "nav.aiAssistant",
     "onboarding.websitePlaceholder",
@@ -820,14 +742,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "settings.websitePlaceholder",
     "team.emailPlaceholder",
     "tipModal.charCount",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
   ],
   tr: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.urlPlaceholder",
     "adminTicket.planLabel",
     "adminUsers.colPlan",
     "adminUsers.planPro",
@@ -858,12 +777,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.encodingVal",
     "faq.postVideoSize.formatsVal",
     "faq.postVideoSize.maxFileSizeVal",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "group.lastMessagePrefix",
     "help.plan.business",
     "help.plan.enterprise",
     "help.plan.pro",
-    "journalistDash.portfolioPlaceholder",
     "music.studio.explicitBadge",
     "nav.platform",
     "nav.premium",
@@ -885,11 +803,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.intro.p1Bold",
     "tipModal.charCount",
     "transparency.reasonSpam",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.colPlan",
     "adminSubscriptionDetail.fieldPlan",
@@ -903,9 +818,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "investors.platform.marketplace.title",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.slugLabel",
-    "adminNews.urlPlaceholder",
     "adminReports.total",
     "adminSupport.colStatus",
     "adminTicket.adminBadge",
@@ -949,7 +861,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.encodingVal",
     "faq.postVideoSize.formatsVal",
     "faq.postVideoSize.maxFileSizeVal",
-    "faq.whatIsZrp.p1Bold",
+    "faq.whatIsDuskVorn.p1Bold",
     "footer.faq",
     "group.lastMessagePrefix",
     "help.hero.statNetworkValue",
@@ -957,8 +869,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.plan.enterprise",
     "help.plan.pro",
     "investors.platform2Title",
-    "journalist.editor.slug",
-    "journalistDash.portfolioPlaceholder",
     "music.albumDetail.eyebrow",
     "music.common.volumeAria",
     "music.shell.genrePlaceholder",
@@ -1001,13 +911,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.intro.p1Bold",
     "tipModal.charCount",
     "transparency.reasonSpam",
-    "trust.categoryZrp",
+    "trust.categoryDuskVorn",
     "trust.outOf100",
     // "Bank" is a standard Indonesian loanword, same spelling as English.
     "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
     "adminSubscriptions.colStatus",
@@ -1020,8 +927,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminLiveGifts.colTotal", // "Total" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.slugLabel",
     "adminReports.total",
     "adminUsers.total",
     "ads.dashboard.ctr",
@@ -1038,7 +943,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title",
     "investors.platform2Title",
     "investors.type4",
-    "journalist.editor.slug",
     "music.artistDetail.singlesHeading",
     "music.common.volumeAria",
     "music.duration.minutes",
@@ -1070,13 +974,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "transparency.hoursValue",
     "transparency.reasonSpam",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.tabFeeds",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   ja: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "ads.dashboard.ctr",
     "contact.faqLabel",
     "faq.cat.marketPlus",
@@ -1085,12 +985,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsTrustPassport.p1Bold",
     "help.heroTitle",
     "help.music.studioHeading",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
     "investors.platform2Title",
-    "journalist.editor.slugPlaceholder",
     "marketplace.heroTitle",
     "nav.aiAssistant",
     "opportunity.heroTitle",
@@ -1100,25 +998,19 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "press.emailBadge",
     "tipModal.charCount",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   ko: [
     "group.lastMessagePrefix",
-    "journalist.editor.slugPlaceholder",
     "nav.aiAssistant",
     "play.vs",
     "play.xp",
     "press.emailBadge",
     "tipModal.charCount",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   hi: [
     "adminPayments.tx",
     "group.lastMessagePrefix",
-    "journalist.editor.slugPlaceholder",
     "music.studio.explicitBadge",
     "nav.aiAssistant",
     "play.xp",
@@ -1126,8 +1018,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "pricing.support247",
     "tipModal.charCount",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   nl: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -1150,10 +1040,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminDash.moderators",
     "adminDash.title",
     "adminHelpWithdrawals.wallet",
-    "adminJournalists.portfolio",
     "adminMarketplace.title",
-    "adminNews.feedbackPrefix",
-    "adminNews.slugLabel",
     "adminPayments.tx",
     "adminPosts.title",
     "adminReports.details",
@@ -1204,9 +1091,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsTrustPassport.p1Bold",
     "footer.contact",
     "footer.madeInSwitzerland",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
-    "help.aid.browseLink",
     "help.cta.badge",
     "help.deletion.step2Title",
     "help.hero.cardStatus",
@@ -1220,7 +1105,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.music.browseLink",
     "help.opportunity.browseLink",
     "help.planFeature.name.polls",
-    "help.section.aid.title",
     "help.section.businessFeatures.title",
     "help.section.marketplace.title",
     "help.section.music.title",
@@ -1230,11 +1114,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.support.step1Title",
     "help.trustPassport.privacyByDesignTitle",
     "help.trustPassport.whereFindBold",
-    "home.openZrpMusic",
+    "home.openDuskVornMusic",
     "investors.platform2Title",
     "investors.statLiveValue",
     "investors.type4",
-    "journalist.editor.slug",
     "marketplace.filters",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
@@ -1258,16 +1141,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.admin",
     "nav.aiAssistant",
     "nav.communities",
-    "nav.help",
     "nav.home",
-    "nav.journalist",
     "nav.marketplace",
     "nav.platform",
     "nav.premium",
     "nav.shorts",
-    "newsCategory.community",
-    "newsCategory.crypto",
-    "newsCategory.gaming",
     "onboarding.bio",
     "onboarding.website",
     "opportunity.heroTitle",
@@ -1347,11 +1225,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "trust.statPosts",
     "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.tabFeeds",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.postsUnit",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
     "adminSubscriptions.colStatus",
@@ -1359,15 +1232,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
-    "adminNewsNetwork.scoreLabel",
   ],
   pl: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "hashtag.postSingular",
-    "adminJournalists.portfolio",
-    "adminNews.slugLabel",
     "adminPayments.tx",
     "adminSupport.colStatus",
     "adminTicket.planLabel",
@@ -1389,19 +1259,16 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
     "footer.faq",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.cardStatus",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
     "help.section.trustPassport.title",
     "help.trustPassport.whereFindBold",
     "investors.platform2Title",
-    "journalist.editor.slug",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
     "music.duration.minutes",
@@ -1430,8 +1297,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.headerTitle",
     "trust.outOf100",
     "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.colPlan",
@@ -1449,10 +1314,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "adminMarketplace.title",
-    "adminNews.feedbackPrefix",
-    "adminNews.slugLabel",
     "adminPayments.tx",
     "adminReports.total",
     "adminSupport.colStatus",
@@ -1487,12 +1349,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustLocation.p1Bold",
     "faq.trustNotIdentity.warningBold",
     "faq.trustVerification.passportCardTitle",
-    "faq.web3Zrp.calloutBold",
+    "faq.web3DuskVorn.calloutBold",
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
     "footer.contact",
     "footer.legalHeading",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.deletion.importantTitle",
     "help.hero.cardStatus",
@@ -1500,7 +1361,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.hero.tagTrustPassport",
     "help.heroTitle",
     "help.plan.popular",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
@@ -1509,7 +1369,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform2Title",
     "investors.statLiveValue",
     "investors.type4",
-    "journalist.editor.slug",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
     "music.duration.minutes",
@@ -1517,11 +1376,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.track.columnAlbum",
     "nav.admin",
     "nav.aiAssistant",
-    "nav.help",
     "nav.marketplace",
     "nav.premium",
-    "newsCategory.crypto",
-    "newsCategory.gaming",
     "opportunity.heroTitle",
     "opportunity.typeFreelance",
     "opportunity.typeHackathon",
@@ -1556,9 +1412,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "transparency.reasonSpam",
     "trust.headerTitle",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
@@ -1576,9 +1429,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   cs: [
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminJournalists.portfolio",
-    "adminNews.slugLabel",
     "adminPayments.tx",
     "adminUsers.colRole",
     "ads.dashboard.ctr",
@@ -1592,18 +1442,15 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle",
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.cardStatus",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.trustPassport.title",
     "help.trustPassport.whereFindBold",
     "investors.platform2Title",
-    "journalist.editor.slug",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
     "music.duration.minutes",
@@ -1638,8 +1485,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "transparency.reasonSpam",
     "trust.headerTitle",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterInterval",
     "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel",
@@ -1649,8 +1494,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.slugLabel",
     "adminTicket.adminBadge",
     "adminUsers.roleAdmin",
     "ads.dashboard.ctr",
@@ -1662,19 +1505,16 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.cat.trustPassport",
     "faq.trustLocation.p1Bold",
     "faq.trustVerification.passportCardTitle",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.cardStatus",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
     "help.section.trustPassport.title",
     "help.trustPassport.whereFindBold",
     "investors.platform2Title",
-    "journalist.editor.slug",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
     "music.studio.explicitBadge",
@@ -1697,9 +1537,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.headerTitle",
     "trust.outOf100",
     "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   sv: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -1713,11 +1550,7 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminJournalists.portfolio",
     "adminMarketplace.title",
-    "adminNews.feedbackPrefix",
-    "adminNews.slugLabel",
     "adminPayments.tx",
     "adminSupport.colStatus",
     "adminTicket.adminBadge",
@@ -1746,7 +1579,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
     "footer.supportHeading",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.cta.badge",
     "help.hero.cardStatus",
@@ -1754,7 +1586,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.hero.tagSupport",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
@@ -1763,7 +1594,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform2Title",
     "investors.statLiveValue",
     "investors.type4",
-    "journalist.editor.slug",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
     "music.duration.minutes",
@@ -1774,12 +1604,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.administration",
     "nav.aiAssistant",
     "nav.communities",
-    "nav.journalist",
     "nav.marketplace",
     "nav.premium",
-    "news.change24h",
-    "newsCategory.community",
-    "newsCategory.gaming",
     "opportunity.heroTitle",
     "opportunity.typeHackathon",
     "play.heroTitle",
@@ -1807,9 +1633,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.headerTitle",
     "trust.outOf100",
     "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.colPlan",
@@ -1831,16 +1654,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.traction.heading",
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "action.post",
     "sharePost.send",
     "adminAds.budgetSummary",
     "adminAmbassadors.motivationLabel",
     "adminDash.title",
     "adminHelpWithdrawals.wallet",
-    "adminJournalists.portfolio",
-    "adminNews.feedbackPrefix",
-    "adminNews.slugLabel",
     "adminPayments.tx",
     "adminReports.note",
     "adminSupport.colStatus",
@@ -1880,7 +1699,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsTrustPassport.p1Bold",
     "footer.faq",
     "footer.supportHeading",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.cardStatus",
     "help.hero.tagModeration",
@@ -1888,7 +1706,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.hero.tagTrustPassport",
     "help.heroTitle",
     "help.search.forQuery",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
@@ -1897,7 +1714,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "investors.platform2Title",
     "investors.statLiveValue",
     "investors.type4",
-    "journalist.editor.slug",
     "marketplace.heroTitle",
     "music.albumDetail.eyebrow",
     "music.common.pause",
@@ -1909,11 +1725,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.admin",
     "nav.administration",
     "nav.aiAssistant",
-    "nav.help",
-    "nav.journalist",
     "nav.platform",
     "nav.premium",
-    "newsCategory.gaming",
     "onboarding.bio",
     "onboarding.upload",
     "opportunity.heroTitle",
@@ -1961,10 +1774,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.outOf100",
     "upgradeRequest.bankLabel",
     "upgradeRequest.referenceLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.tabFeeds",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
@@ -1978,15 +1787,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.colPlan",
     "adminSubscriptionDetail.colInterval",
     "adminSubscriptionDetail.actorSystem",
-    "adminNewsNetwork.scoreLabel",
   ],
   hr: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminJournalists.portfolio",
     "adminPayments.tx",
     "adminSupport.colStatus",
     "adminTicket.planLabel",
@@ -2004,7 +1810,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle",
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
@@ -2042,9 +1847,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "transparency.reasonSpam",
     "trust.headerTitle",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
@@ -2061,8 +1863,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   bg: [
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminNews.slugLabel",
     "ads.dashboard.ctr",
     "faq.cat.marketPlus",
     "faq.cat.trustPassport",
@@ -2070,19 +1870,15 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle",
     "faq.whatIsMarketPlus.p1Bold",
     "faq.whatIsTrustPassport.p1Bold",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
-    "help.section.aid.title",
     "help.section.marketplace.title",
     "help.section.music.title",
     "help.section.opportunity.title",
     "help.section.trustPassport.title",
     "help.trustPassport.whereFindBold",
     "investors.platform2Title",
-    "journalist.editor.slug",
-    "journalist.editor.slugPlaceholder",
     "marketplace.heroTitle",
     "nav.aiAssistant",
     "opportunity.heroTitle",
@@ -2095,16 +1891,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "tipModal.charCount",
     "trust.headerTitle",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   el: [
     "investors.types.familyOffice",
     "investors.platform.music.title",
-    "investors.platform.news.title",
-    "adminJournalists.portfolio",
     "adminMarketplace.title",
-    "adminNews.slugLabel",
     "adminUsers.colEmail",
     "ads.dashboard.ctr",
     "auth.email",
@@ -2113,11 +1904,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.cat.trustPassport",
     "faq.trustLocation.p1Bold",
     "faq.trustVerification.passportCardTitle",
-    "footer.zrpNews",
     "group.lastMessagePrefix",
     "help.hero.tagTrustPassport",
     "help.heroTitle",
-    "help.section.aid.title",
     "help.section.businessFeatures.title",
     "help.section.marketplace.title",
     "help.section.music.title",
@@ -2126,14 +1915,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.trustPassport.whereFindBold",
     "investors.platform2Title",
     "investors.type4",
-    "journalist.editor.slug",
-    "journalist.editor.slugPlaceholder",
     "marketplace.heroTitle",
     "music.artistDetail.singlesHeading",
     "nav.aiAssistant",
     "nav.marketplace",
     "nav.premium",
-    "newsCategory.gaming",
     "opportunity.heroTitle",
     "opportunity.typeHackathon",
     "play.heroTitle",
@@ -2153,8 +1939,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "tipModal.charCount",
     "trust.headerTitle",
     "trust.outOf100",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   // Norwegian, Serbian (Latin), Bosnian and Macedonian: each list below
   // was computed from the real diff against English and hand-reviewed -
@@ -2167,23 +1951,18 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminAnnouncements.formTypeLabel", // "Type" is a genuine established Norwegian loanword, not an untranslated copy
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "sharePost.send",
     "nav.admin", "action.repost", "settings.video", "chat.sendVoiceMessage",
     "chat.contactVideo", "group.lastMessagePrefix", "adminPayments.tx",
     "analytics.platformAndroid", "analytics.platformIos", "adminUsers.roleModerator",
-    "adminUsers.colStatus", "transparency.reasonSpam", "footer.zrpNews",
     "ambassadors.region.asia", "communityCode.e.category1", "investors.platform2Title",
     "investors.type4", "press.emailBadge", "press.logoLabel", "faq.cat.trustPassport",
     "faq.whatIsTrustPassport.p1Bold", "faq.trustLocation.p1Bold",
     "faq.trustVerification.passportCardTitle", "faq.adminRoles.modLabel",
     "help.hero.tagTrustPassport", "help.search.forQuery", "help.section.trustPassport.title",
-    "help.section.aid.title", "help.section.opportunity.title", "help.music.studioHeading",
     "help.section.music.title", "help.trustPassport.whereFindBold", "marketplace.heroTitle",
     "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title",
-    "profile.trustPassportTitle", "stories.video", "nav.shorts", "nav.journalist",
     "support.ticketDetail.statusLabel", "support.ticketDetail.priorityNormal",
-    "newsCategory.gaming", "pricing.supportStandard", "creatorDash.studioTitle",
     "creatorDash.tipsLabel", "trust.headerTitle", "trust.outOf100", "shorts.repost",
     "adminSupport.colStatus", "adminTicket.statusFieldLabel", "nav.play", "play.heroTitle",
     "play.xp", "nav.opportunity", "opportunity.heroTitle", "opportunity.typeHackathon",
@@ -2192,36 +1971,36 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.duration.minutes", "music.studio.explicitBadge", "music.track.columnAlbum",
     "music.albumDetail.eyebrow", "tipModal.charCount", "professionalCategory.restaurant",
     "professionalCategory.catering", "upgradeRequest.bankLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.colStatus",
     "adminSubscriptionDetail.fieldStatus",
     "adminSubscriptionDetail.actorSystem",
+    "adminUsers.colStatus",
+    "transparency.reasonSpam",
+    "help.section.opportunity.title",
+    "help.music.studioHeading",
+    "profile.trustPassportTitle",
+    "stories.video",
+    "nav.shorts",
+    "pricing.supportStandard",
+    "creatorDash.studioTitle",
   ],
   sr: [
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "nav.admin", "settings.video", "chat.contactVideo", "group.lastMessagePrefix",
     "adminPayments.tx", "analytics.platformAndroid", "analytics.platformIos",
     "adminUsers.roleModerator", "adminUsers.colStatus", "investors.platform2Title",
     "press.emailBadge", "press.logoLabel", "faq.adminRoles.modLabel",
-    "help.section.aid.title", "help.section.opportunity.title", "help.music.studioHeading",
     "help.section.music.title", "marketplace.heroTitle", "faq.cat.marketPlus",
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "stories.video",
     "nav.shorts", "support.ticketDetail.statusLabel", "pricing.support247",
     "ads.dashboard.ctr", "trust.outOf100", "adminSupport.colStatus",
-    "adminTicket.statusFieldLabel", "adminJournalists.portfolio",
     "play.heroTitle", "play.xp", "opportunity.heroTitle",
     "help.heroTitle", "nav.aiAssistant", "music.shell.studioLabel", "music.duration.minutes",
     "music.studio.explicitBadge", "music.track.columnAlbum", "music.albumDetail.eyebrow",
     "tipModal.charCount",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
     "adminSubscriptions.colStatus",
@@ -2235,29 +2014,22 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "settings.video", "chat.contactVideo", "group.lastMessagePrefix", "adminPayments.tx",
     "analytics.platformAndroid", "analytics.platformIos",
     "adminUsers.roleModerator", "adminUsers.colPlan", "adminUsers.colStatus",
     "contact.faqLabel", "transparency.reasonSpam", "footer.faq",
     "communityCode.e.category1", "investors.platform2Title", "press.emailBadge",
     "press.logoLabel", "press.faviconLabel", "faq.adminRoles.modLabel",
-    "help.hero.cardStatus", "help.section.aid.title", "help.section.opportunity.title",
     "help.music.studioHeading", "help.section.music.title", "marketplace.heroTitle",
     "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title",
     "stories.video", "nav.shorts", "support.ticketDetail.statusLabel",
-    "journalist.editor.slug", "ads.dashboard.ctr",
     "trust.outOf100", "shorts.premiumLockedTitle",
     "adminSupport.colStatus", "adminTicket.planLabel", "adminTicket.statusFieldLabel",
-    "adminJournalists.portfolio", "adminNews.slugLabel", "play.heroTitle",
     "play.xp", "opportunity.heroTitle", "help.heroTitle",
     "nav.premium", "nav.aiAssistant",
     "music.shell.studioLabel", "music.duration.minutes", "music.studio.explicitBadge",
     "music.track.columnAlbum", "music.albumDetail.eyebrow", "tipModal.charCount",
     "professionalCategory.blockchain", "communities.create.hashtagLabel",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.pilotOnly",
-    "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterPlan",
     "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval",
@@ -2273,16 +2045,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   ],
   mk: [
     "investors.platform.music.title",
-    "investors.platform.news.title",
     "group.lastMessagePrefix", "investors.platform2Title", "press.emailBadge",
-    "help.section.aid.title", "help.section.opportunity.title", "help.music.studioHeading",
     "help.section.music.title", "marketplace.heroTitle", "faq.cat.marketPlus",
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "pricing.support247",
     "ads.dashboard.ctr", "trust.outOf100", "play.heroTitle", "play.xp",
     "opportunity.heroTitle", "help.heroTitle", "nav.aiAssistant", "music.shell.studioLabel",
     "tipModal.charCount",
-    "adminNewsNetwork.title",
-    "adminNewsNetwork.verificationFailedNamed",
   ],
   // The 5-language 29->34 expansion (Ukrainian, Finnish, Slovak,
   // Slovenian, Lithuanian): "DuskVorn Market Plus"/"News"/"Music" as
@@ -2295,21 +2063,17 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
   // ONLINE) - the same category of cognate the existing fr/de/id/etc.
   // lists above already allow, reviewed one language at a time.
   uk: [
-    "group.lastMessagePrefix", "investors.platform.news.title", "investors.platform.music.title",
     "press.emailBadge", "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "ads.dashboard.ctr", "trust.outOf100", "play.xp",
-    "music.studio.explicitBadge", "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
   ],
   fi: [
     "profile.media", "settings.video", "chat.contactVideo", "group.lastMessagePrefix",
     "analytics.platformWeb", "press.emailBadge", "press.logoLabel", "press.faviconLabel",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "stories.video", "ads.dashboard.ctr", "trust.outOf100",
-    "adminJournalists.portfolio", "play.vs", "play.xp", "opportunity.typeFreelance",
     "opportunity.typeHackathon", "nav.premium", "music.shell.genrePlaceholder",
     "music.duration.minutes", "music.studio.explicitBadge", "tipModal.charCount",
     "professionalCategory.catering", "professionalCategory.freelancer",
-    "communities.create.hashtagLabel", "adminNewsNetwork.verificationFailedNamed",
   ],
   sk: [
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
@@ -2319,14 +2083,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "transparency.reasonSpam", "communityCode.e.category1", "press.emailBadge", "press.logoLabel",
     "press.faviconLabel", "help.hero.cardStatus", "marketplace.heroTitle", "faq.cat.marketPlus",
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "stories.video",
-    "journalist.editor.slug", "journalist.editor.slugPlaceholder", "ads.dashboard.ctr",
-    "trust.outOf100", "shorts.repost", "adminNews.slugLabel", "play.typeTrivia", "play.vs",
     "play.xp", "opportunity.typeFreelance", "opportunity.typeHackathon", "music.duration.minutes",
     "music.studio.explicitBadge", "music.track.columnAlbum", "music.albumDetail.eyebrow",
     "tipModal.charCount", "professionalCategory.blockchain", "professionalCategory.podcasting",
     "professionalCategory.catering", "professionalCategory.freelancer", "time.minutesShort",
     "time.hoursShort", "time.daysShort", "communities.create.hashtagLabel",
-    "adminNewsNetwork.verificationFailedNamed", "adminSubscriptions.filterInterval",
     "adminSubscriptionDetail.fieldInterval", "adminSubscriptionDetail.intervalLabel",
     "adminSubscriptionDetail.colInterval",
   ],
@@ -2338,13 +2099,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminUsers.colStatus", "investors.platform.music.title", "press.emailBadge",
     "press.faviconLabel", "faq.adminRoles.modLabel", "marketplace.heroTitle", "faq.cat.marketPlus",
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "stories.video",
-    "support.ticketDetail.statusLabel", "journalist.editor.slug", "ads.dashboard.ctr",
     "trust.outOf100", "shorts.premiumLockedTitle", "adminSupport.colStatus",
-    "adminTicket.statusFieldLabel", "adminJournalists.portfolio", "adminNews.slugLabel",
     "play.xp", "nav.premium", "music.duration.minutes", "music.studio.explicitBadge",
     "music.track.columnAlbum", "music.albumDetail.eyebrow", "tipModal.charCount",
     "professionalCategory.blockchain", "professionalCategory.catering",
-    "adminNewsNetwork.verificationFailedNamed", "adminSubscriptions.filterStatus",
     "adminSubscriptions.filterInterval", "adminSubscriptions.colStatus",
     "adminSubscriptionDetail.fieldStatus", "adminSubscriptionDetail.fieldInterval",
     "adminSubscriptionDetail.intervalLabel", "adminSubscriptionDetail.colInterval",
@@ -2353,7 +2111,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "group.lastMessagePrefix", "press.emailBadge", "marketplace.heroTitle", "faq.cat.marketPlus",
     "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title", "ads.dashboard.ctr",
     "trust.outOf100", "play.xp", "nav.premium", "music.duration.minutes",
-    "music.studio.explicitBadge", "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
   ],
   // The 4-language 34->38 expansion (Estonian, Irish, Latvian, Maltese) -
   // same category of reviewed cognate/format exception as every list
@@ -2370,12 +2127,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.chatImageSize.maxFileSizeVal", "faq.chatImageSize.formatsVal", "faq.chatImageSize.resolutionVal",
     "ads.dashboard.ctr", "trust.outOf100", "play.xp", "music.duration.minutes",
     "music.track.columnAlbum", "music.albumDetail.eyebrow", "tipModal.charCount",
-    "adminNewsNetwork.verificationFailedNamed",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "music.studio.explicitBadge",
   ],
   ga: [
-    "group.lastMessagePrefix", "communityCode.version", "investors.platform.news.title",
     "investors.traction.stat1Value", "press.emailBadge", "press.faviconLabel",
     "faq.avatarSize.maxFileSizeVal", "faq.avatarSize.formatsVal", "faq.avatarSize.resolutionVal", "faq.avatarSize.ratioVal",
     "faq.bannerSize.maxFileSizeVal", "faq.bannerSize.formatsVal", "faq.bannerSize.resolutionVal", "faq.bannerSize.ratioVal",
@@ -2383,7 +2138,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postVideoSize.maxFileSizeVal", "faq.postVideoSize.formatsVal", "faq.postVideoSize.encodingVal",
     "faq.chatImageSize.maxFileSizeVal", "faq.chatImageSize.formatsVal", "faq.chatImageSize.resolutionVal",
     "ads.dashboard.ctr", "trust.outOf100", "adminStorage.statInUploadThing", "play.xp",
-    "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title",
   ],
@@ -2395,8 +2149,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.postImageSize.maxFileSizeVal", "faq.postImageSize.formatsVal", "faq.postImageSize.resolutionVal", "faq.postImageSize.ratioVal",
     "faq.postVideoSize.maxFileSizeVal", "faq.postVideoSize.formatsVal", "faq.postVideoSize.encodingVal",
     "faq.chatImageSize.maxFileSizeVal", "faq.chatImageSize.formatsVal", "faq.chatImageSize.resolutionVal",
-    "ads.dashboard.ctr", "trust.outOf100", "adminJournalists.portfolio", "play.xp",
-    "music.duration.minutes", "tipModal.charCount", "adminNewsNetwork.verificationFailedNamed",
     "marketplace.heroTitle", "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold",
     "help.section.marketplace.title", "music.studio.explicitBadge",
   ],
@@ -2414,7 +2166,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.duration.minutes", "music.track.columnAlbum", "music.artistDetail.singlesHeading", "music.albumDetail.eyebrow",
     "music.studio.explicitBadge",
     "tipModal.charCount", "professionalCategory.blockchain", "professionalCategory.podcasting",
-    "communities.create.hashtagLabel", "adminNewsNetwork.verificationFailedNamed",
     "adminSubscriptions.filterStatus", "adminSubscriptions.colStatus", "adminSubscriptionDetail.fieldStatus",
     "transparency.reasonSpam", "communityCode.e.category1", "marketplace.heroTitle",
     "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title",
@@ -2432,7 +2183,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "opportunity.typeHackathon", "music.studio.explicitBadge", "music.track.columnAlbum",
     "music.albumDetail.eyebrow", "tipModal.charCount", "professionalCategory.blockchain",
     "professionalCategory.podcasting", "communities.create.hashtagLabel",
-    "adminNewsNetwork.title", "adminNewsNetwork.verificationFailedNamed",
   ],
   bn: [
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -2440,7 +2190,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Bengali tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Bengali tech UI
-    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is the established brand-name exception
@@ -2449,11 +2198,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is the established brand-name exception
     "help.hero.tagTrustPassport", // "Trust Passport" is the established brand-name exception
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is the established brand-name exception
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
@@ -2463,8 +2210,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
-    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   am: [
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
@@ -2478,7 +2223,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2488,8 +2232,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "journalist.editor.slug", // "Slug" is a technical CMS term with no established Amharic equivalent
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
@@ -2502,7 +2244,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
-    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
   ],
   tl: [
     "auth.email", // "Email" is a fully naturalized loanword GCash/Facebook/Shopee PH never localize
@@ -2541,20 +2282,13 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "terms.disputes.p1Bold", // "Switzerland" is a country proper noun kept as spelled in Filipino media
     "nav.shorts", // "Shorts" is a format name Filipino apps keep in English (like "Reels")
     "forgotPassword.emailAddress", // "Email Address" is a fixed compound GCash/Shopee/Facebook PH all keep in English
-    "journalist.editor.slug", // "Slug" is a technical CMS term with no established Tagalog equivalent
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
-    "newsCategory.switzerland", // "Switzerland" is a country proper noun kept as spelled in Filipino media
-    "newsCategory.crypto", // "Crypto" is an internet-native coined term with no Tagalog equivalent
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
-    "news.change24h", // "24h %" - numeral/symbol notation, not translatable prose
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "creatorDash.studioTitle", // "Creator Studio" is a product feature name kept in English, same as YouTube Studio
     "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "trust.categoryProfile", // "Profile" kept bare per real-world Facebook PH/Shopee Tagalog UI convention
-    "adminJournalists.usernamePlaceholder", // "username" is a field-format placeholder hint, not prose
-    "adminNews.slugLabel", // "Slug" is a technical CMS term with no established Tagalog equivalent
     "nav.play", // "Play" is the nav short form of the "DuskVorn PLAY" sub-brand, kept in Latin to match
     "play.vs", // "vs" is a universally retained Latin abbreviation
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
@@ -2575,8 +2309,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "time.daysShort", // "{n}d" - universal single-letter timestamp shorthand
     "communities.create.hashtagLabel", // "Hashtag" is an internet-native coined term with no Filipino equivalent
     "upgradeRequest.methodCrypto", // "Cryptocurrency" is a crypto/DeFi term with no common Tagalog equivalent
-    "adminNewsNetwork.breakingTag", // "breaking" - Philippine TV news always displays "Breaking News" in English even during Filipino broadcasts
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   th: [
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -2585,7 +2317,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "communityCode.navLabel", // "Community & Leadership Code" is treated as the proper/document name of this policy
     "communityCode.title", // "DuskVorn Community & Leadership Code" is treated as the proper/document name of this policy
-    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.faviconLabel", // "Favicon" is a technical term with no Thai equivalent
@@ -2595,7 +2326,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2605,8 +2335,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "journalist.editor.slug", // "Slug" is a technical CMS term with no established Thai equivalent
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
@@ -2625,8 +2353,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
     "childSafety.section6.communityCodeLabel", // "Community & Leadership Code" - named legal document title, kept as a proper noun
-    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   sw: [
     "settings.video", // "Video" is a fully naturalized Swahili loanword, identical spelling/pronunciation
@@ -2648,7 +2374,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2659,13 +2384,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "stories.video", // "Video" is a fully naturalized Swahili loanword
-    "journalist.editor.slug", // "Slug" is a technical CMS term with no established Swahili equivalent
     "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
     "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
-    "adminNews.slugLabel", // "Slug" is a technical CMS term with no established Swahili equivalent
     "play.vs", // "vs" is a short technical/sports abbreviation used as-is in Swahili media too
     "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
     "opportunity.typeHackathon", // "Hackathon" is widely used as-is, no natural Swahili equivalent in common usage
@@ -2676,14 +2399,11 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "professionalCategory.blockchain", // "Blockchain" is used untranslated in Swahili tech/professional contexts
     "communities.create.hashtagLabel", // "Hashtag" is a standard loanword, used untranslated in Swahili social apps
-    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   fa: [
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
-    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
@@ -2692,7 +2412,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2702,7 +2421,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
     "deleteAccount.confirmWord", // "DELETE" - the UI checks the typed confirmation against this literal word
@@ -2715,7 +2433,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   te: [
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -2723,7 +2440,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformAndroid", // "Android" is a proper noun/platform name
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Telugu tech UI
-    "footer.zrpNews", // "DuskVorn News" is the established brand-name exception
     "footer.faq", // "FAQ" is a universally-used acronym in Telugu tech UI
     "investors.platform.marketplace.title", // "Marketplace & Opportunity" contains the product sub-brand names
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
@@ -2744,7 +2460,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.businessFeatures.title", // "Business & Enterprise" contains the plan-tier brand names
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2754,7 +2469,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.whatIsMarketPlus.p1Bold", // "DuskVorn Market Plus" is a product sub-brand name
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
@@ -2774,8 +2488,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
     "childSafety.section6.communityCodeLabel", // "Community & Leadership Code" - named legal document title, kept as a proper noun
     "childSafety.section6.termsLabel", // "Terms of Service" - named legal document title, kept as a proper noun
-    "adminNewsNetwork.title", // "DuskVorn News Network" is the established brand-name exception
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   mr: [
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -2784,7 +2496,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Marathi tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Marathi tech UI
-    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.heroTitle", // "Press Kit" is a standard English business term used as-is
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
@@ -2809,7 +2520,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trackTickets.step1Link", // "My Tickets" - clickable link label that must match the actual in-app button text
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2820,7 +2530,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "profile.trustPassportBadge", // "Trust" is the short badge label for the Trust Passport feature
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
@@ -2836,7 +2545,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
     "childSafety.section6.communityCodeLabel", // "Community & Leadership Code" - named legal document title, kept as a proper noun
     "childSafety.section6.termsLabel", // "Terms of Service" - named legal document title, kept as a proper noun
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   vi: [
     "auth.email", // "Email" is a universal untranslated loanword in Vietnamese UI (same convention Facebook/Google VN use)
@@ -2853,14 +2561,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "footer.faq", // "FAQ" is a universally-used acronym in Vietnamese tech UI
     "communityCode.e.category1", // "Spam" is a standard loanword, same as transparency.reasonSpam
     "investors.platform.marketplace.title", // "Marketplace & Opportunity" contains the product sub-brand name
-    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.heroTitle", // "Press Kit" is a standard English business term used as-is
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "press.logoLabel", // "Logo" is a universal untranslated loanword
     "press.faviconLabel", // "Favicon" is a technical term with no Vietnamese equivalent
     "press.emailLabel", // "Email" is a universal untranslated loanword in Vietnamese UI
-    "press.websiteLabel", // "Website" is commonly left in English on this page; see journalist.editor note below for the one spot it was localized
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
     "faq.whatIsTrustPassport.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "faq.trustLocation.p1Bold", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
@@ -2868,7 +2574,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.businessFeatures.title", // "Business & Enterprise" contains the plan-tier brand names
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2882,8 +2587,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "stories.video", // "Video" is a standard accepted loanword in Vietnamese
     "nav.shorts", // "Shorts" is a common English loanword in Vietnamese social-app UI (as in YouTube Shorts)
-    "journalist.editor.slug", // "Slug" is used as-is in Vietnamese CMS/blog UIs, a technical CMS term
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
@@ -2892,8 +2595,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "trust.headerTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "trust.outOf100", // "/ 100" - numeric score format, no translatable text
     "adminSupport.colTicket", // "Ticket" is common in Vietnamese support/ticketing UI
-    "adminJournalists.portfolio", // "Portfolio" is a widely-used English loanword with no established Vietnamese UI equivalent
-    "adminNews.slugLabel", // "Slug" is a technical CMS term, used as-is in Vietnamese CMS/blog UIs
     "play.vs", // "vs" is the common informal Vietnamese usage for "versus" in gaming contexts
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
     "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
@@ -2911,7 +2612,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "professionalCategory.blockchain", // "Blockchain" is used untranslated in Vietnamese tech/professional contexts
     "professionalCategory.freelancer", // "Freelancer" is commonly used as-is in Vietnamese
     "communities.create.hashtagLabel", // "Hashtag" is a standard loanword, used untranslated in Vietnamese social apps
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
   ur: [
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
@@ -2919,7 +2619,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "analytics.platformIos", // "iOS" is a proper noun/platform name
     "contact.faqLabel", // "FAQ" is a universally-used acronym in Urdu tech UI
     "footer.faq", // "FAQ" is a universally-used acronym in Urdu tech UI
-    "investors.platform.news.title", // "DuskVorn News" is the established brand-name exception
     "investors.platform.music.title", // "DuskVorn Music" is the established brand-name exception
     "press.emailBadge", // "press@DuskVorn.one" email address, not translatable content
     "faq.cat.trustPassport", // "DuskVorn Trust Passport" is a named feature, kept in Latin for consistency with other DuskVorn sub-brands
@@ -2928,7 +2627,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "faq.trustVerification.passportCardTitle", // "Trust Passport" is a named feature, kept in Latin per above
     "help.hero.tagTrustPassport", // "Trust Passport" is a named feature, kept in Latin per above
     "help.section.trustPassport.title", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
-    "help.section.aid.title", // "DuskVorn Help" is the established brand-name exception
     "help.section.opportunity.title", // "DuskVorn Opportunity" is the established brand-name exception
     "help.music.studioHeading", // "Music Studio" is a product sub-brand name
     "help.section.music.title", // "DuskVorn Music" is the established brand-name exception
@@ -2939,7 +2637,6 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", // "DuskVorn Market Plus" is a product sub-brand name
     "profile.trustPassportTitle", // "DuskVorn Trust Passport" is a named feature, kept in Latin per above
     "profile.trustPassportBadge", // "Trust" is the short badge label for the Trust Passport feature
-    "journalist.editor.slugPlaceholder", // "article-slug" is a literal URL-slug format example, not prose
     "pricing.featureLiveAudio", // "Live Audio" is a DuskVorn Live sub-feature name
     "pricing.support247", // "24/7" - numeral/symbol notation, not translatable prose
     "ads.dashboard.ctr", // "CTR" is an acronym/industry term, kept untranslated
@@ -2949,14 +2646,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "nav.play", // "Play" is the nav short form of the "DuskVorn PLAY" sub-brand, kept in Latin to match
     "play.xp", // "{n} XP" template - "XP" is a universal gaming acronym, kept untranslated
     "nav.opportunity", // "Opportunity" is the nav short form of the "DuskVorn OPPORTUNITY" sub-brand, kept in Latin to match
-    "nav.help", // "Help" is the nav short form of the "DuskVorn HELP" sub-brand, kept in Latin to match
     "opportunity.heroTitle", // "DuskVorn OPPORTUNITY" is the established brand-name exception
     "help.heroTitle", // "DuskVorn HELP" is the established brand-name exception
     "nav.aiAssistant", // "DuskVorn AI" is the established brand-name exception
     "music.studio.explicitBadge", // "E" - the single-letter explicit-content badge, same convention as music streaming apps worldwide
     "tipModal.charCount", // "{count}/1000" - pure placeholder/format template, no translatable words
     "communities.create.hashtagPlaceholder", // "travel" - a literal hashtag example; hashtags are conventionally kept in Latin script for cross-language discoverability
-    "adminNewsNetwork.verificationFailedNamed", // "{name}: {error}" - pure placeholder template, no translatable words
   ],
 };
 
@@ -3031,7 +2726,7 @@ describe("translations dictionary completeness (localization CI gate)", () => {
       const dict = asDict(translations[code]);
       const allowedEmpty = INTENTIONALLY_EMPTY_VALUES[code] ?? new Set<string>();
       const empties = Object.entries(dict)
-        .filter(([k, v]) => (typeof v !== "string" || v.trim().length === 0) && !isRetiredTranslationKey(k) && !allowedEmpty.has(k))
+        .filter(([k, v]) => (typeof v !== "string" || v.trim().length === 0) && !allowedEmpty.has(k))
         .map(([k]) => k);
       expect(empties, `${code} has empty values for: ${empties.slice(0, 20).join(", ")}`).toHaveLength(0);
     }
@@ -3056,7 +2751,6 @@ describe("translations dictionary completeness (localization CI gate)", () => {
       const dict = asDict(translations[code]);
       const cognates = perLanguageCognateSets[code] ?? new Set<string>();
       const unreviewedCopies = englishKeys.filter((k) => {
-        if (isRetiredTranslationKey(k)) return false;
         const enValue = englishDict[k];
         const value = dict[k];
         if (value !== enValue) return false;

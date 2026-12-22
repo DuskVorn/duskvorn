@@ -21,7 +21,6 @@ enum class SearchCategory {
     POSTS,
     HASHTAGS,
     COMMUNITIES,
-    NEWS,
     MUSIC,
     OPPORTUNITIES,
     MARKETPLACE,

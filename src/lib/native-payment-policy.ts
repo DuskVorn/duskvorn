@@ -9,13 +9,7 @@
  * unlock content or functionality, such as... cryptocurrencies and
  * cryptocurrency wallets") and the closest verifiable analog for Google
  * Play's Payments policy (which could not be fetched live from this
- * environment - treated conservatively as a result). Premium-post purchase
- * has no reachable frontend trigger anywhere today (web included), but is
- * blocked here too as defense-in-depth on the API route itself. Help/charity
- * contributions are 0%-fee, 100%-passthrough, but DuskVorn's HelpCampaign is
- * organizer/cause-based rather than strictly one-individual-to-another as
- * Apple's 3.2.1(vii) gift exemption is worded - genuinely ambiguous, so
- * disabled natively too, conservatively, pending clearer guidance.
+ * environment - treated conservatively as a result). Premium-post purchase has no reachable frontend trigger anywhere today (web included), but is blocked here too as defense-in-depth on the API route itself.
  *
  * Marketplace and creator withdrawals are NOT restricted here: Marketplace
  * never processes payment at all (price is informational, deals close
@@ -25,14 +19,12 @@
 export type NativeRestrictedPaymentFeature =
   | "tips"
   | "premium-post"
-  | "plan-upgrade"
-  | "help-contribution";
+  | "plan-upgrade";
 
 const NATIVE_RESTRICTED_FEATURES: ReadonlySet<NativeRestrictedPaymentFeature> = new Set<NativeRestrictedPaymentFeature>([
   "tips",
   "premium-post",
   "plan-upgrade",
-  "help-contribution",
 ]);
 
 // Sent by the client on requests to a store-sensitive payment endpoint so

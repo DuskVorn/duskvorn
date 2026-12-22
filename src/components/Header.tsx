@@ -26,11 +26,9 @@ import {
   Settings,
   Users,
   Key,
-  Newspaper,
   Store,
   Gamepad2,
   Briefcase,
-  HeartHandshake,
   Music2,
   ChevronDown,
   ChevronRight,
@@ -109,7 +107,6 @@ export default function Header() {
       session?.user?.role === "ADMIN" ||
       session?.user?.role === "MODERATOR");
 
-  const isJournalist = isAuthenticated && session?.user?.role === "JOURNALIST";
 
   /*
    * Keep the language handler compatible with whatever Language type
@@ -227,11 +224,6 @@ export default function Header() {
       label: t("nav.explore"),
     },
     {
-      href: "/news",
-      icon: Newspaper,
-      label: t("nav.news"),
-    },
-    {
       href: "/marketplace",
       icon: Store,
       label: t("nav.marketplace"),
@@ -276,11 +268,6 @@ export default function Header() {
       href: "/opportunity",
       icon: Briefcase,
       label: t("nav.opportunity"),
-    },
-    {
-      href: "/aid",
-      icon: HeartHandshake,
-      label: t("nav.help"),
     },
     {
       href: "/search",
@@ -509,21 +496,6 @@ export default function Header() {
 
                   <span>
                     {t("nav.admin")}
-                  </span>
-                </Link>
-              )}
-
-              {/* Journalist */}
-
-              {isJournalist && (
-                <Link
-                  href="/journalist"
-                  className="flex items-center gap-2 h-11 px-3 rounded-xl text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900"
-                >
-                  <Newspaper className="w-5 h-5" />
-
-                  <span>
-                    {t("nav.journalist")}
                   </span>
                 </Link>
               )}
@@ -1063,32 +1035,6 @@ export default function Header() {
               )}
 
               {/* =================================================
-                  JOURNALIST
-              ================================================= */}
-
-              {isJournalist && (
-                <div className="mt-5 pt-5 border-t border-gray-200 dark:border-gray-800">
-                  <p className="px-4 mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-                    {t("nav.journalist")}
-                  </p>
-
-                  <Link
-                    href="/journalist"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-4 px-4 py-3.5 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-                  >
-                    <Newspaper className="w-5 h-5 text-duskvorn-red" />
-
-                    <span className="flex-1 font-medium">
-                      {t("nav.journalistDashboard")}
-                    </span>
-
-                    <ChevronRight className="w-4 h-4 text-gray-400 rtl:-scale-x-100" />
-                  </Link>
-                </div>
-              )}
-
-              {/* =================================================
                   ACCOUNT
               ================================================= */}
 
@@ -1262,7 +1208,7 @@ export default function Header() {
                     <Info className="w-5 h-5 text-gray-500" />
 
                     <span className="flex-1 text-start font-medium">
-                      {t("nav.aboutZrp")}
+                      {t("nav.aboutDuskVorn")}
                     </span>
 
                     <ChevronDown
@@ -1280,8 +1226,6 @@ export default function Header() {
                         { href: "/charity", label: t("footer.charity") },
                         { href: "/transparency", label: t("footer.transparency") },
                         { href: "/press", label: t("footer.pressKit") },
-                        { href: "/news", label: t("footer.zrpNews") },
-                        { href: "/journalist", label: t("footer.becomeJournalist") },
                         { href: "/ambassadors", label: t("ambassadors.navLabel") },
                         { href: "/community-code", label: t("communityCode.navLabel") },
                         { href: "/investors", label: t("footer.investors") },

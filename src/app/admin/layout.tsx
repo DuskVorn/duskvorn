@@ -12,14 +12,11 @@ import {
   Megaphone,
   BellRing,
   DollarSign,
-  Newspaper,
   BadgeCheck,
   HardDrive,
   Scale,
   Store,
   Briefcase,
-  HeartHandshake,
-  Wallet,
   Banknote,
   Music2,
   Rss,
@@ -102,21 +99,6 @@ export default function AdminLayout({
       icon: FileText,
     },
     {
-      href: "/admin/news",
-      labelKey: "nav.news",
-      icon: Newspaper,
-    },
-    {
-      href: "/admin/news-network",
-      label: "DuskVorn News Network",
-      icon: Rss,
-    },
-    {
-      href: "/admin/journalists",
-      labelKey: "adminJournalists.title",
-      icon: BadgeCheck,
-    },
-    {
       href: "/admin/ambassadors",
       labelKey: "adminAmbassadors.title",
       icon: Globe2,
@@ -147,18 +129,12 @@ export default function AdminLayout({
       icon: Briefcase,
     },
     {
-      href: "/admin/help",
-      labelKey: "adminHelp.title",
-      icon: HeartHandshake,
-    },
-    {
       href: "/admin/music",
       labelKey: "adminMusic.title",
       icon: Music2,
     },
 
-    // Analytics, Upgrade Requests, Storage Cleanup, HELP fund
-    // withdrawals and Global Announcements require full admin access -
+    // Analytics, Upgrade Requests, Storage Cleanup and Global Announcements require full admin access -
     // platform-wide metrics, approving a payout, and broadcasting to
     // every eligible member are all a sensitive bar, same as the
     // existing creator withdrawals. The backend already enforces this
@@ -236,11 +212,6 @@ export default function AdminLayout({
             href: "/admin/withdrawals",
             labelKey: "adminWithdrawals.title" as TranslationKey,
             icon: Banknote,
-          },
-          {
-            href: "/admin/help-withdrawals",
-            labelKey: "adminHelpWithdrawals.title" as TranslationKey,
-            icon: Wallet,
           },
         ]
       : []),

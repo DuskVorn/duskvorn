@@ -124,7 +124,7 @@ section is the single place to see the whole pass at a glance.
   `Route.playDuelDetail(id:)` already existing and being used internally
   from `PlayDuelsView`.
 - `ReportRequest.Target` only covered 4 of the backend's 8 polymorphic
-  report targets - Opportunity listings and HELP campaigns had a real
+  report targets - Opportunity listings and  had a real
   backend field and working web + Android UI but no iOS case or entry
   point at all. Added `.opportunity`/`.campaign` plus a toolbar flag
   button on each detail screen, reusing the existing `ReportSheet`.
@@ -133,10 +133,7 @@ section is the single place to see the whole pass at a glance.
 not just incomplete): Communities and Lists were marked `NOT APPLICABLE`
 ("no communities feature anywhere in DuskVorn") five days *after* PR #299
 shipped both features for real, across all three clients - replaced with
-a real matrix (see "Communities & Lists" below). The News category count
-said "eleven" in three places (this file, `NewsArticle.swift`,
-`NewsView.swift`) after a twelfth (`GAMING`) was added and iOS already
-covered it - all three corrected. The admin Reports queue's "seven
+a real matrix (see "Communities & Lists" below). covered it - all three corrected. The admin Reports queue's "seven
 polymorphic targets" claim was stale by one - the schema now has eight
 (`liveAudioRoomId`), unhandled on every platform's admin UI, not just
 iOS. Creator dashboard (`GET /api/creator/dashboard`) and withdrawals
@@ -308,7 +305,7 @@ with the real matrix.
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
 | Search (users + posts, `type=all`) | `GET /api/search?q=&type=all` (min 2 chars; 10 users / 20 posts, unpaginated) | ✅ | ✅ | ✅ | IMPLEMENTED |
-| Advanced Search (Task #2): categories, sort, filters, pagination | `GET /api/search?q=&type=<category>&sort=&dateRange=&language=&country=&media=&verified=&professional=&creator=&community=&cursor=` - see `docs/advanced-search-architecture.md` | ✅ | ✅ | ✅ 8 category tabs (People/Posts/Hashtags/Communities/News/Music/Opportunities/Marketplace), a sort menu (Relevance/Recent/Most engaged/Trending), a filter panel (date range incl. custom, language/country, media type for Posts, verified/professional/creator), and real cursor-based pagination once a single category is selected; `type=all` keeps its pre-existing teaser layout with "See all" links into single-category mode. Reuses `Community`/`NewsArticle`/`Opportunity`/`Listing`/`PostAuthor` directly (all already Decodable with graceful defaults for the fields Advanced Search's leaner SELECT omits); Music is a new flat, kind-discriminated `SearchMusicResult` type since the backend merges 4 heterogeneous models with no shared table to decode polymorphically. The existing hashtag search-as-you-type mode (row below) is unchanged and untouched by this | IMPLEMENTED |
+| Advanced Search (Task #2): categories, sort, filters, pagination | `GET /api/search?q=&type=<category>&sort=&dateRange=&language=&country=&media=&verified=&professional=&creator=&community=&cursor=` - see `docs/advanced-search-architecture.md` | ✅ | ✅ | ✅ 7 category tabs (People/Posts/Hashtags/Communities/Music/Opportunities/Marketplace), a sort menu (Relevance/Recent/Most engaged/Trending), a filter panel (date range incl. custom, language/country, media type for Posts, verified/professional/creator), and real cursor-based pagination once a single category is selected; `type=all` keeps its pre-existing teaser layout with "See all" links into single-category mode. Reuses `Community`/`Opportunity`/`Listing`/`PostAuthor` directly (all already Decodable with graceful defaults for the fields Advanced Search's leaner SELECT omits); Music is a new flat, kind-discriminated `SearchMusicResult` type since the backend merges 4 heterogeneous models with no shared table to decode polymorphically. The existing hashtag search-as-you-type mode (row below) is unchanged and untouched by this | IMPLEMENTED |
 | Trending hashtags | `GET /api/hashtags/trending` (bare array, server-cached, limit clamped 1-50) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Hashtag search | `GET /api/hashtags/search?q=` (prefix match against every real hashtag, ranked by usage, `{items,nextCursor}`, cursor-paginated; distinct from the row above, which only exact-matches a tag already typed out in full as part of a broader post search) | ⬜ no search-as-you-type hashtag UI yet | ⬜ | ✅ typing "#" into the Search tab's own search field switches it from the ordinary users/posts search to this one - a live, debounced, cursor-paginated list of matching hashtags, each opening the same hashtag timeline the trending-tags row already does. Built here first since no other client had it | IMPLEMENTED |
 | Hashtag timeline | `GET /api/posts/hashtag/{tag}`: now cursor-paginated on request, same `?cursor=`/`?limit=` → `{items,nextCursor}` convention as every other paginated route; a request with neither still gets the unchanged bare array capped at 50 (**FIXED server-side**) | ✅ (unchanged, legacy shape) | ✅ | ✅ same field available to consume; older posts under a popular hashtag were previously unreachable past the first 50 | IMPLEMENTED |
@@ -534,19 +531,6 @@ what those platforms ship today.
 | Decide on an application | `PUT /api/opportunity/applications/{id}` | ✅ | ✅ | ✅ the route splits by role: an applicant may set only `WITHDRAWN` on their own application, an owner only `REVIEWED`/`ACCEPTED`/`REJECTED`. Each side is offered only its own statuses, so the 403 explaining the rule is never how anyone finds out | IMPLEMENTED |
 | Report a listing | `POST /api/reports` (`opportunityId` - the fifth polymorphic target) | ✅ | ✅ | ✅ toolbar flag button on the detail screen, hidden for the poster's own listing (`ReportRequest.Target.opportunity`, Task #5 fix - the route and the field had existed since the type shipped, but no client-side case or UI ever called it) | IMPLEMENTED |
 
-### DuskVorn HELP (Aid)
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| Browse campaigns | `GET /api/help` (`category`, `needType`, cursor) | ✅ | ✅ | ✅ public; the route serves it without a session | IMPLEMENTED |
-| Category filter | same route, the five `HELP_CATEGORIES` | ✅ | ✅ | ✅ | IMPLEMENTED |
-| Campaign detail | `GET /api/help/{id}`: reading it counts a view for anyone but the organiser | ✅ | ✅ | ✅ gallery, organiser, needs, description, and progress when money is one of the needs | IMPLEMENTED |
-| Offer supplies / skills / time | `POST /api/help/{id}/offer`: accepts exactly those three, refuses `MONEY` | ✅ | ✅ | ✅ one button per need the campaign actually asks for; a money-only campaign gets none rather than a control that cannot work | IMPLEMENTED |
-| **Contribute money** | `POST /api/help/{id}/contribute`: calls `rejectNativePayment()` | ✅ | ⬜ | ❌ **deliberately absent.** Every request from this app carries `x-duskvorn-native-app`, so that route can only refuse it (Apple 3.1.1). A button could produce nothing but that refusal | OUT OF SCOPE (store policy) |
-| Report a campaign | `POST /api/reports` (`campaignId`) | ✅ | ✅ | ✅ toolbar flag button on the campaign screen, hidden for the organizer's own campaign (`ReportRequest.Target.campaign`, Task #5 fix) | IMPLEMENTED |
-| Create a campaign | `POST /api/help`: `organization` badge only | ✅ | ✅ | ⬜ the badge is granted by manual verification off the app, so a composer would refuse almost everyone who opened it. The website's own `help.orgOnlyNote` is shown instead | MISSING (by design) |
-| Raised / goal figures | serialised as decimal strings by `jsonWithDecimals` | ✅ | ✅ | ✅ shown exactly as the server formatted them; a float is derived only for the progress bar's width, never for a figure on screen | IMPLEMENTED |
-
 ### DuskVorn AI
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
@@ -576,14 +560,6 @@ what those platforms ship today.
 | People near you (country-based) | `GET /api/discover/people` - a real, tested backend endpoint that had **no frontend consumer on any platform** before Task #3 | ⬜ no web UI built for this endpoint yet | ✅ a "People near you" section inside `ExplorePeopleScreen`, added in Task #3 | ✅ a "People near you" section inside `ExploreView`'s people tab, added in Task #3 | IMPLEMENTED (Android/iOS only) |
 | Follow from a list | `POST /api/users/{username}/follow` | ✅ | ✅ | ✅ the route is a toggle and its own answer is what is recorded, never an assumption about what the tap did | IMPLEMENTED |
 
-### DuskVorn News
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| News feed | `GET /api/news` (`category`, `cursor`, `limit`; the cursor is a `publishedAt` timestamp, not an opaque token, and an unparseable one is a 400) | ✅ | ✅ | ✅ cursor-paginated, public; the route serves it without a session, exactly as www.duskvorn.com/news does | IMPLEMENTED |
-| Category filter | same route, `?category=` against the schema's twelve `NewsArticleCategory` values (GAMING was added after this row was first written; iOS already covers it - `1835d72f` - corrected the stale "eleven" count here, Task #5) | ✅ | ✅ | ✅ same twelve chips and the same "All" default; an unknown category decodes to a value that is never sent back as a filter, so a category added server-side cannot break an older build | IMPLEMENTED |
-| Article | `GET /api/news/{slug}`: reading it is what increments the view tally, server-side | ✅ | ✅ | ✅ cover, category, byline (linking to the author's profile), excerpt, body, and the original source opened in the browser | IMPLEMENTED |
-| Article body formatting | N/A | rich | ✅ | 🔶 rendered as stored plain text. The route defines no markup, and interpreting one would be inventing a format the backend does not have | PARTIAL (by design) |
 
 ### Notifications
 
@@ -655,7 +631,7 @@ what those platforms ship today.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
-| Report post / comment / listing / opportunity / campaign / bare profile | `POST /api/reports` (six of the route's eight polymorphic targets) | ✅ | ✅ | ✅ `ReportRequest.Target` covers `.post`/`.comment`/`.listing`/`.user`/`.opportunity`/`.campaign` (the last two added Task #5 - previously only four of six were wired, despite web and Android already having Opportunity/HELP-campaign reporting); the site's exact stored reason strings. The remaining two targets (a PLAY challenge, a Live Audio room) have no report UI on **any** platform - see the DuskVorn PLAY and Admin Console tables | IMPLEMENTED |
+| Report post / comment / listing / opportunity / campaign / bare profile | `POST /api/reports` (six of the route's eight polymorphic targets) | ✅ | ✅ | ✅ `ReportRequest.Target` covers `.post`/`.comment`/`.listing`/`.user`/`.opportunity`/`.campaign` (the last two added Task #5 - previously only four of six were wired, despite web and Android already having Opportunity/campaign reporting); the site's exact stored reason strings. The remaining two targets (a PLAY challenge, a Live Audio room) have no report UI on **any** platform - see the DuskVorn PLAY and Admin Console tables | IMPLEMENTED |
 | Report a comment | `POST /api/reports` (`commentId`) | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Report a profile (bare account report - harassment, impersonation, fake account) | `POST /api/reports` (`userId` → `reportedUserId`, a seventh polymorphic target distinct from the action-only `targetUserId`) | ✅ | ✅ | ✅ from the profile menu, not offered on your own profile (same guard as Block/Mute) | IMPLEMENTED |
 | Block / unblock | `POST /api/users/{username}/block` | ✅ | ✅ | ✅ toggle from the blocked list | IMPLEMENTED |
@@ -800,20 +776,6 @@ category would be worse than an untranslated word.
 
 Android has no ambassador surface at all; iOS is now ahead of it here.
 
-### DuskVorn Journalist
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| Dashboard | `GET /api/journalist/profile` | ✅ | ⬜ | ✅ one screen for every state the route reports: not a journalist, pending, rejected (with the reviewer's reason), suspended, verified. `isJournalist` is read from the user's real role, not inferred from the profile's presence; the two can differ and the role is what the article routes check | IMPLEMENTED |
-| Apply | `POST /api/journalist/apply` | ✅ | ⬜ | ✅ outlet, portfolio and pitch. Grants the JOURNALIST **role** immediately but **not** verification and **not** a badge: that gap is the route's and is load-bearing: an unverified journalist may write drafts and may not submit them | IMPLEMENTED |
-| My articles | `GET /api/journalist/articles` | ✅ | ⬜ | ✅ counts by status plus the ten most recently touched, each with its state. A rejected article's `reviewNote` is shown **in the list**: it is the only feedback a journalist gets, and burying it a tap deep means opening each one to find out why | IMPLEMENTED |
-| Write / edit an article | `POST /api/journalist/articles`, `PATCH /api/journalist/articles/{id}` | ✅ | ⬜ | ✅ title, slug (auto-derived from the title until typed by hand, because the server requires one and generates none), category, excerpt, body, cover image, source. **Only DRAFT and REJECTED articles are editable**: PATCH answers 409 otherwise, so the form goes read-only and says which state locked it | IMPLEMENTED |
-| Submit for review | `submit: true` on PATCH, `status` on POST | ✅ | ⬜ | ✅ offered **only to a VERIFIED journalist**, which the route enforces with a 403. POST takes `status` and PATCH takes `submit`, and sending the wrong one is not cosmetic: PATCH ignores `status` entirely, so a submit sent that way would silently save a draft and nobody would know | IMPLEMENTED |
-| Delete an article | `DELETE /api/journalist/articles/{id}` | ✅ | ⬜ | ✅ **drafts only**. Anything ever submitted stays for the editorial record; the control is absent rather than refused | IMPLEMENTED |
-| Cover image upload | UploadThing `newsCoverImage` | ✅ | ⬜ | ✅ the same router entry the web editor uses, with its own server-side cap | IMPLEMENTED |
-| `GAMING` news category | `NewsArticleCategory.GAMING` | ✅ | ✅ | ✅ **fixed here**: the iOS enum never listed it, so a GAMING article decoded as `unknown` and rendered with no category label at all, and the editor could not select it. `newsCategory.gaming` was already translated in all 39 languages | IMPLEMENTED |
-
-Android has no journalist surface; iOS is ahead of it here too.
 
 ### Team and API keys (Business / Enterprise)
 
@@ -861,10 +823,10 @@ to the DuskVorn design reference:
 | **Navigation menu** (`DuskVornMenuView`) | Every remaining destination, in four groups. A sliding drawer on iPhone, a permanent column on a regular-width iPad. |
 
 **This corrects the previous shell.** Notifications was a sixth tab, and
-ten whole feature areas (Music, Marketplace, Play, Opportunity, Aid,
-News, Shorts, AI, Creator Studio, Bookmarks) were reachable only through
+ten whole feature areas (Music, Marketplace, Play, Opportunity,
+Shorts, AI, Creator Studio, Bookmarks) were reachable only through
 an `ellipsis.circle` overflow menu in Home's toolbar. Ambassadors,
-Journalist, Team, API keys, Music Studio, Charity and Transparency each
+Team, API keys, Music Studio, Charity and Transparency each
 had exactly one entry point, buried in Settings. Every one of them now
 has a labelled row in the menu. Notifications lost its tab and gained
 two ways in: the bell, and a menu row.
@@ -880,7 +842,7 @@ not be until they exist in DuskVorn:
 | Reference item | Status |
 | --- | --- |
 | **Messages filters** (All / Unread / Groups / Requests) | `NOT APPLICABLE`: the web inbox has no filters at all, and there is no message-request feature anywhere in DuskVorn: no `MessageRequest` model, no route, no page. Unread and group state do exist in the data, but a filter web does not have is new product design rather than parity, and this branch is a parity branch. |
-| **Explore chips** (For You / Trending / People / Communities) | `NOT APPLICABLE` as drawn: `/explore` on the web has no tabs of its own. `/search` now has 8 Advanced Search category tabs (People/Posts/Hashtags/Communities/News/Music/Opportunities/Marketplace, see the Discovery table above) and iOS `SearchView` mirrors that set exactly - so Communities as a *search category* does exist now; this row is specifically about `/explore`'s own (nonexistent) chip row, not `/search`'s tabs. |
+| **Explore chips** (For You / Trending / People / Communities) | `NOT APPLICABLE` as drawn: `/explore` on the web has no tabs of its own. `/search` now has 8 Advanced Search category tabs (People/Posts/Hashtags/Communities/Music/Opportunities/Marketplace, see the Discovery table above) and iOS `SearchView` mirrors that set exactly - so Communities as a *search category* does exist now; this row is specifically about `/explore`'s own (nonexistent) chip row, not `/search`'s tabs. |
 | **Composer: Location** | `NOT APPLICABLE`: a plain post cannot carry one. `POST /api/posts` writes `location: type === "RECRUITMENT" ? location : null`, so the web composer's location field belongs to the recruitment form, not to posting generally. There is no check-in feature to be missing. |
 | **Premium** | Excluded by store policy, not by absence: `/pricing` is a purchase surface (`PricingCards.tsx` renders upgrade buttons and `CryptoPaymentModal`). Same rule as tips and premium posts. |
 
@@ -904,11 +866,11 @@ own message for 403).
 | --- | --- | --- | --- | --- | --- |
 | Dashboard | `GET /api/admin/stats`: STAFF | ✅ | ✅ | ✅ the same seven stat cards (users, posts, comments, reports, pending reports, admins, moderators) as a landing screen, plus four rows linking to Users/Reports/Appeals/Posts. A failed stat-grid load shows nothing rather than an error banner - it is a convenience summary, not this screen's job | IMPLEMENTED |
 | Users: search + filter | `GET /api/admin/users?search=&page=&role=&badge=&status=`: STAFF | ✅ | ✅ | ✅ debounced search plus role/badge/status filters, each a real server-side query parameter (not a client-side re-filter of one page), with the same search-only stat cards (total/active/banned/admins/mods) the web page keeps stable while the table filters move | IMPLEMENTED |
-| Users: change role | `PUT /api/admin/users/{id}` `{role}`: **ADMIN only** | ✅ | ✅ | ✅ USER/MODERATOR/ADMIN picker, matching `VALID_ROLES`. `JOURNALIST` is **not** offered here, exactly as web withholds it: a user already carrying that role sees a read-only badge and a note pointing at the (web-only) Journalists admin page, since granting it needs a `JournalistProfile` this generic endpoint does not create | IMPLEMENTED |
-| Users: change badge | `PUT /api/admin/users/{id}` `{badgeType}`: **ADMIN only** | ✅ | ✅ | ✅ verified/organization/government/team/journalist, or none. Clearing a badge sends a literal JSON `null`, not an omitted field - Swift's default `Encodable` synthesis would silently omit it instead, which the route reads as "leave it unchanged", so `AdminRepository.BadgeRequest` encodes it by hand (see its own doc comment, and `AdminRepositoryTests`) | IMPLEMENTED |
+| Users: change role | `PUT /api/admin/users/{id}` `{role}`: **ADMIN only** | ✅ | ✅ | ✅ USER/MODERATOR/ADMIN picker, matching `VALID_ROLES`. Only USER/MODERATOR/ADMIN roles are available | IMPLEMENTED |
+| Users: change badge | `PUT /api/admin/users/{id}` `{badgeType}`: **ADMIN only** | ✅ | ✅ | ✅ verified/organization/government/team, or none. Clearing a badge sends a literal JSON `null`, not an omitted field - Swift's default `Encodable` synthesis would silently omit it instead, which the route reads as "leave it unchanged", so `AdminRepository.BadgeRequest` encodes it by hand (see its own doc comment, and `AdminRepositoryTests`) | IMPLEMENTED |
 | Users: ban / unban | `POST /api/admin/users/{id}/ban`: STAFF | ✅ | ✅ | ✅ toggle, confirmed with a dialog explaining it takes effect immediately and on every device | IMPLEMENTED |
 | Users: delete | `DELETE /api/admin/users/{id}`: **ADMIN only** | ✅ | ✅ | ✅ confirmed with explicit "irreversible, cascades to everything they own" copy; the route itself uses the same `deleteUserAccountAndFiles` helper as self-service account deletion | IMPLEMENTED |
-| Reports: review queue | `GET /api/admin/reports?status=&page=`: STAFF | ✅ | ✅ | 🔶 status filter (pending/reviewed/dismissed/actioned/all), defaulting to pending like web. Seven of the report's now-**eight** polymorphic targets are handled (post, comment, listing, PLAY challenge, opportunity, HELP campaign, bare-profile) - `AdminReportTarget` in `AdminApi.swift`, covered by `AdminReportTargetTests`. The eighth and newest, `liveAudioRoomId`, is unhandled here (Task #5 audit finding: `GET /api/admin/reports`'s own `include` never selects the `liveAudioRoom` relation either, so this is a whole-product/backend gap, not iOS-specific - web's admin UI has the same gap) | PARTIAL |
+| Reports: review queue | `GET /api/admin/reports?status=&page=`: STAFF | ✅ | ✅ | 🔶 status filter (pending/reviewed/dismissed/actioned/all), defaulting to pending like web; native target summaries cover posts, comments, listings, PLAY challenges, Opportunity listings and bare profiles | PARTIAL |
 | Reports: dismiss / mark reviewed / record an action | `PUT /api/admin/reports/{id}` `{status, actionType?, actionNote?}`: STAFF | ✅ | ✅ | ✅ **matches web's real behaviour exactly**: `actionType` (Delete post / Warn user / Ban user / Mute user / Delete comment / Other) is a **descriptive label only** - selecting "Ban user" here does not ban anyone. Carrying out the action is a separate trip to Users (ban/delete) or Posts (delete), same as on web; this screen does not invent enforcement the backend doesn't have | IMPLEMENTED |
 | Reports: delete | `DELETE /api/admin/reports/{id}`: **ADMIN only** | ✅ | ✅ | ✅ offered only once a report has left `pending`, matching the route's own 409 for a still-pending report and for one with an appeal on file - both shown as the server's own message, not pre-guessed client-side | IMPLEMENTED |
 | Appeals: review queue | `GET /api/admin/appeals?status=&page=`: STAFF | ✅ | ✅ | ✅ status filter (pending/upheld/overturned/all), showing the original report's reason and action alongside each appeal | IMPLEMENTED |
@@ -916,20 +878,17 @@ own message for 403).
 | Posts: search | `GET /api/admin/posts?search=&page=`: STAFF | ✅ | ✅ | ✅ debounced content search, with author, type, counts and a preview of the content itself | IMPLEMENTED |
 | Posts: delete | `DELETE /api/admin/posts/{id}`: STAFF | ✅ | ✅ | ✅ confirmed, irreversible; the route itself cleans up now-orphaned UploadThing media, same as the user-facing delete path | IMPLEMENTED |
 
-Phase 1 covered the four-screen content-moderation core. **Phase 2a below adds nine more sections** - every review queue and payout queue the web admin console has, plus the three staff-reviewed profile types (journalists/ambassadors/music artists). Phase 2b (Support Tickets, Analytics, Audit Log, Charity Disbursements, Subscriptions/Billing, Storage cleanup) and phase 2c (News CMS, News Network automation) are tracked separately below, in that same order, so this document reflects exactly what exists at whatever point work on this pass stops.
+Phase 1 covered the four-screen content-moderation core. **Phase 2a below adds nine more sections** - every review queue and payout queue the web admin console has, plus the staff-reviewed profile types (ambassadors/music artists). Phase 2b (Support Tickets, Analytics, Audit Log, Charity Disbursements, Subscriptions/Billing, Storage cleanup) is tracked separately below.
 
 ### Admin Console (phase 2a): review queues, payouts, people
 
-Three of these four screens (Marketplace, Opportunity, HELP campaigns) are
-genuinely one screen with different fields - `schema.prisma`'s own
-comments call HELP's moderation shape a mirror of Listing's, which mirrors
-AdCampaign's. iOS shares one generic implementation
+Marketplace and Opportunity are genuinely one screen with different
+fields. iOS shares one generic implementation
 (`AdminReviewQueueView`/`AdminReviewQueueViewModel<Item>` in
-`Features/Admin/AdminReviewQueueView.swift`) across all three rather than
-three near-copies; Ads keeps its own screen because it has extra actions
+`Features/Admin/AdminReviewQueueView.swift`) across both rather than
+near-copies; Ads keeps its own screen because it has extra actions
 (suspend/resume/cancel) and a real lifecycle gate
-(`src/lib/ads/lifecycle.ts`). Creator and HELP withdrawals share a second
-generic implementation (`AdminWithdrawalQueueView`) the same way.
+(`src/lib/ads/lifecycle.ts`). Creator withdrawals have their own queue.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
@@ -939,15 +898,9 @@ generic implementation (`AdminWithdrawalQueueView`) the same way.
 | Marketplace: approve/reject/remove | `PUT /api/admin/marketplace/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ approve/reject only from PENDING_REVIEW, remove only from ACTIVE, matching each route's own gate | IMPLEMENTED |
 | Opportunity: review queue | `GET /api/admin/opportunity?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Opportunity: approve/reject/remove | `PUT /api/admin/opportunity/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
-| HELP campaigns: review queue | `GET /api/admin/help?status=&page=`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
-| HELP campaigns: approve/reject/remove | `PUT /api/admin/help/{id}` `{action, rejectionReason?}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Creator withdrawals: queue | `GET /api/admin/withdrawals?status=`: **ADMIN only** | ✅ | ✅ | ✅ unpaginated (the route itself isn't), defaults to PENDING | IMPLEMENTED |
 | Creator withdrawals: approve | `POST /api/admin/withdrawals/{id}/approve`: **ADMIN only** | ✅ | ✅ | ✅ **the confirmation copy states explicitly that this sends a real on-chain USDC transfer from the platform wallet and cannot be recalled** - never undersold as a generic "approve?". The route's rare ambiguous-outcome (202) response is shown as an information alert distinct from an error, matching what the route itself is actually saying ("do not resubmit", not "this failed") | IMPLEMENTED |
 | Creator withdrawals: reject | `POST /api/admin/withdrawals/{id}/reject`: **ADMIN only** | ✅ | ✅ | ✅ confirmed; refunds the reserved amount to the creator's balance | IMPLEMENTED |
-| HELP withdrawals: queue + approve/reject | `GET /api/admin/help-withdrawals`, `POST .../approve`, `POST .../reject`: **ADMIN only** | ✅ | ✅ | ✅ same shape and same explicit on-chain confirmation copy as creator withdrawals | IMPLEMENTED |
-| Journalists: review queue + search | `GET /api/admin/journalists?status=&search=`: STAFF | ✅ | ✅ | ✅ status filter, debounced search, the PENDING/VERIFIED/REJECTED/SUSPENDED stat counts the route computes | IMPLEMENTED |
-| Journalists: direct grant | `POST /api/admin/journalists {username}`: STAFF | ✅ | ✅ | ✅ by username; the route's own "already verified"/"user not found" messages are shown as given | IMPLEMENTED |
-| Journalists: approve/reject/suspend/restore/remove | `PATCH /api/admin/journalists/{id}` `{action, reason?}`: STAFF | ✅ | ✅ | ✅ `AdminJournalistProfile.availableActions` mirrors the route's own required-status gate per action | IMPLEMENTED |
 | Music artists: list + search | `GET /api/admin/music/artists?status=&q=&page=`: STAFF | ✅ | ✅ | ✅ verified/unverified/all filter, track and follower counts | IMPLEMENTED |
 | Music artists: verify/unverify | `POST /api/admin/music/artists/{id}/verify {verified}`: STAFF | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Music artists: delete | `DELETE /api/admin/music/artists/{id}`: STAFF | ✅ | ✅ | ✅ confirmed with copy naming the real cascade - every track and album, not just the profile - matching the route's own deliberately destructive design | IMPLEMENTED |
@@ -979,52 +932,13 @@ Every route in this section is `requireAdmin` (full admin only), not
 | Storage cleanup: scan (dry run) | `GET /api/admin/cleanup-uploadthing`: ADMIN | ✅ | ✅ | ✅ file/size counts, the held-for-review (< 24h) bucket kept visibly separate from what's actually eligible | IMPLEMENTED |
 | Storage cleanup: delete orphans | `POST /api/admin/cleanup-uploadthing`: ADMIN | ✅ | ✅ | ✅ **irreversible** - confirmation copy says so plainly and names what's held back (files under 24h old); re-scans and shows the real "deleted" count from the route's own response afterward rather than assuming the prior scan's number still holds | IMPLEMENTED |
 
-### Admin Console (phase 2c): News CMS, News Network automation
-
-This completes the admin console pass: every section from the original
-17-item plan is now built, several deliberately narrower than web where
-noted below.
-
-| Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
-| --- | --- | --- | --- | --- | --- |
-| News CMS: list + search + filter | `GET /api/admin/news?status=&category=&search=&page=`: STAFF | ✅ | ✅ | ✅ debounced search, status filter (category filter not exposed as its own control, but search matches title/slug/excerpt/content same as the route) | IMPLEMENTED |
-| News CMS: create | `POST /api/admin/news`: STAFF | ✅ | ✅ | ✅ full editor form (title, auto-derived slug you can still hand-edit, excerpt, body, category, status, featured, cover image, source name/URL, review note). **No author-search picker**: the author field is a raw user-id text field defaulting to the signed-in staff member's own id - see the field's own footer copy | PARTIAL (deliberately narrower) |
-| News CMS: edit | `PUT /api/admin/news/{id}` (aliased to `PATCH` server-side): STAFF | ✅ | ✅ | ✅ same form, pre-filled; approving/rejecting a journalist's PENDING_REVIEW submission is two quick buttons that just set `status` and save, exactly as it is server-side - not a separate action | IMPLEMENTED |
-| News CMS: delete | `DELETE /api/admin/news/{id}`: STAFF | ✅ | ✅ | ✅ confirmed, irreversible | IMPLEMENTED |
-| News Network: status overview | `GET /api/admin/news-network/status`: STAFF | ✅ | ✅ | ✅ paused/running state, next cycle time, feed/publication/story counts, duplicates prevented today, source health breakdown (healthy/warning/failed/disabled) | IMPLEMENTED |
-| News Network: pause / resume | `PATCH /api/admin/news-network/settings {paused}`: **ADMIN only** | ✅ | ✅ | ✅ confirmed - explained as the platform-wide kill switch, taking effect on the next cycle | IMPLEMENTED |
-| News Network: run a cycle now | `POST /api/admin/news-network/run`: **ADMIN only** | ✅ | ✅ | ✅ confirmed - copy states this can publish real posts immediately; the route's own rate limit (a few per hour) is the real backstop | IMPLEMENTED |
-| News Network: feed roster (list/enable/disable/cadence/provision) | `GET/PATCH /api/admin/news-network/feeds`, `POST .../feeds/provision` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| News Network: sources (list/create/seed/verify/edit/delete) | `GET/POST /api/admin/news-network/sources`, `.../seed`, `.../{id}/verify`, `PATCH/DELETE .../{id}` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| News Network: editorial story queue (reject/correct) | `GET /api/admin/news-network/stories`, `PATCH .../{id}` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| News Network: publications (list/unpublish) | `GET /api/admin/news-network/publications`, `DELETE .../{id}` | ✅ | ✅ | ⬜ **not built** | MISSING |
-| Payments: list pending manual crypto verifications | `GET /api/admin/payments`: ADMIN | ✅ | ✅ | ✅ no filters or pagination, matching the route - it is always pre-filtered to pending and meant to stay a short queue | IMPLEMENTED |
-| Payments: verify | `POST /api/admin/payments/verify {paymentId}`: ADMIN | ✅ | ✅ | ✅ confirmed - grants/extends the user's plan in the same transaction as the server-side claim; a flat POST with the id in the body, not a `[id]` path segment, matching the route | IMPLEMENTED |
-| Upgrade requests: list + status filter | `GET /api/upgrade-requests?status=`: ADMIN | ✅ | ✅ | ✅ pending/approved/denied | IMPLEMENTED |
-| Upgrade requests: approve/deny | `PUT /api/upgrade-requests/{id} {action, billingInterval?}`: ADMIN | ✅ | ✅ | ✅ approve picks a billing interval (this legacy request never collects one) then confirms; deny confirms separately. Both grant/deny actions match the route's crash-safe claim pattern - a 409 means another admin/tab already processed it | IMPLEMENTED |
-
-**News Network is deliberately the overview/control-panel slice only**
-(status, pause/resume, manual run) - the four sub-areas above (Feeds,
-Sources, the editorial Stories queue, Publications) are real, separate
-management surfaces this pass did not build, given this was explicitly
-flagged as the largest remaining section and the last one in the build
-order. The overview screen says so in its own footer, not just here.
-
-Payments (manual crypto verification) and Upgrade Requests, the legacy
-admin tools for the pre-Solana manual payment flow
-(`UpgradeRequest`/`PaymentRequest` in `schema.prisma`), were not part of
-this pass's original 17-item plan but have since been built - see the
-two rows above.
-
----
 
 ### Deliberately out of scope for the consumer iOS app
 
 | Area | Reason |
 | --- | --- |
-| **Admin console: News Network's Feeds/Sources/editorial-queue/Publications sub-areas** | Not built in this pass - see the **Admin Console (phase 2c)** section above. The overview/control-panel (status, pause/resume, manual run) is built; these four management surfaces are not. |
 | **Admin console: Support ticket assignment** (`PUT .../tickets/{id}` `{assignedTo}`) | Would need a staff-member picker this pass didn't build. The field is read (an already-assigned admin shows) but not writable from iOS. |
-| Tips, plan upgrade, premium-post purchase, help/charity contribution, creator withdrawals | Blocked in native apps by `rejectNativePayment()` (Apple 3.1.1). iOS **must** send `x-duskvorn-native-app: 1` and must not surface this UI. See [Store policy](#store-policy-constraint). |
+| Tips, plan upgrade, premium-post purchase, creator withdrawals | Blocked in native apps by `rejectNativePayment()` (Apple 3.1.1). iOS **must** send `x-duskvorn-native-app: 1` and must not surface this UI. See [Store policy](#store-policy-constraint). |
 | **Ads**: advertiser side (`/api/ads/campaigns`, `src/app/ads`, `src/app/ads/new`) | Campaign creation is ad *spend*: money leaving an advertiser's account for placement. That is a commerce surface with the same store-policy exposure as the payment routes above, and it is a desk task besides. **The viewing side is a different question and is now built** (see the Ads section below). |
 | **Creator Studio**: earnings half (`/api/creator/dashboard`, `/withdraw`) | Balance, tips, premium revenue and withdrawals are the monetisation surface the row above already excludes. |
 
@@ -1034,7 +948,7 @@ two rows above.
 
 `src/lib/native-payment-policy.ts` + `.server.ts` reject requests carrying
 `x-duskvorn-native-app: 1` on `/api/creator/tip`, `/api/creator/premium-purchase`,
-`/api/payment/crypto`, and `/api/help/{id}/contribute` with HTTP 403 and code
+`/api/payment/crypto`, and `/api/` with HTTP 403 and code
 `NATIVE_PAYMENT_DISABLED`. The iOS `ApiClient` sends that header on **every**
 request, and the iOS app surfaces none of those four flows. Server-side
 enforcement remains the real boundary; the header is defense in depth.

@@ -83,27 +83,27 @@ export default function FAQPage() {
     // GETTING STARTED
     // ============================================================
     {
-      id: "what-is-zrp",
+      id: "what-is-duskvorn",
       category: "Getting Started",
-      question: t("faq.whatIsZrp.q"),
+      question: t("faq.whatIsDuskVorn.q"),
       icon: HelpCircle,
       answer: (
         <div className="space-y-3">
           <p>
-            <strong>{t("faq.whatIsZrp.p1Bold")}</strong> {t("faq.whatIsZrp.p1")}
+            <strong>{t("faq.whatIsDuskVorn.p1Bold")}</strong> {t("faq.whatIsDuskVorn.p1")}
           </p>
 
           <p>
-            {t("faq.whatIsZrp.p2")}
+            {t("faq.whatIsDuskVorn.p2")}
           </p>
 
           <p>
-            {t("faq.whatIsZrp.p3")}
+            {t("faq.whatIsDuskVorn.p3")}
           </p>
 
           <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
-            <strong className="text-duskvorn-red">{t("faq.whatIsZrp.noteBold")}</strong>{" "}
-            {t("faq.whatIsZrp.noteText")}
+            <strong className="text-duskvorn-red">{t("faq.whatIsDuskVorn.noteBold")}</strong>{" "}
+            {t("faq.whatIsDuskVorn.noteText")}
           </div>
         </div>
       ),
@@ -1190,27 +1190,27 @@ export default function FAQPage() {
     {
       id: "web3-zrp",
       category: "Web3 & Digital",
-      question: t("faq.web3Zrp.q"),
+      question: t("faq.web3DuskVorn.q"),
       icon: Wallet,
       answer: (
         <div className="space-y-3">
           <p>
-            {t("faq.web3Zrp.p1")}
+            {t("faq.web3DuskVorn.p1")}
           </p>
 
           <p>
-            {t("faq.web3Zrp.p2")}
+            {t("faq.web3DuskVorn.p2")}
           </p>
 
           <p>
-            {t("faq.web3Zrp.p3")}
+            {t("faq.web3DuskVorn.p3")}
           </p>
 
           <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
             <strong className="text-duskvorn-red">
-              {t("faq.web3Zrp.calloutBold")}
+              {t("faq.web3DuskVorn.calloutBold")}
             </strong>{" "}
-            {t("faq.web3Zrp.calloutText")}
+            {t("faq.web3DuskVorn.calloutText")}
           </div>
         </div>
       ),
@@ -1337,30 +1337,6 @@ export default function FAQPage() {
       ),
     },
 
-    {
-      id: "zrp-token",
-      category: "Web3 & Digital",
-      question: t("faq.zrpToken.q"),
-      icon: Zap,
-      answer: (
-        <div className="space-y-3">
-          <p>
-            {t("faq.zrpToken.p1")}
-          </p>
-
-          <p>
-            {t("faq.zrpToken.p2")}
-          </p>
-
-          <div className="p-3 rounded-lg bg-duskvorn-red/5 border border-duskvorn-red/20 text-sm">
-            <strong className="text-duskvorn-red">
-              {t("faq.zrpToken.calloutBold")}
-            </strong>{" "}
-            {t("faq.zrpToken.calloutText")}
-          </div>
-        </div>
-      ),
-    },
 
     {
       id: "admin-roles",
@@ -1935,7 +1911,7 @@ export default function FAQPage() {
             href="/about"
             className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
           >
-            {t("faq.ctaAboutZrp")}
+            {t("faq.ctaAboutDuskVorn")}
           </Link>
         </div>
       </div>

@@ -9,7 +9,7 @@ marked.setOptions({
 });
 
 /**
- * Strict allowlist for user/journalist-authored article HTML. Used
+ * Strict allowlist for user-authored article HTML. Used
  * server-side, at write time, so stored content is safe for every
  * consumer (web client, any future API client) rather than relying on
  * each renderer to sanitize on the way out.

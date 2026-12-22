@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Pure-logic coverage for the DuskVorn Live engagement layer (chat, gifts,
 /// reactions, replay, reminders) shared by Live Audio and Live Video.

@@ -145,17 +145,6 @@ struct SettingsView: View {
                     }
                 }
 
-                // Answers for any signed-in user, journalist or not -
-                // the same route serves the application form and the
-                // dashboard - so it is not hidden behind a role the
-                // client would have to guess at.
-                Button { navigator.push(.journalistDashboard) } label: {
-                    Label {
-                        Text(.journalistDashTitle)
-                    } icon: {
-                        Image(systemName: "newspaper")
-                    }
-                }
 
                 // Both are Business/Enterprise features, and both are
                 // listed for every plan on purpose: the routes answer a

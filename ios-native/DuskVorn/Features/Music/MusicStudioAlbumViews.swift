@@ -17,13 +17,13 @@ struct MusicStudioAlbumsView: View {
                 Label { Text(.musicStudioCreateAlbum) } icon: { Image(systemName: "plus") }
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .buttonStyle(.plain)
-            .padding(ZrpSpacing.lg)
+            .padding(DuskVornSpacing.lg)
 
             if viewModel.albums.isEmpty {
                 TimelineStateView.empty(
@@ -66,16 +66,16 @@ struct MusicStudioAlbumsView: View {
         ScrollView {
             LazyVStack(spacing: 0) {
                 ForEach(viewModel.albums) { album in
-                    HStack(spacing: ZrpSpacing.md) {
+                    HStack(spacing: DuskVornSpacing.md) {
                         TrackArtworkView(url: album.coverUrl, side: 52)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: album.title)
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(ZrpColor.onSurface)
+                                .foregroundStyle(DuskVornColor.onSurface)
                                 .lineLimit(1)
                             Text(verbatim: MusicCount.tracks(album.trackCount))
                                 .font(.caption)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         }
                         Spacer(minLength: 0)
                         Menu {
@@ -88,18 +88,18 @@ struct MusicStudioAlbumsView: View {
                         } label: {
                             Image(systemName: "ellipsis")
                                 .font(.subheadline)
-                                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                                 .contentShape(Rectangle())
                         }
                         .accessibilityLabel(Text(.musicStudioManage))
                     }
-                    .padding(.horizontal, ZrpSpacing.lg)
-                    .padding(.vertical, ZrpSpacing.md)
-                    Divider().overlay(ZrpColor.outlineFaint)
+                    .padding(.horizontal, DuskVornSpacing.lg)
+                    .padding(.vertical, DuskVornSpacing.md)
+                    Divider().overlay(DuskVornColor.outlineFaint)
                 }
             }
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth)
             .frame(maxWidth: .infinity)
         }
         .refreshable { await viewModel.reloadAlbums() }
@@ -122,7 +122,7 @@ struct MusicAlbumCreateView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 MusicCoverPickerRow(upload: $cover, addLabel: .musicStudioAddCover, error: $error)
 
                 MusicStudioTextField(key: .musicStudioAlbumTitlePlaceholder, text: $title)
@@ -131,9 +131,9 @@ struct MusicAlbumCreateView: View {
                 Toggle(isOn: $hasReleaseDate) {
                     Text(.musicStudioReleaseDate)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 if hasReleaseDate {
                     DatePicker(
@@ -148,14 +148,14 @@ struct MusicAlbumCreateView: View {
                 if let error {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicStudioCreateAlbum))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -238,7 +238,7 @@ struct MusicAlbumManageView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 MusicCoverPickerRow(upload: $cover, addLabel: .musicStudioChangeCover, error: $error)
 
                 MusicStudioTextField(key: .musicStudioAlbumTitlePlaceholder, text: $title)
@@ -247,9 +247,9 @@ struct MusicAlbumManageView: View {
                 Toggle(isOn: $hasReleaseDate) {
                     Text(.musicStudioReleaseDate)
                         .font(.subheadline)
-                        .foregroundStyle(ZrpColor.onSurface)
+                        .foregroundStyle(DuskVornColor.onSurface)
                 }
-                .tint(ZrpColor.red)
+                .tint(DuskVornColor.red)
 
                 if hasReleaseDate {
                     DatePicker(selection: $releaseDate, displayedComponents: .date) {
@@ -261,19 +261,19 @@ struct MusicAlbumManageView: View {
                 if let error {
                     Text(verbatim: error)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                 }
 
-                Divider().overlay(ZrpColor.outline)
+                Divider().overlay(DuskVornColor.outline)
 
                 inAlbumSection
                 availableSection
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(ZrpColor.background.ignoresSafeArea())
+        .background(DuskVornColor.background.ignoresSafeArea())
         .navigationTitle(Text(.musicStudioManageAlbum))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -290,25 +290,25 @@ struct MusicAlbumManageView: View {
     }
 
     private var inAlbumSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.musicStudioTracksInAlbum)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             if albumTracks.isEmpty {
                 Text(.musicStudioNoTracksInAlbum)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 ForEach(Array(albumTracks.enumerated()), id: \.element.id) { index, track in
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         Text(verbatim: "\(index + 1)")
                             .font(.caption.monospacedDigit())
-                            .foregroundStyle(ZrpColor.onSurfaceMuted)
+                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
                             .frame(width: 20)
                         Text(verbatim: track.title)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         Spacer(minLength: 0)
                         iconButton("arrow.up", label: .musicStudioMoveUp) {
@@ -329,21 +329,21 @@ struct MusicAlbumManageView: View {
     }
 
     private var availableSection: some View {
-        VStack(alignment: .leading, spacing: ZrpSpacing.sm) {
+        VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
             Text(.musicStudioAddExistingTracks)
                 .font(.headline)
-                .foregroundStyle(ZrpColor.onSurface)
+                .foregroundStyle(DuskVornColor.onSurface)
 
             if availableTracks.isEmpty {
                 Text(.musicStudioNoTracksYet)
                     .font(.footnote)
-                    .foregroundStyle(ZrpColor.onSurfaceMuted)
+                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
             } else {
                 ForEach(availableTracks) { track in
-                    HStack(spacing: ZrpSpacing.sm) {
+                    HStack(spacing: DuskVornSpacing.sm) {
                         Text(verbatim: track.title)
                             .font(.subheadline)
-                            .foregroundStyle(ZrpColor.onSurface)
+                            .foregroundStyle(DuskVornColor.onSurface)
                             .lineLimit(1)
                         Spacer(minLength: 0)
                         Button {
@@ -357,9 +357,9 @@ struct MusicAlbumManageView: View {
                         } label: {
                             Text(.musicStudioAdd)
                                 .font(.footnote.weight(.semibold))
-                                .padding(.horizontal, ZrpSpacing.md)
-                                .frame(minHeight: ZrpMetrics.minTouchTarget)
-                                .foregroundStyle(ZrpColor.red)
+                                .padding(.horizontal, DuskVornSpacing.md)
+                                .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                                .foregroundStyle(DuskVornColor.red)
                         }
                         .buttonStyle(.plain)
                     }
@@ -372,8 +372,8 @@ struct MusicAlbumManageView: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.subheadline)
-                .foregroundStyle(ZrpColor.onSurfaceMuted)
-                .frame(width: ZrpMetrics.minTouchTarget, height: ZrpMetrics.minTouchTarget)
+                .foregroundStyle(DuskVornColor.onSurfaceMuted)
+                .frame(width: DuskVornMetrics.minTouchTarget, height: DuskVornMetrics.minTouchTarget)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -462,7 +462,7 @@ struct MusicStudioArtistView: View {
 
     private var form: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: ZrpSpacing.lg) {
+            VStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 MusicCoverPickerRow(upload: $banner, addLabel: .musicStudioChangeBanner, error: $uploadError, slug: .banner)
                 MusicCoverPickerRow(upload: $avatar, addLabel: .musicStudioChangeCover, error: $uploadError, slug: .avatar)
 
@@ -472,7 +472,7 @@ struct MusicStudioArtistView: View {
                 if let uploadError {
                     Text(verbatim: uploadError)
                         .font(.footnote)
-                        .foregroundStyle(ZrpColor.red)
+                        .foregroundStyle(DuskVornColor.red)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -482,16 +482,16 @@ struct MusicStudioArtistView: View {
                     Text(isSaving ? L10nKey.musicStudioSaving : L10nKey.musicStudioSave)
                         .font(.subheadline.weight(.bold))
                         .frame(maxWidth: .infinity)
-                        .frame(minHeight: ZrpMetrics.minTouchTarget)
-                        .background(ZrpColor.red)
+                        .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                        .background(DuskVornColor.red)
                         .foregroundStyle(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
                 }
                 .buttonStyle(.plain)
                 .disabled(isSaving || avatar.isUploading || banner.isUploading)
             }
-            .padding(ZrpSpacing.lg)
-            .frame(maxWidth: ZrpMetrics.contentMaxWidth, alignment: .leading)
+            .padding(DuskVornSpacing.lg)
+            .frame(maxWidth: DuskVornMetrics.contentMaxWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
     }
@@ -543,9 +543,9 @@ struct MusicStudioTextField: View {
         TextField(text: $text, prompt: Text(key), label: { Text(key) })
             .labelsHidden()
             .textFieldStyle(.plain)
-            .padding(ZrpSpacing.md)
-            .background(ZrpColor.surfaceElevated)
-            .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+            .padding(DuskVornSpacing.md)
+            .background(DuskVornColor.surfaceElevated)
+            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
     }
 }
 
@@ -573,16 +573,16 @@ struct MusicCoverPickerRow: View {
     private let uploader = UploadThingClient()
 
     var body: some View {
-        HStack(spacing: ZrpSpacing.md) {
+        HStack(spacing: DuskVornSpacing.md) {
             TrackArtworkView(url: upload.url.nilIfEmpty, side: 64)
             PhotosPicker(selection: $selection, matching: .images) {
                 Text(upload.isUploading ? L10nKey.musicStudioUploading : addLabel)
                     .font(.subheadline.weight(.medium))
                     .frame(maxWidth: .infinity)
-                    .frame(minHeight: ZrpMetrics.minTouchTarget)
-                    .background(ZrpColor.surfaceElevated)
-                    .foregroundStyle(ZrpColor.onSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: ZrpRadius.md))
+                    .frame(minHeight: DuskVornMetrics.minTouchTarget)
+                    .background(DuskVornColor.surfaceElevated)
+                    .foregroundStyle(DuskVornColor.onSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
             }
             .disabled(upload.isUploading)
         }

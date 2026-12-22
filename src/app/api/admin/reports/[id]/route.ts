@@ -43,7 +43,7 @@ export async function PUT(
       // still be able to identify its target afterward (for the appeals
       // flow and for the moderation transparency dashboard). Covers
       // every polymorphic report target, not just post/comment - a
-      // listing/challenge/opportunity/campaign/bare-profile report
+      // listing/challenge/opportunity/bare-profile report
       // actioned before this was previously left with no identifiable
       // target at all.
       const current = await prisma.report.findUnique({
@@ -54,7 +54,6 @@ export async function PUT(
           listing: { select: { sellerId: true } },
           challenge: { select: { creatorId: true } },
           opportunity: { select: { posterId: true } },
-          campaign: { select: { organizerId: true } },
           liveAudioRoom: { select: { hostId: true } },
           liveVideoRoom: { select: { hostId: true } },
           liveChatMessage: { select: { authorId: true } },
@@ -67,7 +66,6 @@ export async function PUT(
         current?.listing?.sellerId ??
         current?.challenge?.creatorId ??
         current?.opportunity?.posterId ??
-        current?.campaign?.organizerId ??
         current?.liveAudioRoom?.hostId ??
         current?.liveVideoRoom?.hostId ??
         current?.liveChatMessage?.authorId ??

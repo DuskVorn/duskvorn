@@ -28,7 +28,7 @@ function sessionFor(userId: string) {
  * X-Next-Cursor response header - WITHOUT changing the response body's
  * shape at all. Both the web client (`Array.isArray(data)`) and the iOS
  * app (JSONDecoder decoding `[AppNotification]` directly - see
- * ios-native/ZRPSocial/Models/AppNotification.swift) depend on that
+ * ios-native/DuskVorn/Models/AppNotification.swift) depend on that
  * body staying a bare array; these tests exist specifically to catch a
  * future change that wraps it in `{items, nextCursor}` or similar.
  */

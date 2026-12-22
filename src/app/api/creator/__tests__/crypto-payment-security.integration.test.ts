@@ -3,12 +3,11 @@ import { NextRequest } from "next/server";
 import { randomUUID } from "crypto";
 
 /*
- * Cross-route crypto payment security coverage: tip, premium purchase,
- * and HELP contribution all mint entitlements from the same primitive
+ * Cross-route crypto payment security coverage: tip and premium purchase both mint entitlements from the same primitive
  * (a verified on-chain USDC transfer to the platform wallet), so the
  * dangerous case - a single real payment being credited more than once,
  * possibly to different accounts, possibly across different product
- * surfaces - can only be proven by exercising all three together against
+ * surfaces - can only be proven by exercising both together against
  * a real database.
  *
  * verifyUsdcTransaction is mocked (no real RPC call - see solana.test.ts
@@ -34,7 +33,6 @@ vi.mock("@/lib/solana", () => ({ verifyUsdcTransaction }));
 import { prisma } from "@/lib/db";
 import { POST as tip } from "../tip/route";
 import { POST as premiumPurchase } from "../premium-purchase/route";
-import { POST as contribute } from "@/app/api/help/[id]/contribute/route";
 
 const hasRealDatabaseUrl =
   !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
@@ -68,7 +66,6 @@ describe.skipIf(!hasRealDatabaseUrl)(
   "Crypto payment security: replay, sender binding, cross-route reuse (integration, real Postgres)",
   () => {
     const userIds: string[] = [];
-    const campaignIds: string[] = [];
     const premiumPostIds: string[] = [];
     const postIds: string[] = [];
 
@@ -103,25 +100,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
       return pp;
     }
 
-    async function createCampaign(organizerId: string) {
-      const campaign = await prisma.helpCampaign.create({
-        data: {
-          organizerId,
-          category: "OTHER",
-          needTypes: ["MONEY"],
-          title: "Test campaign",
-          description: "desc",
-          status: "ACTIVE",
-          goalAmount: 1000,
-        },
-      });
-      campaignIds.push(campaign.id);
-      return campaign;
-    }
-
     afterAll(async () => {
-      await prisma.helpContribution.deleteMany({ where: { campaignId: { in: campaignIds } } });
-      await prisma.helpCampaign.deleteMany({ where: { id: { in: campaignIds } } });
       await prisma.premiumPurchase.deleteMany({ where: { premiumPostId: { in: premiumPostIds } } });
       await prisma.premiumPost.deleteMany({ where: { id: { in: premiumPostIds } } });
       await prisma.tip.deleteMany({ where: { OR: userIds.map((id) => ({ senderId: id })) } });
@@ -202,103 +181,12 @@ describe.skipIf(!hasRealDatabaseUrl)(
       expect(savedTip?.senderId).toBe(original.id);
     });
 
-    // ─── Cross-route reuse: the actual confirmed gap ──────────────────
-    // A signature consumed as a HELP contribution must not also be
-    // claimable as a tip or a premium purchase (and vice versa) - it is
-    // the same underlying on-chain payment either way.
-
-    it("cross-route: a transaction consumed as a HELP contribution cannot also be claimed as a tip", async () => {
-      const organizer = await createUser("organizer1");
-      const campaign = await createCampaign(organizer.id);
-      const contributor = await createUser("contributor1");
-      const { profile: creatorProfile } = await createCreator("tipcreator-crossroute1");
-      const txId = `tx-cross-help-to-tip-${randomUUID()}`;
-      verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 10 }));
-
-      asUser(contributor.id);
-      const contributionRes = await contribute(
-        req(`https://www.duskvorn.com/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
-        { params: Promise.resolve({ id: campaign.id }) }
-      );
-      expect(contributionRes.status).toBe(200);
-
-      // Same signature, now aimed at an entirely different product
-      // surface (a tip) by an entirely different account.
-      const attacker = await createUser("attacker-cross1");
-      asUser(attacker.id);
-      const tipRes = await tip(
-        req("https://www.duskvorn.com/api/creator/tip", {
-          recipientId: creatorProfile.userId,
-          amount: 10,
-          transactionId: txId,
-        })
-      );
-
-      expect(tipRes.status).toBe(409);
-      expect(await prisma.tip.findUnique({ where: { transactionId: txId } })).toBeNull();
-      expect(await prisma.helpContribution.count({ where: { transactionId: txId } })).toBe(1);
-    });
-
-    it("cross-route: a transaction consumed as a HELP contribution cannot also be claimed as a premium purchase", async () => {
-      const organizer = await createUser("organizer2");
-      const campaign = await createCampaign(organizer.id);
-      const contributor = await createUser("contributor2");
-      const { profile: creatorProfile, user: creatorUser } = await createCreator("premiumcreator-crossroute1");
-      const premiumPost = await createPremiumPost(creatorProfile.id, creatorUser.id, 10);
-      const txId = `tx-cross-help-to-purchase-${randomUUID()}`;
-      verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 10 }));
-
-      asUser(contributor.id);
-      const contributionRes = await contribute(
-        req(`https://www.duskvorn.com/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
-        { params: Promise.resolve({ id: campaign.id }) }
-      );
-      expect(contributionRes.status).toBe(200);
-
-      const attacker = await createUser("attacker-cross2");
-      asUser(attacker.id);
-      const purchaseRes = await premiumPurchase(
-        req("https://www.duskvorn.com/api/creator/premium-purchase", {
-          premiumPostId: premiumPost.id,
-          transactionId: txId,
-        })
-      );
-
-      expect(purchaseRes.status).toBe(400);
-      expect(await prisma.premiumPurchase.findUnique({ where: { transactionId: txId } })).toBeNull();
-    });
-
-    it("cross-route: a transaction consumed as a tip cannot also be claimed as a HELP contribution", async () => {
-      const sender = await createUser("tipsender-cross3");
-      const { profile } = await createCreator("tipcreator-cross3");
-      const txId = `tx-cross-tip-to-help-${randomUUID()}`;
-      verifyUsdcTransaction.mockResolvedValue(validVerification({ amount: 10 }));
-
-      asUser(sender.id);
-      const tipRes = await tip(
-        req("https://www.duskvorn.com/api/creator/tip", { recipientId: profile.userId, amount: 10, transactionId: txId })
-      );
-      expect(tipRes.status).toBe(200);
-
-      const organizer = await createUser("organizer3");
-      const campaign = await createCampaign(organizer.id);
-      const attacker = await createUser("attacker-cross3");
-      asUser(attacker.id);
-      const contributionRes = await contribute(
-        req(`https://www.duskvorn.com/api/help/${campaign.id}/contribute`, { amount: 10, transactionId: txId }),
-        { params: Promise.resolve({ id: campaign.id }) }
-      );
-
-      expect(contributionRes.status).toBe(409);
-      expect(await prisma.helpContribution.count({ where: { transactionId: txId } })).toBe(0);
-    });
-
     // ─── Concurrent duplicate claim (race) ────────────────────────────
 
     // Both race tests below deliberately race two premiumPurchase calls
     // (or one premiumPurchase call against a direct database transaction
     // shaped exactly like tip/route.ts's own write) rather than two real
-    // `tip` HTTP calls. tip.ts and the HELP contribute route both
+    // `tip` HTTP calls. tip.ts
     // dynamically `await import("@/lib/solana")` inside the handler (a
     // deliberate Next.js build-time workaround, see their own comments);
     // under genuine Promise.all concurrency, two such dynamic imports of
@@ -462,7 +350,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
     });
 
     /*
-     * N3: premium-purchase is a fixed-price item (unlike a tip or a HELP
+     * N3: premium-purchase is a fixed-price item (unlike a tip or a premium purchase
      * contribution, both intentionally variable-amount) - it used to
      * accept `verification.amount >= premiumPost.price` and then record
      * ONLY premiumPost.price everywhere (the PremiumPurchase row, the

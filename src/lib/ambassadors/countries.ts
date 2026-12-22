@@ -143,7 +143,7 @@ function ensureLocalesRegistered() {
 }
 ensureLocalesRegistered();
 
-export type ZrpRegion =
+export type DuskVornRegion =
   | "AFRICA"
   | "ASIA"
   | "EUROPE"
@@ -152,7 +152,7 @@ export type ZrpRegion =
   | "OCEANIA"
   | "ANTARCTICA";
 
-export const REGIONS: ZrpRegion[] = [
+export const REGIONS: DuskVornRegion[] = [
   "AFRICA",
   "ASIA",
   "EUROPE",
@@ -179,7 +179,7 @@ export const REGIONS: ZrpRegion[] = [
  * src/lib/ambassadors/__tests__/countries.test.ts, not just by this
  * comment.
  */
-export const REGION_BY_CODE: Record<string, ZrpRegion> = {
+export const REGION_BY_CODE: Record<string, DuskVornRegion> = {
   AD: "EUROPE",
   AE: "ASIA",
   AF: "ASIA",
@@ -438,7 +438,7 @@ export interface AmbassadorCountry {
   code: string;
   /** Localized country name for the given language. */
   name: string;
-  region: ZrpRegion;
+  region: DuskVornRegion;
 }
 
 const LOCALE_CODES: Language[] = SUPPORTED_LANGUAGES.map((l) => l.code);
@@ -595,6 +595,6 @@ export function searchCountries(query: string, language: Language = "en"): Ambas
   });
 }
 
-export function countriesInRegion(region: ZrpRegion, language: Language = "en"): AmbassadorCountry[] {
+export function countriesInRegion(region: DuskVornRegion, language: Language = "en"): AmbassadorCountry[] {
   return getAllCountries(language).filter((c) => c.region === region);
 }

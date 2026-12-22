@@ -47,7 +47,7 @@ enum WebPage: String, Hashable, Identifiable, CaseIterable {
         case .terms: return .footerTermsOfService
         case .privacy: return .footerPrivacyPolicy
         case .guidelines: return .helpFooterGuidelines
-        case .about: return .navAboutZrp
+        case .about: return .navAboutDuskVorn
         case .help: return .footerHelpCenter
         case .communityCode: return .communityCodeNavLabel
         case .faq: return .footerFaq

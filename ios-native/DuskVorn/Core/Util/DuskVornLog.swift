@@ -44,7 +44,3 @@ enum DuskVornLog {
         #endif
     }
 }
-
-/// Temporary compatibility alias retained until all Swift call sites are verified.
-@available(*, deprecated, renamed: "DuskVornLog")
-typealias ZrpLog = DuskVornLog

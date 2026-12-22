@@ -1359,7 +1359,7 @@ export const HELP_CONFIG: PageConfig = {
           ["help.corporateAccounts.c7"],
           ["help.corporateAccounts.c8"]
         ),
-        P("help.corporateAccounts.enterpriseQuestion", "help.corporateAccounts.talkToZrp"),
+        P("help.corporateAccounts.enterpriseQuestion", "help.corporateAccounts.talkToDuskVorn"),
       ],
     },
     {
@@ -1581,32 +1581,10 @@ export const HELP_CONFIG: PageConfig = {
       ],
     },
     {
-      id: "aid",
-      number: "16",
-      title: ["help.section.aid.title"],
-      body: [
-        P("help.aid.intro"),
-        P("help.aid.categoriesIntro"),
-        H("help.aid.publishingHeading"),
-        CALLOUT("help.aid.publishingIntro"),
-        CARDS(card(["help.aid.verifiedHowTitle"], ["help.aid.verifiedHowText"])),
-        H("help.aid.campaignHeading"),
-        BULLETS(
-          ["help.aid.campaignC1"],
-          ["help.aid.campaignC2"],
-          ["help.aid.campaignC3"],
-          ["help.aid.campaignC4"]
-        ),
-        H("help.aid.supportingHeading"),
-        P("help.aid.supportingIntro"),
-        CALLOUT("help.aid.reportIntro"),
-      ],
-    },
-    {
       id: "faq",
-      number: "17",
+      number: "16",
       title: ["help.section.faq.title"],
-      body: [{ type: "faq", items: faqItems(36) }],
+      body: [{ type: "faq", items: faqItems(32) }],
     },
   ],
 };
@@ -1720,9 +1698,9 @@ export const INVESTORS_CONFIG: PageConfig = {
   subtitle: ["investors.hero.subtitle"],
   sections: [
     {
-      id: "what-is-zrp",
-      title: ["investors.whatIsZrp.heading"],
-      body: [P("investors.whatIsZrp.p1"), P("investors.whatIsZrp.p2")],
+      id: "what-is-duskvorn",
+      title: ["investors.whatIsDuskVorn.heading"],
+      body: [P("investors.whatIsDuskVorn.p1"), P("investors.whatIsDuskVorn.p2")],
     },
     {
       id: "problem",
@@ -1749,7 +1727,6 @@ export const INVESTORS_CONFIG: PageConfig = {
           card(["investors.platform.marketplace.title"], ["investors.platform.marketplace.desc"]),
           card(["investors.platform.advertising.title"], ["investors.platform.advertising.desc"]),
           card(["investors.platform.play.title"], ["investors.platform.play.desc"]),
-          card(["investors.platform.news.title"], ["investors.platform.news.desc"]),
           card(["investors.platform.music.title"], ["investors.platform.music.desc"]),
           card(["investors.platform.ambassadors.title"], ["investors.platform.ambassadors.desc"])
         ),
@@ -1907,14 +1884,14 @@ export const FAQ_CONFIG: PageConfig = {
   sections: [
     // ── Getting Started ──
     {
-      id: "what-is-zrp",
-      title: ["faq.whatIsZrp.q"],
+      id: "what-is-duskvorn",
+      title: ["faq.whatIsDuskVorn.q"],
       body: [
         H("faq.cat.gettingStarted"),
-        P("faq.whatIsZrp.p1Bold", "faq.whatIsZrp.p1"),
-        P("faq.whatIsZrp.p2"),
-        P("faq.whatIsZrp.p3"),
-        CALLOUT("faq.whatIsZrp.noteBold", "faq.whatIsZrp.noteText"),
+        P("faq.whatIsDuskVorn.p1Bold", "faq.whatIsDuskVorn.p1"),
+        P("faq.whatIsDuskVorn.p2"),
+        P("faq.whatIsDuskVorn.p3"),
+        CALLOUT("faq.whatIsDuskVorn.noteBold", "faq.whatIsDuskVorn.noteText"),
       ],
     },
     {
@@ -2358,13 +2335,13 @@ export const FAQ_CONFIG: PageConfig = {
     // ── Web3 & Digital ──
     {
       id: "web3-zrp",
-      title: ["faq.web3Zrp.q"],
+      title: ["faq.web3DuskVorn.q"],
       body: [
         H("faq.cat.web3Digital"),
-        P("faq.web3Zrp.p1"),
-        P("faq.web3Zrp.p2"),
-        P("faq.web3Zrp.p3"),
-        CALLOUT("faq.web3Zrp.calloutBold", "faq.web3Zrp.calloutText"),
+        P("faq.web3DuskVorn.p1"),
+        P("faq.web3DuskVorn.p2"),
+        P("faq.web3DuskVorn.p3"),
+        CALLOUT("faq.web3DuskVorn.calloutBold", "faq.web3DuskVorn.calloutText"),
       ],
     },
     {
@@ -2396,11 +2373,6 @@ export const FAQ_CONFIG: PageConfig = {
       id: "digital-identity",
       title: ["faq.digitalIdentity.q"],
       body: [P("faq.digitalIdentity.p1"), P("faq.digitalIdentity.p2"), P("faq.digitalIdentity.note")],
-    },
-    {
-      id: "zrp-token",
-      title: ["faq.zrpToken.q"],
-      body: [P("faq.zrpToken.p1"), P("faq.zrpToken.p2"), CALLOUT("faq.zrpToken.calloutBold", "faq.zrpToken.calloutText")],
     },
     // ── Administration ──
     {

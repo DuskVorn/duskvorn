@@ -10,7 +10,7 @@ import { invalidateUserAuthState } from "@/lib/auth-state";
 // every file this user's data cascade is about to orphan in UploadThing
 // *before* the cascade deletes the rows that reference them, then delete
 // the user row itself (every post, message, comment, story, Music
-// track/album/artist profile, playlist, Marketplace listing, Help
+// track/album/artist profile, playlist, Marketplace listing 
 // campaign, and Opportunity application cascades away via onDelete:
 // Cascade in the schema).
 export async function deleteUserAccountAndFiles(userId: string): Promise<void> {
@@ -28,7 +28,6 @@ export async function deleteUserAccountAndFiles(userId: string): Promise<void> {
     musicArtist,
     musicPlaylists,
     listings,
-    helpCampaigns,
     opportunityApplications,
   ] = await Promise.all([
     prisma.post.findMany({ where: { authorId: userId }, select: { imageUrl: true, imageUrls: true } }),
@@ -41,7 +40,6 @@ export async function deleteUserAccountAndFiles(userId: string): Promise<void> {
     prisma.musicArtist.findUnique({ where: { userId }, select: { avatarUrl: true, bannerUrl: true } }),
     prisma.musicPlaylist.findMany({ where: { userId, coverUrl: { not: null } }, select: { coverUrl: true } }),
     prisma.listing.findMany({ where: { sellerId: userId }, select: { imageUrls: true, videoUrl: true } }),
-    prisma.helpCampaign.findMany({ where: { organizerId: userId }, select: { imageUrls: true, proofUrls: true } }),
     prisma.opportunityApplication.findMany({ where: { applicantId: userId, resumeUrl: { not: null } }, select: { resumeUrl: true } }),
   ]);
 
@@ -68,7 +66,6 @@ export async function deleteUserAccountAndFiles(userId: string): Promise<void> {
     musicArtist?.bannerUrl,
     ...musicPlaylists.map((p) => p.coverUrl),
     ...listings.flatMap((l) => [...l.imageUrls, l.videoUrl]),
-    ...helpCampaigns.flatMap((c) => [...c.imageUrls, ...c.proofUrls]),
     ...opportunityApplications.map((a) => a.resumeUrl),
   ]);
 }

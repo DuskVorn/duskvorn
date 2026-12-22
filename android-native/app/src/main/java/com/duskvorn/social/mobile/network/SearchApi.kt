@@ -27,7 +27,6 @@ data class SearchResults(
     val posts: List<Post> = emptyList(),
     val hashtags: List<TrendingHashtag> = emptyList(),
     val communities: List<CommunitySummary> = emptyList(),
-    val news: List<NewsArticleSummary> = emptyList(),
     val music: List<SearchMusicResult> = emptyList(),
     val opportunities: List<OpportunitySummary> = emptyList(),
     val marketplace: List<ListingSummary> = emptyList(),
@@ -183,18 +182,6 @@ interface SearchApi {
         @Query("cursor") cursor: String? = null,
         @Query("limit") limit: Int? = null,
     ): SearchPage<CommunitySummary>
-
-    @GET("search")
-    suspend fun searchNewsPage(
-        @Query("q") query: String,
-        @Query("type") type: String = "news",
-        @Query("sort") sort: String? = null,
-        @Query("dateRange") dateRange: String? = null,
-        @Query("dateFrom") dateFrom: String? = null,
-        @Query("dateTo") dateTo: String? = null,
-        @Query("cursor") cursor: String? = null,
-        @Query("limit") limit: Int? = null,
-    ): SearchPage<NewsArticleSummary>
 
     @GET("search")
     suspend fun searchMusicPage(

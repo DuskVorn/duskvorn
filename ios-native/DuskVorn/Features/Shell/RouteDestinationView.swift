@@ -121,10 +121,6 @@ struct RouteDestinationView: View {
             LiveVideoRoomView(roomId: id)
         case .liveGiftsReceived:
             LiveGiftsReceivedView()
-        case .news:
-            NewsView()
-        case .newsArticle(let slug):
-            NewsArticleView(slug: slug)
         case .explore:
             ExploreView()
         case .supportTickets:
@@ -133,10 +129,6 @@ struct RouteDestinationView: View {
             SupportTicketDetailView(ticketId: id)
         case .aiChat:
             AiChatView()
-        case .aid:
-            AidView()
-        case .aidCampaign(let id):
-            AidCampaignView(campaignId: id)
         case .opportunity:
             OpportunityView()
         case .opportunityDetail(let id):
@@ -171,10 +163,6 @@ struct RouteDestinationView: View {
             AmbassadorApplyView()
         case .ambassadorDashboard:
             AmbassadorDashboardView()
-        case .journalistDashboard:
-            JournalistDashboardView()
-        case .journalistArticle(let id, let canSubmit):
-            JournalistArticleEditorView(articleId: id, canSubmitForReview: canSubmit)
         case .team:
             TeamView()
         case .apiKeys:
@@ -195,14 +183,8 @@ struct RouteDestinationView: View {
             AdminMarketplaceView()
         case .adminOpportunity:
             AdminOpportunityView()
-        case .adminHelpCampaigns:
-            AdminHelpCampaignsView()
-        case .adminHelpWithdrawals:
-            AdminHelpWithdrawalsView()
         case .adminWithdrawals:
             AdminWithdrawalsView()
-        case .adminJournalists:
-            AdminJournalistsView()
         case .adminMusicArtists:
             AdminMusicArtistsView()
         case .adminAmbassadors:
@@ -227,10 +209,6 @@ struct RouteDestinationView: View {
             AdminUpgradeRequestsView()
         case .adminStorageCleanup:
             AdminStorageCleanupView()
-        case .adminNews:
-            AdminNewsView()
-        case .adminNewsNetwork:
-            AdminNewsNetworkView()
         case .listingConversation(let partner, let draft):
             ConversationView(
                 partner: partner,

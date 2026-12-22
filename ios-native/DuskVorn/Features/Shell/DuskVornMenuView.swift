@@ -74,8 +74,8 @@ struct MenuSection: Identifiable {
 /// What is **not** here, and why:
 /// - **Admin** - phase 1 only. `.adminHome` (below, in `navMore`, gated to
 ///   MODERATOR/ADMIN) covers Users, Reports, Appeals and Posts. The other
-///   ~35 admin routes (Ads, Marketplace, Opportunity, HELP, Payments,
-///   Analytics, Music verification, Support tickets, News, Ambassadors,
+///   ~35 admin routes (Ads, Marketplace, Opportunity, Payments,
+///   Analytics, Music verification, Support tickets, Ambassadors,
 ///   the audit log, and more) stay web-only for now - see
 ///   `ios-native/PARITY.md`'s admin section for the exact remaining list.
 /// - **Premium / Pricing** - a purchase surface. `/pricing` renders
@@ -111,13 +111,11 @@ enum DuskVornMenu {
                 MenuEntry(.navShorts, systemImage: "play.rectangle", route: .shorts(startId: nil)),
                 MenuEntry(.navDiscover, systemImage: "bolt.fill", route: .discover),
                 MenuEntry(verbatim: "Live", systemImage: "dot.radiowaves.left.and.right", route: .live),
-                MenuEntry(.navNews, systemImage: "newspaper", route: .news),
                 MenuEntry(.navMusic, systemImage: "music.note", route: .music),
                 MenuEntry(.navCommunities, systemImage: "person.3", route: .communities),
                 MenuEntry(.navPlay, systemImage: "gamecontroller", route: .play),
                 MenuEntry(.navMarketplace, systemImage: "bag", route: .marketplace),
                 MenuEntry(.navOpportunity, systemImage: "briefcase", route: .opportunity),
-                MenuEntry(.navHelp, systemImage: "heart", route: .aid),
                 MenuEntry(.ambassadorsNavLabel, systemImage: "globe", route: .ambassadors),
             ]),
 
@@ -130,7 +128,6 @@ enum DuskVornMenu {
                 MenuEntry(.navCreatorStudio, systemImage: "chart.bar", route: .creatorStudio),
                 MenuEntry(.musicShellStudioLabel, systemImage: "waveform", route: .musicStudio),
                 MenuEntry(.navAiAssistant, systemImage: "sparkles", route: .aiChat),
-                MenuEntry(.navJournalistDashboard, systemImage: "pencil.and.outline", route: .journalistDashboard),
                 MenuEntry(.navTeamManagement, systemImage: "person.2", route: .team),
                 MenuEntry(.navApiKeys, systemImage: "key", route: .apiKeys),
                 MenuEntry(.footerCharity, systemImage: "heart.circle", route: .charityTransparency),

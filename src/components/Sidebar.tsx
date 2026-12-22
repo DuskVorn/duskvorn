@@ -8,8 +8,8 @@ import { useSession, signOut } from "next-auth/react";
 import {
   Home, Compass, Search, MessageSquare, Bell, Bookmark, User,
   LayoutDashboard, Settings, Users, Key, LogOut, MoreHorizontal,
-  PenSquare, Sun, Moon, Globe, Film, Newspaper, Store, Gamepad2,
-  Briefcase, HeartHandshake, Music2, ChevronDown, Sparkles, Rocket,
+  PenSquare, Sun, Moon, Globe, Film, Store, Gamepad2,
+  Briefcase, Music2, ChevronDown, Sparkles, Rocket,
   Bot, Info, LifeBuoy, Scale, ListChecks, Megaphone, Zap, Radio,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -162,14 +162,12 @@ export default function Sidebar() {
     { href: "/shorts", icon: Film, label: t("nav.shorts") },
     { href: "/discover", icon: Zap, label: t("nav.discover") },
     { href: "/explore", icon: Compass, label: t("nav.explore") },
-    { href: "/news", icon: Newspaper, label: t("nav.news") },
     { href: "/marketplace", icon: Store, label: t("nav.marketplace") },
     { href: "/music", icon: Music2, label: t("nav.music") },
     { href: "/communities", icon: Users, label: t("nav.communities") },
     { href: "/live", icon: Radio, label: "Live" },
     { href: "/play", icon: Gamepad2, label: t("nav.play") },
     { href: "/opportunity", icon: Briefcase, label: t("nav.opportunity") },
-    { href: "/aid", icon: HeartHandshake, label: t("nav.help") },
     { href: "/search", icon: Search, label: t("nav.search") },
     {
       href: "/messages",
@@ -199,11 +197,10 @@ export default function Sidebar() {
     },
   ];
 
-  // The column is 14 rows of identical shape. These two hairlines cut
-  // it into feed/discovery, the verticals, and what belongs to you -
-  // grouping only, so nothing is reordered and no new label copy is
-  // introduced that would need translating into all 25 languages.
-  const GROUP_BREAK_AFTER = new Set(["/news", "/aid"]);
+  // The vertical rail uses consistent row sizing. Its section divider
+  // separates feed/discovery from the product verticals; ordering and
+  // labels remain unchanged, so the 49-language catalog needs no new copy.
+  const GROUP_BREAK_AFTER = new Set<string>();
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -344,36 +341,6 @@ export default function Sidebar() {
             />
 
             <span className="hidden lg:inline">{t("nav.admin")}</span>
-          </Link>
-        )}
-
-        {/* Journalist */}
-        {session?.user?.role === "JOURNALIST" && (
-          <Link
-            href="/journalist"
-            aria-current={isActive("/journalist") ? "page" : undefined}
-            aria-label={t("nav.journalist")}
-            className={`relative flex min-h-11 items-center justify-center lg:justify-start gap-0 lg:gap-3 px-2.5 py-2.5 rounded-xl text-sm transition-colors duration-150 ${
-              isActive("/journalist")
-                ? "font-semibold text-gray-950 bg-duskvorn-red/5 dark:text-white dark:bg-duskvorn-red/10"
-                : "font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-900"
-            }`}
-          >
-            {isActive("/journalist") && (
-              <span
-                aria-hidden="true"
-                className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-duskvorn-red"
-              />
-            )}
-
-            <Newspaper
-              className={`w-6 h-6 flex-shrink-0 ${
-                isActive("/journalist") ? "text-duskvorn-red" : ""
-              }`}
-              strokeWidth={isActive("/journalist") ? 2.5 : 2}
-            />
-
-            <span className="hidden lg:inline">{t("nav.journalist")}</span>
           </Link>
         )}
 
@@ -570,7 +537,7 @@ export default function Sidebar() {
                   aria-expanded={aboutOpen}
                 >
                   <Info className="w-4 h-4" />
-                  <span className="flex-1">{t("nav.aboutZrp")}</span>
+                  <span className="flex-1">{t("nav.aboutDuskVorn")}</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform ${aboutOpen ? "rotate-180" : ""}`}
                   />
@@ -584,8 +551,6 @@ export default function Sidebar() {
                       { href: "/charity", label: t("footer.charity") },
                       { href: "/transparency", label: t("footer.transparency") },
                       { href: "/press", label: t("footer.pressKit") },
-                      { href: "/news", label: t("footer.zrpNews") },
-                      { href: "/journalist", label: t("footer.becomeJournalist") },
                       { href: "/ambassadors", label: t("ambassadors.navLabel") },
                       { href: "/community-code", label: t("communityCode.navLabel") },
                       { href: "/investors", label: t("footer.investors") },

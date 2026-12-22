@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 @MainActor
 final class AdminAppealsViewModelTests: XCTestCase {

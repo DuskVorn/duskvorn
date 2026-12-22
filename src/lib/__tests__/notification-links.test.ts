@@ -47,7 +47,6 @@ describe("notification deep links", () => {
 
   it("finds the notification types", () => {
     expect(types).toContain("like");
-    expect(types).toContain("help_new_offer");
     expect(types.length).toBeGreaterThan(30);
   });
 
@@ -65,7 +64,7 @@ describe("notification deep links", () => {
   });
 
   it("system notifications never link to the acting admin's profile", () => {
-    for (const type of ["ticket_reply", "play_duel_result", "help_campaign_approved", "music_artist_verified", "TIP"]) {
+    for (const type of ["ticket_reply", "play_duel_result", "music_artist_verified", "TIP"]) {
       expect(getNotificationHref({ type, fromUsername: "admin" })).not.toMatch(/^\/profile\//);
     }
   });

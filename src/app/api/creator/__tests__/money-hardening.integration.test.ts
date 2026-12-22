@@ -28,7 +28,6 @@ import { POST as tip } from "../tip/route";
 import { POST as premiumPurchase } from "../premium-purchase/route";
 import { GET as getPremiumPost } from "../premium-post/route";
 import { POST as submitPlanPayment } from "@/app/api/payment/crypto/route";
-import { POST as contributeToHelp } from "@/app/api/help/[id]/contribute/route";
 
 const hasRealDatabaseUrl = !!process.env.DATABASE_URL && !process.env.DATABASE_URL.includes("...");
 
@@ -60,7 +59,6 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
   const postIds: string[] = [];
   const premiumPostIds: string[] = [];
   const txIds: string[] = [];
-  const helpCampaignIds: string[] = [];
 
   async function createUser(label: string, verifiedSolanaWallet?: string) {
     const user = await prisma.user.create({
@@ -91,7 +89,6 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
 
   afterAll(async () => {
     await prisma.consumedPaymentTransaction.deleteMany({ where: { transactionId: { in: txIds } } });
-    await prisma.helpCampaign.deleteMany({ where: { id: { in: helpCampaignIds } } });
     await prisma.premiumPurchase.deleteMany({ where: { premiumPostId: { in: premiumPostIds } } });
     await prisma.premiumPost.deleteMany({ where: { id: { in: premiumPostIds } } });
     await prisma.tip.deleteMany({ where: { senderId: { in: userIds } } });
@@ -194,36 +191,6 @@ describe.skipIf(!hasRealDatabaseUrl)("money/entitlement hardening (integration, 
     expect(res.status).toBe(400);
     expect(await prisma.tip.findUnique({ where: { transactionId: txId } })).toBeNull();
     expect(await prisma.consumedPaymentTransaction.findUnique({ where: { transactionId: txId } })).toBeNull();
-  });
-
-  it("HELP contribution: an unlinked account cannot claim a payment sent from ANOTHER account's verified wallet", async () => {
-    const victimWallet = `VictimH${randomUUID().replace(/-/g, "").slice(0, 24)}`;
-    await createUser("victimh", victimWallet);
-    const thief = await createUser("thiefh"); // no linked wallet
-    const organizer = await createUser("organizerh");
-    const campaign = await prisma.helpCampaign.create({
-      data: {
-        organizerId: organizer.id,
-        category: "DISASTER",
-        needTypes: ["MONEY"],
-        title: "Flood relief",
-        description: "Test campaign",
-        status: "ACTIVE",
-      },
-    });
-    helpCampaignIds.push(campaign.id);
-    const txId = newTx("frontrun-help");
-
-    verifyUsdcTransaction.mockResolvedValue({ valid: true, amount: 10, from: victimWallet });
-    asUser(thief.id);
-    const res = await contributeToHelp(
-      req(`https://duskvorn.com/api/help/${campaign.id}/contribute`, "POST", { amount: 10, transactionId: txId }),
-      { params: Promise.resolve({ id: campaign.id }) }
-    );
-    expect(res.status).toBe(400);
-    expect(await prisma.consumedPaymentTransaction.findUnique({ where: { transactionId: txId } })).toBeNull();
-    const after = await prisma.helpCampaign.findUniqueOrThrow({ where: { id: campaign.id } });
-    expect(Number(after.raisedAmount)).toBe(0);
   });
 
   it("premium purchase: an unlinked account cannot claim a payment sent from ANOTHER account's verified wallet", async () => {

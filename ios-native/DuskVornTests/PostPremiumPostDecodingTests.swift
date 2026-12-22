@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// `Post` never decoded the `premiumPost` field `applyPremiumGating`
 /// (`src/lib/premium-content.ts`) attaches to a locked post on every

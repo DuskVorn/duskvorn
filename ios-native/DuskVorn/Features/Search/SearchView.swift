@@ -265,7 +265,6 @@ struct SearchView: View {
         case .posts: return viewModel.results.posts.isEmpty
         case .hashtags: return viewModel.results.hashtags.isEmpty
         case .communities: return viewModel.results.communities.isEmpty
-        case .news: return viewModel.results.news.isEmpty
         case .music: return viewModel.results.music.isEmpty
         case .opportunities: return viewModel.results.opportunities.isEmpty
         case .marketplace: return viewModel.results.marketplace.isEmpty
@@ -296,10 +295,6 @@ struct SearchView: View {
                         if !viewModel.results.communities.isEmpty {
                             sectionHeader(.navCommunities) { viewModel.category = .communities }
                             ForEach(viewModel.results.communities) { communityRow($0) }
-                        }
-                        if !viewModel.results.news.isEmpty {
-                            sectionHeader(.navNews) { viewModel.category = .news }
-                            ForEach(viewModel.results.news) { newsRow($0) }
                         }
                         if !viewModel.results.music.isEmpty {
                             sectionHeader(.navMusic) { viewModel.category = .music }
@@ -397,15 +392,6 @@ struct SearchView: View {
                         ForEach(viewModel.results.communities) { community in
                             communityRow(community)
                                 .onAppear { loadMoreIfLast(community.id, viewModel.results.communities) }
-                        }
-                    }
-                case .news:
-                    if viewModel.results.news.isEmpty {
-                        TimelineStateView.empty(systemImage: "newspaper", title: .searchNoNews, subtitle: nil)
-                    } else {
-                        ForEach(viewModel.results.news) { article in
-                            newsRow(article)
-                                .onAppear { loadMoreIfLast(article.id, viewModel.results.news) }
                         }
                     }
                 case .music:
@@ -516,7 +502,7 @@ struct SearchView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: DuskVornSpacing.lg) {
                 if !viewModel.trending.isEmpty {
-                    section(title: .homeTrendingOnZrp) {
+                    section(title: .homeTrendingOnDuskVorn) {
                         ForEach(viewModel.trending) { hashtag in
                             Button {
                                 navigator.push(.hashtag(tag: hashtag.tag))
@@ -641,34 +627,6 @@ struct SearchView: View {
                         .font(.footnote)
                         .foregroundStyle(DuskVornColor.onSurfaceMuted)
                         .lineLimit(1)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, DuskVornSpacing.lg)
-            .padding(.vertical, DuskVornSpacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func newsRow(_ article: NewsArticle) -> some View {
-        Button {
-            navigator.push(.newsArticle(slug: article.slug))
-        } label: {
-            HStack(spacing: DuskVornSpacing.md) {
-                Image(systemName: "newspaper")
-                    .foregroundStyle(DuskVornColor.onSurfaceMuted)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: article.title)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(DuskVornColor.onSurface)
-                        .lineLimit(2)
-                    if let sourceName = article.sourceName, !sourceName.isEmpty {
-                        Text(verbatim: sourceName)
-                            .font(.footnote)
-                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
-                    }
                 }
                 Spacer(minLength: 0)
             }

@@ -17,7 +17,7 @@ import type { SearchPage, SearchQueryParams } from "../types";
 
 // ─── Posts: content / hashtags / mentions / media / articles / polls ─
 // Post has no `language` column (confirmed against prisma/schema.prisma
-// - unlike NewsArticle it was never given one) so the `language` filter
+// - unlike the retired NewsArticle model it was never given one) so the `language` filter
 // here honestly keys off the AUTHOR's languageCode rather than
 // fabricating a field that doesn't exist. "verified"/"professional"/
 // "creator" likewise describe the author, not the post itself.

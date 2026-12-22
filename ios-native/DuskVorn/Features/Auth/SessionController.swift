@@ -30,7 +30,7 @@ final class SessionController: ObservableObject {
     private let repository: AuthRepositoryProtocol
     private var expiryObserver: NSObjectProtocol?
 
-    /// Set from `ZRPSocialApp`'s launch-time `.task`, once the push
+    /// Set from `DuskVornApp`'s launch-time `.task`, once the push
     /// coordinators exist (the same two-phase-init pattern
     /// `PushCoordinator.attach`/`VoipPushCoordinator.attach` use) -
     /// unregisters this device's APNs alert and VoIP tokens. `nil` (the

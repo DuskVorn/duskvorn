@@ -11,10 +11,6 @@
 - [Privacy Policy](https://www.duskvorn.com/privacy): How DuskVorn collects, uses, and protects data
 - [Terms of Service](https://www.duskvorn.com/terms): Terms governing use of the platform
 
-## News
-
-- [DuskVorn News](https://www.duskvorn.com/news): Latest stories from Switzerland, Europe, and around the world
-
 ## Company
 
 - [Careers](https://www.duskvorn.com/careers): Open roles at DuskVorn

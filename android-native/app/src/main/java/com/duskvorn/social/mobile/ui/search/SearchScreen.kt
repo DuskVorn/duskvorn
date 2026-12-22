@@ -25,14 +25,12 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SmartDisplay
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.AlertDialog
@@ -64,7 +62,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.duskvorn.social.mobile.R
 import com.duskvorn.social.mobile.data.SearchRepository
 import com.duskvorn.social.mobile.network.CommunitySummary
-import com.duskvorn.social.mobile.network.NewsArticleSummary
 import com.duskvorn.social.mobile.network.SearchMusicResult
 import com.duskvorn.social.mobile.ui.components.EditPostDialog
 import com.duskvorn.social.mobile.ui.components.ReportDialog
@@ -83,7 +80,7 @@ import com.duskvorn.social.mobile.util.localizedError
  * already use. No fake results, no separate search index.
  *
  * Advanced Search (Task #2) adds: 8 category tabs (People/Posts/
- * Hashtags/Communities/News/Music/Opportunities/Marketplace), a sort
+ * Hashtags/Communities/Music/Opportunities/Marketplace), a sort
  * dropdown (Relevance/Recent/Most engaged/Trending), a filter panel
  * (date range, language/country, media type, verified/professional/
  * creator), and real cursor-based pagination once a single category is
@@ -99,9 +96,7 @@ fun SearchScreen(
     onOpenMusic: () -> Unit,
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
-    onOpenAid: () -> Unit,
     onOpenPlay: () -> Unit,
-    onOpenNews: () -> Unit,
     onOpenShorts: () -> Unit,
     onOpenAi: () -> Unit,
     onOpenComments: (postId: String) -> Unit,
@@ -116,7 +111,6 @@ fun SearchScreen(
     onOpenTrending: () -> Unit = {},
     onOpenExplorePeople: () -> Unit = {},
     onOpenCommunity: (String) -> Unit = {},
-    onOpenNewsArticle: (String) -> Unit = {},
     onOpenListing: (String) -> Unit = {},
     onOpenOpportunityListing: (String) -> Unit = {},
     onOpenMusicArtist: (String) -> Unit = {},
@@ -141,7 +135,6 @@ fun SearchScreen(
             onAuthorClick = onAuthorClick,
             onOpenHashtag = onOpenHashtag,
             onOpenCommunity = onOpenCommunity,
-            onOpenNewsArticle = onOpenNewsArticle,
             onOpenListing = onOpenListing,
             onOpenOpportunityListing = onOpenOpportunityListing,
             onOpenMusicArtist = onOpenMusicArtist,
@@ -190,9 +183,7 @@ fun SearchScreen(
                 onOpenMusic = onOpenMusic,
                 onOpenMarketplace = onOpenMarketplace,
                 onOpenOpportunity = onOpenOpportunity,
-                onOpenAid = onOpenAid,
                 onOpenPlay = onOpenPlay,
-                onOpenNews = onOpenNews,
                 onOpenShorts = onOpenShorts,
                 onOpenAi = onOpenAi,
                 onOpenTrending = onOpenTrending,
@@ -315,7 +306,6 @@ private class SearchResultCallbacks(
     val onAuthorClick: (String) -> Unit,
     val onOpenHashtag: (String) -> Unit,
     val onOpenCommunity: (String) -> Unit,
-    val onOpenNewsArticle: (String) -> Unit,
     val onOpenListing: (String) -> Unit,
     val onOpenOpportunityListing: (String) -> Unit,
     val onOpenMusicArtist: (String) -> Unit,
@@ -344,7 +334,6 @@ private fun categoryLabel(category: SearchCategory): String = stringResource(
         SearchCategory.POSTS -> R.string.search_category_posts
         SearchCategory.HASHTAGS -> R.string.search_category_hashtags
         SearchCategory.COMMUNITIES -> R.string.nav_communities
-        SearchCategory.NEWS -> R.string.nav_news
         SearchCategory.MUSIC -> R.string.nav_music
         SearchCategory.OPPORTUNITIES -> R.string.nav_opportunity
         SearchCategory.MARKETPLACE -> R.string.nav_marketplace
@@ -687,19 +676,6 @@ private fun SingleCategoryResults(state: SearchUiState, onLoadMore: () -> Unit, 
                 }
             }
         }
-        SearchCategory.NEWS -> {
-            LoadMoreEffect(listState, state.news.size, onLoadMore)
-            if (state.news.isEmpty()) {
-                EmptyState(stringResource(R.string.search_no_news))
-            } else {
-                LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                    items(state.news, key = { it.id }) { article ->
-                        NewsResultRow(article = article, onClick = { callbacks.onOpenNewsArticle(article.slug) })
-                    }
-                    item { LoadMoreFooter(state.isLoadingMore) }
-                }
-            }
-        }
         SearchCategory.MUSIC -> {
             LoadMoreEffect(listState, state.music.size, onLoadMore)
             if (state.music.isEmpty()) {
@@ -767,7 +743,7 @@ private fun EmptyState(message: String) {
 @Composable
 private fun AllModeSections(state: SearchUiState, onCategorySelect: (SearchCategory) -> Unit, callbacks: SearchResultCallbacks) {
     val hasAnyResults = state.users.isNotEmpty() || state.posts.isNotEmpty() || state.hashtags.isNotEmpty() ||
-        state.communities.isNotEmpty() || state.news.isNotEmpty() || state.music.isNotEmpty() ||
+        state.communities.isNotEmpty() || state.music.isNotEmpty() ||
         state.opportunities.isNotEmpty() || state.marketplace.isNotEmpty()
 
     if (!hasAnyResults) {
@@ -812,10 +788,6 @@ private fun AllModeSections(state: SearchUiState, onCategorySelect: (SearchCateg
         if (state.communities.isNotEmpty()) {
             item { SectionHeaderWithSeeAll(title = categoryLabel(SearchCategory.COMMUNITIES), onSeeAllClick = { onCategorySelect(SearchCategory.COMMUNITIES) }) }
             items(state.communities, key = { "c:${it.id}" }) { community -> CommunityResultRow(community = community, onClick = { callbacks.onOpenCommunity(community.id) }) }
-        }
-        if (state.news.isNotEmpty()) {
-            item { SectionHeaderWithSeeAll(title = categoryLabel(SearchCategory.NEWS), onSeeAllClick = { onCategorySelect(SearchCategory.NEWS) }) }
-            items(state.news, key = { "n:${it.id}" }) { article -> NewsResultRow(article = article, onClick = { callbacks.onOpenNewsArticle(article.slug) }) }
         }
         if (state.music.isNotEmpty()) {
             item { SectionHeaderWithSeeAll(title = categoryLabel(SearchCategory.MUSIC), onSeeAllClick = { onCategorySelect(SearchCategory.MUSIC) }) }
@@ -895,26 +867,6 @@ private fun CommunityResultRow(community: CommunitySummary, onClick: () -> Unit)
 }
 
 @Composable
-private fun NewsResultRow(article: NewsArticleSummary, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick, role = Role.Button)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Filled.Newspaper, contentDescription = null, modifier = Modifier.size(28.dp))
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(text = article.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (!article.sourceName.isNullOrBlank()) {
-                Text(text = article.sourceName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
-}
-
-@Composable
 private fun MusicResultRow(item: SearchMusicResult, onClick: () -> Unit) {
     val (title, subtitle) = when (item.kind) {
         "artist" -> (item.displayName ?: "") to null
@@ -958,9 +910,7 @@ private fun DiscoverContent(
     onOpenMusic: () -> Unit,
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
-    onOpenAid: () -> Unit,
     onOpenPlay: () -> Unit,
-    onOpenNews: () -> Unit,
     onOpenShorts: () -> Unit,
     onOpenAi: () -> Unit,
     onOpenTrending: () -> Unit,
@@ -974,10 +924,10 @@ private fun DiscoverContent(
     }
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
-        // Previously these 8 rows opened directly with no heading at all -
+        // Previously these 7 rows opened directly with no heading at all -
         // immediately followed by the Trending/Who-to-follow sections,
         // which DO have their own headers - so nothing signalled that
-        // Music, Marketplace, a job board, a charity flow, games, News,
+        // Music, Marketplace, a job board and games,
         // Shorts and an AI chatbot all live behind the Search tab. This
         // is the actual "menu is too complicated" complaint: not tap
         // depth (most things are 1-2 taps away already), but zero
@@ -1008,23 +958,9 @@ private fun DiscoverContent(
         }
         item {
             DiscoverEntryRow(
-                icon = Icons.Filled.VolunteerActivism,
-                label = stringResource(R.string.aid_discover_entry),
-                onClick = onOpenAid,
-            )
-        }
-        item {
-            DiscoverEntryRow(
                 icon = Icons.Filled.SportsEsports,
                 label = stringResource(R.string.play_discover_entry),
                 onClick = onOpenPlay,
-            )
-        }
-        item {
-            DiscoverEntryRow(
-                icon = Icons.Filled.Newspaper,
-                label = stringResource(R.string.news_discover_entry),
-                onClick = onOpenNews,
             )
         }
         item {
@@ -1145,8 +1081,8 @@ private fun DiscoverEntryRow(icon: ImageVector, label: String, onClick: () -> Un
 // Matches HomeTrending.tsx/HomeCreatorsRow.tsx's own section-header +
 // "See all" link pairing exactly - both compact Discover teasers get
 // the same click-through to their real full-list page.
-// Sits above the 8 feature-vertical entry rows (Music/Marketplace/
-// Opportunity/Aid/Play/News/Shorts/AI) so they read as a distinct,
+// Sits above the 7 feature-vertical entry rows (Music/Marketplace/
+// Opportunity/Play/News/Shorts/AI) so they read as a distinct,
 // labeled group rather than blending into whatever comes above or
 // below them on this tab.
 @Composable
@@ -1156,11 +1092,6 @@ private fun DiscoverSectionHeader() {
             text = stringResource(R.string.search_discover_section_title),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-        )
-        Text(
-            text = stringResource(R.string.search_discover_section_subtitle),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

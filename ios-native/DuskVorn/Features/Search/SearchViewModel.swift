@@ -116,7 +116,7 @@ final class SearchViewModel: ObservableObject {
     /// distinct from `SearchResults.isEmpty` (users/posts only).
     var hasAnyAllModeResults: Bool {
         !results.users.isEmpty || !results.posts.isEmpty || !results.hashtags.isEmpty ||
-            !results.communities.isEmpty || !results.news.isEmpty || !results.music.isEmpty ||
+            !results.communities.isEmpty || !results.music.isEmpty ||
             !results.opportunities.isEmpty || !results.marketplace.isEmpty
     }
 
@@ -251,10 +251,6 @@ final class SearchViewModel: ObservableObject {
             let page = try await repository.searchCommunitiesCategory(query: query, sort: sort, filters: filters, cursor: cursor)
             results = SearchResults(users: [], posts: [], communities: append ? results.communities + page.results : page.results)
             nextCursor = page.nextCursor
-        case .news:
-            let page = try await repository.searchNewsCategory(query: query, sort: sort, filters: filters, cursor: cursor)
-            results = SearchResults(users: [], posts: [], news: append ? results.news + page.results : page.results)
-            nextCursor = page.nextCursor
         case .music:
             let page = try await repository.searchMusicCategory(query: query, sort: sort, filters: filters, cursor: cursor)
             results = SearchResults(users: [], posts: [], music: append ? results.music + page.results : page.results)
@@ -314,7 +310,7 @@ final class SearchViewModel: ObservableObject {
     }
 
     /// Not debounced - triggered by scroll position the same way
-    /// `NewsViewModel.loadMoreIfNeeded` is, so a duplicate in-flight
+    /// the hashtag search pagination is, so a duplicate in-flight
     /// request is guarded by `isLoadingMoreHashtags` instead of a timer.
     func loadMoreHashtagsIfNeeded(current: TrendingHashtag) async {
         guard

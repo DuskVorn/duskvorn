@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Pure-function coverage for `CallViewModel`'s error classification and
 /// duration formatting - mirrors the Android sibling's own inline

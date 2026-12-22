@@ -1,5 +1,5 @@
 import XCTest
-@testable import DuskVornSocial
+@testable import DuskVorn
 
 /// Coverage for `PushCoordinator`'s testable logic: device-token
 /// lifecycle (hex encoding, register/unregister via

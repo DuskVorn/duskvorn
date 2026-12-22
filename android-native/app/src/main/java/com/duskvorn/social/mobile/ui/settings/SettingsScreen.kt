@@ -132,7 +132,6 @@ fun SettingsScreen(
     onOpenAppearance: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenCreator: () -> Unit,
-    onOpenJournalist: () -> Unit,
     onOpenTeam: () -> Unit,
     onOpenApiKeys: () -> Unit,
     onOpenSupport: () -> Unit,
@@ -193,7 +192,6 @@ fun SettingsScreen(
             SettingsRow(icon = Icons.Filled.WorkspacePremium, label = stringResource(R.string.pricing_choose_your_plan), onClick = onOpenPricing)
             // "Monetization" stays English-only - see this file's own KDoc.
             SettingsRow(icon = Icons.Filled.CreditCard, label = "Monetization", onClick = onOpenCreator)
-            SettingsRow(icon = Icons.Filled.Newspaper, label = stringResource(R.string.nav_journalist), onClick = onOpenJournalist)
             SettingsRow(icon = Icons.Filled.People, label = stringResource(R.string.nav_team_management), onClick = onOpenTeam)
             SettingsRow(icon = Icons.Filled.Key, label = stringResource(R.string.nav_api_keys), onClick = onOpenApiKeys)
             SettingsRow(icon = Icons.Filled.SupportAgent, label = stringResource(R.string.support_tickets_page_title), onClick = onOpenSupport)

@@ -13,7 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Campaign
@@ -34,7 +33,6 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.Upgrade
-import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -65,7 +63,7 @@ import com.duskvorn.social.mobile.util.localizedError
  * The native surface onto /admin (src/app/admin/page.tsx) - stat cards
  * from GET /admin/stats plus a quick action per admin section the
  * website's own admin nav offers (Users/Posts/Reports, the Appeals/Ads/
- * Marketplace/Opportunity/HELP/Journalists/Music review queues, Support
+ * Marketplace/Opportunity/Journalists/Music review queues, Support
  * Tickets, and the Payments/Withdrawals/Upgrade Requests financial
  * queues). Entry point is gated at the Settings row (see
  * SettingsScreen), never shown to a non-staff user - every action here
@@ -100,10 +98,7 @@ fun AdminDashboardScreen(
     onOpenAds: () -> Unit,
     onOpenMarketplace: () -> Unit,
     onOpenOpportunity: () -> Unit,
-    onOpenHelp: () -> Unit,
-    onOpenJournalists: () -> Unit,
     onOpenMusicArtists: () -> Unit,
-    onOpenNews: () -> Unit,
     onOpenAmbassadors: () -> Unit,
     isAdmin: Boolean,
     onOpenSupport: () -> Unit,
@@ -113,9 +108,7 @@ fun AdminDashboardScreen(
     onOpenCharityDisbursements: () -> Unit,
     onOpenPayments: () -> Unit,
     onOpenWithdrawals: () -> Unit,
-    onOpenHelpWithdrawals: () -> Unit,
     onOpenUpgradeRequests: () -> Unit,
-    onOpenNewsNetwork: () -> Unit,
     onOpenSubscriptions: () -> Unit,
 ) {
     val viewModel: AdminDashboardViewModel = viewModel(
@@ -244,18 +237,6 @@ fun AdminDashboardScreen(
                     Icon(Icons.Filled.Work, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
                     Text(stringResource(R.string.admin_dash_review_opportunity))
                 }
-                OutlinedButton(onClick = onOpenHelp, modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
-                    Icon(
-                        Icons.Filled.VolunteerActivism,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = Spacing.sm),
-                    )
-                    Text(stringResource(R.string.admin_dash_review_help))
-                }
-                OutlinedButton(onClick = onOpenJournalists, modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
-                    Icon(Icons.Filled.Newspaper, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
-                    Text(stringResource(R.string.admin_dash_manage_journalists))
-                }
                 OutlinedButton(
                     onClick = onOpenMusicArtists,
                     modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
@@ -266,14 +247,6 @@ fun AdminDashboardScreen(
                         modifier = Modifier.padding(end = Spacing.sm),
                     )
                     Text(stringResource(R.string.admin_dash_manage_music_artists))
-                }
-                // The DuskVorn News desk sits with the staff-wide actions,
-                // not below in the isAdmin block: both /api/admin/news
-                // routes are requireStaff (ADMIN or MODERATOR), the same
-                // bar as reports/posts and the review queues above.
-                OutlinedButton(onClick = onOpenNews, modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm)) {
-                    Icon(Icons.Filled.Newspaper, contentDescription = null, modifier = Modifier.padding(end = Spacing.sm))
-                    Text(stringResource(R.string.admin_dash_manage_news))
                 }
                 // Ambassador review is requireStaff too (see
                 // src/app/api/admin/ambassadors/[id]/route.ts's own
@@ -351,17 +324,6 @@ fun AdminDashboardScreen(
                         Text(stringResource(R.string.admin_dash_process_withdrawals))
                     }
                     OutlinedButton(
-                        onClick = onOpenHelpWithdrawals,
-                        modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
-                    ) {
-                        Icon(
-                            Icons.Filled.AccountBalance,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = Spacing.sm),
-                        )
-                        Text(stringResource(R.string.admin_dash_process_help_withdrawals))
-                    }
-                    OutlinedButton(
                         onClick = onOpenUpgradeRequests,
                         modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
                     ) {
@@ -371,23 +333,6 @@ fun AdminDashboardScreen(
                             modifier = Modifier.padding(end = Spacing.sm),
                         )
                         Text(stringResource(R.string.admin_dash_review_upgrade_requests))
-                    }
-                    // The automated editorial pipeline console. Every
-                    // action it offers is requireAdmin server-side (the
-                    // kill switch, manual cycles, provisioning editorial
-                    // accounts, taking a published post down), so it
-                    // belongs in this block rather than the staff-wide
-                    // one above.
-                    OutlinedButton(
-                        onClick = onOpenNewsNetwork,
-                        modifier = Modifier.fillMaxWidth().padding(top = Spacing.sm),
-                    ) {
-                        Icon(
-                            Icons.Filled.Hub,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = Spacing.sm),
-                        )
-                        Text(stringResource(R.string.admin_dash_news_network))
                     }
                 }
             }

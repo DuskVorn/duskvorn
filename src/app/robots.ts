@@ -18,7 +18,6 @@ export default function robots(): MetadataRoute.Robots {
         "/shorts/",
         "/onboarding/",
         "/creator/",
-        "/journalist/",
         "/search/",
         "/forgot-password/",
         "/reset-password/",

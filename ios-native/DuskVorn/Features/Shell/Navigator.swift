@@ -104,14 +104,10 @@ enum Route: Hashable {
     /// Gifts the signed-in person received while hosting a live room
     /// (`GET /api/creator/gifts`).
     case liveGiftsReceived
-    case news
-    case newsArticle(slug: String)
     case explore
     case supportTickets
     case supportTicket(id: String)
     case aiChat
-    case aid
-    case aidCampaign(id: String)
     case opportunity
     case opportunityDetail(id: String)
     /// The composer. Carries the whole listing when editing rather than
@@ -150,15 +146,6 @@ enum Route: Hashable {
     case ambassadors
     case ambassadorApply
     case ambassadorDashboard
-    /// The Journalist dashboard, and the article editor.
-    ///
-    /// `canSubmit` travels with the route rather than being re-fetched
-    /// by the editor: whether somebody is a VERIFIED journalist is
-    /// already known where the route is pushed from, and asking again
-    /// would be a second round trip for an answer the server enforces
-    /// with a 403 regardless.
-    case journalistDashboard
-    case journalistArticle(id: String?, canSubmit: Bool)
     /// Business/Enterprise account surfaces. Both routes answer a JSON
     /// 403 for any other plan - the middleware's plan redirect covers
     /// the web pages only - so both screens are reachable and explain
@@ -181,10 +168,7 @@ enum Route: Hashable {
     case adminAds
     case adminMarketplace
     case adminOpportunity
-    case adminHelpCampaigns
-    case adminHelpWithdrawals
     case adminWithdrawals
-    case adminJournalists
     case adminMusicArtists
     case adminAmbassadors
     case adminSupportTickets
@@ -197,8 +181,6 @@ enum Route: Hashable {
     case adminPayments
     case adminUpgradeRequests
     case adminStorageCleanup
-    case adminNews
-    case adminNewsNetwork
 }
 
 /// Owns the navigation stack's path.

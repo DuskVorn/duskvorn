@@ -54,7 +54,7 @@ const STATUS_LABEL_KEYS: Record<string, TranslationKey> = {
   SENDING: "settings.sending",
   SENT: "adminSubscriptions.sentStatus",
   PARTIAL: "adminAnnouncements.statusPartial",
-  FAILED: "adminLaunchpad.statusFailed",
+  FAILED: "adminNewsNetwork.failed",
   CANCELLED: "ads.status.cancelled",
 };
 

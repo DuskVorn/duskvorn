@@ -10,7 +10,6 @@ import {
   Coins,
   Briefcase,
   Megaphone,
-  Newspaper,
   Music2,
   Gamepad2,
   Store,
@@ -77,7 +76,6 @@ export default function InvestorsPage() {
     { icon: Store, title: t("investors.platform.marketplace.title"), description: t("investors.platform.marketplace.desc") },
     { icon: Megaphone, title: t("investors.platform.advertising.title"), description: t("investors.platform.advertising.desc") },
     { icon: Gamepad2, title: t("investors.platform.play.title"), description: t("investors.platform.play.desc") },
-    { icon: Newspaper, title: t("investors.platform.news.title"), description: t("investors.platform.news.desc") },
     { icon: Music2, title: t("investors.platform.music.title"), description: t("investors.platform.music.desc") },
     { icon: Award, title: t("investors.platform.ambassadors.title"), description: t("investors.platform.ambassadors.desc") },
   ];
@@ -197,11 +195,11 @@ export default function InvestorsPage() {
         {/* ─────────────────────────────────────────────────────── */}
 
         <section className="py-16 px-4 max-w-4xl mx-auto">
-          <SectionHeading title={t("investors.whatIsZrp.heading")} />
+          <SectionHeading title={t("investors.whatIsDuskVorn.heading")} />
 
           <div className="space-y-5 text-duskvorn-charcoal/80 dark:text-white/70 font-inter leading-relaxed">
-            <p>{t("investors.whatIsZrp.p1")}</p>
-            <p>{t("investors.whatIsZrp.p2")}</p>
+            <p>{t("investors.whatIsDuskVorn.p1")}</p>
+            <p>{t("investors.whatIsDuskVorn.p2")}</p>
           </div>
         </section>
 

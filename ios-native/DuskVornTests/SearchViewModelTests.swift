@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// Pure-function coverage for the hashtag search-as-you-type query
 /// parsing that feeds `GET /api/hashtags/search`.

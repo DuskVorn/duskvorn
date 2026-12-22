@@ -16,7 +16,7 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
  * card list, native confirm()/prompt() for destructive/reasoned
  * actions) - the same review workflow DuskVorn already has, reused rather
  * than reinvented, with generic action words shared via the existing
- * adminJournalists.* translation keys and only ambassador-specific
+ * adminAmbassadors.* translation keys and only ambassador-specific
  * copy added new.
  */
 type AmbassadorStatus = "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
@@ -46,11 +46,11 @@ interface AmbassadorProfile {
 }
 
 const STATUS_TABS: Array<{ value: AmbassadorStatus | ""; labelKey: TranslationKey }> = [
-  { value: "PENDING", labelKey: "adminJournalists.tabPending" },
+  { value: "PENDING", labelKey: "adminAmbassadors.tabPending" },
   { value: "APPROVED", labelKey: "adminAmbassadors.tabApproved" },
-  { value: "SUSPENDED", labelKey: "adminJournalists.tabSuspended" },
-  { value: "REJECTED", labelKey: "adminJournalists.tabRejected" },
-  { value: "", labelKey: "adminJournalists.tabAll" },
+  { value: "SUSPENDED", labelKey: "adminAmbassadors.tabSuspended" },
+  { value: "REJECTED", labelKey: "adminAmbassadors.tabRejected" },
+  { value: "", labelKey: "adminAmbassadors.tabAll" },
 ];
 
 const STATUS_STYLES: Record<AmbassadorStatus, string> = {
@@ -61,10 +61,10 @@ const STATUS_STYLES: Record<AmbassadorStatus, string> = {
 };
 
 const STATUS_LABEL_KEYS: Record<AmbassadorStatus, TranslationKey> = {
-  PENDING: "adminJournalists.tabPending",
+  PENDING: "adminAmbassadors.tabPending",
   APPROVED: "adminAmbassadors.tabApproved",
-  REJECTED: "adminJournalists.tabRejected",
-  SUSPENDED: "adminJournalists.tabSuspended",
+  REJECTED: "adminAmbassadors.tabRejected",
+  SUSPENDED: "adminAmbassadors.tabSuspended",
 };
 
 const ACTION_ERROR_KEYS = {
@@ -126,7 +126,7 @@ export default function AdminAmbassadorsPage() {
     if (action === "reject" || action === "suspend") {
       reason = window.prompt(
         action === "reject"
-          ? t("adminJournalists.promptRejectReason")
+          ? t("adminAmbassadors.promptRejectReason")
           : t("adminAmbassadors.promptSuspendReason"),
       );
       if (reason === null) return; // cancelled
@@ -171,7 +171,7 @@ export default function AdminAmbassadorsPage() {
           className="mb-3 inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-red-600 dark:text-gray-400"
         >
           <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" />
-          {t("adminJournalists.backToAdmin")}
+          {t("adminAmbassadors.backToAdmin")}
         </Link>
 
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -193,7 +193,7 @@ export default function AdminAmbassadorsPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={t("adminJournalists.searchPlaceholder")}
+                placeholder={t("adminAmbassadors.searchPlaceholder")}
                 className="rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white"
               />
             </div>
@@ -232,7 +232,7 @@ export default function AdminAmbassadorsPage() {
         <div className="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
           {loading ? (
             <p className="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
-              {t("adminJournalists.loading")}
+              {t("adminAmbassadors.loading")}
             </p>
           ) : profiles.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -301,12 +301,12 @@ export default function AdminAmbassadorsPage() {
 
                     {profile.status === "REJECTED" && profile.rejectionReason && (
                       <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                        {t("adminJournalists.rejectedPrefix", { reason: profile.rejectionReason })}
+                        {t("adminAmbassadors.rejectedPrefix", { reason: profile.rejectionReason })}
                       </p>
                     )}
                     {profile.status === "SUSPENDED" && profile.suspensionReason && (
                       <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                        {t("adminJournalists.suspendedPrefix", { reason: profile.suspensionReason })}
+                        {t("adminAmbassadors.suspendedPrefix", { reason: profile.suspensionReason })}
                       </p>
                     )}
                   </div>
@@ -320,7 +320,7 @@ export default function AdminAmbassadorsPage() {
                           onClick={() => act(profile.user.id, "approve")}
                           className="rounded-lg bg-duskvorn-red px-3 py-1.5 text-xs font-medium text-white transition hover:bg-duskvorn-darkRed disabled:opacity-50"
                         >
-                          {t("adminJournalists.approve")}
+                          {t("adminAmbassadors.approve")}
                         </button>
                         <button
                           type="button"
@@ -328,7 +328,7 @@ export default function AdminAmbassadorsPage() {
                           onClick={() => act(profile.user.id, "reject")}
                           className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
                         >
-                          {t("adminJournalists.reject")}
+                          {t("adminAmbassadors.reject")}
                         </button>
                       </>
                     )}
@@ -339,7 +339,7 @@ export default function AdminAmbassadorsPage() {
                         onClick={() => act(profile.user.id, "suspend")}
                         className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-950/30"
                       >
-                        {t("adminJournalists.suspend")}
+                        {t("adminAmbassadors.suspend")}
                       </button>
                     )}
                     {profile.status === "SUSPENDED" && (
@@ -349,7 +349,7 @@ export default function AdminAmbassadorsPage() {
                         onClick={() => act(profile.user.id, "restore")}
                         className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-100 disabled:opacity-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
                       >
-                        {t("adminJournalists.restore")}
+                        {t("adminAmbassadors.restore")}
                       </button>
                     )}
                   </div>

@@ -65,15 +65,7 @@ private val ROLE_FILTERS = listOf("ALL", "USER", "MODERATOR", "ADMIN")
 private val STATUS_FILTERS = listOf("ALL", "ACTIVE", "BANNED")
 private val ASSIGNABLE_ROLES = listOf("USER", "MODERATOR", "ADMIN")
 
-// Matches web's own BADGE_OPTIONS in src/app/admin/users/page.tsx
-// exactly: null/"" (clear) plus the four badge types this generic route
-// is meant to be used for. "journalist" is a real, server-accepted
-// badgeType value too (VALID_BADGE_TYPES on the route includes it), but
-// the website's own dropdown deliberately never offers it here - a
-// journalist badge is only ever meant to be set together with a
-// JournalistProfile row via the dedicated Journalists grant flow (see
-// the route's own comment), so this list matches the website's actual
-// selectable options, not just what the route would technically accept.
+// Badge values available through the general user-admin controls.
 private val ASSIGNABLE_BADGES: List<String?> = listOf(null, "verified", "organization", "government", "team")
 
 /**
@@ -260,9 +252,6 @@ private fun adminBadgeLabel(badgeType: String?): String = when (badgeType) {
     "government" -> stringResource(R.string.admin_badge_government)
     "team" -> stringResource(R.string.admin_badge_team)
     null -> stringResource(R.string.admin_badge_none)
-    // A badgeType this dropdown doesn't offer (journalist, editorial, or
-    // one a future build doesn't know yet) - showing the raw value beats
-    // showing nothing, matching adminPlanLabel's own fallback.
     else -> badgeType
 }
 

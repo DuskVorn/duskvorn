@@ -1578,15 +1578,6 @@ interface AdminApi {
     @PUT("admin/opportunity/{id}")
     suspend fun reviewOpportunityListing(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
 
-    @GET("admin/help")
-    suspend fun getAdminHelpCampaigns(
-        @Query("status") status: String,
-        @Query("page") page: Int,
-    ): AdminHelpResponse
-
-    @PUT("admin/help/{id}")
-    suspend fun reviewHelpCampaign(@Path("id") id: String, @Body request: ReviewSubmissionRequest)
-
     // status/search are nullable because "all" on this route means
     // omitting the parameter entirely (the route only filters on a
     // value that's a real JournalistStatus) - Retrofit drops a null
@@ -1726,15 +1717,6 @@ interface AdminApi {
 
     // status defaults to PENDING server-side, same as admin/withdrawals -
     // the screen always sends one explicitly.
-    @GET("admin/help-withdrawals")
-    suspend fun getHelpWithdrawals(@Query("status") status: String): List<AdminHelpWithdrawal>
-
-    @POST("admin/help-withdrawals/{id}/approve")
-    suspend fun approveHelpWithdrawal(@Path("id") id: String)
-
-    @POST("admin/help-withdrawals/{id}/reject")
-    suspend fun rejectHelpWithdrawal(@Path("id") id: String)
-
     // Not "admin/upgrade-requests" - this route really does live at the
     // API root (see AdminUpgradeRequest's own note).
     @GET("upgrade-requests")
@@ -1784,108 +1766,5 @@ interface AdminApi {
     @POST("admin/subscriptions/{userId}/restore")
     suspend fun restoreSubscription(@Path("userId") userId: String): SubscriptionActionResponse
 
-    // ─── News Network (the automated editorial pipeline) ─────────────
-    // The five reads the console opens with, exactly as the website's
-    // own console loads them (all five in parallel, no pagination, the
-    // two list routes capped at the same limit it asks for).
-    @GET("admin/news-network/status")
-    suspend fun getNewsNetworkStatus(): AdminNewsNetworkStatusResponse
 
-    @GET("admin/news-network/feeds")
-    suspend fun getNewsNetworkFeeds(): AdminNewsFeedsResponse
-
-    @GET("admin/news-network/sources")
-    suspend fun getNewsNetworkSources(): AdminNewsSourcesResponse
-
-    // limit is capped at 100 server-side and falls back to 50.
-    @GET("admin/news-network/stories")
-    suspend fun getNewsNetworkStories(@Query("limit") limit: Int): AdminNewsStoriesResponse
-
-    @GET("admin/news-network/publications")
-    suspend fun getNewsNetworkPublications(@Query("limit") limit: Int): AdminNewsPublicationsResponse
-
-    // The kill switch. Takes effect on the very next cycle, and anything
-    // already scheduled stops publishing while paused.
-    @PATCH("admin/news-network/settings")
-    suspend fun updateNewsAutomation(@Body request: UpdateNewsAutomationRequest)
-
-    // Rate limited to 4 an hour server-side on top of the pipeline's own
-    // distributed lock, and it respects `paused` exactly like the cron
-    // route - this is not a way to publish while paused.
-    @POST("admin/news-network/run")
-    suspend fun runNewsNetworkCycle(): AdminNewsCycleResponse
-
-    @POST("admin/news-network/feeds/provision")
-    suspend fun provisionNewsFeeds(@Body request: ProvisionNewsFeedsRequest): AdminNewsProvisionResponse
-
-    @PATCH("admin/news-network/feeds/{id}")
-    suspend fun updateNewsFeed(@Path("id") id: String, @Body request: UpdateNewsFeedRequest)
-
-    // Same path, multipart body: the route branches on the content type
-    // and reads either "avatarFile" or "coverFile" from the form. This
-    // is the ONLY way an editorial feed's avatar/banner can be changed -
-    // its account has no password and can never sign in to use the
-    // ordinary self-service /user/update-avatar route.
-    @Multipart
-    @PATCH("admin/news-network/feeds/{id}")
-    suspend fun uploadNewsFeedImage(@Path("id") id: String, @Part part: MultipartBody.Part)
-
-    @POST("admin/news-network/sources/seed")
-    suspend fun seedNewsSources(): AdminNewsSeedResponse
-
-    @PATCH("admin/news-network/sources/{id}")
-    suspend fun updateNewsSource(@Path("id") id: String, @Body request: UpdateNewsSourceRequest)
-
-    // One live fetch and parse, reported back. Ingests nothing, creates
-    // no story, publishes nothing, and deliberately leaves the source's
-    // health fields alone.
-    @POST("admin/news-network/sources/{id}/verify")
-    suspend fun verifyNewsSource(@Path("id") id: String): AdminNewsSourceVerifyResponse
-
-    @PATCH("admin/news-network/stories/{id}")
-    suspend fun updateNewsStory(@Path("id") id: String, @Body request: NewsStoryActionRequest)
-
-    // A DELETE that carries a body - the removal reason is stored on the
-    // publication record - which @DELETE cannot express, hence @HTTP
-    // (the same shape PushApi already uses for its own DELETE + body).
-    @HTTP(method = "DELETE", path = "admin/news-network/publications/{id}", hasBody = true)
-    suspend fun removeNewsPublication(
-        @Path("id") id: String,
-        @Body request: RemoveNewsPublicationRequest,
-    )
-
-    // ─── DuskVorn News CMS ────────────────────────────────────────────────
-    // An empty status/category/search is sent as an empty query value:
-    // the route only applies status/category when the value is a real
-    // NewsArticleStatus/NewsArticleCategory and reads search through
-    // `?.trim() || ""`, so "" is "no filter" for all three - exactly
-    // what the website's own empty <select> options and empty search box
-    // send. limit is sent explicitly at the website's own 20.
-    @GET("admin/news")
-    suspend fun getNewsArticles(
-        @Query("status") status: String,
-        @Query("category") category: String,
-        @Query("search") search: String,
-        @Query("page") page: Int,
-        @Query("limit") limit: Int,
-    ): AdminNewsResponse
-
-    // Create/update/review/delete all answer with {success, article} (or
-    // {success, message}) rather than a bare row, but nothing here
-    // consumes that: the list screen reloads the current page after
-    // every write, exactly like the website's own page does.
-    @POST("admin/news")
-    suspend fun createNewsArticle(@Body request: SaveNewsArticleRequest)
-
-    // PUT, not PATCH - the website's own editor sends PUT and the route
-    // aliases `export { PATCH as PUT }` for it (see the BUG FIX note in
-    // the real route). Both verbs hit the identical handler.
-    @PUT("admin/news/{id}")
-    suspend fun updateNewsArticle(@Path("id") id: String, @Body request: SaveNewsArticleRequest)
-
-    @PATCH("admin/news/{id}")
-    suspend fun reviewNewsArticle(@Path("id") id: String, @Body request: ReviewNewsArticleRequest)
-
-    @DELETE("admin/news/{id}")
-    suspend fun deleteNewsArticle(@Path("id") id: String)
 }

@@ -22,7 +22,6 @@ interface Report {
   listing: { id: string; title: string; category: string; seller: { username: string } } | null;
   challenge: { id: string; title: string; creator: { username: string } | null } | null;
   opportunity: { id: string; title: string; poster: { username: string } } | null;
-  campaign: { id: string; title: string; organizer: { username: string } } | null;
   reportedUser: { username: string; name: string } | null;
 }
 
@@ -255,14 +254,13 @@ export default function AdminReports() {
           <div className="text-center py-8 text-gray-500 dark:text-gray-400">{t("adminReports.noReports")}</div>
         ) : (
           reports.map((report) => {
-            const content = report.post || report.comment || report.listing || report.challenge || report.opportunity || report.campaign;
+            const content = report.post || report.comment || report.listing || report.challenge || report.opportunity;
             const author =
               report.post?.author ||
               report.comment?.author ||
               report.listing?.seller ||
               report.challenge?.creator ||
               report.opportunity?.poster ||
-              report.campaign?.organizer ||
               report.reportedUser;
             // A bare profile report (no post/comment/listing/etc.) has no
             // content to preview - only a reported account to link to.
@@ -282,9 +280,7 @@ export default function AdminReports() {
                     ? `/play/challenge/${report.challenge.id}`
                     : report.opportunity
                       ? `/opportunity/listing/${report.opportunity.id}`
-                      : report.campaign
-                        ? `/aid/campaign/${report.campaign.id}`
-                        : null;
+                      : null;
             const viewAuthorLink = author ? `/profile/${author.username}` : null;
             const contentLabel = report.post
               ? t("adminReports.viewPost")
@@ -296,9 +292,7 @@ export default function AdminReports() {
                     ? t("adminReports.viewChallenge")
                     : report.opportunity
                       ? t("adminReports.viewOpportunity")
-                      : report.campaign
-                        ? t("adminReports.viewCampaign")
-                        : null;
+                      : null;
 
             return (
               <div

@@ -75,7 +75,7 @@ jobs:
       # The iOS app's .strings files and its L10nKey enum are generated
       # from the web app's own translation dictionary
       # (src/lib/translations.ts), which is the single source of truth for
-      # DuskVorn copy in all 25 supported languages. This fails if the
+      # DuskVorn copy in all 49 supported languages. This fails if the
       # committed output no longer matches that source - which is exactly
       # what would happen if a key were renamed on web, or if someone
       # hand-edited a generated file.
@@ -294,6 +294,21 @@ jobs:
         working-directory: ios-native
         run: |
           xcodebuild build \
+            -project DuskVorn.xcodeproj \
+            -scheme DuskVorn \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      # Compile the XCTest target as well as the app. A plain app build
+      # does not compile @testable imports or the native test fixtures, so
+      # stale module names can otherwise remain invisible until a developer
+      # opens Xcode locally.
+      - name: Build tests (Debug, Simulator)
+        working-directory: ios-native
+        run: |
+          xcodebuild build-for-testing \
             -project DuskVorn.xcodeproj \
             -scheme DuskVorn \
             -configuration Debug \

@@ -55,7 +55,7 @@ Live Audio reuses from this:
 - Notifications: `createNotification()` (`src/lib/notifications.ts`):
   new `live_audio_*` type strings added to the existing union, same
   copy-table pattern every other vertical (`opportunity_*`,
-  `help_campaign_*`) already follows.
+  `opportunity_*`) already follows.
 - Communities: `CommunityMember`: a room's optional `communityId` is
   checked against this exact table (`communityId_userId` unique lookup),
   no second membership system.
@@ -380,7 +380,7 @@ and query volume for a "who's live right now" list is low.
 ## 10. Notifications added
 
 New `CreateNotificationParams.type` members (all following the existing
-`opportunity_*`/`help_campaign_*` pattern: union entry, `NEVER_EMAIL_TYPES`
+`opportunity_*` pattern: union entry, `NEVER_EMAIL_TYPES`
 membership decision, `typeMap`, `actionMap`, `subjectMap` entries):
 
 - `live_audio_started`: sent to a community's members when a room goes

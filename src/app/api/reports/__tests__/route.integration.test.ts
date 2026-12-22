@@ -12,7 +12,7 @@ import { POST as createReport } from "../route";
  * Report-on-profile: a bare account report (harassment, impersonation,
  * fake account) with no post/comment/listing attached. Previously
  * /api/reports rejected any request that didn't carry one of
- * postId/commentId/listingId/challengeId/opportunityId/campaignId - a
+ * postId/commentId/listingId/challengeId/opportunityId - a
  * profile page had nowhere to send a report against the account itself.
  * `userId` on the request now maps to the new `reportedUserId`
  * polymorphic target on Report (see prisma/schema.prisma), distinct

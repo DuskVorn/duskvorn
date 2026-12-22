@@ -343,7 +343,6 @@ struct AdminUsersView: View {
             switch role {
             case "ADMIN": return DuskVornColor.red
             case "MODERATOR": return DuskVornColor.amber
-            case "JOURNALIST": return DuskVornColor.blue
             default: return DuskVornColor.onSurfaceMuted
             }
         }()
@@ -414,18 +413,7 @@ struct AdminUserDetailSheet: View {
                 }
 
                 Section {
-                    if user.role == "JOURNALIST" {
-                        HStack {
-                            Text(verbatim: "Role")
-                            Spacer()
-                            Text(verbatim: "Journalist")
-                                .foregroundStyle(DuskVornColor.onSurfaceMuted)
-                        }
-                        Text(verbatim: "Journalist status is managed from the Journalists admin page (web only), not this role picker.")
-                            .font(.caption)
-                            .foregroundStyle(DuskVornColor.onSurfaceMuted)
-                    } else {
-                        Picker(
+                    Picker(
                             selection: Binding(
                                 get: { AdminAssignableRole(rawValue: user.role) ?? .user },
                                 set: { newRole in Task { await viewModel.setRole(user, to: newRole) } }
@@ -437,7 +425,6 @@ struct AdminUserDetailSheet: View {
                         } label: {
                             Text(verbatim: "Role")
                         }
-                    }
 
                     Picker(
                         selection: Binding<AdminBadgeType?>(

@@ -1,5 +1,5 @@
 import XCTest
-@testable import ZRPSocial
+@testable import DuskVorn
 
 /// `GAME_REGISTRY` (`src/lib/play/registry.ts`) defines five
 /// `PlayChallengeType`s; this app has a player view for three

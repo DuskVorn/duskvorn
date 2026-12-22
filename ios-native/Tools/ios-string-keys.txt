@@ -19,9 +19,7 @@ nav.bookmarks
 nav.creatorStudio
 nav.shorts
 nav.discover
-nav.news
 nav.aiAssistant
-nav.help
 nav.opportunity
 nav.play
 play.todaysChallenge
@@ -174,28 +172,12 @@ ai.chat.askAnything
 ai.chat.getHelpChat
 ai.chat.newChat
 ai.chat.inputPlaceholder
-ai.chat.suggestionWhatIsZrp
+ai.chat.suggestionWhatIsDuskVorn
 ai.chat.suggestionWriteCharity
 ai.chat.charityFooter
 ai.chat.poweredByDeepseek
 ai.chat.remainingToday
 ai.chat.errFailedResponse
-news.categoryAll
-news.noNewsTitle
-news.noNewsDesc
-news.featured
-news.viewsCount
-newsCategory.world
-newsCategory.europe
-newsCategory.switzerland
-newsCategory.politics
-newsCategory.business
-newsCategory.technology
-newsCategory.crypto
-newsCategory.science
-newsCategory.sports
-newsCategory.culture
-newsCategory.community
 shorts.noShortsYet
 shorts.like
 shorts.repost
@@ -231,7 +213,7 @@ bookmarks.empty
 bookmarks.emptyDesc
 bookmarks.replyingTo
 nav.more
-nav.aboutZrp
+nav.aboutDuskVorn
 footer.legalHeading
 footer.termsOfService
 footer.privacyPolicy
@@ -428,11 +410,10 @@ search.clearFilters
 search.seeAll
 search.noHashtags
 search.noCommunities
-search.noNews
 search.noMusic
 search.noOpportunities
 search.noMarketplace
-home.trendingOnZrp
+home.trendingOnDuskVorn
 explore.postCount
 explore.title
 footer.contactSupport
@@ -917,7 +898,7 @@ trust.outOf100
 trust.scoreFootnote
 trust.statPosts
 trust.statFollowers
-trust.statOnZrp
+trust.statOnDuskVorn
 trust.accountHistoryTitle
 trust.joinedIn
 trust.accountAgeLabel
@@ -998,7 +979,7 @@ opportunity.errTitleRequired
 opportunity.errDescriptionRequired
 profile.impact
 profile.charityNote
-profile.milestoneYearsOnZRP
+profile.milestoneYearsOnDuskVorn
 profile.milestoneSixMonths
 profile.milestoneNewMember
 profile.milestonePosts500
@@ -1091,7 +1072,7 @@ adminReports.actionBanUser
 adminReports.actionMuteUser
 adminReports.actionDeleteComment
 
-# ZRP Global Ambassadors.
+# DuskVorn Global Ambassadors.
 ambassadors.apply.addLanguage
 ambassadors.apply.addLink
 ambassadors.apply.codeOfConductCheckbox
@@ -1170,64 +1151,7 @@ ambassadors.region.oceania
 ambassadors.region.southAmerica
 
 # The category the iOS enum was missing.
-newsCategory.gaming
 
-# ZRP Journalist: dashboard, application, article editor.
-journalist.editor.category
-journalist.editor.content
-journalist.editor.contentPlaceholder
-journalist.editor.coverImage
-journalist.editor.editTitle
-journalist.editor.errCoverUploadFailed
-journalist.editor.errSaveFailed
-journalist.editor.errSubmitRestricted
-journalist.editor.excerpt
-journalist.editor.excerptPlaceholder
-journalist.editor.lockedNotice
-journalist.editor.newTitle
-journalist.editor.rejectedHint
-journalist.editor.rejectedTitle
-journalist.editor.resubmitForReview
-journalist.editor.saveDraft
-journalist.editor.slug
-journalist.editor.slugPlaceholder
-journalist.editor.sourceName
-journalist.editor.sourceUrl
-journalist.editor.statusPendingReview
-journalist.editor.statusPublished
-journalist.editor.submitForReview
-journalist.editor.submitTooltip
-journalist.editor.title
-journalist.editor.titlePlaceholder
-journalist.editor.untitledArticle
-journalist.editor.uploadImage
-journalist.editor.uploading
-journalistDash.becomeSubtitle
-journalistDash.becomeTitle
-journalistDash.createArticle
-journalistDash.errFailedSubmit
-journalistDash.errPitchRequired
-journalistDash.noArticlesYet
-journalistDash.outletLabel
-journalistDash.pendingDesc
-journalistDash.pendingTitle
-journalistDash.pitchLabel
-journalistDash.pitchPlaceholder
-journalistDash.portfolioLabel
-journalistDash.recentArticles
-journalistDash.rejectedNoticeHint
-journalistDash.rejectedNoticeTitle
-journalistDash.statDrafts
-journalistDash.statPendingReview
-journalistDash.statPublished
-journalistDash.statRejected
-journalistDash.statTotalArticles
-journalistDash.statusArchived
-journalistDash.statusDraft
-journalistDash.submitApplication
-journalistDash.suspendedDefaultReason
-journalistDash.suspendedTitle
-journalistDash.title
 
 # Team management and API keys (Business/Enterprise).
 apiKeys.cancel
@@ -1306,7 +1230,6 @@ nav.platform
 nav.account
 nav.openMenu
 nav.closeMenu
-nav.journalistDashboard
 nav.teamManagement
 nav.apiKeys
 footer.supportHeading
@@ -1314,7 +1237,7 @@ footer.myTickets
 footer.transparency
 footer.charity
 
-# The brand line under the mark on the welcome screen. ZRP's own words
+# The brand line under the mark on the welcome screen. DuskVorn's own words
 # about itself, taken from the About page rather than written fresh, so
 # the first screen of the app says what the website says.
 about.subtitle
@@ -1411,7 +1334,6 @@ lists.errorRemoveMember
 # ── Mission: password visibility toggles, editorial badge (web keys) ─
 auth.showPassword
 auth.hidePassword
-verifiedBadge.newsAutomated
 profile.errLoadPosts
 
 # ── Keys used by the Ambassador/Communities screens (added here because the key list is owned centrally) ─

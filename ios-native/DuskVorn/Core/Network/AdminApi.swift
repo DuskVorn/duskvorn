@@ -86,16 +86,11 @@ struct AdminUsersPage: Decodable {
     let stats: AdminUserStats
 }
 
-/// `role=` query value. `journalist` is a valid **filter** even though it
-/// is not a settable role from this screen (see `AdminAssignableRole`) -
-/// the route's own `roleFilter` accepts it unmodified as a `Role` enum
-/// value.
 enum AdminRoleFilter: String, CaseIterable, Identifiable {
     case all = "ALL"
     case user = "USER"
     case moderator = "MODERATOR"
     case admin = "ADMIN"
-    case journalist = "JOURNALIST"
 
     var id: String { rawValue }
 
@@ -105,7 +100,6 @@ enum AdminRoleFilter: String, CaseIterable, Identifiable {
         case .user: return "User"
         case .moderator: return "Moderator"
         case .admin: return "Admin"
-        case .journalist: return "Journalist"
         }
     }
 }
@@ -152,12 +146,6 @@ enum AdminStatusFilter: String, CaseIterable, Identifiable {
 
 /// The three roles `PUT /api/admin/users/[id]` will actually accept.
 ///
-/// `JOURNALIST` is deliberately excluded - that role is only ever granted
-/// through `/api/admin/journalists/[id]` in the same transaction that
-/// creates its `JournalistProfile`, and this endpoint has no such
-/// transaction. A user already carrying `JOURNALIST` is shown as a
-/// read-only badge instead of this picker (see `AdminUserDetailSheet`),
-/// exactly as the web admin page does.
 enum AdminAssignableRole: String, CaseIterable, Identifiable {
     case user = "USER"
     case moderator = "MODERATOR"
@@ -181,7 +169,6 @@ enum AdminBadgeType: String, CaseIterable, Identifiable {
     case organization
     case government
     case team
-    case journalist
 
     var id: String { rawValue }
 
@@ -191,7 +178,6 @@ enum AdminBadgeType: String, CaseIterable, Identifiable {
         case .organization: return "Organization"
         case .government: return "Government"
         case .team: return "DuskVorn Team"
-        case .journalist: return "Journalist"
         }
     }
 }
@@ -239,13 +225,7 @@ struct AdminReportedOpportunity: Decodable, Equatable {
     let poster: AdminActorRef
 }
 
-struct AdminReportedCampaign: Decodable, Equatable {
-    let id: String
-    let title: String
-    let organizer: AdminActorRef
-}
-
-/// Which of the report's seven polymorphic targets is actually set. At
+/// Which of the report's six polymorphic targets is actually set. At
 /// most one of these is non-nil on any given `AdminReport` - see
 /// `schema.prisma`'s own comments on `Report` for why there are seven.
 enum AdminReportTarget: Equatable {
@@ -254,7 +234,6 @@ enum AdminReportTarget: Equatable {
     case listing(AdminReportedListing)
     case challenge(AdminReportedChallenge)
     case opportunity(AdminReportedOpportunity)
-    case campaign(AdminReportedCampaign)
     /// A bare-profile report - harassment, impersonation, ban evasion -
     /// naming no single post/comment/listing.
     case user(AdminActorRef)
@@ -280,7 +259,6 @@ struct AdminReport: Decodable, Identifiable, Equatable {
     let listing: AdminReportedListing?
     let challenge: AdminReportedChallenge?
     let opportunity: AdminReportedOpportunity?
-    let campaign: AdminReportedCampaign?
     let reportedUser: AdminActorRef?
 
     var target: AdminReportTarget {
@@ -289,7 +267,6 @@ struct AdminReport: Decodable, Identifiable, Equatable {
         if let listing { return .listing(listing) }
         if let challenge { return .challenge(challenge) }
         if let opportunity { return .opportunity(opportunity) }
-        if let campaign { return .campaign(campaign) }
         if let reportedUser { return .user(reportedUser) }
         return .none
     }
@@ -504,14 +481,14 @@ struct AdminPageResult<Item> {
     let totalPages: Int
 }
 
-// MARK: - Review queues (Ads, Marketplace, Opportunity, HELP campaigns)
+// MARK: - Review queues (Ads, Marketplace, Opportunity)
 
 /// What every "user-submitted content awaiting staff approval" queue
 /// has in common - see `schema.prisma`'s own comment on `Listing`
-/// ("mirrors AdCampaign's moderation shape") and on `HelpCampaign`
+/// ("mirrors AdCampaign's moderation shape") 
 /// ("same ... shape as Listing"). `AdminReviewQueueView`/
 /// `AdminReviewQueueViewModel` are generic over this, so Marketplace,
-/// Opportunity and HELP campaigns - which really are the same screen
+/// Opportunity listings - which really are the same screen
 /// with different fields - share one implementation rather than three
 /// near-identical copies. Ads has extra actions (suspend/resume/cancel)
 /// and its own lifecycle gate, so it gets its own screen instead of
@@ -529,7 +506,7 @@ protocol AdminReviewableItem: Decodable, Identifiable, Equatable where ID == Str
     var reviewDetailLine: String { get }
 }
 
-/// `status=` query value shared by Marketplace/Opportunity/HELP - all
+/// `status=` query value shared by Marketplace/Opportunity - both
 /// three default to `PENDING_REVIEW` and accept `all`. The full set of
 /// terminal/live statuses differs per kind, so this only lists the ones
 /// every review queue actually filters by in practice; a status this
@@ -555,7 +532,7 @@ enum AdminReviewStatusFilter: String, CaseIterable, Identifiable {
     }
 }
 
-/// The three actions `PUT` on a Marketplace/Opportunity/HELP listing
+/// The three actions `PUT` on a Marketplace/Opportunity listing
 /// accepts. `approve`/`reject` only from `PENDING_REVIEW`; `remove`
 /// only from `ACTIVE` - enforced server-side, mirrored client-side so
 /// the right buttons show for the right status (see each route's own
@@ -629,27 +606,6 @@ struct AdminOpportunityListing: AdminReviewableItem {
         parts.append(remote ? "Remote" : (location ?? "On-site"))
         parts.append(isPaid ? (compensationInfo?.isEmpty == false ? compensationInfo! : "Paid") : "Unpaid")
         return parts.joined(separator: " Â· ")
-    }
-}
-
-struct AdminHelpCampaignReview: AdminReviewableItem {
-    let id: String
-    let title: String
-    let category: String
-    let goalAmount: Double?
-    let raisedAmount: Double
-    let currency: String
-    let status: String
-    let rejectionReason: String?
-    let createdAt: Date
-    let organizer: AdminActorRef
-
-    var reviewTitle: String { title }
-    var reviewOwner: AdminActorRef { organizer }
-    var reviewDetailLine: String {
-        let categoryLabel = category.replacingOccurrences(of: "_", with: " ").capitalized
-        guard let goalAmount, goalAmount > 0 else { return categoryLabel }
-        return "\(categoryLabel) Â· \(currency) \(CountFormatting.exact(Int(raisedAmount))) of \(CountFormatting.exact(Int(goalAmount)))"
     }
 }
 
@@ -754,9 +710,9 @@ struct AdminAdsPage: Decodable {
     let totalPages: Int
 }
 
-// MARK: - Withdrawals (Creator + HELP campaign)
+// MARK: - Withdrawals (Creator)
 
-/// What a creator payout and a HELP campaign payout have in common -
+/// What a creator payout and a creator payout has in common -
 /// see `AdminReviewableItem`'s own doc comment for why this is a
 /// protocol rather than three near-identical screens.
 protocol AdminWithdrawalRequest: Decodable, Identifiable, Equatable where ID == String {
@@ -768,7 +724,7 @@ protocol AdminWithdrawalRequest: Decodable, Identifiable, Equatable where ID == 
     var createdAt: Date { get }
     var withdrawalOwner: AdminActorRef { get }
     /// One extra line under the amount - nothing for a creator payout,
-    /// the campaign name for a HELP one.
+    /// Optional secondary detail for the payout.
     var withdrawalDetailLine: String? { get }
 }
 
@@ -804,105 +760,6 @@ struct AdminCreatorWithdrawal: AdminWithdrawalRequest {
 
     var withdrawalOwner: AdminActorRef { user }
     var withdrawalDetailLine: String? { nil }
-}
-
-struct AdminHelpCampaignRef: Decodable, Equatable {
-    let id: String
-    let title: String
-}
-
-struct AdminHelpWithdrawal: AdminWithdrawalRequest {
-    let id: String
-    let amount: Double
-    let currency: String
-    let walletAddress: String
-    let status: String
-    let transactionHash: String?
-    let createdAt: Date
-    let organizer: AdminActorRef
-    let campaign: AdminHelpCampaignRef
-
-    var withdrawalOwner: AdminActorRef { organizer }
-    var withdrawalDetailLine: String? { "For: \(campaign.title)" }
-}
-
-// MARK: - Journalists (`/api/admin/journalists`)
-
-/// A journalist application/profile. `id` is the **user's** id - the
-/// route keys every action off `JournalistProfile.userId`, not the
-/// profile row's own id, because the badge/role sync (`syncJournalistBadge`,
-/// `User.role`) both key off the user too.
-struct AdminJournalistProfile: Decodable, Identifiable, Equatable {
-    let userId: String
-    let status: String
-    let outlet: String?
-    let pitch: String?
-    let portfolioUrl: String?
-    let appliedAt: Date
-    let reviewedAt: Date?
-    let rejectionReason: String?
-    let suspensionReason: String?
-    let user: AdminActorRef
-
-    var id: String { userId }
-}
-
-struct AdminJournalistsPage: Decodable {
-    let profiles: [AdminJournalistProfile]
-    let counts: [String: Int]
-    struct Pagination: Decodable {
-        let page: Int
-        let totalPages: Int
-        let total: Int
-    }
-    let pagination: Pagination
-}
-
-enum AdminJournalistStatusFilter: String, CaseIterable, Identifiable {
-    case all
-    case pending = "PENDING"
-    case verified = "VERIFIED"
-    case rejected = "REJECTED"
-    case suspended = "SUSPENDED"
-
-    var id: String { rawValue }
-
-    var displayName: String {
-        switch self {
-        case .all: return "All"
-        case .pending: return "Pending"
-        case .verified: return "Verified"
-        case .rejected: return "Rejected"
-        case .suspended: return "Suspended"
-        }
-    }
-}
-
-enum AdminJournalistAction: String, CaseIterable, Identifiable {
-    case approve, reject, suspend, restore, remove
-    var id: String { rawValue }
-    var displayName: String {
-        switch self {
-        case .approve: return "Approve"
-        case .reject: return "Reject"
-        case .suspend: return "Suspend"
-        case .restore: return "Restore"
-        case .remove: return "Remove journalist status"
-        }
-    }
-}
-
-extension AdminJournalistProfile {
-    /// Mirrors `PATCH /api/admin/journalists/[id]`'s own `REQUIRED_STATUS`-
-    /// style gate - a UX guard, not the security boundary.
-    var availableActions: [AdminJournalistAction] {
-        switch status {
-        case "PENDING": return [.approve, .reject]
-        case "VERIFIED": return [.suspend, .remove]
-        case "SUSPENDED": return [.restore, .remove]
-        default: return []
-        }
-    }
 }
 
 // MARK: - Music artist verification (`/api/admin/music/artists`)
@@ -953,7 +810,7 @@ enum AdminMusicArtistStatusFilter: String, CaseIterable, Identifiable {
 
 // MARK: - Ambassadors (`/api/admin/ambassadors`)
 
-/// Same shape as `AdminJournalistProfile` - `id` is the user's id.
+/// The ambassador profile's `id` is the user's id.
 struct AdminAmbassadorProfile: Decodable, Identifiable, Equatable {
     let userId: String
     let status: String
@@ -1562,168 +1419,3 @@ struct AdminStorageCleanupResult: Decodable, Equatable {
     let deleted: Int
 }
 
-// MARK: - News CMS (`/api/admin/news`) - staff
-
-struct AdminNewsArticle: Decodable, Identifiable, Equatable {
-    let id: String
-    let title: String
-    let slug: String
-    let excerpt: String?
-    let content: String
-    let coverImage: String?
-    let sourceName: String?
-    let sourceUrl: String?
-    let category: String
-    let status: String
-    let views: Int
-    let featured: Bool
-    let publishedAt: Date?
-    let submittedAt: Date?
-    let reviewNote: String?
-    let reviewedAt: Date?
-    let createdAt: Date
-    let author: AdminActorRef
-}
-
-struct AdminNewsArticlesPage: Decodable {
-    let articles: [AdminNewsArticle]
-    struct Pagination: Decodable { let page: Int; let totalPages: Int; let total: Int }
-    let pagination: Pagination
-}
-
-struct AdminNewsArticleResponse: Decodable {
-    let article: AdminNewsArticle
-}
-
-enum AdminNewsCategory: String, CaseIterable, Identifiable {
-    case world = "WORLD"
-    case europe = "EUROPE"
-    case switzerland = "SWITZERLAND"
-    case politics = "POLITICS"
-    case business = "BUSINESS"
-    case technology = "TECHNOLOGY"
-    case crypto = "CRYPTO"
-    case science = "SCIENCE"
-    case sports = "SPORTS"
-    case culture = "CULTURE"
-    case community = "COMMUNITY"
-    case gaming = "GAMING"
-
-    var id: String { rawValue }
-    var displayName: String { rawValue.capitalized }
-}
-
-enum AdminNewsStatus: String, CaseIterable, Identifiable {
-    case draft = "DRAFT"
-    case pendingReview = "PENDING_REVIEW"
-    case published = "PUBLISHED"
-    case rejected = "REJECTED"
-    case archived = "ARCHIVED"
-
-    var id: String { rawValue }
-    var displayName: String {
-        switch self {
-        case .draft: return "Draft"
-        case .pendingReview: return "Pending review"
-        case .published: return "Published"
-        case .rejected: return "Rejected"
-        case .archived: return "Archived"
-        }
-    }
-}
-
-enum AdminNewsStatusFilter: String, CaseIterable, Identifiable {
-    case all
-    case draft = "DRAFT"
-    case pendingReview = "PENDING_REVIEW"
-    case published = "PUBLISHED"
-    case rejected = "REJECTED"
-    case archived = "ARCHIVED"
-
-    var id: String { rawValue }
-    var displayName: String {
-        switch self {
-        case .all: return "All"
-        case .draft: return "Draft"
-        case .pendingReview: return "Pending review"
-        case .published: return "Published"
-        case .rejected: return "Rejected"
-        case .archived: return "Archived"
-        }
-    }
-}
-
-/// Everything a create or edit form needs. Used for both `POST` (create)
-/// and `PUT`/`PATCH` (edit) - the edit form always holds the article's
-/// full current state, so sending every field on save is equivalent to
-/// the route's own "only the keys present change" contract without this
-/// app needing to track which individual fields were actually touched.
-struct AdminNewsArticleDraft {
-    var title = ""
-    var slug = ""
-    var excerpt = ""
-    var content = ""
-    var coverImage = ""
-    var sourceName = ""
-    var sourceUrl = ""
-    var category: AdminNewsCategory = .world
-    var status: AdminNewsStatus = .draft
-    var authorId = ""
-    var featured = false
-    var reviewNote = ""
-}
-
-// MARK: - News Network automation (`/api/admin/news-network`) - overview only, see AdminNewsNetworkView
-
-struct AdminNewsNetworkSettings: Decodable, Equatable {
-    let paused: Bool
-    let lastCycleAt: Date?
-    let nextCycleAt: Date?
-    let requireHumanReviewForSensitive: Bool
-    let enabledLanguages: [String]
-    let maxPublicationsPerCycle: Int
-    let maxPublicationsPerDay: Int
-    let minMinutesBetweenPublications: Int
-}
-
-struct AdminNewsNetworkJobRun: Decodable, Equatable {
-    let id: String
-    let startedAt: Date
-    let finishedAt: Date?
-    let published: Int?
-    let duplicatesPrevented: Int?
-}
-
-struct AdminNewsNetworkStatus: Decodable, Equatable {
-    struct Feeds: Decodable, Equatable { let total: Int; let enabled: Int }
-    struct Publications: Decodable, Equatable { let today: Int; let scheduled: Int; let failed: Int }
-    struct Stories: Decodable, Equatable { let ready: Int; let pendingSensitiveReview: Int }
-    struct SourceHealth: Decodable, Equatable {
-        let healthy: Int
-        let warning: Int
-        let failed: Int
-        let disabled: Int
-
-        private enum CodingKeys: String, CodingKey {
-            case healthy = "HEALTHY", warning = "WARNING", failed = "FAILED", disabled = "DISABLED"
-        }
-    }
-
-    let status: AdminNewsNetworkSettings
-    let lastRun: AdminNewsNetworkJobRun?
-    let feeds: Feeds
-    let publications: Publications
-    let stories: Stories
-    let duplicatesPreventedToday: Int
-    let sourceHealth: SourceHealth
-}
-
-struct AdminNewsNetworkRunResult: Decodable, Equatable {
-    struct Result: Decodable, Equatable {
-        let ran: Bool
-        let reason: String?
-        let published: Int?
-        let scheduled: Int?
-    }
-    let result: Result
-}
