@@ -2024,6 +2024,9 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communityCode.e.category1", "investors.platform2Title", "press.emailBadge",
     "press.logoLabel", "press.faviconLabel", "faq.adminRoles.modLabel",
     "help.music.studioHeading", "help.section.music.title", "marketplace.heroTitle",
+    "help.hero.cardStatus", // "ONLINE" is a common international digital-status label in Bosnian UI
+    "help.section.opportunity.title", // "DuskVorn Opportunity" is the established product name
+    "ads.dashboard.ctr", // CTR is a standard advertising-industry acronym
     "faq.cat.marketPlus", "faq.whatIsMarketPlus.p1Bold", "help.section.marketplace.title",
     "stories.video", "nav.shorts", "support.ticketDetail.statusLabel",
     "trust.outOf100", "shorts.premiumLockedTitle",
