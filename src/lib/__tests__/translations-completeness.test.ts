@@ -82,6 +82,9 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   "1.0",
   // Pure numeric/format template with no actual words to translate
   "{count}/{max}",
+  // Cross-language UI tokens: explicit-content badge and character counter.
+  "E",
+  "{count}/1000",
   // Placeholder examples shown in form fields
   "https://your-site.com",
   "https://your-website.com",
