@@ -1,0 +1,47 @@
+name: Bootstrap Prisma 8 contract (aligned toolchain)
+
+on:
+  push:
+    branches:
+      - upgrade/prisma-8-side-by-side
+    paths:
+      - package.json
+      - prisma.config.ts
+      - prisma/schema.prisma
+      - .github/workflows/bootstrap-prisma8.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prisma8-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  emit-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upgrade/prisma-8-side-by-side
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.12.0"
+          cache: npm
+      - name: Install Prisma 7 and Prisma 8 side by side
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Verify Prisma 7 client generation
+        run: npx prisma7 generate
+      - name: Verify Prisma 8 CLI
+        run: npx prisma --version
+      - name: Emit Prisma 8 contract
+        run: npx prisma contract emit
+      - name: Commit lockfile and generated contract
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json generated/prisma8
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(prisma): emit Prisma 8 PostgreSQL contract"
+          git push

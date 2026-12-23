@@ -11,7 +11,9 @@
     "start": "NODE_OPTIONS=--max-old-space-size=512 NODE_ENV=production node server.js",
     "lint": "next lint",
     "test": "vitest run",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma7 generate",
+    "prisma7:generate": "prisma7 generate",
+    "prisma8:contract": "prisma contract emit"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.1",
@@ -43,7 +45,6 @@
     "next-auth": "^4.24.0",
     "openai": "^7.4.0",
     "pg": "^8.23.0",
-    "prisma": "7.10.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-simple-maps": "^5.0.3",
@@ -61,7 +62,13 @@
     "web-push": "^3.6.7",
     "world-atlas": "^2.0.2",
     "@next/env": "^15.5.25",
-    "@livekit/protocol": "^1.50.4"
+    "@livekit/protocol": "^1.50.4",
+    "@prisma/orm-postgres": "8.0.0-rc.30",
+    "@prisma/orm-framework": "8.0.0-rc.30",
+    "@prisma/orm-family-sql": "8.0.0-rc.30",
+    "@prisma/orm-target-postgres": "8.0.0-rc.30",
+    "@prisma/orm-toolchain": "8.0.0-rc.30",
+    "temporal-polyfill": "^1.0.8"
   },
   "devDependencies": {
     "@capacitor/android": "^8.5.0",
@@ -84,7 +91,9 @@
     "postcss": "^8.5.25",
     "tailwindcss": "^3.3.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "@prisma/prisma7": "7.10.1",
+    "prisma": "8.0.0-rc.46"
   },
   "overrides": {
     "effect": "3.20.0",

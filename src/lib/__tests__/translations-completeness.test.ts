@@ -82,6 +82,9 @@ const INTENTIONALLY_ENGLISH_VALUES = new Set<string>([
   "1.0",
   // Pure numeric/format template with no actual words to translate
   "{count}/{max}",
+  // Cross-language UI tokens: explicit-content badge and character counter.
+  "E",
+  "{count}/1000",
   // Placeholder examples shown in form fields
   "https://your-site.com",
   "https://your-website.com",
@@ -2095,6 +2098,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communities.create.hashtagLabel", // Widely used Finnish digital-media loanword in product interfaces.
   ],
   sk: [
+    "ads.dashboard.ctr", // CTR is the standard Slovak industry acronym for click-through rate.
+    "trust.outOf100", // Numeric score suffix; the slash and 100 are a locale-neutral display format.
+    "shorts.repost", // Repost is an established loanword used in Slovak social-media interfaces.
+    "play.typeTrivia", // Trivia is an established loanword in Slovak game interfaces.
+    "play.vs", // "vs" is the standard match-up abbreviation in Slovak gaming interfaces.
+    "adminSubscriptions.filterInterval", // Interval is a standard Slovak word for a recurring billing period.
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "action.repost", "onboarding.bio", "settings.video", "settings.bio", "chat.offline",
     "chat.contactVideo", "group.lastMessagePrefix", "team.roleEditor", "adminPayments.tx",
@@ -2111,6 +2120,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.colInterval",
   ],
   sl: [
+    "support.ticketDetail.statusLabel", // Status is a standard Slovene administrative label.
+    "ads.dashboard.ctr", // CTR is the standard international abbreviation for click-through rate.
+    "adminTicket.statusFieldLabel", // Status is a standard Slovene administrative label.
+    "adminSubscriptions.filterStatus", // Status is a standard Slovene administrative label.
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
@@ -2150,6 +2163,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", "music.studio.explicitBadge",
   ],
   ga: [
+    // Placeholder-only group message format; the UI supplies both values.
+    "group.lastMessagePrefix",
     "investors.traction.stat1Value", "press.emailBadge", "press.faviconLabel",
     "faq.avatarSize.maxFileSizeVal", "faq.avatarSize.formatsVal", "faq.avatarSize.resolutionVal", "faq.avatarSize.ratioVal",
     "faq.bannerSize.maxFileSizeVal", "faq.bannerSize.formatsVal", "faq.bannerSize.resolutionVal", "faq.bannerSize.ratioVal",
@@ -2161,6 +2176,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title",
   ],
   lv: [
+    // Short labels, a numeric trust format and duration unit retained verbatim by design.
+    "ads.dashboard.ctr", "trust.outOf100", "play.xp", "music.duration.minutes",
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.shorts.title",
     "press.emailBadge", "press.faviconLabel",
     "faq.avatarSize.maxFileSizeVal", "faq.avatarSize.formatsVal", "faq.avatarSize.resolutionVal", "faq.avatarSize.ratioVal",
@@ -2172,6 +2189,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", "music.studio.explicitBadge",
   ],
   mt: [
+    // Shared hashtag field label is intentionally identical across locales.
+    "communities.create.hashtagLabel",
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.shorts.title",
     "investors.traction.heading", "investors.traction.stat1Value", "investors.traction.stat2Date",
     "press.emailBadge", "press.logoLabel", "press.faviconLabel",
@@ -2566,6 +2585,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "childSafety.section6.termsLabel", // "Terms of Service" - named legal document title, kept as a proper noun
   ],
   vi: [
+    // "Website" is a standard borrowed UI label in Vietnamese.
+    "press.websiteLabel",
     "auth.email", // "Email" is a universal untranslated loanword in Vietnamese UI (same convention Facebook/Google VN use)
     "settings.video", // "Video" is a standard accepted loanword in Vietnamese
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
