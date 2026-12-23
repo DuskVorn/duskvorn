@@ -2163,6 +2163,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", "music.studio.explicitBadge",
   ],
   ga: [
+    // Placeholder-only group message format; the UI supplies both values.
+    "group.lastMessagePrefix",
     "investors.traction.stat1Value", "press.emailBadge", "press.faviconLabel",
     "faq.avatarSize.maxFileSizeVal", "faq.avatarSize.formatsVal", "faq.avatarSize.resolutionVal", "faq.avatarSize.ratioVal",
     "faq.bannerSize.maxFileSizeVal", "faq.bannerSize.formatsVal", "faq.bannerSize.resolutionVal", "faq.bannerSize.ratioVal",
