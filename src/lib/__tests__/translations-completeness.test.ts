@@ -2189,6 +2189,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title", "music.studio.explicitBadge",
   ],
   mt: [
+    // Shared hashtag field label is intentionally identical across locales.
+    "communities.create.hashtagLabel",
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.shorts.title",
     "investors.traction.heading", "investors.traction.stat1Value", "investors.traction.stat2Date",
     "press.emailBadge", "press.logoLabel", "press.faviconLabel",
