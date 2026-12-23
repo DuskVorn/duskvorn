@@ -2117,6 +2117,10 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "adminSubscriptionDetail.colInterval",
   ],
   sl: [
+    "support.ticketDetail.statusLabel", // Status is a standard Slovene administrative label.
+    "ads.dashboard.ctr", // CTR is the standard international abbreviation for click-through rate.
+    "adminTicket.statusFieldLabel", // Status is a standard Slovene administrative label.
+    "adminSubscriptions.filterStatus", // Status is a standard Slovene administrative label.
     "adminLiveGifts.colStatus", // "Status" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "liveAudio.moderatorBadge", // legitimate international/borrowed cognate, not an untranslated copy
