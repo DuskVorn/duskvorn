@@ -2176,6 +2176,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "help.section.marketplace.title",
   ],
   lv: [
+    // Short labels, a numeric trust format and duration unit retained verbatim by design.
+    "ads.dashboard.ctr", "trust.outOf100", "play.xp", "music.duration.minutes",
     "group.lastMessagePrefix", "communityCode.version", "investors.platform.shorts.title",
     "press.emailBadge", "press.faviconLabel",
     "faq.avatarSize.maxFileSizeVal", "faq.avatarSize.formatsVal", "faq.avatarSize.resolutionVal", "faq.avatarSize.ratioVal",
