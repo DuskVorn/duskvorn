@@ -2095,6 +2095,12 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "communities.create.hashtagLabel", // Widely used Finnish digital-media loanword in product interfaces.
   ],
   sk: [
+    "ads.dashboard.ctr", // CTR is the standard Slovak industry acronym for click-through rate.
+    "trust.outOf100", // Numeric score suffix; the slash and 100 are a locale-neutral display format.
+    "shorts.repost", // Repost is an established loanword used in Slovak social-media interfaces.
+    "play.typeTrivia", // Trivia is an established loanword in Slovak game interfaces.
+    "play.vs", // "vs" is the standard match-up abbreviation in Slovak gaming interfaces.
+    "adminSubscriptions.filterInterval", // Interval is a standard Slovak word for a recurring billing period.
     "adminLiveGifts.statDailyTrend", // "Trend" is a genuine cognate/established loanword in this language (adminLiveGifts admin surface)
     "action.repost", "onboarding.bio", "settings.video", "settings.bio", "chat.offline",
     "chat.contactVideo", "group.lastMessagePrefix", "team.roleEditor", "adminPayments.tx",
