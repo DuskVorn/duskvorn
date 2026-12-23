@@ -2585,6 +2585,8 @@ const PER_LANGUAGE_ENGLISH_COGNATES: Record<string, string[]> = {
     "childSafety.section6.termsLabel", // "Terms of Service" - named legal document title, kept as a proper noun
   ],
   vi: [
+    // "Website" is a standard borrowed UI label in Vietnamese.
+    "press.websiteLabel",
     "auth.email", // "Email" is a universal untranslated loanword in Vietnamese UI (same convention Facebook/Google VN use)
     "settings.video", // "Video" is a standard accepted loanword in Vietnamese
     "group.lastMessagePrefix", // "{name}: {msg}" - pure placeholder template, no translatable words
