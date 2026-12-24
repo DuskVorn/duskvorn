@@ -50,11 +50,6 @@ const VERIFY_EMAIL_PATH = "/verify-email";
 // ─── PUBLIC PAGES ──────────────────────────────────────────────────
 
 const PUBLIC_PATHS = [
-  // The homepage is publicly fetchable so social-preview crawlers can read
-  // the root layout Open Graph/Twitter metadata and its public og-image.png.
-  // The homepage client component still redirects signed-out human visitors
-  // to /login after the session check, so app authentication is unchanged.
-  "/",
   "/about",
   "/ambassadors",
   "/careers",
@@ -374,7 +369,7 @@ export async function middleware(req: NextRequest) {
   // signed-out human is untouched - it only lets the server-rendered
   // HTML (and therefore its metadata) reach a request that never runs
   // that client code, i.e. a crawler.
-  const PUBLIC_WHEN_LOGGED_OUT_PATHS = ["/post", "/profile", "/hashtag", "/trust"];
+  const PUBLIC_WHEN_LOGGED_OUT_PATHS = ["/", "/post", "/profile", "/hashtag", "/trust"];
 
   if (!token) {
     if (pathMatches(path, PUBLIC_WHEN_LOGGED_OUT_PATHS)) {
