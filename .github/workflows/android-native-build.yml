@@ -110,7 +110,7 @@ jobs:
           keytool -list -v -keystore android-native/debug.keystore -alias androiddebugkey -storepass android 2>/dev/null | grep -E "SHA1:|SHA256:"
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: duskvorn-native-debug-apk
           path: android-native/app/build/outputs/apk/debug/app-debug.apk
@@ -308,7 +308,7 @@ jobs:
           keytool -list -v -keystore "$KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" -storepass "$ANDROID_KEYSTORE_PASSWORD" 2>/dev/null | grep -E "SHA1:|SHA256:|Owner:|Valid from"
 
       - name: Upload AAB artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: duskvorn-native-release-aab
           path: android-native/app/build/outputs/bundle/release/app-release.aab

@@ -37,7 +37,7 @@ jobs:
           node -e "const a=require('./npm-audit-production.json'); const v=a.metadata?.vulnerabilities||{}; console.log(JSON.stringify({scope:'production',vulnerabilities:v,advisories:Object.keys(a.vulnerabilities||{}).length},null,2))"
       - name: Upload complete audit reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: npm-security-audit
           path: |
