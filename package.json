@@ -39,7 +39,7 @@
     "i18n-iso-countries": "^7.14.0",
     "livekit-client": "^2.26.3",
     "livekit-server-sdk": "^2.21.0",
-    "lucide-react": "^0.263.1",
+    "lucide-react": "^1.94.0",
     "marked": "^18.4.2",
     "next": "^15.5.25",
     "next-auth": "^4.24.0",
