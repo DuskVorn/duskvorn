@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - security/remediate-dependencies-v2
+      - security/remediate-production-vulns
   workflow_dispatch:
 
 permissions:
