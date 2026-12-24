@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - security/remediate-dependencies-v2
+      - security/remediate-production-vulns
   workflow_dispatch:
 
 permissions:
@@ -84,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dependency-security-reports-v3
+          name: dependency-security-reports-v4
           path: |
             npm-audit-full.json
             npm-audit-production.json
@@ -101,8 +102,8 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b security/dependency-remediation-candidate
+          git checkout -b security/dependency-remediation-candidate-v2
           git add package-lock.json
           git commit -m "fix(security): update compatible npm dependencies"
-          git push --force-with-lease origin security/dependency-remediation-candidate
-          gh pr create --base main --head security/dependency-remediation-candidate --title "fix(security): update compatible npm dependencies" --body "Updates only versions permitted by existing package.json semver ranges, then applies compatible npm advisory fixes. Validated using npm ci, a disposable Postgres/Redis integration environment, typecheck, lint, tests and production build. No --force updates, major migrations or production database changes." || gh pr view security/dependency-remediation-candidate
+          git push --force-with-lease origin security/dependency-remediation-candidate-v2
+          gh pr create --base main --head security/dependency-remediation-candidate-v2 --title "fix(security): update compatible npm dependencies" --body "Updates only versions permitted by existing package.json semver ranges, then applies compatible npm advisory fixes. Validated using npm ci, a disposable Postgres/Redis integration environment, typecheck, lint, tests and production build. No --force updates, major migrations or production database changes." || gh pr view security/dependency-remediation-candidate-v2
