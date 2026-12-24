@@ -102,8 +102,9 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b security/dependency-remediation-candidate-v2
+          CANDIDATE_BRANCH="security/dependency-remediation-${GITHUB_RUN_ID}"
+          git checkout -b "$CANDIDATE_BRANCH"
           git add package-lock.json
           git commit -m "fix(security): update compatible npm dependencies"
-          git push --force-with-lease origin security/dependency-remediation-candidate-v2
-          gh pr create --base main --head security/dependency-remediation-candidate-v2 --title "fix(security): update compatible npm dependencies" --body "Updates only versions permitted by existing package.json semver ranges, then applies compatible npm advisory fixes. Validated using npm ci, a disposable Postgres/Redis integration environment, typecheck, lint, tests and production build. No --force updates, major migrations or production database changes." || gh pr view security/dependency-remediation-candidate-v2
+          git push origin "$CANDIDATE_BRANCH"
+          gh pr create --base main --head "$CANDIDATE_BRANCH" --title "fix(security): update compatible npm dependencies" --body "Updates only versions permitted by existing package.json semver ranges, then applies compatible npm advisory fixes. Validated using npm ci, a disposable Postgres/Redis integration environment, typecheck, lint, tests and production build. No --force updates, major migrations or production database changes."
