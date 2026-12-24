@@ -1,0 +1,70 @@
+name: Safe dependency security remediation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "security/remediate-dependency-advisories"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependency-security-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit-and-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.12.0"
+          cache: npm
+      - name: Apply non-breaking npm security fixes
+        run: npm audit fix --package-lock-only
+      - name: Verify lockfile installation
+        run: npm ci
+      - name: Produce full and production audit reports
+        continue-on-error: true
+        run: |
+          npm audit --json > npm-audit-full.json || true
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e "for (const f of ['npm-audit-full.json','npm-audit-production.json']) { const a=require('./'+f); console.log(f, JSON.stringify(a.metadata?.vulnerabilities || {})); }"
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-security-reports
+          path: |
+            npm-audit-full.json
+            npm-audit-production.json
+          retention-days: 14
+      - name: Open or update remediation pull request
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: security/dependency-remediation-candidate
+          delete-branch: false
+          title: "fix(security): apply compatible npm security updates"
+          body: |
+            ## Automated dependency security remediation
+
+            Applies only npm's non-breaking fixes (npm audit fix --package-lock-only), then verifies a clean npm ci, TypeScript, lint, unit tests and production build.
+
+            No force updates, major-version migrations, database migrations, or production deployment are performed by this workflow. Full and production-only audit JSON reports are attached to the workflow run.
+          commit-message: "fix(security): apply compatible npm advisory fixes"
