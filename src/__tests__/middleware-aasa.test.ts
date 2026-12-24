@@ -51,7 +51,7 @@ describe("middleware() on /.well-known/apple-app-site-association (no session, l
 
   it("still redirects an ordinary unauthenticated page request to /login (control case)", async () => {
     const { middleware } = await import("../middleware");
-    const req = new NextRequest(new Request("https://duskvorn.com/settings"));
+    const req = new NextRequest(new Request("https://www.duskvorn.com/settings"));
 
     const res = await middleware(req);
 
