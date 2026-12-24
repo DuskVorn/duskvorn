@@ -369,7 +369,7 @@ export async function middleware(req: NextRequest) {
   // signed-out human is untouched - it only lets the server-rendered
   // HTML (and therefore its metadata) reach a request that never runs
   // that client code, i.e. a crawler.
-  const PUBLIC_WHEN_LOGGED_OUT_PATHS = ["/post", "/profile", "/hashtag", "/trust"];
+  const PUBLIC_WHEN_LOGGED_OUT_PATHS = ["/", "/post", "/profile", "/hashtag", "/trust"];
 
   if (!token) {
     if (pathMatches(path, PUBLIC_WHEN_LOGGED_OUT_PATHS)) {
