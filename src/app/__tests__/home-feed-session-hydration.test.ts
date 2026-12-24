@@ -9,10 +9,10 @@ import path from "path";
  * which, without a server-hydrated session, meant an extra client-side
  * round trip to /api/auth/session before the feed request could even
  * start. The route is unconditionally auth-guaranteed by middleware
- * (see src/middleware.ts: "/" is neither in PUBLIC_PATHS nor
- * AUTH_FLOW_PATHS, and an unauthenticated visitor is redirected to
- * /login before this page's JS ever runs), so waiting on the client's
- * own copy of something the server already guarantees was pure added
+ * (see src/middleware.ts: the homepage is allowed through the
+ * no-token crawler metadata path, while its client-side session check
+ * still redirects signed-out human visitors to /login), so waiting on
+ * the client's own copy of something the server already guarantees was pure added
  * latency on the first screen a user sees after login - exactly the
  * "app feels slow" complaint being fixed here.
  *
