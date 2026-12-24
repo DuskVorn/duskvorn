@@ -91,7 +91,7 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^3.3.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.11",
+    "vitest": "^5.1.2",
     "@prisma/prisma7": "7.10.1",
     "prisma": "8.0.0-rc.46"
   },
