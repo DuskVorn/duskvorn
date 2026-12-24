@@ -1,0 +1,67 @@
+name: Dependency security remediation
+
+on:
+  push:
+    branches:
+      - security/remediate-dependencies-v2
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  remediate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.12.0"
+          cache: npm
+      - name: Apply compatible fixes only
+        run: npm audit fix --package-lock-only || echo "Some advisories require manual or major-version remediation; continuing with compatible fixes."
+      - name: Validate clean installation
+        run: npm ci
+      - name: Generate full and production audit reports
+        if: always()
+        run: |
+          npm audit --json > npm-audit-full.json || true
+          npm audit --omit=dev --json > npm-audit-production.json || true
+          node -e "for (const f of ['npm-audit-full.json','npm-audit-production.json']) { const a=require('./'+f); console.log(f, JSON.stringify(a.metadata?.vulnerabilities || {})); }"
+      - name: Typecheck and lint
+        run: |
+          npx tsc --noEmit
+          npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-security-reports-v2
+          path: |
+            npm-audit-full.json
+            npm-audit-production.json
+          retention-days: 14
+      - name: Open PR for verified lockfile changes
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "No compatible lockfile changes available."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b security/dependency-remediation-candidate
+          git add package-lock.json
+          git commit -m "fix(security): apply compatible npm audit fixes"
+          git push --force-with-lease origin security/dependency-remediation-candidate
+          gh pr create --base main --head security/dependency-remediation-candidate --title "fix(security): apply compatible npm audit fixes" --body "Applies npm's compatible, non-major advisory fixes to package-lock.json. Validated with npm ci, typecheck, lint, tests and production build. Audit reports attached to the workflow run. Remaining major-version upgrades are intentionally isolated for dedicated migrations." || gh pr view security/dependency-remediation-candidate
