@@ -50,6 +50,11 @@ const VERIFY_EMAIL_PATH = "/verify-email";
 // ─── PUBLIC PAGES ──────────────────────────────────────────────────
 
 const PUBLIC_PATHS = [
+  // The homepage is publicly fetchable so social-preview crawlers can read
+  // the root layout Open Graph/Twitter metadata and its public og-image.png.
+  // The homepage client component still redirects signed-out human visitors
+  // to /login after the session check, so app authentication is unchanged.
+  "/",
   "/about",
   "/ambassadors",
   "/careers",
