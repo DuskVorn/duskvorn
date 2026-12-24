@@ -10,10 +10,6 @@ permissions:
   contents: write
   pull-requests: write
 
-concurrency:
-  group: dependency-security-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   audit-and-update:
     runs-on: ubuntu-latest
@@ -21,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -53,18 +51,19 @@ jobs:
             npm-audit-full.json
             npm-audit-production.json
           retention-days: 14
-      - name: Open or update remediation pull request
+      - name: Commit lockfile changes and open pull request
         if: success()
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: security/dependency-remediation-candidate
-          delete-branch: false
-          title: "fix(security): apply compatible npm security updates"
-          body: |
-            ## Automated dependency security remediation
-
-            Applies only npm's non-breaking fixes (npm audit fix --package-lock-only), then verifies a clean npm ci, TypeScript, lint, unit tests and production build.
-
-            No force updates, major-version migrations, database migrations, or production deployment are performed by this workflow. Full and production-only audit JSON reports are attached to the workflow run.
-          commit-message: "fix(security): apply compatible npm advisory fixes"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "No compatible lockfile updates were produced."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b security/dependency-remediation-candidate
+          git add package-lock.json
+          git commit -m "fix(security): apply compatible npm advisory fixes"
+          git push --force-with-lease origin security/dependency-remediation-candidate
+          gh pr create --base main --head security/dependency-remediation-candidate --title "fix(security): apply compatible npm security updates" --body "Automated non-breaking npm audit fixes. Clean install, TypeScript, lint, unit tests and production build passed. No force updates, major migrations or database changes." || gh pr view security/dependency-remediation-candidate
