@@ -85,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dependency-security-reports-v4
+          name: dependency-security-reports-production-vulns
           path: |
             npm-audit-full.json
             npm-audit-production.json
