@@ -13,7 +13,37 @@ permissions:
 jobs:
   remediate:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: duskvorn
+          POSTGRES_PASSWORD: duskvorn
+          POSTGRES_DB: duskvorn_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U duskvorn"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://duskvorn:duskvorn@localhost:5432/duskvorn_test
+      REDIS_URL: redis://localhost:6379
+      PRESENCE_TEST_REDIS_URL: redis://127.0.0.1:6379
+      NEXTAUTH_SECRET: ci-test-secret-not-a-real-key
+      NEXTAUTH_URL: http://localhost:3000
+      CRON_SECRET: ci-test-cron-secret
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,32 +52,43 @@ jobs:
         with:
           node-version: "24.12.0"
           cache: npm
-      - name: Apply compatible fixes only
-        run: npm audit fix --package-lock-only || echo "Some advisories require manual or major-version remediation; continuing with compatible fixes."
+      - name: Update only versions allowed by package.json ranges
+        run: npm update --package-lock-only
+      - name: Apply remaining compatible advisory fixes
+        run: npm audit fix --package-lock-only || echo "Some advisories require a coordinated major-version migration; continuing without force updates."
       - name: Validate clean installation
         run: npm ci
+      - name: Create disposable test schema
+        run: npx prisma7 db push --accept-data-loss
+      - name: Generate Prisma client
+        run: npx prisma7 generate
       - name: Generate full and production audit reports
         if: always()
         run: |
           npm audit --json > npm-audit-full.json || true
           npm audit --omit=dev --json > npm-audit-production.json || true
           node -e "for (const f of ['npm-audit-full.json','npm-audit-production.json']) { const a=require('./'+f); console.log(f, JSON.stringify(a.metadata?.vulnerabilities || {})); }"
-      - name: Typecheck and lint
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npx next lint
+      - name: Unit and integration tests
+        env:
+          NO_COLOR: "1"
         run: |
-          npx tsc --noEmit
-          npm run lint
-      - name: Unit tests
-        run: npm test
+          set -o pipefail
+          npx vitest run --reporter=verbose 2>&1 | tee vitest-output.txt
       - name: Production build
         run: npm run build
-      - name: Upload audit reports
+      - name: Upload audit and test reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dependency-security-reports-v2
+          name: dependency-security-reports-v3
           path: |
             npm-audit-full.json
             npm-audit-production.json
+            vitest-output.txt
           retention-days: 14
       - name: Open PR for verified lockfile changes
         if: success()
@@ -55,13 +96,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet -- package-lock.json; then
-            echo "No compatible lockfile changes available."
+            echo "No compatible lockfile changes were produced."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b security/dependency-remediation-candidate
           git add package-lock.json
-          git commit -m "fix(security): apply compatible npm audit fixes"
+          git commit -m "fix(security): update compatible npm dependencies"
           git push --force-with-lease origin security/dependency-remediation-candidate
-          gh pr create --base main --head security/dependency-remediation-candidate --title "fix(security): apply compatible npm audit fixes" --body "Applies npm's compatible, non-major advisory fixes to package-lock.json. Validated with npm ci, typecheck, lint, tests and production build. Audit reports attached to the workflow run. Remaining major-version upgrades are intentionally isolated for dedicated migrations." || gh pr view security/dependency-remediation-candidate
+          gh pr create --base main --head security/dependency-remediation-candidate --title "fix(security): update compatible npm dependencies" --body "Updates only versions permitted by existing package.json semver ranges, then applies compatible npm advisory fixes. Validated using npm ci, a disposable Postgres/Redis integration environment, typecheck, lint, tests and production build. No --force updates, major migrations or production database changes." || gh pr view security/dependency-remediation-candidate
