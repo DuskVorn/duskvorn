@@ -4,7 +4,10 @@ import path from "path";
 
 /**
  * Structural regression guard for the social-sharing middleware fix:
- * /profile, /hashtag and /trust each already had a real, per-entity
+ * /, /profile, /hashtag and /trust each need to reach server-rendered
+ * metadata without a login redirect. The homepage uses root-layout
+ * Open Graph/Twitter metadata and the shared public og-image.png; the
+ * other routes have real, per-entity
  * generateMetadata() (privacy-aware: noindex + generic copy for a
  * private/banned/nonexistent entity, full rich metadata otherwise -
  * see src/lib/seo/profileMetadata.ts and the two sibling layout.tsx
@@ -17,12 +20,12 @@ import path from "path";
 const MIDDLEWARE_FILE = path.resolve(__dirname, "../middleware.ts");
 const read = () => fs.readFileSync(MIDDLEWARE_FILE, "utf8");
 
-describe("PUBLIC_WHEN_LOGGED_OUT_PATHS includes the routes with real crawler-facing metadata", () => {
+describe("PUBLIC_WHEN_LOGGED_OUT_PATHS includes routes with crawler-facing metadata", () => {
   const source = read();
   const idx = source.indexOf("const PUBLIC_WHEN_LOGGED_OUT_PATHS = [");
   const line = source.slice(idx, source.indexOf("]", idx) + 1);
 
-  it.each(["/post", "/profile", "/hashtag", "/trust"])("includes %s", (p) => {
+  it.each(["/", "/post", "/profile", "/hashtag", "/trust"])("includes %s", (p) => {
     expect(line).toContain(`"${p}"`);
   });
 
