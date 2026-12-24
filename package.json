@@ -61,7 +61,7 @@
     "uploadthing": "^7.4.4",
     "web-push": "^3.6.7",
     "world-atlas": "^2.0.2",
-    "@next/env": "^15.5.25",
+    "@next/env": "^16.5.3",
     "@livekit/protocol": "^1.50.4",
     "@prisma/orm-postgres": "8.0.0-rc.30",
     "@prisma/orm-framework": "8.0.0-rc.30",
