@@ -188,7 +188,10 @@ export async function middleware(req: NextRequest) {
   // Railway currently serves both duskVorn apex and www domains; requests
   // starting on the apex otherwise return to www (NEXTAUTH_URL) without the
   // host-only state cookie.
-  if (req.nextUrl.hostname.toLowerCase() === "duskvorn.com") {
+  if (
+    req.nextUrl.hostname.toLowerCase() === "duskvorn.com" &&
+    !pathMatches(req.nextUrl.pathname, PUBLIC_INFRA_PATHS)
+  ) {
     const canonicalUrl = req.nextUrl.clone();
     canonicalUrl.hostname = "www.duskvorn.com";
     canonicalUrl.protocol = "https:";
