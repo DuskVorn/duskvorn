@@ -15,7 +15,7 @@ import SwiftUI
 @MainActor
 final class HomeViewModel: ObservableObject {
 
-    @Published var selectedTab: FeedTab = .forYou
+    @Published var selectedTab: FeedTab = .following
     @Published private(set) var states: [FeedTab: FeedState] = [
         .forYou: FeedState(),
         .following: FeedState(),
