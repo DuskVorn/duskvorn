@@ -96,7 +96,7 @@ export default function HomePage() {
   const { t } = useLanguage();
 
   const [feedType, setFeedType] =
-    useState<FeedType>("for-you");
+    useState<FeedType>("following");
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [ad, setAd] = useState<any>(null);
