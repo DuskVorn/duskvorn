@@ -11,7 +11,7 @@
     "start": "NODE_OPTIONS=--max-old-space-size=512 NODE_ENV=production node server.js",
     "lint": "next lint",
     "test": "vitest run",
-    "postinstall": "prisma7 generate",
+    "postinstall": "prisma7 generate && npm rebuild bigint-buffer",
     "prisma7:generate": "prisma7 generate",
     "prisma8:contract": "prisma contract emit"
   },
