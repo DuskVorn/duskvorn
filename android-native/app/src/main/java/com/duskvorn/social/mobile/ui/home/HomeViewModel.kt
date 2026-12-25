@@ -76,7 +76,7 @@ class HomeViewModel(
     private val _forYou = MutableStateFlow(HomeUiState())
     private val _following = MutableStateFlow(HomeUiState())
 
-    private val _activeTab = MutableStateFlow(FeedTab.FOR_YOU)
+    private val _activeTab = MutableStateFlow(FeedTab.FOLLOWING)
     val activeTab: StateFlow<FeedTab> = _activeTab.asStateFlow()
 
     val forYouState: StateFlow<HomeUiState> = _forYou.asStateFlow()
@@ -118,7 +118,7 @@ class HomeViewModel(
     private var adImpressionLogged = false
 
     init {
-        refresh(FeedTab.FOR_YOU)
+        refresh(FeedTab.FOLLOWING)
         viewModelScope.launch {
             repository.getOwnUserId().onSuccess { id -> _ownUserId.value = id }
         }
