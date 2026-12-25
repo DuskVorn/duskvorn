@@ -70,6 +70,11 @@ final class HomeViewModelTests: XCTestCase {
         )
     }
 
+    func testChronologicalFollowingFeedIsTheDefaultHomeTab() {
+        let viewModel = HomeViewModel(repository: StubPostsRepository(), ads: StubAdsRepository())
+        XCTAssertEqual(viewModel.selectedTab, .following)
+    }
+
     func testRefreshLoadsTheFirstPageIntoTheTabsState() async {
         let repository = StubPostsRepository()
         repository.feedResult = .success(PostsPage(posts: [Self.makePost(id: "1"), Self.makePost(id: "2")], nextCursor: "cursor-2"))
