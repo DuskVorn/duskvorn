@@ -3,11 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { CHILD_SAFETY_SECTIONS } from "@/lib/child-safety-locales";
 
 const LAST_UPDATED = new Date("2026-12-18T00:00:00Z");
 
 export default function ChildSafetyStandardsPage() {
   const { t, language } = useLanguage();
+  const safetySections = CHILD_SAFETY_SECTIONS[language as keyof typeof CHILD_SAFETY_SECTIONS] ?? CHILD_SAFETY_SECTIONS.en;
 
   return (
     <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
@@ -125,20 +127,16 @@ export default function ChildSafetyStandardsPage() {
         </div>
         <div>
           <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
-            7. Priority handling, escalation and cooperation
+            {safetySections.section7Title}
           </h2>
-          <p className="leading-7 text-[15px]">
-            Reports indicating suspected child sexual abuse material (CSAM), grooming, sexual exploitation, sextortion, or an immediate risk to a child are treated as urgent child-safety matters and prioritized ahead of routine reports. The designated safety team assesses the report, restricts access to content or accounts when reasonably necessary to prevent further harm, and escalates credible or urgent cases to the appropriate internal decision-makers and competent authorities. DuskVorn preserves relevant account and report records securely where lawful and necessary, makes legally required reports to the appropriate authorities or reporting organizations, and responds to lawful requests from law enforcement. We do not ask users to investigate, download, copy, or forward suspected CSAM. Never attach suspected CSAM to an email or report.
-          </p>
+          <p className="leading-7 text-[15px]">{safetySections.section7Body}</p>
         </div>
 
         <div>
           <h2 className="text-2xl font-bold font-orbitron mb-3 text-duskvorn-red">
-            8. Review, enforcement and records
+            {safetySections.section8Title}
           </h2>
-          <p className="leading-7 text-[15px]">
-            Safety reports are assessed by authorized personnel with access limited to what is necessary for the review. Reviewers consider the reported material, account context, available evidence, applicable law, and the risk of ongoing harm. Possible measures include immediate content restriction or removal, account suspension or termination, preservation of relevant records where lawful, and referral to competent authorities. Decisions and escalation steps are documented for accountability, subject to legal requirements and privacy obligations. Appeals or additional information may be sent to security@duskvorn.com.
-          </p>
+          <p className="leading-7 text-[15px]">{safetySections.section8Body}</p>
         </div>
       </section>
     </div>
