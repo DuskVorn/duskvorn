@@ -117,8 +117,5 @@
     "safari >= 15.4",
     "ios_saf >= 15.4",
     "not dead"
-  ],
-  "allowScripts": {
-    "bigint-buffer@1.1.5": true
-  }
+  ]
 }
