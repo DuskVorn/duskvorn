@@ -119,6 +119,6 @@
     "not dead"
   ],
   "allowScripts": {
-    "bigint-buffer": true
+    "bigint-buffer@1.1.5": true
   }
 }
