@@ -204,6 +204,10 @@ app.prepare().then(async () => {
       methods: ["GET", "POST"],
       credentials: true,
     },
+    // Mobile clients may be backgrounded briefly or traverse unstable cellular/Wi-Fi
+    // links. Keep the standard 25s heartbeat interval, but allow 60s for a pong
+    // before disconnecting; clients already reconnect with bounded backoff.
+    pingTimeout: 60_000,
     // Chat events (send-message, typing, reactions) are small JSON and
     // would be fine well under 64KB - but call-user/accept-call carry a
     // WebRTC "signal" payload from simple-peer, and peers are created
