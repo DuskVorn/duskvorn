@@ -64,6 +64,6 @@ describe("freedom-first chronological home feed", () => {
 
   it("keeps the Following timeline ordered newest-first by publication time", () => {
     const source = read("src/app/api/posts/route.ts");
-    expect(source).toMatch(/orderBy:\s*\{\s*createdAt:\s*"desc"\s*\}/);
+    expect(source).toMatch(/orderBy:\s*\{\s*createdAt:\s*"desc",?\s*\}/);
   });
 });
