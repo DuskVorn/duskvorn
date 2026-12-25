@@ -1,4 +1,9 @@
 {
   "$schema": "https://schema.railpack.com",
-  "provider": "node"
+  "provider": "node",
+  "buildAptPackages": [
+    "...",
+    "build-essential",
+    "python3"
+  ]
 }
