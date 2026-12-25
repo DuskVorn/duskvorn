@@ -90,7 +90,7 @@ const handle = app.getRequestHandler();
 const prisma = new PrismaClient({
   adapter: new PrismaPg({
     connectionString: process.env.DATABASE_URL,
-    connectionTimeoutMillis: 5000,
+    connectionTimeoutMillis: 10_000,
     statement_timeout: 10_000,
     query_timeout: 10_000,
   }),
