@@ -19,6 +19,9 @@ import com.duskvorn.social.mobile.util.hasAlreadyVotedOnPost
 
 enum class FeedTab { FOR_YOU, FOLLOWING }
 
+/** The privacy-first chronological timeline is the initial Home experience. */
+internal val DEFAULT_HOME_FEED_TAB = FeedTab.FOLLOWING
+
 data class HomeUiState(
     val posts: List<Post> = emptyList(),
     val isRefreshing: Boolean = false,
@@ -76,7 +79,7 @@ class HomeViewModel(
     private val _forYou = MutableStateFlow(HomeUiState())
     private val _following = MutableStateFlow(HomeUiState())
 
-    private val _activeTab = MutableStateFlow(FeedTab.FOLLOWING)
+    private val _activeTab = MutableStateFlow(DEFAULT_HOME_FEED_TAB)
     val activeTab: StateFlow<FeedTab> = _activeTab.asStateFlow()
 
     val forYouState: StateFlow<HomeUiState> = _forYou.asStateFlow()
