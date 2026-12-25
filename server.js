@@ -11,7 +11,6 @@ const { loadEnvConfig } = require("@next/env");
 loadEnvConfig(process.cwd(), process.env.NODE_ENV !== "production");
 
 const { createServer } = require("http");
-const { parse } = require("url");
 const next = require("next");
 const { Server } = require("socket.io");
 const { createAdapter } = require("@socket.io/redis-adapter");
@@ -166,7 +165,7 @@ app.prepare().then(async () => {
   await assertSchemaReady(prisma);
 
   const server = createServer((req, res) => {
-    const parsedUrl = parse(req.url, true);
+    const parsedUrl = new URL(req.url, `http://${req.headers.host || "localhost"}`);
     // /api/internal/* (see notifyIncomingCallPush below) is only ever
     // called by this process over loopback. Refuse it for any other peer
     // (anything that came through the reverse proxy) before Next.js sees
@@ -177,7 +176,7 @@ app.prepare().then(async () => {
       res.end();
       return;
     }
-    handle(req, res, parsedUrl);
+    handle(req, res);
   });
 
   // ⚠️ RELIABILITY: Node's http.Server defaults to a 5s keepAliveTimeout.
