@@ -98,14 +98,15 @@ export default function ChildSafetyStandardsPage() {
             {t("childSafety.section5.title")}
           </h2>
           <p className="leading-7 text-[15px]">
-            DuskVorn designates its Child Safety Team as the responsible contact for child sexual abuse and exploitation reports and escalations. Contact the team at 
+            {t("childSafety.section5.emailPrefix")}{" "}
             <a
               href="mailto:security@duskvorn.com"
               className="text-duskvorn-red underline"
+              dir="ltr"
             >
               security@duskvorn.com
             </a>
-            This is the official reporting channel. Messages are intended for review by the designated safety team. DuskVorn does not publish or promise a 24/7 response time. If a child is in immediate danger, contact local emergency services or law enforcement immediately. Do not email, download, attach, copy, or redistribute suspected illegal material. Send relevant URLs, usernames, dates, and a factual description instead.
+            {t("childSafety.section5.emailSuffix")}
           </p>
         </div>
 

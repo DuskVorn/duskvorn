@@ -60,9 +60,9 @@ private val STATUS_FILTERS = listOf("PENDING", "APPROVED", "SUSPENDED", "REJECTE
 
 /**
  * Ported from src/app/admin/ambassadors/page.tsx - deliberately mirrors
- * AdminJournalistsScreen (tabs, search, card list, confirm/reason
+ * AdminAmbassadorsScreen (tabs, search, card list, confirm/reason
  * dialogs for destructive actions) the same way the web page mirrors
- * /admin/journalists, reusing the same review workflow rather than
+ * /admin/ambassadors, reusing the shared review workflow rather than
  * reinventing it. See AdminAmbassadorsViewModel's own KDoc for the
  * exact status transitions this reflects.
  */
@@ -110,7 +110,7 @@ fun AdminAmbassadorsScreen(onBack: () -> Unit) {
         OutlinedTextField(
             value = state.search,
             onValueChange = { viewModel.setSearch(it) },
-            placeholder = { Text(stringResource(R.string.admin_journalists_search_placeholder)) },
+            placeholder = { Text(stringResource(R.string.admin_users_search_placeholder)) },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -222,10 +222,10 @@ fun AdminAmbassadorsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun ambassadorStatusLabel(status: String): String = when (status) {
-    "PENDING" -> stringResource(R.string.admin_journalists_status_pending)
+    "PENDING" -> stringResource(R.string.admin_review_status_pending_review)
     "APPROVED" -> stringResource(R.string.ambassadors_admin_status_approved)
-    "SUSPENDED" -> stringResource(R.string.admin_journalists_status_suspended)
-    "REJECTED" -> stringResource(R.string.admin_journalists_status_rejected)
+    "SUSPENDED" -> stringResource(R.string.admin_ads_status_suspended)
+    "REJECTED" -> stringResource(R.string.admin_review_status_rejected)
     else -> stringResource(R.string.admin_reports_all)
 }
 
@@ -233,8 +233,8 @@ private fun ambassadorStatusLabel(status: String): String = when (status) {
 private fun ambassadorActionLabel(action: String): String = when (action) {
     "approve" -> stringResource(R.string.admin_review_approve)
     "reject" -> stringResource(R.string.admin_review_reject)
-    "suspend" -> stringResource(R.string.admin_journalists_suspend)
-    else -> stringResource(R.string.admin_journalists_restore)
+    "suspend" -> stringResource(R.string.admin_ads_suspend)
+    else -> stringResource(R.string.admin_subscription_detail_restore)
 }
 
 @Composable
@@ -335,12 +335,12 @@ private fun AmbassadorRow(
                     }
                     "APPROVED" -> {
                         TextButton(onClick = { onAction("suspend") }) {
-                            Text(stringResource(R.string.admin_journalists_suspend), color = DuskVornRed)
+                            Text(stringResource(R.string.admin_ads_suspend), color = DuskVornRed)
                         }
                     }
                     "SUSPENDED" -> {
                         TextButton(onClick = { onAction("restore") }) {
-                            Text(stringResource(R.string.admin_journalists_restore))
+                            Text(stringResource(R.string.admin_subscription_detail_restore))
                         }
                     }
                 }
@@ -357,7 +357,7 @@ private fun AmbassadorReasonDialog(
 ) {
     var reason by remember { mutableStateOf("") }
     val label = when (action) {
-        "reject" -> stringResource(R.string.admin_journalists_reject_reason)
+        "reject" -> stringResource(R.string.admin_ads_rejection_placeholder)
         else -> stringResource(R.string.ambassadors_admin_prompt_suspend_reason)
     }
 

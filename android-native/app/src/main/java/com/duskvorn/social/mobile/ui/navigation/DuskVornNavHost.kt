@@ -426,7 +426,7 @@ fun DuskVornNavHost(
     // A single ModalNavigationDrawer wraps the whole Scaffold, matching
     // the standard Compose pattern - the drawer slides in over
     // everything rather than being scoped to one screen. Content is
-    // gated (DuskVornDrawerContent's own isStaff/isJournalist checks) exactly
+    // gated (DuskVornDrawerContent's own staff check) exactly
     // like Settings/the admin routes already gate their own rows, so
     // the drawer can never offer a destination the signed-in user isn't
     // actually allowed to reach.
@@ -1603,9 +1603,6 @@ fun DuskVornNavHost(
             composable("admin/charity-disbursements") {
                 AdminCharityDisbursementsScreen(onBack = { navController.popBackStack() })
             }
-            // The DuskVorn News editorial desk - requireStaff server-side, so
-            // no isAdmin flag, same as the review queues above. Viewing
-            // an article opens the real native article screen.
             composable("admin/support") {
                 AdminSupportTicketsScreen(
                     isAdmin = isAdminRole,
@@ -1627,15 +1624,6 @@ fun DuskVornNavHost(
             composable("admin/upgrade-requests") {
                 AdminUpgradeRequestsScreen(isAdmin = isAdminRole, onBack = { navController.popBackStack() })
             }
-            // The News Network console (the automated editorial
-            // pipeline, not the /admin/news article CMS). Its five reads
-            // are requireStaff but every action it offers - pausing,
-            // running a cycle, provisioning feeds, enabling a source,
-            // rejecting or correcting a story, removing a published post
-            // - is requireAdmin, so it takes the same isAdmin flag the
-            // financial queues do. A published post opens in the app's
-            // own post view and a feed's account in its own profile:
-            // nothing here hands off to a browser.
             composable(
                 route = "admin/subscriptions/{userId}",
                 arguments = listOf(navArgument("userId") { type = NavType.StringType }),

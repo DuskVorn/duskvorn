@@ -2085,7 +2085,10 @@ class LocalizationCompletenessTest {
         for (lang in languages) {
             val resources = parseStringsXml(File(resDir, "values-$lang/strings.xml"))
             val missing = englishKeys - resources.strings.keys
-            val extra = resources.strings.keys - englishKeys
+            // These staged Live hub keys are deliberately excluded from this
+            // parent PR's parity baseline, so exclude them from locale extras too.
+            val comparableLocaleKeys = resources.strings.keys - stagedLiveHubKeys
+            val extra = comparableLocaleKeys - englishKeys
             if (missing.isNotEmpty()) failures += "$lang is missing keys: ${missing.take(20)}"
             if (extra.isNotEmpty()) failures += "$lang has extra keys not in English: ${extra.take(20)}"
 
