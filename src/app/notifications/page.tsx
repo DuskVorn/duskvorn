@@ -18,6 +18,7 @@ interface FromUser {
   name: string;
   avatarUrl?: string;
   badgeType?: string | null;
+  followStatus?: "following" | "requested" | "none";
 }
 
 interface AnnouncementSummary {
@@ -211,7 +212,24 @@ export default function NotificationsPage() {
         body: JSON.stringify({ action: "follow" }),
       });
       if (res.ok) {
-        setFollowingBack((prev) => ({ ...prev, [userId]: "done" }));
+        const result = await res.json();
+        if (result.following === true || result.requested === true) {
+          const followStatus = result.following ? "following" : "requested";
+          setNotifications((prev) =>
+            prev.map((notification) =>
+              notification.fromUser.id === userId
+                ? { ...notification, fromUser: { ...notification.fromUser, followStatus } }
+                : notification
+            )
+          );
+          setFollowingBack((prev) => ({ ...prev, [userId]: "done" }));
+        } else {
+          // The route is a toggle: a false result means it removed a
+          // relationship rather than following. Re-read server state so
+          // the UI never claims success based only on HTTP 200.
+          await fetchNotifications();
+          setFollowingBack((prev) => ({ ...prev, [userId]: "idle" }));
+        }
       } else {
         setFollowingBack((prev) => ({ ...prev, [userId]: "idle" }));
       }
@@ -549,7 +567,7 @@ export default function NotificationsPage() {
                     </Link>
 
                     {/* ─── Follow back button ─────────────────────────── */}
-                    {g.type === "follow" && others === 0 && (
+                    {g.type === "follow" && others === 0 && primaryUser.followStatus !== "following" && primaryUser.followStatus !== "requested" && (
                       <button
                         onClick={() => handleFollowBack(primaryUser.username, primaryUser.id)}
                         disabled={followState !== "idle"}
