@@ -49,7 +49,7 @@ describe("administrator MFA cryptographic helpers", () => {
     const codes = generateRecoveryCodes();
     expect(codes).toHaveLength(10);
     expect(new Set(codes).size).toBe(10);
-    expect(codes.every((code) => /^[A-F0-9]{4}-[A-F0-9]{4}$/.test(code))).toBe(true);
+    expect(codes.every((code) => /^[A-F0-9]{4}(?:-[A-F0-9]{4}){3}$/.test(code))).toBe(true);
     expect(hashRecoveryCode(codes[0])).toBe(hashRecoveryCode(codes[0].toLowerCase()));
   });
 
