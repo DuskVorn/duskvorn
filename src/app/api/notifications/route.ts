@@ -89,7 +89,7 @@ export async function GET(req: NextRequest) {
     // without this state the page forgets its local button state on reload
     // and shows "Follow back" again, allowing the toggle endpoint to
     // accidentally unfollow the same person on the next tap.
-    const actorIds = [...new Set(items.map((notification) => notification.fromUserId))];
+    const actorIds = Array.from(new Set(items.map((notification) => notification.fromUserId)));
     const [existingFollows, pendingRequests] = actorIds.length
       ? await Promise.all([
           prisma.follow.findMany({
