@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_general_name">Splošno</string>
     <string name="settings_title">Nastavitve</string>
     <string name="settings_account">Račun</string>
     <string name="settings_profile_category">Profil</string>
@@ -1823,7 +1822,6 @@
     <string name="admin_charity_cause_hospitals">Bolnišnice</string>
     <string name="admin_charity_cause_climate">Podnebni projekti</string>
 
-Tega dejanja ni mogoče razveljaviti.</string>
     <string name="ambassadors_nav_label">Globalni ambasadorji</string>
     <string name="ambassadors_hero_badge">Globalno gibanje</string>
     <string name="ambassadors_hero_title1">ZGRADITE SVOJO SKUPNOST.</string>
@@ -2278,4 +2276,5 @@ Tega dejanja ni mogoče razveljaviti.</string>
     <string name="live_hub_subtitle">Izberite, kako se želite povezati. Zaženite samo zvočno sobo ali video sobo s kamero.</string>
     <string name="live_hub_audio_description">Oddajajte v živo s svojim glasom. Kamera ostane izklopljena.</string>
     <string name="live_hub_video_description">Oddajajte v živo s kamero in mikrofonom.</string>
+    <string name="notification_channel_general_name">Splošno</string>
 </resources>

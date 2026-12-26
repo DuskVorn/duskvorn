@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_general_name">Üldine</string>
     <string name="settings_title">Seaded</string>
     <string name="settings_account">Konto</string>
     <string name="settings_profile_category">Profiil</string>
@@ -1725,7 +1724,6 @@
     <string name="admin_charity_cause_hospitals">Haiglad</string>
     <string name="admin_charity_cause_climate">Kliimaprojektid</string>
 
-Seda tegevust ei saa tagasi võtta.</string>
     <string name="ambassadors_nav_label">Globaalsed suursaadikud</string>
     <string name="ambassadors_hero_badge">Globaalne liikumine</string>
     <string name="ambassadors_hero_title1">LOO OMA KOGUKOND.</string>
@@ -2267,4 +2265,5 @@ Seda tegevust ei saa tagasi võtta.</string>
     <string name="live_hub_subtitle">Vali, kuidas soovid ühendust võtta. Loo ainult heliga ruum või kaameraga videoruum.</string>
     <string name="live_hub_audio_description">Alusta otseülekannet oma häälega. Kaamera jääb väljalülitatuks.</string>
     <string name="live_hub_video_description">Alusta otseülekannet kaamera ja mikrofoniga.</string>
+    <string name="notification_channel_general_name">Üldine</string>
 </resources>
