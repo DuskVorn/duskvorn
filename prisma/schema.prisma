@@ -477,6 +477,7 @@ model User {
   teamMembers TeamMember[] @relation("TeamMemberUser")
 
   apiKeys ApiKey[]
+  adminMfa AdminMfa?
 
   creatorProfile CreatorProfile?
 
@@ -3638,4 +3639,30 @@ model LiveRecording {
 
   @@index([liveAudioRoomId])
   @@index([liveVideoRoomId])
+}
+
+
+// Administrator MFA enrollment. Secrets are AES-256-GCM encrypted by the application.
+model AdminMfa {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  encryptedSecret String?
+  pendingSecret String?
+  enabledAt DateTime?
+  lastUsedStep BigInt?
+  recoveryCodes AdminMfaRecoveryCode[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Each recovery code is individually hashed and atomically consumed once.
+model AdminMfaRecoveryCode {
+  id String @id @default(cuid())
+  adminMfaId String
+  adminMfa AdminMfa @relation(fields: [adminMfaId], references: [id], onDelete: Cascade)
+  codeHash String @unique
+  usedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([adminMfaId, usedAt])
 }
