@@ -39,7 +39,7 @@ export function createAdminMfaSecret(): string {
 }
 
 export function matchTotpStep(secret: string, code: string, now = Date.now()): number | null {
-  if (!/^\\d{6}$/.test(code)) return null;
+  if (!/^\d{6}$/.test(code)) return null;
   const current = Math.floor(now / 1000 / STEP_SECONDS);
   for (const step of [current, current - 1, current + 1]) {
     if (step < 0) continue;
