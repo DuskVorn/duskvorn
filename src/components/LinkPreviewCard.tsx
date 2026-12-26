@@ -70,9 +70,14 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
   useEffect(() => {
     if (internal) {
       setLoading(false);
-      setFailed(true);
       setPreview(null);
-      if (internal.kind === "other") onLoaded?.(false);
+      if (internal.kind === "other" && internal.path === "/") {
+        setFailed(false);
+        onLoaded?.(true);
+      } else {
+        setFailed(true);
+        if (internal.kind === "other") onLoaded?.(false);
+      }
       return;
     }
 
