@@ -5,53 +5,67 @@ import { hashToken } from "@/lib/tokens";
 import { rateLimit } from "@/lib/rate-limit";
 import { invalidateUserAuthState } from "@/lib/auth-state";
 
+function invalidResetLink() {
+  return NextResponse.json({ error: "Invalid or expired reset link" }, { status: 400 });
+}
+
 export async function POST(req: NextRequest) {
-  // Prevent brute-forcing the reset token by request volume.
   const limit = await rateLimit(req, { limit: 10, window: 600, type: "auth-reset-password" });
   if (!limit.success) return limit.response;
 
   try {
-    const { token, password } = await req.json();
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    }
 
-    if (!token || !password || password.length < 6) {
+    const { token, password } = body as Record<string, unknown>;
+    // Reset links are generated from 32 random bytes encoded as 64 hex chars.
+    if (
+      typeof token !== "string" ||
+      !/^[a-f0-9]{64}$/i.test(token) ||
+      typeof password !== "string" ||
+      password.length < 6
+    ) {
       return NextResponse.json(
         { error: "Invalid request. Password must be at least 6 characters." },
         { status: 400 }
       );
     }
 
+    const hashedToken = hashToken(token);
     const user = await prisma.user.findFirst({
       where: {
-        resetToken: hashToken(token),
+        resetToken: hashedToken,
         resetTokenExpiry: { gt: new Date() },
       },
+      select: { id: true },
     });
 
-    if (!user) {
-      return NextResponse.json(
-        { error: "Invalid or expired reset link" },
-        { status: 400 }
-      );
-    }
+    if (!user) return invalidResetLink();
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    await prisma.user.update({
-      where: { id: user.id },
+    // Consume the token with a conditional database write. Two requests
+    // racing with the same token may both read it above, but only one can
+    // match this still-present token and clear it.
+    const consumed = await prisma.user.updateMany({
+      where: {
+        id: user.id,
+        resetToken: hashedToken,
+        resetTokenExpiry: { gt: new Date() },
+      },
       data: {
         password: hashedPassword,
         resetToken: null,
         resetTokenExpiry: null,
-        // ⚠️ SECURITY: forces every other already-issued session/token
-        // to sign out - see PUT /api/user/password's identical comment.
-        // A reset is often used precisely because the account may be
-        // compromised, so invalidating old sessions matters at least as
-        // much here as for an ordinary in-settings password change.
         credentialsVersion: { increment: 1 },
       },
     });
-    invalidateUserAuthState(user.id);
 
+    if (consumed.count !== 1) return invalidResetLink();
+
+    invalidateUserAuthState(user.id);
     return NextResponse.json({ message: "Password reset successfully" });
   } catch (error) {
     console.error("Reset password error:", error);
