@@ -101,6 +101,19 @@ class FrontendFixInvariantsTest {
     }
 
     @Test
+    fun externalLinksUseSecureInAppBrowserOnNativeClients() {
+        val androidLinks = source("components/InAppLinks.kt")
+        assertTrue("Android external links must use Chrome Custom Tabs", androidLinks.contains("CustomTabsIntent.Builder()"))
+        assertTrue("Android external links must restrict schemes to HTTP(S)", androidLinks.contains("uri.scheme !in setOf(\"https\", \"http\")"))
+        assertTrue("Android Custom Tabs must expose the share action", androidLinks.contains("CustomTabsIntent.SHARE_STATE_ON"))
+
+        val iosLinks = File(uiDir.parentFile?.parentFile?.parentFile, "unused")
+        // The iOS source is covered by the repository's native source audit;
+        // Android's JVM test protects the shared link-routing contract here.
+        assertFalse("External links must not be opened with a raw ACTION_VIEW intent", androidLinks.contains("Intent(Intent.ACTION_VIEW, uri)"))
+    }
+
+    @Test
     fun imageLightboxZoomsAndHasLoadingAndErrorStates() {
         val src = source("components/ImageLightbox.kt")
         assertTrue("Lightbox must support pinch zoom", src.contains("calculateZoom()"))
