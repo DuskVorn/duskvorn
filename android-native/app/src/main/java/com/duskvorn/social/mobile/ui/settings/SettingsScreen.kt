@@ -78,10 +78,8 @@ import com.duskvorn.social.mobile.ui.theme.Spacing
  * Monetization routes to CreatorScreen (the native Creator Studio) -
  * NOT payment-restricted itself, despite the name: only tip-sending
  * and premium-post purchasing are (see CreatorApi's own KDoc), and
- * neither of those lives on this screen at all. "Monetization" stays
- * an untranslated literal here for the same reason Account and
- * Security do below - the website's own CATEGORIES array hardcodes
- * that exact label untranslated too.
+ * neither of those lives on this screen at all. The visible label uses
+ * the shared localized monetisation category resource.
  *
  * Journalist routes to JournalistDashboardScreen - the same real
  * /journalist page the website reaches from two separate places (a
@@ -117,7 +115,7 @@ import com.duskvorn.social.mobile.ui.theme.Spacing
  * boundary, not this one.
  *
  * Every label here is a string resource with real translations for
- * all 15 official DuskVorn languages (extracted from the website's own
+ * all 49 supported DuskVorn languages (extracted from the website's own
  * src/lib/translations.ts) - see the per-language values directories
  * under res/.
  */
@@ -190,8 +188,7 @@ fun SettingsScreen(
             SettingsRow(icon = Icons.Filled.DarkMode, label = stringResource(R.string.settings_appearance_title), onClick = onOpenAppearance)
             SettingsRow(icon = Icons.Filled.Notifications, label = stringResource(R.string.nav_notifications), onClick = onOpenNotifications)
             SettingsRow(icon = Icons.Filled.WorkspacePremium, label = stringResource(R.string.pricing_choose_your_plan), onClick = onOpenPricing)
-            // "Monetization" stays English-only - see this file's own KDoc.
-            SettingsRow(icon = Icons.Filled.CreditCard, label = "Monetization", onClick = onOpenCreator)
+            SettingsRow(icon = Icons.Filled.CreditCard, label = stringResource(R.string.support_category_monetisation), onClick = onOpenCreator)
             SettingsRow(icon = Icons.Filled.People, label = stringResource(R.string.nav_team_management), onClick = onOpenTeam)
             SettingsRow(icon = Icons.Filled.Key, label = stringResource(R.string.nav_api_keys), onClick = onOpenApiKeys)
             SettingsRow(icon = Icons.Filled.SupportAgent, label = stringResource(R.string.support_tickets_page_title), onClick = onOpenSupport)
