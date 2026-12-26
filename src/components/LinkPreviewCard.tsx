@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LinkPreviewInternalCard from "@/components/LinkPreviewInternalCard";
@@ -60,14 +61,24 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
   // page (a hashtag, the home page) gets no card: the plain link text
   // already navigates in-app.
   const internal = classifyInternalLink(url);
-  const internalCard = internal && internal.kind !== "other";
+  // The public homepage is a first-class share target. Unlike other
+  // internal routes (which intentionally remain plain in-app links),
+  // it gets a branded card so a shared https://duskvorn.com URL never
+  // appears as an unadorned URL in the feed.
+  const isHomepage = internal?.kind === "other" && internal.path === "/";
+  const internalCard = internal && (internal.kind !== "other" || isHomepage);
 
   useEffect(() => {
     if (internal) {
       setLoading(false);
-      setFailed(true);
       setPreview(null);
-      if (internal.kind === "other") onLoaded?.(false);
+      if (internal.kind === "other" && internal.path === "/") {
+        setFailed(false);
+        onLoaded?.(true);
+      } else {
+        setFailed(true);
+        if (internal.kind === "other") onLoaded?.(false);
+      }
       return;
     }
 
@@ -96,6 +107,39 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
     // identity that matters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
+
+  if (isHomepage) {
+    return (
+      <Link
+        href="/"
+        onClick={(event) => event.stopPropagation()}
+        className="group mt-2 block overflow-hidden rounded-2xl border border-gray-200 transition hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800/50"
+        aria-label="DuskVorn — Swiss European Social Media Platform"
+      >
+        <div className="aspect-[1.91/1] w-full overflow-hidden bg-black">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/og-image.png"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </div>
+        <div className="p-3">
+          <p className="mb-1 flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-gray-400 dark:text-gray-500">
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            duskvorn.com
+          </p>
+          <p className="text-[15px] font-semibold leading-snug text-gray-900 dark:text-white">
+            DuskVorn
+          </p>
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            Swiss European Social Media Platform
+          </p>
+        </div>
+      </Link>
+    );
+  }
 
   if (internalCard) {
     return <LinkPreviewInternalCard link={internal} onLoaded={onLoaded} />;
