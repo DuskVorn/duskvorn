@@ -83,7 +83,44 @@ export async function GET(req: NextRequest) {
     });
 
     const { items, nextCursor } = buildPage(notifications, limit);
-    const res = NextResponse.json(items);
+
+    // Include the viewer's current relationship to each notification actor.
+    // Follow notifications remain in history after the viewer follows back;
+    // without this state the page forgets its local button state on reload
+    // and shows "Follow back" again, allowing the toggle endpoint to
+    // accidentally unfollow the same person on the next tap.
+    const actorIds = Array.from(new Set(items.map((notification) => notification.fromUserId)));
+    const [existingFollows, pendingRequests] = actorIds.length
+      ? await Promise.all([
+          prisma.follow.findMany({
+            where: { followerId: session.user.id, followingId: { in: actorIds } },
+            select: { followingId: true },
+          }),
+          prisma.followRequest.findMany({
+            where: {
+              requesterId: session.user.id,
+              targetId: { in: actorIds },
+              status: "pending",
+            },
+            select: { targetId: true },
+          }),
+        ])
+      : [[], []];
+    const followingIds = new Set(existingFollows.map((follow) => follow.followingId));
+    const requestedIds = new Set(pendingRequests.map((request) => request.targetId));
+    const responseItems = items.map((notification) => ({
+      ...notification,
+      fromUser: {
+        ...notification.fromUser,
+        followStatus: followingIds.has(notification.fromUserId)
+          ? "following"
+          : requestedIds.has(notification.fromUserId)
+            ? "requested"
+            : "none",
+      },
+    }));
+
+    const res = NextResponse.json(responseItems);
     if (nextCursor) res.headers.set("X-Next-Cursor", nextCursor);
     return res;
   } catch (error) {

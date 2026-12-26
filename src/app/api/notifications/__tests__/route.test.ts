@@ -37,8 +37,10 @@ describe.skipIf(!hasRealDatabaseUrl)(
   () => {
     const userIds: string[] = [];
     const notificationIds: string[] = [];
+    const followPairs: Array<{ followerId: string; followingId: string }> = [];
 
     afterAll(async () => {
+      await prisma.follow.deleteMany({ where: { OR: followPairs } });
       await prisma.notification.deleteMany({ where: { id: { in: notificationIds } } });
       await prisma.user.deleteMany({ where: { id: { in: userIds } } });
     });
@@ -135,6 +137,34 @@ describe.skipIf(!hasRealDatabaseUrl)(
       expect(thirdBody.length).toBe(2); // 12 total - 5 - 5
       // Exhausted - no further page.
       expect(thirdRes.headers.get("X-Next-Cursor")).toBeNull();
+    });
+
+    it("returns the viewer's current follow state for notification actors after reload", async () => {
+      const viewer = await createUser("followviewer");
+      const actor = await createUser("followactor");
+      getServerSession.mockResolvedValue(sessionFor(viewer.id));
+
+      const notification = await prisma.notification.create({
+        data: {
+          userId: viewer.id,
+          fromUserId: actor.id,
+          type: "follow",
+        },
+      });
+      notificationIds.push(notification.id);
+
+      // Simulate the viewer having tapped Follow back previously.
+      await prisma.follow.create({
+        data: { followerId: viewer.id, followingId: actor.id },
+      });
+      followPairs.push({ followerId: viewer.id, followingId: actor.id });
+
+      const res = await GET(req());
+      const body = await res.json();
+      const row = body.find((item: { id: string }) => item.id === notification.id);
+
+      expect(Array.isArray(body)).toBe(true);
+      expect(row.fromUser.followStatus).toBe("following");
     });
 
     it("still requires auth", async () => {
