@@ -8,8 +8,8 @@ function encodeBase32(bytes: Buffer): string {
   let bits = 0;
   let value = 0;
   let output = "";
-  for (const byte of bytes) {
-    value = (value << 8) | byte;
+  for (let index = 0; index < bytes.length; index += 1) {
+    value = (value << 8) | bytes[index];
     bits += 8;
     while (bits >= 5) {
       output += BASE32_ALPHABET[(value >>> (bits - 5)) & 31];
