@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.MailOutline
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Podcasts
 import androidx.compose.material.icons.filled.Videocam
@@ -126,7 +125,6 @@ fun DuskVornDrawerContent(
     onItemSelected: () -> Unit,
 ) {
     val isStaff = currentUser?.role == "ADMIN" || currentUser?.role == "MODERATOR"
-    val isJournalist = currentUser?.role == "JOURNALIST"
 
     fun select(action: () -> Unit): () -> Unit = {
         action()
@@ -184,8 +182,6 @@ fun DuskVornDrawerContent(
             val toolsRows = buildList {
                 add(DrawerRow(Icons.Filled.AutoAwesome, R.string.nav_ai, onClick = select(actions.goAi)))
                 add(DrawerRow(Icons.Filled.RocketLaunch, R.string.nav_creator_studio, onClick = select(actions.goCreatorStudio)))
-                if (isJournalist) {
-                }
                 if (isStaff) {
                     add(DrawerRow(Icons.Filled.AdminPanelSettings, R.string.nav_admin, onClick = select(actions.goAdmin)))
                 }

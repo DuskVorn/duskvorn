@@ -54,3 +54,16 @@ describe("SessionProvider is hydrated server-side to avoid a client-only session
     expect(source).toContain("<AuthProvider session={session}>");
   });
 });
+
+
+describe("freedom-first chronological home feed", () => {
+  it("opens on the Following timeline instead of engagement-ranked For You", () => {
+    const source = read("src/app/page.tsx");
+    expect(source).toMatch(/useState<FeedType>\("following"\)/);
+  });
+
+  it("keeps the Following timeline ordered newest-first by publication time", () => {
+    const source = read("src/app/api/posts/route.ts");
+    expect(source).toMatch(/orderBy:\s*\{\s*createdAt:\s*"desc",?\s*\}/);
+  });
+});

@@ -49,6 +49,11 @@ class HomeViewModelTest {
         nextCursor: String? = "cursor-1",
     ): HomeUiState = HomeUiState(isLoadingMore = isLoadingMore, endReached = endReached, nextCursor = nextCursor)
 
+    @Test
+    fun `chronological following feed is the default home tab`() {
+        assertEquals(FeedTab.FOLLOWING, DEFAULT_HOME_FEED_TAB)
+    }
+
     // ---- canLoadMoreHome ----
 
     @Test

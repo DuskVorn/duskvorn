@@ -1856,14 +1856,6 @@
     <string name="admin_charity_cause_schools">Écoles</string>
     <string name="admin_charity_cause_hospitals">Hôpitaux</string>
     <string name="admin_charity_cause_climate">Projets climatiques</string>
-    <!-- News Network admin console (the automated editorial pipeline at
-         /api/admin/news-network) - overview, feeds, sources, editorial queue
-         and publications. Not the /admin/news article CMS. -->
-
-    <!-- Admin: DuskVorn News editorial desk (AdminNewsScreen) - ported from
-         src/app/admin/news/page.tsx, driving the real /api/admin/news
-         routes. Wording taken from that page's own translation keys. -->
-
     <!-- Global Ambassadors -->
     <string name="ambassadors_nav_label">Ambassadeurs Mondiaux</string>
     <string name="ambassadors_hero_badge">Un mouvement mondial</string>
