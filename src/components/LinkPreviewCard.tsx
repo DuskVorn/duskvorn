@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ExternalLink, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LinkPreviewInternalCard from "@/components/LinkPreviewInternalCard";
@@ -109,7 +110,7 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
 
   if (isHomepage) {
     return (
-      <a
+      <Link
         href="/"
         onClick={(event) => event.stopPropagation()}
         className="group mt-2 block overflow-hidden rounded-2xl border border-gray-200 transition hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800/50"
@@ -136,7 +137,7 @@ export default function LinkPreviewCard({ url, compact = false, onRemove, onLoad
             Swiss European Social Media Platform
           </p>
         </div>
-      </a>
+      </Link>
     );
   }
 
