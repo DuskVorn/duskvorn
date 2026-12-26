@@ -473,12 +473,8 @@ for the platform-specific verification detail.
 
 These automated gates verify catalogue/resource completeness and structural
 consistency; they do not replace native-speaker review of every sentence or
-visual testing of every screen. In the latest inspected run for commit
-`9034a8a3d4686d03fb7b80dd96a87ffab13a6749`, Web CI and both Android build
-workflows passed, and iOS static checks including generated-localization
-validation passed. The separate Xcode build job was cancelled, so that run
-does not establish a completed iOS binary build - but it is not evidence that
-the 49-language catalogue is unfinished. Romansh remains the one exception in the
+visual testing of every screen. This distinction is about the scope of
+quality assurance, not whether the 49 languages have been implemented. Romansh remains the one exception in the
 otherwise-unrelated `i18n-iso-countries` package used for DuskVorn Global
 Ambassadors' country-name localization (`src/lib/ambassadors/countries.ts`):
 that third-party package has no Romansh locale data at all, so country
