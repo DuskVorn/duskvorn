@@ -445,11 +445,7 @@ onboarding gating and plan-gated routes.
 
 ## Internationalization
 
-The shared language catalogue defines **49 languages** in
-`src/lib/translations.ts`. Cross-platform completeness is intended to be
-enforced across Web, Android (`values-*/strings.xml`) and iOS (`*.lproj`)
-by automated checks; do not treat parity as verified unless the latest
-localization and native-build CI jobs pass:
+The shared language catalogue in `src/lib/translations.ts` contains **49 completed language dictionaries**. These are implemented languages, not a planned expansion. Their structural completeness is enforced by automated checks across Web, Android (`values-*/strings.xml`) and iOS (`*.lproj`):
 
 English, French, German, Italian, Albanian, Spanish, Russian, Arabic,
 Chinese, Turkish, Bahasa Indonesia, Portuguese (European Portuguese
@@ -461,17 +457,24 @@ Slovenian, Lithuanian, Estonian, Irish, Latvian, Maltese, Romansh
 Persian (Farsi), Swahili, Thai, Tagalog (Filipino) and Amharic.
 
 The ten most recently added languages - Bengali, Urdu, Vietnamese,
-Marathi, Telugu, Persian, Swahili, Thai, Tagalog and Amharic - were added
-to the shared catalogue. The shared dictionary currently documents 1,421
-keys; the generated iOS files and Android resource parity must be
-revalidated by passing CI before claiming current full parity. iOS also has a
-small set of iOS-only strings with no web counterpart (mostly
-VoiceOver/accessibility labels, 263 keys,
-`ios-native/Tools/ios-extra-strings.json`); these are translated into
-all 48 non-English languages, with completeness enforced by the same
-`--check` step; see
+Marathi, Telugu, Persian, Swahili, Thai, Tagalog and Amharic - are part of
+the completed 49-language catalogue. The Web completeness test checks
+that every supported language has a dictionary, that language dictionaries
+stay aligned, and that empty or unreviewed English-copy values do not slip
+through (reviewed cognates and technical tokens are explicitly allowlisted).
+Android's JVM localization test checks the 49 resource sets for key parity,
+empty values, untranslated English leftovers, format placeholders and
+plural resources. iOS localization files are generated from the shared
+catalogue; `ios-native/Tools/generate-localizations.py --check` verifies the
+generated outputs and all 263 iOS-only accessibility strings are translated
+for the 48 non-English languages with matching placeholders. See
 [`ios-native/PARITY.md`](ios-native/PARITY.md#ios-localization-roadmap-49-language-parity)
-for the verification detail. Romansh remains the one exception in the
+for the platform-specific verification detail.
+
+These automated gates verify catalogue/resource completeness and structural
+consistency; they do not replace native-speaker review of every sentence or
+visual testing of every screen. This distinction is about the scope of
+quality assurance, not whether the 49 languages have been implemented. Romansh remains the one exception in the
 otherwise-unrelated `i18n-iso-countries` package used for DuskVorn Global
 Ambassadors' country-name localization (`src/lib/ambassadors/countries.ts`):
 that third-party package has no Romansh locale data at all, so country
