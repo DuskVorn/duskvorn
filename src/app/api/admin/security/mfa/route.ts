@@ -68,13 +68,13 @@ export async function GET() {
   if ("response" in admin) return admin.response;
   const record = await prisma.adminMfa.findUnique({
     where: { userId: admin.userId },
-    select: { enabledAt: true, pendingSecret: true, _count: { select: { recoveryCodes: true } } },
+    select: { id: true, enabledAt: true, pendingSecret: true },
   });
   const jar = await cookies();
   return NextResponse.json({
     enabled: !!record?.enabledAt,
     enrollmentPending: !!record?.pendingSecret,
-    recoveryCodesRemaining: record?._count.recoveryCodes ?? 0,
+    recoveryCodesRemaining: record ? await prisma.adminMfaRecoveryCode.count({ where: { adminMfaId: record.id, usedAt: null } }) : 0,
     stepUpRequired: !!record?.enabledAt && !verifyAdminStepUpToken(jar.get(ADMIN_STEP_UP_COOKIE)?.value, admin.userId),
   });
 }
