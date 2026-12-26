@@ -101,6 +101,16 @@ class FrontendFixInvariantsTest {
     }
 
     @Test
+    fun externalLinksUseSecureInAppBrowserOnNativeClients() {
+        val androidLinks = source("components/InAppLinks.kt")
+        assertTrue("Android external links must use Chrome Custom Tabs", androidLinks.contains("CustomTabsIntent.Builder()"))
+        assertTrue("Android external links must restrict schemes to HTTP(S)", androidLinks.contains("uri.scheme !in setOf(\"https\", \"http\")"))
+        assertTrue("Android Custom Tabs must expose the share action", androidLinks.contains("CustomTabsIntent.SHARE_STATE_ON"))
+
+        assertTrue("Android must keep a browser fallback for devices without Custom Tabs", androidLinks.contains("context.startActivity(Intent(Intent.ACTION_VIEW, uri))"))
+    }
+
+    @Test
     fun imageLightboxZoomsAndHasLoadingAndErrorStates() {
         val src = source("components/ImageLightbox.kt")
         assertTrue("Lightbox must support pinch zoom", src.contains("calculateZoom()"))

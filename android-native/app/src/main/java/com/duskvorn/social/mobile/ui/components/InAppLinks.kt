@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.runtime.compositionLocalOf
 
 /**
@@ -29,16 +30,26 @@ import androidx.compose.runtime.compositionLocalOf
 val LocalInAppLinkHandler = compositionLocalOf<(Uri) -> Boolean> { { false } }
 
 /**
- * Opens [href]: in-app via [inAppHandler] when the graph knows the URL,
- * otherwise in the device's default browser. A device with no browser
- * (a kiosk/work profile) is a no-op rather than a crash.
+ * Opens native DuskVorn destinations in the navigation graph and ordinary
+ * web URLs in an in-app Chrome Custom Tab. Custom Tabs retain browser
+ * security UI, cookies, password manager and origin display.
+ *
+ * Only HTTP(S) URLs are accepted for external navigation, preventing
+ * arbitrary intent schemes from launching from user-generated content.
  */
 fun openLink(context: Context, inAppHandler: (Uri) -> Boolean, href: String) {
-    val uri = Uri.parse(href)
+    val uri = runCatching { Uri.parse(href) }.getOrNull() ?: return
+    if (uri.scheme !in setOf("https", "http") || uri.host.isNullOrBlank()) return
     if (inAppHandler(uri)) return
+
     try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+        CustomTabsIntent.Builder()
+            .setShowTitle(true)
+            .setUrlBarHidingEnabled(true)
+            .setShareState(CustomTabsIntent.SHARE_STATE_ON)
+            .build()
+            .launchUrl(context, uri)
     } catch (_: ActivityNotFoundException) {
-        // Nothing can handle it; leave the text as it was.
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
     }
 }
