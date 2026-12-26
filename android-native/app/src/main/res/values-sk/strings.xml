@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_channel_general_name">Všeobecné</string>
     <string name="settings_title">Nastavenia</string>
     <string name="settings_account">Účet</string>
     <string name="settings_profile_category">Profil</string>
