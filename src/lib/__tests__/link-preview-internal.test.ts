@@ -39,6 +39,17 @@ describe("classifyInternalLink", () => {
     expect(classifyInternalLink("https://duskvorn.com")).toEqual({ kind: "other", path: "/" });
   });
 
+  it("recognises the canonical homepage with www, trailing slash, query and hash", () => {
+    expect(classifyInternalLink("https://www.duskvorn.com/?ref=share#top")).toEqual({
+      kind: "other",
+      path: "/?ref=share#top",
+    });
+    expect(classifyInternalLink("https://duskvorn.com/")).toEqual({
+      kind: "other",
+      path: "/",
+    });
+  });
+
   it("returns null for an external URL", () => {
     expect(classifyInternalLink("https://en.wikipedia.org/wiki/Cat")).toBeNull();
     expect(classifyInternalLink("https://duskvorn.com.evil.com/post/p_1")).toBeNull();
