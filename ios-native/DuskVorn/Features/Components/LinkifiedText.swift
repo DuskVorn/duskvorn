@@ -28,6 +28,8 @@ struct LinkifiedText: View {
     var linkColor: Color = DuskVornColor.red
     var font: Font = .body
 
+    @State private var externalURL: URL?
+
     /// The scheme is never registered in Info.plist. It exists only as a
     /// marker inside the attributed string and is always consumed by the
     /// handler below, so nothing outside the app can ever be launched
@@ -53,7 +55,17 @@ struct LinkifiedText: View {
                         onDuskVornLink(route)
                         return .handled
                     }
-                    return .systemAction
+                    // Keep ordinary external pages inside DuskVorn using
+                    // Apple's SafariServices controller, which preserves
+                    // the verified domain/address UI, Safari cookies,
+                    // password autofill, content blockers and share sheet.
+                    guard let scheme = url.scheme?.lowercased(),
+                          scheme == "https" || scheme == "http",
+                          url.host != nil else {
+                        return .discarded
+                    }
+                    externalURL = url
+                    return .handled
                 }
                 let value = String(url.path().dropFirst()).removingPercentEncoding
                     ?? String(url.path().dropFirst())
@@ -67,6 +79,15 @@ struct LinkifiedText: View {
                 }
                 return .handled
             })
+            .sheet(isPresented: Binding(
+                get: { externalURL != nil },
+                set: { if !$0 { externalURL = nil } }
+            )) {
+                if let externalURL {
+                    WebPageView(url: externalURL)
+                        .ignoresSafeArea()
+                }
+            }
     }
 
     private var attributed: AttributedString {

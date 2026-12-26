@@ -33,17 +33,6 @@ struct VerifiedBadge: View {
             return Style(color: DuskVornColor.badgeGovernment, systemImage: "checkmark.seal.fill", label: .iosBadgeGovernment)
         case "team":
             return Style(color: DuskVornColor.badgeTeam, systemImage: "checkmark.seal.fill", label: .iosBadgeTeam)
-        case "journalist":
-            // DuskVorn brand red, but a distinct newspaper glyph so it is never
-            // visually confused with the "team" staff badge - the same
-            // reasoning the web component documents.
-            return Style(color: DuskVornColor.red, systemImage: "newspaper.fill", label: .iosBadgeJournalist)
-        case "editorial":
-            // The automated DuskVorn editorial feed - the sixth kind the web
-            // component renders (an RSS glyph, brand red). It rendered
-            // nothing here, so the official feed's posts carried no
-            // badge on iOS while carrying one everywhere else.
-            return Style(color: DuskVornColor.red, systemImage: "dot.radiowaves.up.forward", label: .verifiedBadgeNewsAutomated)
         default:
             return nil
         }
