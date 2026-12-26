@@ -1822,7 +1822,6 @@
     <string name="admin_charity_cause_hospitals">Лікарні</string>
     <string name="admin_charity_cause_climate">Кліматичні проєкти</string>
 
-Цю дію неможливо скасувати.</string>
     <string name="ambassadors_nav_label">Глобальні амбасадори</string>
     <string name="ambassadors_hero_badge">Глобальний рух</string>
     <string name="ambassadors_hero_title1">СТВОРЮЙТЕ СВОЮ СПІЛЬНОТУ.</string>
@@ -2277,4 +2276,5 @@
     <string name="live_hub_subtitle">Оберіть спосіб підключення. Створіть аудіокімнату або відеокімнату з камерою.</string>
     <string name="live_hub_audio_description">Ведіть прямий ефір голосом. Камера залишатиметься вимкненою.</string>
     <string name="live_hub_video_description">Ведіть прямий ефір із камерою та мікрофоном.</string>
+    <string name="notification_channel_general_name">Загальне</string>
 </resources>
