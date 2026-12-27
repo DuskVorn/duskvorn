@@ -36,7 +36,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="text-gray-800 dark:text-gray-200">
+    <div className="text-gray-800 dark:text-gray-200 duskvorn-public-page">
       {/* ─── Hero ─── */}
       <section className="text-center px-4 pt-12 pb-10 md:pt-20 md:pb-14 border-b border-gray-200 dark:border-gray-800">
         <div className="flex justify-center mb-6">
