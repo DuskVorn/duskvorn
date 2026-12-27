@@ -35,7 +35,7 @@ export default function PrivacyPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter duskvorn-public-page">
       <div>
 
         {/* ─────────────────────────────────────────────────────────────
