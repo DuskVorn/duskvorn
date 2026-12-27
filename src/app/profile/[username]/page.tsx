@@ -38,9 +38,12 @@ import {
   Image as ImageIcon,
   Award,
   Sparkles,
+  Store,
 } from "lucide-react";
 
 import PostCard from "@/components/PostCard";
+import ListingCard from "@/components/ListingCard";
+import type { ListingSummary } from "@/lib/marketplace";
 import ActivityHeatmap from "@/components/ActivityHeatmap";
 import VerifiedBadge from "@/components/VerifiedBadge";
 import AnalyticsTab from "@/components/AnalyticsTab";
@@ -264,6 +267,7 @@ type TabType =
   | "media"
   | "likes"
   | "reposts"
+  | "market"
   | "analytics";
 
 // ─── Icon per tab ─────────────────────────────────────────────────
@@ -277,6 +281,7 @@ const tabIconMap: Record<
   replies: MessageSquare,
   likes: Heart,
   media: ImageIcon,
+  market: Store,
 };
 
 export default function ProfilePage(
@@ -298,6 +303,10 @@ export default function ProfilePage(
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [postsError, setPostsError] = useState(false);
+  const [marketListings, setMarketListings] = useState<ListingSummary[]>([]);
+  const [marketLoading, setMarketLoading] = useState(false);
+  const [marketError, setMarketError] = useState(false);
+  const [marketNextCursor, setMarketNextCursor] = useState<string | null>(null);
 
   const [pinnedPost, setPinnedPost] =
     useState<Post | null>(null);
@@ -614,7 +623,8 @@ export default function ProfilePage(
   useEffect(() => {
     if (
       status === "authenticated" &&
-      profile
+      profile &&
+      activeTab !== "market"
     ) {
       fetchPosts();
     }
@@ -624,6 +634,36 @@ export default function ProfilePage(
     status,
     fetchPosts,
   ]);
+
+  // The profile Market tab reads the canonical Listing records through
+  // the same access-controlled endpoint used by every client.
+  useEffect(() => {
+    if (status !== "authenticated" || !profile || activeTab !== "market") return;
+    const controller = new AbortController();
+    setMarketLoading(true);
+    setMarketError(false);
+    fetch(`/api/users/${encodeURIComponent(params.username)}/listings`, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setMarketListings(data.listings || []);
+        setMarketNextCursor(data.nextCursor || null);
+      })
+      .catch((error) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error("Error fetching profile Market listings:", error);
+        setMarketListings([]);
+        setMarketNextCursor(null);
+        setMarketError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setMarketLoading(false);
+      });
+    return () => controller.abort();
+  }, [activeTab, params.username, profile, status]);
 
   // ─── Follow / Unfollow ─────────────────────────────────────────
 
@@ -1232,6 +1272,7 @@ export default function ProfilePage(
     ),
     likes: t("profile.likes"),
     media: t("profile.media"),
+    market: t("marketplace.myListings"),
   };
 
   const emptyStateMap: Record<
@@ -1411,6 +1452,7 @@ export default function ProfilePage(
     "replies",
     "likes",
     "media",
+    "market",
     "analytics",
   ];
 
@@ -2481,7 +2523,24 @@ export default function ProfilePage(
       ─────────────────────────────────────────────────────────── */}
 
       <div className="mt-4 px-4">
-        {loading ? (
+        {activeTab === "market" ? (
+          marketLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="aspect-[4/3] rounded-xl bg-gray-100 dark:bg-gray-800 animate-pulse" />)}
+            </div>
+          ) : marketError ? (
+            <div className="text-center py-12 text-gray-500">
+              <p>{t("profile.errLoadPosts")}</p>
+              <button onClick={() => setActiveTab("posts")} className="mt-3 text-sm text-duskvorn-red hover:underline">{t("action.retry")}</button>
+            </div>
+          ) : marketListings.length === 0 ? (
+            <div className="text-center py-12 text-gray-500">{t("marketplace.noListings")}</div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {marketListings.map((listing) => <ListingCard key={listing.id} listing={listing} />)}
+            </div>
+          )
+        ) : loading ? (
           activeTab === "media" ? (
             <div className="grid grid-cols-3 gap-0.5">
               {Array.from({ length: 9 }).map((_, i) => (
