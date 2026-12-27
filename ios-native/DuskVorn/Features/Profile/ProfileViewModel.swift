@@ -12,6 +12,7 @@ enum ProfileTab: Hashable, CaseIterable {
     case replies
     case likes
     case media
+    case market
 
     /// Own-profile only: `GET /api/user/posts/stats` is keyed by the
     /// session, and there is no route for anyone else's numbers.
@@ -25,7 +26,7 @@ enum ProfileTab: Hashable, CaseIterable {
         case .reposts: return .reposts
         case .likes: return .likes
         case .media: return .media
-        case .replies, .analytics: return nil
+        case .replies, .market, .analytics: return nil
         }
     }
 
@@ -33,6 +34,7 @@ enum ProfileTab: Hashable, CaseIterable {
         switch self {
         case .replies: return .profileReplies
         case .analytics: return .iosProfileAnalytics
+        case .market: return .marketplaceMyListings
         default: return postsTab?.titleKey ?? .profilePosts
         }
     }
@@ -41,6 +43,7 @@ enum ProfileTab: Hashable, CaseIterable {
         switch self {
         case .replies: return .profileNoReplies
         case .analytics: return .iosProfileAnalyticsEmpty
+        case .market: return .marketplaceNoListingsYet
         default: return postsTab?.emptyKey ?? .profileNoPosts
         }
     }
@@ -49,6 +52,7 @@ enum ProfileTab: Hashable, CaseIterable {
         switch self {
         case .replies: return "bubble.left"
         case .analytics: return "chart.bar"
+        case .market: return "tag"
         default: return postsTab?.systemImage ?? "square.stack"
         }
     }
@@ -56,6 +60,14 @@ enum ProfileTab: Hashable, CaseIterable {
 
 /// The replies tab's own paging state - the same shape as `FeedState`,
 /// over a different row type.
+struct ProfileMarketState {
+    var listings: [Listing] = []
+    var cursor: String?
+    var phase: FeedState.Phase = .idle
+    var isLoadingMore = false
+    var hasMore: Bool { cursor != nil }
+}
+
 struct ProfileRepliesState {
     var replies: [ProfileReply] = []
     var cursor: String?
@@ -82,6 +94,7 @@ final class ProfileViewModel: ObservableObject {
     /// already read, so each keeps its own.
     @Published private(set) var feeds: [ProfilePostsTab: FeedState] = [:]
     @Published private(set) var repliesState = ProfileRepliesState()
+    @Published private(set) var marketState = ProfileMarketState()
 
     /// The analytics tab's data, loaded once on first visit.
     @Published private(set) var postStats: PostStats?
@@ -123,6 +136,7 @@ final class ProfileViewModel: ObservableObject {
 
     private let repository: UsersRepositoryProtocol
     private let postsRepository: PostsRepositoryProtocol
+    private let listingsRepository: ListingsRepositoryProtocol
 
     /// The analytics route lives on the users repository; aliased so the
     /// two uses read distinctly at the call sites.
@@ -133,11 +147,13 @@ final class ProfileViewModel: ObservableObject {
     init(
         username: String,
         repository: UsersRepositoryProtocol = UsersRepository(),
-        postsRepository: PostsRepositoryProtocol = PostsRepository()
+        postsRepository: PostsRepositoryProtocol = PostsRepository(),
+        listingsRepository: ListingsRepositoryProtocol = ListingsRepository()
     ) {
         self.username = username
         self.repository = repository
         self.postsRepository = postsRepository
+        self.listingsRepository = listingsRepository
     }
 
     func attach(interactions: PostInteractionStore) {
@@ -190,6 +206,7 @@ final class ProfileViewModel: ObservableObject {
         let isEmpty: Bool
         switch tab {
         case .analytics: isEmpty = postStatsPhase == .idle
+        case .market: isEmpty = marketState.phase == .idle
         case .replies: isEmpty = repliesState.phase == .idle
         default: isEmpty = feed(tab.postsTab ?? .posts).phase == .idle
         }
@@ -234,11 +251,55 @@ final class ProfileViewModel: ObservableObject {
         switch selectedTab {
         case .analytics:
             await loadPostStats()
+        case .market:
+            await loadMarket(replacingExisting: replacingExisting)
         case .replies:
             await loadReplies(replacingExisting: replacingExisting)
         default:
             await loadPosts(selectedTab.postsTab ?? .posts, replacingExisting: replacingExisting)
         }
+    }
+
+    private func loadMarket(replacingExisting: Bool) async {
+        guard profile?.isContentVisible(toViewerId: viewerId) == true else {
+            marketState.phase = .loaded
+            marketState.listings = []
+            marketState.cursor = nil
+            return
+        }
+        if replacingExisting {
+            if marketState.listings.isEmpty { marketState.phase = .loading }
+        } else {
+            guard marketState.hasMore, !marketState.isLoadingMore else { return }
+            marketState.isLoadingMore = true
+        }
+        do {
+            let page = try await listingsRepository.profileListings(username: username, cursor: replacingExisting ? nil : marketState.cursor)
+            guard !Task.isCancelled else { return }
+            if replacingExisting { marketState.listings = page.listings }
+            else {
+                let existing = Set(marketState.listings.map(\.id))
+                marketState.listings.append(contentsOf: page.listings.filter { !existing.contains($0.id) })
+            }
+            marketState.cursor = page.nextCursor
+            marketState.phase = .loaded
+            marketState.isLoadingMore = false
+        } catch {
+            guard !Task.isCancelled else { return }
+            marketState.isLoadingMore = false
+            if marketState.listings.isEmpty {
+                marketState.phase = .failed(error as? ApiError ?? .transport(underlying: "\(error)"))
+            } else { marketState.phase = .loaded }
+        }
+    }
+
+    func loadMoreMarketIfNeeded(currentListing: Listing) {
+        guard selectedTab == .market, marketState.phase == .loaded, marketState.hasMore,
+              !marketState.isLoadingMore,
+              let index = marketState.listings.firstIndex(where: { $0.id == currentListing.id }),
+              index >= marketState.listings.count - 3 else { return }
+        tabTask?.cancel()
+        tabTask = Task { [weak self] in await self?.loadMarket(replacingExisting: false) }
     }
 
     /// The analytics route is keyed by the session, so it is only ever
