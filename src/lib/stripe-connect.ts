@@ -64,3 +64,15 @@ export async function stripeRetrieve<T>(path: string): Promise<T> {
   }
   return data as T;
 }
+
+
+const ZERO_DECIMAL_CURRENCIES = new Set([
+  "bif", "clp", "djf", "gnf", "jpy", "kmf", "krw", "mga",
+  "pyg", "rwf", "ugx", "vnd", "vuv", "xaf", "xof", "xpf",
+]);
+
+export function currencyMinorMultiplier(currency: string): number | null {
+  const normalized = currency.toLowerCase();
+  if (!/^[a-z]{3}$/.test(normalized)) return null;
+  return ZERO_DECIMAL_CURRENCIES.has(normalized) ? 1 : 100;
+}
