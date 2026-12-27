@@ -151,6 +151,8 @@ struct ProfileView: View {
                     analyticsTabBody(profile)
                 case .replies:
                     repliesTabBody(profile)
+                case .market:
+                    marketTabBody(profile)
                 default:
                     postsTabBody(profile, tab: viewModel.selectedTab.postsTab ?? .posts)
                 }
@@ -218,6 +220,45 @@ struct ProfileView: View {
                     subtitle: nil
                 )
                 .padding(.top, DuskVornSpacing.xxl)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func marketTabBody(_ profile: UserProfile) -> some View {
+        VStack(spacing: 0) {
+            header(profile)
+            let state = viewModel.marketState
+            switch state.phase {
+            case .idle, .loading:
+                ProgressView().tint(DuskVornColor.onSurfaceMuted).padding(.top, DuskVornSpacing.xxl)
+            case .failed(let error):
+                TimelineStateView.error(error) { Task { await viewModel.selectTab(.market) } }
+            case .loaded:
+                if state.listings.isEmpty {
+                    TimelineStateView.empty(
+                        systemImage: "tag",
+                        title: .marketplaceNoListingsYet,
+                        subtitle: nil
+                    )
+                    .padding(.top, DuskVornSpacing.xxl)
+                } else {
+                    LazyVStack(spacing: DuskVornSpacing.lg) {
+                        ForEach(state.listings) { listing in
+                            Button {
+                                navigator.push(.listingDetail(id: listing.id))
+                            } label: {
+                                ListingCardView(listing: listing)
+                            }
+                            .buttonStyle(.plain)
+                            .onAppear { viewModel.loadMoreMarketIfNeeded(currentListing: listing) }
+                        }
+                        if state.isLoadingMore {
+                            ProgressView().tint(DuskVornColor.red).padding(.vertical, DuskVornSpacing.md)
+                        }
+                    }
+                    .padding(.vertical, DuskVornSpacing.lg)
+                }
             }
         }
     }
