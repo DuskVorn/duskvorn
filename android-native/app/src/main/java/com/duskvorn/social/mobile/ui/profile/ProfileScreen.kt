@@ -471,7 +471,7 @@ fun ProfileScreen(
                                                 if (imageUrl != null) AsyncImage(model = imageUrl, contentDescription = listing.title, modifier = Modifier.fillMaxWidth().height(190.dp), contentScale = ContentScale.Crop)
                                                 Column(modifier = Modifier.padding(Spacing.md)) {
                                                     Text(text = listing.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                                                    Text(text = if (listing.priceOnRequest) stringResource(R.string.marketplace_price_on_request) else "${listing.price ?: 0.0} ${listing.currency}", style = MaterialTheme.typography.titleSmall, color = DuskVornRed)
+                                                    Text(text = if (listing.priceOnRequest) stringResource(R.string.marketplace_price_on_request) else listing.price?.let { "$it ${listing.currency}" } ?: listing.currency, style = MaterialTheme.typography.titleSmall, color = DuskVornRed)
                                                     listing.location?.takeIf { it.isNotBlank() }?.let { Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                                                 }
                                             }
