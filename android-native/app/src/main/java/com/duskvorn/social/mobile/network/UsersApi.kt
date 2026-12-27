@@ -227,9 +227,18 @@ data class UserPostStats(val posts: List<PostStats>, val totals: PostStatsTotals
  * the same way, and the own-profile-only Analytics tab (see
  * UserPostStatsResponse). No profile data is invented natively.
  */
+data class UserListingsPage(val listings: List<ListingSummary> = emptyList(), val nextCursor: String? = null)
+
 interface UsersApi {
     @GET("users/{username}")
     suspend fun getProfile(@Path("username") username: String): UserProfile
+
+    @GET("users/{username}/listings")
+    suspend fun getUserListings(
+        @Path("username") username: String,
+        @Query("cursor") cursor: String? = null,
+        @Query("limit") limit: Int = 24,
+    ): UserListingsPage
 
     @GET("users/{username}/posts")
     suspend fun getUserPosts(
