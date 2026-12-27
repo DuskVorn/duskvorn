@@ -307,6 +307,7 @@ export default function ProfilePage(
   const [marketLoading, setMarketLoading] = useState(false);
   const [marketError, setMarketError] = useState(false);
   const [marketNextCursor, setMarketNextCursor] = useState<string | null>(null);
+  const [marketRetry, setMarketRetry] = useState(0);
 
   const [pinnedPost, setPinnedPost] =
     useState<Post | null>(null);
@@ -663,7 +664,7 @@ export default function ProfilePage(
         if (!controller.signal.aborted) setMarketLoading(false);
       });
     return () => controller.abort();
-  }, [activeTab, params.username, profile, status]);
+  }, [activeTab, params.username, profile, status, marketRetry]);
 
   // ─── Follow / Unfollow ─────────────────────────────────────────
 
@@ -1276,7 +1277,7 @@ export default function ProfilePage(
   };
 
   const emptyStateMap: Record<
-    Exclude<TabType, "analytics">,
+    Exclude<TabType, "analytics" | "market">,
     string
   > = {
     posts: t(
@@ -2531,13 +2532,14 @@ export default function ProfilePage(
           ) : marketError ? (
             <div className="text-center py-12 text-gray-500">
               <p>{t("profile.errLoadPosts")}</p>
-              <button onClick={() => setActiveTab("posts")} className="mt-3 text-sm text-duskvorn-red hover:underline">{t("action.retry")}</button>
+              <button onClick={() => setMarketRetry((value) => value + 1)} className="mt-3 text-sm text-duskvorn-red hover:underline">{t("action.retry")}</button>
             </div>
           ) : marketListings.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">{t("marketplace.noListings")}</div>
+            <div className="text-center py-12 text-gray-500">{t("marketplace.noListingsYet")}</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {marketListings.map((listing) => <ListingCard key={listing.id} listing={listing} />)}
+              {marketNextCursor && <div className="col-span-full flex justify-center py-3"><button onClick={async () => { const cursor = marketNextCursor; if (!cursor) return; try { const res = await fetch(`/api/users/${encodeURIComponent(params.username)}/listings?cursor=${encodeURIComponent(cursor)}`); if (!res.ok) throw new Error("Failed to load more listings"); const data = await res.json(); setMarketListings((current) => [...current, ...(data.listings || [])]); setMarketNextCursor(data.nextCursor || null); } catch (error) { console.error("Error loading more profile Market listings:", error); setMarketError(true); } }} className="text-sm text-duskvorn-red hover:underline">{t("feed.loadMore")}</button></div>}
             </div>
           )
         ) : loading ? (
