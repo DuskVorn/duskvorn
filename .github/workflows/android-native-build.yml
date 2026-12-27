@@ -221,7 +221,7 @@ jobs:
       - name: Build release AAB
         working-directory: android-native
         env:
-          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          GOOGLE_WEB_CLIENT_ID: ${{ github.event_name == 'pull_request' && '' || secrets.GOOGLE_WEB_CLIENT_ID }}
         run: ./gradlew bundleRelease --no-daemon "-PGOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID"
 
       - name: Report signing status
