@@ -17,25 +17,46 @@ export async function POST(req: NextRequest) {
   }
   try {
     const body = await req.json();
-    const listingId = typeof body?.listingId === "string" ? body.listingId : "";
-    if (!listingId) return NextResponse.json({ error: "listingId is required." }, { status: 400 });
-    const listing = await prisma.listing.findFirst({
-      where: { id: listingId, status: "ACTIVE" },
-      include: { seller: { select: { id: true, stripeConnectedAccount: true } } },
-    });
-    if (!listing || listing.price === null || listing.priceOnRequest) {
-      return NextResponse.json({ error: "This listing is not available for online checkout." }, { status: 404 });
+    const bookingId = typeof body?.bookingId === "string" ? body.bookingId : null;
+    const requestedListingId = typeof body?.listingId === "string" ? body.listingId : null;
+    if (!bookingId && !requestedListingId) return NextResponse.json({ error: "listingId or bookingId is required." }, { status: 400 });
+
+    let listing;
+    let grossAmount: number;
+    let currency: string;
+    if (bookingId) {
+      const booking = await prisma.marketplaceBooking.findFirst({
+        where: { id: bookingId, requesterId: auth.userId },
+        include: { listing: { include: { seller: { select: { id: true, stripeConnectedAccount: true } } } } },
+      });
+      if (!booking || !booking.operatorConfirmedAt || !booking.quotedAmount || !booking.currency ||
+          (booking.quoteExpiresAt && booking.quoteExpiresAt <= new Date()) || booking.status !== "CONFIRMED") {
+        return NextResponse.json({ error: "A valid, unexpired operator-confirmed aviation quote is required before payment." }, { status: 409 });
+      }
+      listing = booking.listing;
+      grossAmount = Number(booking.quotedAmount);
+      currency = booking.currency.toLowerCase();
+    } else {
+      listing = await prisma.listing.findFirst({
+        where: { id: requestedListingId!, status: "ACTIVE" },
+        include: { seller: { select: { id: true, stripeConnectedAccount: true } } },
+      });
+      if (!listing || listing.price === null || listing.priceOnRequest) {
+        return NextResponse.json({ error: "This listing is not available for online checkout." }, { status: 404 });
+      }
+      grossAmount = Number(listing.price);
+      currency = listing.currency.toLowerCase();
     }
+    if (listing.status !== "ACTIVE") return NextResponse.json({ error: "This listing is no longer active." }, { status: 409 });
     if (listing.sellerId === auth.userId) return NextResponse.json({ error: "You cannot purchase your own listing." }, { status: 400 });
     const connected = listing.seller.stripeConnectedAccount;
     if (!connected || connected.onboardingStatus !== "ACTIVE" || connected.transfersCapability !== "ACTIVE") {
       return NextResponse.json({ error: "The seller has not completed Stripe verification and payout activation." }, { status: 409 });
     }
 
-    const amountMinor = Math.round(Number(listing.price) * 100);
-    const currency = listing.currency.toLowerCase();
+    const amountMinor = Math.round(grossAmount * 100);
     if (!Number.isSafeInteger(amountMinor) || amountMinor < 50 || !/^[a-z]{3}$/.test(currency)) {
-      return NextResponse.json({ error: "Listing price or currency is not valid for Stripe checkout." }, { status: 400 });
+      return NextResponse.json({ error: "Listing amount or currency is not valid for Stripe Checkout." }, { status: 400 });
     }
     const commissionMinor = platformCommission(amountMinor);
     const sellerNetMinor = amountMinor - commissionMinor;
@@ -43,14 +64,16 @@ export async function POST(req: NextRequest) {
 
     const prior = await prisma.marketplacePayment.findUnique({ where: { idempotencyKey } });
     if (prior) {
-      if (prior.buyerId !== auth.userId || prior.listingId !== listingId) return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
+      if (prior.buyerId !== auth.userId || (bookingId ? prior.bookingId !== bookingId : prior.listingId !== listing.id)) {
+        return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
+      }
       return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 200 });
     }
 
     const payment = await prisma.marketplacePayment.create({
       data: {
-        listingId, buyerId: auth.userId, sellerId: listing.sellerId, currency,
-        amountMinor, commissionMinor, sellerNetMinor, idempotencyKey, status: "CHECKOUT_PENDING",
+        listingId: listing.id, buyerId: auth.userId, sellerId: listing.sellerId, bookingId,
+        currency, amountMinor, commissionMinor, sellerNetMinor, idempotencyKey, status: "CHECKOUT_PENDING",
       },
     });
     const appUrl = process.env.APP_URL;
