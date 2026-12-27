@@ -94,7 +94,7 @@ export default function TransparencyPage() {
   const seriesData = data?.series.map((s) => ({ ...s, label: formatMonth(s.month, locale) })) ?? [];
 
   return (
-    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter duskvorn-public-page">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
         {/* Hero */}
         <section className="relative bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-20 px-4">
