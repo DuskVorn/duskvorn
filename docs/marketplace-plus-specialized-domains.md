@@ -79,3 +79,52 @@ Build a dedicated aircraft/jet vertical rather than treating an aircraft as a ca
 - Do not make payments, escrow, reservations, flight bookings, financing approvals, certificate authenticity or vehicle/property verification claims until their workflows and providers are explicitly implemented and verified.
 - Do not deploy schema changes to production as part of an unreviewed branch.
 - Do not merge a phase with failing required checks or unverified native builds.
+
+
+## Expanded product requirements confirmed by product owner
+
+The following are explicit acceptance requirements for the implementation. They are product scope, not a statement that the features are already available.
+
+### Automotive — complete vehicle marketplace
+
+- Make, model, trim/variant, first registration, model year, mileage and vehicle condition.
+- Transmission, drivetrain, fuel/energy, engine displacement, power, emissions, consumption, body style and equipment.
+- Electric/hybrid data: battery capacity, usable capacity when known, WLTP/rated range, charging capability and charging connector where applicable.
+- Asking price, currency, price-on-request, leasing/financing offer details and clear disclosure that estimates are not lender approvals.
+- Private seller/dealer, dealer inventory, location/radius, photo/video, favorites, side-by-side comparison, saved searches, alerts and listing history.
+- Search filters must be category-specific and query the typed automotive fields, not scrape values from titles/descriptions.
+
+### Real estate — complete property marketplace
+
+- Explicit transaction intent: buy, sell or rent; rent period and availability where relevant.
+- Property type, living area, plot area, room count, bedrooms, bathrooms, construction year, condition, floor, total floors, parking and energy/heating facts where applicable.
+- Price, recurring rent/charges and deposit where relevant, currency, price-on-request and agency/private seller identity.
+- Geospatial map search, map pin/coordinates, neighborhood context with source attribution, floor-plan documents, photo galleries and virtual-tour media.
+- Mortgage calculator with editable assumptions (purchase price, down payment, interest rate, term, fees/taxes where configured), clearly labeled as an estimate and not a bank offer or approval.
+- Viewing requests with preferred time windows, seller/agency response and confirmed/cancelled status; do not imply a visit is booked until the owner confirms it.
+
+### Diamonds — complete diamond trading marketplace
+
+- Natural or laboratory-grown, shape, carat, color, clarity, cut grade, polish, symmetry, fluorescence, measurements, proportions and treatments/disclosures where known.
+- Certificate issuer, certificate number, report date and verification state. GIA/IGI lookup must be performed through an authorized/official source before displaying independently verified status; user-entered numbers remain unverified.
+- High-resolution imagery, 360-degree media, supplier identity and professional/B2B account context.
+- Structured search, filter, side-by-side comparison, quote requests, buyer-supplier messaging, reservation inquiry and transaction status.
+- Preserve distinctions between seller-provided data, document evidence and independently verified certificate data.
+
+### Private aviation — sale, charter and booking workflow
+
+- Separate offer modes: aircraft for sale, charter flight/empty-leg offer and operator-managed availability. Never mix aircraft sale price with charter hourly/route pricing.
+- Aircraft manufacturer, model/variant, year, range, passenger capacity, cabin configuration, baggage capacity, speed and airport/base details where provided.
+- Operator/seller identity, operating region, fleet/aircraft association, availability windows, route/origin/destination for charter requests and quote-on-request.
+- Booking workflow: availability inquiry → operator review → quote → customer acceptance → operator confirmation → booking status. Include cancellation/decline/expiry states and an auditable event history.
+- A request is not a confirmed reservation until the operator confirms it. Payment, deposits, cancellation fees, live aircraft tracking, flight dispatch, regulatory checks and real-time fleet integrations require explicit implementation and provider/legal review.
+- Distinguish self-reported operator/aircraft details from evidence-backed verification. Never imply that listing a jet proves airworthiness, insurance, operator authorization or flight availability.
+
+### Shared discovery and trust features
+
+- Category-specific search facets, sort options, saved searches and alerts; compare only like-for-like attributes and clearly show missing data.
+- Seller/operator profiles, listing inventory, favorites, inquiry threads, quote/viewing/booking requests and status notifications must reference the same canonical listing ID.
+- Server-side validation and authorization for every transition; idempotent request/confirmation operations to prevent duplicate bookings or quote requests.
+- Audit trail for material listing edits, moderation decisions, certificate verification events and booking status changes.
+- Currency and unit normalization for comparisons, while retaining original seller-entered values and clearly labeling conversions.
+- No fabricated ratings, certifications, availability, neighborhood facts, vehicle history, mortgage approvals or operator credentials.
