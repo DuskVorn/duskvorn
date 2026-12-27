@@ -827,7 +827,7 @@ export default function SettingsPage() {
                   <button
                     type="submit"
                     disabled={updatingUsername || (usernameCooldown !== null && usernameCooldown > 0)}
-                    className={buttonClasses({ variant: "secondary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", fullWidth: true })}
                   >
                     {updatingUsername ? t("settings.updating") : t("settings.changeUsername")}
                   </button>
@@ -1182,7 +1182,7 @@ export default function SettingsPage() {
                   <button
                     type="submit"
                     disabled={updatingProfile}
-                    className={buttonClasses({ variant: "secondary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", fullWidth: true })}
                   >
                     {updatingProfile ? t("settings.saving") : t("settings.updateProfile")}
                   </button>
@@ -1242,7 +1242,7 @@ export default function SettingsPage() {
                   <button
                     type="submit"
                     disabled={updatingPassword}
-                    className={buttonClasses({ variant: "secondary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", fullWidth: true })}
                   >
                     {updatingPassword ? t("settings.updating") : t("settings.changePassword")}
                   </button>
@@ -1318,7 +1318,7 @@ export default function SettingsPage() {
                   <button
                     type="submit"
                     disabled={updatingPrivacy}
-                    className={buttonClasses({ variant: "secondary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", fullWidth: true })}
                   >
                     {updatingPrivacy ? t("settings.saving") : t("settings.updatePrivacy")}
                   </button>
@@ -1518,7 +1518,7 @@ export default function SettingsPage() {
                   <button
                     type="submit"
                     disabled={updatingWallet}
-                    className={buttonClasses({ variant: "secondary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", fullWidth: true })}
                   >
                     {updatingWallet ? t("settings.saving") : t("settings.saveWallet")}
                   </button>
