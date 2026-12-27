@@ -146,3 +146,98 @@
   border-radius: 14px !important;
   padding: clamp(1.25rem, 3vw, 2rem) !important;
 }
+
+
+/* Theme-aware tokens: light is the default; the app's .dark class opts into dark. */
+.duskvorn-public-page,
+.duskvorn-contact-page {
+  --dv-page-bg: #f6f7f9;
+  --dv-card-bg: #ffffff;
+  --dv-border: #d9dee7;
+  --dv-muted: #566174;
+  --dv-text: #172033;
+  color: var(--dv-text);
+  background-color: var(--dv-page-bg);
+}
+.dark .duskvorn-public-page,
+.dark .duskvorn-contact-page {
+  --dv-page-bg: #050505;
+  --dv-card-bg: #101318;
+  --dv-border: #29313d;
+  --dv-muted: #a1a8b3;
+  --dv-text: #f5f5f5;
+  color: var(--dv-text);
+  background-color: var(--dv-page-bg);
+}
+.duskvorn-public-page :is(h2,h3,h4,h5,h6),
+.duskvorn-contact-page :is(h2,h3,h4,h5,h6) {
+  color: var(--dv-text);
+}
+.duskvorn-public-page :is(p,li,label,small),
+.duskvorn-contact-page :is(p,li,label,small) {
+  color: var(--dv-muted);
+}
+.duskvorn-public-page :is(article,.rounded-xl,.rounded-2xl,.rounded-lg),
+.duskvorn-contact-page :is(article,.rounded-xl,.rounded-2xl,.rounded-lg) {
+  background-color: var(--dv-card-bg);
+  border-color: var(--dv-border);
+}
+.duskvorn-public-page > section:first-child,
+.duskvorn-public-page > div:first-child > section:first-child {
+  background-color: var(--dv-page-bg) !important;
+  background-image:
+    linear-gradient(rgba(100,116,139,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,116,139,.07) 1px, transparent 1px) !important;
+  border-bottom-color: var(--dv-border);
+}
+.dark .duskvorn-public-page > section:first-child,
+.dark .duskvorn-public-page > div:first-child > section:first-child {
+  background-color: #050505 !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) !important;
+  border-bottom-color: #20242b;
+}
+.duskvorn-public-page > section:first-child p,
+.duskvorn-public-page > div:first-child > section:first-child p,
+.duskvorn-contact-page > div:first-child p {
+  color: var(--dv-muted) !important;
+}
+.duskvorn-contact-page > div:first-child {
+  background-color: var(--dv-page-bg);
+  background-image:
+    linear-gradient(rgba(100,116,139,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,116,139,.07) 1px, transparent 1px);
+  border-bottom-color: var(--dv-border);
+}
+.dark .duskvorn-contact-page > div:first-child {
+  background-color: #050505;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  border-bottom-color: #20242b;
+}
+.duskvorn-contact-page > div:nth-child(2) > div {
+  background: var(--dv-card-bg) !important;
+  border-color: var(--dv-border) !important;
+}
+.duskvorn-public-page .text-gray-600,
+.duskvorn-public-page .text-gray-700,
+.duskvorn-public-page .text-gray-500,
+.duskvorn-contact-page .text-gray-600,
+.duskvorn-contact-page .text-gray-700,
+.duskvorn-contact-page .text-gray-500 {
+  color: var(--dv-muted) !important;
+}
+.duskvorn-public-page .text-gray-900,
+.duskvorn-contact-page .text-gray-900 {
+  color: var(--dv-text) !important;
+}
+.duskvorn-public-page .text-white,
+.duskvorn-contact-page .text-white {
+  color: var(--dv-text);
+}
+.dark .duskvorn-public-page .text-white,
+.dark .duskvorn-contact-page .text-white {
+  color: #f5f5f5;
+}
