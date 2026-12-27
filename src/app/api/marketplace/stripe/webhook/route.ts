@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { stripeRequest, verifyStripeSignature } from "@/lib/stripe-connect";
+import { verifyStripeSignature } from "@/lib/stripe-connect";
 
 type StripeEvent = { id: string; type: string; data: { object: any } };
 
@@ -25,9 +25,13 @@ export async function POST(req: NextRequest) {
     if (typeof paymentId === "string") {
       if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
         const pi = typeof obj.payment_intent === "string" ? obj.payment_intent : obj.payment_intent?.id;
-        await prisma.marketplacePayment.updateMany({
-          where: { id: paymentId, status: { in: ["CHECKOUT_PENDING", "PAID"] } },
+        const payment = await prisma.marketplacePayment.update({
+          where: { id: paymentId },
           data: { status: "PAID", stripePaymentIntentId: pi ?? undefined, paidAt: new Date() },
+          select: { bookingId: true },
+        });
+        if (payment.bookingId) await prisma.marketplaceBooking.update({
+          where: { id: payment.bookingId }, data: { paymentStatus: "PAID", paidAt: new Date(), paymentProvider: "STRIPE" },
         });
       } else if (event.type === "checkout.session.async_payment_succeeded") {
         const pi = typeof obj.payment_intent === "string" ? obj.payment_intent : obj.payment_intent?.id;
@@ -37,9 +41,13 @@ export async function POST(req: NextRequest) {
         });
       } else if (event.type === "payment_intent.succeeded") {
         const latestCharge = typeof obj.latest_charge === "string" ? obj.latest_charge : obj.latest_charge?.id;
-        await prisma.marketplacePayment.updateMany({
-          where: { id: paymentId, status: { in: ["CHECKOUT_PENDING", "PAID"] } },
+        const payment = await prisma.marketplacePayment.update({
+          where: { id: paymentId },
           data: { status: "PAID", stripePaymentIntentId: obj.id, stripeChargeId: latestCharge ?? undefined, paidAt: new Date() },
+          select: { bookingId: true },
+        });
+        if (payment.bookingId) await prisma.marketplaceBooking.update({
+          where: { id: payment.bookingId }, data: { paymentStatus: "PAID", paidAt: new Date(), paymentProvider: "STRIPE" },
         });
       } else if (event.type === "payment_intent.payment_failed") {
         await prisma.marketplacePayment.updateMany({
