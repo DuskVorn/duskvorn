@@ -290,7 +290,7 @@ jobs:
       # comment on android:autoVerify). Safe to print: unlike the keystore
       # passwords or the .jks file itself, this is meant to be published.
       - name: Print release certificate fingerprint (for assetlinks.json)
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
