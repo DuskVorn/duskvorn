@@ -404,6 +404,7 @@ model User {
   posts    Post[]
   comments Comment[]
   marketplaceBookings MarketplaceBooking[] @relation("MarketplaceBookingRequester")
+  marketplaceBookingEvents MarketplaceBookingEvent[] @relation("MarketplaceBookingEventActor")
 
   following Follow[] @relation("Following")
   followers Follow[] @relation("Followers")
@@ -3888,8 +3889,28 @@ model MarketplaceBooking {
   paidAt                   DateTime?
   idempotencyKey            String   @unique
   createdAt                DateTime @default(now())
+  events                   MarketplaceBookingEvent[]
   updatedAt                DateTime @updatedAt
   @@index([listingId, status])
   @@index([requesterId, createdAt])
   @@index([requestedStartAt, requestedEndAt])
+}
+
+
+// Append-only lifecycle audit. Each state transition is recorded in the same
+// database transaction as the booking update; never treat a request as confirmed.
+model MarketplaceBookingEvent {
+  id          String   @id @default(cuid())
+  bookingId   String
+  booking     MarketplaceBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actorId     String?
+  actor       User?    @relation("MarketplaceBookingEventActor", fields: [actorId], references: [id], onDelete: SetNull)
+  eventType   String
+  fromStatus  String?
+  toStatus    String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([bookingId, createdAt])
+  @@index([actorId, createdAt])
 }
