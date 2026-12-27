@@ -179,6 +179,7 @@ jobs:
       # Never echo $ANDROID_KEYSTORE_BASE64, the passwords, or the decoded
       # keystore's contents anywhere in this script.
       - name: Configure release signing
+        if: github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
