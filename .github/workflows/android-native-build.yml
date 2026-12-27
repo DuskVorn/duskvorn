@@ -1,9 +1,8 @@
 name: Native Android App Build
 
-# Builds the DuskVorn native Android app (android-native/) - the
-# genuine Kotlin/Jetpack Compose app that is replacing the Capacitor
-# WebView shell (android/), which its own separate workflow
-# (android-release.yml) continues to build unchanged.
+# Builds the sole supported DuskVorn Android application:
+# the Kotlin/Jetpack Compose app in android-native/. The legacy
+# Capacitor Android shell has been removed.
 #
 # Two jobs: a debug APK on every change and a release .aab for DuskVorn's
 # new independent Play listing, starting with internal testing. Release
