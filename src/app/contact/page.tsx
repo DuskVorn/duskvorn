@@ -32,7 +32,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-12 md:py-20 text-gray-800 dark:text-gray-200">
+    <div className="min-h-screen w-full text-gray-800 dark:text-gray-200 duskvorn-public-page duskvorn-contact-page">
       {/* ─── Header ─── */}
       <div className="text-center mb-10">
         <div className="flex justify-center mb-6">

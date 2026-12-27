@@ -12,7 +12,7 @@ export default function ChildSafetyStandardsPage() {
   const safetySections = CHILD_SAFETY_SECTIONS[language as keyof typeof CHILD_SAFETY_SECTIONS] ?? CHILD_SAFETY_SECTIONS.en;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter duskvorn-public-page">
       <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed to-duskvorn-deepBlack py-16 sm:py-20 px-4">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-duskvorn-red/20 rounded-full blur-3xl" />
