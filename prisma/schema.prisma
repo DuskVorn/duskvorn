@@ -3687,6 +3687,7 @@ model AutomotiveMake {
   countryCode String?
   isActive  Boolean  @default(true)
   models    AutomotiveModel[]
+  listingDetails AutomotiveListingDetails[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([name])
@@ -3699,6 +3700,7 @@ model AutomotiveModel {
   name      String
   slug      String
   generations AutomotiveGeneration[]
+  listingDetails AutomotiveListingDetails[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@unique([makeId, slug])
@@ -3713,6 +3715,7 @@ model AutomotiveGeneration {
   startYear Int?
   endYear   Int?
   variants  AutomotiveVariant[]
+  listingDetails AutomotiveListingDetails[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([modelId, startYear, endYear])
@@ -3729,6 +3732,7 @@ model AutomotiveVariant {
   powerKw      Int?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  listingDetails AutomotiveListingDetails[]
   @@index([generationId, name])
 }
 
@@ -3737,9 +3741,13 @@ model AutomotiveListingDetails {
   listingId       String   @unique
   listing         Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
   makeId          String?
+  make            AutomotiveMake? @relation(fields: [makeId], references: [id], onDelete: SetNull)
   modelId         String?
+  model           AutomotiveModel? @relation(fields: [modelId], references: [id], onDelete: SetNull)
   generationId    String?
+  generation      AutomotiveGeneration? @relation(fields: [generationId], references: [id], onDelete: SetNull)
   variantId       String?
+  variant         AutomotiveVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
   registrationYear Int?
   mileageKm       Int?
   condition       String?
