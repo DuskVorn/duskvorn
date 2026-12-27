@@ -55,7 +55,7 @@ async function verifyAndConsume(adminMfaId: string, encryptedSecret: string, cod
   }
 
   const normalized = code.trim().toUpperCase();
-  if (!/^[A-F0-9]{8}-[A-F0-9]{8}$/.test(normalized)) return false;
+  if (!/^[A-F0-9]{4}(?:-[A-F0-9]{4}){3}$/.test(normalized)) return false;
   const consumed = await prisma.adminMfaRecoveryCode.updateMany({
     where: { adminMfaId, codeHash: hashRecoveryCode(normalized), usedAt: null },
     data: { usedAt: new Date() },
