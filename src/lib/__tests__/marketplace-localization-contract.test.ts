@@ -12,7 +12,7 @@ import { SUPPORTED_LANGUAGES, translations } from "@/lib/translations";
 function extractQuotedValues(source: string, pattern: RegExp, label: string): string[] {
   const block = source.match(pattern)?.[1];
   if (!block) throw new Error(`Could not find ${label} category declaration`);
-  return [...block.matchAll(/"([A-Z_]+)"/g)].map((match) => match[1]);
+  return Array.from(block.matchAll(/"([A-Z_]+)"/g), (match) => match[1]);
 }
 
 describe("Market Plus localization contract", () => {
