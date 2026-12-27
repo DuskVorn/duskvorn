@@ -405,6 +405,7 @@ model User {
   comments Comment[]
   marketplaceBookings MarketplaceBooking[] @relation("MarketplaceBookingRequester")
   marketplaceBookingEvents MarketplaceBookingEvent[] @relation("MarketplaceBookingEventActor")
+  marketplaceSearchAlerts MarketplaceSearchAlert[]
 
   following Follow[] @relation("Following")
   followers Follow[] @relation("Followers")
@@ -3913,4 +3914,22 @@ model MarketplaceBookingEvent {
 
   @@index([bookingId, createdAt])
   @@index([actorId, createdAt])
+}
+
+
+// Saved marketplace filters. Alerts are preferences only; delivery is handled
+// by a separately configured notification worker and respects user settings.
+model MarketplaceSearchAlert {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  domain      String
+  filters     Json
+  isActive    Boolean  @default(true)
+  lastMatchedAt DateTime?
+  lastNotifiedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, domain, isActive])
 }
