@@ -2582,7 +2582,7 @@ export default function ProfilePage(
                 emptyStateMap[
                   activeTab as Exclude<
                     TabType,
-                    "analytics"
+                    "analytics" | "market"
                   >
                 ]
               }
