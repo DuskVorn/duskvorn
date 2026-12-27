@@ -764,7 +764,7 @@ export default function SettingsPage() {
                   <button
                     type="submit"
                     disabled={updatingEmail}
-                    className={buttonClasses({ variant: "secondary", fullWidth: true })}
+                    className={buttonClasses({ variant: "primary", fullWidth: true })}
                   >
                     {updatingEmail ? t("settings.sending") : t("settings.sendVerificationEmail")}
                   </button>
