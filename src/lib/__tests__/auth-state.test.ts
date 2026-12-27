@@ -9,7 +9,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 const findUnique = vi.fn();
 
 vi.mock("../db", () => ({
-  prisma: { user: { findUnique: (...args: unknown[]) => findUnique(...args) } },
+  prisma: { user: { findUnique: (...args: unknown[]) => findUnique(...args) }, adminMfa: { findUnique: vi.fn().mockResolvedValue(null) } },
 }));
 
 const getTokenMock = vi.fn();

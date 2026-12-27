@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { getServerSession, type Session } from "next-auth";
 import { getToken, type JWT } from "next-auth/jwt";
 import { authOptions } from "./auth";
 import { prisma } from "./db";
+import { ADMIN_STEP_UP_COOKIE, verifyAdminStepUpToken } from "./admin-mfa";
 import {
   applyAuthStateToToken,
   getUserAuthState,
@@ -93,6 +95,28 @@ async function requireRole(allowed: (state: UserAuthState) => boolean): Promise<
   if (!state.exists) return unauthorized();
   if (state.banned) return forbidden("Account banned");
   if (!allowed(state)) return forbidden();
+
+  // MFA is enforced for administrators only after successful enrollment.
+  // Existing administrators retain access until they opt in; once enabled,
+  // every requireAdmin()-protected API requires a short-lived, signed step-up cookie.
+  if (isAdminState(state)) {
+    const enrollment = await prisma.adminMfa.findUnique({
+      where: { userId: auth.userId },
+      select: { enabledAt: true },
+    });
+    if (enrollment?.enabledAt) {
+      const jar = await cookies();
+      if (!verifyAdminStepUpToken(jar.get(ADMIN_STEP_UP_COOKIE)?.value, auth.userId)) {
+        return {
+          ok: false,
+          response: NextResponse.json(
+            { error: "Administrator MFA verification required", code: "ADMIN_MFA_REQUIRED" },
+            { status: 403 }
+          ),
+        };
+      }
+    }
+  }
 
   return { ok: true, session: auth.session, userId: auth.userId, state };
 }

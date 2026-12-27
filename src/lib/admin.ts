@@ -1,8 +1,10 @@
 import { getServerSession, type Session } from "next-auth";
+import { cookies } from "next/headers";
 import { authOptions } from "./auth";
 import { NextResponse } from "next/server";
 import { getUserAuthState, isAdminState, isModeratorState } from "./auth-state";
 import { prisma } from "./db";
+import { ADMIN_STEP_UP_COOKIE, verifyAdminStepUpToken } from "./admin-mfa";
 
 // Explicit discriminated union return type. Without this, TypeScript
 // widens the `authorized: true/false` literals to plain `boolean` on
@@ -36,6 +38,26 @@ async function checkRole(allowed: (state: Awaited<ReturnType<typeof getUserAuthS
   }
 
   if (allowed(state)) {
+    // Enrolled administrators must complete a recent second-factor check
+    // before any route guarded by this shared admin helper can proceed.
+    if (isAdminState(state)) {
+      const enrollment = await prisma.adminMfa.findUnique({
+        where: { userId: session.user.id },
+        select: { enabledAt: true },
+      });
+      if (enrollment?.enabledAt) {
+        const jar = await cookies();
+        if (!verifyAdminStepUpToken(jar.get(ADMIN_STEP_UP_COOKIE)?.value, session.user.id)) {
+          return {
+            authorized: false,
+            response: NextResponse.json(
+              { error: "Administrator MFA verification required", code: "ADMIN_MFA_REQUIRED" },
+              { status: 403 }
+            ),
+          };
+        }
+      }
+    }
     return { authorized: true, session };
   }
 
