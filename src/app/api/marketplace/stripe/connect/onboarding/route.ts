@@ -4,10 +4,10 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { requireActiveUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
-import { stripeRequest } from "@/lib/stripe-connect";
+import { stripeV2Request } from "@/lib/stripe-connect";
 
-type StripeAccount = { id: string; details_submitted?: boolean; payouts_enabled?: boolean; requirements?: { currently_due?: string[] } };
-type StripeAccountLink = { url: string; expires_at: number };
+type StripeV2Account = { id: string };
+type StripeV2AccountLink = { url: string; expires_at?: number };
 
 export async function POST(req: NextRequest) {
   const auth = await requireActiveUser();
@@ -20,8 +20,9 @@ export async function POST(req: NextRequest) {
     });
     if (!user) return NextResponse.json({ error: "User not found." }, { status: 404 });
     const country = typeof body?.countryCode === "string" ? body.countryCode.toUpperCase() : "";
-    const businessType = body?.businessType === "company" ? "company" : body?.businessType === "individual" ? "individual" : "";
-    if (!country || !/^[A-Z]{2}$/.test(country) || !businessType) {
+    const entityType = body?.businessType === "company" ? "company"
+      : body?.businessType === "individual" ? "individual" : "";
+    if (!country || !/^[A-Z]{2}$/.test(country) || !entityType) {
       return NextResponse.json({ error: "Provide the seller's legal country and businessType (individual or company)." }, { status: 400 });
     }
     if (user.stripeConnectedAccount && user.stripeConnectedAccount.countryCode !== country) {
@@ -30,29 +31,50 @@ export async function POST(req: NextRequest) {
 
     let accountId = user.stripeConnectedAccount?.stripeAccountId;
     if (!accountId) {
-      const form = new URLSearchParams();
-      form.set("type", "express");
-      form.set("country", country);
-      form.set("email", user.email);
-      form.set("business_type", businessType);
-      form.set("capabilities[transfers][requested]", "true");
-      form.set("metadata[duskvorn_user_id]", user.id);
-      const account = await stripeRequest<StripeAccount>("/accounts", form, `connect-account-${user.id}`);
+      const account = await stripeV2Request<StripeV2Account>("/core/accounts", {
+        contact_email: user.email,
+        display_name: user.name || user.email,
+        dashboard: "express",
+        identity: { country: country.toLowerCase(), entity_type: entityType },
+        configuration: {
+          recipient: {
+            capabilities: {
+              stripe_balance: { stripe_transfers: { requested: true } },
+            },
+          },
+        },
+        defaults: {
+          responsibilities: {
+            fees_collector: "application",
+            losses_collector: "application",
+          },
+        },
+        metadata: { duskvorn_user_id: user.id },
+      }, `connect-account-v2-${user.id}`);
       accountId = account.id;
       await prisma.stripeConnectedAccount.create({
         data: { userId: user.id, stripeAccountId: account.id, countryCode: country },
       });
     }
 
-    const linkForm = new URLSearchParams();
-    linkForm.set("account", accountId);
-    linkForm.set("refresh_url", `${process.env.APP_URL}/marketplace/seller/payments?onboarding=refresh`);
-    linkForm.set("return_url", `${process.env.APP_URL}/marketplace/seller/payments?onboarding=return`);
-    linkForm.set("type", "account_onboarding");
-    const link = await stripeRequest<StripeAccountLink>("/account_links", linkForm);
-    return NextResponse.json({ url: link.url, expiresAt: link.expires_at, status: "ONBOARDING_REQUIRED" });
+    const appUrl = process.env.APP_URL;
+    if (!appUrl || !/^https:\/\//.test(appUrl)) {
+      return NextResponse.json({ error: "APP_URL must be configured as a canonical HTTPS origin." }, { status: 503 });
+    }
+    const link = await stripeV2Request<StripeV2AccountLink>("/core/account_links", {
+      account: accountId,
+      use_case: {
+        type: "account_onboarding",
+        account_onboarding: {
+          configurations: ["recipient"],
+          refresh_url: `${appUrl}/marketplace/seller/payments?onboarding=refresh`,
+          return_url: `${appUrl}/marketplace/seller/payments?onboarding=return`,
+        },
+      },
+    });
+    return NextResponse.json({ url: link.url, expiresAt: link.expires_at ?? null, status: "ONBOARDING_REQUIRED" });
   } catch (error) {
-    console.error("Stripe Connect onboarding failed:", error);
+    console.error("Stripe Connect v2 onboarding failed:", error);
     return NextResponse.json({ error: "Unable to start Stripe seller onboarding." }, { status: 502 });
   }
 }
