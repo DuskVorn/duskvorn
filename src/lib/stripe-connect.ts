@@ -49,3 +49,18 @@ export function platformCommission(amountMinor: number): number {
   if (!Number.isInteger(bps) || bps < 0 || bps > 3000) throw new Error("MARKETPLACE_COMMISSION_BPS must be an integer between 0 and 3000");
   return Math.floor((amountMinor * bps) / 10_000);
 }
+
+
+export async function stripeRetrieve<T>(path: string): Promise<T> {
+  const response = await fetch(`${STRIPE_API}${path}`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${secret()}` },
+    cache: "no-store",
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    const message = typeof data?.error?.message === "string" ? data.error.message : "Stripe request failed";
+    throw new Error(`Stripe API ${response.status}: ${message}`);
+  }
+  return data as T;
+}
