@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "The aviation operator must confirm the booking before seller funds can be released." }, { status: 409 });
     }
     const connected = payment.seller.stripeConnectedAccount;
-    if (!connected || connected.transfersCapability !== "ACTIVE") {
+    if (!connected || connected.transfersCapability !== "ACTIVE" || !connected.payoutsEnabled) {
       return NextResponse.json({ error: "Seller transfer capability is not active." }, { status: 409 });
     }
     if (payment.stripeTransferId || payment.status === "RELEASED") {
