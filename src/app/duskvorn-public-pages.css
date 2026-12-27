@@ -87,14 +87,14 @@
   border-color: var(--dv-border);
 }
 .duskvorn-public-page .bg-white,
-.duskvorn-public-page .dark\\:bg-duskvorn-charcoal,
+.duskvorn-public-page .dark\:bg-duskvorn-charcoal,
 .duskvorn-public-page .bg-gray-50,
-.duskvorn-public-page .dark\\:bg-gray-800\\/50 {
+.duskvorn-public-page .dark\:bg-gray-800\/50 {
   background-color: var(--dv-card-bg);
 }
 .duskvorn-public-page .text-gray-600,
 .duskvorn-public-page .text-gray-700,
-.duskvorn-public-page .dark\\:text-gray-400 {
+.duskvorn-public-page .dark\:text-gray-400 {
   color: var(--dv-muted);
 }
 .duskvorn-public-page .text-duskvorn-red { color: #ff3038; }
