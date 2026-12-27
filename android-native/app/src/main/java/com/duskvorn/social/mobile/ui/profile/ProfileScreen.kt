@@ -458,7 +458,7 @@ fun ProfileScreen(
                                 if (!tab.hasLoaded && tab.isLoading) {
                                     item { ProfileTabInitialLoading() }
                                 } else if (tab.failed && tab.listings.isEmpty()) {
-                                    item { ProfileEmptyState(stringResource(R.string.marketplace_report_failed)) }
+                                    item { ProfileEmptyState(stringResource(R.string.auth_err_try_again)) }
                                     item { TextButton(onClick = { viewModel.refreshSelectedTab() }) { Text(stringResource(R.string.action_retry)) } }
                                 } else if (tab.listings.isEmpty() && tab.hasLoaded) {
                                     item { ProfileEmptyState(stringResource(R.string.marketplace_no_listings_yet)) }
@@ -1403,7 +1403,7 @@ private fun profileTabLabel(tab: ProfileTab): String = when (tab) {
     ProfileTab.MEDIA -> stringResource(R.string.profile_media)
     ProfileTab.LIKES -> stringResource(R.string.profile_likes)
     ProfileTab.REPOSTS -> stringResource(R.string.profile_reposts)
-    ProfileTab.MARKET -> stringResource(R.string.marketplace_hero_title)
+    ProfileTab.MARKET -> stringResource(R.string.marketplace_my_listings)
     ProfileTab.ANALYTICS -> stringResource(R.string.profile_analytics)
 }
 
