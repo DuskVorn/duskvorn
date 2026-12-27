@@ -164,6 +164,7 @@ enum ListingCategory {
   LUXURY_HOTELS_RESORTS
   LUXURY_REAL_ESTATE
   WATCHES_JEWELRY
+  DIAMONDS
   OTHER_LUXURY
 }
 
@@ -2000,6 +2001,12 @@ model Listing {
   favorites ListingFavorite[]
   reports   Report[]
 
+  automotiveDetails AutomotiveListingDetails?
+  realEstateDetails RealEstateListingDetails?
+  diamondDetails DiamondListingDetails?
+  aircraftDetails AircraftListingDetails?
+  aviationBookings MarketplaceBooking[]
+
   @@index([sellerId])
   @@index([status])
   @@index([category])
@@ -3665,4 +3672,215 @@ model AdminMfaRecoveryCode {
   usedAt DateTime?
   createdAt DateTime @default(now())
   @@index([adminMfaId, usedAt])
+}
+
+
+// ─── Marketplace Plus: normalized specialist catalogs and listing facts ───
+// Listing remains the canonical owner, price, media, moderation and profile record.
+// These one-to-one detail records contain only category-specific attributes.
+
+model AutomotiveMake {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  countryCode String?
+  isActive  Boolean  @default(true)
+  models    AutomotiveModel[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([name])
+}
+
+model AutomotiveModel {
+  id        String   @id @default(cuid())
+  makeId    String
+  make      AutomotiveMake @relation(fields: [makeId], references: [id], onDelete: Cascade)
+  name      String
+  slug      String
+  generations AutomotiveGeneration[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([makeId, slug])
+  @@index([makeId, name])
+}
+
+model AutomotiveGeneration {
+  id        String   @id @default(cuid())
+  modelId   String
+  model     AutomotiveModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  name      String
+  startYear Int?
+  endYear   Int?
+  variants  AutomotiveVariant[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([modelId, startYear, endYear])
+}
+
+model AutomotiveVariant {
+  id           String   @id @default(cuid())
+  generationId String
+  generation   AutomotiveGeneration @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  name         String
+  fuelType     String?
+  transmission String?
+  bodyType     String?
+  powerKw      Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@index([generationId, name])
+}
+
+model AutomotiveListingDetails {
+  id              String   @id @default(cuid())
+  listingId       String   @unique
+  listing         Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  makeId          String?
+  modelId         String?
+  generationId    String?
+  variantId       String?
+  registrationYear Int?
+  mileageKm       Int?
+  condition       String?
+  fuelType        String?
+  transmission    String?
+  drivetrain      String?
+  bodyType        String?
+  engineDisplacementCc Int?
+  powerKw         Int?
+  consumptionL100Km Decimal? @db.Decimal(8, 2)
+  co2GKm          Int?
+  batteryKwh      Decimal? @db.Decimal(8, 2)
+  electricRangeKm Int?
+  chargingPowerKw Decimal? @db.Decimal(8, 2)
+  leasingAvailable Boolean @default(false)
+  financingAvailable Boolean @default(false)
+  sellerType      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  @@index([makeId, modelId])
+  @@index([registrationYear, mileageKm])
+  @@index([fuelType, transmission])
+  @@index([electricRangeKm])
+}
+
+model RealEstateListingDetails {
+  id                String   @id @default(cuid())
+  listingId         String   @unique
+  listing           Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  transactionType   String
+  propertyType      String
+  livingAreaSqm     Decimal? @db.Decimal(10, 2)
+  plotAreaSqm       Decimal? @db.Decimal(12, 2)
+  roomCount         Decimal? @db.Decimal(5, 2)
+  bedroomCount      Int?
+  bathroomCount     Int?
+  constructionYear  Int?
+  condition         String?
+  floor             Int?
+  totalFloors       Int?
+  parkingSpaces     Int?
+  heatingType       String?
+  energyRating      String?
+  monthlyCharges    Decimal? @db.Decimal(18, 2)
+  depositAmount     Decimal? @db.Decimal(18, 2)
+  availableFrom     DateTime?
+  latitude          Decimal? @db.Decimal(10, 7)
+  longitude         Decimal? @db.Decimal(10, 7)
+  floorPlanUrls     String[] @default([])
+  virtualTourUrl    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  @@index([transactionType, propertyType])
+  @@index([livingAreaSqm, roomCount])
+  @@index([latitude, longitude])
+}
+
+model DiamondListingDetails {
+  id                  String   @id @default(cuid())
+  listingId           String   @unique
+  listing             Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  originType          String
+  shape               String
+  carat               Decimal  @db.Decimal(8, 3)
+  colorGrade          String?
+  clarityGrade        String?
+  cutGrade            String?
+  polishGrade         String?
+  symmetryGrade       String?
+  fluorescence        String?
+  lengthMm            Decimal? @db.Decimal(8, 3)
+  widthMm             Decimal? @db.Decimal(8, 3)
+  depthMm             Decimal? @db.Decimal(8, 3)
+  treatmentDisclosure String?  @db.Text
+  certificateIssuer   String?
+  certificateNumber   String?
+  certificateReportDate DateTime?
+  certificateStatus   String   @default("UNVERIFIED")
+  certificateVerifiedAt DateTime?
+  certificateEvidenceUrl String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  @@index([originType, shape])
+  @@index([carat, colorGrade, clarityGrade])
+  @@index([certificateIssuer, certificateNumber])
+}
+
+model AircraftListingDetails {
+  id                    String   @id @default(cuid())
+  listingId             String   @unique
+  listing               Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  offerType             String
+  manufacturer          String
+  model                 String
+  modelYear             Int?
+  passengerCapacity     Int?
+  rangeNm               Int?
+  cruiseSpeedKnots      Int?
+  baggageCapacityCuFt   Decimal? @db.Decimal(10, 2)
+  cabinConfiguration    String?  @db.Text
+  baseAirportIata       String?
+  operatingRegion       String?
+  operatorName          String?
+  operatorUserId        String?
+  availabilityNotes     String?  @db.Text
+  verificationStatus    String   @default("UNVERIFIED")
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  @@index([offerType, manufacturer, model])
+  @@index([passengerCapacity, rangeNm])
+  @@index([baseAirportIata])
+}
+
+// A booking request is not a confirmed booking until the operator confirms it.
+// Provider payment identifiers are reserved for a future verified payment integration.
+model MarketplaceBooking {
+  id                       String   @id @default(cuid())
+  listingId                String
+  listing                  Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  requesterId              String
+  requester                User     @relation("MarketplaceBookingRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  status                   String   @default("REQUESTED")
+  requestedStartAt         DateTime?
+  requestedEndAt           DateTime?
+  originAirportIata        String?
+  destinationAirportIata   String?
+  passengerCount           Int?
+  customerNotes            String?  @db.Text
+  quotedAmount             Decimal? @db.Decimal(18, 2)
+  currency                 String?
+  quoteExpiresAt           DateTime?
+  acceptedAt               DateTime?
+  operatorConfirmedAt      DateTime?
+  cancelledAt              DateTime?
+  paymentStatus            String   @default("NOT_STARTED")
+  paymentProvider          String?
+  providerCheckoutSessionId String? @unique
+  paidAt                   DateTime?
+  idempotencyKey            String   @unique
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  @@index([listingId, status])
+  @@index([requesterId, createdAt])
+  @@index([requestedStartAt, requestedEndAt])
 }
