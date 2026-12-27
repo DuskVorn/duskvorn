@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.duskvorn.social.mobile.data.ProfileRepository
+import com.duskvorn.social.mobile.network.ListingSummary
 import com.duskvorn.social.mobile.network.Post
 import com.duskvorn.social.mobile.network.PollVoteUser
 import com.duskvorn.social.mobile.network.UserPostStats
@@ -31,7 +32,7 @@ enum class MediaUploadTarget { AVATAR, BANNER }
 // signed-in user's own profile and which ProfileTabRow gates the same
 // way (its endpoint is session-scoped, so there is no other profile it
 // could ever describe).
-enum class ProfileTab { POSTS, REPLIES, MEDIA, LIKES, REPOSTS, ANALYTICS }
+enum class ProfileTab { POSTS, REPLIES, MEDIA, LIKES, REPOSTS, MARKET, ANALYTICS }
 
 data class ProfileTabPostsState(
     val posts: List<Post> = emptyList(),
@@ -53,6 +54,14 @@ data class ProfileRepliesState(
 // /user/posts/stats returns the 20 most recent posts and the totals
 // over exactly those), so it has no cursor and no endReached - unlike
 // every other tab's state.
+data class ProfileMarketState(
+    val listings: List<ListingSummary> = emptyList(),
+    val nextCursor: String? = null,
+    val isLoading: Boolean = false,
+    val hasLoaded: Boolean = false,
+    val failed: Boolean = false,
+)
+
 data class ProfileAnalyticsState(
     val stats: UserPostStats? = null,
     val isLoading: Boolean = false,
@@ -86,6 +95,7 @@ data class ProfileUiState(
     val likesTab: ProfileTabPostsState = ProfileTabPostsState(),
     val repostsTab: ProfileTabPostsState = ProfileTabPostsState(),
     val analyticsTab: ProfileAnalyticsState = ProfileAnalyticsState(),
+    val marketTab: ProfileMarketState = ProfileMarketState(),
     // PostCard.tsx computes post ownership per-post
     // (session.user.id === post.author.id), never from which profile
     // is being viewed - it has to, since a signed-in user's own posts
@@ -165,6 +175,7 @@ class ProfileViewModel(
                             likesTab = ProfileTabPostsState(),
                             repostsTab = ProfileTabPostsState(),
                             analyticsTab = ProfileAnalyticsState(),
+                            marketTab = ProfileMarketState(),
                         )
                     }
                     if (!isOwnProfile) {
@@ -207,6 +218,7 @@ class ProfileViewModel(
                 ProfileTab.MEDIA -> loadMedia(username, refresh = true)
                 ProfileTab.LIKES -> loadLikes(username, refresh = true)
                 ProfileTab.REPOSTS -> loadReposts(username, refresh = true)
+                ProfileTab.MARKET -> loadMarket(username, refresh = true)
                 ProfileTab.ANALYTICS -> loadAnalytics()
             }
         }
@@ -264,6 +276,7 @@ class ProfileViewModel(
             ProfileTab.MEDIA -> if (!_state.value.mediaTab.hasLoaded) loadMedia(username, refresh = true)
             ProfileTab.LIKES -> if (!_state.value.likesTab.hasLoaded) loadLikes(username, refresh = true)
             ProfileTab.REPOSTS -> if (!_state.value.repostsTab.hasLoaded) loadReposts(username, refresh = true)
+            ProfileTab.MARKET -> if (!_state.value.marketTab.hasLoaded) loadMarket(username, refresh = true)
             ProfileTab.ANALYTICS -> if (!_state.value.analyticsTab.hasLoaded) loadAnalytics()
         }
     }
@@ -292,9 +305,37 @@ class ProfileViewModel(
                 val tab = _state.value.repostsTab
                 if (!tab.isLoading && !tab.endReached && tab.nextCursor != null) loadReposts(username, refresh = false)
             }
+            ProfileTab.MARKET -> {
+                val tab = _state.value.marketTab
+                if (!tab.isLoading && tab.nextCursor != null) loadMarket(username, refresh = false)
+            }
             // Analytics is a single unpaginated snapshot (see
             // ProfileAnalyticsState) - there is nothing to continue.
             ProfileTab.ANALYTICS -> Unit
+        }
+    }
+
+    private fun loadMarket(username: String, refresh: Boolean) {
+        val current = _state.value.marketTab
+        if (current.isLoading) return
+        _state.update { it.copy(marketTab = it.marketTab.copy(isLoading = true, failed = false)) }
+        viewModelScope.launch {
+            repository.getUserListings(username, if (refresh) null else current.nextCursor)
+                .onSuccess { page ->
+                    _state.update { state ->
+                        val existing = if (refresh) emptyList() else state.marketTab.listings
+                        val known = existing.mapTo(mutableSetOf()) { it.id }
+                        state.copy(marketTab = ProfileMarketState(
+                            listings = existing + page.listings.filter { known.add(it.id) },
+                            nextCursor = page.nextCursor,
+                            isLoading = false,
+                            hasLoaded = true,
+                        ))
+                    }
+                }
+                .onFailure {
+                    _state.update { state -> state.copy(marketTab = state.marketTab.copy(isLoading = false, failed = true, hasLoaded = true)) }
+                }
         }
     }
 

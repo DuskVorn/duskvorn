@@ -12,6 +12,7 @@ import Foundation
 /// between two people. The iOS app therefore takes no payment and links
 /// to none, which is also what keeps it clear of App Store rule 3.1.1.
 protocol ListingsRepositoryProtocol: Sendable {
+    func profileListings(username: String, cursor: String?) async throws -> ListingPage
     func browse(_ query: ListingQuery, cursor: String?) async throws -> ListingPage
     func listing(id: String) async throws -> Listing
     func toggleFavorite(id: String) async throws -> Bool
@@ -101,6 +102,14 @@ struct ListingsRepository: ListingsRepositoryProtocol {
 
     init(client: ApiClient = .shared) {
         self.client = client
+    }
+
+    /// Profile inventory is fetched through the same access-controlled user route
+    /// used by web and Android; privacy, follow acceptance and block rules stay server-side.
+    func profileListings(username: String, cursor: String?) async throws -> ListingPage {
+        var parameters: [(String, String?)] = [("limit", "24")]
+        if let cursor { parameters.append(("cursor", cursor)) }
+        return try await client.send(Endpoint.get("users/\(Endpoint.segment(username))/listings", query: parameters))
     }
 
     /// Public browse: only `ACTIVE`, non-expired listings, cursor-paged.

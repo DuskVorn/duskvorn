@@ -22,6 +22,7 @@ import com.duskvorn.social.mobile.network.RepliesPage
 import com.duskvorn.social.mobile.network.RepostResponse
 import com.duskvorn.social.mobile.network.UpdatePostRequest
 import com.duskvorn.social.mobile.network.UserPostStats
+import com.duskvorn.social.mobile.network.UserListingsPage
 import com.duskvorn.social.mobile.network.UserProfile
 import com.duskvorn.social.mobile.network.buildFileMultipart
 import com.duskvorn.social.mobile.network.duskvornErrorMessage
@@ -54,6 +55,10 @@ class ProfileRepository {
 
     suspend fun getProfile(username: String): Result<UserProfile> = runCatching {
         ApiClient.usersApi.getProfile(username)
+    }
+
+    suspend fun getUserListings(username: String, cursor: String?): Result<UserListingsPage> = runCatching {
+        ApiClient.usersApi.getUserListings(username, cursor)
     }
 
     suspend fun getUserPosts(username: String, cursor: String?): Result<PostsPage> = runCatching {

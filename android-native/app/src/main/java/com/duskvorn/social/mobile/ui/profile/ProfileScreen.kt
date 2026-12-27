@@ -174,6 +174,7 @@ fun ProfileScreen(
         ProfileTab.MEDIA -> state.mediaTab.isLoading && state.mediaTab.hasLoaded
         ProfileTab.LIKES -> state.likesTab.isLoading && state.likesTab.hasLoaded
         ProfileTab.REPOSTS -> state.repostsTab.isLoading && state.repostsTab.hasLoaded
+        ProfileTab.MARKET -> state.marketTab.isLoading && state.marketTab.hasLoaded
         ProfileTab.ANALYTICS -> state.analyticsTab.isLoading && state.analyticsTab.hasLoaded
     }
     val pullRefreshState = rememberPullRefreshState(
@@ -451,6 +452,33 @@ fun ProfileScreen(
                                 if (tab.isLoading && tab.hasLoaded) {
                                     item { ProfileTabLoadingMore() }
                                 }
+                            }
+                            ProfileTab.MARKET -> {
+                                val tab = state.marketTab
+                                if (!tab.hasLoaded && tab.isLoading) {
+                                    item { ProfileTabInitialLoading() }
+                                } else if (tab.failed && tab.listings.isEmpty()) {
+                                    item { ProfileEmptyState(stringResource(R.string.auth_err_try_again)) }
+                                    item { TextButton(onClick = { viewModel.refreshSelectedTab() }) { Text(stringResource(R.string.action_retry)) } }
+                                } else if (tab.listings.isEmpty() && tab.hasLoaded) {
+                                    item { ProfileEmptyState(stringResource(R.string.marketplace_no_listings_yet)) }
+                                }
+                                items(tab.listings, key = { it.id }) { listing ->
+                                    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.lg, vertical = Spacing.sm)) {
+                                        Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceVariant) {
+                                            Column {
+                                                val imageUrl = listing.imageUrls.firstOrNull()
+                                                if (imageUrl != null) AsyncImage(model = imageUrl, contentDescription = listing.title, modifier = Modifier.fillMaxWidth().height(190.dp), contentScale = ContentScale.Crop)
+                                                Column(modifier = Modifier.padding(Spacing.md)) {
+                                                    Text(text = listing.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                                    Text(text = if (listing.priceOnRequest) stringResource(R.string.marketplace_price_on_request) else listing.price?.let { "$it ${listing.currency}" } ?: listing.currency, style = MaterialTheme.typography.titleSmall, color = DuskVornRed)
+                                                    listing.location?.takeIf { it.isNotBlank() }?.let { Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if (tab.isLoading && tab.hasLoaded) item { ProfileTabLoadingMore() }
                             }
                             ProfileTab.REPOSTS -> {
                                 val tab = state.repostsTab
@@ -1353,6 +1381,7 @@ private fun ProfileTabRow(
             add(ProfileTab.MEDIA)
             if (showLikesTab) add(ProfileTab.LIKES)
             add(ProfileTab.REPOSTS)
+            add(ProfileTab.MARKET)
             if (showAnalyticsTab) add(ProfileTab.ANALYTICS)
         }
     }
@@ -1374,6 +1403,7 @@ private fun profileTabLabel(tab: ProfileTab): String = when (tab) {
     ProfileTab.MEDIA -> stringResource(R.string.profile_media)
     ProfileTab.LIKES -> stringResource(R.string.profile_likes)
     ProfileTab.REPOSTS -> stringResource(R.string.profile_reposts)
+    ProfileTab.MARKET -> stringResource(R.string.marketplace_my_listings)
     ProfileTab.ANALYTICS -> stringResource(R.string.profile_analytics)
 }
 
