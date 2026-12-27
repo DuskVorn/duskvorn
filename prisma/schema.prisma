@@ -406,6 +406,7 @@ model User {
   marketplaceBookings MarketplaceBooking[] @relation("MarketplaceBookingRequester")
   marketplaceBookingEvents MarketplaceBookingEvent[] @relation("MarketplaceBookingEventActor")
   marketplaceSearchAlerts MarketplaceSearchAlert[]
+  stripeCustomer StripeCustomer?
   stripeConnectedAccount StripeConnectedAccount?
   marketplacePaymentsAsBuyer MarketplacePayment[] @relation("MarketplacePaymentBuyer")
   marketplacePaymentsAsSeller MarketplacePayment[] @relation("MarketplacePaymentSeller")
@@ -3939,6 +3940,19 @@ model MarketplaceSearchAlert {
   @@index([userId, domain, isActive])
 }
 
+
+// One platform Stripe Customer per DuskVorn user. This is separate from a
+// Connect account: customers pay DuskVorn; connected accounts receive eligible
+// seller/creator transfers. No payment-method or bank data is stored locally.
+model StripeCustomer {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId String   @unique
+  email            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
 
 // Stripe Connect recipient account. Never store bank account or identity documents here;
 // Stripe-hosted/embedded onboarding collects regulated seller information.
