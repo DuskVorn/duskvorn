@@ -1,9 +1,8 @@
 name: Native Android App Build
 
-# Builds the DuskVorn native Android app (android-native/) - the
-# genuine Kotlin/Jetpack Compose app that is replacing the Capacitor
-# WebView shell (android/), which its own separate workflow
-# (android-release.yml) continues to build unchanged.
+# Builds the sole supported DuskVorn Android application:
+# the Kotlin/Jetpack Compose app in android-native/. The legacy
+# Capacitor Android shell has been removed.
 #
 # Two jobs: a debug APK on every change and a release .aab for DuskVorn's
 # new independent Play listing, starting with internal testing. Release
@@ -120,16 +119,11 @@ jobs:
   release:
     name: Build release AAB
     runs-on: ubuntu-latest
-    # ⚠️ SECURITY: the release (signing) job runs ONLY for trusted
-    # triggers - a push to main or a manual workflow_dispatch - never
-    # for a pull_request. GitHub withholds repository secrets from PRs
-    # opened from a fork, but a PR from a branch in this same repository
-    # receives them, and this job used to run for every such PR: anyone
-    # able to open a same-repo PR could have modified this workflow (or
-    # the Gradle files it invokes) in that same PR to exfiltrate the
-    # production upload keystore. PRs still get the full debug-APK build
-    # job above as their end-to-end check.
-    if: github.event_name != 'pull_request'
+    # Build the release variant on pull requests WITHOUT exposing any
+    # signing material or OAuth configuration. This validates bundleRelease
+    # and the AAB manifest/package ID on every PR. Only trusted push/manual
+    # runs may access signing secrets and produce a signed upload artifact.
+    if: always()
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -185,6 +179,7 @@ jobs:
       # Never echo $ANDROID_KEYSTORE_BASE64, the passwords, or the decoded
       # keystore's contents anywhere in this script.
       - name: Configure release signing
+        if: github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -226,7 +221,7 @@ jobs:
       - name: Build release AAB
         working-directory: android-native
         env:
-          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          GOOGLE_WEB_CLIENT_ID: ${{ github.event_name == 'pull_request' && '' || secrets.GOOGLE_WEB_CLIENT_ID }}
         run: ./gradlew bundleRelease --no-daemon "-PGOOGLE_WEB_CLIENT_ID=$GOOGLE_WEB_CLIENT_ID"
 
       - name: Report signing status
@@ -295,7 +290,7 @@ jobs:
       # comment on android:autoVerify). Safe to print: unlike the keystore
       # passwords or the .jks file itself, this is meant to be published.
       - name: Print release certificate fingerprint (for assetlinks.json)
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}

@@ -2,10 +2,9 @@
 
 The native Swift / SwiftUI DuskVorn application.
 
-Sibling to `android-native/` (the native Android app) and independent of
-`ios/` (the Capacitor WebView shell that the web release tooling
-generates). This module does not read from, write to, or depend on either
-of those; CI asserts that.
+Sibling to `android-native/` (the native Android app). The repository
+contains only these native mobile projects; the legacy Capacitor
+platform shells have been removed.
 
 ## What it talks to
 

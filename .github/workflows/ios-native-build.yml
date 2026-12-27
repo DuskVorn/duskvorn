@@ -1,9 +1,8 @@
 name: Native iOS App Build
 
-# Builds the DuskVorn native iOS app (ios-native/) - the genuine
-# Swift/SwiftUI app being built alongside, and eventually replacing, the
-# Capacitor WebView shell (ios/), which is produced by the web release
-# tooling and is untouched by this workflow.
+# Builds the sole supported DuskVorn iOS application:
+# the native Swift/SwiftUI app in ios-native/. The legacy
+# Capacitor iOS shell has been removed.
 #
 # Completely independent of the Android pipelines. The path filters below
 # never match android-native/** or android/**, and this workflow shares no
