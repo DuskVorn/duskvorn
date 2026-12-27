@@ -49,6 +49,67 @@ describe("Market Plus localization contract", () => {
     }
   });
 
+  it("requires category and status labels in all 49 Android and iOS locale resources", () => {
+    const root = process.cwd();
+    const androidKeys = [
+      "marketplace_category_luxury_cars",
+      "marketplace_category_yachts_boats",
+      "marketplace_category_private_aircraft",
+      "marketplace_category_luxury_hotels_resorts",
+      "marketplace_category_luxury_real_estate",
+      "marketplace_category_watches_jewelry",
+      "marketplace_category_other_luxury",
+      "marketplace_status_draft",
+      "marketplace_status_pending_review",
+      "marketplace_status_active",
+      "marketplace_status_rejected",
+      "marketplace_status_sold",
+      "marketplace_status_expired",
+      "marketplace_status_removed",
+    ];
+    const iosKeys = [
+      "marketplace.categoryLuxuryCars",
+      "marketplace.categoryYachtsBoats",
+      "marketplace.categoryPrivateAircraft",
+      "marketplace.categoryLuxuryHotelsResorts",
+      "marketplace.categoryLuxuryRealEstate",
+      "marketplace.categoryWatchesJewelry",
+      "marketplace.categoryOtherLuxury",
+      "marketplace.statusDraft",
+      "marketplace.statusPendingReview",
+      "marketplace.statusActive",
+      "marketplace.statusRejected",
+      "marketplace.statusSold",
+      "marketplace.statusExpired",
+      "marketplace.statusRemoved",
+    ];
+
+    for (const { code } of SUPPORTED_LANGUAGES) {
+      const androidDirectory = code === "en" ? "values" : `values-${code}`;
+      const android = readFileSync(
+        resolve(root, "android-native/app/src/main/res", androidDirectory, "strings.xml"),
+        "utf8"
+      );
+      const ios = readFileSync(
+        resolve(root, "ios-native/DuskVorn/Resources", `${code}.lproj`, "Localizable.strings"),
+        "utf8"
+      );
+
+      for (const key of androidKeys) {
+        expect(
+          new RegExp(`<string\\s+name="${key}">\\s*[^<]+\\s*</string>`).test(android),
+          `Android ${code} is missing or has an empty ${key}`
+        ).toBe(true);
+      }
+      for (const key of iosKeys) {
+        expect(
+          new RegExp(`"${key}"\\s*=\\s*"[^"]+";`).test(ios),
+          `iOS ${code} is missing or has an empty ${key}`
+        ).toBe(true);
+      }
+    }
+  });
+
   it("keeps the API, Android and iOS category contracts identical", () => {
     const root = process.cwd();
     const api = readFileSync(resolve(root, "src/app/api/listings/route.ts"), "utf8");
