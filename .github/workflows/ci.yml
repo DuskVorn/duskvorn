@@ -119,6 +119,7 @@ jobs:
   test:
     name: Tests (with Postgres + Redis)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     services:
       postgres:
@@ -163,7 +164,8 @@ jobs:
           cache: npm
 
       - name: Install
-        run: npm ci
+        timeout-minutes: 15
+        run: npm ci --no-audit --no-fund --fetch-retries=3 --fetch-timeout=120000
 
       # `prisma migrate deploy` cannot build this schema from scratch:
       # the migration history has no baseline, so its earliest migration
