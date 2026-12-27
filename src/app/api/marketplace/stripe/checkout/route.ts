@@ -1,0 +1,81 @@
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+import { NextRequest, NextResponse } from "next/server";
+import { requireActiveUser } from "@/lib/auth-guards";
+import { prisma } from "@/lib/db";
+import { platformCommission, stripeRequest } from "@/lib/stripe-connect";
+
+type StripeSession = { id: string; url: string | null };
+
+export async function POST(req: NextRequest) {
+  const auth = await requireActiveUser();
+  if (!auth.ok) return auth.response;
+  const idempotencyKey = req.headers.get("idempotency-key")?.trim();
+  if (!idempotencyKey || idempotencyKey.length < 16 || idempotencyKey.length > 128) {
+    return NextResponse.json({ error: "A 16–128 character Idempotency-Key header is required." }, { status: 400 });
+  }
+  try {
+    const body = await req.json();
+    const listingId = typeof body?.listingId === "string" ? body.listingId : "";
+    if (!listingId) return NextResponse.json({ error: "listingId is required." }, { status: 400 });
+    const listing = await prisma.listing.findFirst({
+      where: { id: listingId, status: "ACTIVE" },
+      include: { seller: { select: { id: true, stripeConnectedAccount: true } } },
+    });
+    if (!listing || listing.price === null || listing.priceOnRequest) {
+      return NextResponse.json({ error: "This listing is not available for online checkout." }, { status: 404 });
+    }
+    if (listing.sellerId === auth.userId) return NextResponse.json({ error: "You cannot purchase your own listing." }, { status: 400 });
+    const connected = listing.seller.stripeConnectedAccount;
+    if (!connected || connected.onboardingStatus !== "ACTIVE" || connected.transfersCapability !== "ACTIVE") {
+      return NextResponse.json({ error: "The seller has not completed Stripe verification and payout activation." }, { status: 409 });
+    }
+
+    const amountMinor = Math.round(Number(listing.price) * 100);
+    const currency = listing.currency.toLowerCase();
+    if (!Number.isSafeInteger(amountMinor) || amountMinor < 50 || !/^[a-z]{3}$/.test(currency)) {
+      return NextResponse.json({ error: "Listing price or currency is not valid for Stripe checkout." }, { status: 400 });
+    }
+    const commissionMinor = platformCommission(amountMinor);
+    const sellerNetMinor = amountMinor - commissionMinor;
+    if (sellerNetMinor <= 0) return NextResponse.json({ error: "The seller net amount must be positive." }, { status: 400 });
+
+    const prior = await prisma.marketplacePayment.findUnique({ where: { idempotencyKey } });
+    if (prior) {
+      if (prior.buyerId !== auth.userId || prior.listingId !== listingId) return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
+      return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 200 });
+    }
+
+    const payment = await prisma.marketplacePayment.create({
+      data: {
+        listingId, buyerId: auth.userId, sellerId: listing.sellerId, currency,
+        amountMinor, commissionMinor, sellerNetMinor, idempotencyKey, status: "CHECKOUT_PENDING",
+      },
+    });
+    const appUrl = process.env.APP_URL;
+    if (!appUrl || !/^https:\/\//.test(appUrl)) throw new Error("APP_URL must be a configured HTTPS origin");
+    const form = new URLSearchParams();
+    form.set("mode", "payment");
+    form.set("success_url", `${appUrl}/marketplace/payment/success?session_id={CHECKOUT_SESSION_ID}`);
+    form.set("cancel_url", `${appUrl}/marketplace/payment/cancel?payment_id=${payment.id}`);
+    form.set("client_reference_id", payment.id);
+    form.set("line_items[0][quantity]", "1");
+    form.set("line_items[0][price_data][currency]", currency);
+    form.set("line_items[0][price_data][unit_amount]", String(amountMinor));
+    form.set("line_items[0][price_data][product_data][name]", listing.title.slice(0, 200));
+    form.set("payment_intent_data[transfer_group]", `DUSKVORN_${payment.id}`);
+    form.set("payment_intent_data[metadata][marketplace_payment_id]", payment.id);
+    form.set("metadata[marketplace_payment_id]", payment.id);
+    const session = await stripeRequest<StripeSession>("/checkout/sessions", form, `checkout-${payment.id}`);
+    await prisma.marketplacePayment.update({
+      where: { id: payment.id },
+      data: { stripeCheckoutSessionId: session.id },
+    });
+    if (!session.url) throw new Error("Stripe did not return a Checkout URL");
+    return NextResponse.json({ paymentId: payment.id, checkoutUrl: session.url, status: "CHECKOUT_PENDING" }, { status: 201 });
+  } catch (error) {
+    console.error("Marketplace Stripe checkout failed:", error);
+    return NextResponse.json({ error: "Unable to create secure checkout." }, { status: 502 });
+  }
+}
