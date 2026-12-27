@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { requireActiveUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
-import { stripeRequest } from "@/lib/stripe-connect";
+import { stripeRetrieve } from "@/lib/stripe-connect";
 
 type StripeAccount = {
   id: string;
@@ -20,7 +20,7 @@ export async function GET() {
   const connected = await prisma.stripeConnectedAccount.findUnique({ where: { userId: auth.userId } });
   if (!connected) return NextResponse.json({ connected: false, status: "NOT_STARTED" });
   try {
-    const account = await stripeRequest<StripeAccount>(`/accounts/${connected.stripeAccountId}`, new URLSearchParams());
+    const account = await stripeRetrieve<StripeAccount>(`/accounts/${connected.stripeAccountId}`);
     const transferStatus = account.capabilities?.transfers === "active" ? "ACTIVE"
       : account.capabilities?.transfers === "pending" ? "PENDING" : "RESTRICTED";
     const updated = await prisma.stripeConnectedAccount.update({
