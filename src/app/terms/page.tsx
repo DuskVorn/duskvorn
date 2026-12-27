@@ -34,7 +34,7 @@ export default function TermsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter duskvorn-public-page">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter">
       <div>
 
         {/* Hero */}
