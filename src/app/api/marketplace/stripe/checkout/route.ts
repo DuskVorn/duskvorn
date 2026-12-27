@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     if (listing.status !== "ACTIVE") return NextResponse.json({ error: "This listing is no longer active." }, { status: 409 });
     if (listing.sellerId === auth.userId) return NextResponse.json({ error: "You cannot purchase your own listing." }, { status: 400 });
     const connected = listing.seller.stripeConnectedAccount;
-    if (!connected || connected.onboardingStatus !== "ACTIVE" || connected.transfersCapability !== "ACTIVE") {
+    if (!connected || connected.onboardingStatus !== "ACTIVE" || connected.transfersCapability !== "ACTIVE" || !connected.payoutsEnabled) {
       return NextResponse.json({ error: "The seller has not completed Stripe verification and payout activation." }, { status: 409 });
     }
 
@@ -69,10 +69,12 @@ export async function POST(req: NextRequest) {
       if (prior.buyerId !== auth.userId || (bookingId ? prior.bookingId !== bookingId : prior.listingId !== listing.id)) {
         return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
       }
-      return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 200 });
+      if (prior.stripeCheckoutSessionId) {
+        return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 200 });
+      }
     }
 
-    const payment = await prisma.marketplacePayment.create({
+    const payment = prior ?? await prisma.marketplacePayment.create({
       data: {
         listingId: listing.id, buyerId: auth.userId, sellerId: listing.sellerId, bookingId,
         currency, amountMinor, commissionMinor, sellerNetMinor, idempotencyKey, status: "CHECKOUT_PENDING",
