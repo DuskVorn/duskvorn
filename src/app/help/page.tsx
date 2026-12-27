@@ -1354,7 +1354,7 @@ export default function HelpPage() {
     : sections;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter text-duskvorn-charcoal dark:text-white">
+    <div className="min-h-screen bg-white dark:bg-duskvorn-deepBlack font-inter duskvorn-public-page text-duskvorn-charcoal dark:text-white">
       {/* HERO */}
 
       <section className="relative overflow-hidden bg-gradient-to-br from-duskvorn-darkRed via-duskvorn-deepBlack to-black py-16 sm:py-24 px-4">
