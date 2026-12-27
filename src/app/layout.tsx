@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import "./globals.css";
+import "./duskvorn-public-pages.css";
 
 import { SUPPORTED_LANGUAGES, RTL_LANGUAGES, type Language } from "@/lib/translations";
 
