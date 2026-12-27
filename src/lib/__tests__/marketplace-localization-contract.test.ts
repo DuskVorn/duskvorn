@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CATEGORY_META,
@@ -6,6 +8,12 @@ import {
   STATUS_LABEL_KEYS,
 } from "@/lib/marketplace";
 import { SUPPORTED_LANGUAGES, translations } from "@/lib/translations";
+
+function extractQuotedValues(source: string, pattern: RegExp, label: string): string[] {
+  const block = source.match(pattern)?.[1];
+  if (!block) throw new Error(`Could not find ${label} category declaration`);
+  return [...block.matchAll(/"([A-Z_]+)"/g)].map((match) => match[1]);
+}
 
 describe("Market Plus localization contract", () => {
   it("keeps the supported locale catalog at 49 languages", () => {
@@ -39,5 +47,33 @@ describe("Market Plus localization contract", () => {
         ).toBe(true);
       }
     }
+  });
+
+  it("keeps the API, Android and iOS category contracts identical", () => {
+    const root = process.cwd();
+    const api = readFileSync(resolve(root, "src/app/api/listings/route.ts"), "utf8");
+    const android = readFileSync(
+      resolve(root, "android-native/app/src/main/java/com/duskvorn/social/mobile/network/MarketplaceApi.kt"),
+      "utf8"
+    );
+    const ios = readFileSync(resolve(root, "ios-native/DuskVorn/Models/Listing.swift"), "utf8");
+
+    const apiCategories = extractQuotedValues(
+      api,
+      /const CATEGORIES = \[([\s\S]*?)\] as const;/,
+      "API"
+    );
+    const androidCategories = extractQuotedValues(
+      android,
+      /val MARKETPLACE_CATEGORIES = listOf\(([\s\S]*?)\)/,
+      "Android"
+    );
+    const iosBlock = ios.match(/enum ListingCategory:[\s\S]*?\{([\s\S]*?)\n\s*var id:/)?.[1];
+    if (!iosBlock) throw new Error("Could not find iOS ListingCategory declaration");
+    const iosCategories = [...iosBlock.matchAll(/case \w+ = "([A-Z_]+)"/g)].map((match) => match[1]);
+
+    expect(apiCategories).toEqual([...LISTING_CATEGORIES]);
+    expect(androidCategories).toEqual([...LISTING_CATEGORIES]);
+    expect(iosCategories).toEqual([...LISTING_CATEGORIES]);
   });
 });
