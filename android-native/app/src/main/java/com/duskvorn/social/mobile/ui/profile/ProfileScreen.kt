@@ -458,7 +458,7 @@ fun ProfileScreen(
                                 if (!tab.hasLoaded && tab.isLoading) {
                                     item { ProfileTabInitialLoading() }
                                 } else if (tab.failed && tab.listings.isEmpty()) {
-                                    item { ProfileEmptyState(stringResource(R.string.marketplace_err_load_listings)) }
+                                    item { ProfileEmptyState(stringResource(R.string.marketplace_report_failed)) }
                                     item { TextButton(onClick = { viewModel.refreshSelectedTab() }) { Text(stringResource(R.string.action_retry)) } }
                                 } else if (tab.listings.isEmpty() && tab.hasLoaded) {
                                     item { ProfileEmptyState(stringResource(R.string.marketplace_no_listings_yet)) }
@@ -479,7 +479,6 @@ fun ProfileScreen(
                                     }
                                 }
                                 if (tab.isLoading && tab.hasLoaded) item { ProfileTabLoadingMore() }
-                                if (tab.nextCursor != null && tab.listings.isNotEmpty()) item { TextButton(onClick = { viewModel.loadMoreSelectedTab() }) { Text(stringResource(R.string.action_load_more)) } }
                             }
                             ProfileTab.REPOSTS -> {
                                 val tab = state.repostsTab
