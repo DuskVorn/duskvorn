@@ -403,6 +403,7 @@ model User {
 
   posts    Post[]
   comments Comment[]
+  marketplaceBookings MarketplaceBooking[] @relation("MarketplaceBookingRequester")
 
   following Follow[] @relation("Following")
   followers Follow[] @relation("Followers")
