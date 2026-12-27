@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getVerifiedToken } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
 import { jsonWithDecimals } from "@/lib/serialize-decimal";
+import { Prisma } from "@prisma/client";
 
 const MAX_RESULTS = 50;
 const MAX_COMPARE = 4;
@@ -46,7 +47,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Minimum filter values cannot exceed maximum values." }, { status: 400 });
   }
 
-  const where: Record<string, unknown> = {
+  const where: Prisma.AutomotiveListingDetailsWhereInput = {
     listing: {
       status: "ACTIVE",
       ...(ids.length ? { id: { in: ids } } : {}),
@@ -77,7 +78,7 @@ export async function GET(req: NextRequest) {
       Math.max(Number(p.get("limit")) || 24, 1), MAX_RESULTS
     );
     const sort = p.get("sort");
-    const orderBy = sort === "price_asc" ? { listing: { price: "asc" as const } }
+    const orderBy: Prisma.AutomotiveListingDetailsOrderByWithRelationInput = sort === "price_asc" ? { listing: { price: "asc" as const } }
       : sort === "price_desc" ? { listing: { price: "desc" as const } }
       : sort === "mileage_asc" ? { mileageKm: "asc" as const }
       : sort === "year_desc" ? { registrationYear: "desc" as const }
