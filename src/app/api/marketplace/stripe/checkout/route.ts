@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { requireActiveUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
-import { platformCommission, stripeRequest } from "@/lib/stripe-connect";
+import { currencyMinorMultiplier, platformCommission, stripeRequest } from "@/lib/stripe-connect";
 
 type StripeSession = { id: string; url: string | null };
 
@@ -54,8 +54,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "The seller has not completed Stripe verification and payout activation." }, { status: 409 });
     }
 
-    const amountMinor = Math.round(grossAmount * 100);
-    if (!Number.isSafeInteger(amountMinor) || amountMinor < 50 || !/^[a-z]{3}$/.test(currency)) {
+    const multiplier = currencyMinorMultiplier(currency);
+    const amountMinor = multiplier ? Math.round(grossAmount * multiplier) : 0;
+    const minimumAmount = multiplier === 1 ? 1 : 50;
+    if (!multiplier || !Number.isSafeInteger(amountMinor) || amountMinor < minimumAmount) {
       return NextResponse.json({ error: "Listing amount or currency is not valid for Stripe Checkout." }, { status: 400 });
     }
     const commissionMinor = platformCommission(amountMinor);
