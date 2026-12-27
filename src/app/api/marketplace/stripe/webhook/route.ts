@@ -3,9 +3,10 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { verifyStripeSignature } from "@/lib/stripe-connect";
+import { stripeV2Retrieve, verifyStripeSignature } from "@/lib/stripe-connect";
 
 type StripeEvent = { id: string; type: string; data: { object: Record<string, any> } };
+type StripeV2Account = { id: string; configuration?: { recipient?: { capabilities?: { stripe_balance?: { stripe_transfers?: { status?: string } } } } }; requirements?: Record<string, unknown> };
 
 export async function POST(req: NextRequest) {
   const raw = await req.text();
@@ -21,23 +22,32 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const obj = event.data.object;
+    const isV2AccountEvent = event.type.startsWith("v2.core.account.");
+    const v2Account = isV2AccountEvent && typeof obj.id === "string"
+      ? await stripeV2Retrieve<StripeV2Account>("/core/accounts/" + encodeURIComponent(obj.id) + "?include[]=configuration.recipient&include[]=requirements")
+      : null;
     await prisma.$transaction(async (tx) => {
       await tx.stripeWebhookEvent.create({ data: { id: event.id, type: event.type } });
-      const obj = event.data.object;
       const paymentId = obj?.metadata?.marketplace_payment_id ?? obj?.client_reference_id;
 
-      if (event.type === "account.updated") {
-        const transfers = obj.capabilities?.transfers;
+      if (event.type === "account.updated" || (isV2AccountEvent && v2Account)) {
+        const transfers = v2Account
+          ? v2Account.configuration?.recipient?.capabilities?.stripe_balance?.stripe_transfers?.status
+          : obj.capabilities?.transfers;
         const transferStatus = transfers === "active" ? "ACTIVE"
-          : transfers === "pending" ? "PENDING" : transfers ? "RESTRICTED" : "PENDING";
+          : transfers === "pending" ? "PENDING"
+          : transfers === "inactive" ? "RESTRICTED"
+          : transfers ? "RESTRICTED" : "PENDING";
+        const isReady = transferStatus === "ACTIVE";
         await tx.stripeConnectedAccount.updateMany({
-          where: { stripeAccountId: obj.id },
+          where: { stripeAccountId: v2Account?.id ?? obj.id },
           data: {
-            onboardingStatus: obj.details_submitted ? "ACTIVE" : "PENDING",
-            detailsSubmitted: Boolean(obj.details_submitted),
-            payoutsEnabled: Boolean(obj.payouts_enabled),
+            onboardingStatus: isReady ? "ACTIVE" : "PENDING",
+            detailsSubmitted: isReady,
+            payoutsEnabled: isReady,
             transfersCapability: transferStatus,
-            requirementsDue: obj.requirements?.currently_due ?? [],
+            requirementsDue: v2Account?.requirements ?? obj.requirements?.currently_due ?? [],
             lastSyncedAt: new Date(),
           },
         });
