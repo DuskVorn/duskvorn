@@ -70,7 +70,7 @@ describe("Market Plus localization contract", () => {
     );
     const iosBlock = ios.match(/enum ListingCategory:[\s\S]*?\{([\s\S]*?)\n\s*var id:/)?.[1];
     if (!iosBlock) throw new Error("Could not find iOS ListingCategory declaration");
-    const iosCategories = (iosBlock.match(/case \\w+ = "[A-Z_]+"/g) ?? []).map((entry) => entry.match(/"([A-Z_]+)"/)?.[1] ?? "");
+    const iosCategories = (iosBlock.match(/case \w+ = "[A-Z_]+"/g) ?? []).map((entry) => entry.match(/"([A-Z_]+)"/)?.[1] ?? "");
 
     expect(apiCategories).toEqual([...LISTING_CATEGORIES]);
     expect(androidCategories).toEqual([...LISTING_CATEGORIES]);
