@@ -1,6 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const STRIPE_API = "https://api.stripe.com/v1";
+const STRIPE_V2_API = "https://api.stripe.com/v2";
+export const STRIPE_V2_VERSION = "2026-12-16.endive";
 
 function secret() {
   const value = process.env.STRIPE_SECRET_KEY;
@@ -50,6 +52,38 @@ export function platformCommission(amountMinor: number): number {
   return Math.floor((amountMinor * bps) / 10_000);
 }
 
+
+export async function stripeV2Request<T>(path: string, body: Record<string, unknown>, idempotencyKey?: string): Promise<T> {
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${secret()}`,
+    "Content-Type": "application/json",
+    "Stripe-Version": STRIPE_V2_VERSION,
+  };
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  const response = await fetch(`${STRIPE_V2_API}${path}`, {
+    method: "POST", headers, body: JSON.stringify(body), cache: "no-store",
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    const message = typeof data?.error?.message === "string" ? data.error.message : "Stripe request failed";
+    throw new Error(`Stripe API ${response.status}: ${message}`);
+  }
+  return data as T;
+}
+
+export async function stripeV2Retrieve<T>(path: string): Promise<T> {
+  const response = await fetch(`${STRIPE_V2_API}${path}`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${secret()}`, "Stripe-Version": STRIPE_V2_VERSION },
+    cache: "no-store",
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    const message = typeof data?.error?.message === "string" ? data.error.message : "Stripe request failed";
+    throw new Error(`Stripe API ${response.status}: ${message}`);
+  }
+  return data as T;
+}
 
 export async function stripeRetrieve<T>(path: string): Promise<T> {
   const response = await fetch(`${STRIPE_API}${path}`, {
