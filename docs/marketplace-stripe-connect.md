@@ -2,7 +2,7 @@
 
 ## Scope and release boundary
 
-This branch prepares Stripe Connect using the Stripe Accounts v1 Express onboarding and PaymentIntents/Checkout Sessions API surface for compatibility with the current application. Stripe-hosted onboarding handles seller identity and bank collection. DuskVorn does not collect or store bank details or identity documents.
+This branch currently uses the Stripe Accounts v1 Express onboarding endpoint and the PaymentIntents/Checkout Sessions API surface as an initial compatibility implementation. **Do not merge or activate this onboarding implementation yet:** Stripe's current guidance is to use Accounts v2 for new connected accounts. Before merge, replace the v1 account create/retrieve flow with Accounts v2, verify the v2 recipient capability and onboarding-link flow in a Stripe sandbox, and test the exact API version. The charge/transfer flow can continue to use the v1 PaymentIntents, Checkout Sessions, Transfers and Refunds endpoints. Stripe-hosted onboarding handles seller identity and bank collection. DuskVorn does not collect or store bank details or identity documents.
 
 The payment flow uses **separate charges and transfers**:
 1. Buyer checks out on DuskVorn. The charge is created on the platform account.
@@ -43,6 +43,7 @@ A successful charge does not automatically release a seller transfer. Transfers 
 
 ## Safety and known gaps before activation
 
+- **Before merge:** migrate new connected-account creation and retrieval to Stripe Accounts v2. Stripe's current API reference documents `configuration.recipient` with `stripe_balance.stripe_transfers`, `dashboard: express`, and application fee/loss responsibility for indirect marketplace flows.
 - Confirm the legal platform entity country, Stripe Connect approval, permitted connected-account countries and cross-border payout approval. The user's profile country is not proof of the platform's legal country or Connect eligibility.
 - Confirm Stripe has approved DuskVorn's business model and each Marketplace Plus vertical. High-value real estate, diamonds, aircraft sale/charter, deposits and brokerage activity may require additional underwriting or may be restricted.
 - Obtain legal review for marketplace terms, seller agreements, merchant-of-record allocation, taxes/VAT, consumer cancellation/refund rules, KYC/AML, sanctions, chargebacks and delayed transfers.
