@@ -139,7 +139,139 @@ export async function POST(req: NextRequest) {
       location,
       imageUrls,
       videoUrl,
+      domainDetails,
     } = body;
+
+    const details = domainDetails && typeof domainDetails === "object" && !Array.isArray(domainDetails)
+      ? domainDetails as Record<string, unknown>
+      : {};
+    const textField = (key: string, max = 160): string | null => {
+      const value = details[key];
+      return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null;
+    };
+    const numberField = (key: string): number | null => {
+      const value = details[key];
+      if (value === undefined || value === null || value === "") return null;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : null;
+    };
+    const requiredText = (key: string, label: string, max = 160): string => {
+      const value = textField(key, max);
+      if (!value) throw new Error(`DOMAIN_FIELD_REQUIRED:${label}`);
+      return value;
+    };
+    const requiredNumber = (key: string, label: string, min = 0): number => {
+      const value = numberField(key);
+      if (value === null || value < min) throw new Error(`DOMAIN_FIELD_REQUIRED:${label}`);
+      return value;
+    };
+
+    let domainCreate:
+      | { automotiveDetails: { create: Record<string, unknown> } }
+      | { realEstateDetails: { create: Record<string, unknown> } }
+      | { diamondDetails: { create: Record<string, unknown> } }
+      | { aircraftDetails: { create: Record<string, unknown> } }
+      | Record<string, never> = {};
+    try {
+      if (category === "LUXURY_CARS") {
+        domainCreate = { automotiveDetails: { create: {
+          makeName: requiredText("makeName", "vehicle make"),
+          modelName: requiredText("modelName", "vehicle model"),
+          variantName: textField("variantName"),
+          registrationYear: numberField("registrationYear"),
+          mileageKm: numberField("mileageKm"),
+          condition: textField("condition"),
+          fuelType: textField("fuelType"),
+          transmission: textField("transmission"),
+          drivetrain: textField("drivetrain"),
+          bodyType: textField("bodyType"),
+          engineDisplacementCc: numberField("engineDisplacementCc"),
+          powerKw: numberField("powerKw"),
+          consumptionL100Km: numberField("consumptionL100Km"),
+          co2GKm: numberField("co2GKm"),
+          batteryKwh: numberField("batteryKwh"),
+          electricRangeKm: numberField("electricRangeKm"),
+          chargingPowerKw: numberField("chargingPowerKw"),
+          leasingAvailable: details.leasingAvailable === true,
+          financingAvailable: details.financingAvailable === true,
+          sellerType: textField("sellerType"),
+        } } };
+      } else if (category === "LUXURY_REAL_ESTATE") {
+        const transactionType = requiredText("transactionType", "transaction type");
+        if (!["SALE", "RENT"].includes(transactionType)) throw new Error("DOMAIN_FIELD_REQUIRED:transaction type");
+        domainCreate = { realEstateDetails: { create: {
+          transactionType,
+          propertyType: requiredText("propertyType", "property type"),
+          livingAreaSqm: numberField("livingAreaSqm"),
+          plotAreaSqm: numberField("plotAreaSqm"),
+          roomCount: numberField("roomCount"),
+          bedroomCount: numberField("bedroomCount"),
+          bathroomCount: numberField("bathroomCount"),
+          constructionYear: numberField("constructionYear"),
+          condition: textField("condition"),
+          floor: numberField("floor"),
+          totalFloors: numberField("totalFloors"),
+          parkingSpaces: numberField("parkingSpaces"),
+          heatingType: textField("heatingType"),
+          energyRating: textField("energyRating"),
+          monthlyCharges: numberField("monthlyCharges"),
+          depositAmount: numberField("depositAmount"),
+          availableFrom: textField("availableFrom") ? new Date(textField("availableFrom")!) : null,
+          latitude: numberField("latitude"),
+          longitude: numberField("longitude"),
+          floorPlanUrls: Array.isArray(details.floorPlanUrls) ? details.floorPlanUrls.filter((v): v is string => typeof v === "string").slice(0, 10) : [],
+          virtualTourUrl: textField("virtualTourUrl", 1000),
+        } } };
+      } else if (category === "DIAMONDS") {
+        domainCreate = { diamondDetails: { create: {
+          originType: requiredText("originType", "diamond origin"),
+          shape: requiredText("shape", "diamond shape"),
+          carat: requiredNumber("carat", "carat weight", 0.001),
+          colorGrade: textField("colorGrade", 20),
+          clarityGrade: textField("clarityGrade", 20),
+          cutGrade: textField("cutGrade", 40),
+          polishGrade: textField("polishGrade", 40),
+          symmetryGrade: textField("symmetryGrade", 40),
+          fluorescence: textField("fluorescence", 40),
+          lengthMm: numberField("lengthMm"),
+          widthMm: numberField("widthMm"),
+          depthMm: numberField("depthMm"),
+          treatmentDisclosure: textField("treatmentDisclosure", 2000),
+          certificateIssuer: textField("certificateIssuer", 80),
+          certificateNumber: textField("certificateNumber", 120),
+          certificateReportDate: textField("certificateReportDate") ? new Date(textField("certificateReportDate")!) : null,
+          // User-entered certificate details are never considered verified.
+          certificateStatus: "UNVERIFIED",
+        } } };
+      } else if (category === "PRIVATE_AIRCRAFT") {
+        const offerType = requiredText("offerType", "aviation offer type");
+        if (!["SALE", "CHARTER", "EMPTY_LEG"].includes(offerType)) throw new Error("DOMAIN_FIELD_REQUIRED:aviation offer type");
+        domainCreate = { aircraftDetails: { create: {
+          offerType,
+          manufacturer: requiredText("manufacturer", "aircraft manufacturer"),
+          model: requiredText("model", "aircraft model"),
+          modelYear: numberField("modelYear"),
+          passengerCapacity: numberField("passengerCapacity"),
+          rangeNm: numberField("rangeNm"),
+          cruiseSpeedKnots: numberField("cruiseSpeedKnots"),
+          baggageCapacityCuFt: numberField("baggageCapacityCuFt"),
+          cabinConfiguration: textField("cabinConfiguration", 2000),
+          baseAirportIata: textField("baseAirportIata", 3)?.toUpperCase() ?? null,
+          operatingRegion: textField("operatingRegion"),
+          operatorName: textField("operatorName"),
+          availabilityNotes: textField("availabilityNotes", 2000),
+          verificationStatus: "UNVERIFIED",
+        } } };
+      } else if (domainDetails && Object.keys(details).length) {
+        throw new Error("DOMAIN_FIELD_REQUIRED:domain details do not match category");
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      if (message.startsWith("DOMAIN_FIELD_REQUIRED:")) {
+        return NextResponse.json({ error: `Missing or invalid ${message.slice("DOMAIN_FIELD_REQUIRED:".length)}.` }, { status: 400 });
+      }
+      throw error;
+    }
 
     if (!category || !(CATEGORIES as readonly string[]).includes(category)) {
       return NextResponse.json({ error: "A valid category is required." }, { status: 400 });
@@ -219,6 +351,7 @@ export async function POST(req: NextRequest) {
         // Every listing goes through moderator approval before it's
         // visible to anyone but the seller - same policy as AdCampaign.
         status: "PENDING_REVIEW",
+        ...domainCreate,
       },
     });
 
