@@ -109,12 +109,10 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-      # Lint currently reports 0 errors and ~188 warnings (mostly
-      # no-img-element). Failing on warnings today would block every PR on
-      # pre-existing debt, so this gates on errors only - which is a real
-      # gate, not a no-op: `next lint` exits non-zero on any error.
+      # Next.js 16 removed the `next lint` command. Run the ESLint CLI
+      # directly so CI uses the same supported entry point as package.json.
       - name: Lint
-        run: npx next lint
+        run: npx eslint .
 
   test:
     name: Tests (with Postgres + Redis)
