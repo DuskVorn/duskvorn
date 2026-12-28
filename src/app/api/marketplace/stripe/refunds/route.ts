@@ -96,7 +96,13 @@ export async function POST(req: NextRequest) {
           data: { status: "SUCCEEDED", stripeRefundId: stripeRefund.id, succeededAt: new Date(), lastError: null },
         });
         if (changed.count === 1) {
-          const totalRefunded = current.refundedMinor + stripeRefund.amount;
+          const ledger = await tx.marketplaceRefund.aggregate({
+            where: { paymentId: payment.id, status: "SUCCEEDED" },
+            _sum: { amountMinor: true },
+          });
+          // charge.refunded may have arrived first and already set the absolute
+          // provider total. Never add the same refund twice.
+          const totalRefunded = Math.max(current.refundedMinor, ledger._sum.amountMinor ?? 0);
           await tx.marketplacePayment.update({
             where: { id: payment.id },
             data: {
