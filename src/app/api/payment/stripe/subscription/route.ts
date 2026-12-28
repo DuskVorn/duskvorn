@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     const customerId = await getOrCreateStripeCustomer(userId);
     const origin = appOrigin();
     const form = new URLSearchParams();
-    form.set("mode", "payment");
+    form.set("mode", "subscription");
     form.set("customer", customerId);
     form.set("client_reference_id", userId);
     form.set("success_url", origin + "/settings/billing?stripe=success&session_id={CHECKOUT_SESSION_ID}");
@@ -69,13 +69,21 @@ export async function POST(req: NextRequest) {
     form.set("line_items[0][quantity]", "1");
     form.set("line_items[0][price_data][currency]", "usd");
     form.set("line_items[0][price_data][unit_amount]", String(Math.round(amount * 100)));
-    form.set("line_items[0][price_data][product_data][name]", "DuskVorn " + plan[0].toUpperCase() + plan.slice(1) + " — " + interval);
+    form.set("line_items[0][price_data][recurring][interval]", interval === "yearly" ? "year" : "month");
+    form.set("line_items[0][price_data][product_data][name]", "DuskVorn " + plan[0].toUpperCase() + plan.slice(1));
+    form.set("subscription_data[metadata][purpose]", "subscription");
+    form.set("subscription_data[metadata][duskvorn_user_id]", userId);
+    form.set("subscription_data[metadata][plan]", plan);
+    form.set("subscription_data[metadata][billing_interval]", interval);
+    form.set("subscription_data[metadata][amount_minor]", String(Math.round(amount * 100)));
+    form.set("subscription_data[metadata][currency]", "usd");
     form.set("metadata[purpose]", "subscription");
     form.set("metadata[duskvorn_user_id]", userId);
     form.set("metadata[plan]", plan);
     form.set("metadata[billing_interval]", interval);
     form.set("metadata[amount_minor]", String(Math.round(amount * 100)));
     form.set("metadata[currency]", "usd");
+    form.set("metadata[auto_renew]", "true");
 
     const checkout = await stripeRequest<CheckoutSession>(
       "/checkout/sessions",
