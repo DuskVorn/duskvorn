@@ -98,11 +98,17 @@ export async function GET(
 
     const { cursor, limit } = parseCursorParams(req, 24);
     const listings = await prisma.listing.findMany({
-      where: {
-        sellerId: seller.id,
-        status: "ACTIVE",
-        OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
-      },
+      // Owners need to see every state of their own inventory (including
+      // PENDING_REVIEW, REJECTED and EXPIRED) so a new submission is never
+      // silently absent from their profile. Other viewers only see public,
+      // approved and non-expired inventory.
+      where: isOwner
+        ? { sellerId: seller.id }
+        : {
+            sellerId: seller.id,
+            status: "ACTIVE",
+            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+          },
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       take: limit + 1,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
@@ -117,6 +123,8 @@ export async function GET(
         imageUrls: true,
         videoUrl: true,
         views: true,
+        status: isOwner,
+        rejectionReason: isOwner,
         createdAt: true,
         expiresAt: true,
         seller: {

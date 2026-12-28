@@ -2538,7 +2538,7 @@ export default function ProfilePage(
             <div className="text-center py-12 text-gray-500">{t("marketplace.noListingsYet")}</div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {marketListings.map((listing) => <ListingCard key={listing.id} listing={listing} />)}
+              {marketListings.map((listing) => <ListingCard key={listing.id} listing={listing} showStatus={isOwnProfile} />)}
               {marketNextCursor && <div className="col-span-full flex justify-center py-3"><button onClick={async () => { const cursor = marketNextCursor; if (!cursor) return; try { const res = await fetch(`/api/users/${encodeURIComponent(params.username)}/listings?cursor=${encodeURIComponent(cursor)}`); if (!res.ok) throw new Error("Failed to load more listings"); const data = await res.json(); setMarketListings((current) => [...current, ...(data.listings || [])]); setMarketNextCursor(data.nextCursor || null); } catch (error) { console.error("Error loading more profile Market listings:", error); setMarketError(true); } }} className="text-sm text-duskvorn-red hover:underline">{t("feed.loadMore")}</button></div>}
             </div>
           )
