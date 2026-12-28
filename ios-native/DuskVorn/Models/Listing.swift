@@ -39,6 +39,7 @@ enum ListingCategory: String, CaseIterable, Identifiable, Codable {
         case .luxuryHotelsResorts: return "building.2.fill"
         case .luxuryRealEstate: return "house.fill"
         case .watchesJewelry: return "sparkles"
+        case .diamonds: return "diamond.fill"
         case .otherLuxury: return "shippingbox.fill"
         }
     }
