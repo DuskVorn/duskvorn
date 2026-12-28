@@ -2276,4 +2276,5 @@
     <string name="live_hub_subtitle">Pasirinkite, kaip norite prisijungti. Sukurkite tik garso kambarį arba vaizdo kambarį su kamera.</string>
     <string name="live_hub_audio_description">Tiesiogiai transliuokite savo balsu. Kamera liks išjungta.</string>
     <string name="live_hub_video_description">Tiesiogiai transliuokite naudodami kamerą ir mikrofoną.</string>
+    <string name="marketplace_category_diamonds">Deimantai ir brangakmeniai</string>
 </resources>
