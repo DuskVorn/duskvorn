@@ -2267,4 +2267,5 @@
     <string name="live_hub_subtitle">Escolha como deseja se conectar. Inicie uma sala apenas de áudio ou uma sala de vídeo com câmera.</string>
     <string name="live_hub_audio_description">Faça uma transmissão ao vivo com sua voz. A câmera permanece desligada.</string>
     <string name="live_hub_video_description">Faça uma transmissão ao vivo com sua câmera e microfone.</string>
+    <string name="marketplace_category_diamonds">Diamantes e pedras preciosas</string>
 </resources>
