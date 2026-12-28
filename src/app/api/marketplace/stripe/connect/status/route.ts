@@ -2,6 +2,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import { requireActiveUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
 import { stripeV2Retrieve } from "@/lib/stripe-connect";
@@ -41,7 +42,7 @@ export async function GET() {
         payoutsEnabled: isReady,
         transfersCapability: transferStatus,
         onboardingStatus: isReady ? "ACTIVE" : "PENDING",
-        ...(account.requirements === undefined ? {} : { requirementsDue: account.requirements }),
+        ...(account.requirements === undefined ? {} : { requirementsDue: account.requirements as Prisma.InputJsonValue }),
         lastSyncedAt: new Date(),
       },
       select: { stripeAccountId: true, countryCode: true, onboardingStatus: true, transfersCapability: true, payoutsEnabled: true, detailsSubmitted: true, requirementsDue: true, lastSyncedAt: true },
