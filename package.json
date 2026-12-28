@@ -16,7 +16,7 @@
     "prisma8:contract": "prisma contract emit"
   },
   "dependencies": {
-    "@capacitor/app": "^8.1.1",
+    "@capacitor/app": "^9.0.3",
     "@capacitor/browser": "^8.0.4",
     "@capacitor/core": "^8.5.0",
     "@prisma/adapter-pg": "7.10.1",
