@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     if (!connected || connected.transfersCapability !== "ACTIVE" || !connected.payoutsEnabled) {
       return NextResponse.json({ error: "Seller transfer capability is not active." }, { status: 409 });
     }
-    if (payment.stripeTransferId || payment.status === "RELEASED") {
+    if (payment.stripeTransferId) {
       return NextResponse.json({ error: "Seller funds have already been released." }, { status: 409 });
     }
     const form = new URLSearchParams();
