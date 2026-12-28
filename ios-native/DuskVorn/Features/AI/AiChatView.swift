@@ -13,7 +13,7 @@ struct AiChatView: View {
                 .font(.headline)
                 .foregroundStyle(DuskVornColor.onSurface)
 
-            Text(.aiChatGetHelpChat)
+            Text(.nativePaymentUnavailableTitle)
                 .font(.subheadline)
                 .foregroundStyle(DuskVornColor.onSurfaceMuted)
                 .multilineTextAlignment(.center)
