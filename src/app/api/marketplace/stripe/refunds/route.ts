@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
         data: { paymentId, idempotencyKey: requestKey, amountMinor: refundAmount, reason, status: "PENDING" },
       });
       return { payment, refund, replay: false as const };
-    }, { isolationLevel: "Serializable" });
+    });
 
     if ("error" in reservation) {
       return NextResponse.json({ error: reservation.error }, { status: reservation.status });
