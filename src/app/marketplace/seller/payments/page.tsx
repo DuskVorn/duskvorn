@@ -6,6 +6,8 @@ import { useSession } from "next-auth/react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { isNativeApp } from "@/lib/nativeAuth";
 
+const stripeMarketplaceEnabled = process.env.NEXT_PUBLIC_STRIPE_MARKETPLACE_ENABLED === "true";
+
 type ConnectStatus = {
   connected: boolean;
   status?: string;
@@ -45,6 +47,7 @@ export default function SellerPaymentsPage() {
   };
 
   useEffect(() => {
+    if (!stripeMarketplaceEnabled) router.replace("/marketplace/my-listings");
     if (status === "unauthenticated") router.push("/login");
     if (status === "authenticated" && !isNativeApp()) void refresh();
     if (status === "authenticated" && isNativeApp()) setLoading(false);
@@ -72,6 +75,8 @@ export default function SellerPaymentsPage() {
       setSubmitting(false);
     }
   };
+
+  if (!stripeMarketplaceEnabled) return null;
 
   if (isNativeApp()) {
     return <main className="max-w-2xl mx-auto px-4 py-12"><h1 className="text-2xl font-bold">Seller payments</h1><p className="mt-3 text-gray-600 dark:text-gray-300">Stripe seller onboarding is available on the DuskVorn website. Open this page in a web browser to continue.</p></main>;
