@@ -8,6 +8,7 @@ import {
   STATUS_LABEL_KEYS,
 } from "@/lib/marketplace";
 import { SUPPORTED_LANGUAGES, translations } from "@/lib/translations";
+import { getDiamondsCategoryLabel } from "@/lib/marketplace-category-copy";
 
 function extractQuotedValues(source: string, pattern: RegExp, label: string): string[] {
   const block = source.match(pattern)?.[1];
@@ -19,6 +20,15 @@ describe("Market Plus localization contract", () => {
   it("keeps the supported locale catalog at 49 languages", () => {
     expect(SUPPORTED_LANGUAGES).toHaveLength(49);
     expect(new Set(SUPPORTED_LANGUAGES.map(({ code }) => code)).size).toBe(49);
+  });
+
+
+  it("provides a distinct diamonds category label in all 49 supported locales", () => {
+    const labels = SUPPORTED_LANGUAGES.map(({ code }) => getDiamondsCategoryLabel(code));
+    expect(labels).toHaveLength(49);
+    expect(new Set(labels).size).toBe(49);
+    expect(getDiamondsCategoryLabel("fr")).toBe("Diamants et pierres précieuses");
+    expect(getDiamondsCategoryLabel("en")).toBe("Diamonds & Gemstones");
   });
 
   it("provides a translation key for every listing category and lifecycle status", () => {
