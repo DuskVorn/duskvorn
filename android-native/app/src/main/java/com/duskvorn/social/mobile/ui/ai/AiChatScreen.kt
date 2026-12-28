@@ -54,7 +54,7 @@ fun AiChatScreen(onBack: () -> Unit) {
                 modifier = Modifier.padding(top = Spacing.md),
             )
             Text(
-                text = stringResource(R.string.ai_chat_get_help_chat),
+                text = stringResource(R.string.ai_service_unavailable),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
