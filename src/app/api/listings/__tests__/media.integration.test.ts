@@ -117,6 +117,43 @@ describe.skipIf(!hasRealDatabaseUrl)("Marketplace listing media trust + storage 
     expect(listing.status).toBe("PENDING_REVIEW");
   });
 
+  it("POST /api/listings persists typed details for all four specialist verticals", async () => {
+    const user = await createUser("specialist");
+    asUser(user.id);
+    const cases = [
+      { category: "LUXURY_CARS", domainDetails: { makeName: "Porsche", modelName: "911", registrationYear: "2022", mileageKm: "12000", fuelType: "PETROL" }, relation: "automotiveDetails" },
+      { category: "LUXURY_REAL_ESTATE", domainDetails: { transactionType: "SALE", propertyType: "APARTMENT", livingAreaSqm: "92", roomCount: "3.5", bedroomCount: "2" }, relation: "realEstateDetails" },
+      { category: "DIAMONDS", domainDetails: { originType: "NATURAL", shape: "ROUND", carat: "1.25", colorGrade: "G", clarityGrade: "VS1", certificateNumber: "SELLER-123" }, relation: "diamondDetails" },
+      { category: "PRIVATE_AIRCRAFT", domainDetails: { offerType: "CHARTER", manufacturer: "Cessna", model: "Citation Latitude", passengerCapacity: "8", rangeNm: "2700" }, relation: "aircraftDetails" },
+    ] as const;
+
+    for (const item of cases) {
+      const response = await createListing(jsonReq("https://duskvorn.com/api/listings", "POST", {
+        category: item.category,
+        title: `Specialist ${item.category}`,
+        description: "Structured specialist listing test.",
+        priceOnRequest: true,
+        imageUrls: [GOOD_IMG],
+        domainDetails: item.domainDetails,
+      }));
+      expect(response?.status, item.category).toBe(201);
+      const { listing } = await response!.json();
+      const saved = await prisma.listing.findUnique({
+        where: { id: listing.id },
+        include: { automotiveDetails: true, realEstateDetails: true, diamondDetails: true, aircraftDetails: true },
+      });
+      expect(saved?.status).toBe("PENDING_REVIEW");
+      expect(saved?.sellerId).toBe(user.id);
+      expect(saved?.[item.relation]).toBeTruthy();
+      if (item.category === "DIAMONDS") {
+        expect(saved?.diamondDetails?.certificateStatus).toBe("UNVERIFIED");
+      }
+      if (item.category === "PRIVATE_AIRCRAFT") {
+        expect(saved?.aircraftDetails?.verificationStatus).toBe("UNVERIFIED");
+      }
+    }
+  });
+
   it("POST /api/listings rejects any untrusted photo or video, even mixed in with trusted ones", async () => {
     const user = await createUser();
     asUser(user.id);
