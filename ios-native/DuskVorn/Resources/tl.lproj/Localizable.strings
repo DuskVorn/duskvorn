@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "Petsa ng kapanganakan";
 "ios.auth.ageTermsAgree" = "Ako ay hindi bababa sa 16 taong gulang at sumasang-ayon ako sa Mga Tuntunin ng Serbisyo";
 "ios.auth.ageTooYoung" = "Dapat ay hindi ka bababa sa 16 taong gulang upang gumawa ng DuskVorn account.";
+
+"marketplace.categoryDiamonds" = "Diyamante at mahahalagang bato";
