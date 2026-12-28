@@ -72,6 +72,18 @@ export async function POST(req: NextRequest) {
       confirmationStatus: "AWAITING_OPERATOR",
     }, { status: 201 });
   } catch (error) {
+    // Two requests with the same idempotency key can both pass the initial
+    // lookup before either transaction commits. Resolve the unique-key race
+    // by returning the winning request to its owner instead of a false 500.
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
+      const existing = await prisma.marketplaceBooking.findUnique({ where: { idempotencyKey } });
+      if (existing) {
+        if (existing.requesterId !== token.id) {
+          return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
+        }
+        return NextResponse.json({ booking: existing, replayed: true }, { status: 200 });
+      }
+    }
     console.error("Private aviation booking request failed:", error);
     return NextResponse.json({ error: "Unable to submit the flight request." }, { status: 500 });
   }
