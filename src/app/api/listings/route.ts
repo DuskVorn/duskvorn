@@ -44,6 +44,13 @@ export async function GET(req: NextRequest) {
     const minPrice = req.nextUrl.searchParams.get("minPrice");
     const maxPrice = req.nextUrl.searchParams.get("maxPrice");
     const sort = req.nextUrl.searchParams.get("sort") || "newest";
+    const param = (key: string) => req.nextUrl.searchParams.get(key)?.trim() || null;
+    const numericParam = (key: string) => {
+      const raw = param(key);
+      if (!raw) return null;
+      const value = Number(raw);
+      return Number.isFinite(value) ? value : null;
+    };
 
     const where: Prisma.ListingWhereInput = {
       status: "ACTIVE",
@@ -74,6 +81,63 @@ export async function GET(req: NextRequest) {
       if (maxPrice && Number.isFinite(Number(maxPrice))) {
         (where.price as Prisma.DecimalFilter).lte = Number(maxPrice);
       }
+    }
+
+    // Domain-specific facets are applied to typed detail columns, never to
+    // unstructured title/description text.
+    if (category === "LUXURY_CARS") {
+      const make = param("make");
+      const model = param("model");
+      const fuelType = param("fuelType");
+      const transmission = param("transmission");
+      const minYear = numericParam("minYear");
+      const maxYear = numericParam("maxYear");
+      const minMileage = numericParam("minMileage");
+      const maxMileage = numericParam("maxMileage");
+      where.automotiveDetails = { is: {
+        ...(make ? { makeName: { contains: make, mode: "insensitive" } } : {}),
+        ...(model ? { modelName: { contains: model, mode: "insensitive" } } : {}),
+        ...(fuelType ? { fuelType: { equals: fuelType, mode: "insensitive" } } : {}),
+        ...(transmission ? { transmission: { equals: transmission, mode: "insensitive" } } : {}),
+        ...(minYear !== null || maxYear !== null ? { registrationYear: { ...(minYear !== null ? { gte: minYear } : {}), ...(maxYear !== null ? { lte: maxYear } : {}) } } : {}),
+        ...(minMileage !== null || maxMileage !== null ? { mileageKm: { ...(minMileage !== null ? { gte: minMileage } : {}), ...(maxMileage !== null ? { lte: maxMileage } : {}) } } : {}),
+      } };
+    } else if (category === "LUXURY_REAL_ESTATE") {
+      const transactionType = param("transactionType");
+      const propertyType = param("propertyType");
+      const minRooms = numericParam("minRooms");
+      const minLivingArea = numericParam("minLivingArea");
+      where.realEstateDetails = { is: {
+        ...(transactionType ? { transactionType } : {}),
+        ...(propertyType ? { propertyType } : {}),
+        ...(minRooms !== null ? { roomCount: { gte: minRooms } } : {}),
+        ...(minLivingArea !== null ? { livingAreaSqm: { gte: minLivingArea } } : {}),
+      } };
+    } else if (category === "DIAMONDS") {
+      const shape = param("shape");
+      const originType = param("originType");
+      const colorGrade = param("colorGrade");
+      const clarityGrade = param("clarityGrade");
+      const minCarat = numericParam("minCarat");
+      const maxCarat = numericParam("maxCarat");
+      where.diamondDetails = { is: {
+        ...(shape ? { shape } : {}),
+        ...(originType ? { originType } : {}),
+        ...(colorGrade ? { colorGrade } : {}),
+        ...(clarityGrade ? { clarityGrade } : {}),
+        ...(minCarat !== null || maxCarat !== null ? { carat: { ...(minCarat !== null ? { gte: minCarat } : {}), ...(maxCarat !== null ? { lte: maxCarat } : {}) } } : {}),
+      } };
+    } else if (category === "PRIVATE_AIRCRAFT") {
+      const offerType = param("offerType");
+      const manufacturer = param("manufacturer");
+      const minPassengers = numericParam("minPassengers");
+      const minRangeNm = numericParam("minRangeNm");
+      where.aircraftDetails = { is: {
+        ...(offerType ? { offerType } : {}),
+        ...(manufacturer ? { manufacturer: { contains: manufacturer, mode: "insensitive" } } : {}),
+        ...(minPassengers !== null ? { passengerCapacity: { gte: minPassengers } } : {}),
+        ...(minRangeNm !== null ? { rangeNm: { gte: minRangeNm } } : {}),
+      } };
     }
 
     const orderBy: Prisma.ListingOrderByWithRelationInput =
