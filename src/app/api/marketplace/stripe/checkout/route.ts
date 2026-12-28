@@ -4,9 +4,10 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { requireActiveUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
-import { currencyMinorMultiplier, platformCommission, stripeRequest } from "@/lib/stripe-connect";
+import { currencyMinorMultiplier, platformCommission, stripeRequest, stripeRetrieve } from "@/lib/stripe-connect";
 
 type StripeSession = { id: string; url: string | null };
+type RetrievedStripeSession = { id: string; url: string | null; status?: string };
 
 export async function POST(req: NextRequest) {
   const auth = await requireActiveUser();
@@ -70,7 +71,13 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
       }
       if (prior.stripeCheckoutSessionId) {
-        return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 200 });
+        const existing = await stripeRetrieve<RetrievedStripeSession>(
+          `/checkout/sessions/${encodeURIComponent(prior.stripeCheckoutSessionId)}`
+        );
+        if (existing.url && existing.status === "open") {
+          return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutUrl: existing.url }, { status: 200 });
+        }
+        return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 409 });
       }
     }
 
