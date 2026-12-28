@@ -1539,8 +1539,7 @@ model Subscription {
   plan            String
   status          SubscriptionStatus @default(PENDING)
   billingInterval BillingInterval?
-  // Stripe recurring billing is opt-in and only populated for subscriptions
-  // explicitly authorized through Stripe Checkout.
+  // Stripe recurring billing is opt-in and only populated for subscriptions explicitly authorized through Stripe Checkout.
   stripeSubscriptionId String? @unique
   autoRenew Boolean @default(false)
 
@@ -1607,8 +1606,8 @@ model SubscriptionPayment {
   // "crypto" | "admin_grant" | "legacy_backfill"
   paymentMethod String
 
-  paymentRequestId       String? @unique
-  upgradeRequestId       String? @unique
+  paymentRequestId        String? @unique
+  upgradeRequestId        String? @unique
   stripeCheckoutSessionId String? @unique
   stripeInvoiceId         String? @unique
   adminGrantRef           String? @unique
@@ -3899,9 +3898,9 @@ model MarketplaceBooking {
   paymentProvider          String?
   providerCheckoutSessionId String? @unique
   paidAt                   DateTime?
+  marketplacePayment MarketplacePayment?
   idempotencyKey            String   @unique
   createdAt                DateTime @default(now())
-  marketplacePayment MarketplacePayment?
   events                   MarketplaceBookingEvent[]
   updatedAt                DateTime @updatedAt
   @@index([listingId, status])
@@ -3946,10 +3945,6 @@ model MarketplaceSearchAlert {
   @@index([userId, domain, isActive])
 }
 
-
-// One platform Stripe Customer per DuskVorn user. This is separate from a
-// Connect account: customers pay DuskVorn; connected accounts receive eligible
-// seller/creator transfers. No payment-method or bank data is stored locally.
 model StripeCustomer {
   id               String   @id @default(cuid())
   userId           String   @unique
@@ -3960,8 +3955,6 @@ model StripeCustomer {
   updatedAt        DateTime @updatedAt
 }
 
-// Stripe Connect recipient account. Never store bank account or identity documents here;
-// Stripe-hosted/embedded onboarding collects regulated seller information.
 model StripeConnectedAccount {
   id                    String   @id @default(cuid())
   userId                String   @unique
@@ -3978,9 +3971,6 @@ model StripeConnectedAccount {
   updatedAt             DateTime @updatedAt
 }
 
-// Marketplace payments use separate charges and transfers: the platform collects
-// first, then explicitly releases the seller's net amount after fulfilment/approval.
-// This is not escrow; funds availability and legal obligations remain subject to Stripe terms.
 model MarketplacePayment {
   id                    String   @id @default(cuid())
   listingId             String
@@ -4014,14 +4004,6 @@ model MarketplacePayment {
   @@index([listingId, status])
 }
 
-model StripeWebhookEvent {
-  id          String   @id
-  type        String
-  processedAt DateTime @default(now())
-  createdAt   DateTime @default(now())
-  @@index([type, createdAt])
-}
-
 model MarketplaceRefund {
   id                String   @id @default(cuid())
   paymentId         String
@@ -4038,4 +4020,12 @@ model MarketplaceRefund {
 
   @@unique([paymentId, idempotencyKey])
   @@index([paymentId, status])
+}
+
+model StripeWebhookEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  @@index([type, createdAt])
 }
