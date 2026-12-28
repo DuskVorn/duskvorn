@@ -147,13 +147,14 @@ export default function ListingForm({
       </div>
 
       {category && ["LUXURY_CARS", "LUXURY_REAL_ESTATE", "DIAMONDS", "PRIVATE_AIRCRAFT"].includes(category) && (
-        <section className="rounded-2xl border border-duskvorn-red/30 bg-gray-50/70 dark:bg-gray-900/60 p-4 space-y-4">
-          <div>
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">DuskVorn Specialist Details</h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400">Structured information improves search, comparison and buyer confidence. Enter only accurate, seller-supported details.</p>
+        <section className="relative space-y-6 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-slate-100 p-5 shadow-[0_18px_48px_rgba(15,23,42,0.08)] dark:border-white/10 dark:from-[#171b25] dark:via-[#10141d] dark:to-[#0b0e14] dark:shadow-[0_18px_48px_rgba(0,0,0,0.32)] sm:p-6">
+          <div className="border-b border-slate-200 pb-4 dark:border-slate-700/80">
+            <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-duskvorn-red">DuskVorn Market Plus</p>
+            <h2 className="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">Specialist specifications</h2>
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400">Add accurate, verifiable details to help buyers compare listings with confidence.</p>
           </div>
           {category === "LUXURY_CARS" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               {[
                 ["makeName","Make",true],["modelName","Model",true],["variantName","Trim / variant",false],
                 ["registrationYear","First registration year",false],["mileageKm","Mileage (km)",false],
@@ -168,7 +169,7 @@ export default function ListingForm({
                   <input required={Boolean(required)} type={["registrationYear","mileageKm","engineDisplacementCc","powerKw","consumptionL100Km","co2GKm","batteryKwh","electricRangeKm","chargingPowerKw"].includes(String(key)) ? "number" : "text"} step={String(key)==="consumptionL100Km" || String(key)==="batteryKwh" || String(key)==="chargingPowerKw" ? "0.01" : "1"} min="0"
                     value={String(domainDetails[String(key)] ?? "")}
                     onChange={(e) => setDomainDetails((v) => ({...v,[String(key)]:e.target.value}))}
-                    className="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2"/>
+                    className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/>
                 </label>
               ))}
               {(["leasingAvailable","financingAvailable"] as const).map((key) => (
@@ -180,12 +181,12 @@ export default function ListingForm({
             </div>
           )}
           {category === "LUXURY_REAL_ESTATE" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">Transaction *
-                <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"><option value="">Choose</option><option value="SALE">Buy / sale</option><option value="RENT">Rent</option></select>
+                <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">Buy / sale</option><option value="RENT">Rent</option></select>
               </label>
               <label className="text-sm">Property type *
-                <select required value={String(domainDetails.propertyType ?? "")} onChange={e=>setDomainDetails(v=>({...v,propertyType:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"><option value="">Choose</option>{["APARTMENT","HOUSE","VILLA","PENTHOUSE","LAND","COMMERCIAL","PARKING","OTHER"].map(x=><option key={x} value={x}>{x.replace("_"," ")}</option>)}</select>
+                <select required value={String(domainDetails.propertyType ?? "")} onChange={e=>setDomainDetails(v=>({...v,propertyType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["APARTMENT","HOUSE","VILLA","PENTHOUSE","LAND","COMMERCIAL","PARKING","OTHER"].map(x=><option key={x} value={x}>{x.replace("_"," ")}</option>)}</select>
               </label>
               {[
                 ["livingAreaSqm","Living area (m²)"],["plotAreaSqm","Plot area (m²)"],["roomCount","Rooms"],["bedroomCount","Bedrooms"],
@@ -193,16 +194,16 @@ export default function ListingForm({
                 ["totalFloors","Total floors"],["parkingSpaces","Parking spaces"],["heatingType","Heating"],["energyRating","Energy rating"],
                 ["monthlyCharges","Monthly charges"],["depositAmount","Deposit"],["availableFrom","Available from"],["latitude","Latitude"],["longitude","Longitude"],
                 ["virtualTourUrl","Virtual tour URL"],
-              ].map(([key,label])=><label key={key} className="text-sm">{label}<input type={["livingAreaSqm","plotAreaSqm","roomCount","monthlyCharges","depositAmount","latitude","longitude"].includes(key)?"number":key==="availableFrom"?"date":"text"} step="0.01" value={String(domainDetails[key]??"")} onChange={e=>setDomainDetails(v=>({...v,[key]:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"/></label>)}
+              ].map(([key,label])=><label key={key} className="text-sm">{label}<input type={["livingAreaSqm","plotAreaSqm","roomCount","monthlyCharges","depositAmount","latitude","longitude"].includes(key)?"number":key==="availableFrom"?"date":"text"} step="0.01" value={String(domainDetails[key]??"")} onChange={e=>setDomainDetails(v=>({...v,[key]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
             </div>
           )}
           {category === "DIAMONDS" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">Origin *
-                <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"><option value="">Choose</option><option value="NATURAL">Natural</option><option value="LAB_GROWN">Lab grown</option></select>
+                <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="NATURAL">Natural</option><option value="LAB_GROWN">Lab grown</option></select>
               </label>
               <label className="text-sm">Shape *
-                <select required value={String(domainDetails.shape??"")} onChange={e=>setDomainDetails(v=>({...v,shape:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"><option value="">Choose</option>{["ROUND","OVAL","PRINCESS","CUSHION","EMERALD","PEAR","RADIANT","ASSCHER","MARQUISE","HEART"].map(x=><option key={x}>{x}</option>)}</select>
+                <select required value={String(domainDetails.shape??"")} onChange={e=>setDomainDetails(v=>({...v,shape:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["ROUND","OVAL","PRINCESS","CUSHION","EMERALD","PEAR","RADIANT","ASSCHER","MARQUISE","HEART"].map(x=><option key={x}>{x}</option>)}</select>
               </label>
               {[
                 ["carat","Carat weight",true],["colorGrade","Color grade",false],["clarityGrade","Clarity grade",false],["cutGrade","Cut grade",false],
@@ -210,21 +211,21 @@ export default function ListingForm({
                 ["lengthMm","Length (mm)",false],["widthMm","Width (mm)",false],["depthMm","Depth (mm)",false],
                 ["certificateIssuer","Certificate issuer",false],["certificateNumber","Certificate number",false],["certificateReportDate","Report date",false],
                 ["treatmentDisclosure","Treatment disclosure",false],
-              ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={String(key)==="certificateReportDate"?"date":["carat","lengthMm","widthMm","depthMm"].includes(String(key))?"number":"text"} step="0.001" min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"/></label>)}
+              ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={String(key)==="certificateReportDate"?"date":["carat","lengthMm","widthMm","depthMm"].includes(String(key))?"number":"text"} step="0.001" min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
               <p className="sm:col-span-2 text-xs text-amber-700 dark:text-amber-300">Certificates entered by a seller remain unverified until checked with an authorized source.</p>
             </div>
           )}
           {category === "PRIVATE_AIRCRAFT" && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">Offer type *
-                <select required value={String(domainDetails.offerType??"")} onChange={e=>setDomainDetails(v=>({...v,offerType:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"><option value="">Choose</option><option value="SALE">Aircraft for sale</option><option value="CHARTER">Charter</option><option value="EMPTY_LEG">Empty leg</option></select>
+                <select required value={String(domainDetails.offerType??"")} onChange={e=>setDomainDetails(v=>({...v,offerType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">Aircraft for sale</option><option value="CHARTER">Charter</option><option value="EMPTY_LEG">Empty leg</option></select>
               </label>
               {[
                 ["manufacturer","Manufacturer",true],["model","Aircraft model",true],["modelYear","Year",false],["passengerCapacity","Passenger capacity",false],
                 ["rangeNm","Range (nautical miles)",false],["cruiseSpeedKnots","Cruise speed (knots)",false],["baggageCapacityCuFt","Baggage capacity (ft³)",false],
                 ["cabinConfiguration","Cabin configuration",false],["baseAirportIata","Base airport (IATA)",false],["operatingRegion","Operating region",false],
                 ["operatorName","Operator name",false],["availabilityNotes","Availability notes",false],
-              ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={["modelYear","passengerCapacity","rangeNm","cruiseSpeedKnots","baggageCapacityCuFt"].includes(String(key))?"number":"text"} min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1 w-full rounded-lg border bg-white dark:bg-gray-800 p-2"/></label>)}
+              ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={["modelYear","passengerCapacity","rangeNm","cruiseSpeedKnots","baggageCapacityCuFt"].includes(String(key))?"number":"text"} min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
               <p className="sm:col-span-2 text-xs text-gray-500">A charter request is not a confirmed flight booking. The operator must confirm availability.</p>
             </div>
           )}
