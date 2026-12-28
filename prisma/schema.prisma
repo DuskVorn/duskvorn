@@ -4002,6 +4002,7 @@ model MarketplacePayment {
   stripeTransferId      String? @unique
   stripeRefundId        String? @unique
   refundedMinor         Int      @default(0)
+  refunds               MarketplaceRefund[]
   idempotencyKey        String   @unique
   paidAt                DateTime?
   releasedAt            DateTime?
@@ -4019,4 +4020,22 @@ model StripeWebhookEvent {
   processedAt DateTime @default(now())
   createdAt   DateTime @default(now())
   @@index([type, createdAt])
+}
+
+model MarketplaceRefund {
+  id                String   @id @default(cuid())
+  paymentId         String
+  payment           MarketplacePayment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  idempotencyKey    String
+  amountMinor       Int
+  status            String   @default("PENDING")
+  stripeRefundId    String?  @unique
+  reason            String?  @db.Text
+  lastError         String?  @db.Text
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  succeededAt       DateTime?
+
+  @@unique([paymentId, idempotencyKey])
+  @@index([paymentId, status])
 }
