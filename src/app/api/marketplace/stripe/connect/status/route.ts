@@ -41,7 +41,7 @@ export async function GET() {
         payoutsEnabled: isReady,
         transfersCapability: transferStatus,
         onboardingStatus: isReady ? "ACTIVE" : "PENDING",
-        requirementsDue: account.requirements ?? null,
+        ...(account.requirements === undefined ? {} : { requirementsDue: account.requirements }),
         lastSyncedAt: new Date(),
       },
       select: { stripeAccountId: true, countryCode: true, onboardingStatus: true, transfersCapability: true, payoutsEnabled: true, detailsSubmitted: true, requirementsDue: true, lastSyncedAt: true },
