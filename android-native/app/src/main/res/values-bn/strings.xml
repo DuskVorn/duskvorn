@@ -2262,4 +2262,5 @@
     <string name="live_hub_subtitle">আপনি কীভাবে সংযুক্ত হতে চান তা বেছে নিন। শুধু অডিও বা ক্যামেরাসহ ভিডিও রুম চালু করুন।</string>
     <string name="live_hub_audio_description">আপনার কণ্ঠে লাইভ সম্প্রচার করুন। ক্যামেরা বন্ধ থাকবে।</string>
     <string name="live_hub_video_description">ক্যামেরা ও মাইক্রোফোন দিয়ে লাইভ সম্প্রচার করুন।</string>
+    <string name="marketplace_category_diamonds">হীরা ও মূল্যবান রত্ন</string>
 </resources>
