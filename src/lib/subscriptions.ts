@@ -97,6 +97,7 @@ export type PaymentSource =
   | { type: "payment_request"; id: string }
   | { type: "upgrade_request"; id: string }
   | { type: "stripe_checkout"; sessionId: string }
+  | { type: "stripe_invoice"; invoiceId: string }
   | { type: "admin_grant"; ref: string };
 
 export interface ApplyVerifiedPaymentParams {
@@ -107,6 +108,7 @@ export interface ApplyVerifiedPaymentParams {
   currency?: string;
   paymentMethod: "crypto" | "manual" | "stripe" | "admin_grant" | "legacy_backfill";
   source: PaymentSource;
+  stripeSubscriptionId?: string | null;
   actorId?: string | null;
   actorUsername?: string | null;
   now?: Date;
@@ -190,7 +192,9 @@ export async function applyVerifiedPayment(
         ? { upgradeRequestId: params.source.id }
         : params.source.type === "stripe_checkout"
           ? { stripeCheckoutSessionId: params.source.sessionId }
-          : { adminGrantRef: params.source.ref };
+          : params.source.type === "stripe_invoice"
+            ? { stripeInvoiceId: params.source.invoiceId }
+            : { adminGrantRef: params.source.ref };
 
   // SAVEPOINT, not a bare try/catch: a Postgres transaction is poisoned
   // by ANY statement error - once the unique-constraint violation below
@@ -251,6 +255,7 @@ export async function applyVerifiedPayment(
       plan: params.plan,
       status: "ACTIVE",
       billingInterval: params.billingInterval,
+      ...(params.stripeSubscriptionId ? { stripeSubscriptionId: params.stripeSubscriptionId, autoRenew: true } : {}),
       startedAt: subscription.startedAt ?? now,
       currentPeriodStart: isFreshPeriod ? periodStart : subscription.currentPeriodStart,
       currentPeriodEnd: periodEnd,
