@@ -96,6 +96,8 @@ type TxClient = Prisma.TransactionClient | PrismaClient;
 export type PaymentSource =
   | { type: "payment_request"; id: string }
   | { type: "upgrade_request"; id: string }
+  | { type: "stripe_checkout"; sessionId: string }
+  | { type: "stripe_invoice"; invoiceId: string }
   | { type: "admin_grant"; ref: string };
 
 export interface ApplyVerifiedPaymentParams {
@@ -104,8 +106,10 @@ export interface ApplyVerifiedPaymentParams {
   billingInterval: PrismaBillingInterval;
   amount: number | string;
   currency?: string;
-  paymentMethod: "crypto" | "manual" | "admin_grant" | "legacy_backfill";
+  paymentMethod: "crypto" | "manual" | "stripe" | "admin_grant" | "legacy_backfill";
   source: PaymentSource;
+  stripeSubscriptionId?: string | null;
+  autoRenew?: boolean;
   actorId?: string | null;
   actorUsername?: string | null;
   now?: Date;
@@ -187,7 +191,11 @@ export async function applyVerifiedPayment(
       ? { paymentRequestId: params.source.id }
       : params.source.type === "upgrade_request"
         ? { upgradeRequestId: params.source.id }
-        : { adminGrantRef: params.source.ref };
+        : params.source.type === "stripe_checkout"
+          ? { stripeCheckoutSessionId: params.source.sessionId }
+          : params.source.type === "stripe_invoice"
+            ? { stripeInvoiceId: params.source.invoiceId }
+            : { adminGrantRef: params.source.ref };
 
   // SAVEPOINT, not a bare try/catch: a Postgres transaction is poisoned
   // by ANY statement error - once the unique-constraint violation below
@@ -248,6 +256,7 @@ export async function applyVerifiedPayment(
       plan: params.plan,
       status: "ACTIVE",
       billingInterval: params.billingInterval,
+      ...(params.stripeSubscriptionId ? { stripeSubscriptionId: params.stripeSubscriptionId, autoRenew: params.autoRenew ?? true } : {}),
       startedAt: subscription.startedAt ?? now,
       currentPeriodStart: isFreshPeriod ? periodStart : subscription.currentPeriodStart,
       currentPeriodEnd: periodEnd,
