@@ -33,6 +33,7 @@ export default function NewListingPage() {
           location: values.location,
           imageUrls: values.imageUrls,
           videoUrl: values.videoUrl,
+          domainDetails: values.domainDetails,
         }),
       });
       const data = await res.json();

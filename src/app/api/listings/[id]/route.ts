@@ -22,6 +22,7 @@ const CATEGORIES = [
   "LUXURY_HOTELS_RESORTS",
   "LUXURY_REAL_ESTATE",
   "WATCHES_JEWELRY",
+  "DIAMONDS",
   "OTHER_LUXURY",
 ] as const;
 
@@ -48,6 +49,10 @@ export async function GET(
       where: { id },
       include: {
         seller: { select: SELLER_SELECT },
+        automotiveDetails: true,
+        realEstateDetails: true,
+        diamondDetails: true,
+        aircraftDetails: true,
         _count: { select: { favorites: true } },
       },
     });

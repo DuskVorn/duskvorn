@@ -3752,6 +3752,9 @@ model AutomotiveListingDetails {
   id              String   @id @default(cuid())
   listingId       String   @unique
   listing         Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  makeName        String?
+  modelName       String?
+  variantName     String?
   makeId          String?
   make            AutomotiveMake? @relation(fields: [makeId], references: [id], onDelete: SetNull)
   modelId         String?

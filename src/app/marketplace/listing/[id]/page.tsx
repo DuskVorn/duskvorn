@@ -45,6 +45,10 @@ interface ListingDetail {
   views: number;
   createdAt: string;
   seller: ListingSeller;
+  automotiveDetails?: Record<string, unknown> | null;
+  realEstateDetails?: Record<string, unknown> | null;
+  diamondDetails?: Record<string, unknown> | null;
+  aircraftDetails?: Record<string, unknown> | null;
   favorited: boolean;
   _count: { favorites: number };
 }
@@ -186,6 +190,28 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
 
   const meta = CATEGORY_META[listing.category];
   const isOwner = session?.user?.id === listing.seller.id;
+  const specialistDetails =
+    listing.automotiveDetails ?? listing.realEstateDetails ?? listing.diamondDetails ?? listing.aircraftDetails ?? null;
+  const specialistLabels: Record<string, string> = {
+    makeName: "Make", modelName: "Model", variantName: "Variant", registrationYear: "First registration",
+    mileageKm: "Mileage (km)", condition: "Condition", fuelType: "Fuel / energy", transmission: "Transmission",
+    drivetrain: "Drivetrain", bodyType: "Body type", engineDisplacementCc: "Engine (cc)", powerKw: "Power (kW)",
+    electricRangeKm: "Electric range (km)", transactionType: "Transaction", propertyType: "Property type",
+    livingAreaSqm: "Living area (m²)", plotAreaSqm: "Plot area (m²)", roomCount: "Rooms", bedroomCount: "Bedrooms",
+    bathroomCount: "Bathrooms", constructionYear: "Construction year", floor: "Floor", totalFloors: "Total floors",
+    parkingSpaces: "Parking spaces", heatingType: "Heating", energyRating: "Energy rating", originType: "Origin",
+    shape: "Shape", carat: "Carat", colorGrade: "Color", clarityGrade: "Clarity", cutGrade: "Cut",
+    polishGrade: "Polish", symmetryGrade: "Symmetry", fluorescence: "Fluorescence",
+    certificateIssuer: "Certificate issuer", certificateNumber: "Certificate number",
+    offerType: "Offer type", manufacturer: "Manufacturer", model: "Aircraft model", modelYear: "Year",
+    passengerCapacity: "Passenger capacity", rangeNm: "Range (NM)", cruiseSpeedKnots: "Cruise speed (knots)",
+    baseAirportIata: "Base airport", operatingRegion: "Operating region", operatorName: "Operator",
+  };
+  const specialistRows = specialistDetails
+    ? Object.entries(specialistDetails).filter(([key, value]) =>
+        specialistLabels[key] && value !== null && value !== undefined && value !== ""
+      )
+    : [];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
@@ -240,6 +266,23 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
           )}
           {listing.videoUrl && (
             <video src={listing.videoUrl} controls className="w-full rounded-xl mt-3 max-h-80" />
+          )}
+
+          {specialistRows.length > 0 && (
+            <section className="mt-6 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div className="px-4 py-3 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
+                <h2 className="font-semibold text-gray-900 dark:text-white">Specialist specifications</h2>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Information supplied by the seller; verification is shown separately where available.</p>
+              </div>
+              <dl className="grid grid-cols-2 gap-px bg-gray-200 dark:bg-gray-700">
+                {specialistRows.map(([key, value]) => (
+                  <div key={key} className="bg-white dark:bg-gray-950 px-4 py-3">
+                    <dt className="text-xs text-gray-500 dark:text-gray-400">{specialistLabels[key]}</dt>
+                    <dd className="mt-1 text-sm font-medium text-gray-900 dark:text-white">{typeof value === "boolean" ? (value ? "Yes" : "No") : String(value)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           )}
 
           <div className="mt-6">

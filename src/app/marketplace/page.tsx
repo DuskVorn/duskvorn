@@ -107,7 +107,7 @@ export default function MarketplaceHomePage() {
             return (
               <Link
                 key={category}
-                href={`/marketplace/category/${category}`}
+                href={category === "LUXURY_CARS" ? "/marketplace/automotive" : category === "LUXURY_REAL_ESTATE" ? "/marketplace/real-estate" : category === "DIAMONDS" ? "/marketplace/diamonds" : category === "PRIVATE_AIRCRAFT" ? "/marketplace/private-aviation" : `/marketplace/category/${category}`}
                 className="flex flex-col items-center gap-2 p-4 bg-white dark:bg-duskvorn-deepBlack rounded-xl border border-gray-200 dark:border-gray-700 hover:border-duskvorn-red hover:shadow-md transition text-center"
               >
                 <meta.icon className="w-7 h-7 text-duskvorn-red" />

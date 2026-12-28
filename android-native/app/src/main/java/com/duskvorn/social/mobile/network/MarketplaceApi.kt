@@ -8,7 +8,7 @@ import retrofit2.http.Path
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-// The same fixed 7 luxury categories as src/lib/marketplace.ts's own
+// The same fixed 8 Marketplace Plus categories as src/lib/marketplace.ts's own
 // LISTING_CATEGORIES - kept as plain strings (matching the real wire
 // values verbatim) rather than a Kotlin enum, the same convention
 // already used for MusicTrack.status/genre elsewhere in this file.
@@ -19,6 +19,7 @@ val MARKETPLACE_CATEGORIES = listOf(
     "LUXURY_HOTELS_RESORTS",
     "LUXURY_REAL_ESTATE",
     "WATCHES_JEWELRY",
+    "DIAMONDS",
     "OTHER_LUXURY",
 )
 
