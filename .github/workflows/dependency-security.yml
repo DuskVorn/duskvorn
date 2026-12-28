@@ -57,7 +57,7 @@ jobs:
           retention-days: 14
       - name: Open or update remediation pull request
         if: success()
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: security/dependency-remediation-candidate
