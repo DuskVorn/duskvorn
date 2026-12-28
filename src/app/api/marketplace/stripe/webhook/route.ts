@@ -3,12 +3,14 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { stripeV2Retrieve, verifyStripeSignature } from "@/lib/stripe-connect";
+import { stripeRetrieve, stripeV2Retrieve, verifyStripeSignature } from "@/lib/stripe-connect";
 import { applyVerifiedPayment } from "@/lib/subscriptions";
 import { invalidateUserAuthState } from "@/lib/auth-state";
+import { getPlanPrice } from "@/lib/subscriptions";
 
 type StripeEvent = { id: string; type: string; data: { object: Record<string, any> } };
 type StripeV2Account = { id: string; configuration?: { recipient?: { capabilities?: { stripe_balance?: { stripe_transfers?: { status?: string } } } } }; requirements?: Record<string, unknown> };
+type StripeRecurringSubscription = { id: string; customer: string; status: string; metadata?: Record<string, string>; cancel_at_period_end?: boolean };
 
 export async function POST(req: NextRequest) {
   const raw = await req.text();
@@ -30,11 +32,65 @@ export async function POST(req: NextRequest) {
     const v2Account = isV2AccountEvent && typeof obj.id === "string"
       ? await stripeV2Retrieve<StripeV2Account>("/core/accounts/" + encodeURIComponent(obj.id) + "?include[]=configuration.recipient&include[]=requirements")
       : null;
+    const invoiceSubscriptionId = event.type === "invoice.paid"
+      ? (typeof obj.subscription === "string" ? obj.subscription
+        : typeof obj.parent?.subscription_details?.subscription === "string" ? obj.parent.subscription_details.subscription
+        : null)
+      : null;
+    const recurringSubscription = invoiceSubscriptionId
+      ? await stripeRetrieve<StripeRecurringSubscription>("/subscriptions/" + encodeURIComponent(invoiceSubscriptionId))
+      : null;
     await prisma.$transaction(async (tx) => {
       await tx.stripeWebhookEvent.create({ data: { id: event.id, type: event.type } });
       const paymentId = obj?.metadata?.marketplace_payment_id ?? obj?.client_reference_id;
 
-      // Paid plans are one-time prepayments, not auto-renewing Stripe subscriptions.
+      // A paid recurring invoice is the sole source of truth for subscription
+      // entitlement. Checkout redirects never grant or renew a paid plan.
+      if (event.type === "invoice.paid" && recurringSubscription && typeof obj.id === "string") {
+        const metadata = recurringSubscription.metadata ?? {};
+        const userId = metadata.duskvorn_user_id;
+        const plan = metadata.plan;
+        const interval = metadata.billing_interval;
+        const amountMinor = Number(metadata.amount_minor);
+        const paidMinor = Number(obj.amount_paid);
+        const currency = typeof obj.currency === "string" ? obj.currency.toLowerCase() : "";
+        const expectedCurrency = typeof metadata.currency === "string" ? metadata.currency.toLowerCase() : "";
+        if (!userId || !["pro", "business", "enterprise"].includes(plan) ||
+            !["monthly", "yearly"].includes(interval) ||
+            !Number.isSafeInteger(amountMinor) || amountMinor !== paidMinor ||
+            currency !== expectedCurrency || currency !== "usd" ||
+            Math.round(getPlanPrice(plan, interval as "monthly" | "yearly") * 100) !== paidMinor ||
+            typeof obj.customer !== "string" || obj.customer !== recurringSubscription.customer) {
+          throw new Error("Recurring Stripe invoice does not match the authorized DuskVorn plan and amount.");
+        }
+        const customer = await tx.stripeCustomer.findUnique({ where: { userId }, select: { stripeCustomerId: true } });
+        if (!customer || customer.stripeCustomerId !== recurringSubscription.customer) {
+          throw new Error("Recurring Stripe invoice customer does not match the DuskVorn account.");
+        }
+        const settlement = await applyVerifiedPayment(tx, {
+          userId,
+          plan: plan as "pro" | "business" | "enterprise",
+          billingInterval: interval === "yearly" ? "YEARLY" : "MONTHLY",
+          amount: (paidMinor / 100).toFixed(2),
+          currency: "USD",
+          paymentMethod: "stripe",
+          source: { type: "stripe_invoice", invoiceId: obj.id },
+          stripeSubscriptionId: recurringSubscription.id,
+        });
+        if (!settlement.duplicate) subscriptionUserId = userId;
+      }
+
+      if ((event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") &&
+          typeof obj.id === "string") {
+        const activeAutoRenew = event.type !== "customer.subscription.deleted" &&
+          obj.status === "active" && obj.cancel_at_period_end !== true;
+        await tx.subscription.updateMany({
+          where: { stripeSubscriptionId: obj.id },
+          data: { autoRenew: activeAutoRenew },
+        });
+      }
+
+      // Legacy one-time checkout support remains for any already-created sessions;
       // The existing Subscription lifecycle remains the sole entitlement authority.
       if (
         (event.type === "checkout.session.completed" && obj.payment_status === "paid" ||
