@@ -2267,4 +2267,5 @@
     <string name="live_hub_subtitle">연결 방식을 선택하세요. 오디오 전용 방 또는 카메라가 있는 비디오 방을 시작하세요.</string>
     <string name="live_hub_audio_description">목소리로 라이브 방송을 시작하세요. 카메라는 꺼진 상태로 유지됩니다.</string>
     <string name="live_hub_video_description">카메라와 마이크로 라이브 방송을 시작하세요.</string>
+    <string name="marketplace_category_diamonds">다이아몬드 및 보석</string>
 </resources>
