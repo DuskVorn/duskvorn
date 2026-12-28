@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { Language, translations, SUPPORTED_LANGUAGES, RTL_LANGUAGES, type TranslationKey } from "@/lib/translations";
 import { getSwissIdentityCopy } from "@/lib/brand-identity";
+import { getDiamondsCategoryLabel } from "@/lib/marketplace-category-copy";
 
 interface LanguageContextType {
   language: Language;
@@ -83,7 +84,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = (key: TranslationKey, params?: Record<string, string | number>) => {
     const identityCopy = getSwissIdentityCopy(language);
-    const raw = key === "about.subtitle" || key === "footer.tagline" ? identityCopy.subtitle : key === "careers.heroTitle2" ? identityCopy.platform : key === "about.swissTitle" || key === "investors.swiss.heading" ? identityCopy.title : (translations[language]?.[key] ?? translations.en[key] ?? key);
+    const raw = String(key) === "marketplace.categoryDiamonds" ? getDiamondsCategoryLabel(language) : key === "about.subtitle" || key === "footer.tagline" ? identityCopy.subtitle : key === "careers.heroTitle2" ? identityCopy.platform : key === "about.swissTitle" || key === "investors.swiss.heading" ? identityCopy.title : (translations[language]?.[key] ?? translations.en[key] ?? key);
     return interpolate(raw, params);
   };
 
@@ -94,7 +95,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         value={{
           language: "en",
           setLanguage,
-          t: (k, p) => interpolate(k === "about.subtitle" || k === "footer.tagline" ? getSwissIdentityCopy("en").subtitle : k === "careers.heroTitle2" ? getSwissIdentityCopy("en").platform : k === "about.swissTitle" || k === "investors.swiss.heading" ? getSwissIdentityCopy("en").title : (translations.en[k] ?? k), p),
+          t: (k, p) => interpolate(String(k) === "marketplace.categoryDiamonds" ? getDiamondsCategoryLabel("en") : k === "about.subtitle" || k === "footer.tagline" ? getSwissIdentityCopy("en").subtitle : k === "careers.heroTitle2" ? getSwissIdentityCopy("en").platform : k === "about.swissTitle" || k === "investors.swiss.heading" ? getSwissIdentityCopy("en").title : (translations.en[k] ?? k), p),
         }}
       >
         {children}
