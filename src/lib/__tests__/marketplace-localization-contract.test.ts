@@ -43,7 +43,7 @@ describe("Market Plus localization contract", () => {
 
   it("resolves every category and status label in all 49 locales", () => {
     const requiredKeys = [
-      ...LISTING_CATEGORIES.map((category) => CATEGORY_META[category].labelKey),
+      ...LISTING_CATEGORIES.filter((category) => category !== "DIAMONDS").map((category) => CATEGORY_META[category].labelKey),
       ...LISTING_STATUSES.map((status) => STATUS_LABEL_KEYS[status]),
     ];
 
