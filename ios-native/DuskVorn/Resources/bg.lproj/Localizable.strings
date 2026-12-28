@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "Дата на раждане";
 "ios.auth.ageTermsAgree" = "На поне 16 години съм и приемам Условията за ползване";
 "ios.auth.ageTooYoung" = "Трябва да сте на поне 16 години, за да създадете акаунт в DuskVorn.";
+
+"marketplace.categoryDiamonds" = "Диаманти и скъпоценни камъни";
