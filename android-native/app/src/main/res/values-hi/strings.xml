@@ -2267,4 +2267,5 @@
     <string name="live_hub_subtitle">चुनें कि आप कैसे जुड़ना चाहते हैं। केवल ऑडियो रूम या कैमरे वाला वीडियो रूम शुरू करें।</string>
     <string name="live_hub_audio_description">अपनी आवाज़ के साथ लाइव जाएँ। आपका कैमरा बंद रहेगा।</string>
     <string name="live_hub_video_description">अपने कैमरे और माइक्रोफ़ोन के साथ लाइव जाएँ।</string>
+    <string name="marketplace_category_diamonds">हीरे और रत्न</string>
 </resources>
