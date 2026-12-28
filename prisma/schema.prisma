@@ -1539,6 +1539,10 @@ model Subscription {
   plan            String
   status          SubscriptionStatus @default(PENDING)
   billingInterval BillingInterval?
+  // Stripe recurring billing is opt-in and only populated for subscriptions
+  // explicitly authorized through Stripe Checkout.
+  stripeSubscriptionId String? @unique
+  autoRenew Boolean @default(false)
 
   // The current continuous paid period. `currentPeriodStart` only moves
   // when a fresh period starts (first grant, plan change, or renewal
@@ -1606,7 +1610,8 @@ model SubscriptionPayment {
   paymentRequestId       String? @unique
   upgradeRequestId       String? @unique
   stripeCheckoutSessionId String? @unique
-  adminGrantRef          String? @unique
+  stripeInvoiceId         String? @unique
+  adminGrantRef           String? @unique
 
   periodStart DateTime
   periodEnd   DateTime
