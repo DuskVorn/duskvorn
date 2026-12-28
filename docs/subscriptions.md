@@ -29,18 +29,41 @@ write, in exactly three places: `applyVerifiedPayment`,
 user's plan for punitive/unrelated reasons is a separate, pre-existing
 concern this feature does not touch.)
 
-## Why manual renewal, not auto-charging
+## Automatic renewal with Stripe
 
-DuskVorn has no payment method capable of charging a user without their
-active participation - Solana/USDC payments are always user-submitted
-and manually verified (`PaymentRequest`, `UpgradeRequest`,
-`src/lib/solana.ts`). So "renewal" here always means **the user paid
-again**, and the system extended their period - never a server-initiated
-charge. `nextBillingAt` is "the date you need to pay again by to avoid a
-gap in service", not a scheduled auto-charge job. If DuskVorn ever adds a
-payment provider capable of real recurring billing, that would plug into
-`applyVerifiedPayment` the same way a manual payment does today - the
-domain model doesn't need to change, only what triggers a call into it.
+Stripe Checkout now offers explicitly authorized monthly or annual
+recurring billing for Pro, Business and Enterprise on the Web. Checkout
+uses Stripe subscription mode and recurring price data derived on the
+server from the existing `PLANS` catalogue. The browser cannot choose a
+price, currency, Stripe Price ID or recipient. Native payment surfaces
+remain blocked by `rejectNativePayment`; native purchases must continue
+to follow App Store / Play Billing policy.
+
+A subscription is granted or renewed only by a signature-verified
+`invoice.paid` webhook. Checkout return URLs do not grant access.
+Stripe invoice IDs are unique in `SubscriptionPayment`, Stripe event IDs
+are deduplicated, and the webhook verifies the invoice amount, currency,
+plan metadata and Stripe Customer mapping before applying the existing
+subscription lifecycle. Failed invoices do not grant entitlements; Stripe
+dunning/retry behavior is managed by Stripe. Subscription cancellation and
+payment-method updates are managed through the authenticated Stripe
+Billing Portal route. The `customer.subscription.updated/deleted`
+webhooks update the local `autoRenew` flag; the paid period remains valid
+until its existing end date and the expiration worker remains authoritative.
+
+Existing Solana/USDC subscriptions are not enrolled in automatic billing.
+They continue under the manual-payment lifecycle until the user
+voluntarily starts a new Stripe recurring subscription. Existing paid
+periods must not be shortened by starting Stripe billing: any plan change
+or overlap policy requires explicit UI confirmation and a dedicated
+migration decision. Stripe recurring billing is not activated in
+production until Stripe test-mode verification, pricing/legal review,
+and an approved Railway deployment.
+
+`nextBillingAt` continues to mirror the current paid-period end for
+entitlement expiry; Stripe's own invoice schedule is authoritative for
+automatic collection. Manual Solana/USDC payments remain supported and
+are not removed.
 
 ## Data model
 
