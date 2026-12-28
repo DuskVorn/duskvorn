@@ -2279,4 +2279,5 @@
     <string name="live_hub_subtitle">Vyberte, jak se chcete spojit. Spusťte pouze zvukovou místnost nebo video místnost s kamerou.</string>
     <string name="live_hub_audio_description">Vysílejte živě svým hlasem. Kamera zůstane vypnutá.</string>
     <string name="live_hub_video_description">Vysílejte živě pomocí kamery a mikrofonu.</string>
+    <string name="marketplace_category_diamonds">Diamanty a drahokamy</string>
 </resources>
