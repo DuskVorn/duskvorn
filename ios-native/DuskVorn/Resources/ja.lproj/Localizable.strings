@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "生年月日";
 "ios.auth.ageTermsAgree" = "私は16歳以上で、利用規約に同意します";
 "ios.auth.ageTooYoung" = "DuskVornアカウントを作成するには16歳以上である必要があります。";
+
+"marketplace.categoryDiamonds" = "ダイヤモンド・宝石";
