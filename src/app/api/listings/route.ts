@@ -231,14 +231,13 @@ export async function POST(req: NextRequest) {
       return value;
     };
 
-    // Prisma's generated unchecked input retains the scalar sellerId while
-    // strongly typing each nested one-to-one specialist relation.
-    let domainCreate: Prisma.ListingUncheckedCreateInput = {
-      sellerId: token.id as string,
-      category,
-      title: title.trim(),
-      description: description.trim(),
-    };
+    // Keep subtype relations separate from the required canonical listing
+    // fields. The canonical fields are supplied exactly once in listing.create.
+    type SpecialistListingRelations = Pick<
+      Prisma.ListingUncheckedCreateInput,
+      "automotiveDetails" | "realEstateDetails" | "diamondDetails" | "aircraftDetails"
+    >;
+    let domainCreate: SpecialistListingRelations = {};
     try {
       if (category === "LUXURY_CARS") {
         domainCreate = { automotiveDetails: { create: {
@@ -394,7 +393,7 @@ export async function POST(req: NextRequest) {
 
     const activeCount = await prisma.listing.count({
       where: {
-        seller: { connect: { id: token.id as string } },
+        sellerId: token.id as string,
         status: { in: ["PENDING_REVIEW", "ACTIVE"] },
       },
     });
