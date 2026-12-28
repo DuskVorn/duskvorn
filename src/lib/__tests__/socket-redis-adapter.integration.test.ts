@@ -116,7 +116,7 @@ describe("Socket.IO Redis adapter - real cross-instance delivery (integration, r
       await Promise.all(clients.map((c) => c?.quit()));
       return;
     }
-    redisClients = clients as Array<ReturnType<typeof createClient>>;
+    redisClients = clients as unknown as Array<ReturnType<typeof createClient>>;
     const [pubA, subA, pubB, subB] = redisClients;
     A = await startInstance("A", pubA, subA);
     B = await startInstance("B", pubB, subB);
