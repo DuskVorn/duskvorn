@@ -20,6 +20,10 @@ const nextConfig = {
 
   experimental: {
     optimizeCss: true,
+    // Railway builders have a tighter memory ceiling than CI. Keep Next build
+    // workers serial to avoid exit 137 during the final type-check phase.
+    cpus: 1,
+    workerThreads: false,
   },
 
   // geoip-lite (src/lib/geo/ip-lookup.ts, used by POST /api/auth/register)
