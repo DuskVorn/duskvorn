@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "የትውልድ ቀን";
 "ios.auth.ageTermsAgree" = "ዕድሜዬ ቢያንስ 16 ዓመት ነው እና የአገልግሎት ውሎችን እቀበላለሁ።";
 "ios.auth.ageTooYoung" = "DuskVorn መለያ ለመፍጠር ዕድሜዎ ቢያንስ 16 ዓመት መሆን አለበት።";
+
+"marketplace.categoryDiamonds" = "አልማዞች እና የከበሩ ድንጋዮች";
