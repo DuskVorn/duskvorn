@@ -49,11 +49,6 @@ fun AiChatScreen(onBack: () -> Unit) {
                 tint = DuskVornRed,
             )
             Text(
-                text = "DuskVorn AI",
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(top = Spacing.md),
-            )
-            Text(
                 text = stringResource(R.string.ai_service_unavailable),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
