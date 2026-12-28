@@ -3,7 +3,7 @@ import Foundation
 /// DuskVorn Market Plus categories.
 ///
 /// A fixed server-side enum (`CATEGORIES` in `src/app/api/listings/route.ts`)
-/// with no endpoint to fetch it, so the website hardcodes the same seven
+/// with no endpoint to fetch it, so the website hardcodes the same eight
 /// values. The raw values here are those exact strings - a mismatch would
 /// be silently dropped by the route's own validation.
 enum ListingCategory: String, CaseIterable, Identifiable, Codable {
@@ -13,6 +13,7 @@ enum ListingCategory: String, CaseIterable, Identifiable, Codable {
     case luxuryHotelsResorts = "LUXURY_HOTELS_RESORTS"
     case luxuryRealEstate = "LUXURY_REAL_ESTATE"
     case watchesJewelry = "WATCHES_JEWELRY"
+    case diamonds = "DIAMONDS"
     case otherLuxury = "OTHER_LUXURY"
 
     var id: String { rawValue }
@@ -25,6 +26,7 @@ enum ListingCategory: String, CaseIterable, Identifiable, Codable {
         case .luxuryHotelsResorts: return .marketplaceCategoryLuxuryHotelsResorts
         case .luxuryRealEstate: return .marketplaceCategoryLuxuryRealEstate
         case .watchesJewelry: return .marketplaceCategoryWatchesJewelry
+        case .diamonds: return .marketplaceCategoryWatchesJewelry
         case .otherLuxury: return .marketplaceCategoryOtherLuxury
         }
     }
