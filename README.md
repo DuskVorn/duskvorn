@@ -306,13 +306,10 @@ apps: see [Payments in the native apps](#payments-in-the-native-apps).
 
 ## DuskVorn AI
 
-DuskVorn includes an in-platform AI assistant with persistent conversations and
-message history stored in the DuskVorn database.
-
-The assistant is served through an OpenAI-compatible client pointed at the
-DeepSeek API, configured at runtime. Usage is metered per account: daily
-message counts and per-response token limits vary by plan, and are enforced
-server-side.
+DuskVorn AI is temporarily unavailable. The Web and native applications do
+not send prompts or conversation content to third-party AI model providers.
+The feature will return only when DuskVorn operates its own private AI
+infrastructure.
 
 ---
 
