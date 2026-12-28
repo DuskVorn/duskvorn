@@ -8,6 +8,9 @@ function secret() {
   const value = process.env.STRIPE_SECRET_KEY;
   if (!value) throw new Error("STRIPE_SECRET_KEY is not configured");
   if (!/^sk_(test|live)_/.test(value)) throw new Error("Invalid Stripe secret key format");
+  if (value.startsWith("sk_live_") && process.env.STRIPE_LIVE_PAYMENTS_ENABLED !== "true") {
+    throw new Error("Live Stripe payments are disabled until explicitly approved");
+  }
   return value;
 }
 
