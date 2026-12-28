@@ -105,8 +105,13 @@ const ZERO_DECIMAL_CURRENCIES = new Set([
   "pyg", "rwf", "ugx", "vnd", "vuv", "xaf", "xof", "xpf",
 ]);
 
+// Stripe treats these currencies as three-decimal currencies. Treating them
+// as two-decimal currencies silently charges 1/10 or 10x the intended amount.
+const THREE_DECIMAL_CURRENCIES = new Set(["bhd", "jod", "kwd", "omr", "tnd"]);
+
 export function currencyMinorMultiplier(currency: string): number | null {
   const normalized = currency.toLowerCase();
   if (!/^[a-z]{3}$/.test(normalized)) return null;
-  return ZERO_DECIMAL_CURRENCIES.has(normalized) ? 1 : 100;
+  if (ZERO_DECIMAL_CURRENCIES.has(normalized)) return 1;
+  return THREE_DECIMAL_CURRENCIES.has(normalized) ? 1000 : 100;
 }
