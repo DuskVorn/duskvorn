@@ -2262,4 +2262,5 @@
     <string name="live_hub_subtitle">మీరు ఎలా కనెక్ట్ కావాలనుకుంటున్నారో ఎంచుకోండి. ఆడియో మాత్రమే గది లేదా కెమెరాతో వీడియో గదిని ప్రారంభించండి.</string>
     <string name="live_hub_audio_description">మీ స్వరంతో ప్రత్యక్ష ప్రసారం చేయండి. కెమెరా ఆఫ్‌లో ఉంటుంది.</string>
     <string name="live_hub_video_description">కెమెరా మరియు మైక్రోఫోన్‌తో ప్రత్యక్ష ప్రసారం చేయండి.</string>
+    <string name="marketplace_category_diamonds">వజ్రాలు మరియు విలువైన రాళ్లు</string>
 </resources>
