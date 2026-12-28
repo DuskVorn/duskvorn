@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "Datum narození";
 "ios.auth.ageTermsAgree" = "Je mi alespoň 16 let a souhlasím s Podmínkami služby";
 "ios.auth.ageTooYoung" = "Pro vytvoření účtu DuskVorn musí být uživateli alespoň 16 let.";
+
+"marketplace.categoryDiamonds" = "Diamanty a drahokamy";
