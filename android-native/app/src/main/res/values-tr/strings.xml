@@ -2320,4 +2320,5 @@
     <string name="live_hub_subtitle">Nasıl bağlanmak istediğinizi seçin. Yalnızca ses odası veya kameralı video odası başlatın.</string>
     <string name="live_hub_audio_description">Sesinizle canlı yayın yapın. Kameranız kapalı kalır.</string>
     <string name="live_hub_video_description">Kameranız ve mikrofonunuzla canlı yayın yapın.</string>
+    <string name="marketplace_category_diamonds">Elmaslar ve Değerli Taşlar</string>
 </resources>
