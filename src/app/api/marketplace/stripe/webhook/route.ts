@@ -43,6 +43,19 @@ export async function POST(req: NextRequest) {
     await prisma.$transaction(async (tx) => {
       await tx.stripeWebhookEvent.create({ data: { id: event.id, type: event.type } });
       const paymentId = obj?.metadata?.marketplace_payment_id ?? obj?.client_reference_id;
+      const isDisputeEvent = event.type.startsWith("charge.dispute.");
+      const disputePayment = isDisputeEvent && !paymentId
+        ? await tx.marketplacePayment.findFirst({
+            where: {
+              OR: [
+                ...(typeof obj.payment_intent === "string" ? [{ stripePaymentIntentId: obj.payment_intent }] : []),
+                ...(typeof obj.charge === "string" ? [{ stripeChargeId: obj.charge }] : []),
+              ],
+            },
+            select: { id: true },
+          })
+        : null;
+      const resolvedPaymentId = typeof paymentId === "string" ? paymentId : disputePayment?.id;
 
       // A paid recurring invoice is the sole source of truth for subscription
       // entitlement. Checkout redirects never grant or renew a paid plan.
@@ -148,13 +161,13 @@ export async function POST(req: NextRequest) {
         });
       }
 
-      if (typeof paymentId === "string" && [
+      if (typeof resolvedPaymentId === "string" && [
         "checkout.session.completed", "checkout.session.async_payment_succeeded",
         "payment_intent.succeeded", "payment_intent.payment_failed",
         "checkout.session.expired", "charge.refunded", "charge.dispute.created",
         "charge.dispute.updated", "charge.dispute.closed",
       ].includes(event.type)) {
-        const payment = await tx.marketplacePayment.findUnique({ where: { id: paymentId } });
+        const payment = await tx.marketplacePayment.findUnique({ where: { id: resolvedPaymentId } });
         if (payment) {
           if ((event.type === "checkout.session.completed" && obj.payment_status === "paid") ||
               event.type === "checkout.session.async_payment_succeeded" ||
