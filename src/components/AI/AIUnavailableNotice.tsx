@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const unavailableCopy: Record<string, string> = {
+export const unavailableCopy: Record<string, string> = {
   "en": "DuskVorn AI is temporarily unavailable.",
   "fr": "DuskVorn AI est temporairement indisponible.",
   "de": "DuskVorn AI ist vorübergehend nicht verfügbar.",
