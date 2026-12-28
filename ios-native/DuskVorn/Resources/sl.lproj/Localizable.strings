@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "Datum rojstva";
 "ios.auth.ageTermsAgree" = "Star sem vsaj 16 let in se strinjam s Pogoji uporabe";
 "ios.auth.ageTooYoung" = "Za ustvarjanje računa DuskVorn morate biti stari vsaj 16 let.";
+
+"marketplace.categoryDiamonds" = "Diamanti in dragi kamni";
