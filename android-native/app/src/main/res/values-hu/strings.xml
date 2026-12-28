@@ -2267,4 +2267,5 @@
     <string name="live_hub_subtitle">Válassza ki, hogyan szeretne csatlakozni. Indítson csak hangos szobát vagy kamerás videoszobát.</string>
     <string name="live_hub_audio_description">Közvetítsen élőben a hangjával. A kamera kikapcsolva marad.</string>
     <string name="live_hub_video_description">Közvetítsen élőben kamerával és mikrofonnal.</string>
+    <string name="marketplace_category_diamonds">Gyémántok és drágakövek</string>
 </resources>
