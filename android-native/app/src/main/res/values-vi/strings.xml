@@ -2262,4 +2262,5 @@
     <string name="live_hub_subtitle">Chọn cách bạn muốn kết nối. Mở phòng chỉ có âm thanh hoặc phòng video có camera.</string>
     <string name="live_hub_audio_description">Phát trực tiếp bằng giọng nói của bạn. Camera vẫn tắt.</string>
     <string name="live_hub_video_description">Phát trực tiếp bằng camera và micrô của bạn.</string>
+    <string name="marketplace_category_diamonds">Kim cương và đá quý</string>
 </resources>
