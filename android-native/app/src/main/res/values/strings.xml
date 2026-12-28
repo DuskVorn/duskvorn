@@ -2339,4 +2339,5 @@
     <string name="live_hub_subtitle">Choose how you want to connect. Host an audio-only room or a video room with your camera.</string>
     <string name="live_hub_audio_description">Go live with your voice. Your camera stays off.</string>
     <string name="live_hub_video_description">Go live with your camera and microphone.</string>
+    <string name="marketplace_category_diamonds">Diamonds &amp; Gemstones</string>
 </resources>
