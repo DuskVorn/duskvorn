@@ -15,6 +15,8 @@ import {
   type ListingSummary,
 } from "@/lib/marketplace";
 
+const stripeMarketplaceEnabled = process.env.NEXT_PUBLIC_STRIPE_MARKETPLACE_ENABLED === "true";
+
 export default function MyListingsPage() {
   const { t, language } = useLanguage();
   const { status } = useSession();
@@ -71,13 +73,23 @@ export default function MyListingsPage() {
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
           {t("marketplace.myListings")}
         </h1>
-        <Link
-          href="/marketplace/new"
-          className="flex items-center gap-1.5 px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-red-600 transition text-sm"
-        >
-          <Plus className="w-4 h-4" />
-          {t("marketplace.createListing")}
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          {stripeMarketplaceEnabled && (
+            <Link
+              href="/marketplace/seller/payments"
+              className="flex items-center gap-1.5 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition text-sm"
+            >
+              Seller payments
+            </Link>
+          )}
+          <Link
+            href="/marketplace/new"
+            className="flex items-center gap-1.5 px-4 py-2 bg-duskvorn-red text-white rounded-lg font-medium hover:bg-red-600 transition text-sm"
+          >
+            <Plus className="w-4 h-4" />
+            {t("marketplace.createListing")}
+          </Link>
+        </div>
       </div>
 
       {listings.length === 0 ? (

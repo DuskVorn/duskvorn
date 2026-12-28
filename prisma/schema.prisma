@@ -406,6 +406,10 @@ model User {
   marketplaceBookings MarketplaceBooking[] @relation("MarketplaceBookingRequester")
   marketplaceBookingEvents MarketplaceBookingEvent[] @relation("MarketplaceBookingEventActor")
   marketplaceSearchAlerts MarketplaceSearchAlert[]
+  stripeCustomer StripeCustomer?
+  stripeConnectedAccount StripeConnectedAccount?
+  marketplacePaymentsAsBuyer MarketplacePayment[] @relation("MarketplacePaymentBuyer")
+  marketplacePaymentsAsSeller MarketplacePayment[] @relation("MarketplacePaymentSeller")
 
   following Follow[] @relation("Following")
   followers Follow[] @relation("Followers")
@@ -1535,6 +1539,9 @@ model Subscription {
   plan            String
   status          SubscriptionStatus @default(PENDING)
   billingInterval BillingInterval?
+  // Stripe recurring billing is opt-in and only populated for subscriptions explicitly authorized through Stripe Checkout.
+  stripeSubscriptionId String? @unique
+  autoRenew Boolean @default(false)
 
   // The current continuous paid period. `currentPeriodStart` only moves
   // when a fresh period starts (first grant, plan change, or renewal
@@ -1599,9 +1606,11 @@ model SubscriptionPayment {
   // "crypto" | "admin_grant" | "legacy_backfill"
   paymentMethod String
 
-  paymentRequestId String? @unique
-  upgradeRequestId String? @unique
-  adminGrantRef    String? @unique
+  paymentRequestId        String? @unique
+  upgradeRequestId        String? @unique
+  stripeCheckoutSessionId String? @unique
+  stripeInvoiceId         String? @unique
+  adminGrantRef           String? @unique
 
   periodStart DateTime
   periodEnd   DateTime
@@ -2009,6 +2018,7 @@ model Listing {
   diamondDetails DiamondListingDetails?
   aircraftDetails AircraftListingDetails?
   aviationBookings MarketplaceBooking[]
+  marketplacePayments MarketplacePayment[]
 
   @@index([sellerId])
   @@index([status])
@@ -3888,6 +3898,7 @@ model MarketplaceBooking {
   paymentProvider          String?
   providerCheckoutSessionId String? @unique
   paidAt                   DateTime?
+  marketplacePayment MarketplacePayment?
   idempotencyKey            String   @unique
   createdAt                DateTime @default(now())
   events                   MarketplaceBookingEvent[]
@@ -3932,4 +3943,89 @@ model MarketplaceSearchAlert {
   updatedAt   DateTime @updatedAt
 
   @@index([userId, domain, isActive])
+}
+
+model StripeCustomer {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId String   @unique
+  email            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model StripeConnectedAccount {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeAccountId       String   @unique
+  countryCode           String
+  onboardingStatus      String   @default("PENDING")
+  transfersCapability   String   @default("PENDING")
+  detailsSubmitted      Boolean  @default(false)
+  payoutsEnabled        Boolean  @default(false)
+  requirementsDue       Json?
+  lastSyncedAt          DateTime?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+model MarketplacePayment {
+  id                    String   @id @default(cuid())
+  listingId             String
+  listing               Listing  @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  buyerId               String
+  buyer                 User     @relation("MarketplacePaymentBuyer", fields: [buyerId], references: [id], onDelete: Restrict)
+  sellerId              String
+  seller                User     @relation("MarketplacePaymentSeller", fields: [sellerId], references: [id], onDelete: Restrict)
+  bookingId             String?  @unique
+  booking               MarketplaceBooking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  status                String   @default("CREATED")
+  currency              String
+  amountMinor           Int
+  commissionMinor       Int
+  sellerNetMinor        Int
+  stripeCheckoutSessionId String? @unique
+  stripePaymentIntentId String? @unique
+  stripeChargeId        String? @unique
+  stripeTransferId      String? @unique
+  stripeRefundId        String? @unique
+  refundedMinor         Int      @default(0)
+  refunds               MarketplaceRefund[]
+  idempotencyKey        String   @unique
+  paidAt                DateTime?
+  releasedAt            DateTime?
+  refundedAt            DateTime?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  @@index([buyerId, createdAt])
+  @@index([sellerId, status])
+  @@index([listingId, status])
+}
+
+model MarketplaceRefund {
+  id                String   @id @default(cuid())
+  paymentId         String
+  payment           MarketplacePayment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  idempotencyKey    String
+  amountMinor       Int
+  status            String   @default("PENDING")
+  stripeRefundId    String?  @unique
+  reason            String?  @db.Text
+  lastError         String?  @db.Text
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  succeededAt       DateTime?
+
+  @@unique([paymentId, idempotencyKey])
+  @@index([paymentId, status])
+}
+
+model StripeWebhookEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  @@index([type, createdAt])
 }
