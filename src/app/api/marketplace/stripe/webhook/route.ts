@@ -217,8 +217,9 @@ export async function POST(req: NextRequest) {
               await tx.marketplacePayment.update({
                 where: { id: payment.id },
                 data: {
-                  status: lost ? "REFUNDED" : (payment.stripeTransferId ? "RELEASED" : "PAID"),
-                  ...(lost ? { refundedMinor: payment.amountMinor, refundedAt: new Date() } : {}),
+                  // A lost dispute is a chargeback, not a refund. Keep it
+                  // distinct in the payment ledger and never fabricate a refund total.
+                  status: lost ? "DISPUTE_LOST" : (payment.stripeTransferId ? "RELEASED" : "PAID"),
                 },
               });
             }
