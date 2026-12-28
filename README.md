@@ -11,7 +11,7 @@ around privacy, safety, freedom of expression, meaningful connections and a
 more human digital experience.
 
 DuskVorn brings social networking, messaging, short-form video, music, creator
-tools, discovery, AI-assisted features and community support into one
+tools, discovery, community support into one
 connected platform, served to a web client and to native Android and iOS
 clients from a single backend.
 
@@ -33,7 +33,7 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [DuskVorn Live](#duskvorn-live)
 - [DuskVorn Music](#duskvorn-music)
 - [Creator Studio](#creator-studio)
-- [DuskVorn AI](#duskvorn-ai)
+- [DuskVorn AI (temporarily unavailable)](#duskvorn-ai)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
 - [Geography, discovery and analytics](#geography-discovery-and-analytics)
@@ -523,10 +523,6 @@ backend behind DuskVorn Live (see [DuskVorn Live](#duskvorn-live)).
 
 UploadThing · Sharp · file-type
 
-### AI
-
-DeepSeek, accessed through the OpenAI-compatible SDK
-
 ### Blockchain
 
 Solana (`@solana/web3.js`, `@solana/spl-token`) with USDC support, used for
@@ -680,7 +676,6 @@ include:
   PushKit VoIP pushes directly to Apple, bypassing Firebase entirely (see
   that file's doc comment for why). Unset means iOS push is skipped;
   Android (FCM) and Web Push are unaffected either way.
-- **AI**: `DEEPSEEK_API_KEY`
 - **Realtime and calling**: `SOCKET_ALLOWED_ORIGINS`, `METERED_API_KEY`,
   `METERED_APP_NAME`, `INTERNAL_PUSH_SECRET` (optional; a shared secret
   `server.js` uses to authenticate its own loopback call to
