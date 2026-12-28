@@ -50,7 +50,10 @@ export async function POST(req: NextRequest) {
   if (typeof body.plan !== "string" || !(PAID_PLANS as readonly string[]).includes(body.plan)) {
     return NextResponse.json({ error: "Invalid plan." }, { status: 400 });
   }
-  if (body.autoRenewConsent !== true) {\n    return NextResponse.json({ error: "Explicit consent to recurring automatic billing is required." }, { status: 400 });\n  }\n  const plan = body.plan as PaidPlan;
+  if (body.autoRenewConsent !== true) {
+    return NextResponse.json({ error: "Explicit consent to recurring automatic billing is required." }, { status: 400 });
+  }
+  const plan = body.plan as PaidPlan;
   const interval: BillingIntervalInput = body.billingInterval === "yearly" ? "yearly" : "monthly";
   const amount = getPlanPrice(plan, interval);
   if (!Number.isFinite(amount) || amount <= 0) {
@@ -71,7 +74,10 @@ export async function POST(req: NextRequest) {
     form.set("line_items[0][price_data][unit_amount]", String(Math.round(amount * 100)));
     form.set("line_items[0][price_data][recurring][interval]", interval === "yearly" ? "year" : "month");
     form.set("line_items[0][price_data][product_data][name]", "DuskVorn " + plan[0].toUpperCase() + plan.slice(1));
-    form.set("subscription_data[metadata][purpose]", "subscription");\n    form.set("subscription_data[metadata][auto_renew_consent]", "true");\n    form.set("subscription_data[metadata][consent_terms_version]", "stripe-recurring-v1");\n    form.set("subscription_data[metadata][consent_recorded_at]", new Date().toISOString());
+    form.set("subscription_data[metadata][purpose]", "subscription");
+    form.set("subscription_data[metadata][auto_renew_consent]", "true");
+    form.set("subscription_data[metadata][consent_terms_version]", "stripe-recurring-v1");
+    form.set("subscription_data[metadata][consent_recorded_at]", new Date().toISOString());
     form.set("subscription_data[metadata][duskvorn_user_id]", userId);
     form.set("subscription_data[metadata][plan]", plan);
     form.set("subscription_data[metadata][billing_interval]", interval);
@@ -83,7 +89,9 @@ export async function POST(req: NextRequest) {
     form.set("metadata[billing_interval]", interval);
     form.set("metadata[amount_minor]", String(Math.round(amount * 100)));
     form.set("metadata[currency]", "usd");
-    form.set("metadata[auto_renew]", "true");\n    form.set("metadata[auto_renew_consent]", "true");\n    form.set("metadata[consent_terms_version]", "stripe-recurring-v1");
+    form.set("metadata[auto_renew]", "true");
+    form.set("metadata[auto_renew_consent]", "true");
+    form.set("metadata[consent_terms_version]", "stripe-recurring-v1");
 
     const checkout = await stripeRequest<CheckoutSession>(
       "/checkout/sessions",
