@@ -93,7 +93,7 @@
     "typescript": "^5.0.0",
     "vitest": "^4.1.11",
     "@prisma/prisma7": "7.10.1",
-    "prisma": "8.0.0-rc.46"
+    "prisma": "8.0.1"
   },
   "overrides": {
     "effect": "3.22.1",
