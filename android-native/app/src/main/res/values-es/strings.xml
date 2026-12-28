@@ -2312,4 +2312,5 @@
     <string name="live_hub_subtitle">Elige cómo quieres conectarte. Inicia una sala solo de audio o una sala de vídeo con cámara.</string>
     <string name="live_hub_audio_description">Transmite en directo con tu voz. La cámara permanecerá apagada.</string>
     <string name="live_hub_video_description">Transmite en directo con tu cámara y micrófono.</string>
+    <string name="marketplace_category_diamonds">Diamantes y piedras preciosas</string>
 </resources>
