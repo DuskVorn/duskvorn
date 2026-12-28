@@ -233,7 +233,7 @@ export async function POST(req: NextRequest) {
 
     // Prisma's generated unchecked input retains the scalar sellerId while
     // strongly typing each nested one-to-one specialist relation.
-    let domainCreate: Prisma.ListingUncheckedCreateInput = {};
+    let domainCreate: Pick<Prisma.ListingCreateInput, "automotiveDetails" | "realEstateDetails" | "diamondDetails" | "aircraftDetails"> = {};
     try {
       if (category === "LUXURY_CARS") {
         domainCreate = { automotiveDetails: { create: {
@@ -389,7 +389,7 @@ export async function POST(req: NextRequest) {
 
     const activeCount = await prisma.listing.count({
       where: {
-        sellerId: token.id as string,
+        seller: { connect: { id: token.id as string } },
         status: { in: ["PENDING_REVIEW", "ACTIVE"] },
       },
     });
