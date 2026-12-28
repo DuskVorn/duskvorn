@@ -1603,9 +1603,10 @@ model SubscriptionPayment {
   // "crypto" | "admin_grant" | "legacy_backfill"
   paymentMethod String
 
-  paymentRequestId String? @unique
-  upgradeRequestId String? @unique
-  adminGrantRef    String? @unique
+  paymentRequestId       String? @unique
+  upgradeRequestId       String? @unique
+  stripeCheckoutSessionId String? @unique
+  adminGrantRef          String? @unique
 
   periodStart DateTime
   periodEnd   DateTime
