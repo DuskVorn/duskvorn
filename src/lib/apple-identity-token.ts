@@ -138,7 +138,7 @@ export async function verifyAppleIdentityToken(
     if (!jwk || jwk.kty !== "RSA") return null;
 
     const publicKey = crypto.createPublicKey({
-      key: { kty: jwk.kty, n: jwk.n, e: jwk.e } as crypto.JsonWebKey,
+      key: { kty: jwk.kty, n: jwk.n, e: jwk.e } as JsonWebKey,
       format: "jwk",
     });
 
