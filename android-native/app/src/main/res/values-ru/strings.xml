@@ -2322,4 +2322,5 @@
     <string name="live_hub_subtitle">Выберите способ подключения. Создайте аудиокомнату или видеокомнату с камерой.</string>
     <string name="live_hub_audio_description">Ведите прямой эфир голосом. Камера останется выключенной.</string>
     <string name="live_hub_video_description">Ведите прямой эфир с камерой и микрофоном.</string>
+    <string name="marketplace_category_diamonds">Алмазы и драгоценные камни</string>
 </resources>
