@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 import { NextRequest, NextResponse } from "next/server";
 import { requireActiveUser } from "@/lib/auth-guards";
 import { prisma } from "@/lib/db";
-import { currencyMinorMultiplier, platformCommission, stripeRequest } from "@/lib/stripe-connect";
+import { currencyMinorMultiplier, platformCommission, stripeRequest, stripeRetrieve } from "@/lib/stripe-connect";
 
 type StripeSession = { id: string; url: string | null };
 
@@ -70,16 +70,54 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
       }
       if (prior.stripeCheckoutSessionId) {
-        return NextResponse.json({ paymentId: prior.id, status: prior.status, checkoutSessionId: prior.stripeCheckoutSessionId }, { status: 200 });
+        const existingSession = await stripeRetrieve<StripeSession>(
+          `/checkout/sessions/${encodeURIComponent(prior.stripeCheckoutSessionId)}`
+        );
+        if (!existingSession.url) {
+          return NextResponse.json({ error: "This checkout session is no longer available. Start a new checkout with a new idempotency key." }, { status: 409 });
+        }
+        return NextResponse.json({
+          paymentId: prior.id, status: prior.status,
+          checkoutSessionId: prior.stripeCheckoutSessionId, checkoutUrl: existingSession.url,
+        }, { status: 200 });
       }
     }
 
-    const payment = prior ?? await prisma.marketplacePayment.create({
-      data: {
-        listingId: listing.id, buyerId: auth.userId, sellerId: listing.sellerId, bookingId,
-        currency, amountMinor, commissionMinor, sellerNetMinor, idempotencyKey, status: "CHECKOUT_PENDING",
-      },
-    });
+    let payment = prior;
+    if (!payment) {
+      try {
+        payment = await prisma.marketplacePayment.create({
+          data: {
+            listingId: listing.id, buyerId: auth.userId, sellerId: listing.sellerId, bookingId,
+            currency, amountMinor, commissionMinor, sellerNetMinor, idempotencyKey, status: "CHECKOUT_PENDING",
+          },
+        });
+      } catch (error) {
+        // Concurrent retries can both miss the initial idempotency lookup.
+        // The unique key chooses one canonical payment row; the loser reuses it.
+        if (!(typeof error === "object" && error !== null && "code" in error && error.code === "P2002")) {
+          throw error;
+        }
+        payment = await prisma.marketplacePayment.findUnique({ where: { idempotencyKey } });
+        if (!payment) throw error;
+        if (payment.buyerId !== auth.userId ||
+            (bookingId ? payment.bookingId !== bookingId : payment.listingId !== listing.id)) {
+          return NextResponse.json({ error: "Idempotency key conflict." }, { status: 409 });
+        }
+        if (payment.stripeCheckoutSessionId) {
+          const existingSession = await stripeRetrieve<StripeSession>(
+            `/checkout/sessions/${encodeURIComponent(payment.stripeCheckoutSessionId)}`
+          );
+          if (!existingSession.url) {
+            return NextResponse.json({ error: "This checkout session is no longer available. Start a new checkout with a new idempotency key." }, { status: 409 });
+          }
+          return NextResponse.json({
+            paymentId: payment.id, status: payment.status,
+            checkoutSessionId: payment.stripeCheckoutSessionId, checkoutUrl: existingSession.url,
+          }, { status: 200 });
+        }
+      }
+    }
     const appUrl = process.env.APP_URL;
     if (!appUrl || !/^https:\/\//.test(appUrl)) throw new Error("APP_URL must be a configured HTTPS origin");
     const form = new URLSearchParams();
