@@ -26,7 +26,7 @@ enum ListingCategory: String, CaseIterable, Identifiable, Codable {
         case .luxuryHotelsResorts: return .marketplaceCategoryLuxuryHotelsResorts
         case .luxuryRealEstate: return .marketplaceCategoryLuxuryRealEstate
         case .watchesJewelry: return .marketplaceCategoryWatchesJewelry
-        case .diamonds: return .marketplaceCategoryWatchesJewelry
+        case .diamonds: return .marketplaceCategoryDiamonds
         case .otherLuxury: return .marketplaceCategoryOtherLuxury
         }
     }
