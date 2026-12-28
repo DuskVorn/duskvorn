@@ -21,6 +21,7 @@ import { localizeApiMessage } from "@/lib/api-error-i18n";
 import VerifiedBadge from "@/components/VerifiedBadge";
 import ReportModal from "@/components/ReportModal";
 import ParsedContent from "@/components/ParsedContent";
+import { isNativeApp } from "@/lib/nativeAuth";
 import {
   CATEGORY_META,
   formatListingPrice,
@@ -59,6 +60,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
   const [activeImage, setActiveImage] = useState(0);
   const [favorited, setFavorited] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   useEffect(() => {
     fetch(`/api/listings/${id}`)
@@ -104,6 +106,39 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
     } else {
       await navigator.clipboard.writeText(url);
       alert(t("marketplace.linkCopied"));
+    }
+  };
+
+  const startStripeCheckout = async () => {
+    if (!session?.user) {
+      router.push("/login");
+      return;
+    }
+    if (isNativeApp() || !listing || listing.price === null || listing.priceOnRequest || isOwner) return;
+    setCheckoutLoading(true);
+    try {
+      const response = await fetch("/api/marketplace/stripe/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": crypto.randomUUID(),
+        },
+        body: JSON.stringify({ listingId: listing.id }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        alert(typeof data.error === "string" ? data.error : t("action.retry"));
+        return;
+      }
+      if (typeof data.checkoutUrl !== "string") {
+        alert(t("action.retry"));
+        return;
+      }
+      window.location.assign(data.checkoutUrl);
+    } catch {
+      alert(t("action.retry"));
+    } finally {
+      setCheckoutLoading(false);
     }
   };
 
@@ -300,6 +335,16 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
               {t("marketplace.viewTrustPassport")}
             </Link>
 
+            {!isOwner && !isNativeApp() && listing.price !== null && !listing.priceOnRequest && (
+              <button
+                type="button"
+                onClick={startStripeCheckout}
+                disabled={checkoutLoading}
+                className="mt-3 flex items-center justify-center gap-2 w-full bg-duskvorn-red text-white py-2.5 rounded-lg font-semibold hover:bg-red-600 disabled:opacity-60 transition"
+              >
+                {checkoutLoading ? t("action.loading") : "Continue to secure Stripe checkout"}
+              </button>
+            )}
             {!isOwner && (
               <Link
                 href={`/messages/${listing.seller.username}?listing=${listing.id}`}
