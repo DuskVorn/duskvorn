@@ -49,6 +49,10 @@ export async function GET(
       where: { id },
       include: {
         seller: { select: SELLER_SELECT },
+        automotiveDetails: true,
+        realEstateDetails: true,
+        diamondDetails: true,
+        aircraftDetails: true,
         _count: { select: { favorites: true } },
       },
     });
