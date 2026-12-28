@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
           paymentMethod: "stripe",
           source: { type: "stripe_invoice", invoiceId: obj.id },
           stripeSubscriptionId: recurringSubscription.id,
+          autoRenew: recurringSubscription.status === "active" && recurringSubscription.cancel_at_period_end !== true,
         });
         if (!settlement.duplicate) subscriptionUserId = userId;
       }
