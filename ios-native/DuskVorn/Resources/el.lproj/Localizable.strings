@@ -1613,3 +1613,5 @@
 "ios.auth.dateOfBirth" = "Ημερομηνία γέννησης";
 "ios.auth.ageTermsAgree" = "Είμαι τουλάχιστον 16 ετών και αποδέχομαι τους Όρους Χρήσης";
 "ios.auth.ageTooYoung" = "Πρέπει να είστε τουλάχιστον 16 ετών για να δημιουργήσετε λογαριασμό DuskVorn.";
+
+"marketplace.categoryDiamonds" = "Διαμάντια και πολύτιμοι λίθοι";
