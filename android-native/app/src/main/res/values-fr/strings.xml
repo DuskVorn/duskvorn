@@ -2312,4 +2312,5 @@
     <string name="live_hub_subtitle">Choisissez comment vous souhaitez vous connecter. Ouvrez un salon audio ou un salon vidéo avec caméra.</string>
     <string name="live_hub_audio_description">Diffusez en direct avec votre voix. Votre caméra reste éteinte.</string>
     <string name="live_hub_video_description">Diffusez en direct avec votre caméra et votre microphone.</string>
+    <string name="marketplace_category_diamonds">Diamants et pierres précieuses</string>
 </resources>
