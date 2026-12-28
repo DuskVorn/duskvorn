@@ -50,8 +50,8 @@ describe("WebRTC call registry - multi-instance (real Redis, two connections)", 
       await Promise.all([a?.quit(), b?.quit()]);
       return;
     }
-    replicaAClient = a;
-    replicaBClient = b;
+    replicaAClient = a as unknown as ReturnType<typeof createClient>;
+    replicaBClient = b as unknown as ReturnType<typeof createClient>;
     available = true;
   }, 15_000);
 
