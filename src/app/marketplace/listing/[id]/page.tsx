@@ -29,6 +29,8 @@ import {
   type ListingSeller,
 } from "@/lib/marketplace";
 
+const stripeMarketplaceEnabled = process.env.NEXT_PUBLIC_STRIPE_MARKETPLACE_ENABLED === "true";
+
 interface ListingDetail {
   id: string;
   category: ListingCategory;
@@ -335,7 +337,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
               {t("marketplace.viewTrustPassport")}
             </Link>
 
-            {!isOwner && !isNativeApp() && listing.price !== null && !listing.priceOnRequest && (
+            {stripeMarketplaceEnabled && !isOwner && !isNativeApp() && listing.price !== null && !listing.priceOnRequest && (
               <button
                 type="button"
                 onClick={startStripeCheckout}
