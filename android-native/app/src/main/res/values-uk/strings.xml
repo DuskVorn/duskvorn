@@ -2277,4 +2277,5 @@
     <string name="live_hub_audio_description">Ведіть прямий ефір голосом. Камера залишатиметься вимкненою.</string>
     <string name="live_hub_video_description">Ведіть прямий ефір із камерою та мікрофоном.</string>
     <string name="notification_channel_general_name">Загальне</string>
+    <string name="marketplace_category_diamonds">Діаманти та дорогоцінне каміння</string>
 </resources>
