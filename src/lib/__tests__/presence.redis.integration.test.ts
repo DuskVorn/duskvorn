@@ -44,7 +44,7 @@ describe("presence via Redis (integration, real Redis)", () => {
       await Promise.all(clients.map((c) => c?.quit()));
       return;
     }
-    [a, aSub, b, bSub] = clients as ReturnType<typeof createClient>[];
+    [a, aSub, b, bSub] = clients as unknown as ReturnType<typeof createClient>[];
     available = true;
   });
 
