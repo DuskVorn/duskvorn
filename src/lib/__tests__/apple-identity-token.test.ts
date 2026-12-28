@@ -33,7 +33,7 @@ function base64url(input: Buffer | string): string {
 }
 
 function jwks(key: crypto.KeyObject, kid = KID) {
-  const jwk = key.export({ format: "jwk" }) as crypto.JsonWebKey;
+  const jwk = key.export({ format: "jwk" }) as JsonWebKey;
   return { keys: [{ ...jwk, kid, alg: "RS256", use: "sig" }] };
 }
 
