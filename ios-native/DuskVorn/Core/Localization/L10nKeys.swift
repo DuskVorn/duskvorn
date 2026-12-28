@@ -1150,6 +1150,7 @@ enum L10nKey: String, CaseIterable {
     case marketplaceCategoryLuxuryRealEstate = "marketplace.categoryLuxuryRealEstate"
     /// en: "Watches & Jewelry"
     case marketplaceCategoryWatchesJewelry = "marketplace.categoryWatchesJewelry"
+    case marketplaceCategoryDiamonds = "marketplace.categoryDiamonds"
     /// en: "Other Luxury Assets"
     case marketplaceCategoryOtherLuxury = "marketplace.categoryOtherLuxury"
     /// en: "Draft"
