@@ -4,10 +4,13 @@ import {
   currencyMinorMultiplier,
   platformCommission,
   verifyStripeSignature,
+  stripeRequest,
 } from "@/lib/stripe-connect";
 
 const originalWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 const originalCommission = process.env.MARKETPLACE_COMMISSION_BPS;
+const originalStripeSecret = process.env.STRIPE_SECRET_KEY;
+const originalLiveEnabled = process.env.STRIPE_LIVE_PAYMENTS_ENABLED;
 
 afterEach(() => {
   if (originalWebhookSecret === undefined) delete process.env.STRIPE_WEBHOOK_SECRET;
@@ -15,6 +18,11 @@ afterEach(() => {
 
   if (originalCommission === undefined) delete process.env.MARKETPLACE_COMMISSION_BPS;
   else process.env.MARKETPLACE_COMMISSION_BPS = originalCommission;
+  if (originalStripeSecret === undefined) delete process.env.STRIPE_SECRET_KEY;
+  else process.env.STRIPE_SECRET_KEY = originalStripeSecret;
+  if (originalLiveEnabled === undefined) delete process.env.STRIPE_LIVE_PAYMENTS_ENABLED;
+  else process.env.STRIPE_LIVE_PAYMENTS_ENABLED = originalLiveEnabled;
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -96,5 +104,20 @@ describe("Stripe webhook signature verification", () => {
     const signature = createHmac("sha256", secret).update(`${timestamp}.{{}}`).digest("hex");
 
     expect(verifyStripeSignature("{}", `t=${timestamp},v1=${signature}`)).toBe(false);
+  });
+});
+
+
+describe("Stripe live-mode safety gate", () => {
+  it("rejects live keys unless live payments are explicitly enabled", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_live_test_placeholder";
+    delete process.env.STRIPE_LIVE_PAYMENTS_ENABLED;
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(stripeRequest("/checkout/sessions", new URLSearchParams())).rejects.toThrow(
+      /Live Stripe payments are disabled/
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
