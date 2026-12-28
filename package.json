@@ -73,7 +73,7 @@
   "devDependencies": {
     "@capacitor/android": "^8.5.0",
     "@capacitor/assets": "^4.0.0",
-    "@capacitor/cli": "^8.5.0",
+    "@capacitor/cli": "^9.2.1",
     "@capacitor/ios": "^8.5.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/geoip-lite": "^1.4.4",
