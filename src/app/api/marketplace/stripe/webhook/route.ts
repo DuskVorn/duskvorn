@@ -152,6 +152,7 @@ export async function POST(req: NextRequest) {
         "checkout.session.completed", "checkout.session.async_payment_succeeded",
         "payment_intent.succeeded", "payment_intent.payment_failed",
         "checkout.session.expired", "charge.refunded", "charge.dispute.created",
+        "charge.dispute.updated", "charge.dispute.closed",
       ].includes(event.type)) {
         const payment = await tx.marketplacePayment.findUnique({ where: { id: paymentId } });
         if (payment) {
@@ -189,8 +190,25 @@ export async function POST(req: NextRequest) {
                 refundedAt: new Date(),
               },
             });
-          } else if (event.type === "charge.dispute.created") {
-            await tx.marketplacePayment.update({ where: { id: payment.id }, data: { status: "DISPUTED" } });
+          } else if (event.type === "charge.dispute.created" || event.type === "charge.dispute.updated") {
+            // Keep the payment blocked while Stripe reports an active dispute.
+            await tx.marketplacePayment.update({
+              where: { id: payment.id },
+              data: { status: "DISPUTED" },
+            });
+          } else if (event.type === "charge.dispute.closed") {
+            // Stripe's final outcome is authoritative for the local payment state.
+            const won = obj.status === "won";
+            const lost = obj.status === "lost";
+            if (won || lost) {
+              await tx.marketplacePayment.update({
+                where: { id: payment.id },
+                data: {
+                  status: lost ? "REFUNDED" : (payment.stripeTransferId ? "RELEASED" : "PAID"),
+                  ...(lost ? { refundedMinor: payment.amountMinor, refundedAt: new Date() } : {}),
+                },
+              });
+            }
           }
         }
       }
