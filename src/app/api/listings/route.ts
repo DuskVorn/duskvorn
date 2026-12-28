@@ -231,12 +231,9 @@ export async function POST(req: NextRequest) {
       return value;
     };
 
-    let domainCreate:
-      | { automotiveDetails: { create: Record<string, unknown> } }
-      | { realEstateDetails: { create: Record<string, unknown> } }
-      | { diamondDetails: { create: Record<string, unknown> } }
-      | { aircraftDetails: { create: Record<string, unknown> } }
-      | Record<string, never> = {};
+    // Prisma's generated unchecked input retains the scalar sellerId while
+    // strongly typing each nested one-to-one specialist relation.
+    let domainCreate: Prisma.ListingUncheckedCreateInput = {};
     try {
       if (category === "LUXURY_CARS") {
         domainCreate = { automotiveDetails: { create: {
