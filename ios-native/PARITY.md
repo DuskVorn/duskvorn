@@ -509,7 +509,7 @@ what those platforms ship today.
 | XP, level, streak, achievements | computed by the submit route and `xpProgress` | ✅ | ✅ | ✅ every figure is the server's; the level curve is never recomputed here | IMPLEMENTED |
 | Leaderboard | `GET /api/play/leaderboard` | ✅ | ✅ | ✅ | IMPLEMENTED |
 | Duels | `GET`/`POST /api/play/duels`, `/duels/{id}` | ✅ | ✅ | ✅ My Duels (incoming/active/history from `GET /api/play/duels`, accept/decline inline), a detail screen (participants, scores, Play/waiting/outcome), and a "Challenge a Friend" panel on the play screen itself (opponent search reuses `GET /api/search?type=all`, `POST /api/play/duels`); playing a duel's shared challenge sends `duelId` on submit and the result screen shows the server-determined won/lost/tied outcome, never a client guess | IMPLEMENTED |
-| Create a challenge | `POST /api/play/challenges`, `/challenges/generate` | ✅ | ✅ | ✅ a manual builder for the three content shapes this app can also play (TRIVIA/MEMORY/LOGIC - REACTION/SEQUENCE are excluded here for the same reason `PlayChallengeType` decodes them to `.unknown`, see its own KDoc), plus an AI-generate tab sharing the DuskVorn AI chat quota; reached from a "+" on the PLAY home screen, signed-in only | IMPLEMENTED |
+| Create a challenge | `POST /api/play/challenges` | ✅ | ✅ | ✅ manual builder for the supported content shapes; automatic AI generation is disabled and returns HTTP 503 while DuskVorn's private AI infrastructure is unavailable | IMPLEMENTED (manual) / AI DISABLED |
 
 ### DuskVorn OPPORTUNITY
 
@@ -535,10 +535,10 @@ what those platforms ship today.
 
 | Feature | Backend route(s) | Web | Android | iOS | Status (iOS) |
 | --- | --- | --- | --- | --- | --- |
-| AI chat | `POST /api/ai/chat` (DeepSeek-backed; per-plan daily limits enforced server-side) | ✅ streamed (SSE) | ✅ buffered | ✅ buffered | IMPLEMENTED |
-| Streaming replies | same route, `stream: true` | ✅ | ⬜ | ⬜ the route's own non-streaming branch is used instead: identical rate limiting, persistence and conversation; the difference is only whether the answer appears word by word or after a loading state. Android documents the same choice, and nothing in either app has ever needed an SSE reader | PARTIAL (by design) |
-| Daily allowance | reported by the route as `remaining` | ✅ | ✅ | ✅ displayed as the server reports it, never predicted | IMPLEMENTED |
-| Limit reached | 429 with the route's own wording | ✅ | ✅ | ✅ shown verbatim rather than reworded | IMPLEMENTED |
+| AI chat | `POST /api/ai/chat` (intentionally disabled; returns HTTP 503 without contacting an external provider) | unavailable notice | unavailable notice | unavailable notice; no request is sent | DISABLED (privacy decision) |
+| Streaming replies | not applicable while AI chat is disabled | — | — | — | DISABLED |
+| Daily allowance | not applicable while AI chat is disabled | — | — | — | DISABLED |
+| Limit reached | not applicable while AI chat is disabled | — | — | — | DISABLED |
 
 ### Support
 
