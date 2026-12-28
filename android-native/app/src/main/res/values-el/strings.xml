@@ -2267,4 +2267,5 @@
     <string name="live_hub_subtitle">Επιλέξτε πώς θέλετε να συνδεθείτε. Δημιουργήστε δωμάτιο μόνο ήχου ή δωμάτιο βίντεο με κάμερα.</string>
     <string name="live_hub_audio_description">Μεταδώστε ζωντανά με τη φωνή σας. Η κάμερα παραμένει απενεργοποιημένη.</string>
     <string name="live_hub_video_description">Μεταδώστε ζωντανά με την κάμερα και το μικρόφωνό σας.</string>
+    <string name="marketplace_category_diamonds">Διαμάντια και πολύτιμοι λίθοι</string>
 </resources>
