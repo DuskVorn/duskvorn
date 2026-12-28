@@ -2268,4 +2268,5 @@
     <string name="live_hub_subtitle">Odaberite kako se želite povezati. Pokrenite audio sobu ili video sobu s kamerom.</string>
     <string name="live_hub_audio_description">Emitujte uživo svojim glasom. Kamera ostaje isključena.</string>
     <string name="live_hub_video_description">Emitujte uživo kamerom i mikrofonom.</string>
+    <string name="marketplace_category_diamonds">Dijamanti i drago kamenje</string>
 </resources>
