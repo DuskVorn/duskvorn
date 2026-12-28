@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unavailableCopy } from "@/components/AI/AIUnavailableNotice";
+import { unavailableCopy } from "@/lib/ai-unavailable-copy";
 
 const expectedLanguages = [
   "en", "fr", "de", "it", "sq", "es", "ru", "ar", "zh", "tr", "id", "pt",
