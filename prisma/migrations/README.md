@@ -1,9 +1,11 @@
 # Database schema deployment
 
-The active deployment model uses Prisma's schema as the source of truth and Railway's `deploy.preDeployCommand` as the schema gate. Railway runs the reviewed, idempotent HELP-removal SQL first, then runs `npx prisma db push` to synchronize the remaining schema.
+The active deployment model uses Prisma's schema as the source of truth and Railway's `deploy.preDeployCommand` as the schema gate. Railway executes the reviewed, idempotent HELP and News retirement SQL, then runs the Stripe nullable-unique-column preflight, and finally runs Prisma `db push`.
 
-`20261220150000_remove_help_feature/migration.sql` is a one-time logical deletion script that is safe to re-run. It removes only HELP campaign tables, HELP-only report/notification/payment-ledger rows, and the retired report relation. It does not reset or replace the database and does not delete unrelated users, posts, messages, support tickets, creator payments, or other DuskVorn data.
+The HELP and News retirement scripts are scoped to their retired feature data and schema objects. They do not reset or replace the database or delete unrelated DuskVorn data.
 
-The SQL is executed before `db push` because Prisma intentionally does not use `--accept-data-loss`. The reviewed script explicitly removes the retired feature's data first; the subsequent schema sync can then complete without asking Prisma to infer whether a destructive change is safe.
+`20261228010000_prepare_stripe_unique_columns/migration.sql` adds the three nullable Stripe identifier columns to existing subscription tables when those tables exist, and creates their unique indexes before Prisma schema synchronization. This avoids Prisma treating the new nullable unique constraints as an unreviewed possible data-loss operation. Existing records are retained; no Stripe IDs are backfilled or fabricated.
 
-Do not use `prisma migrate reset` against production. Any future destructive schema change must use a reviewed, idempotent SQL script and an explicit Railway pre-deploy gate.
+The preflight is idempotent and deliberately does not use `--accept-data-loss`. The following Prisma `db push` remains the schema gate for the rest of the current schema.
+
+Do not use `prisma migrate reset` or `--accept-data-loss` against production. Any future destructive schema change must use a reviewed, idempotent SQL script and an explicit Railway pre-deploy gate.
