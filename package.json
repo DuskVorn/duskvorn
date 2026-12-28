@@ -9,7 +9,7 @@
     "dev": "node server.js",
     "build": "next build",
     "start": "NODE_OPTIONS=--max-old-space-size=512 NODE_ENV=production node server.js",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run",
     "postinstall": "prisma7 generate && npm rebuild bigint-buffer",
     "prisma7:generate": "prisma7 generate",
