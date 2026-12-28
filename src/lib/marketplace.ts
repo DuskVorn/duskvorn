@@ -24,7 +24,7 @@ export const CATEGORY_META: Record<
   LUXURY_HOTELS_RESORTS: { icon: Building2, labelKey: "marketplace.categoryLuxuryHotelsResorts" },
   LUXURY_REAL_ESTATE: { icon: Home, labelKey: "marketplace.categoryLuxuryRealEstate" },
   WATCHES_JEWELRY: { icon: Watch, labelKey: "marketplace.categoryWatchesJewelry" },
-  DIAMONDS: { icon: Gem, labelKey: "marketplace.categoryWatchesJewelry" },
+  DIAMONDS: { icon: Gem, labelKey: "marketplace.categoryDiamonds" },
   OTHER_LUXURY: { icon: Gem, labelKey: "marketplace.categoryOtherLuxury" },
 };
 
