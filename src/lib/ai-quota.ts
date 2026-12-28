@@ -12,7 +12,7 @@ import { prisma } from "./db";
  * pre-increment count, so N concurrent requests from a free account
  * with 9/10 used all passed the check and all ran - the daily limit
  * was a suggestion, and the cost of every extra call landed on DuskVorn's
- * DeepSeek bill. Firing 100 requests in one burst was enough.
+ * external model-provider bill. Firing 100 requests in one burst was enough.
  *
  * reserveAiMessage() claims a slot BEFORE the model is called, in a
  * single conditional UPDATE the database serialises:
