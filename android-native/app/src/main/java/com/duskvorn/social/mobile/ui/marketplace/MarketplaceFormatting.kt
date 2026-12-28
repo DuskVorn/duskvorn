@@ -26,6 +26,7 @@ fun categoryIcon(category: String): ImageVector = when (category) {
     "LUXURY_HOTELS_RESORTS" -> Icons.Filled.Hotel
     "LUXURY_REAL_ESTATE" -> Icons.Filled.Home
     "WATCHES_JEWELRY" -> Icons.Filled.Watch
+    "DIAMONDS" -> Icons.Filled.Diamond
     else -> Icons.Filled.Diamond
 }
 
@@ -37,6 +38,7 @@ fun categoryLabel(category: String): String = when (category) {
     "LUXURY_HOTELS_RESORTS" -> stringResource(R.string.marketplace_category_luxury_hotels_resorts)
     "LUXURY_REAL_ESTATE" -> stringResource(R.string.marketplace_category_luxury_real_estate)
     "WATCHES_JEWELRY" -> stringResource(R.string.marketplace_category_watches_jewelry)
+    "DIAMONDS" -> stringResource(R.string.marketplace_category_watches_jewelry)
     else -> stringResource(R.string.marketplace_category_other_luxury)
 }
 
