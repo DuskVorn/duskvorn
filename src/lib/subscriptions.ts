@@ -109,6 +109,7 @@ export interface ApplyVerifiedPaymentParams {
   paymentMethod: "crypto" | "manual" | "stripe" | "admin_grant" | "legacy_backfill";
   source: PaymentSource;
   stripeSubscriptionId?: string | null;
+  autoRenew?: boolean;
   actorId?: string | null;
   actorUsername?: string | null;
   now?: Date;
@@ -255,7 +256,7 @@ export async function applyVerifiedPayment(
       plan: params.plan,
       status: "ACTIVE",
       billingInterval: params.billingInterval,
-      ...(params.stripeSubscriptionId ? { stripeSubscriptionId: params.stripeSubscriptionId, autoRenew: true } : {}),
+      ...(params.stripeSubscriptionId ? { stripeSubscriptionId: params.stripeSubscriptionId, autoRenew: params.autoRenew ?? true } : {}),
       startedAt: subscription.startedAt ?? now,
       currentPeriodStart: isFreshPeriod ? periodStart : subscription.currentPeriodStart,
       currentPeriodEnd: periodEnd,
