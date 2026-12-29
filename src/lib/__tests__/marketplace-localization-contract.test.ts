@@ -127,9 +127,9 @@ describe("Market Plus localization contract", () => {
       resolve(process.cwd(), "src/components/SpecialistMarketplace.tsx"),
       "utf8"
     );
-    const dynamicKeys = [...component.matchAll(/label\\("([A-Za-z0-9]+)"/g)]
-      .map((match) => `marketplace.${match[1]}`);
-    const requiredKeys = [...new Set([...dynamicKeys, "action.loading"])];
+    const dynamicKeys = Array.from(component.matchAll(/label\("([A-Za-z0-9]+)"/g))
+      .map((match) => "marketplace." + match[1]);
+    const requiredKeys = Array.from(new Set(dynamicKeys.concat("action.loading")));
 
     for (const { code } of SUPPORTED_LANGUAGES) {
       const dictionary = translations[code] as Record<string, string>;
