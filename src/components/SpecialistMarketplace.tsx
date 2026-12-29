@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Search, SlidersHorizontal } from "lucide-react";
 import ListingCard from "@/components/ListingCard";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CATEGORY_META, type ListingCategory } from "@/lib/marketplace";
+import { CATEGORY_META, type ListingCategory, type ListingSummary } from "@/lib/marketplace";
 import type { TranslationKey } from "@/lib/translations";
 
 type Field = { key: string; label: string; type?: "text" | "number" | "select"; options?: string[]; placeholder?: string };
