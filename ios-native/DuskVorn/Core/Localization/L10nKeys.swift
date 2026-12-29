@@ -3226,6 +3226,8 @@ enum L10nKey: String, CaseIterable {
     case iosAuthAgeTermsAgree = "ios.auth.ageTermsAgree"
     /// en: "You must be at least 16 years old to create a DuskVorn account."
     case iosAuthAgeTooYoung = "ios.auth.ageTooYoung"
+    /// en: "Diamonds & Gemstones"
+    case marketplaceCategoryDiamonds = "marketplace.categoryDiamonds"
 }
 
 extension L10nKey {

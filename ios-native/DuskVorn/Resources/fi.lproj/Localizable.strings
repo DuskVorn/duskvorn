@@ -1613,3 +1613,4 @@
 "ios.auth.dateOfBirth" = "Syntymäaika";
 "ios.auth.ageTermsAgree" = "Olen vähintään 16-vuotias ja hyväksyn käyttöehdot";
 "ios.auth.ageTooYoung" = "Sinun on oltava vähintään 16-vuotias luodaksesi DuskVorn-tilin.";
+"marketplace.categoryDiamonds" = "Timantit ja jalokivet";

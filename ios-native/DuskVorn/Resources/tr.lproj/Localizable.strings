@@ -1613,3 +1613,4 @@
 "ios.auth.dateOfBirth" = "Doğum tarihi";
 "ios.auth.ageTermsAgree" = "En az 16 yaşındayım ve Hizmet Şartları'nı kabul ediyorum";
 "ios.auth.ageTooYoung" = "DuskVorn hesabı oluşturmak için en az 16 yaşında olmalısınız.";
+"marketplace.categoryDiamonds" = "Elmaslar ve Değerli Taşlar";
