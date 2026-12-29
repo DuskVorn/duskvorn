@@ -116,7 +116,11 @@ class ListingFormViewModel(
         _state.update { it.copy(currency = currency) }
     }
 
-    fun onDomainFieldChange(key: String, value: String) {\n        _state.update { it.copy(domainDetails = it.domainDetails + (key to value)) }\n    }\n\n    fun onLocationChange(location: String) {
+    fun onDomainFieldChange(key: String, value: String) {
+        _state.update { it.copy(domainDetails = it.domainDetails + (key to value)) }
+    }
+
+    fun onLocationChange(location: String) {
         _state.update { it.copy(location = location) }
     }
 
