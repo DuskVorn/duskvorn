@@ -83,6 +83,10 @@ class ListingFormViewModel(
                             location = listing.location ?: "",
                             imageUrls = listing.imageUrls,
                             videoUrl = listing.videoUrl,
+                            domainDetails = (listing.automotiveDetails ?: listing.realEstateDetails ?: listing.diamondDetails ?: listing.aircraftDetails)
+                                ?.filterKeys { it !in setOf("id", "listingId", "createdAt", "updatedAt") }
+                                ?.mapValues { (_, value) -> value?.toString().orEmpty() }
+                                ?: emptyMap(),
                         )
                     }
                 }
@@ -93,7 +97,10 @@ class ListingFormViewModel(
     }
 
     fun onCategoryChange(category: String) {
-        _state.update { it.copy(category = category) }
+        _state.update { current ->
+            if (current.category == category) current
+            else current.copy(category = category, domainDetails = emptyMap())
+        }
     }
 
     fun onTitleChange(title: String) {
