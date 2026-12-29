@@ -94,7 +94,7 @@ const OPTION_COPY: Partial<Record<Language, Record<string, string>>> = {
 };
 
 export function specialistOptionLabel(language: Language, value: string): string {
-  const labels = OPTION_COPY[language] as Record<string, string>;
+  const labels = OPTION_COPY[language] ?? {};
   return labels[value] ?? value.replaceAll("_", " ").toLowerCase();
 }
 
