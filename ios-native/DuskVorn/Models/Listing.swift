@@ -99,6 +99,32 @@ struct ListingSeller: Decodable, Identifiable, Equatable {
     }
 }
 
+/// Scalar JSON values used by specialist listing relations.
+enum SpecialistJSONValue: Decodable, Equatable {
+    case string(String)
+    case number(Double)
+    case bool(Bool)
+    case null
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.singleValueContainer()
+        if value.decodeNil() { self = .null; return }
+        if let string = try? value.decode(String.self) { self = .string(string); return }
+        if let bool = try? value.decode(Bool.self) { self = .bool(bool); return }
+        if let number = try? value.decode(Double.self) { self = .number(number); return }
+        self = .null
+    }
+
+    var formString: String {
+        switch self {
+        case .string(let value): return value
+        case .number(let value): return value.rounded() == value ? String(Int(value)) : String(value)
+        case .bool(let value): return value ? "true" : "false"
+        case .null: return ""
+        }
+    }
+}
+
 /// One marketplace listing.
 ///
 /// The listings routes return different projections of the same Prisma
@@ -131,6 +157,16 @@ struct Listing: Decodable, Identifiable, Equatable {
 
     /// Only the detail route reports this.
     let favorited: Bool?
+    let automotiveDetails: [String: SpecialistJSONValue]?
+    let realEstateDetails: [String: SpecialistJSONValue]?
+    let diamondDetails: [String: SpecialistJSONValue]?
+    let aircraftDetails: [String: SpecialistJSONValue]?
+
+    var specialistFormDetails: [String: String] {
+        let values = automotiveDetails ?? realEstateDetails ?? diamondDetails ?? aircraftDetails ?? [:]
+        return values.filter { !["id", "listingId", "createdAt", "updatedAt"].contains($0.key) }
+            .mapValues(\.formString)
+    }
 
     var coverImageUrl: String? { imageUrls.first }
 
@@ -162,6 +198,10 @@ struct Listing: Decodable, Identifiable, Equatable {
         let counts = try container.decodeIfPresent(Counts.self, forKey: .counts)
         favoriteCount = counts?.favorites ?? 0
         favorited = try container.decodeIfPresent(Bool.self, forKey: .favorited)
+        automotiveDetails = try container.decodeIfPresent([String: SpecialistJSONValue].self, forKey: .automotiveDetails)
+        realEstateDetails = try container.decodeIfPresent([String: SpecialistJSONValue].self, forKey: .realEstateDetails)
+        diamondDetails = try container.decodeIfPresent([String: SpecialistJSONValue].self, forKey: .diamondDetails)
+        aircraftDetails = try container.decodeIfPresent([String: SpecialistJSONValue].self, forKey: .aircraftDetails)
     }
 
     private struct Counts: Decodable {
@@ -173,6 +213,7 @@ struct Listing: Decodable, Identifiable, Equatable {
         case location, imageUrls, videoUrl, views, status, rejectionReason
         case expiresAt, createdAt, seller, favorited
         case counts = "_count"
+        case automotiveDetails, realEstateDetails, diamondDetails, aircraftDetails
     }
 
     /// The price as shown: a formatted amount, or the "Price on Request"
