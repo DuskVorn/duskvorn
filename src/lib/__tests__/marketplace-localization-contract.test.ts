@@ -122,6 +122,26 @@ describe("Market Plus localization contract", () => {
     }
   });
 
+  it("keeps every specialist browse-interface translation available in all 49 locales", () => {
+    const component = readFileSync(
+      resolve(process.cwd(), "src/components/SpecialistMarketplace.tsx"),
+      "utf8"
+    );
+    const dynamicKeys = [...component.matchAll(/label\\("([A-Za-z0-9]+)"/g)]
+      .map((match) => `marketplace.${match[1]}`);
+    const requiredKeys = [...new Set([...dynamicKeys, "action.loading"])];
+
+    for (const { code } of SUPPORTED_LANGUAGES) {
+      const dictionary = translations[code] as Record<string, string>;
+      for (const key of requiredKeys) {
+        expect(
+          typeof dictionary[key] === "string" && dictionary[key].trim().length > 0,
+          `${code} is missing specialist browse translation ${key}`
+        ).toBe(true);
+      }
+    }
+  });
+
   it("keeps the API, Android and iOS category contracts identical", () => {
     const root = process.cwd();
     const api = readFileSync(resolve(root, "src/app/api/listings/route.ts"), "utf8");
