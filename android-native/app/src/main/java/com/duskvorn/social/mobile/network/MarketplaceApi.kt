@@ -82,6 +82,11 @@ data class ListingDetail(
     val seller: ListingSeller,
     val favorited: Boolean = false,
     val _count: ListingFavoriteCount = ListingFavoriteCount(),
+    // Specialist relation objects returned by GET /listings/{id}.
+    val automotiveDetails: Map<String, Any?>? = null,
+    val realEstateDetails: Map<String, Any?>? = null,
+    val diamondDetails: Map<String, Any?>? = null,
+    val aircraftDetails: Map<String, Any?>? = null,
 )
 
 data class ListingFavoritesResponse(val listings: List<ListingSummary> = emptyList())
