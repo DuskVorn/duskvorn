@@ -134,7 +134,7 @@ export default function ListingForm({
         </label>
         <select
           value={category}
-          onChange={(e) => setCategory(e.target.value as ListingCategory)}
+          onChange={(e) => { setCategory(e.target.value as ListingCategory); setDomainDetails({}); }}
           className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
           required
         >
@@ -159,7 +159,7 @@ export default function ListingForm({
               {[
                 ["makeName","make",true],["modelName","model",true],["variantName","variant",false],
                 ["registrationYear","registrationYear",false],["mileageKm","mileage",false],
-                ["condition","condition",false],["fuelType","fuel",false],["transmission","transmission",false],
+                ["condition","condition",false],
                 ["drivetrain","drivetrain",false],["bodyType","bodyType",false],["engineDisplacementCc","engine",false],
                 ["powerKw","power",false],["consumptionL100Km","consumption",false],
                 ["co2GKm","emissions",false],["batteryKwh","battery",false],["electricRangeKm","electricRange",false],
@@ -171,6 +171,18 @@ export default function ListingForm({
                     value={String(domainDetails[String(key)] ?? "")}
                     onChange={(e) => setDomainDetails((v) => ({...v,[String(key)]:e.target.value}))}
                     className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/>
+                </label>
+              ))}
+              {([
+                ["fuelType","fuel",["PETROL","DIESEL","HYBRID","PLUGIN_HYBRID","ELECTRIC","LPG","CNG"]],
+                ["transmission","transmission",["MANUAL","AUTOMATIC","SEMI_AUTOMATIC"]],
+              ] as const).map(([key,label,options]) => (
+                <label key={key} className="block text-sm text-gray-700 dark:text-gray-300">
+                  {specialistCopy(language, label)}
+                  <select value={String(domainDetails[key] ?? "")} onChange={(e) => setDomainDetails((v) => ({...v,[key]:e.target.value}))} className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100">
+                    <option value="">{specialistCopy(language, "choose")}</option>
+                    {options.map((option) => <option key={option} value={option}>{specialistOptionLabel(language, option)}</option>)}
+                  </select>
                 </label>
               ))}
               {(["leasingAvailable","financingAvailable"] as const).map((key) => (
@@ -187,7 +199,7 @@ export default function ListingForm({
                 <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="SALE">{specialistOptionLabel(language, "SALE")}</option><option value="RENT">{specialistOptionLabel(language, "RENT")}</option></select>
               </label>
               <label className="text-sm">{specialistCopy(language, "propertyType")} *
-                <select required value={String(domainDetails.propertyType ?? "")} onChange={e=>setDomainDetails(v=>({...v,propertyType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["APARTMENT","HOUSE","VILLA","PENTHOUSE","LAND","COMMERCIAL","PARKING","OTHER"].map(x=><option key={x} value={x}>{x.replace("_"," ")}</option>)}</select>
+                <select required value={String(domainDetails.propertyType ?? "")} onChange={e=>setDomainDetails(v=>({...v,propertyType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option>{["APARTMENT","HOUSE","VILLA","PENTHOUSE","LAND","COMMERCIAL","PARKING","OTHER"].map(x=><option key={x} value={x}>{specialistOptionLabel(language, x)}</option>)}</select>
               </label>
               {[
                 ["livingAreaSqm","livingArea"],["plotAreaSqm","plotArea"],["roomCount","rooms"],["bedroomCount","bedrooms"],
@@ -201,10 +213,10 @@ export default function ListingForm({
           {category === "DIAMONDS" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "origin")} *
-                <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="NATURAL">{specialistOptionLabel(language, "NATURAL")}</option><option value="LAB_GROWN">{specialistOptionLabel(language, "LAB_GROWN")}</option></select>
+                <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="NATURAL">{specialistOptionLabel(language, "NATURAL")}</option><option value="LAB_GROWN">{specialistOptionLabel(language, "LAB_GROWN")}</option></select>
               </label>
               <label className="text-sm">{specialistCopy(language, "shape")} *
-                <select required value={String(domainDetails.shape??"")} onChange={e=>setDomainDetails(v=>({...v,shape:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["ROUND","OVAL","PRINCESS","CUSHION","EMERALD","PEAR","RADIANT","ASSCHER","MARQUISE","HEART"].map(x=><option key={x}>{x}</option>)}</select>
+                <select required value={String(domainDetails.shape??"")} onChange={e=>setDomainDetails(v=>({...v,shape:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option>{["ROUND","OVAL","PRINCESS","CUSHION","EMERALD","PEAR","RADIANT","ASSCHER","MARQUISE","HEART"].map(x=><option key={x} value={x}>{specialistOptionLabel(language, x)}</option>)}</select>
               </label>
               {[
                 ["carat","carat",true],["colorGrade","colorGrade",false],["clarityGrade","clarityGrade",false],["cutGrade","cutGrade",false],
