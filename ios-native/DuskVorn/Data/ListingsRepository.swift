@@ -76,6 +76,7 @@ struct ListingWriteRequest: Encodable, Equatable {
     let location: String?
     let imageUrls: [String]
     let videoUrl: String?
+    let domainDetails: [String: String]
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
@@ -88,11 +89,12 @@ struct ListingWriteRequest: Encodable, Equatable {
         try container.encode(location, forKey: .location)
         try container.encode(imageUrls, forKey: .imageUrls)
         try container.encode(videoUrl, forKey: .videoUrl)
+        try container.encode(domainDetails, forKey: .domainDetails)
     }
 
     private enum CodingKeys: String, CodingKey {
         case category, title, description, price, currency, priceOnRequest
-        case location, imageUrls, videoUrl
+        case location, imageUrls, videoUrl, domainDetails
     }
 }
 
