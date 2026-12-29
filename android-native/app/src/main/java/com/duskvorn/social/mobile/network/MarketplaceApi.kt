@@ -104,6 +104,7 @@ data class ListingWriteRequest(
     val location: String?,
     val imageUrls: List<String>,
     val videoUrl: String?,
+    val domainDetails: Map<String, String> = emptyMap(),
 )
 
 data class ListingRow(
