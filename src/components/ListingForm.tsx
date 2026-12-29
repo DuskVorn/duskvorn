@@ -5,7 +5,7 @@ import { X, ImagePlus, Video, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useUploadThing } from "@/lib/uploadthing-client";
 import { CATEGORY_META, LISTING_CATEGORIES, type ListingCategory } from "@/lib/marketplace";
-import { specialistCopy, type SpecialistCopyKey } from "@/lib/marketplace-specialist-translations";
+import { specialistCopy, specialistOptionLabel, type SpecialistCopyKey } from "@/lib/marketplace-specialist-translations";
 
 export interface ListingFormValues {
   category: ListingCategory | "";
@@ -184,7 +184,7 @@ export default function ListingForm({
           {category === "LUXURY_REAL_ESTATE" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "transaction")} *
-                <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="SALE">Buy / sale</option><option value="RENT">Rent</option></select>
+                <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="SALE">{specialistOptionLabel(language, "SALE")}</option><option value="RENT">{specialistOptionLabel(language, "RENT")}</option></select>
               </label>
               <label className="text-sm">{specialistCopy(language, "propertyType")} *
                 <select required value={String(domainDetails.propertyType ?? "")} onChange={e=>setDomainDetails(v=>({...v,propertyType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["APARTMENT","HOUSE","VILLA","PENTHOUSE","LAND","COMMERCIAL","PARKING","OTHER"].map(x=><option key={x} value={x}>{x.replace("_"," ")}</option>)}</select>
@@ -201,7 +201,7 @@ export default function ListingForm({
           {category === "DIAMONDS" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "origin")} *
-                <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="NATURAL">Natural</option><option value="LAB_GROWN">Lab grown</option></select>
+                <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="NATURAL">{specialistOptionLabel(language, "NATURAL")}</option><option value="LAB_GROWN">{specialistOptionLabel(language, "LAB_GROWN")}</option></select>
               </label>
               <label className="text-sm">{specialistCopy(language, "shape")} *
                 <select required value={String(domainDetails.shape??"")} onChange={e=>setDomainDetails(v=>({...v,shape:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["ROUND","OVAL","PRINCESS","CUSHION","EMERALD","PEAR","RADIANT","ASSCHER","MARQUISE","HEART"].map(x=><option key={x}>{x}</option>)}</select>
@@ -219,7 +219,7 @@ export default function ListingForm({
           {category === "PRIVATE_AIRCRAFT" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "offerType")} *
-                <select required value={String(domainDetails.offerType??"")} onChange={e=>setDomainDetails(v=>({...v,offerType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">Aircraft for sale</option><option value="CHARTER">Charter</option><option value="EMPTY_LEG">Empty leg</option></select>
+                <select required value={String(domainDetails.offerType??"")} onChange={e=>setDomainDetails(v=>({...v,offerType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">{specialistOptionLabel(language, "SALE")}</option><option value="CHARTER">{specialistOptionLabel(language, "CHARTER")}</option><option value="EMPTY_LEG">{specialistOptionLabel(language, "EMPTY_LEG")}</option></select>
               </label>
               {[
                 ["manufacturer","manufacturer",true],["model","aircraftModel",true],["modelYear","modelYear",false],["passengerCapacity","passengerCapacity",false],
