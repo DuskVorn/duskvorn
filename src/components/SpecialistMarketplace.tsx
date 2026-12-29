@@ -7,7 +7,7 @@ import ListingCard from "@/components/ListingCard";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CATEGORY_META, type ListingCategory, type ListingSummary } from "@/lib/marketplace";
 import type { TranslationKey } from "@/lib/translations";
-import { specialistCopy, type SpecialistCopyKey } from "@/lib/marketplace-specialist-translations";
+import { specialistCopy, specialistOptionLabel, type SpecialistCopyKey } from "@/lib/marketplace-specialist-translations";
 
 type Field = { key: string; label: SpecialistCopyKey; type?: "text" | "number" | "select"; options?: string[]; placeholder?: string };
 type Props = { category: ListingCategory; fields: Field[] };
@@ -58,7 +58,7 @@ export default function SpecialistMarketplace({ category, fields }: Props) {
         <div className="flex items-center gap-2 mb-4"><SlidersHorizontal className="w-4 h-4 text-duskvorn-red"/><h2 className="font-semibold">{label("filters", "Specialist search")}</h2></div>
         <form onSubmit={e=>e.preventDefault()} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {fields.map(field=><label key={field.key} className="text-xs font-medium text-gray-600 dark:text-gray-300">{specialistCopy(language, field.label)}
-            {field.type === "select" ? <select aria-label={specialistCopy(language, field.label)} value={values[field.key]??""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"><option value="">{specialistCopy(language, "all")}</option>{(field.options??[]).map(option=><option key={option} value={option}>{option.replaceAll("_"," ")}</option>)}</select> :
+            {field.type === "select" ? <select aria-label={specialistCopy(language, field.label)} value={values[field.key]??""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"><option value="">{specialistCopy(language, "all")}</option>{(field.options??[]).map(option=><option key={option} value={option}>{specialistOptionLabel(language, option)}</option>)}</select> :
               <input aria-label={field.label} type={field.type??"text"} min={field.type==="number"?0:undefined} step="any" placeholder={field.placeholder} value={values[field.key]??""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"/>}
           </label>)}
         </form>
