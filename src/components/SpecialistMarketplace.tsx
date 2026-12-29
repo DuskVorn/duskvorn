@@ -61,11 +61,11 @@ export default function SpecialistMarketplace({ category, fields }: Props) {
               <input aria-label={field.label} type={field.type??"text"} min={field.type==="number"?0:undefined} step="any" placeholder={field.placeholder} value={values[field.key]??""} onChange={e=>setValues(v=>({...v,[field.key]:e.target.value}))} className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-sm"/>}
           </label>)}
         </form>
-        <div className="mt-4 flex justify-end"><button type="button" onClick={()=>setValues({})} className="text-sm text-duskvorn-red hover:underline">{label("applyFilters", "Clear filters")}</button></div>
+        <div className="mt-4 flex justify-end"><button type="button" onClick={()=>setValues({})} className="text-sm text-duskvorn-red hover:underline">{"Clear filters"}</button></div>
       </section>
       <section className="mt-8">
         <div className="flex items-end justify-between mb-4"><div><h2 className="text-xl font-bold">{label("recentListings", "Available listings")}</h2><p className="text-sm text-gray-500">{label("moderationNote", "Only approved and currently active listings are shown.")}</p></div><span className="text-xs text-gray-500">{label("searchResults", "{count} results").replace("{count}", String(listings.length))}</span></div>
-        {loading ? <div className="py-16 text-center text-gray-500">{label("submitting", "Loading listings…")}</div> : error ? <div role="alert" className="py-16 text-center text-red-500">{label("errCreateFailed", "Unable to load listings. Please try again.")}</div> : listings.length ? <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">{listings.map(item=><ListingCard key={item.id} listing={item}/>)}</div> : <div className="rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 py-16 text-center text-gray-500"><Search className="w-8 h-8 mx-auto mb-3 opacity-50"/>{label("noListingsFound", "No matching listings yet.")}</div>}
+        {loading ? <div className="py-16 text-center text-gray-500">{t("action.loading")}</div> : error ? <div role="alert" className="py-16 text-center text-red-500">{label("errUpdateFailed", "Unable to load listings. Please try again.")}</div> : listings.length ? <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">{listings.map(item=><ListingCard key={item.id} listing={item}/>)}</div> : <div className="rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 py-16 text-center text-gray-500"><Search className="w-8 h-8 mx-auto mb-3 opacity-50"/>{label("noListingsFound", "No matching listings yet.")}</div>}
       </section>
     </main>
   );
