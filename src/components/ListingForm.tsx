@@ -5,6 +5,7 @@ import { X, ImagePlus, Video, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useUploadThing } from "@/lib/uploadthing-client";
 import { CATEGORY_META, LISTING_CATEGORIES, type ListingCategory } from "@/lib/marketplace";
+import { specialistCopy, type SpecialistCopyKey } from "@/lib/marketplace-specialist-translations";
 
 export interface ListingFormValues {
   category: ListingCategory | "";
@@ -34,7 +35,7 @@ export default function ListingForm({
   submitLabel,
   submittingLabel,
 }: ListingFormProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [category, setCategory] = useState<ListingCategory | "">(initialValues?.category || "");
   const [title, setTitle] = useState(initialValues?.title || "");
@@ -150,22 +151,22 @@ export default function ListingForm({
         <section className="relative space-y-6 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-slate-100 p-5 shadow-[0_18px_48px_rgba(15,23,42,0.08)] dark:border-white/10 dark:from-[#171b25] dark:via-[#10141d] dark:to-[#0b0e14] dark:shadow-[0_18px_48px_rgba(0,0,0,0.32)] sm:p-6">
           <div className="border-b border-slate-200 pb-4 dark:border-slate-700/80">
             <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-duskvorn-red">DuskVorn Market Plus</p>
-            <h2 className="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">Specialist specifications</h2>
-            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400">Add accurate, verifiable details to help buyers compare listings with confidence.</p>
+            <h2 className="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">{specialistCopy(language, "specifications")}</h2>
+            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400">{specialistCopy(language, "specificationsHelp")}</p>
           </div>
           {category === "LUXURY_CARS" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               {[
-                ["makeName","Make",true],["modelName","Model",true],["variantName","Trim / variant",false],
-                ["registrationYear","First registration year",false],["mileageKm","Mileage (km)",false],
-                ["condition","Condition",false],["fuelType","Fuel / energy",false],["transmission","Transmission",false],
-                ["drivetrain","Drivetrain",false],["bodyType","Body type",false],["engineDisplacementCc","Engine (cc)",false],
-                ["powerKw","Power (kW)",false],["consumptionL100Km","Consumption (L/100 km)",false],
-                ["co2GKm","CO₂ (g/km)",false],["batteryKwh","Battery (kWh)",false],["electricRangeKm","Electric range (km)",false],
-                ["chargingPowerKw","Charging power (kW)",false],["sellerType","Seller type (private/dealer)",false],
+                ["makeName","make",true],["modelName","model",true],["variantName","variant",false],
+                ["registrationYear","registrationYear",false],["mileageKm","mileage",false],
+                ["condition","condition",false],["fuelType","fuel",false],["transmission","transmission",false],
+                ["drivetrain","drivetrain",false],["bodyType","bodyType",false],["engineDisplacementCc","engine",false],
+                ["powerKw","power",false],["consumptionL100Km","consumption",false],
+                ["co2GKm","emissions",false],["batteryKwh","battery",false],["electricRangeKm","electricRange",false],
+                ["chargingPowerKw","chargingPower",false],["sellerType","sellerType",false],
               ].map(([key,label,required]) => (
                 <label key={String(key)} className="block text-sm text-gray-700 dark:text-gray-300">
-                  {String(label)}{required ? " *" : ""}
+                  {specialistCopy(language, String(label) as SpecialistCopyKey)}{required ? " *" : ""}
                   <input required={Boolean(required)} type={["registrationYear","mileageKm","engineDisplacementCc","powerKw","consumptionL100Km","co2GKm","batteryKwh","electricRangeKm","chargingPowerKw"].includes(String(key)) ? "number" : "text"} step={String(key)==="consumptionL100Km" || String(key)==="batteryKwh" || String(key)==="chargingPowerKw" ? "0.01" : "1"} min="0"
                     value={String(domainDetails[String(key)] ?? "")}
                     onChange={(e) => setDomainDetails((v) => ({...v,[String(key)]:e.target.value}))}
@@ -175,58 +176,58 @@ export default function ListingForm({
               {(["leasingAvailable","financingAvailable"] as const).map((key) => (
                 <label key={key} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
                   <input type="checkbox" checked={domainDetails[key] === true} onChange={(e) => setDomainDetails((v) => ({...v,[key]:e.target.checked}))}/>
-                  {key === "leasingAvailable" ? "Leasing available" : "Financing available"}
+                  {specialistCopy(language, key === "leasingAvailable" ? "leasing" : "financing")}
                 </label>
               ))}
             </div>
           )}
           {category === "LUXURY_REAL_ESTATE" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-              <label className="text-sm">Transaction *
-                <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">Buy / sale</option><option value="RENT">Rent</option></select>
+              <label className="text-sm">{specialistCopy(language, "transaction")} *
+                <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="SALE">Buy / sale</option><option value="RENT">Rent</option></select>
               </label>
-              <label className="text-sm">Property type *
+              <label className="text-sm">{specialistCopy(language, "propertyType")} *
                 <select required value={String(domainDetails.propertyType ?? "")} onChange={e=>setDomainDetails(v=>({...v,propertyType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["APARTMENT","HOUSE","VILLA","PENTHOUSE","LAND","COMMERCIAL","PARKING","OTHER"].map(x=><option key={x} value={x}>{x.replace("_"," ")}</option>)}</select>
               </label>
               {[
-                ["livingAreaSqm","Living area (m²)"],["plotAreaSqm","Plot area (m²)"],["roomCount","Rooms"],["bedroomCount","Bedrooms"],
-                ["bathroomCount","Bathrooms"],["constructionYear","Construction year"],["condition","Condition"],["floor","Floor"],
-                ["totalFloors","Total floors"],["parkingSpaces","Parking spaces"],["heatingType","Heating"],["energyRating","Energy rating"],
-                ["monthlyCharges","Monthly charges"],["depositAmount","Deposit"],["availableFrom","Available from"],["latitude","Latitude"],["longitude","Longitude"],
-                ["virtualTourUrl","Virtual tour URL"],
+                ["livingAreaSqm","livingArea"],["plotAreaSqm","plotArea"],["roomCount","rooms"],["bedroomCount","bedrooms"],
+                ["bathroomCount","bathrooms"],["constructionYear","constructionYear"],["condition","condition"],["floor","floor"],
+                ["totalFloors","totalFloors"],["parkingSpaces","parking"],["heatingType","heating"],["energyRating","energyRating"],
+                ["monthlyCharges","monthlyCharges"],["depositAmount","deposit"],["availableFrom","availableFrom"],["latitude","latitude"],["longitude","longitude"],
+                ["virtualTourUrl","virtualTour"],
               ].map(([key,label])=><label key={key} className="text-sm">{label}<input type={["livingAreaSqm","plotAreaSqm","roomCount","monthlyCharges","depositAmount","latitude","longitude"].includes(key)?"number":key==="availableFrom"?"date":"text"} step="0.01" value={String(domainDetails[key]??"")} onChange={e=>setDomainDetails(v=>({...v,[key]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
             </div>
           )}
           {category === "DIAMONDS" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-              <label className="text-sm">Origin *
+              <label className="text-sm">{specialistCopy(language, "origin")} *
                 <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="NATURAL">Natural</option><option value="LAB_GROWN">Lab grown</option></select>
               </label>
-              <label className="text-sm">Shape *
+              <label className="text-sm">{specialistCopy(language, "shape")} *
                 <select required value={String(domainDetails.shape??"")} onChange={e=>setDomainDetails(v=>({...v,shape:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option>{["ROUND","OVAL","PRINCESS","CUSHION","EMERALD","PEAR","RADIANT","ASSCHER","MARQUISE","HEART"].map(x=><option key={x}>{x}</option>)}</select>
               </label>
               {[
-                ["carat","Carat weight",true],["colorGrade","Color grade",false],["clarityGrade","Clarity grade",false],["cutGrade","Cut grade",false],
-                ["polishGrade","Polish",false],["symmetryGrade","Symmetry",false],["fluorescence","Fluorescence",false],
-                ["lengthMm","Length (mm)",false],["widthMm","Width (mm)",false],["depthMm","Depth (mm)",false],
-                ["certificateIssuer","Certificate issuer",false],["certificateNumber","Certificate number",false],["certificateReportDate","Report date",false],
-                ["treatmentDisclosure","Treatment disclosure",false],
+                ["carat","carat",true],["colorGrade","colorGrade",false],["clarityGrade","clarityGrade",false],["cutGrade","cutGrade",false],
+                ["polishGrade","polish",false],["symmetryGrade","symmetry",false],["fluorescence","fluorescence",false],
+                ["lengthMm","length",false],["widthMm","width",false],["depthMm","depth",false],
+                ["certificateIssuer","certificateIssuer",false],["certificateNumber","certificateNumber",false],["certificateReportDate","reportDate",false],
+                ["treatmentDisclosure","treatment",false],
               ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={String(key)==="certificateReportDate"?"date":["carat","lengthMm","widthMm","depthMm"].includes(String(key))?"number":"text"} step="0.001" min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
-              <p className="sm:col-span-2 text-xs text-amber-700 dark:text-amber-300">Certificates entered by a seller remain unverified until checked with an authorized source.</p>
+              <p className="sm:col-span-2 text-xs text-amber-700 dark:text-amber-300">{specialistCopy(language, "certificateNotice")}</p>
             </div>
           )}
           {category === "PRIVATE_AIRCRAFT" && (
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-              <label className="text-sm">Offer type *
+              <label className="text-sm">{specialistCopy(language, "offerType")} *
                 <select required value={String(domainDetails.offerType??"")} onChange={e=>setDomainDetails(v=>({...v,offerType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">Aircraft for sale</option><option value="CHARTER">Charter</option><option value="EMPTY_LEG">Empty leg</option></select>
               </label>
               {[
-                ["manufacturer","Manufacturer",true],["model","Aircraft model",true],["modelYear","Year",false],["passengerCapacity","Passenger capacity",false],
-                ["rangeNm","Range (nautical miles)",false],["cruiseSpeedKnots","Cruise speed (knots)",false],["baggageCapacityCuFt","Baggage capacity (ft³)",false],
-                ["cabinConfiguration","Cabin configuration",false],["baseAirportIata","Base airport (IATA)",false],["operatingRegion","Operating region",false],
-                ["operatorName","Operator name",false],["availabilityNotes","Availability notes",false],
+                ["manufacturer","manufacturer",true],["model","aircraftModel",true],["modelYear","modelYear",false],["passengerCapacity","passengerCapacity",false],
+                ["rangeNm","range",false],["cruiseSpeedKnots","cruiseSpeed",false],["baggageCapacityCuFt","baggage",false],
+                ["cabinConfiguration","cabin",false],["baseAirportIata","baseAirport",false],["operatingRegion","operatingRegion",false],
+                ["operatorName","operator",false],["availabilityNotes","availability",false],
               ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={["modelYear","passengerCapacity","rangeNm","cruiseSpeedKnots","baggageCapacityCuFt"].includes(String(key))?"number":"text"} min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
-              <p className="sm:col-span-2 text-xs text-gray-500">A charter request is not a confirmed flight booking. The operator must confirm availability.</p>
+              <p className="sm:col-span-2 text-xs text-gray-500">{specialistCopy(language, "charterNotice")}</p>
             </div>
           )}
         </section>
