@@ -79,3 +79,60 @@ export function specialistCopy(language: Language, key: SpecialistCopyKey): stri
 
 export const SPECIALIST_COPY_LANGUAGES = Object.keys(COPY) as Language[];
 export const SPECIALIST_COPY_KEYS = Object.keys(COPY.en) as SpecialistCopyKey[];
+
+const OPTION_COPY: Record<Language, Record<string, string>> = {
+  en: { SALE: "For sale", RENT: "For rent", NATURAL: "Natural", LAB_GROWN: "Lab-grown", CHARTER: "Charter", EMPTY_LEG: "Empty leg" },
+  fr: { SALE: "À vendre", RENT: "À louer", NATURAL: "Naturel", LAB_GROWN: "Cultivé en laboratoire", CHARTER: "Affrètement", EMPTY_LEG: "Vol à vide" },
+  de: { SALE: "Zum Verkauf", RENT: "Zu vermieten", NATURAL: "Natürlich", LAB_GROWN: "Im Labor gezüchtet", CHARTER: "Charterflug", EMPTY_LEG: "Leerflug" },
+  it: { SALE: "In vendita", RENT: "In affitto", NATURAL: "Naturale", LAB_GROWN: "Creato in laboratorio", CHARTER: "Noleggio aereo", EMPTY_LEG: "Tratta a vuoto" },
+  sq: { SALE: "Në shitje", RENT: "Me qira", NATURAL: "Natyral", LAB_GROWN: "I rritur në laborator", CHARTER: "Charter", EMPTY_LEG: "Fluturim pa pasagjerë" },
+  es: { SALE: "En venta", RENT: "En alquiler", NATURAL: "Natural", LAB_GROWN: "Cultivado en laboratorio", CHARTER: "Chárter", EMPTY_LEG: "Tramo vacío" },
+  ru: { SALE: "Продажа", RENT: "Аренда", NATURAL: "Природный", LAB_GROWN: "Выращенный в лаборатории", CHARTER: "Чартер", EMPTY_LEG: "Перегонный рейс" },
+  ar: { SALE: "للبيع", RENT: "للإيجار", NATURAL: "طبيعي", LAB_GROWN: "مُنتَج في المختبر", CHARTER: "رحلة مستأجرة", EMPTY_LEG: "رحلة دون ركاب" },
+  zh: { SALE: "出售", RENT: "出租", NATURAL: "天然", LAB_GROWN: "实验室培育", CHARTER: "包机", EMPTY_LEG: "空驶航段" },
+  tr: { SALE: "Satılık", RENT: "Kiralık", NATURAL: "Doğal", LAB_GROWN: "Laboratuvarda üretilmiş", CHARTER: "Charter uçuşu", EMPTY_LEG: "Boş uçuş bacağı" },
+  id: { SALE: "Dijual", RENT: "Disewakan", NATURAL: "Alami", LAB_GROWN: "Dikembangkan di laboratorium", CHARTER: "Penerbangan charter", EMPTY_LEG: "Penerbangan tanpa penumpang" },
+  pt: { SALE: "Para venda", RENT: "Para arrendamento", NATURAL: "Natural", LAB_GROWN: "Cultivado em laboratório", CHARTER: "Fretamento", EMPTY_LEG: "Trecho sem passageiros" },
+  ja: { SALE: "販売", RENT: "賃貸", NATURAL: "天然", LAB_GROWN: "ラボグロウン", CHARTER: "チャーター便", EMPTY_LEG: "空輸区間" },
+  ko: { SALE: "판매", RENT: "임대", NATURAL: "천연", LAB_GROWN: "랩그로운", CHARTER: "전세편", EMPTY_LEG: "빈 구간" },
+  hi: { SALE: "बिक्री के लिए", RENT: "किराये पर", NATURAL: "प्राकृतिक", LAB_GROWN: "प्रयोगशाला में विकसित", CHARTER: "चार्टर उड़ान", EMPTY_LEG: "खाली उड़ान" },
+  nl: { SALE: "Te koop", RENT: "Te huur", NATURAL: "Natuurlijk", LAB_GROWN: "In een laboratorium gekweekt", CHARTER: "Chartervlucht", EMPTY_LEG: "Lege vlucht" },
+  pl: { SALE: "Na sprzedaż", RENT: "Do wynajęcia", NATURAL: "Naturalny", LAB_GROWN: "Wyhodowany laboratoryjnie", CHARTER: "Lot czarterowy", EMPTY_LEG: "Przelot bez pasażerów" },
+  ro: { SALE: "De vânzare", RENT: "De închiriat", NATURAL: "Natural", LAB_GROWN: "Crescut în laborator", CHARTER: "Zbor charter", EMPTY_LEG: "Zbor fără pasageri" },
+  cs: { SALE: "Na prodej", RENT: "K pronájmu", NATURAL: "Přírodní", LAB_GROWN: "Laboratorně vytvořený", CHARTER: "Charterový let", EMPTY_LEG: "Přelet naprázdno" },
+  hu: { SALE: "Eladó", RENT: "Kiadó", NATURAL: "Természetes", LAB_GROWN: "Laboratóriumban növesztett", CHARTER: "Charterjárat", EMPTY_LEG: "Üres szakasz" },
+  sv: { SALE: "Till salu", RENT: "Uthyres", NATURAL: "Naturlig", LAB_GROWN: "Laboratorieodladad", CHARTER: "Charterflygning", EMPTY_LEG: "Tomflygning" },
+  da: { SALE: "Til salg", RENT: "Til leje", NATURAL: "Naturlig", LAB_GROWN: "Laboratoriedyrket", CHARTER: "Charterflyvning", EMPTY_LEG: "Tomflyvning" },
+  hr: { SALE: "Na prodaju", RENT: "Za najam", NATURAL: "Prirodni", LAB_GROWN: "Laboratorijski uzgojen", CHARTER: "Čarter-let", EMPTY_LEG: "Prazni let" },
+  bg: { SALE: "За продажба", RENT: "Под наем", NATURAL: "Естествен", LAB_GROWN: "Лабораторно създаден", CHARTER: "Чартърен полет", EMPTY_LEG: "Празен полет" },
+  el: { SALE: "Προς πώληση", RENT: "Προς ενοικίαση", NATURAL: "Φυσικό", LAB_GROWN: "Εργαστηριακής καλλιέργειας", CHARTER: "Πτήση ναύλωσης", EMPTY_LEG: "Κενό σκέλος" },
+  no: { SALE: "Til salgs", RENT: "Til leie", NATURAL: "Naturlig", LAB_GROWN: "Laboratoriedyrket", CHARTER: "Charterflyging", EMPTY_LEG: "Tomflyging" },
+  sr: { SALE: "Na prodaju", RENT: "Za iznajmljivanje", NATURAL: "Prirodni", LAB_GROWN: "Laboratorijski uzgojen", CHARTER: "Čarter-let", EMPTY_LEG: "Prazan let" },
+  bs: { SALE: "Na prodaju", RENT: "Za najam", NATURAL: "Prirodni", LAB_GROWN: "Laboratorijski uzgojen", CHARTER: "Čarter-let", EMPTY_LEG: "Prazan let" },
+  mk: { SALE: "За продажба", RENT: "За изнајмување", NATURAL: "Природен", LAB_GROWN: "Лабораториски одгледан", CHARTER: "Чартер-лет", EMPTY_LEG: "Празен лет" },
+  uk: { SALE: "На продаж", RENT: "В оренду", NATURAL: "Природний", LAB_GROWN: "Вирощений у лабораторії", CHARTER: "Чартерний рейс", EMPTY_LEG: "Перегінний рейс" },
+  fi: { SALE: "Myytävänä", RENT: "Vuokrattavana", NATURAL: "Luonnollinen", LAB_GROWN: "Laboratoriossa kasvatettu", CHARTER: "Tilauslento", EMPTY_LEG: "Tyhjä lento" },
+  sk: { SALE: "Na predaj", RENT: "Na prenájom", NATURAL: "Prírodný", LAB_GROWN: "Laboratórne vytvorený", CHARTER: "Charterový let", EMPTY_LEG: "Prázdny prelet" },
+  sl: { SALE: "Naprodaj", RENT: "Za najem", NATURAL: "Naravni", LAB_GROWN: "Laboratorijsko vzgojen", CHARTER: "Čarterski let", EMPTY_LEG: "Prazen let" },
+  lt: { SALE: "Parduodama", RENT: "Nuomojama", NATURAL: "Natūralus", LAB_GROWN: "Laboratorijoje užaugintas", CHARTER: "Užsakomasis skrydis", EMPTY_LEG: "Tuščias reisas" },
+  et: { SALE: "Müüa", RENT: "Üürile anda", NATURAL: "Looduslik", LAB_GROWN: "Laboris kasvatatud", CHARTER: "Tšarterlend", EMPTY_LEG: "Tühi lend" },
+  ga: { SALE: "Ar díol", RENT: "Ar cíos", NATURAL: "Nádúrtha", LAB_GROWN: "Fásta sa tsaotharlann", CHARTER: "Eitilt chairte", EMPTY_LEG: "Eitilt gan phaisinéirí" },
+  lv: { SALE: "Pārdod", RENT: "Izīrē", NATURAL: "Dabisks", LAB_GROWN: "Laboratorijā audzēts", CHARTER: "Čarterreiss", EMPTY_LEG: "Tukšs lidojums" },
+  mt: { SALE: "Għall-bejgħ", RENT: "Għall-kiri", NATURAL: "Naturali", LAB_GROWN: "Imkabbar fil-laboratorju", CHARTER: "Titjira charter", EMPTY_LEG: "Titjira vojta" },
+  rm: { SALE: "Da vender", RENT: "Da locar", NATURAL: "Natiral", LAB_GROWN: "Cultivà en laboratori", CHARTER: "Vul charter", EMPTY_LEG: "Vul senza passagiers" },
+  bn: { SALE: "বিক্রয়ের জন্য", RENT: "ভাড়ার জন্য", NATURAL: "প্রাকৃতিক", LAB_GROWN: "ল্যাবে তৈরি", CHARTER: "চার্টার ফ্লাইট", EMPTY_LEG: "খালি ফ্লাইট" },
+  ur: { SALE: "برائے فروخت", RENT: "کرایہ کے لیے", NATURAL: "قدرتی", LAB_GROWN: "لیبارٹری میں تیار کردہ", CHARTER: "چارٹر پرواز", EMPTY_LEG: "خالی پرواز" },
+  vi: { SALE: "Rao bán", RENT: "Cho thuê", NATURAL: "Tự nhiên", LAB_GROWN: "Nuôi cấy trong phòng thí nghiệm", CHARTER: "Chuyến bay thuê riêng", EMPTY_LEG: "Chặng bay rỗng" },
+  mr: { SALE: "विक्रीसाठी", RENT: "भाड्याने", NATURAL: "नैसर्गिक", LAB_GROWN: "प्रयोगशाळेत विकसित", CHARTER: "चार्टर उड्डाण", EMPTY_LEG: "रिकामी फेरी" },
+  te: { SALE: "అమ్మకానికి", RENT: "అద్దెకు", NATURAL: "సహజమైనది", LAB_GROWN: "ప్రయోగశాలలో పెంచినది", CHARTER: "చార్టర్ విమానం", EMPTY_LEG: "ఖాళీ ప్రయాణం" },
+  fa: { SALE: "برای فروش", RENT: "برای اجاره", NATURAL: "طبیعی", LAB_GROWN: "پرورش‌یافته در آزمایشگاه", CHARTER: "پرواز چارتر", EMPTY_LEG: "مسیر خالی" },
+  sw: { SALE: "Inauzwa", RENT: "Ya kukodisha", NATURAL: "Asili", LAB_GROWN: "Iliyokuzwa maabara", CHARTER: "Ndege ya kukodi", EMPTY_LEG: "Safari ya ndege tupu" },
+  th: { SALE: "ขาย", RENT: "ให้เช่า", NATURAL: "ธรรมชาติ", LAB_GROWN: "เพาะเลี้ยงในห้องปฏิบัติการ", CHARTER: "เที่ยวบินเช่าเหมาลำ", EMPTY_LEG: "เที่ยวบินขาเปล่า" },
+  tl: { SALE: "Ibinebenta", RENT: "Pinauupahan", NATURAL: "Natural", LAB_GROWN: "Ginawa sa laboratoryo", CHARTER: "Charter na biyahe", EMPTY_LEG: "Walang pasaherong biyahe" },
+  am: { SALE: "ለሽያጭ", RENT: "ለኪራይ", NATURAL: "ተፈጥሯዊ", LAB_GROWN: "በላቦራቶሪ የተበቀለ", CHARTER: "ቻርተር በረራ", EMPTY_LEG: "ባዶ በረራ" },
+};
+
+export function specialistOptionLabel(language: Language, value: string): string {
+  return OPTION_COPY[language][value] ?? value.replaceAll("_", " ").toLowerCase();
+}
+
