@@ -2,6 +2,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 // ⚠️ SECURITY: getVerifiedToken is a drop-in for getToken() that overlays the
 // database's current role/isAdmin/plan/banned onto the decoded JWT and
 // returns null for a banned or deleted account - see src/lib/auth-guards.ts.
@@ -129,6 +130,7 @@ export async function PUT(
       location,
       imageUrls,
       videoUrl,
+      domainDetails,
     } = body;
 
     if (category !== undefined && !(CATEGORIES as readonly string[]).includes(category)) {
@@ -188,6 +190,99 @@ export async function PUT(
       return NextResponse.json({ error: mediaCheck.error }, { status: 400 });
     }
 
+    // Specialist details are persisted through the same typed one-to-one
+    // relations used by POST. Previously PUT silently ignored domainDetails,
+    // so editing a specialist listing could appear successful while dropping
+    // the seller's changes.
+    const effectiveCategory = category ?? existing.category;
+    const details = domainDetails && typeof domainDetails === "object" && !Array.isArray(domainDetails)
+      ? domainDetails as Record<string, unknown>
+      : null;
+    let domainUpdate: Prisma.ListingUpdateInput = {};
+    if (details) {
+      const textField = (key: string, max = 160): string | null => {
+        const value = details[key];
+        return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : null;
+      };
+      const numberField = (key: string): number | null => {
+        const value = details[key];
+        if (value === undefined || value === null || value === "") return null;
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : null;
+      };
+      const requiredText = (key: string, label: string, max = 160): string => {
+        const value = textField(key, max);
+        if (!value) throw new Error(`DOMAIN_FIELD_REQUIRED:${label}`);
+        return value;
+      };
+      const requiredNumber = (key: string, label: string, min = 0): number => {
+        const value = numberField(key);
+        if (value === null || value < min) throw new Error(`DOMAIN_FIELD_REQUIRED:${label}`);
+        return value;
+      };
+      try {
+        if (effectiveCategory === "LUXURY_CARS") {
+          const data = {
+            makeName: requiredText("makeName", "vehicle make"), modelName: requiredText("modelName", "vehicle model"),
+            variantName: textField("variantName"), registrationYear: numberField("registrationYear"), mileageKm: numberField("mileageKm"),
+            condition: textField("condition"), fuelType: textField("fuelType"), transmission: textField("transmission"),
+            drivetrain: textField("drivetrain"), bodyType: textField("bodyType"), engineDisplacementCc: numberField("engineDisplacementCc"),
+            powerKw: numberField("powerKw"), consumptionL100Km: numberField("consumptionL100Km"), co2GKm: numberField("co2GKm"),
+            batteryKwh: numberField("batteryKwh"), electricRangeKm: numberField("electricRangeKm"), chargingPowerKw: numberField("chargingPowerKw"),
+            leasingAvailable: details.leasingAvailable === true, financingAvailable: details.financingAvailable === true, sellerType: textField("sellerType"),
+          };
+          domainUpdate = { automotiveDetails: { upsert: { create: data, update: data } } };
+        } else if (effectiveCategory === "LUXURY_REAL_ESTATE") {
+          const transactionType = requiredText("transactionType", "transaction type");
+          if (!["SALE", "RENT"].includes(transactionType)) throw new Error("DOMAIN_FIELD_REQUIRED:transaction type");
+          const data = {
+            transactionType, propertyType: requiredText("propertyType", "property type"),
+            livingAreaSqm: numberField("livingAreaSqm"), plotAreaSqm: numberField("plotAreaSqm"), roomCount: numberField("roomCount"),
+            bedroomCount: numberField("bedroomCount"), bathroomCount: numberField("bathroomCount"), constructionYear: numberField("constructionYear"),
+            condition: textField("condition"), floor: numberField("floor"), totalFloors: numberField("totalFloors"), parkingSpaces: numberField("parkingSpaces"),
+            heatingType: textField("heatingType"), energyRating: textField("energyRating"), monthlyCharges: numberField("monthlyCharges"),
+            depositAmount: numberField("depositAmount"), availableFrom: textField("availableFrom") ? new Date(textField("availableFrom")!) : null,
+            latitude: numberField("latitude"), longitude: numberField("longitude"),
+            floorPlanUrls: Array.isArray(details.floorPlanUrls) ? details.floorPlanUrls.filter((v): v is string => typeof v === "string").slice(0, 10) : [],
+            virtualTourUrl: textField("virtualTourUrl", 1000),
+          };
+          domainUpdate = { realEstateDetails: { upsert: { create: data, update: data } } };
+        } else if (effectiveCategory === "DIAMONDS") {
+          const data = {
+            originType: requiredText("originType", "diamond origin"), shape: requiredText("shape", "diamond shape"),
+            carat: requiredNumber("carat", "carat weight", 0.001), colorGrade: textField("colorGrade", 20),
+            clarityGrade: textField("clarityGrade", 20), cutGrade: textField("cutGrade", 40), polishGrade: textField("polishGrade", 40),
+            symmetryGrade: textField("symmetryGrade", 40), fluorescence: textField("fluorescence", 40), lengthMm: numberField("lengthMm"),
+            widthMm: numberField("widthMm"), depthMm: numberField("depthMm"), treatmentDisclosure: textField("treatmentDisclosure", 2000),
+            certificateIssuer: textField("certificateIssuer", 80), certificateNumber: textField("certificateNumber", 120),
+            certificateReportDate: textField("certificateReportDate") ? new Date(textField("certificateReportDate")!) : null,
+            certificateStatus: "UNVERIFIED",
+          };
+          domainUpdate = { diamondDetails: { upsert: { create: data, update: data } } };
+        } else if (effectiveCategory === "PRIVATE_AIRCRAFT") {
+          const offerType = requiredText("offerType", "aviation offer type");
+          if (!["SALE", "CHARTER", "EMPTY_LEG"].includes(offerType)) throw new Error("DOMAIN_FIELD_REQUIRED:aviation offer type");
+          const data = {
+            offerType, manufacturer: requiredText("manufacturer", "aircraft manufacturer"), model: requiredText("model", "aircraft model"),
+            modelYear: numberField("modelYear"), passengerCapacity: numberField("passengerCapacity"), rangeNm: numberField("rangeNm"),
+            cruiseSpeedKnots: numberField("cruiseSpeedKnots"), baggageCapacityCuFt: numberField("baggageCapacityCuFt"),
+            cabinConfiguration: textField("cabinConfiguration", 2000), baseAirportIata: textField("baseAirportIata", 3)?.toUpperCase() ?? null,
+            operatingRegion: textField("operatingRegion"), operatorName: textField("operatorName"), availabilityNotes: textField("availabilityNotes", 2000),
+            verificationStatus: "UNVERIFIED",
+          };
+          domainUpdate = { aircraftDetails: { upsert: { create: data, update: data } } };
+        } else if (Object.keys(details).length) {
+          throw new Error("DOMAIN_FIELD_REQUIRED:domain details do not match category");
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (message.startsWith("DOMAIN_FIELD_REQUIRED:")) {
+          return NextResponse.json({ error: `Missing or invalid ${message.slice("DOMAIN_FIELD_REQUIRED:".length)}.` }, { status: 400 });
+        }
+        throw error;
+      }
+    }
+
     // Any substantive edit to a live listing sends it back through
     // moderation - otherwise an approved listing could be swapped for
     // something completely different (bait-and-switch) without ever
@@ -199,7 +294,8 @@ export async function PUT(
       category !== undefined ||
       numericPrice !== undefined ||
       cleanImageUrls !== undefined ||
-      videoUrl !== undefined;
+      videoUrl !== undefined ||
+      (details !== null && Object.keys(details).length > 0);
 
     const updated = await prisma.listing.update({
       where: { id },
@@ -214,6 +310,7 @@ export async function PUT(
         ...(location !== undefined ? { location: location?.trim() || null } : {}),
         ...(cleanImageUrls !== undefined ? { imageUrls: cleanImageUrls } : {}),
         ...(cleanVideoUrl !== undefined ? { videoUrl: cleanVideoUrl } : {}),
+        ...domainUpdate,
         ...(existing.status === "ACTIVE" && substantiveChange
           ? { status: "PENDING_REVIEW", rejectionReason: null, reviewedBy: null, reviewedAt: null }
           : {}),
