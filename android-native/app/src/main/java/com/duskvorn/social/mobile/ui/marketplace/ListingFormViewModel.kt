@@ -193,6 +193,7 @@ class ListingFormViewModel(
                     location = s.location.trim().ifEmpty { null },
                     imageUrls = s.imageUrls,
                     videoUrl = s.videoUrl,
+                    domainDetails = s.domainDetails,
                 )
             } else {
                 repository.createListing(
