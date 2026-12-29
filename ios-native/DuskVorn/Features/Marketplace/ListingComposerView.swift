@@ -357,7 +357,9 @@ struct ListingComposerView: View {
             if !fields.isEmpty {
                 VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                     Text("Specialist details").font(.headline).foregroundStyle(DuskVornColor.onSurface)
-                    ForEach(fields, id: \\.0) { key, label in
+                    ForEach(fields.indices, id: \\.self) { index in
+                        let key = fields[index].0
+                        let label = fields[index].1
                         TextField(label, text: Binding(
                             get: { domainDetails[key, default: ""] },
                             set: { domainDetails[key] = $0 }
