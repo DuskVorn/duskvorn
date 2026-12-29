@@ -279,7 +279,8 @@
     "ios.a11y.dismiss": "Dismiss",
     "ios.auth.dateOfBirth": "Date of birth",
     "ios.auth.ageTermsAgree": "I'm at least 16 years old and I agree to the Terms of Service",
-    "ios.auth.ageTooYoung": "You must be at least 16 years old to create a DuskVorn account."
+    "ios.auth.ageTooYoung": "You must be at least 16 years old to create a DuskVorn account.",
+    "marketplace.categoryDiamonds": "Diamonds & Gemstones"
   },
   "translations": {
     "fr": {
@@ -544,7 +545,8 @@
       "ios.a11y.dismiss": "Ignorer",
       "ios.auth.dateOfBirth": "Date de naissance",
       "ios.auth.ageTermsAgree": "J'ai au moins 16 ans et j'accepte les Conditions d'utilisation",
-      "ios.auth.ageTooYoung": "Vous devez avoir au moins 16 ans pour créer un compte DuskVorn."
+      "ios.auth.ageTooYoung": "Vous devez avoir au moins 16 ans pour créer un compte DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamants et pierres précieuses"
     },
     "de": {
       "ios.a11y.bookmark": "Merken",
@@ -808,7 +810,8 @@
       "ios.a11y.dismiss": "Schließen",
       "ios.auth.dateOfBirth": "Geburtsdatum",
       "ios.auth.ageTermsAgree": "Ich bin mindestens 16 Jahre alt und stimme den Nutzungsbedingungen zu",
-      "ios.auth.ageTooYoung": "Du musst mindestens 16 Jahre alt sein, um ein DuskVorn-Konto zu erstellen."
+      "ios.auth.ageTooYoung": "Du musst mindestens 16 Jahre alt sein, um ein DuskVorn-Konto zu erstellen.",
+      "marketplace.categoryDiamonds": "Diamanten & Edelsteine"
     },
     "it": {
       "ios.a11y.bookmark": "Salva",
@@ -1072,7 +1075,8 @@
       "ios.a11y.dismiss": "Ignora",
       "ios.auth.dateOfBirth": "Data di nascita",
       "ios.auth.ageTermsAgree": "Ho almeno 16 anni e accetto le Condizioni di utilizzo",
-      "ios.auth.ageTooYoung": "Devi avere almeno 16 anni per creare un account DuskVorn."
+      "ios.auth.ageTooYoung": "Devi avere almeno 16 anni per creare un account DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamanti e pietre preziose"
     },
     "sq": {
       "ios.a11y.bookmark": "Ruaje",
@@ -1336,7 +1340,8 @@
       "ios.a11y.dismiss": "Hiq",
       "ios.auth.dateOfBirth": "Data e lindjes",
       "ios.auth.ageTermsAgree": "Jam të paktën 16 vjeç dhe pranoj Kushtet e Shërbimit",
-      "ios.auth.ageTooYoung": "Duhet të jesh të paktën 16 vjeç për të krijuar një llogari DuskVorn."
+      "ios.auth.ageTooYoung": "Duhet të jesh të paktën 16 vjeç për të krijuar një llogari DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamante dhe gurë të çmuar"
     },
     "es": {
       "ios.a11y.bookmark": "Guardar",
@@ -1600,7 +1605,8 @@
       "ios.a11y.dismiss": "Descartar",
       "ios.auth.dateOfBirth": "Fecha de nacimiento",
       "ios.auth.ageTermsAgree": "Tengo al menos 16 años y acepto las Condiciones de servicio",
-      "ios.auth.ageTooYoung": "Debes tener al menos 16 años para crear una cuenta de DuskVorn."
+      "ios.auth.ageTooYoung": "Debes tener al menos 16 años para crear una cuenta de DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamantes y piedras preciosas"
     },
     "ru": {
       "ios.a11y.bookmark": "Добавить в закладки",
@@ -1864,7 +1870,8 @@
       "ios.a11y.dismiss": "Скрыть",
       "ios.auth.dateOfBirth": "Дата рождения",
       "ios.auth.ageTermsAgree": "Мне не менее 16 лет, и я принимаю Условия использования",
-      "ios.auth.ageTooYoung": "Чтобы создать аккаунт DuskVorn, вам должно быть не менее 16 лет."
+      "ios.auth.ageTooYoung": "Чтобы создать аккаунт DuskVorn, вам должно быть не менее 16 лет.",
+      "marketplace.categoryDiamonds": "Алмазы и драгоценные камни"
     },
     "ar": {
       "ios.a11y.bookmark": "حفظ",
@@ -2128,7 +2135,8 @@
       "ios.a11y.dismiss": "تجاهل",
       "ios.auth.dateOfBirth": "تاريخ الميلاد",
       "ios.auth.ageTermsAgree": "عمري 16 عامًا على الأقل وأوافق على شروط الخدمة",
-      "ios.auth.ageTooYoung": "يجب أن يكون عمرك 16 عامًا على الأقل لإنشاء حساب DuskVorn."
+      "ios.auth.ageTooYoung": "يجب أن يكون عمرك 16 عامًا على الأقل لإنشاء حساب DuskVorn.",
+      "marketplace.categoryDiamonds": "الألماس والأحجار الكريمة"
     },
     "zh": {
       "ios.a11y.bookmark": "收藏",
@@ -2392,7 +2400,8 @@
       "ios.a11y.dismiss": "关闭",
       "ios.auth.dateOfBirth": "出生日期",
       "ios.auth.ageTermsAgree": "我已年满16岁，并同意服务条款",
-      "ios.auth.ageTooYoung": "您必须年满16岁才能创建DuskVorn账户。"
+      "ios.auth.ageTooYoung": "您必须年满16岁才能创建DuskVorn账户。",
+      "marketplace.categoryDiamonds": "钻石与宝石"
     },
     "tr": {
       "ios.a11y.bookmark": "Kaydet",
@@ -2656,7 +2665,8 @@
       "ios.a11y.dismiss": "Kapat",
       "ios.auth.dateOfBirth": "Doğum tarihi",
       "ios.auth.ageTermsAgree": "En az 16 yaşındayım ve Hizmet Şartları'nı kabul ediyorum",
-      "ios.auth.ageTooYoung": "DuskVorn hesabı oluşturmak için en az 16 yaşında olmalısınız."
+      "ios.auth.ageTooYoung": "DuskVorn hesabı oluşturmak için en az 16 yaşında olmalısınız.",
+      "marketplace.categoryDiamonds": "Elmaslar ve Değerli Taşlar"
     },
     "id": {
       "ios.a11y.bookmark": "Simpan",
@@ -2920,7 +2930,8 @@
       "ios.a11y.dismiss": "Tutup",
       "ios.auth.dateOfBirth": "Tanggal lahir",
       "ios.auth.ageTermsAgree": "Saya berusia minimal 16 tahun dan menyetujui Ketentuan Layanan",
-      "ios.auth.ageTooYoung": "Anda harus berusia minimal 16 tahun untuk membuat akun DuskVorn."
+      "ios.auth.ageTooYoung": "Anda harus berusia minimal 16 tahun untuk membuat akun DuskVorn.",
+      "marketplace.categoryDiamonds": "Berlian & Batu Permata"
     },
     "pt": {
       "ios.a11y.bookmark": "Guardar",
@@ -3184,7 +3195,8 @@
       "ios.a11y.dismiss": "Dispensar",
       "ios.auth.dateOfBirth": "Data de nascimento",
       "ios.auth.ageTermsAgree": "Tenho pelo menos 16 anos e aceito os Termos de Serviço",
-      "ios.auth.ageTooYoung": "Deve ter pelo menos 16 anos para criar uma conta DuskVorn."
+      "ios.auth.ageTooYoung": "Deve ter pelo menos 16 anos para criar uma conta DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamantes e pedras preciosas"
     },
     "ja": {
       "ios.a11y.bookmark": "ブックマーク",
@@ -3448,7 +3460,8 @@
       "ios.a11y.dismiss": "閉じる",
       "ios.auth.dateOfBirth": "生年月日",
       "ios.auth.ageTermsAgree": "私は16歳以上で、利用規約に同意します",
-      "ios.auth.ageTooYoung": "DuskVornアカウントを作成するには16歳以上である必要があります。"
+      "ios.auth.ageTooYoung": "DuskVornアカウントを作成するには16歳以上である必要があります。",
+      "marketplace.categoryDiamonds": "ダイヤモンド・宝石"
     },
     "ko": {
       "ios.a11y.bookmark": "북마크",
@@ -3712,7 +3725,8 @@
       "ios.a11y.dismiss": "닫기",
       "ios.auth.dateOfBirth": "생년월일",
       "ios.auth.ageTermsAgree": "저는 16세 이상이며 서비스 약관에 동의합니다",
-      "ios.auth.ageTooYoung": "DuskVorn 계정을 만들려면 16세 이상이어야 합니다."
+      "ios.auth.ageTooYoung": "DuskVorn 계정을 만들려면 16세 이상이어야 합니다.",
+      "marketplace.categoryDiamonds": "다이아몬드 및 보석"
     },
     "hi": {
       "ios.a11y.bookmark": "बुकमार्क करें",
@@ -3976,7 +3990,8 @@
       "ios.a11y.dismiss": "खारिज करें",
       "ios.auth.dateOfBirth": "जन्म तिथि",
       "ios.auth.ageTermsAgree": "मेरी उम्र कम से कम 16 वर्ष है और मैं सेवा की शर्तों से सहमत हूं",
-      "ios.auth.ageTooYoung": "DuskVorn खाता बनाने के लिए आपकी उम्र कम से कम 16 वर्ष होनी चाहिए।"
+      "ios.auth.ageTooYoung": "DuskVorn खाता बनाने के लिए आपकी उम्र कम से कम 16 वर्ष होनी चाहिए।",
+      "marketplace.categoryDiamonds": "हीरे और रत्न"
     },
     "nl": {
       "ios.a11y.bookmark": "Bewaren",
@@ -4240,7 +4255,8 @@
       "ios.a11y.dismiss": "Sluiten",
       "ios.auth.dateOfBirth": "Geboortedatum",
       "ios.auth.ageTermsAgree": "Ik ben minstens 16 jaar oud en ga akkoord met de Servicevoorwaarden",
-      "ios.auth.ageTooYoung": "Je moet minstens 16 jaar oud zijn om een DuskVorn-account aan te maken."
+      "ios.auth.ageTooYoung": "Je moet minstens 16 jaar oud zijn om een DuskVorn-account aan te maken.",
+      "marketplace.categoryDiamonds": "Diamanten en edelstenen"
     },
     "pl": {
       "ios.a11y.bookmark": "Zapisz",
@@ -4504,7 +4520,8 @@
       "ios.a11y.dismiss": "Zamknij",
       "ios.auth.dateOfBirth": "Data urodzenia",
       "ios.auth.ageTermsAgree": "Mam co najmniej 16 lat i akceptuję Warunki korzystania z usługi",
-      "ios.auth.ageTooYoung": "Musisz mieć co najmniej 16 lat, aby założyć konto DuskVorn."
+      "ios.auth.ageTooYoung": "Musisz mieć co najmniej 16 lat, aby założyć konto DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamenty i kamienie szlachetne"
     },
     "ro": {
       "ios.a11y.bookmark": "Salvează",
@@ -4768,7 +4785,8 @@
       "ios.a11y.dismiss": "Închide",
       "ios.auth.dateOfBirth": "Data nașterii",
       "ios.auth.ageTermsAgree": "Am cel puțin 16 ani și sunt de acord cu Termenii de utilizare",
-      "ios.auth.ageTooYoung": "Trebuie să ai cel puțin 16 ani pentru a crea un cont DuskVorn."
+      "ios.auth.ageTooYoung": "Trebuie să ai cel puțin 16 ani pentru a crea un cont DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamante și pietre prețioase"
     },
     "cs": {
       "ios.a11y.bookmark": "Uložit",
@@ -5032,7 +5050,8 @@
       "ios.a11y.dismiss": "Zavřít",
       "ios.auth.dateOfBirth": "Datum narození",
       "ios.auth.ageTermsAgree": "Je mi alespoň 16 let a souhlasím s Podmínkami služby",
-      "ios.auth.ageTooYoung": "Pro vytvoření účtu DuskVorn musí být uživateli alespoň 16 let."
+      "ios.auth.ageTooYoung": "Pro vytvoření účtu DuskVorn musí být uživateli alespoň 16 let.",
+      "marketplace.categoryDiamonds": "Diamanty a drahokamy"
     },
     "hu": {
       "ios.a11y.bookmark": "Mentés",
@@ -5296,7 +5315,8 @@
       "ios.a11y.dismiss": "Bezárás",
       "ios.auth.dateOfBirth": "Születési dátum",
       "ios.auth.ageTermsAgree": "Legalább 16 éves vagyok, és elfogadom a Szolgáltatási feltételeket",
-      "ios.auth.ageTooYoung": "DuskVorn-fiók létrehozásához legalább 16 évesnek kell lenned."
+      "ios.auth.ageTooYoung": "DuskVorn-fiók létrehozásához legalább 16 évesnek kell lenned.",
+      "marketplace.categoryDiamonds": "Gyémántok és drágakövek"
     },
     "sv": {
       "ios.a11y.bookmark": "Spara",
@@ -5560,7 +5580,8 @@
       "ios.a11y.dismiss": "Stäng",
       "ios.auth.dateOfBirth": "Födelsedatum",
       "ios.auth.ageTermsAgree": "Jag är minst 16 år och godkänner användarvillkoren",
-      "ios.auth.ageTooYoung": "Du måste vara minst 16 år för att skapa ett DuskVorn-konto."
+      "ios.auth.ageTooYoung": "Du måste vara minst 16 år för att skapa ett DuskVorn-konto.",
+      "marketplace.categoryDiamonds": "Diamanter och ädelstenar"
     },
     "da": {
       "ios.a11y.bookmark": "Gem",
@@ -5824,7 +5845,8 @@
       "ios.a11y.dismiss": "Luk",
       "ios.auth.dateOfBirth": "Fødselsdato",
       "ios.auth.ageTermsAgree": "Jeg er mindst 16 år og accepterer servicevilkårene",
-      "ios.auth.ageTooYoung": "Du skal være mindst 16 år for at oprette en DuskVorn-konto."
+      "ios.auth.ageTooYoung": "Du skal være mindst 16 år for at oprette en DuskVorn-konto.",
+      "marketplace.categoryDiamonds": "Diamanter og ædelsten"
     },
     "hr": {
       "ios.a11y.bookmark": "Spremi",
@@ -6088,7 +6110,8 @@
       "ios.a11y.dismiss": "Odbaci",
       "ios.auth.dateOfBirth": "Datum rođenja",
       "ios.auth.ageTermsAgree": "Imam najmanje 16 godina i prihvaćam Uvjete korištenja",
-      "ios.auth.ageTooYoung": "Morate imati najmanje 16 godina za otvaranje DuskVorn računa."
+      "ios.auth.ageTooYoung": "Morate imati najmanje 16 godina za otvaranje DuskVorn računa.",
+      "marketplace.categoryDiamonds": "Dijamanti i drago kamenje"
     },
     "sr": {
       "ios.a11y.bookmark": "Obeleži",
@@ -6352,7 +6375,8 @@
       "ios.a11y.dismiss": "Odbaci",
       "ios.auth.dateOfBirth": "Datum rođenja",
       "ios.auth.ageTermsAgree": "Imam najmanje 16 godina i prihvatam Uslove korišćenja",
-      "ios.auth.ageTooYoung": "Morate imati najmanje 16 godina da biste napravili DuskVorn nalog."
+      "ios.auth.ageTooYoung": "Morate imati najmanje 16 godina da biste napravili DuskVorn nalog.",
+      "marketplace.categoryDiamonds": "Дијаманти и драго камење"
     },
     "bg": {
       "ios.a11y.bookmark": "Запази",
@@ -6616,7 +6640,8 @@
       "ios.a11y.dismiss": "Отхвърли",
       "ios.auth.dateOfBirth": "Дата на раждане",
       "ios.auth.ageTermsAgree": "На поне 16 години съм и приемам Условията за ползване",
-      "ios.auth.ageTooYoung": "Трябва да сте на поне 16 години, за да създадете акаунт в DuskVorn."
+      "ios.auth.ageTooYoung": "Трябва да сте на поне 16 години, за да създадете акаунт в DuskVorn.",
+      "marketplace.categoryDiamonds": "Диаманти и скъпоценни камъни"
     },
     "el": {
       "ios.a11y.bookmark": "Αποθήκευση",
@@ -6880,7 +6905,8 @@
       "ios.a11y.dismiss": "Απόρριψη",
       "ios.auth.dateOfBirth": "Ημερομηνία γέννησης",
       "ios.auth.ageTermsAgree": "Είμαι τουλάχιστον 16 ετών και αποδέχομαι τους Όρους Χρήσης",
-      "ios.auth.ageTooYoung": "Πρέπει να είστε τουλάχιστον 16 ετών για να δημιουργήσετε λογαριασμό DuskVorn."
+      "ios.auth.ageTooYoung": "Πρέπει να είστε τουλάχιστον 16 ετών για να δημιουργήσετε λογαριασμό DuskVorn.",
+      "marketplace.categoryDiamonds": "Διαμάντια και πολύτιμοι λίθοι"
     },
     "bs": {
       "ios.a11y.bookmark": "Zabilježi",
@@ -7144,7 +7170,8 @@
       "ios.a11y.dismiss": "Odbaci",
       "ios.auth.dateOfBirth": "Datum rođenja",
       "ios.auth.ageTermsAgree": "Imam najmanje 16 godina i prihvatam Uslove korištenja",
-      "ios.auth.ageTooYoung": "Morate imati najmanje 16 godina da biste napravili DuskVorn račun."
+      "ios.auth.ageTooYoung": "Morate imati najmanje 16 godina da biste napravili DuskVorn račun.",
+      "marketplace.categoryDiamonds": "Dijamanti i drago kamenje"
     },
     "mk": {
       "ios.a11y.bookmark": "Обележи",
@@ -7408,7 +7435,8 @@
       "ios.a11y.dismiss": "Отфрли",
       "ios.auth.dateOfBirth": "Датум на раѓање",
       "ios.auth.ageTermsAgree": "Имам најмалку 16 години и се согласувам со Условите за користење",
-      "ios.auth.ageTooYoung": "Мора да имате најмалку 16 години за да креирате DuskVorn профил."
+      "ios.auth.ageTooYoung": "Мора да имате најмалку 16 години за да креирате DuskVorn профил.",
+      "marketplace.categoryDiamonds": "Дијаманти и скапоцени камења"
     },
     "no": {
       "ios.a11y.bookmark": "Bokmerk",
@@ -7672,7 +7700,8 @@
       "ios.a11y.dismiss": "Lukk",
       "ios.auth.dateOfBirth": "Fødselsdato",
       "ios.auth.ageTermsAgree": "Jeg er minst 16 år og godtar bruksvilkårene",
-      "ios.auth.ageTooYoung": "Du må være minst 16 år for å opprette en DuskVorn-konto."
+      "ios.auth.ageTooYoung": "Du må være minst 16 år for å opprette en DuskVorn-konto.",
+      "marketplace.categoryDiamonds": "Diamanter og edelstener"
     },
     "uk": {
       "ios.a11y.bookmark": "Закладка",
@@ -7936,7 +7965,8 @@
       "ios.a11y.dismiss": "Приховати",
       "ios.auth.dateOfBirth": "Дата народження",
       "ios.auth.ageTermsAgree": "Мені не менше 16 років, і я приймаю Умови використання",
-      "ios.auth.ageTooYoung": "Щоб створити обліковий запис DuskVorn, вам має бути щонайменше 16 років."
+      "ios.auth.ageTooYoung": "Щоб створити обліковий запис DuskVorn, вам має бути щонайменше 16 років.",
+      "marketplace.categoryDiamonds": "Діаманти та дорогоцінне каміння"
     },
     "fi": {
       "ios.a11y.bookmark": "Kirjanmerkki",
@@ -8200,7 +8230,8 @@
       "ios.a11y.dismiss": "Sulje",
       "ios.auth.dateOfBirth": "Syntymäaika",
       "ios.auth.ageTermsAgree": "Olen vähintään 16-vuotias ja hyväksyn käyttöehdot",
-      "ios.auth.ageTooYoung": "Sinun on oltava vähintään 16-vuotias luodaksesi DuskVorn-tilin."
+      "ios.auth.ageTooYoung": "Sinun on oltava vähintään 16-vuotias luodaksesi DuskVorn-tilin.",
+      "marketplace.categoryDiamonds": "Timantit ja jalokivet"
     },
     "sk": {
       "ios.a11y.bookmark": "Záložka",
@@ -8464,7 +8495,8 @@
       "ios.a11y.dismiss": "Zavrieť",
       "ios.auth.dateOfBirth": "Dátum narodenia",
       "ios.auth.ageTermsAgree": "Mám aspoň 16 rokov a súhlasím s Podmienkami služby",
-      "ios.auth.ageTooYoung": "Na vytvorenie účtu DuskVorn musíte mať aspoň 16 rokov."
+      "ios.auth.ageTooYoung": "Na vytvorenie účtu DuskVorn musíte mať aspoň 16 rokov.",
+      "marketplace.categoryDiamonds": "Diamanty a drahokamy"
     },
     "sl": {
       "ios.a11y.bookmark": "Zaznamek",
@@ -8728,7 +8760,8 @@
       "ios.a11y.dismiss": "Zapri",
       "ios.auth.dateOfBirth": "Datum rojstva",
       "ios.auth.ageTermsAgree": "Star sem vsaj 16 let in se strinjam s Pogoji uporabe",
-      "ios.auth.ageTooYoung": "Za ustvarjanje računa DuskVorn morate biti stari vsaj 16 let."
+      "ios.auth.ageTooYoung": "Za ustvarjanje računa DuskVorn morate biti stari vsaj 16 let.",
+      "marketplace.categoryDiamonds": "Diamanti in dragi kamni"
     },
     "lt": {
       "ios.a11y.bookmark": "Pridėti žymę",
@@ -8992,7 +9025,8 @@
       "ios.a11y.dismiss": "Uždaryti",
       "ios.auth.dateOfBirth": "Gimimo data",
       "ios.auth.ageTermsAgree": "Man yra bent 16 metų ir sutinku su Paslaugų teikimo sąlygomis",
-      "ios.auth.ageTooYoung": "Norėdami sukurti DuskVorn paskyrą, turite būti bent 16 metų."
+      "ios.auth.ageTooYoung": "Norėdami sukurti DuskVorn paskyrą, turite būti bent 16 metų.",
+      "marketplace.categoryDiamonds": "Deimantai ir brangakmeniai"
     },
     "et": {
       "ios.a11y.bookmark": "Salvesta",
@@ -9256,7 +9290,8 @@
       "ios.a11y.dismiss": "Sulge",
       "ios.auth.dateOfBirth": "Sünniaeg",
       "ios.auth.ageTermsAgree": "Olen vähemalt 16-aastane ja nõustun teenusetingimustega",
-      "ios.auth.ageTooYoung": "DuskVorn konto loomiseks pead olema vähemalt 16-aastane."
+      "ios.auth.ageTooYoung": "DuskVorn konto loomiseks pead olema vähemalt 16-aastane.",
+      "marketplace.categoryDiamonds": "Teemandid ja vääriskivid"
     },
     "ga": {
       "ios.a11y.bookmark": "Leabharmharc",
@@ -9520,7 +9555,8 @@
       "ios.a11y.dismiss": "Dún",
       "ios.auth.dateOfBirth": "Dáta breithe",
       "ios.auth.ageTermsAgree": "Tá mé 16 bliana d'aois ar a laghad agus aontaím le Téarmaí Seirbhíse",
-      "ios.auth.ageTooYoung": "Caithfidh tú a bheith 16 bliana d'aois ar a laghad chun cuntas DuskVorn a chruthú."
+      "ios.auth.ageTooYoung": "Caithfidh tú a bheith 16 bliana d'aois ar a laghad chun cuntas DuskVorn a chruthú.",
+      "marketplace.categoryDiamonds": "Diamaintí agus clocha lómhara"
     },
     "lv": {
       "ios.a11y.bookmark": "Grāmatzīme",
@@ -9784,7 +9820,8 @@
       "ios.a11y.dismiss": "Aizvērt",
       "ios.auth.dateOfBirth": "Dzimšanas datums",
       "ios.auth.ageTermsAgree": "Man ir vismaz 16 gadi, un es piekrītu Pakalpojuma sniegšanas noteikumiem",
-      "ios.auth.ageTooYoung": "Lai izveidotu DuskVorn kontu, jums jābūt vismaz 16 gadus vecam."
+      "ios.auth.ageTooYoung": "Lai izveidotu DuskVorn kontu, jums jābūt vismaz 16 gadus vecam.",
+      "marketplace.categoryDiamonds": "Dimanti un dārgakmeņi"
     },
     "mt": {
       "ios.a11y.bookmark": "Immarka",
@@ -10048,7 +10085,8 @@
       "ios.a11y.dismiss": "Agħlaq",
       "ios.auth.dateOfBirth": "Data tat-twelid",
       "ios.auth.ageTermsAgree": "Għandi mill-inqas 16-il sena u naqbel mat-Termini tas-Servizz",
-      "ios.auth.ageTooYoung": "Trid ikollok mill-inqas 16-il sena biex toħloq kont DuskVorn."
+      "ios.auth.ageTooYoung": "Trid ikollok mill-inqas 16-il sena biex toħloq kont DuskVorn.",
+      "marketplace.categoryDiamonds": "Djamanti u ħaġar prezzjuż"
     },
     "rm": {
       "ios.a11y.bookmark": "Favurit",
@@ -10312,7 +10350,8 @@
       "ios.a11y.dismiss": "Serrar",
       "ios.auth.dateOfBirth": "Data da naschientscha",
       "ios.auth.ageTermsAgree": "Jau hai almain 16 onns ed accept las cundiziuns d'utilisaziun",
-      "ios.auth.ageTooYoung": "Ti stos avair almain 16 onns per crear in conto DuskVorn."
+      "ios.auth.ageTooYoung": "Ti stos avair almain 16 onns per crear in conto DuskVorn.",
+      "marketplace.categoryDiamonds": "Diamants e craps prezius"
     },
     "bn": {
       "ios.a11y.bookmark": "বুকমার্ক",
@@ -10576,7 +10615,8 @@
       "ios.a11y.dismiss": "খারিজ করুন",
       "ios.auth.dateOfBirth": "জন্ম তারিখ",
       "ios.auth.ageTermsAgree": "আমার বয়স কমপক্ষে 16 বছর এবং আমি পরিষেবার শর্তাবলীতে সম্মত আছি",
-      "ios.auth.ageTooYoung": "DuskVorn অ্যাকাউন্ট তৈরি করতে আপনার বয়স কমপক্ষে 16 বছর হতে হবে।"
+      "ios.auth.ageTooYoung": "DuskVorn অ্যাকাউন্ট তৈরি করতে আপনার বয়স কমপক্ষে 16 বছর হতে হবে।",
+      "marketplace.categoryDiamonds": "হীরা ও মূল্যবান রত্ন"
     },
     "ur": {
       "ios.a11y.bookmark": "بک مارک کریں",
@@ -10840,7 +10880,8 @@
       "ios.a11y.dismiss": "بند کریں",
       "ios.auth.dateOfBirth": "تاریخ پیدائش",
       "ios.auth.ageTermsAgree": "میری عمر کم از کم 16 سال ہے اور میں خدمات کی شرائط سے متفق ہوں",
-      "ios.auth.ageTooYoung": "DuskVorn اکاؤنٹ بنانے کے لیے آپ کی عمر کم از کم 16 سال ہونی چاہیے۔"
+      "ios.auth.ageTooYoung": "DuskVorn اکاؤنٹ بنانے کے لیے آپ کی عمر کم از کم 16 سال ہونی چاہیے۔",
+      "marketplace.categoryDiamonds": "ہیرے اور قیمتی پتھر"
     },
     "vi": {
       "ios.a11y.bookmark": "Lưu bài viết",
@@ -11104,7 +11145,8 @@
       "ios.a11y.dismiss": "Đóng",
       "ios.auth.dateOfBirth": "Ngày sinh",
       "ios.auth.ageTermsAgree": "Tôi từ 16 tuổi trở lên và đồng ý với Điều khoản dịch vụ",
-      "ios.auth.ageTooYoung": "Bạn phải từ 16 tuổi trở lên để tạo tài khoản DuskVorn."
+      "ios.auth.ageTooYoung": "Bạn phải từ 16 tuổi trở lên để tạo tài khoản DuskVorn.",
+      "marketplace.categoryDiamonds": "Kim cương và đá quý"
     },
     "mr": {
       "ios.a11y.bookmark": "बुकमार्क करा",
@@ -11368,7 +11410,8 @@
       "ios.a11y.dismiss": "बंद करा",
       "ios.auth.dateOfBirth": "जन्मतारीख",
       "ios.auth.ageTermsAgree": "माझे वय किमान 16 वर्षे आहे आणि मी सेवा अटींशी सहमत आहे",
-      "ios.auth.ageTooYoung": "DuskVorn खाते तयार करण्यासाठी तुमचे वय किमान 16 वर्षे असणे आवश्यक आहे."
+      "ios.auth.ageTooYoung": "DuskVorn खाते तयार करण्यासाठी तुमचे वय किमान 16 वर्षे असणे आवश्यक आहे.",
+      "marketplace.categoryDiamonds": "हिरे आणि मौल्यवान रत्ने"
     },
     "te": {
       "ios.a11y.bookmark": "బుక్‌మార్క్",
@@ -11632,7 +11675,8 @@
       "ios.a11y.dismiss": "మూసివేయండి",
       "ios.auth.dateOfBirth": "పుట్టిన తేదీ",
       "ios.auth.ageTermsAgree": "నాకు కనీసం 16 సంవత్సరాలు ఉన్నాయి మరియు నేను సేవా నిబంధనలకు అంగీకరిస్తున్నాను",
-      "ios.auth.ageTooYoung": "DuskVorn ఖాతాను సృష్టించడానికి మీకు కనీసం 16 సంవత్సరాలు ఉండాలి."
+      "ios.auth.ageTooYoung": "DuskVorn ఖాతాను సృష్టించడానికి మీకు కనీసం 16 సంవత్సరాలు ఉండాలి.",
+      "marketplace.categoryDiamonds": "వజ్రాలు మరియు విలువైన రాళ్లు"
     },
     "fa": {
       "ios.a11y.bookmark": "نشانک",
@@ -11896,7 +11940,8 @@
       "ios.a11y.dismiss": "رد کردن",
       "ios.auth.dateOfBirth": "تاریخ تولد",
       "ios.auth.ageTermsAgree": "من حداقل 16 سال سن دارم و با شرایط استفاده از خدمات موافقم",
-      "ios.auth.ageTooYoung": "برای ایجاد حساب DuskVorn باید حداقل 16 سال سن داشته باشید."
+      "ios.auth.ageTooYoung": "برای ایجاد حساب DuskVorn باید حداقل 16 سال سن داشته باشید.",
+      "marketplace.categoryDiamonds": "الماس و سنگ‌های قیمتی"
     },
     "sw": {
       "ios.a11y.bookmark": "Weka alamisho",
@@ -12160,7 +12205,8 @@
       "ios.a11y.dismiss": "Funga",
       "ios.auth.dateOfBirth": "Tarehe ya kuzaliwa",
       "ios.auth.ageTermsAgree": "Nina umri wa angalau miaka 16 na ninakubaliana na Masharti ya Huduma",
-      "ios.auth.ageTooYoung": "Unapaswa kuwa na umri wa angalau miaka 16 ili kuunda akaunti ya DuskVorn."
+      "ios.auth.ageTooYoung": "Unapaswa kuwa na umri wa angalau miaka 16 ili kuunda akaunti ya DuskVorn.",
+      "marketplace.categoryDiamonds": "Almasi na vito vya thamani"
     },
     "th": {
       "ios.a11y.bookmark": "เพิ่มบุ๊กมาร์ก",
@@ -12424,7 +12470,8 @@
       "ios.a11y.dismiss": "ปิด",
       "ios.auth.dateOfBirth": "วันเกิด",
       "ios.auth.ageTermsAgree": "ฉันมีอายุอย่างน้อย 16 ปี และยอมรับข้อกำหนดการให้บริการ",
-      "ios.auth.ageTooYoung": "คุณต้องมีอายุอย่างน้อย 16 ปีจึงจะสร้างบัญชี DuskVorn ได้"
+      "ios.auth.ageTooYoung": "คุณต้องมีอายุอย่างน้อย 16 ปีจึงจะสร้างบัญชี DuskVorn ได้",
+      "marketplace.categoryDiamonds": "เพชรและอัญมณี"
     },
     "tl": {
       "ios.a11y.bookmark": "I-bookmark",
@@ -12688,7 +12735,8 @@
       "ios.a11y.dismiss": "Isara",
       "ios.auth.dateOfBirth": "Petsa ng kapanganakan",
       "ios.auth.ageTermsAgree": "Ako ay hindi bababa sa 16 taong gulang at sumasang-ayon ako sa Mga Tuntunin ng Serbisyo",
-      "ios.auth.ageTooYoung": "Dapat ay hindi ka bababa sa 16 taong gulang upang gumawa ng DuskVorn account."
+      "ios.auth.ageTooYoung": "Dapat ay hindi ka bababa sa 16 taong gulang upang gumawa ng DuskVorn account.",
+      "marketplace.categoryDiamonds": "Diyamante at mahahalagang bato"
     },
     "am": {
       "ios.a11y.bookmark": "ዕልባት",
@@ -12952,7 +13000,8 @@
       "ios.a11y.dismiss": "ዝጋ",
       "ios.auth.dateOfBirth": "የትውልድ ቀን",
       "ios.auth.ageTermsAgree": "ዕድሜዬ ቢያንስ 16 ዓመት ነው እና የአገልግሎት ውሎችን እቀበላለሁ።",
-      "ios.auth.ageTooYoung": "DuskVorn መለያ ለመፍጠር ዕድሜዎ ቢያንስ 16 ዓመት መሆን አለበት።"
+      "ios.auth.ageTooYoung": "DuskVorn መለያ ለመፍጠር ዕድሜዎ ቢያንስ 16 ዓመት መሆን አለበት።",
+      "marketplace.categoryDiamonds": "አልማዞች እና የከበሩ ድንጋዮች"
     }
   }
 }
