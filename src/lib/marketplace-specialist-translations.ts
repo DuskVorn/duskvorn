@@ -80,59 +80,21 @@ export function specialistCopy(language: Language, key: SpecialistCopyKey): stri
 export const SPECIALIST_COPY_LANGUAGES = Object.keys(COPY) as Language[];
 export const SPECIALIST_COPY_KEYS = Object.keys(COPY.en) as SpecialistCopyKey[];
 
-const OPTION_COPY: Record<Language, Record<string, string>> = {
-  en: { SALE: "For sale", RENT: "For rent", NATURAL: "Natural", LAB_GROWN: "Lab-grown", CHARTER: "Charter", EMPTY_LEG: "Empty leg" },
-  fr: { SALE: "À vendre", RENT: "À louer", NATURAL: "Naturel", LAB_GROWN: "Cultivé en laboratoire", CHARTER: "Affrètement", EMPTY_LEG: "Vol à vide" },
-  de: { SALE: "Zum Verkauf", RENT: "Zu vermieten", NATURAL: "Natürlich", LAB_GROWN: "Im Labor gezüchtet", CHARTER: "Charterflug", EMPTY_LEG: "Leerflug" },
-  it: { SALE: "In vendita", RENT: "In affitto", NATURAL: "Naturale", LAB_GROWN: "Creato in laboratorio", CHARTER: "Noleggio aereo", EMPTY_LEG: "Tratta a vuoto" },
-  sq: { SALE: "Në shitje", RENT: "Me qira", NATURAL: "Natyral", LAB_GROWN: "I rritur në laborator", CHARTER: "Charter", EMPTY_LEG: "Fluturim pa pasagjerë" },
-  es: { SALE: "En venta", RENT: "En alquiler", NATURAL: "Natural", LAB_GROWN: "Cultivado en laboratorio", CHARTER: "Chárter", EMPTY_LEG: "Tramo vacío" },
-  ru: { SALE: "Продажа", RENT: "Аренда", NATURAL: "Природный", LAB_GROWN: "Выращенный в лаборатории", CHARTER: "Чартер", EMPTY_LEG: "Перегонный рейс" },
-  ar: { SALE: "للبيع", RENT: "للإيجار", NATURAL: "طبيعي", LAB_GROWN: "مُنتَج في المختبر", CHARTER: "رحلة مستأجرة", EMPTY_LEG: "رحلة دون ركاب" },
-  zh: { SALE: "出售", RENT: "出租", NATURAL: "天然", LAB_GROWN: "实验室培育", CHARTER: "包机", EMPTY_LEG: "空驶航段" },
-  tr: { SALE: "Satılık", RENT: "Kiralık", NATURAL: "Doğal", LAB_GROWN: "Laboratuvarda üretilmiş", CHARTER: "Charter uçuşu", EMPTY_LEG: "Boş uçuş bacağı" },
-  id: { SALE: "Dijual", RENT: "Disewakan", NATURAL: "Alami", LAB_GROWN: "Dikembangkan di laboratorium", CHARTER: "Penerbangan charter", EMPTY_LEG: "Penerbangan tanpa penumpang" },
-  pt: { SALE: "Para venda", RENT: "Para arrendamento", NATURAL: "Natural", LAB_GROWN: "Cultivado em laboratório", CHARTER: "Fretamento", EMPTY_LEG: "Trecho sem passageiros" },
-  ja: { SALE: "販売", RENT: "賃貸", NATURAL: "天然", LAB_GROWN: "ラボグロウン", CHARTER: "チャーター便", EMPTY_LEG: "空輸区間" },
-  ko: { SALE: "판매", RENT: "임대", NATURAL: "천연", LAB_GROWN: "랩그로운", CHARTER: "전세편", EMPTY_LEG: "빈 구간" },
-  hi: { SALE: "बिक्री के लिए", RENT: "किराये पर", NATURAL: "प्राकृतिक", LAB_GROWN: "प्रयोगशाला में विकसित", CHARTER: "चार्टर उड़ान", EMPTY_LEG: "खाली उड़ान" },
-  nl: { SALE: "Te koop", RENT: "Te huur", NATURAL: "Natuurlijk", LAB_GROWN: "In een laboratorium gekweekt", CHARTER: "Chartervlucht", EMPTY_LEG: "Lege vlucht" },
-  pl: { SALE: "Na sprzedaż", RENT: "Do wynajęcia", NATURAL: "Naturalny", LAB_GROWN: "Wyhodowany laboratoryjnie", CHARTER: "Lot czarterowy", EMPTY_LEG: "Przelot bez pasażerów" },
-  ro: { SALE: "De vânzare", RENT: "De închiriat", NATURAL: "Natural", LAB_GROWN: "Crescut în laborator", CHARTER: "Zbor charter", EMPTY_LEG: "Zbor fără pasageri" },
-  cs: { SALE: "Na prodej", RENT: "K pronájmu", NATURAL: "Přírodní", LAB_GROWN: "Laboratorně vytvořený", CHARTER: "Charterový let", EMPTY_LEG: "Přelet naprázdno" },
-  hu: { SALE: "Eladó", RENT: "Kiadó", NATURAL: "Természetes", LAB_GROWN: "Laboratóriumban növesztett", CHARTER: "Charterjárat", EMPTY_LEG: "Üres szakasz" },
-  sv: { SALE: "Till salu", RENT: "Uthyres", NATURAL: "Naturlig", LAB_GROWN: "Laboratorieodladad", CHARTER: "Charterflygning", EMPTY_LEG: "Tomflygning" },
-  da: { SALE: "Til salg", RENT: "Til leje", NATURAL: "Naturlig", LAB_GROWN: "Laboratoriedyrket", CHARTER: "Charterflyvning", EMPTY_LEG: "Tomflyvning" },
-  hr: { SALE: "Na prodaju", RENT: "Za najam", NATURAL: "Prirodni", LAB_GROWN: "Laboratorijski uzgojen", CHARTER: "Čarter-let", EMPTY_LEG: "Prazni let" },
-  bg: { SALE: "За продажба", RENT: "Под наем", NATURAL: "Естествен", LAB_GROWN: "Лабораторно създаден", CHARTER: "Чартърен полет", EMPTY_LEG: "Празен полет" },
-  el: { SALE: "Προς πώληση", RENT: "Προς ενοικίαση", NATURAL: "Φυσικό", LAB_GROWN: "Εργαστηριακής καλλιέργειας", CHARTER: "Πτήση ναύλωσης", EMPTY_LEG: "Κενό σκέλος" },
-  no: { SALE: "Til salgs", RENT: "Til leie", NATURAL: "Naturlig", LAB_GROWN: "Laboratoriedyrket", CHARTER: "Charterflyging", EMPTY_LEG: "Tomflyging" },
-  sr: { SALE: "Na prodaju", RENT: "Za iznajmljivanje", NATURAL: "Prirodni", LAB_GROWN: "Laboratorijski uzgojen", CHARTER: "Čarter-let", EMPTY_LEG: "Prazan let" },
-  bs: { SALE: "Na prodaju", RENT: "Za najam", NATURAL: "Prirodni", LAB_GROWN: "Laboratorijski uzgojen", CHARTER: "Čarter-let", EMPTY_LEG: "Prazan let" },
-  mk: { SALE: "За продажба", RENT: "За изнајмување", NATURAL: "Природен", LAB_GROWN: "Лабораториски одгледан", CHARTER: "Чартер-лет", EMPTY_LEG: "Празен лет" },
-  uk: { SALE: "На продаж", RENT: "В оренду", NATURAL: "Природний", LAB_GROWN: "Вирощений у лабораторії", CHARTER: "Чартерний рейс", EMPTY_LEG: "Перегінний рейс" },
-  fi: { SALE: "Myytävänä", RENT: "Vuokrattavana", NATURAL: "Luonnollinen", LAB_GROWN: "Laboratoriossa kasvatettu", CHARTER: "Tilauslento", EMPTY_LEG: "Tyhjä lento" },
-  sk: { SALE: "Na predaj", RENT: "Na prenájom", NATURAL: "Prírodný", LAB_GROWN: "Laboratórne vytvorený", CHARTER: "Charterový let", EMPTY_LEG: "Prázdny prelet" },
-  sl: { SALE: "Naprodaj", RENT: "Za najem", NATURAL: "Naravni", LAB_GROWN: "Laboratorijsko vzgojen", CHARTER: "Čarterski let", EMPTY_LEG: "Prazen let" },
-  lt: { SALE: "Parduodama", RENT: "Nuomojama", NATURAL: "Natūralus", LAB_GROWN: "Laboratorijoje užaugintas", CHARTER: "Užsakomasis skrydis", EMPTY_LEG: "Tuščias reisas" },
-  et: { SALE: "Müüa", RENT: "Üürile anda", NATURAL: "Looduslik", LAB_GROWN: "Laboris kasvatatud", CHARTER: "Tšarterlend", EMPTY_LEG: "Tühi lend" },
-  ga: { SALE: "Ar díol", RENT: "Ar cíos", NATURAL: "Nádúrtha", LAB_GROWN: "Fásta sa tsaotharlann", CHARTER: "Eitilt chairte", EMPTY_LEG: "Eitilt gan phaisinéirí" },
-  lv: { SALE: "Pārdod", RENT: "Izīrē", NATURAL: "Dabisks", LAB_GROWN: "Laboratorijā audzēts", CHARTER: "Čarterreiss", EMPTY_LEG: "Tukšs lidojums" },
-  mt: { SALE: "Għall-bejgħ", RENT: "Għall-kiri", NATURAL: "Naturali", LAB_GROWN: "Imkabbar fil-laboratorju", CHARTER: "Titjira charter", EMPTY_LEG: "Titjira vojta" },
-  rm: { SALE: "Da vender", RENT: "Da locar", NATURAL: "Natiral", LAB_GROWN: "Cultivà en laboratori", CHARTER: "Vul charter", EMPTY_LEG: "Vul senza passagiers" },
-  bn: { SALE: "বিক্রয়ের জন্য", RENT: "ভাড়ার জন্য", NATURAL: "প্রাকৃতিক", LAB_GROWN: "ল্যাবে তৈরি", CHARTER: "চার্টার ফ্লাইট", EMPTY_LEG: "খালি ফ্লাইট" },
-  ur: { SALE: "برائے فروخت", RENT: "کرایہ کے لیے", NATURAL: "قدرتی", LAB_GROWN: "لیبارٹری میں تیار کردہ", CHARTER: "چارٹر پرواز", EMPTY_LEG: "خالی پرواز" },
-  vi: { SALE: "Rao bán", RENT: "Cho thuê", NATURAL: "Tự nhiên", LAB_GROWN: "Nuôi cấy trong phòng thí nghiệm", CHARTER: "Chuyến bay thuê riêng", EMPTY_LEG: "Chặng bay rỗng" },
-  mr: { SALE: "विक्रीसाठी", RENT: "भाड्याने", NATURAL: "नैसर्गिक", LAB_GROWN: "प्रयोगशाळेत विकसित", CHARTER: "चार्टर उड्डाण", EMPTY_LEG: "रिकामी फेरी" },
-  te: { SALE: "అమ్మకానికి", RENT: "అద్దెకు", NATURAL: "సహజమైనది", LAB_GROWN: "ప్రయోగశాలలో పెంచినది", CHARTER: "చార్టర్ విమానం", EMPTY_LEG: "ఖాళీ ప్రయాణం" },
-  fa: { SALE: "برای فروش", RENT: "برای اجاره", NATURAL: "طبیعی", LAB_GROWN: "پرورش‌یافته در آزمایشگاه", CHARTER: "پرواز چارتر", EMPTY_LEG: "مسیر خالی" },
-  sw: { SALE: "Inauzwa", RENT: "Ya kukodisha", NATURAL: "Asili", LAB_GROWN: "Iliyokuzwa maabara", CHARTER: "Ndege ya kukodi", EMPTY_LEG: "Safari ya ndege tupu" },
-  th: { SALE: "ขาย", RENT: "ให้เช่า", NATURAL: "ธรรมชาติ", LAB_GROWN: "เพาะเลี้ยงในห้องปฏิบัติการ", CHARTER: "เที่ยวบินเช่าเหมาลำ", EMPTY_LEG: "เที่ยวบินขาเปล่า" },
-  tl: { SALE: "Ibinebenta", RENT: "Pinauupahan", NATURAL: "Natural", LAB_GROWN: "Ginawa sa laboratoryo", CHARTER: "Charter na biyahe", EMPTY_LEG: "Walang pasaherong biyahe" },
-  am: { SALE: "ለሽያጭ", RENT: "ለኪራይ", NATURAL: "ተፈጥሯዊ", LAB_GROWN: "በላቦራቶሪ የተበቀለ", CHARTER: "ቻርተር በረራ", EMPTY_LEG: "ባዶ በረራ" },
+const OPTION_COPY: Partial<Record<Language, Record<string, string>>> = {
+  en: { PETROL: "Petrol", DIESEL: "Diesel", HYBRID: "Hybrid", PLUGIN_HYBRID: "Plug-in hybrid", ELECTRIC: "Electric", LPG: "LPG", CNG: "CNG", MANUAL: "Manual", AUTOMATIC: "Automatic", SEMI_AUTOMATIC: "Semi-automatic", APARTMENT: "Apartment", HOUSE: "House", VILLA: "Villa", PENTHOUSE: "Penthouse", LAND: "Land", COMMERCIAL: "Commercial", PARKING: "Parking", OTHER: "Other", ROUND: "Round", OVAL: "Oval", PRINCESS: "Princess", CUSHION: "Cushion", EMERALD: "Emerald", PEAR: "Pear", RADIANT: "Radiant", ASSCHER: "Asscher", MARQUISE: "Marquise", HEART: "Heart" },
+  fr: { PETROL: "Essence", DIESEL: "Diesel", HYBRID: "Hybride", PLUGIN_HYBRID: "Hybride rechargeable", ELECTRIC: "Électrique", LPG: "GPL", CNG: "GNV", MANUAL: "Manuelle", AUTOMATIC: "Automatique", SEMI_AUTOMATIC: "Semi-automatique", APARTMENT: "Appartement", HOUSE: "Maison", VILLA: "Villa", PENTHOUSE: "Penthouse", LAND: "Terrain", COMMERCIAL: "Commercial", PARKING: "Parking", OTHER: "Autre", ROUND: "Rond", OVAL: "Ovale", PRINCESS: "Princesse", CUSHION: "Coussin", EMERALD: "Émeraude", PEAR: "Poire", RADIANT: "Radiant", ASSCHER: "Asscher", MARQUISE: "Marquise", HEART: "Cœur" },
+  de: { PETROL: "Benzin", DIESEL: "Diesel", HYBRID: "Hybrid", PLUGIN_HYBRID: "Plug-in-Hybrid", ELECTRIC: "Elektro", LPG: "Autogas", CNG: "Erdgas", MANUAL: "Schaltgetriebe", AUTOMATIC: "Automatik", SEMI_AUTOMATIC: "Halbautomatik", APARTMENT: "Wohnung", HOUSE: "Haus", VILLA: "Villa", PENTHOUSE: "Penthouse", LAND: "Grundstück", COMMERCIAL: "Gewerbe", PARKING: "Parkplatz", OTHER: "Sonstiges", ROUND: "Rund", OVAL: "Oval", PRINCESS: "Princess", CUSHION: "Cushion", EMERALD: "Smaragd", PEAR: "Tropfen", RADIANT: "Radiant", ASSCHER: "Asscher", MARQUISE: "Navette", HEART: "Herz" },
+  it: { PETROL: "Benzina", DIESEL: "Diesel", HYBRID: "Ibrido", PLUGIN_HYBRID: "Ibrido plug-in", ELECTRIC: "Elettrico", LPG: "GPL", CNG: "Metano", MANUAL: "Manuale", AUTOMATIC: "Automatico", SEMI_AUTOMATIC: "Semiautomatico", APARTMENT: "Appartamento", HOUSE: "Casa", VILLA: "Villa", PENTHOUSE: "Attico", LAND: "Terreno", COMMERCIAL: "Commerciale", PARKING: "Parcheggio", OTHER: "Altro", ROUND: "Rotondo", OVAL: "Ovale", PRINCESS: "Principessa", CUSHION: "Cuscino", EMERALD: "Smeraldo", PEAR: "Goccia", RADIANT: "Radiant", ASSCHER: "Asscher", MARQUISE: "Marquise", HEART: "Cuore" },
+  sq: { PETROL: "Benzinë", DIESEL: "Naftë", HYBRID: "Hibrid", PLUGIN_HYBRID: "Hibrid me prizë", ELECTRIC: "Elektrik", LPG: "LPG", CNG: "CNG", MANUAL: "Manuale", AUTOMATIC: "Automatike", SEMI_AUTOMATIC: "Gjysmë-automatike", APARTMENT: "Apartament", HOUSE: "Shtëpi", VILLA: "Vilë", PENTHOUSE: "Penthouse", LAND: "Tokë", COMMERCIAL: "Biznes", PARKING: "Parkim", OTHER: "Tjetër", ROUND: "Rrumbullakët", OVAL: "Oval", PRINCESS: "Princeshë", CUSHION: "Jastëk", EMERALD: "Smerald", PEAR: "Dardhë", RADIANT: "Radiant", ASSCHER: "Asscher", MARQUISE: "Markizë", HEART: "Zemër" },
+  es: { PETROL: "Gasolina", DIESEL: "Diésel", HYBRID: "Híbrido", PLUGIN_HYBRID: "Híbrido enchufable", ELECTRIC: "Eléctrico", LPG: "GLP", CNG: "GNC", MANUAL: "Manual", AUTOMATIC: "Automático", SEMI_AUTOMATIC: "Semiautomático", APARTMENT: "Apartamento", HOUSE: "Casa", VILLA: "Villa", PENTHOUSE: "Ático", LAND: "Terreno", COMMERCIAL: "Comercial", PARKING: "Aparcamiento", OTHER: "Otro", ROUND: "Redondo", OVAL: "Ovalado", PRINCESS: "Princesa", CUSHION: "Cojín", EMERALD: "Esmeralda", PEAR: "Pera", RADIANT: "Radiante", ASSCHER: "Asscher", MARQUISE: "Marquesa", HEART: "Corazón" },
+  ru: { PETROL: "Бензин", DIESEL: "Дизель", HYBRID: "Гибрид", PLUGIN_HYBRID: "Подключаемый гибрид", ELECTRIC: "Электрический", LPG: "СУГ", CNG: "КПГ", MANUAL: "Механика", AUTOMATIC: "Автомат", SEMI_AUTOMATIC: "Робот", APARTMENT: "Квартира", HOUSE: "Дом", VILLA: "Вилла", PENTHOUSE: "Пентхаус", LAND: "Участок", COMMERCIAL: "Коммерческая недвижимость", PARKING: "Парковка", OTHER: "Другое", ROUND: "Круглая", OVAL: "Овальная", PRINCESS: "Принцесса", CUSHION: "Кушон", EMERALD: "Изумруд", PEAR: "Груша", RADIANT: "Радиант", ASSCHER: "Ашер", MARQUISE: "Маркиз", HEART: "Сердце" },
+  ar: { PETROL: "بنزين", DIESEL: "ديزل", HYBRID: "هجين", PLUGIN_HYBRID: "هجين قابل للشحن", ELECTRIC: "كهربائي", LPG: "غاز مسال", CNG: "غاز طبيعي مضغوط", MANUAL: "يدوي", AUTOMATIC: "أوتوماتيكي", SEMI_AUTOMATIC: "شبه أوتوماتيكي", APARTMENT: "شقة", HOUSE: "منزل", VILLA: "فيلا", PENTHOUSE: "بنتهاوس", LAND: "أرض", COMMERCIAL: "تجاري", PARKING: "موقف سيارات", OTHER: "أخرى", ROUND: "دائري", OVAL: "بيضاوي", PRINCESS: "أميرة", CUSHION: "وسادة", EMERALD: "زمردي", PEAR: "كمثري", RADIANT: "مشع", ASSCHER: "آشر", MARQUISE: "ماركيز", HEART: "قلب" },
+  zh: { PETROL: "汽油", DIESEL: "柴油", HYBRID: "混合动力", PLUGIN_HYBRID: "插电式混合动力", ELECTRIC: "纯电动", LPG: "液化石油气", CNG: "压缩天然气", MANUAL: "手动", AUTOMATIC: "自动", SEMI_AUTOMATIC: "半自动", APARTMENT: "公寓", HOUSE: "住宅", VILLA: "别墅", PENTHOUSE: "顶层公寓", LAND: "土地", COMMERCIAL: "商业物业", PARKING: "停车位", OTHER: "其他", ROUND: "圆形", OVAL: "椭圆形", PRINCESS: "公主方", CUSHION: "枕形", EMERALD: "祖母绿形", PEAR: "梨形", RADIANT: "雷迪恩形", ASSCHER: "阿斯切形", MARQUISE: "马眼形", HEART: "心形" },
+  tr: { PETROL: "Benzin", DIESEL: "Dizel", HYBRID: "Hibrit", PLUGIN_HYBRID: "Şarj edilebilir hibrit", ELECTRIC: "Elektrikli", LPG: "LPG", CNG: "CNG", MANUAL: "Manuel", AUTOMATIC: "Otomatik", SEMI_AUTOMATIC: "Yarı otomatik", APARTMENT: "Daire", HOUSE: "Ev", VILLA: "Villa", PENTHOUSE: "Çatı katı", LAND: "Arsa", COMMERCIAL: "Ticari", PARKING: "Otopark", OTHER: "Diğer", ROUND: "Yuvarlak", OVAL: "Oval", PRINCESS: "Prenses", CUSHION: "Yastık", EMERALD: "Zümrüt", PEAR: "Damla", RADIANT: "Radiant", ASSCHER: "Asscher", MARQUISE: "Markiz", HEART: "Kalp" },
 };
 
 export function specialistOptionLabel(language: Language, value: string): string {
-  return OPTION_COPY[language][value] ?? value.replaceAll("_", " ").toLowerCase();
+  const labels = OPTION_COPY[language] as Record<string, string>;
+  return labels[value] ?? value.replaceAll("_", " ").toLowerCase();
 }
 
