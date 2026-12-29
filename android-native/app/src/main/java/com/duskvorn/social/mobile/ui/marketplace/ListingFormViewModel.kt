@@ -25,6 +25,7 @@ data class ListingFormUiState(
     val price: String = "",
     val currency: String = "USD",
     val location: String = "",
+    val domainDetails: Map<String, String> = emptyMap(),
     val imageUrls: List<String> = emptyList(),
     val isUploadingImage: Boolean = false,
     val videoUrl: String? = null,
@@ -115,7 +116,7 @@ class ListingFormViewModel(
         _state.update { it.copy(currency = currency) }
     }
 
-    fun onLocationChange(location: String) {
+    fun onDomainFieldChange(key: String, value: String) {\n        _state.update { it.copy(domainDetails = it.domainDetails + (key to value)) }\n    }\n\n    fun onLocationChange(location: String) {
         _state.update { it.copy(location = location) }
     }
 
