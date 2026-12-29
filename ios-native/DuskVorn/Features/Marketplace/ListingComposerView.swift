@@ -101,6 +101,9 @@ struct ListingComposerView: View {
                 }
                 .pickerStyle(.menu)
                 .tint(DuskVornColor.onSurface)
+                .onChange(of: category) { oldValue, newValue in
+                    if oldValue != nil && oldValue != newValue { domainDetails = [:] }
+                }
 
                 field(.marketplaceListingTitle, text: $title)
 
@@ -390,6 +393,7 @@ struct ListingComposerView: View {
             location = listing.location ?? ""
             imageUrls = listing.imageUrls
             videoUrl = listing.videoUrl
+            domainDetails = listing.specialistFormDetails
             loadState = .ready
         } catch {
             loadState = .failed(error as? ApiError ?? .transport(underlying: "\(error)"))
