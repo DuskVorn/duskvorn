@@ -1,5 +1,4 @@
 import SpecialistMarketplace from "@/components/SpecialistMarketplace";
-import type { SpecialistCopyKey } from "@/lib/marketplace-specialist-translations";
 export default function AutomotiveMarketplacePage() {
   return <SpecialistMarketplace category="LUXURY_CARS" fields={[
     {key:"make",label:"make"},{key:"model",label:"model"},{key:"minYear",label:"registrationYear",type:"number"},{key:"maxYear",label:"registrationYear",type:"number"},
