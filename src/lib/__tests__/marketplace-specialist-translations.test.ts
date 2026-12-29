@@ -23,7 +23,15 @@ describe("Market Plus specialist translations", () => {
     }
   });
 
-  it("localizes the core transaction, origin and aviation offer options in every locale", () => {\n    for (const { code } of SUPPORTED_LANGUAGES) {\n      for (const option of ["SALE", "RENT", "NATURAL", "LAB_GROWN", "CHARTER", "EMPTY_LEG"]) {\n        expect(specialistOptionLabel(code, option).trim().length, `${code} is missing option ${option}`).toBeGreaterThan(0);\n      }\n    }\n  });\n\n  it("keeps specialist labels out of the four category route source files", async () => {
+  it("localizes the core transaction, origin and aviation offer options in every locale", () => {
+    for (const { code } of SUPPORTED_LANGUAGES) {
+      for (const option of ["SALE", "RENT", "NATURAL", "LAB_GROWN", "CHARTER", "EMPTY_LEG"]) {
+        expect(specialistOptionLabel(code, option).trim().length, `${code} is missing option ${option}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("keeps specialist labels out of the four category route source files", async () => {
     const { readFileSync } = await import("node:fs");
     const { resolve } = await import("node:path");
     const routes = [
