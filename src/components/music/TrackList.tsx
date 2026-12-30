@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check } from "lucide-react";
+import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check, Radio } from "lucide-react";
 import Link from "next/link";
 import { useMusicPlayer, type MusicTrack } from "./MusicPlayerProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -19,6 +19,7 @@ function formatDuration(seconds?: number | null) {
 export default function TrackList({
   tracks,
   onLike,
+  onRadio,
   onRemove,
   removeLabel,
   showIndex = true,
@@ -29,6 +30,7 @@ export default function TrackList({
 }: {
   tracks: MusicTrack[];
   onLike?: (trackId: string) => void;
+  onRadio?: (track: MusicTrack) => void;
   onRemove?: (trackId: string) => void;
   removeLabel?: string;
   showIndex?: boolean;
@@ -188,6 +190,18 @@ export default function TrackList({
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
+              {onRadio && (
+                <button
+                  type="button"
+                  onClick={() => onRadio(track)}
+                  className="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center"
+                  aria-label="Start radio from this track"
+                  title="Radio"
+                >
+                  <Radio className="w-4 h-4 text-gray-400" />
+                </button>
+              )}
+
               {onLike && (
                 <button
                   type="button"
