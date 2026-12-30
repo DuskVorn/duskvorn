@@ -405,10 +405,64 @@ export function MusicPlayerProvider({
           audio.currentTime + 10
         );
       });
+
+      navigator.mediaSession.setActionHandler("seekto", (details) => {
+        const audio = audioRef.current;
+        if (!audio || typeof details.seekTime !== "number") return;
+
+        const target = Math.max(
+          0,
+          Math.min(
+            details.seekTime,
+            Number.isFinite(audio.duration) ? audio.duration : details.seekTime
+          )
+        );
+
+        if (details.fastSeek && typeof audio.fastSeek === "function") {
+          audio.fastSeek(target);
+        } else {
+          audio.currentTime = target;
+        }
+        setProgress(target);
+      });
+
+      navigator.mediaSession.setActionHandler("stop", () => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+        setProgress(0);
+        setPlaying(false);
+      });
     } catch {
       // Media Session is optional.
     }
   }, [current, playing]);
+
+  // Keep the operating system's seek bar in sync with the actual
+  // media element. This enables accurate lock-screen and notification
+  // scrubbing on browsers that implement Media Session position state.
+  useEffect(() => {
+    if (
+      typeof navigator === "undefined" ||
+      !("mediaSession" in navigator) ||
+      typeof navigator.mediaSession.setPositionState !== "function" ||
+      !Number.isFinite(duration) ||
+      duration <= 0
+    ) {
+      return;
+    }
+
+    try {
+      navigator.mediaSession.setPositionState({
+        duration,
+        playbackRate: 1,
+        position: Math.max(0, Math.min(progress, duration)),
+      });
+    } catch {
+      // Position state is optional and may be rejected by some browsers.
+    }
+  }, [current, duration, progress]);
 
   const play = useCallback(
     (track?: MusicTrack) => {
