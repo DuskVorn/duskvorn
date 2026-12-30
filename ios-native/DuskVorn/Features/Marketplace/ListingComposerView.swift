@@ -358,19 +358,31 @@ struct ListingComposerView: View {
         }
         return Group {
             if !fields.isEmpty {
-                VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
-                    Text(LocalizedStringKey("marketplace.specialist.details")).font(.headline).foregroundStyle(DuskVornColor.onSurface)
-                    ForEach(fields.indices, id: \.self) { index in
-                        let key = fields[index].0
-                        let label = fields[index].1
-                        TextField(LocalizedStringKey(label), text: Binding(
-                            get: { domainDetails[key, default: ""] },
-                            set: { domainDetails[key] = $0 }
-                        ))
-                        .textInputAutocapitalization(.never)
-                        .padding(DuskVornSpacing.md)
-                        .background(DuskVornColor.surfaceElevated)
-                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
+                VStack(alignment: .leading, spacing: DuskVornSpacing.md) {
+                    Text(LocalizedStringKey("marketplace.specialist.details"))
+                        .font(.headline)
+                        .foregroundStyle(DuskVornColor.onSurface)
+
+                    // Adaptive columns keep iPhone layouts single-column while
+                    // making full use of iPad and wider iOS window space.
+                    LazyVGrid(
+                        columns: [GridItem(.adaptive(minimum: 280), spacing: DuskVornSpacing.md)],
+                        alignment: .leading,
+                        spacing: DuskVornSpacing.md
+                    ) {
+                        ForEach(fields.indices, id: \.self) { index in
+                            let key = fields[index].0
+                            let label = fields[index].1
+                            TextField(LocalizedStringKey(label), text: Binding(
+                                get: { domainDetails[key, default: ""] },
+                                set: { domainDetails[key] = $0 }
+                            ))
+                            .textInputAutocapitalization(.never)
+                            .padding(DuskVornSpacing.md)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(DuskVornColor.surfaceElevated)
+                            .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
+                        }
                     }
                 }
             }
