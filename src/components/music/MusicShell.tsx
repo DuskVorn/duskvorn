@@ -147,7 +147,19 @@ export default function MusicShell() {
       .catch(() => {});
   }, [session?.user]);
 
-  // Recommendations are served separately so the home feed stays resilient.\n  useEffect(() => {\n    let cancelled = false;\n    fetch("/api/music/recommendations", { cache: "no-store" })\n      .then((r) => (r.ok ? r.json() : null))\n      .then((data: { tracks?: MusicTrack[] } | null) => {\n        if (!cancelled && data) setRecommendedTracks(data.tracks || []);\n      })\n      .catch(() => { if (!cancelled) setRecommendedTracks([]); });\n    return () => { cancelled = true; };\n  }, [session?.user]);\n\n  // Lets other pages (the artist page's "Edit Profile"/"Manage in
+  // Recommendations are served separately so the home feed stays resilient.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/music/recommendations", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { tracks?: MusicTrack[] } | null) => {
+        if (!cancelled && data) setRecommendedTracks(data.tracks || []);
+      })
+      .catch(() => { if (!cancelled) setRecommendedTracks([]); });
+    return () => { cancelled = true; };
+  }, [session?.user]);
+
+  // Lets other pages (the artist page's "Edit Profile"/"Manage in
   // Studio" links, most notably) deep-link straight into Studio
   // instead of duplicating its edit UI elsewhere - reuses the one
   // existing Studio rather than building a second management surface.
@@ -191,6 +203,7 @@ export default function MusicShell() {
     setEuropeanDiscoveries(toggle);
     setNewReleases(toggle);
     setRecentlyPlayed(toggle);
+    setRecommendedTracks(toggle);
     setLikedPreview(toggle);
   };
 
@@ -364,7 +377,22 @@ export default function MusicShell() {
               </section>
             )}
 
-            {recommendedTracks.length > 0 && (\n              <section>\n                <SectionHeading title={t("music.shell.discoverMusicTitle")} href="/music/discover" t={t} />\n                <TrackRow\n                  tracks={recommendedTracks}\n                  onLike={like}\n                  onPlay={(track, index) => {\n                    clearQueue();\n                    play(track);\n                    recommendedTracks.slice(index + 1).forEach((nextTrack) => addToQueue(nextTrack));\n                  }}\n                />\n              </section>\n            )}\n\n            {trending.length > 0 && (
+            {recommendedTracks.length > 0 && (
+              <section>
+                <SectionHeading title={t("music.shell.discoverMusicTitle")} href="/music/discover" t={t} />
+                <TrackRow
+                  tracks={recommendedTracks}
+                  onLike={like}
+                  onPlay={(track, index) => {
+                    clearQueue();
+                    play(track);
+                    recommendedTracks.slice(index + 1).forEach((nextTrack) => addToQueue(nextTrack));
+                  }}
+                />
+              </section>
+            )}
+
+            {trending.length > 0 && (
               <section>
                 <SectionHeading title={t("music.shell.trendingHeading")} href="/music/discover" t={t} />
                 <TrackRow
