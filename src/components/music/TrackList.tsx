@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check, Radio } from "lucide-react";
+import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check, Radio, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useMusicPlayer, type MusicTrack } from "./MusicPlayerProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -20,6 +20,7 @@ export default function TrackList({
   tracks,
   onLike,
   onRadio,
+  radioLoadingFor,
   onRemove,
   removeLabel,
   showIndex = true,
@@ -31,6 +32,7 @@ export default function TrackList({
   tracks: MusicTrack[];
   onLike?: (trackId: string) => void;
   onRadio?: (track: MusicTrack) => void;
+  radioLoadingFor?: string | null;
   onRemove?: (trackId: string) => void;
   removeLabel?: string;
   showIndex?: boolean;
@@ -194,11 +196,16 @@ export default function TrackList({
                 <button
                   type="button"
                   onClick={() => onRadio(track)}
-                  className="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center"
+                  disabled={radioLoadingFor === track.id}
+                  className="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center disabled:opacity-50"
                   aria-label="Start radio from this track"
                   title="Radio"
                 >
-                  <Radio className="w-4 h-4 text-gray-400" />
+                  {radioLoadingFor === track.id ? (
+                    <LoaderCircle className="w-4 h-4 text-duskvorn-red animate-spin" />
+                  ) : (
+                    <Radio className="w-4 h-4 text-gray-400" />
+                  )}
                 </button>
               )}
 
