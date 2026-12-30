@@ -127,7 +127,7 @@ export default function ListingForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
           {t("marketplace.category")}
@@ -135,7 +135,7 @@ export default function ListingForm({
         <select
           value={category}
           onChange={(e) => { setCategory(e.target.value as ListingCategory); setDomainDetails({}); }}
-          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+          className="box-border block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
           required
         >
           <option value="">{t("marketplace.selectCategory")}</option>
@@ -148,14 +148,14 @@ export default function ListingForm({
       </div>
 
       {category && ["LUXURY_CARS", "LUXURY_REAL_ESTATE", "DIAMONDS", "PRIVATE_AIRCRAFT"].includes(category) && (
-        <section className="relative space-y-6 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-slate-100 p-5 shadow-[0_18px_48px_rgba(15,23,42,0.08)] dark:border-white/10 dark:from-[#171b25] dark:via-[#10141d] dark:to-[#0b0e14] dark:shadow-[0_18px_48px_rgba(0,0,0,0.32)] sm:p-6">
+        <section className="relative w-full min-w-0 space-y-6 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-slate-100 p-5 shadow-[0_18px_48px_rgba(15,23,42,0.08)] dark:border-white/10 dark:from-[#171b25] dark:via-[#10141d] dark:to-[#0b0e14] dark:shadow-[0_18px_48px_rgba(0,0,0,0.32)] sm:p-6">
           <div className="border-b border-slate-200 pb-4 dark:border-slate-700/80">
             <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-duskvorn-red">DuskVorn Market Plus</p>
             <h2 className="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">{specialistCopy(language, "specifications")}</h2>
             <p className="mt-1.5 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400">{specialistCopy(language, "specificationsHelp")}</p>
           </div>
           {category === "LUXURY_CARS" && (
-            <div className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+            <div className="grid w-full min-w-0 grid-cols-1 gap-x-8 gap-y-5 lg:grid-cols-2">
               {[
                 ["makeName","make",true],["modelName","model",true],["variantName","variant",false],
                 ["registrationYear","registrationYear",false],["mileageKm","mileage",false],
@@ -266,12 +266,12 @@ export default function ListingForm({
           onChange={(e) => setDescription(e.target.value)}
           maxLength={5000}
           rows={6}
-          className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white resize-none"
+          className="box-border block min-h-32 w-full min-w-0 max-w-full resize-y rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
           required
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t("marketplace.price")}
@@ -282,7 +282,7 @@ export default function ListingForm({
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             disabled={priceOnRequest}
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white disabled:opacity-50"
+            className="box-border block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-gray-600 dark:bg-gray-800 dark:text-white disabled:opacity-50"
             required={!priceOnRequest}
           />
         </div>
