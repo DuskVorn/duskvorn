@@ -1,10 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 
-const { getServerSession, musicTrackFindMany, musicHistoryFindMany, musicLikeFindMany } = vi.hoisted(() => ({
+const { getServerSession, musicTrackFindMany, musicHistoryFindMany, musicLikeFindMany, musicFollowFindMany } = vi.hoisted(() => ({
   getServerSession: vi.fn(),
   musicTrackFindMany: vi.fn(),
   musicHistoryFindMany: vi.fn(),
   musicLikeFindMany: vi.fn(),
+  musicFollowFindMany: vi.fn(),
 }));
 
 vi.mock("next-auth", () => ({ getServerSession }));
@@ -13,6 +14,7 @@ vi.mock("@/lib/db", () => ({
     musicTrack: { findMany: musicTrackFindMany },
     musicHistory: { findMany: musicHistoryFindMany },
     musicLike: { findMany: musicLikeFindMany },
+    musicFollow: { findMany: musicFollowFindMany },
   },
 }));
 
@@ -32,6 +34,35 @@ describe("GET /api/music/recommendations", () => {
     expect(body.tracks[0]).toMatchObject({ id: "popular", liked: false, reason: "popular" });
     expect(musicHistoryFindMany).not.toHaveBeenCalled();
     expect(musicLikeFindMany).not.toHaveBeenCalled();
+  });
+
+  it("recommends tracks from artists the listener follows", async () => {
+    getServerSession.mockResolvedValue({ user: { id: "listener-following" } });
+    musicHistoryFindMany.mockResolvedValue([]);
+    musicLikeFindMany.mockResolvedValue([]);
+    musicFollowFindMany.mockResolvedValue([{ artistId: "followed-artist" }]);
+    musicTrackFindMany.mockResolvedValue([{
+      id: "followed-artist-track",
+      artistId: "followed-artist",
+      genre: "Ambient",
+      playCount: 3,
+      likes: [],
+    }]);
+
+    const response = await GET();
+    const body = await response.json();
+
+    expect(body.personalized).toBe(true);
+    expect(body.tracks[0]).toMatchObject({
+      id: "followed-artist-track",
+      liked: false,
+      reason: "artist",
+    });
+    expect(musicTrackFindMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({
+        OR: expect.arrayContaining([{ artistId: "followed-artist" }]),
+      }),
+    }));
   });
 
   it("ranks published candidates from listening history and likes", async () => {
