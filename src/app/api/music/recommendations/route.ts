@@ -35,7 +35,7 @@ export async function GET() {
     });
   }
 
-  const [history, likes] = await Promise.all([
+  const [history, likes, follows] = await Promise.all([
     prisma.musicHistory.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
@@ -47,6 +47,12 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
       take: 60,
       select: { track: { select: { id: true, artistId: true, genre: true } } },
+    }),
+    prisma.musicFollow.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      take: 40,
+      select: { artistId: true },
     }),
   ]);
 
@@ -66,6 +72,9 @@ export async function GET() {
     addWeight(artistWeights, entry.track.artistId, 5);
     addWeight(genreWeights, entry.track.genre, 5);
   });
+
+  // Explicit artist follows are a strong, direct preference signal.
+  follows.forEach((follow) => addWeight(artistWeights, follow.artistId, 8));
 
   const interests = [
     ...[...artistWeights.keys()].map((artistId) => ({ artistId })),
