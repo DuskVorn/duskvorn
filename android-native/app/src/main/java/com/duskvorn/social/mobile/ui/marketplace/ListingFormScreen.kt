@@ -248,39 +248,57 @@ fun ListingFormScreen(listingId: String?, onBack: () -> Unit, onSaved: (String) 
                 // against the selected vertical's typed relation.
                 val specialistFields = when (state.category) {
                     "LUXURY_CARS" -> listOf(
-                        "makeName" to "Vehicle make *", "modelName" to "Vehicle model *",
-                        "variantName" to "Trim / variant", "registrationYear" to "Registration year",
-                        "mileageKm" to "Mileage (km)", "fuelType" to "Fuel type",
-                        "transmission" to "Transmission", "bodyType" to "Body type",
-                        "powerKw" to "Power (kW)",
+                        "make" to stringResource(R.string.marketplace_specialist_make),
+                        "model" to stringResource(R.string.marketplace_specialist_model),
+                        "variant" to stringResource(R.string.marketplace_specialist_variant),
+                        "registrationYear" to stringResource(R.string.marketplace_specialist_registration_year),
+                        "mileageKm" to stringResource(R.string.marketplace_specialist_mileage_km),
+                        "fuelType" to stringResource(R.string.marketplace_specialist_fuel_type),
+                        "transmission" to stringResource(R.string.marketplace_specialist_transmission),
+                        "bodyType" to stringResource(R.string.marketplace_specialist_body_type),
+                        "powerKw" to stringResource(R.string.marketplace_specialist_power_kw)
                     )
                     "LUXURY_REAL_ESTATE" -> listOf(
-                        "transactionType" to "Transaction type (SALE or RENT) *",
-                        "propertyType" to "Property type *", "livingAreaSqm" to "Living area (m²)",
-                        "plotAreaSqm" to "Plot area (m²)", "roomCount" to "Rooms",
-                        "bedroomCount" to "Bedrooms", "bathroomCount" to "Bathrooms",
-                        "constructionYear" to "Construction year", "heatingType" to "Heating type",
-                        "energyRating" to "Energy rating", "virtualTourUrl" to "Virtual tour URL",
+                        "transactionType" to stringResource(R.string.marketplace_specialist_transaction_type),
+                        "propertyType" to stringResource(R.string.marketplace_specialist_property_type),
+                        "livingAreaSqm" to stringResource(R.string.marketplace_specialist_living_area_sqm),
+                        "plotAreaSqm" to stringResource(R.string.marketplace_specialist_plot_area_sqm),
+                        "roomCount" to stringResource(R.string.marketplace_specialist_room_count),
+                        "bedroomCount" to stringResource(R.string.marketplace_specialist_bedroom_count),
+                        "bathroomCount" to stringResource(R.string.marketplace_specialist_bathroom_count),
+                        "constructionYear" to stringResource(R.string.marketplace_specialist_construction_year),
+                        "heatingType" to stringResource(R.string.marketplace_specialist_heating_type),
+                        "energyRating" to stringResource(R.string.marketplace_specialist_energy_rating),
+                        "virtualTourUrl" to stringResource(R.string.marketplace_specialist_virtual_tour_url)
                     )
                     "DIAMONDS" -> listOf(
-                        "originType" to "Origin (natural / lab-grown) *", "shape" to "Shape *",
-                        "carat" to "Carat weight *", "colorGrade" to "Color grade",
-                        "clarityGrade" to "Clarity grade", "cutGrade" to "Cut grade",
-                        "polishGrade" to "Polish", "symmetryGrade" to "Symmetry",
-                        "certificateIssuer" to "Certificate issuer", "certificateNumber" to "Certificate number",
+                        "originType" to stringResource(R.string.marketplace_specialist_origin_type),
+                        "shape" to stringResource(R.string.marketplace_specialist_shape),
+                        "carat" to stringResource(R.string.marketplace_specialist_carat),
+                        "colorGrade" to stringResource(R.string.marketplace_specialist_color_grade),
+                        "clarityGrade" to stringResource(R.string.marketplace_specialist_clarity_grade),
+                        "cutGrade" to stringResource(R.string.marketplace_specialist_cut_grade),
+                        "polishGrade" to stringResource(R.string.marketplace_specialist_polish_grade),
+                        "symmetryGrade" to stringResource(R.string.marketplace_specialist_symmetry_grade),
+                        "certificateIssuer" to stringResource(R.string.marketplace_specialist_certificate_issuer),
+                        "certificateNumber" to stringResource(R.string.marketplace_specialist_certificate_number)
                     )
                     "PRIVATE_AIRCRAFT" -> listOf(
-                        "offerType" to "Offer type (SALE / CHARTER / EMPTY_LEG) *",
-                        "manufacturer" to "Manufacturer *", "model" to "Aircraft model *",
-                        "modelYear" to "Year of manufacture", "passengerCapacity" to "Passenger capacity",
-                        "rangeNm" to "Range (nautical miles)", "cruiseSpeedKnots" to "Cruise speed (knots)",
-                        "baseAirportIata" to "Base airport (IATA)", "operatingRegion" to "Operating region",
-                        "operatorName" to "Operator name",
+                        "offerType" to stringResource(R.string.marketplace_specialist_offer_type),
+                        "manufacturer" to stringResource(R.string.marketplace_specialist_manufacturer),
+                        "aircraftModel" to stringResource(R.string.marketplace_specialist_aircraft_model),
+                        "modelYear" to stringResource(R.string.marketplace_specialist_model_year),
+                        "passengerCapacity" to stringResource(R.string.marketplace_specialist_passenger_capacity),
+                        "rangeNm" to stringResource(R.string.marketplace_specialist_range_nm),
+                        "cruiseSpeedKnots" to stringResource(R.string.marketplace_specialist_cruise_speed_knots),
+                        "baseAirportIata" to stringResource(R.string.marketplace_specialist_base_airport_iata),
+                        "operatingRegion" to stringResource(R.string.marketplace_specialist_operating_region),
+                        "operatorName" to stringResource(R.string.marketplace_specialist_operator_name)
                     )
                     else -> emptyList()
                 }
                 if (specialistFields.isNotEmpty()) {
-                    Text("Specialist details", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 18.dp))
+                    Text(stringResource(R.string.marketplace_specialist_details), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 18.dp))
                     specialistFields.forEach { (key, label) ->
                         OutlinedTextField(
                             value = state.domainDetails[key].orEmpty(),
