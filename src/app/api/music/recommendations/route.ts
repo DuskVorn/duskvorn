@@ -77,8 +77,8 @@ export async function GET() {
   follows.forEach((follow) => addWeight(artistWeights, follow.artistId, 8));
 
   const interests = [
-    ...[...artistWeights.keys()].map((artistId) => ({ artistId })),
-    ...[...genreWeights.keys()].map((genre) => ({ genre })),
+    ...Array.from(artistWeights.keys(), (artistId) => ({ artistId })),
+    ...Array.from(genreWeights.keys(), (genre) => ({ genre })),
   ];
 
   if (!interests.length) {
@@ -107,7 +107,7 @@ export async function GET() {
   const candidates = await prisma.musicTrack.findMany({
     where: {
       status: "PUBLISHED",
-      ...(excludedIds.size ? { id: { notIn: [...excludedIds] } } : {}),
+      ...(excludedIds.size ? { id: { notIn: Array.from(excludedIds) } } : {}),
       OR: interests,
     },
     orderBy: [{ playCount: "desc" }, { createdAt: "desc" }],
