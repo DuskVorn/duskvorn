@@ -5,7 +5,7 @@ const { getServerSession, musicTrackFindMany, musicHistoryFindMany, musicLikeFin
   musicTrackFindMany: vi.fn(),
   musicHistoryFindMany: vi.fn(),
   musicLikeFindMany: vi.fn(),
-  musicFollowFindMany: vi.fn(),
+  musicFollowFindMany: vi.fn().mockResolvedValue([]),
 }));
 
 vi.mock("next-auth", () => ({ getServerSession }));
