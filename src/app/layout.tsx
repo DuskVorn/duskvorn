@@ -237,11 +237,10 @@ const structuredData = {
       url: SITE_URL,
       description:
         "The official website of DuskVorn, a Swiss-built and Switzerland-hosted social platform connecting people and communities worldwide.",
-      inLanguage: ["en", "fr", "de", "it", "sq"],
+      inLanguage: SUPPORTED_LANGUAGES.map((language) => language.code),
       publisher: {
         "@id": `${SITE_URL}/#organization`,
       },
-      inLanguage: "en",
     },
   ],
 };
