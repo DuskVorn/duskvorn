@@ -2353,4 +2353,5 @@
     <string name="marketplace_specialist_base_airport_iata">Aéroport de base (OACI/IATA)</string>
     <string name="marketplace_specialist_operating_region">Zone d’exploitation</string>
     <string name="marketplace_specialist_operator_name">Nom de l’exploitant</string>
+    <string name="marketplace_specialist_details">Spécifications spécialisées</string>
 </resources>

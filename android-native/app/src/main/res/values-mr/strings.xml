@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">मुख्य विमानतळ (IATA)</string>
     <string name="marketplace_specialist_operating_region">कार्य क्षेत्र</string>
     <string name="marketplace_specialist_operator_name">ऑपरेटरचे नाव</string>
+    <string name="marketplace_specialist_details">विशेष तपशील</string>
 </resources>

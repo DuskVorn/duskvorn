@@ -2307,4 +2307,5 @@
     <string name="marketplace_specialist_base_airport_iata">Baaslennujaam (IATA)</string>
     <string name="marketplace_specialist_operating_region">Tegevuspiirkond</string>
     <string name="marketplace_specialist_operator_name">Operaatori nimi</string>
+    <string name="marketplace_specialist_details">Üksikasjalikud tehnilised andmed</string>
 </resources>

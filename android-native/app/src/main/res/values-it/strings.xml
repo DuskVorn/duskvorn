@@ -2361,4 +2361,5 @@
     <string name="marketplace_specialist_base_airport_iata">Aeroporto base (IATA)</string>
     <string name="marketplace_specialist_operating_region">Area operativa</string>
     <string name="marketplace_specialist_operator_name">Nome dell\'operatore</string>
+    <string name="marketplace_specialist_details">Caratteristiche dettagliate</string>
 </resources>

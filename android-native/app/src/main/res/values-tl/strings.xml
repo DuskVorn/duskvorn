@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">Pangunahing paliparan (IATA)</string>
     <string name="marketplace_specialist_operating_region">Lugar ng operasyon</string>
     <string name="marketplace_specialist_operator_name">Pangalan ng operator</string>
+    <string name="marketplace_specialist_details">Mga espesyalisadong detalye</string>
 </resources>

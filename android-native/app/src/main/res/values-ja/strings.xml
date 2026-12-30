@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">拠点空港（IATA）</string>
     <string name="marketplace_specialist_operating_region">運航地域</string>
     <string name="marketplace_specialist_operator_name">運航事業者名</string>
+    <string name="marketplace_specialist_details">専門仕様</string>
 </resources>

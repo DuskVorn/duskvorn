@@ -2312,4 +2312,5 @@
     <string name="marketplace_specialist_base_airport_iata">Bāzes lidosta (IATA)</string>
     <string name="marketplace_specialist_operating_region">Darbības reģions</string>
     <string name="marketplace_specialist_operator_name">Operatora nosaukums</string>
+    <string name="marketplace_specialist_details">Specializētās specifikācijas</string>
 </resources>

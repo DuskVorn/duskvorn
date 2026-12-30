@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">Bázisrepülőtér (IATA)</string>
     <string name="marketplace_specialist_operating_region">Működési terület</string>
     <string name="marketplace_specialist_operator_name">Üzemeltető neve</string>
+    <string name="marketplace_specialist_details">Speciális jellemzők</string>
 </resources>

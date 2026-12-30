@@ -2305,4 +2305,5 @@
     <string name="marketplace_specialist_base_airport_iata">Kotikenttä (IATA)</string>
     <string name="marketplace_specialist_operating_region">Toiminta-alue</string>
     <string name="marketplace_specialist_operator_name">Operaattorin nimi</string>
+    <string name="marketplace_specialist_details">Yksityiskohtaiset tiedot</string>
 </resources>

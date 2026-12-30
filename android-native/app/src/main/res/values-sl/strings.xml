@@ -2318,4 +2318,5 @@
     <string name="marketplace_specialist_base_airport_iata">Osnovno letališče (IATA)</string>
     <string name="marketplace_specialist_operating_region">Območje delovanja</string>
     <string name="marketplace_specialist_operator_name">Ime operaterja</string>
+    <string name="marketplace_specialist_details">Podrobne specifikacije</string>
 </resources>

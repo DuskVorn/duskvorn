@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">መነሻ አየር ማረፊያ (IATA)</string>
     <string name="marketplace_specialist_operating_region">የሥራ ክልል</string>
     <string name="marketplace_specialist_operator_name">የኦፕሬተር ስም</string>
+    <string name="marketplace_specialist_details">የልዩ መግለጫዎች</string>
 </resources>

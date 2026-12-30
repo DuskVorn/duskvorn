@@ -3228,6 +3228,8 @@ enum L10nKey: String, CaseIterable {
     case iosAuthAgeTooYoung = "ios.auth.ageTooYoung"
     /// en: "Diamonds & Gemstones"
     case marketplaceCategoryDiamonds = "marketplace.categoryDiamonds"
+    /// en: "Specialist specifications"
+    case marketplaceSpecialistDetails = "marketplace.specialist.details"
 }
 
 extension L10nKey {

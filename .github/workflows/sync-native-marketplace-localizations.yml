@@ -1,0 +1,52 @@
+name: Sync native Marketplace localizations
+
+on:
+  push:
+    branches:
+      - release-readiness/mobile-store-preflight
+    paths:
+      - "ios-native/**"
+      - "android-native/**"
+      - ".github/workflows/sync-native-marketplace-localizations.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-marketplace-localization-sync
+  cancel-in-progress: false
+
+jobs:
+  regenerate-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate canonical iOS localization outputs
+        run: python3 ios-native/Tools/generate-localizations.py
+
+      - name: Sync Android specialist heading across all locales
+        run: python3 android-native/Tools/sync-marketplace-localizations.py
+
+      - name: Commit generated localization resources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ios-native/DuskVorn/Resources ios-native/DuskVorn/Core/Localization/L10nKeys.swift
+          git add android-native/app/src/main/res
+          if git diff --cached --quiet; then
+            echo "All generated localization resources are already current."
+          else
+            git commit -m "Sync native Marketplace localizations"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi

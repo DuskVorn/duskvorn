@@ -2363,4 +2363,5 @@
     <string name="marketplace_specialist_base_airport_iata">Базовый аэропорт (IATA)</string>
     <string name="marketplace_specialist_operating_region">Регион эксплуатации</string>
     <string name="marketplace_specialist_operator_name">Название оператора</string>
+    <string name="marketplace_specialist_details">Специализированные характеристики</string>
 </resources>

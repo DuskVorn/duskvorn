@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">आधार हवाई अड्डा (IATA)</string>
     <string name="marketplace_specialist_operating_region">संचालन क्षेत्र</string>
     <string name="marketplace_specialist_operator_name">ऑपरेटर का नाम</string>
+    <string name="marketplace_specialist_details">विशेषज्ञ विनिर्देश</string>
 </resources>

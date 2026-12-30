@@ -7,8 +7,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -299,14 +301,29 @@ fun ListingFormScreen(listingId: String?, onBack: () -> Unit, onSaved: (String) 
                 }
                 if (specialistFields.isNotEmpty()) {
                     Text(stringResource(R.string.marketplace_specialist_details), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 18.dp))
-                    specialistFields.forEach { (key, label) ->
-                        OutlinedTextField(
-                            value = state.domainDetails[key].orEmpty(),
-                            onValueChange = { viewModel.onDomainFieldChange(key, it) },
-                            label = { Text(label) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        )
+                    // Keep a single comfortable column on phones and use
+                    // two balanced columns on tablets and larger Android screens.
+                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                        val columns = if (maxWidth >= 600.dp) 2 else 1
+                        specialistFields.chunked(columns).forEach { rowFields ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                rowFields.forEach { (key, label) ->
+                                    OutlinedTextField(
+                                        value = state.domainDetails[key].orEmpty(),
+                                        onValueChange = { viewModel.onDomainFieldChange(key, it) },
+                                        label = { Text(label) },
+                                        singleLine = true,
+                                        modifier = Modifier.weight(1f).padding(top = 8.dp),
+                                    )
+                                }
+                                if (rowFields.size < columns) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
                     }
                 }
 

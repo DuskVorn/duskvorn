@@ -2309,4 +2309,5 @@
     <string name="marketplace_specialist_base_airport_iata">Matični aerodrom (IATA)</string>
     <string name="marketplace_specialist_operating_region">Operativno područje</string>
     <string name="marketplace_specialist_operator_name">Naziv operatera</string>
+    <string name="marketplace_specialist_details">Specijalističke specifikacije</string>
 </resources>

@@ -2353,4 +2353,5 @@
     <string name="marketplace_specialist_base_airport_iata">Heimatflughafen (IATA)</string>
     <string name="marketplace_specialist_operating_region">Einsatzgebiet</string>
     <string name="marketplace_specialist_operator_name">Betreiber</string>
+    <string name="marketplace_specialist_details">Spezielle Spezifikationen</string>
 </resources>
