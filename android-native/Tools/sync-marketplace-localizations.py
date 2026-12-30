@@ -18,7 +18,7 @@ ANDROID_RES = ROOT / "android-native" / "app" / "src" / "main" / "res"
 IOS_RES = ROOT / "ios-native" / "DuskVorn" / "Resources"
 KEY = "marketplace.specialist.details"
 ANDROID_NAME = "marketplace_specialist_details"
-PATTERN = re.compile(r'^"' + re.escape(KEY) + r'"\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)";', re.M)
+PATTERN = re.compile(r'^"' + re.escape(KEY) + r'"\s*=\s*"((?:[^"\\\\]|\\\\.)*)";', re.M)
 
 
 def decode_strings_value(raw: str) -> str:
@@ -49,14 +49,14 @@ def main() -> int:
         xml_value = escape(value, {'"': '&quot;', "'": '&apos;'})
         source = android_file.read_text(encoding="utf-8")
         resource = re.compile(
-            r'<string\\s+name="' + re.escape(ANDROID_NAME) + r'"[^>]*>.*?</string>',
+            r'<string\s+name="' + re.escape(ANDROID_NAME) + r'"[^>]*>.*?</string>',
             re.S,
         )
         replacement = f'<string name="{ANDROID_NAME}">{xml_value}</string>'
         if resource.search(source):
             new_source = resource.sub(replacement, source, count=1)
         else:
-            new_source = source.replace("</resources>", f"    {replacement}\\n</resources>")
+            new_source = source.replace("</resources>", f"    {replacement}\n</resources>")
         if new_source == source:
             continue
         android_file.write_text(new_source, encoding="utf-8")
