@@ -6,6 +6,7 @@ import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check, Rad
 import Link from "next/link";
 import { useMusicPlayer, type MusicTrack } from "./MusicPlayerProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { getMusicRadioLabel } from "@/lib/music-radio-copy";
 
 type MyPlaylist = { id: string; name: string };
 
@@ -41,7 +42,8 @@ export default function TrackList({
   emptyTitle?: string;
   emptyDescription?: string;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const radioLabel = getMusicRadioLabel(language);
   const { current, playing, play, pause, addToQueue, playNext, clearQueue } = useMusicPlayer();
   const { data: session } = useSession();
   const [myPlaylists, setMyPlaylists] = useState<MyPlaylist[]>([]);
@@ -198,8 +200,8 @@ export default function TrackList({
                   onClick={() => onRadio(track)}
                   disabled={radioLoadingFor === track.id}
                   className="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center disabled:opacity-50"
-                  aria-label="Start radio from this track"
-                  title="Radio"
+                  aria-label={radioLabel}
+                  title={radioLabel}
                 >
                   {radioLoadingFor === track.id ? (
                     <LoaderCircle className="w-4 h-4 text-duskvorn-red animate-spin" />
