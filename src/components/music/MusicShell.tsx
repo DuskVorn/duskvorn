@@ -105,6 +105,7 @@ export default function MusicShell() {
   const [popularArtists, setPopularArtists] = useState<ArtistSummary[]>([]);
   const [genres, setGenres] = useState<{ genre: string; count: number }[]>([]);
   const [recentlyPlayed, setRecentlyPlayed] = useState<MusicTrack[]>([]);
+  const [recommendedTracks, setRecommendedTracks] = useState<MusicTrack[]>([]);
   const [likedPreview, setLikedPreview] = useState<MusicTrack[]>([]);
   const [yourPlaylists, setYourPlaylists] = useState<PlaylistSummary[]>([]);
   const [q, setQ] = useState("");
@@ -146,7 +147,7 @@ export default function MusicShell() {
       .catch(() => {});
   }, [session?.user]);
 
-  // Lets other pages (the artist page's "Edit Profile"/"Manage in
+  // Recommendations are served separately so the home feed stays resilient.\n  useEffect(() => {\n    let cancelled = false;\n    fetch("/api/music/recommendations", { cache: "no-store" })\n      .then((r) => (r.ok ? r.json() : null))\n      .then((data: { tracks?: MusicTrack[] } | null) => {\n        if (!cancelled && data) setRecommendedTracks(data.tracks || []);\n      })\n      .catch(() => { if (!cancelled) setRecommendedTracks([]); });\n    return () => { cancelled = true; };\n  }, [session?.user]);\n\n  // Lets other pages (the artist page's "Edit Profile"/"Manage in
   // Studio" links, most notably) deep-link straight into Studio
   // instead of duplicating its edit UI elsewhere - reuses the one
   // existing Studio rather than building a second management surface.
@@ -363,7 +364,7 @@ export default function MusicShell() {
               </section>
             )}
 
-            {trending.length > 0 && (
+            {recommendedTracks.length > 0 && (\n              <section>\n                <SectionHeading title={t("music.shell.discoverMusicTitle")} href="/music/discover" t={t} />\n                <TrackRow\n                  tracks={recommendedTracks}\n                  onLike={like}\n                  onPlay={(track, index) => {\n                    clearQueue();\n                    play(track);\n                    recommendedTracks.slice(index + 1).forEach((nextTrack) => addToQueue(nextTrack));\n                  }}\n                />\n              </section>\n            )}\n\n            {trending.length > 0 && (
               <section>
                 <SectionHeading title={t("music.shell.trendingHeading")} href="/music/discover" t={t} />
                 <TrackRow
