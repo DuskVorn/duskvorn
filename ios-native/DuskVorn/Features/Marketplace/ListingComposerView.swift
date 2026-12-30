@@ -346,24 +346,24 @@ struct ListingComposerView: View {
         let fields: [(String, String)]
         switch category {
         case .luxuryCars:
-            fields = [("makeName", "Vehicle make *"), ("modelName", "Vehicle model *"), ("variantName", "Trim / variant"), ("registrationYear", "Registration year"), ("mileageKm", "Mileage (km)"), ("fuelType", "Fuel type"), ("transmission", "Transmission"), ("bodyType", "Body type"), ("powerKw", "Power (kW)")]
+            fields = [("makeName", "marketplace.specialist.make"), ("modelName", "marketplace.specialist.model"), ("variantName", "marketplace.specialist.variant"), ("registrationYear", "marketplace.specialist.registrationYear"), ("mileageKm", "marketplace.specialist.mileage"), ("fuelType", "marketplace.specialist.fuel"), ("transmission", "marketplace.specialist.transmission"), ("bodyType", "marketplace.specialist.bodyType"), ("powerKw", "marketplace.specialist.power")]
         case .luxuryRealEstate:
-            fields = [("transactionType", "Transaction type (SALE / RENT) *"), ("propertyType", "Property type *"), ("livingAreaSqm", "Living area (m²)"), ("plotAreaSqm", "Plot area (m²)"), ("roomCount", "Rooms"), ("bedroomCount", "Bedrooms"), ("bathroomCount", "Bathrooms"), ("constructionYear", "Construction year"), ("heatingType", "Heating type"), ("energyRating", "Energy rating"), ("virtualTourUrl", "Virtual tour URL")]
+            fields = [("transactionType", "marketplace.specialist.transaction"), ("propertyType", "marketplace.specialist.propertyType"), ("livingAreaSqm", "marketplace.specialist.livingArea"), ("plotAreaSqm", "marketplace.specialist.plotArea"), ("roomCount", "marketplace.specialist.rooms"), ("bedroomCount", "marketplace.specialist.bedrooms"), ("bathroomCount", "marketplace.specialist.bathrooms"), ("constructionYear", "marketplace.specialist.constructionYear"), ("heatingType", "marketplace.specialist.heating"), ("energyRating", "marketplace.specialist.energyRating"), ("virtualTourUrl", "marketplace.specialist.virtualTour")]
         case .diamonds:
-            fields = [("originType", "Origin (natural / lab-grown) *"), ("shape", "Shape *"), ("carat", "Carat weight *"), ("colorGrade", "Color grade"), ("clarityGrade", "Clarity grade"), ("cutGrade", "Cut grade"), ("polishGrade", "Polish"), ("symmetryGrade", "Symmetry"), ("certificateIssuer", "Certificate issuer"), ("certificateNumber", "Certificate number")]
+            fields = [("originType", "marketplace.specialist.origin"), ("shape", "marketplace.specialist.shape"), ("carat", "marketplace.specialist.carat"), ("colorGrade", "marketplace.specialist.colorGrade"), ("clarityGrade", "marketplace.specialist.clarityGrade"), ("cutGrade", "marketplace.specialist.cutGrade"), ("polishGrade", "marketplace.specialist.polish"), ("symmetryGrade", "marketplace.specialist.symmetry"), ("certificateIssuer", "marketplace.specialist.certificateIssuer"), ("certificateNumber", "marketplace.specialist.certificateNumber")]
         case .privateAircraft:
-            fields = [("offerType", "Offer type (SALE / CHARTER / EMPTY_LEG) *"), ("manufacturer", "Manufacturer *"), ("model", "Aircraft model *"), ("modelYear", "Year of manufacture"), ("passengerCapacity", "Passenger capacity"), ("rangeNm", "Range (nautical miles)"), ("cruiseSpeedKnots", "Cruise speed (knots)"), ("baseAirportIata", "Base airport (IATA)"), ("operatingRegion", "Operating region"), ("operatorName", "Operator name")]
+            fields = [("offerType", "marketplace.specialist.offerType"), ("manufacturer", "marketplace.specialist.manufacturer"), ("model", "marketplace.specialist.aircraftModel"), ("modelYear", "marketplace.specialist.modelYear"), ("passengerCapacity", "marketplace.specialist.passengerCapacity"), ("rangeNm", "marketplace.specialist.range"), ("cruiseSpeedKnots", "marketplace.specialist.cruiseSpeed"), ("baseAirportIata", "marketplace.specialist.baseAirport"), ("operatingRegion", "marketplace.specialist.operatingRegion"), ("operatorName", "marketplace.specialist.operator")]
         default:
             fields = []
         }
         return Group {
             if !fields.isEmpty {
                 VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
-                    Text("Specialist details").font(.headline).foregroundStyle(DuskVornColor.onSurface)
+                    Text(LocalizedStringKey("marketplace.specialist.details")).font(.headline).foregroundStyle(DuskVornColor.onSurface)
                     ForEach(fields.indices, id: \\.self) { index in
                         let key = fields[index].0
                         let label = fields[index].1
-                        TextField(label, text: Binding(
+                        TextField(LocalizedStringKey(label), text: Binding(
                             get: { domainDetails[key, default: ""] },
                             set: { domainDetails[key] = $0 }
                         ))
