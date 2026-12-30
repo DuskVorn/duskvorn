@@ -360,7 +360,7 @@ struct ListingComposerView: View {
             if !fields.isEmpty {
                 VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
                     Text(LocalizedStringKey("marketplace.specialist.details")).font(.headline).foregroundStyle(DuskVornColor.onSurface)
-                    ForEach(fields.indices, id: \\.self) { index in
+                    ForEach(fields.indices, id: \.self) { index in
                         let key = fields[index].0
                         let label = fields[index].1
                         TextField(LocalizedStringKey(label), text: Binding(
