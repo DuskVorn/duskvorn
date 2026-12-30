@@ -2266,4 +2266,5 @@
     <string name="live_hub_audio_description">Alusta otseülekannet oma häälega. Kaamera jääb väljalülitatuks.</string>
     <string name="live_hub_video_description">Alusta otseülekannet kaamera ja mikrofoniga.</string>
     <string name="notification_channel_general_name">Üldine</string>
+    <string name="marketplace_category_diamonds">Teemandid ja vääriskivid</string>
 </resources>

@@ -2277,4 +2277,5 @@
     <string name="live_hub_audio_description">Vysielajte naživo svojím hlasom. Kamera zostane vypnutá.</string>
     <string name="live_hub_video_description">Vysielajte naživo pomocou kamery a mikrofónu.</string>
     <string name="notification_channel_general_name">Všeobecné</string>
+    <string name="marketplace_category_diamonds">Diamanty a drahokamy</string>
 </resources>

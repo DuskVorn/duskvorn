@@ -243,6 +243,55 @@ fun ListingFormScreen(listingId: String?, onBack: () -> Unit, onSaved: (String) 
                         .padding(top = 12.dp),
                 )
 
+                // Specialist attributes are entered as structured fields and
+                // sent in domainDetails; the API validates and persists them
+                // against the selected vertical's typed relation.
+                val specialistFields = when (state.category) {
+                    "LUXURY_CARS" -> listOf(
+                        "makeName" to "Vehicle make *", "modelName" to "Vehicle model *",
+                        "variantName" to "Trim / variant", "registrationYear" to "Registration year",
+                        "mileageKm" to "Mileage (km)", "fuelType" to "Fuel type",
+                        "transmission" to "Transmission", "bodyType" to "Body type",
+                        "powerKw" to "Power (kW)",
+                    )
+                    "LUXURY_REAL_ESTATE" -> listOf(
+                        "transactionType" to "Transaction type (SALE or RENT) *",
+                        "propertyType" to "Property type *", "livingAreaSqm" to "Living area (m²)",
+                        "plotAreaSqm" to "Plot area (m²)", "roomCount" to "Rooms",
+                        "bedroomCount" to "Bedrooms", "bathroomCount" to "Bathrooms",
+                        "constructionYear" to "Construction year", "heatingType" to "Heating type",
+                        "energyRating" to "Energy rating", "virtualTourUrl" to "Virtual tour URL",
+                    )
+                    "DIAMONDS" -> listOf(
+                        "originType" to "Origin (natural / lab-grown) *", "shape" to "Shape *",
+                        "carat" to "Carat weight *", "colorGrade" to "Color grade",
+                        "clarityGrade" to "Clarity grade", "cutGrade" to "Cut grade",
+                        "polishGrade" to "Polish", "symmetryGrade" to "Symmetry",
+                        "certificateIssuer" to "Certificate issuer", "certificateNumber" to "Certificate number",
+                    )
+                    "PRIVATE_AIRCRAFT" -> listOf(
+                        "offerType" to "Offer type (SALE / CHARTER / EMPTY_LEG) *",
+                        "manufacturer" to "Manufacturer *", "model" to "Aircraft model *",
+                        "modelYear" to "Year of manufacture", "passengerCapacity" to "Passenger capacity",
+                        "rangeNm" to "Range (nautical miles)", "cruiseSpeedKnots" to "Cruise speed (knots)",
+                        "baseAirportIata" to "Base airport (IATA)", "operatingRegion" to "Operating region",
+                        "operatorName" to "Operator name",
+                    )
+                    else -> emptyList()
+                }
+                if (specialistFields.isNotEmpty()) {
+                    Text("Specialist details", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 18.dp))
+                    specialistFields.forEach { (key, label) ->
+                        OutlinedTextField(
+                            value = state.domainDetails[key].orEmpty(),
+                            onValueChange = { viewModel.onDomainFieldChange(key, it) },
+                            label = { Text(label) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        )
+                    }
+                }
+
                 Text(
                     text = stringResource(R.string.marketplace_photos),
                     style = MaterialTheme.typography.labelMedium,

@@ -2320,4 +2320,5 @@
     <string name="live_hub_subtitle">Pilih cara Anda ingin terhubung. Mulai ruang audio saja atau ruang video dengan kamera.</string>
     <string name="live_hub_audio_description">Siaran langsung dengan suara Anda. Kamera tetap mati.</string>
     <string name="live_hub_video_description">Siaran langsung dengan kamera dan mikrofon Anda.</string>
+    <string name="marketplace_category_diamonds">Berlian &amp; Batu Permata</string>
 </resources>

@@ -2277,4 +2277,5 @@
     <string name="live_hub_audio_description">Oddajajte v živo s svojim glasom. Kamera ostane izklopljena.</string>
     <string name="live_hub_video_description">Oddajajte v živo s kamero in mikrofonom.</string>
     <string name="notification_channel_general_name">Splošno</string>
+    <string name="marketplace_category_diamonds">Diamanti in dragi kamni</string>
 </resources>

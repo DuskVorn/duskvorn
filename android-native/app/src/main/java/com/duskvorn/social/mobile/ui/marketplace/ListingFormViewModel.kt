@@ -25,6 +25,7 @@ data class ListingFormUiState(
     val price: String = "",
     val currency: String = "USD",
     val location: String = "",
+    val domainDetails: Map<String, String> = emptyMap(),
     val imageUrls: List<String> = emptyList(),
     val isUploadingImage: Boolean = false,
     val videoUrl: String? = null,
@@ -82,6 +83,10 @@ class ListingFormViewModel(
                             location = listing.location ?: "",
                             imageUrls = listing.imageUrls,
                             videoUrl = listing.videoUrl,
+                            domainDetails = (listing.automotiveDetails ?: listing.realEstateDetails ?: listing.diamondDetails ?: listing.aircraftDetails)
+                                ?.filterKeys { it !in setOf("id", "listingId", "createdAt", "updatedAt") }
+                                ?.mapValues { (_, value) -> value?.toString().orEmpty() }
+                                ?: emptyMap(),
                         )
                     }
                 }
@@ -92,7 +97,10 @@ class ListingFormViewModel(
     }
 
     fun onCategoryChange(category: String) {
-        _state.update { it.copy(category = category) }
+        _state.update { current ->
+            if (current.category == category) current
+            else current.copy(category = category, domainDetails = emptyMap())
+        }
     }
 
     fun onTitleChange(title: String) {
@@ -113,6 +121,10 @@ class ListingFormViewModel(
 
     fun onCurrencyChange(currency: String) {
         _state.update { it.copy(currency = currency) }
+    }
+
+    fun onDomainFieldChange(key: String, value: String) {
+        _state.update { it.copy(domainDetails = it.domainDetails + (key to value)) }
     }
 
     fun onLocationChange(location: String) {
@@ -192,6 +204,7 @@ class ListingFormViewModel(
                     location = s.location.trim().ifEmpty { null },
                     imageUrls = s.imageUrls,
                     videoUrl = s.videoUrl,
+                    domainDetails = s.domainDetails,
                 )
             } else {
                 repository.createListing(
@@ -204,6 +217,7 @@ class ListingFormViewModel(
                     location = s.location.trim().ifEmpty { null },
                     imageUrls = s.imageUrls,
                     videoUrl = s.videoUrl,
+                    domainDetails = s.domainDetails,
                 )
             }
             result.onSuccess { listing ->

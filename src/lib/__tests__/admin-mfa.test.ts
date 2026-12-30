@@ -28,7 +28,9 @@ describe("administrator MFA cryptographic helpers", () => {
     const encrypted = encryptAdminMfaSecret(secret);
     expect(encrypted).not.toContain(secret);
     expect(decryptAdminMfaSecret(encrypted)).toBe(secret);
-    expect(() => decryptAdminMfaSecret(encrypted.replace(/.$/, "A"))).toThrow();
+    const [iv, tag, data] = encrypted.split(".");
+    const tamperedTag = `${tag[0] === "A" ? "B" : "A"}${tag.slice(1)}`;
+    expect(() => decryptAdminMfaSecret([iv, tamperedTag, data].join("."))).toThrow();
   });
 
   it("requires a correctly sized encryption key", () => {

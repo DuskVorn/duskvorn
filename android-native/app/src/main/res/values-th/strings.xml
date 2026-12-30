@@ -2262,4 +2262,5 @@
     <string name="live_hub_subtitle">เลือกวิธีเชื่อมต่อที่คุณต้องการ เริ่มห้องเสียงอย่างเดียวหรือห้องวิดีโอพร้อมกล้อง</string>
     <string name="live_hub_audio_description">ถ่ายทอดสดด้วยเสียงของคุณ กล้องจะปิดอยู่</string>
     <string name="live_hub_video_description">ถ่ายทอดสดด้วยกล้องและไมโครโฟนของคุณ</string>
+    <string name="marketplace_category_diamonds">เพชรและอัญมณี</string>
 </resources>

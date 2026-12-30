@@ -1613,3 +1613,4 @@
 "ios.auth.dateOfBirth" = "Dzimšanas datums";
 "ios.auth.ageTermsAgree" = "Man ir vismaz 16 gadi, un es piekrītu Pakalpojuma sniegšanas noteikumiem";
 "ios.auth.ageTooYoung" = "Lai izveidotu DuskVorn kontu, jums jābūt vismaz 16 gadus vecam.";
+"marketplace.categoryDiamonds" = "Dimanti un dārgakmeņi";

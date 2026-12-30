@@ -62,6 +62,7 @@ class MarketplaceRepository {
         location: String?,
         imageUrls: List<String>,
         videoUrl: String?,
+        domainDetails: Map<String, String> = emptyMap(),
     ): Result<ListingRow> = runCatching {
         ApiClient.marketplaceApi.createListing(
             ListingWriteRequest(
@@ -74,6 +75,7 @@ class MarketplaceRepository {
                 location = location,
                 imageUrls = imageUrls,
                 videoUrl = videoUrl,
+                domainDetails = domainDetails,
             ),
         ).listing
     }
@@ -89,6 +91,7 @@ class MarketplaceRepository {
         location: String?,
         imageUrls: List<String>,
         videoUrl: String?,
+        domainDetails: Map<String, String> = emptyMap(),
     ): Result<ListingRow> = runCatching {
         ApiClient.marketplaceApi.updateListing(
             id,
@@ -102,6 +105,7 @@ class MarketplaceRepository {
                 location = location,
                 imageUrls = imageUrls,
                 videoUrl = videoUrl,
+                domainDetails = domainDetails,
             ),
         ).listing
     }

@@ -24,6 +24,7 @@ struct ListingComposerView: View {
     @State private var currency = "USD"
     @State private var priceOnRequest = false
     @State private var location = ""
+    @State private var domainDetails: [String: String] = [:]
     @State private var imageUrls: [String] = []
     @State private var videoUrl: String?
 
@@ -100,6 +101,9 @@ struct ListingComposerView: View {
                 }
                 .pickerStyle(.menu)
                 .tint(DuskVornColor.onSurface)
+                .onChange(of: category) { oldValue, newValue in
+                    if oldValue != nil && oldValue != newValue { domainDetails = [:] }
+                }
 
                 field(.marketplaceListingTitle, text: $title)
 
@@ -151,6 +155,8 @@ struct ListingComposerView: View {
                 }
 
                 field(.marketplaceLocation, text: $location)
+
+                specialistFieldsSection
 
                 photosSection
 
@@ -336,6 +342,41 @@ struct ListingComposerView: View {
         }
     }
 
+    private var specialistFieldsSection: some View {
+        let fields: [(String, String)]
+        switch category {
+        case .luxuryCars:
+            fields = [("makeName", "Vehicle make *"), ("modelName", "Vehicle model *"), ("variantName", "Trim / variant"), ("registrationYear", "Registration year"), ("mileageKm", "Mileage (km)"), ("fuelType", "Fuel type"), ("transmission", "Transmission"), ("bodyType", "Body type"), ("powerKw", "Power (kW)")]
+        case .luxuryRealEstate:
+            fields = [("transactionType", "Transaction type (SALE / RENT) *"), ("propertyType", "Property type *"), ("livingAreaSqm", "Living area (m²)"), ("plotAreaSqm", "Plot area (m²)"), ("roomCount", "Rooms"), ("bedroomCount", "Bedrooms"), ("bathroomCount", "Bathrooms"), ("constructionYear", "Construction year"), ("heatingType", "Heating type"), ("energyRating", "Energy rating"), ("virtualTourUrl", "Virtual tour URL")]
+        case .diamonds:
+            fields = [("originType", "Origin (natural / lab-grown) *"), ("shape", "Shape *"), ("carat", "Carat weight *"), ("colorGrade", "Color grade"), ("clarityGrade", "Clarity grade"), ("cutGrade", "Cut grade"), ("polishGrade", "Polish"), ("symmetryGrade", "Symmetry"), ("certificateIssuer", "Certificate issuer"), ("certificateNumber", "Certificate number")]
+        case .privateAircraft:
+            fields = [("offerType", "Offer type (SALE / CHARTER / EMPTY_LEG) *"), ("manufacturer", "Manufacturer *"), ("model", "Aircraft model *"), ("modelYear", "Year of manufacture"), ("passengerCapacity", "Passenger capacity"), ("rangeNm", "Range (nautical miles)"), ("cruiseSpeedKnots", "Cruise speed (knots)"), ("baseAirportIata", "Base airport (IATA)"), ("operatingRegion", "Operating region"), ("operatorName", "Operator name")]
+        default:
+            fields = []
+        }
+        return Group {
+            if !fields.isEmpty {
+                VStack(alignment: .leading, spacing: DuskVornSpacing.sm) {
+                    Text("Specialist details").font(.headline).foregroundStyle(DuskVornColor.onSurface)
+                    ForEach(fields.indices, id: \\.self) { index in
+                        let key = fields[index].0
+                        let label = fields[index].1
+                        TextField(label, text: Binding(
+                            get: { domainDetails[key, default: ""] },
+                            set: { domainDetails[key] = $0 }
+                        ))
+                        .textInputAutocapitalization(.never)
+                        .padding(DuskVornSpacing.md)
+                        .background(DuskVornColor.surfaceElevated)
+                        .clipShape(RoundedRectangle(cornerRadius: DuskVornRadius.md))
+                    }
+                }
+            }
+        }
+    }
+
     // MARK: - Loading an existing listing
 
     private func loadExisting() async {
@@ -352,6 +393,7 @@ struct ListingComposerView: View {
             location = listing.location ?? ""
             imageUrls = listing.imageUrls
             videoUrl = listing.videoUrl
+            domainDetails = listing.specialistFormDetails
             loadState = .ready
         } catch {
             loadState = .failed(error as? ApiError ?? .transport(underlying: "\(error)"))
@@ -422,7 +464,8 @@ struct ListingComposerView: View {
             priceOnRequest: priceOnRequest,
             location: location.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
             imageUrls: imageUrls,
-            videoUrl: videoUrl
+            videoUrl: videoUrl,
+            domainDetails: domainDetails
         )
 
         Task {

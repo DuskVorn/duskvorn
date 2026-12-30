@@ -38,7 +38,7 @@ fun categoryLabel(category: String): String = when (category) {
     "LUXURY_HOTELS_RESORTS" -> stringResource(R.string.marketplace_category_luxury_hotels_resorts)
     "LUXURY_REAL_ESTATE" -> stringResource(R.string.marketplace_category_luxury_real_estate)
     "WATCHES_JEWELRY" -> stringResource(R.string.marketplace_category_watches_jewelry)
-    "DIAMONDS" -> stringResource(R.string.marketplace_category_watches_jewelry)
+    "DIAMONDS" -> stringResource(R.string.marketplace_category_diamonds)
     else -> stringResource(R.string.marketplace_category_other_luxury)
 }
 

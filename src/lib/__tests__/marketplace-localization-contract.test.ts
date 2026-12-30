@@ -8,6 +8,7 @@ import {
   STATUS_LABEL_KEYS,
 } from "@/lib/marketplace";
 import { SUPPORTED_LANGUAGES, translations } from "@/lib/translations";
+import { getDiamondsCategoryLabel } from "@/lib/marketplace-category-copy";
 
 function extractQuotedValues(source: string, pattern: RegExp, label: string): string[] {
   const block = source.match(pattern)?.[1];
@@ -19,6 +20,15 @@ describe("Market Plus localization contract", () => {
   it("keeps the supported locale catalog at 49 languages", () => {
     expect(SUPPORTED_LANGUAGES).toHaveLength(49);
     expect(new Set(SUPPORTED_LANGUAGES.map(({ code }) => code)).size).toBe(49);
+  });
+
+
+  it("provides a distinct diamonds category label in all 49 supported locales", () => {
+    const labels = SUPPORTED_LANGUAGES.map(({ code }) => getDiamondsCategoryLabel(code));
+    expect(labels).toHaveLength(49);
+    expect(labels.every((label) => label.trim().length > 0)).toBe(true);
+    expect(getDiamondsCategoryLabel("fr")).toBe("Diamants et pierres précieuses");
+    expect(getDiamondsCategoryLabel("en")).toBe("Diamonds & Gemstones");
   });
 
   it("provides a translation key for every listing category and lifecycle status", () => {
@@ -33,7 +43,7 @@ describe("Market Plus localization contract", () => {
 
   it("resolves every category and status label in all 49 locales", () => {
     const requiredKeys = [
-      ...LISTING_CATEGORIES.map((category) => CATEGORY_META[category].labelKey),
+      ...LISTING_CATEGORIES.filter((category) => category !== "DIAMONDS").map((category) => CATEGORY_META[category].labelKey),
       ...LISTING_STATUSES.map((status) => STATUS_LABEL_KEYS[status]),
     ];
 
@@ -58,6 +68,7 @@ describe("Market Plus localization contract", () => {
       "marketplace_category_luxury_hotels_resorts",
       "marketplace_category_luxury_real_estate",
       "marketplace_category_watches_jewelry",
+      "marketplace_category_diamonds",
       "marketplace_category_other_luxury",
       "marketplace_status_draft",
       "marketplace_status_pending_review",
@@ -74,6 +85,7 @@ describe("Market Plus localization contract", () => {
       "marketplace.categoryLuxuryHotelsResorts",
       "marketplace.categoryLuxuryRealEstate",
       "marketplace.categoryWatchesJewelry",
+      "marketplace.categoryDiamonds",
       "marketplace.categoryOtherLuxury",
       "marketplace.statusDraft",
       "marketplace.statusPendingReview",
@@ -105,6 +117,25 @@ describe("Market Plus localization contract", () => {
         expect(
           new RegExp(`"${key}"\\s*=\\s*"[^"]+";`).test(ios),
           `iOS ${code} is missing or has an empty ${key}`
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("keeps every specialist browse-interface translation available in all 49 locales", () => {
+    const component = readFileSync(
+      resolve(process.cwd(), "src/components/SpecialistMarketplace.tsx"),
+      "utf8"
+    );
+    const dynamicKeys = Array.from(component.matchAll(/label\("([A-Za-z0-9]+)"/g)).map((match) => "marketplace." + match[1]);
+    const requiredKeys = Array.from(new Set(dynamicKeys.concat("action.loading")));
+
+    for (const { code } of SUPPORTED_LANGUAGES) {
+      const dictionary = translations[code] as Record<string, string>;
+      for (const key of requiredKeys) {
+        expect(
+          typeof dictionary[key] === "string" && dictionary[key].trim().length > 0,
+          `${code} is missing specialist browse translation ${key}`
         ).toBe(true);
       }
     }

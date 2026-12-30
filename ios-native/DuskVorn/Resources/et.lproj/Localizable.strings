@@ -1613,3 +1613,4 @@
 "ios.auth.dateOfBirth" = "Sünniaeg";
 "ios.auth.ageTermsAgree" = "Olen vähemalt 16-aastane ja nõustun teenusetingimustega";
 "ios.auth.ageTooYoung" = "DuskVorn konto loomiseks pead olema vähemalt 16-aastane.";
+"marketplace.categoryDiamonds" = "Teemandid ja vääriskivid";

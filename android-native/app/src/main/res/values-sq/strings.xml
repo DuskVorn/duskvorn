@@ -2320,4 +2320,5 @@
     <string name="live_hub_subtitle">Zgjidhni si dëshironi të lidheni. Hapni një dhomë vetëm me audio ose një dhomë video me kamerë.</string>
     <string name="live_hub_audio_description">Transmetoni drejtpërdrejt me zërin tuaj. Kamera mbetet e fikur.</string>
     <string name="live_hub_video_description">Transmetoni drejtpërdrejt me kamerën dhe mikrofonin tuaj.</string>
+    <string name="marketplace_category_diamonds">Diamante dhe gurë të çmuar</string>
 </resources>
