@@ -2361,4 +2361,5 @@
     <string name="marketplace_specialist_base_airport_iata">基地机场（IATA）</string>
     <string name="marketplace_specialist_operating_region">运营区域</string>
     <string name="marketplace_specialist_operator_name">运营方名称</string>
+    <string name="marketplace_specialist_details">专业规格</string>
 </resources>

@@ -2324,4 +2324,5 @@
     <string name="marketplace_specialist_base_airport_iata">Aerfort baile (IATA)</string>
     <string name="marketplace_specialist_operating_region">Réigiún oibríochta</string>
     <string name="marketplace_specialist_operator_name">Ainm an oibreora</string>
+    <string name="marketplace_specialist_details">Sonraíochtaí speisialaithe</string>
 </resources>

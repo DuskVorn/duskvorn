@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">기지 공항 (IATA)</string>
     <string name="marketplace_specialist_operating_region">운항 지역</string>
     <string name="marketplace_specialist_operator_name">운항사 이름</string>
+    <string name="marketplace_specialist_details">전문 사양</string>
 </resources>

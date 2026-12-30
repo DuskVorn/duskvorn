@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">สนามบินฐาน (IATA)</string>
     <string name="marketplace_specialist_operating_region">พื้นที่ปฏิบัติการ</string>
     <string name="marketplace_specialist_operator_name">ชื่อผู้ดำเนินการ</string>
+    <string name="marketplace_specialist_details">ข้อมูลจำเพาะเฉพาะทาง</string>
 </resources>

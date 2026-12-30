@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">Sân bay căn cứ (IATA)</string>
     <string name="marketplace_specialist_operating_region">Khu vực khai thác</string>
     <string name="marketplace_specialist_operator_name">Tên đơn vị khai thác</string>
+    <string name="marketplace_specialist_details">Thông số chuyên biệt</string>
 </resources>

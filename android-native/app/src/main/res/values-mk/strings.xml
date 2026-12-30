@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">Матичен аеродром (IATA)</string>
     <string name="marketplace_specialist_operating_region">Оперативен регион</string>
     <string name="marketplace_specialist_operator_name">Име на операторот</string>
+    <string name="marketplace_specialist_details">Специјализирани спецификации</string>
 </resources>

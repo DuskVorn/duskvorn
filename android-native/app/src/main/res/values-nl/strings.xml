@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">Basisluchthaven (IATA)</string>
     <string name="marketplace_specialist_operating_region">Operationeel gebied</string>
     <string name="marketplace_specialist_operator_name">Naam van de exploitant</string>
+    <string name="marketplace_specialist_details">Gedetailleerde kenmerken</string>
 </resources>

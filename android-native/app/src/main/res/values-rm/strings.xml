@@ -2306,4 +2306,5 @@
     <string name="marketplace_specialist_base_airport_iata">Aeroport da basa (IATA)</string>
     <string name="marketplace_specialist_operating_region">Regiun d’operaziun</string>
     <string name="marketplace_specialist_operator_name">Num da l’operatur</string>
+    <string name="marketplace_specialist_details">Specificaziuns spezialas</string>
 </resources>

@@ -2318,4 +2318,5 @@
     <string name="marketplace_specialist_base_airport_iata">Základné letisko (IATA)</string>
     <string name="marketplace_specialist_operating_region">Oblasť prevádzky</string>
     <string name="marketplace_specialist_operator_name">Názov prevádzkovateľa</string>
+    <string name="marketplace_specialist_details">Špecializované špecifikácie</string>
 </resources>

@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">ప్రధాన విమానాశ్రయం (IATA)</string>
     <string name="marketplace_specialist_operating_region">ఆపరేషన్ ప్రాంతం</string>
     <string name="marketplace_specialist_operator_name">ఆపరేటర్ పేరు</string>
+    <string name="marketplace_specialist_details">ప్రత్యేక వివరాలు</string>
 </resources>

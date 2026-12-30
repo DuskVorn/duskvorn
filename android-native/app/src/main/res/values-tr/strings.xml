@@ -2361,4 +2361,5 @@
     <string name="marketplace_specialist_base_airport_iata">Ana üs havalimanı (IATA)</string>
     <string name="marketplace_specialist_operating_region">Operasyon bölgesi</string>
     <string name="marketplace_specialist_operator_name">İşletmeci adı</string>
+    <string name="marketplace_specialist_details">Uzmanlık özellikleri</string>
 </resources>

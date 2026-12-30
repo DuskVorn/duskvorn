@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">ভিত্তি বিমানবন্দর (IATA)</string>
     <string name="marketplace_specialist_operating_region">পরিচালন অঞ্চল</string>
     <string name="marketplace_specialist_operator_name">পরিচালকের নাম</string>
+    <string name="marketplace_specialist_details">বিশেষায়িত বিবরণ</string>
 </resources>

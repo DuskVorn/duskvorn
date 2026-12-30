@@ -2361,4 +2361,5 @@
     <string name="marketplace_specialist_base_airport_iata">Bandara pangkalan (IATA)</string>
     <string name="marketplace_specialist_operating_region">Wilayah operasi</string>
     <string name="marketplace_specialist_operator_name">Nama operator</string>
+    <string name="marketplace_specialist_details">Spesifikasi khusus</string>
 </resources>

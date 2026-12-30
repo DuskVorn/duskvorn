@@ -2303,4 +2303,5 @@
     <string name="marketplace_specialist_base_airport_iata">Uwanja wa ndege wa msingi (IATA)</string>
     <string name="marketplace_specialist_operating_region">Eneo la uendeshaji</string>
     <string name="marketplace_specialist_operator_name">Jina la mwendeshaji</string>
+    <string name="marketplace_specialist_details">Maelezo ya kina</string>
 </resources>

@@ -2317,4 +2317,5 @@
     <string name="marketplace_specialist_base_airport_iata">Bazinis oro uostas (IATA)</string>
     <string name="marketplace_specialist_operating_region">Veiklos regionas</string>
     <string name="marketplace_specialist_operator_name">Operatoriaus pavadinimas</string>
+    <string name="marketplace_specialist_details">Specializuotos specifikacijos</string>
 </resources>

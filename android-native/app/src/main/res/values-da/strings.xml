@@ -2308,4 +2308,5 @@
     <string name="marketplace_specialist_base_airport_iata">Base lufthavn (IATA)</string>
     <string name="marketplace_specialist_operating_region">Operationsområde</string>
     <string name="marketplace_specialist_operator_name">Operatørens navn</string>
+    <string name="marketplace_specialist_details">Specialiserede specifikationer</string>
 </resources>
