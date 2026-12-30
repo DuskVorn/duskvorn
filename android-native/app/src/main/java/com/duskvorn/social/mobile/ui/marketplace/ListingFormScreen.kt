@@ -248,9 +248,9 @@ fun ListingFormScreen(listingId: String?, onBack: () -> Unit, onSaved: (String) 
                 // against the selected vertical's typed relation.
                 val specialistFields = when (state.category) {
                     "LUXURY_CARS" -> listOf(
-                        "make" to stringResource(R.string.marketplace_specialist_make),
-                        "model" to stringResource(R.string.marketplace_specialist_model),
-                        "variant" to stringResource(R.string.marketplace_specialist_variant),
+                        "makeName" to stringResource(R.string.marketplace_specialist_make),
+                        "modelName" to stringResource(R.string.marketplace_specialist_model),
+                        "variantName" to stringResource(R.string.marketplace_specialist_variant),
                         "registrationYear" to stringResource(R.string.marketplace_specialist_registration_year),
                         "mileageKm" to stringResource(R.string.marketplace_specialist_mileage_km),
                         "fuelType" to stringResource(R.string.marketplace_specialist_fuel_type),
@@ -286,7 +286,7 @@ fun ListingFormScreen(listingId: String?, onBack: () -> Unit, onSaved: (String) 
                     "PRIVATE_AIRCRAFT" -> listOf(
                         "offerType" to stringResource(R.string.marketplace_specialist_offer_type),
                         "manufacturer" to stringResource(R.string.marketplace_specialist_manufacturer),
-                        "aircraftModel" to stringResource(R.string.marketplace_specialist_aircraft_model),
+                        "model" to stringResource(R.string.marketplace_specialist_aircraft_model),
                         "modelYear" to stringResource(R.string.marketplace_specialist_model_year),
                         "passengerCapacity" to stringResource(R.string.marketplace_specialist_passenger_capacity),
                         "rangeNm" to stringResource(R.string.marketplace_specialist_range_nm),
