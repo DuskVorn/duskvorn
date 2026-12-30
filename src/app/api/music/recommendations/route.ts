@@ -58,7 +58,8 @@ export async function GET() {
     const track = entry.track;
     addWeight(artistWeights, track.artistId, Math.max(1, 6 - Math.floor(index / 10)));
     addWeight(genreWeights, track.genre, Math.max(1, 6 - Math.floor(index / 10)));
-    if (index < 12) excludedIds.add(track.id);
+    // Exclude 12 distinct recently played tracks, not merely 12 history rows.
+    if (excludedIds.size < 12) excludedIds.add(track.id);
   });
 
   likes.forEach((entry) => {
