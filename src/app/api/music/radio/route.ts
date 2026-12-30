@@ -63,7 +63,7 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({
     seed: { id: seed.id, title: seed.title, genre: seed.genre },
-    strategy: seed.genre ? "artist-and-genre" : "artist",
+    strategy: seed.genre ? "artist-or-genre" : "artist",
     tracks,
   });
 }
