@@ -155,7 +155,7 @@ export default function ListingForm({
             <p className="mt-1.5 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400">{specialistCopy(language, "specificationsHelp")}</p>
           </div>
           {category === "LUXURY_CARS" && (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               {[
                 ["makeName","make",true],["modelName","model",true],["variantName","variant",false],
                 ["registrationYear","registrationYear",false],["mileageKm","mileage",false],
@@ -194,7 +194,7 @@ export default function ListingForm({
             </div>
           )}
           {category === "LUXURY_REAL_ESTATE" && (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "transaction")} *
                 <select required value={String(domainDetails.transactionType ?? "")} onChange={e=>setDomainDetails(v=>({...v,transactionType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="SALE">{specialistOptionLabel(language, "SALE")}</option><option value="RENT">{specialistOptionLabel(language, "RENT")}</option></select>
               </label>
@@ -207,11 +207,11 @@ export default function ListingForm({
                 ["totalFloors","totalFloors"],["parkingSpaces","parking"],["heatingType","heating"],["energyRating","energyRating"],
                 ["monthlyCharges","monthlyCharges"],["depositAmount","deposit"],["availableFrom","availableFrom"],["latitude","latitude"],["longitude","longitude"],
                 ["virtualTourUrl","virtualTour"],
-              ].map(([key,label])=><label key={key} className="text-sm">{label}<input type={["livingAreaSqm","plotAreaSqm","roomCount","monthlyCharges","depositAmount","latitude","longitude"].includes(key)?"number":key==="availableFrom"?"date":"text"} step="0.01" value={String(domainDetails[key]??"")} onChange={e=>setDomainDetails(v=>({...v,[key]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
+              ].map(([key,label])=><label key={key} className="block min-w-0 text-sm">{specialistCopy(language, label as SpecialistCopyKey)}<input type={["livingAreaSqm","plotAreaSqm","roomCount","monthlyCharges","depositAmount","latitude","longitude"].includes(key)?"number":key==="availableFrom"?"date":"text"} step="0.01" value={String(domainDetails[key]??"")} onChange={e=>setDomainDetails(v=>({...v,[key]:e.target.value}))} className="mt-1.5 box-border block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
             </div>
           )}
           {category === "DIAMONDS" && (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "origin")} *
                 <select required value={String(domainDetails.originType??"")} onChange={e=>setDomainDetails(v=>({...v,originType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">{specialistCopy(language, "choose")}</option><option value="NATURAL">{specialistOptionLabel(language, "NATURAL")}</option><option value="LAB_GROWN">{specialistOptionLabel(language, "LAB_GROWN")}</option></select>
               </label>
@@ -224,12 +224,12 @@ export default function ListingForm({
                 ["lengthMm","length",false],["widthMm","width",false],["depthMm","depth",false],
                 ["certificateIssuer","certificateIssuer",false],["certificateNumber","certificateNumber",false],["certificateReportDate","reportDate",false],
                 ["treatmentDisclosure","treatment",false],
-              ].map(([key,label,required])=><label key={String(key)} className="text-sm">{String(label)}{required?" *":""}<input required={Boolean(required)} type={String(key)==="certificateReportDate"?"date":["carat","lengthMm","widthMm","depthMm"].includes(String(key))?"number":"text"} step="0.001" min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
+              ].map(([key,label,required])=><label key={String(key)} className="block min-w-0 text-sm">{specialistCopy(language, String(label) as SpecialistCopyKey)}{required?" *":""}<input required={Boolean(required)} type={String(key)==="certificateReportDate"?"date":["carat","lengthMm","widthMm","depthMm"].includes(String(key))?"number":"text"} step="0.001" min="0" value={String(domainDetails[String(key)]??"")} onChange={e=>setDomainDetails(v=>({...v,[String(key)]:e.target.value}))} className="mt-1.5 box-border block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"/></label>)}
               <p className="sm:col-span-2 text-xs text-amber-700 dark:text-amber-300">{specialistCopy(language, "certificateNotice")}</p>
             </div>
           )}
           {category === "PRIVATE_AIRCRAFT" && (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
               <label className="text-sm">{specialistCopy(language, "offerType")} *
                 <select required value={String(domainDetails.offerType??"")} onChange={e=>setDomainDetails(v=>({...v,offerType:e.target.value}))} className="mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-duskvorn-red focus:ring-2 focus:ring-duskvorn-red/15 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100"><option value="">Choose</option><option value="SALE">{specialistOptionLabel(language, "SALE")}</option><option value="CHARTER">{specialistOptionLabel(language, "CHARTER")}</option><option value="EMPTY_LEG">{specialistOptionLabel(language, "EMPTY_LEG")}</option></select>
               </label>
