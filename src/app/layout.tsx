@@ -190,21 +190,57 @@ const structuredData = {
         height: 512,
       },
       description:
-        "DuskVorn is a Swiss social media platform built in Switzerland around privacy, freedom of expression, security, and people-first communities.",
+        "DuskVorn is a Swiss-built and Switzerland-hosted social platform for people and communities worldwide, with privacy, security, freedom of expression and meaningful connections at its core.",
+      brand: {
+        "@type": "Brand",
+        "@id": `${SITE_URL}/#brand`,
+        name: SITE_NAME,
+        url: SITE_URL,
+      },
+      areaServed: {
+        "@type": "Place",
+        name: "Worldwide",
+      },
+      knowsAbout: [
+        "Social networking",
+        "Online communities",
+        "Digital privacy",
+        "Account security",
+        "Messaging",
+        "Live audio and video",
+        "Digital music",
+        "Online marketplace",
+        "Content moderation",
+        "Digital safety",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "security",
+          email: "security@duskvorn.com",
+          url: `${SITE_URL}/contact`,
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "legal",
+          email: "legal@duskvorn.com",
+          url: `${SITE_URL}/contact`,
+        },
+      ],
     },
 
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
-      alternateName: "DuskVorn",
+      alternateName: "DuskVorn Swiss Social Platform",
       url: SITE_URL,
       description:
-        "Swiss Social Media Platform.",
+        "The official website of DuskVorn, a Swiss-built and Switzerland-hosted social platform connecting people and communities worldwide.",
+      inLanguage: SUPPORTED_LANGUAGES.map((language) => language.code),
       publisher: {
         "@id": `${SITE_URL}/#organization`,
       },
-      inLanguage: "en",
     },
   ],
 };
