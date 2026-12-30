@@ -10,8 +10,8 @@
 around privacy, safety, freedom of expression, meaningful connections and a
 more human digital experience.
 
-DuskVorn brings social networking, messaging, short-form video, music, creator
-tools, discovery, community support into one
+DuskVorn brings social networking, messaging, short-form video, music, professional
+tools, discovery and community support into one
 connected platform, served to a web client and to native Android and iOS
 clients from a single backend.
 
@@ -32,7 +32,7 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [Messaging](#messaging)
 - [DuskVorn Live](#duskvorn-live)
 - [DuskVorn Music](#duskvorn-music)
-- [Professional Studio](#creator-studio)
+- [Professional Studio](#professional-studio)
 - [DuskVorn AI (temporarily unavailable)](#duskvorn-ai)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
@@ -290,10 +290,10 @@ have actually published.
 
 ## Professional Studio
 
-Creator tooling is served from the same backend as the rest of the
+Professional and artist tools are served from the same backend as the rest of the
 platform:
 
-- Creator profiles and a professional dashboard
+- Professional profiles and a professional dashboard
 - Analytics and audience insights
 - Content management and content management controls
 - Music artist capabilities
@@ -907,7 +907,7 @@ Direction, not a delivery commitment. Dates are not promised.
 
 > **Status verified at commit `4837ea490ee1671e3b64093c990686ace822f3df` (30 December 2026).** This records the source state only; it is not a claim that every platform build or every specialist translation has passed validation.
 
-- The web application is the most complete client and is deployed on\nRailway.
+- The web application is the most complete client and is deployed on Railway.
 - The native Android and iOS applications remain under active development
   and are not released. Their CI builds and feature parity must be verified
   independently; a cancelled build is not a successful build.
