@@ -31,6 +31,7 @@ function MusicDiscoverPageInner() {
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(true);
   const { play, addToQueue, clearQueue } = useMusicPlayer();
+  const [radioLoadingFor, setRadioLoadingFor] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/music/genres")
@@ -70,6 +71,24 @@ function MusicDiscoverPageInner() {
     });
     if (res.ok) {
       setTracks((prev) => prev.map((t) => (t.id === id ? { ...t, liked: !t.liked } : t)));
+    }
+  };
+
+  const startRadio = async (seed: MusicTrack) => {
+    if (radioLoadingFor) return;
+    setRadioLoadingFor(seed.id);
+    try {
+      const response = await fetch(`/api/music/radio?trackId=${encodeURIComponent(seed.id)}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Radio is unavailable");
+      const data = await response.json() as { tracks?: MusicTrack[] };
+      const radioTracks = Array.isArray(data.tracks) ? data.tracks : [];
+      clearQueue();
+      play(seed);
+      radioTracks.forEach((track) => addToQueue(track));
+    } catch {
+      // Keep the current queue intact when radio cannot be loaded.
+    } finally {
+      setRadioLoadingFor(null);
     }
   };
 
@@ -173,6 +192,7 @@ function MusicDiscoverPageInner() {
             <TrackList
               tracks={tracks}
               onLike={like}
+              onRadio={startRadio}
               emptyTitle={t("music.discover.noTracksTitle")}
               emptyDescription={t("music.discover.noTracksBody")}
             />
