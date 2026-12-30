@@ -193,6 +193,7 @@ function MusicDiscoverPageInner() {
               tracks={tracks}
               onLike={like}
               onRadio={startRadio}
+              radioLoadingFor={radioLoadingFor}
               emptyTitle={t("music.discover.noTracksTitle")}
               emptyDescription={t("music.discover.noTracksBody")}
             />
