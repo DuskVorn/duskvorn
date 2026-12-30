@@ -38,6 +38,8 @@ describe("GET /api/music/recommendations", () => {
     getServerSession.mockResolvedValue({ user: { id: "listener-1" } });
     musicHistoryFindMany.mockResolvedValue([
       { track: { id: "recent-play", artistId: "artist-a", genre: "Jazz" } },
+      { track: { id: "recent-play", artistId: "artist-a", genre: "Jazz" } },
+      { track: { id: "second-recent", artistId: "artist-a", genre: "Jazz" } },
     ]);
     musicLikeFindMany.mockResolvedValue([
       { track: { id: "liked-track", artistId: "artist-b", genre: "Soul" } },
@@ -72,7 +74,7 @@ describe("GET /api/music/recommendations", () => {
     expect(musicTrackFindMany).toHaveBeenCalledWith(expect.objectContaining({
       where: expect.objectContaining({
         status: "PUBLISHED",
-        id: { notIn: ["recent-play"] },
+        id: { notIn: ["recent-play", "second-recent"] },
       }),
     }));
   });
