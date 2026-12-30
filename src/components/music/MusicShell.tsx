@@ -105,6 +105,7 @@ export default function MusicShell() {
   const [popularArtists, setPopularArtists] = useState<ArtistSummary[]>([]);
   const [genres, setGenres] = useState<{ genre: string; count: number }[]>([]);
   const [recentlyPlayed, setRecentlyPlayed] = useState<MusicTrack[]>([]);
+  const [recommendedTracks, setRecommendedTracks] = useState<MusicTrack[]>([]);
   const [likedPreview, setLikedPreview] = useState<MusicTrack[]>([]);
   const [yourPlaylists, setYourPlaylists] = useState<PlaylistSummary[]>([]);
   const [q, setQ] = useState("");
@@ -144,6 +145,18 @@ export default function MusicShell() {
         setYourPlaylists(data.yourPlaylists || []);
       })
       .catch(() => {});
+  }, [session?.user]);
+
+  // Recommendations are served separately so the home feed stays resilient.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/music/recommendations", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { tracks?: MusicTrack[] } | null) => {
+        if (!cancelled && data) setRecommendedTracks(data.tracks || []);
+      })
+      .catch(() => { if (!cancelled) setRecommendedTracks([]); });
+    return () => { cancelled = true; };
   }, [session?.user]);
 
   // Lets other pages (the artist page's "Edit Profile"/"Manage in
@@ -190,6 +203,7 @@ export default function MusicShell() {
     setEuropeanDiscoveries(toggle);
     setNewReleases(toggle);
     setRecentlyPlayed(toggle);
+    setRecommendedTracks(toggle);
     setLikedPreview(toggle);
   };
 
@@ -358,6 +372,21 @@ export default function MusicShell() {
                     clearQueue();
                     play(track);
                     recentlyPlayed.slice(index + 1).forEach((tr) => addToQueue(tr));
+                  }}
+                />
+              </section>
+            )}
+
+            {recommendedTracks.length > 0 && (
+              <section>
+                <SectionHeading title={t("music.shell.discoverMusicTitle")} href="/music/discover" t={t} />
+                <TrackRow
+                  tracks={recommendedTracks}
+                  onLike={like}
+                  onPlay={(track, index) => {
+                    clearQueue();
+                    play(track);
+                    recommendedTracks.slice(index + 1).forEach((nextTrack) => addToQueue(nextTrack));
                   }}
                 />
               </section>
