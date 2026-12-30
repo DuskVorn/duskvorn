@@ -293,6 +293,8 @@ class LocalizationCompletenessTest {
             // allowlist's intent).
             "post_article_heading",
             "composer_type_article",
+            // "Transmission" is the same established technical term in French.
+            "marketplace_specialist_transmission",
         ),
         "de" to setOf(
             // "Hashtags"/"Videos"/"GIFs" are identical German loanwords -
@@ -752,6 +754,8 @@ class LocalizationCompletenessTest {
             "team_email_placeholder",
             "trust_category_zrp",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in TR.
+            "marketplace_specialist_model",
         ),
         "id" to setOf(
             // "Trending"/"Media" are identical Indonesian loanwords -
@@ -847,6 +851,8 @@ class LocalizationCompletenessTest {
             "team_role_editor",
             "trust_category_zrp",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in ID.
+            "marketplace_specialist_model",
         ),
         "pt" to setOf(
             // "Hashtags"/"Media"/"GIFs" are identical Portuguese loanwords -
@@ -1127,6 +1133,8 @@ class LocalizationCompletenessTest {
             "trust_category_community",
             "trust_out_of_100",
             "trust_stat_posts",
+            // "Model" is the established technical/product noun with the same spelling in NL.
+            "marketplace_specialist_model",
         ),
         "pl" to setOf(
             // "Media" is the identical Polish loanword - Advanced Search
@@ -1165,6 +1173,8 @@ class LocalizationCompletenessTest {
             "shorts_title",
             "support_detail_status_label",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in PL.
+            "marketplace_specialist_model",
         ),
         "ro" to setOf(
             // "Live" is the established borrowed label for live broadcasts in this locale.
@@ -1232,6 +1242,8 @@ class LocalizationCompletenessTest {
             "support_detail_status_label",
             "transparency_hours_value",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in RO.
+            "marketplace_specialist_model",
         ),
         "cs" to setOf(
             // "Relevance" is the identical Czech word (used as a loanword
@@ -1261,6 +1273,8 @@ class LocalizationCompletenessTest {
             "team_col_role",
             "team_role",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in CS.
+            "marketplace_specialist_model",
         ),
         "hu" to setOf(
             // "Bank" is the same loanword in Hungarian banking terminology.
@@ -1425,6 +1439,8 @@ class LocalizationCompletenessTest {
             "support_detail_support_badge",
             "transparency_days_value",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in DA.
+            "marketplace_specialist_model",
         ),
         "hr" to setOf(
             // "Premium video" is the identical Croatian phrase - Task #4's
@@ -1462,6 +1478,8 @@ class LocalizationCompletenessTest {
             "transparency_days_value",
             "transparency_hours_value",
             "trust_out_of_100",
+            // "Model" is the established technical/product noun with the same spelling in HR.
+            "marketplace_specialist_model",
         ),
         "bg" to setOf(
             "admin_analytics_post_counts",
@@ -1591,6 +1609,8 @@ class LocalizationCompletenessTest {
             "admin_news_network_pilot",
             "admin_news_network_verify_failed",
             "admin_news_network_publication_meta",
+            // "Model" is the established technical/product noun with the same spelling in SR.
+            "marketplace_specialist_model",
         ),
         "bs" to setOf(
             // "Premium video" is the identical Bosnian phrase - Task #4's
@@ -1653,6 +1673,8 @@ class LocalizationCompletenessTest {
             "upgrade_request_bic_label",
             "upgrade_request_iban_label",
             "upgrade_request_method_paypal",
+            // "Model" is the established technical/product noun with the same spelling in BS.
+            "marketplace_specialist_model",
         ),
         "mk" to setOf(
             "admin_analytics_post_counts",
@@ -1747,6 +1769,8 @@ class LocalizationCompletenessTest {
             "admin_subscription_detail_field_interval",
             "admin_subscription_detail_interval_label",
             "admin_analytics_platform_web",
+            // "Model" is the established technical/product noun with the same spelling in SK.
+            "marketplace_specialist_model",
         ),
         "sl" to setOf(
             // "Premium video" is the identical Slovenian phrase - Task #4's
@@ -1772,6 +1796,8 @@ class LocalizationCompletenessTest {
             "admin_subscription_detail_field_status",
             "admin_subscription_detail_field_interval",
             "admin_subscription_detail_interval_label",
+            // "Model" is the established technical/product noun with the same spelling in SL.
+            "marketplace_specialist_model",
         ),
         "lt" to setOf(
             "music_duration_minutes",
@@ -1867,6 +1893,8 @@ class LocalizationCompletenessTest {
             "admin_news_network_publication_meta",
             "communities_create_hashtag_label",
             "admin_ads_budget",
+            // "Model" is the established technical/product noun with the same spelling in RM.
+            "marketplace_specialist_model",
         ),
         "bn" to setOf(
             // Format-only strings (numerals/symbols/emoji, no words to
