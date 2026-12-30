@@ -77,6 +77,31 @@ describe("GET /api/music/recommendations", () => {
     }));
   });
 
+
+  it("falls back to popular tracks when no personalized candidates match", async () => {
+    getServerSession.mockResolvedValue({ user: { id: "listener-with-no-matches" } });
+    musicHistoryFindMany.mockResolvedValue([
+      { track: { id: "played", artistId: "artist-missing", genre: "Unknown" } },
+    ]);
+    musicLikeFindMany.mockResolvedValue([]);
+    musicTrackFindMany
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([{ id: "popular-fallback", playCount: 25, likes: [] }]);
+
+    const response = await GET();
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.personalized).toBe(false);
+    expect(body.strategy).toBe("popular-catalogue-fallback");
+    expect(body.tracks[0]).toMatchObject({
+      id: "popular-fallback",
+      liked: false,
+      reason: "popular",
+    });
+    expect(musicTrackFindMany).toHaveBeenCalledTimes(2);
+  });
+
   it("uses the popular fallback when a listener has no history or likes", async () => {
     getServerSession.mockResolvedValue({ user: { id: "new-listener" } });
     musicHistoryFindMany.mockResolvedValue([]);
