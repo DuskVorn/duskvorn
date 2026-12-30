@@ -18,7 +18,7 @@ ANDROID_RES = ROOT / "android-native" / "app" / "src" / "main" / "res"
 IOS_RES = ROOT / "ios-native" / "DuskVorn" / "Resources"
 KEY = "marketplace.specialist.details"
 ANDROID_NAME = "marketplace_specialist_details"
-PATTERN = re.compile(r'^"' + re.escape(KEY) + r'"\s*=\s*"((?:[^"\\\\]|\\\\.)*)";', re.M)
+PATTERN = re.compile(r'^"' + re.escape(KEY) + r'"\s*=\s*"((?:[^"\\]|\\.)*)";', re.M)
 
 
 def decode_strings_value(raw: str) -> str:
