@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
-import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check } from "lucide-react";
+import { Heart, ListPlus, ListStart, Pause, Play, Trash2, FolderPlus, Check, Radio, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useMusicPlayer, type MusicTrack } from "./MusicPlayerProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { getMusicRadioLabel } from "@/lib/music-radio-copy";
 
 type MyPlaylist = { id: string; name: string };
 
@@ -19,6 +20,8 @@ function formatDuration(seconds?: number | null) {
 export default function TrackList({
   tracks,
   onLike,
+  onRadio,
+  radioLoadingFor,
   onRemove,
   removeLabel,
   showIndex = true,
@@ -29,6 +32,8 @@ export default function TrackList({
 }: {
   tracks: MusicTrack[];
   onLike?: (trackId: string) => void;
+  onRadio?: (track: MusicTrack) => void;
+  radioLoadingFor?: string | null;
   onRemove?: (trackId: string) => void;
   removeLabel?: string;
   showIndex?: boolean;
@@ -37,7 +42,8 @@ export default function TrackList({
   emptyTitle?: string;
   emptyDescription?: string;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const radioLabel = getMusicRadioLabel(language);
   const { current, playing, play, pause, addToQueue, playNext, clearQueue } = useMusicPlayer();
   const { data: session } = useSession();
   const [myPlaylists, setMyPlaylists] = useState<MyPlaylist[]>([]);
@@ -188,6 +194,23 @@ export default function TrackList({
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
+              {onRadio && (
+                <button
+                  type="button"
+                  onClick={() => onRadio(track)}
+                  disabled={radioLoadingFor === track.id}
+                  className="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center disabled:opacity-50"
+                  aria-label={radioLabel}
+                  title={radioLabel}
+                >
+                  {radioLoadingFor === track.id ? (
+                    <LoaderCircle className="w-4 h-4 text-duskvorn-red animate-spin" />
+                  ) : (
+                    <Radio className="w-4 h-4 text-gray-400" />
+                  )}
+                </button>
+              )}
+
               {onLike && (
                 <button
                   type="button"
