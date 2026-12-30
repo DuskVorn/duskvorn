@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Search, Shuffle, Play } from "lucide-react";
@@ -32,6 +32,7 @@ function MusicDiscoverPageInner() {
   const [loading, setLoading] = useState(true);
   const { play, addToQueue, clearQueue } = useMusicPlayer();
   const [radioLoadingFor, setRadioLoadingFor] = useState<string | null>(null);
+  const radioRequestLock = useRef(false);
 
   useEffect(() => {
     fetch("/api/music/genres")
@@ -75,7 +76,8 @@ function MusicDiscoverPageInner() {
   };
 
   const startRadio = async (seed: MusicTrack) => {
-    if (radioLoadingFor) return;
+    if (radioRequestLock.current) return;
+    radioRequestLock.current = true;
     setRadioLoadingFor(seed.id);
     try {
       const response = await fetch(`/api/music/radio?trackId=${encodeURIComponent(seed.id)}`, { cache: "no-store" });
@@ -88,6 +90,7 @@ function MusicDiscoverPageInner() {
     } catch {
       // Keep the current queue intact when radio cannot be loaded.
     } finally {
+      radioRequestLock.current = false;
       setRadioLoadingFor(null);
     }
   };
