@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { beforeEach, describe, it, expect, vi } from "vitest";
 
 const { getServerSession, musicTrackFindMany, musicHistoryFindMany, musicLikeFindMany, musicFollowFindMany } = vi.hoisted(() => ({
   getServerSession: vi.fn(),
@@ -21,6 +21,15 @@ vi.mock("@/lib/db", () => ({
 import { GET } from "../route";
 
 describe("GET /api/music/recommendations", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getServerSession.mockResolvedValue(null);
+    musicTrackFindMany.mockResolvedValue([]);
+    musicHistoryFindMany.mockResolvedValue([]);
+    musicLikeFindMany.mockResolvedValue([]);
+    musicFollowFindMany.mockResolvedValue([]);
+  });
+
   it("returns popular published tracks for anonymous listeners", async () => {
     getServerSession.mockResolvedValue(null);
     musicTrackFindMany.mockResolvedValue([{ id: "popular", playCount: 90 }]);
