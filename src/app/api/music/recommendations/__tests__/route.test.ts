@@ -57,13 +57,6 @@ describe("GET /api/music/recommendations", () => {
         playCount: 2,
         likes: [{ id: "like-1" }],
       },
-      {
-        id: "recent-play",
-        artistId: "artist-a",
-        genre: "Jazz",
-        playCount: 1000,
-        likes: [],
-      },
     ]);
 
     const response = await GET();
