@@ -32,7 +32,7 @@ visible but **not open source**: see [Licence and intellectual property](#licenc
 - [Messaging](#messaging)
 - [DuskVorn Live](#duskvorn-live)
 - [DuskVorn Music](#duskvorn-music)
-- [Creator Studio](#creator-studio)
+- [Professional Studio](#creator-studio)
 - [DuskVorn AI (temporarily unavailable)](#duskvorn-ai)
 - [Opportunities](#opportunities)
 - [Marketplace](#marketplace)
@@ -65,10 +65,10 @@ DuskVorn is built around a different philosophy:
 - Privacy is treated as a core product principle, not a settings page.
 - Communities need meaningful safety tools, not just a report button.
 - Users should have control over their content and their interactions.
-- Creators should have professional tools without degrading the experience
+- People should have professional tools without degrading the experience
   for everyone else.
 - Social networking should feel human, not algorithmically overwhelming.
-- One platform should bring people, creators, communities and content
+- One platform should bring people, professionals, communities and content
   together.
 
 DuskVorn is designed as a connected social ecosystem rather than another
@@ -240,7 +240,7 @@ implemented on Web, Android and iOS:
 - **Gifts**: an admin-defined `GiftDefinition` catalogue, a per-user
   coin wallet (`CoinWallet`), and server-authoritative, idempotent gift
   sends (`LiveGiftTransaction`) that debit the sender and credit the
-  recipient's `CreatorProfile` through the same platform-fee/charity-
+  recipient's `ProfessionalProfile` through the same platform-fee/charity-
   split rail `Tip` already uses. Coins are purchased with real on-chain
   USDC (verified the same way a `Tip` is) at a fixed peg; **there is no
   in-app coin-purchase flow on Android or iOS** (real-money top-up is
@@ -288,14 +288,14 @@ have actually published.
 
 ---
 
-## Creator Studio
+## Professional Studio
 
 Creator tooling is served from the same backend as the rest of the
 platform:
 
-- Creator profiles and a creator dashboard
+- Creator profiles and a professional dashboard
 - Analytics and audience insights
-- Content management and creator content controls
+- Content management and content management controls
 - Music artist capabilities
 - Tips, premium posts and withdrawal requests
 
@@ -323,15 +323,32 @@ them.
 
 ---
 
-## Marketplace
+## DuskVorn Market Plus
 
-A marketplace for discovering listings and connecting users directly:
-listings and listing details, discovery, favourites, seller listing
-management, and direct messaging between buyer and seller.
+DuskVorn Market Plus is the specialist marketplace area of DuskVorn. Its
+category model and listing forms cover four distinct verticals:
 
-**DuskVorn does not process marketplace payments.** Prices on a listing are
-informational; transactions are completed directly between users,
-off-platform.
+- **Automotive** - vehicle listings with specialist vehicle attributes.
+- **Real estate** - sale and rental listings with property characteristics.
+- **Diamonds and precious stones** - gemmological attributes and seller-
+  supplied certificate details.
+- **Private aviation** - aircraft sale, charter and empty-leg offer types,
+  with aircraft and operator information.
+
+The shared marketplace currently provides listing creation and details,
+discovery, favourites, seller listing management and direct buyer-seller
+messaging. Specialist listing data is persisted through the marketplace API.
+The specialist forms are being refined for responsive layout and complete
+49-language option coverage; the presence of a field does not imply that
+certificate authenticity, aircraft availability, property details or vehicle
+claims have been independently verified.
+
+**Certificate notice:** documents supplied by a seller are not verified
+until checked with an authorized issuing source.
+
+**Payments:** DuskVorn does not currently process marketplace payments.
+Listing prices are informational and transactions are completed directly
+between users, off-platform.
 
 ---
 
@@ -829,7 +846,7 @@ Certain crypto-payment surfaces (tips, the crypto plan-upgrade flow,
 premium-post purchase) are disabled inside the
 native apps, conservatively, to stay within Apple and Google store payment
 policy. The restriction is applied both by hiding the triggering UI and by
-rejecting the request server-side. Marketplace and creator withdrawals are
+rejecting the request server-side. Marketplace and professional withdrawals are
 not restricted, because Marketplace never processes a payment and a
 withdrawal is a payout rather than a purchase.
 
@@ -876,7 +893,7 @@ Direction, not a delivery commitment. Dates are not promised.
   them.
 - Complete the blocked backend capabilities the native clients need.
 - Extend Trust & Safety tooling and the public transparency reporting.
-- Broaden DuskVorn Music, Creator Studio and Opportunities.
+- Broaden DuskVorn Music, Professional Studio and Opportunities.
 - Continue expanding localization coverage beyond the current 49
   languages as new markets are prioritized.
 - Configure a LiveKit Egress storage bucket (S3/GCS/Azure) so DuskVorn Live
@@ -888,9 +905,12 @@ Direction, not a delivery commitment. Dates are not promised.
 
 ## Repository status
 
+> **Status verified at commit `4837ea490ee1671e3b64093c990686ace822f3df` (30 December 2026).** This records the source state only; it is not a claim that every platform build or every specialist translation has passed validation.
+
 - The web application is the most complete client and is deployed on\nRailway.
-- The native Android and iOS applications are under active development and
-  are not released.
+- The native Android and iOS applications remain under active development
+  and are not released. Their CI builds and feature parity must be verified
+  independently; a cancelled build is not a successful build.
 - The API in `src/app/api/**` is the shared contract for every client. It
   is internal to DuskVorn and is not offered as a public API.
 - `main` is the source of truth. Development happens on branches and is
