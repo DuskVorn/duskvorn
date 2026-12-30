@@ -109,6 +109,29 @@ export async function GET() {
     },
   });
 
+  if (!candidates.length) {
+    const fallbackTracks = await prisma.musicTrack.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: [{ playCount: "desc" }, { createdAt: "desc" }],
+      take: 20,
+      include: {
+        artist: true,
+        album: true,
+        likes: { where: { userId }, select: { id: true } },
+      },
+    });
+    return NextResponse.json({
+      personalized: false,
+      strategy: "popular-catalogue-fallback",
+      tracks: fallbackTracks.map((track) => ({
+        ...track,
+        liked: track.likes.length > 0,
+        likes: undefined,
+        reason: "popular",
+      })),
+    });
+  }
+
   const ranked = candidates
     .map((track) => {
       const artistScore = artistWeights.get(track.artistId) ?? 0;
