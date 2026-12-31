@@ -71,7 +71,7 @@ const FAKE_METERED_RESPONSE = [
 describe("GET /api/turn-credentials", () => {
   beforeEach(() => {
     getServerSession.mockReset();
-    process.env.METERED_APP_NAME = "zrp-test-app";
+    process.env.METERED_APP_NAME = "duskvorn-test-app";
     process.env.METERED_API_KEY = "test-metered-api-key-not-real";
     global.fetch = vi.fn(async () =>
       new Response(JSON.stringify(FAKE_METERED_RESPONSE), { status: 200 })
