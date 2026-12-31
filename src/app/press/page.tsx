@@ -430,7 +430,7 @@ export default function PressKitPage() {
                   href="mailto:press@duskvorn.com"
                   className="font-inter font-semibold hover:underline"
                 >
-                  media@duskvorn.com
+                  press@duskvorn.com
                 </a>
 
               </div>
