@@ -151,7 +151,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
 
 
 def normalize_value(raw: str) -> tuple[str, dict[str, int]]:
-    raw = re.sub(r"(?i)(?<=@)" + re.escape(LEGACY) + r"\.one\b", "duskvorn.com", raw)
+    raw = re.sub(r"(?i)(?<=@)" + re.escape(LEGACY) + r"\.one", "duskvorn.com", raw)
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     output: list[str] = []
     cursor = 0
