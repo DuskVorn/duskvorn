@@ -249,7 +249,7 @@ export default function PrivacyPage() {
 
                     <ContactCard
                       title={t("privacy.controller.generalSupport")}
-                      email="legal@duskvorn.com"
+                      email="contact@duskvorn.com"
                     />
 
                   </div>
