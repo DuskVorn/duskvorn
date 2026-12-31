@@ -56,7 +56,7 @@ Beyond the obsolete database-recovery script/runbook and retired FAQ/catalog ent
 ## Remaining audit work
 
 1. Run the dedicated 49-locale cleanup workflow and confirm it is idempotent.
-2. Run the tracked-file naming scan, TypeScript, translation completeness, unit/integration tests, Android debug/release builds, and iOS static/native builds.
+2. Run TypeScript, translation completeness, unit/integration tests, Android debug/release builds, and iOS static/native builds.
 3. Re-run npm audit after pruning the 40 orphaned lockfile entries; prioritize remaining critical/high advisories and upgrade only compatible, tested dependency ranges.
 4. Continue the file-level reference audit across route handlers, services, platform-specific screens, generated resources, and build configuration; identify truly unreachable modules with import/route/test evidence.
 5. Review dependency usage before removing any package from `package.json` or either native dependency manifest.
