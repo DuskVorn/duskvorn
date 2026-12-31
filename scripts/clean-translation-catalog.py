@@ -43,8 +43,11 @@ URL = re.compile(r"(?i)https?://(?:www\.)?" + re.escape(LEGACY) + r"\.one")
 BARE_DOMAIN = re.compile(
     r"(?i)(?<![A-Z0-9._%+@-])(?:www\.)?" + re.escape(LEGACY) + r"\.one(?=/|\b)"
 )
+LEGACY_POSSESSIVE = re.compile(
+    r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"s(?![A-Z0-9_])"
+)
 BRAND = re.compile(
-    r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"(?=-native\b|\b)"
+    r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"(?=-native\b|(?![A-Z0-9_]))"
 )
 DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 
@@ -141,6 +144,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
         return "www.duskvorn.com"
 
     value = BARE_DOMAIN.sub(replace_domain, value)
+    value = LEGACY_POSSESSIVE.sub("DuskVorns", value)
 
     def replace_brand(match: re.Match[str]) -> str:
         counts["brand_words"] += 1
