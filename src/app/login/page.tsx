@@ -238,7 +238,7 @@ export default function LoginPage() {
             {isBannedError && (
               <div className="mt-2">
                 <a
-                  href="mailto:support@duskvorn.com?subject=Account%20Ban%20Appeal"
+                  href="mailto:contact@duskvorn.com?subject=Account%20Ban%20Appeal"
                   className="text-sm font-medium text-duskvorn-darkRed underline hover:text-duskvorn-red dark:text-duskvorn-red dark:hover:text-red-300"
                 >
                   {t("auth.contactSupport")}
