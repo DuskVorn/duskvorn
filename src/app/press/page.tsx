@@ -422,9 +422,12 @@ export default function PressKitPage() {
                   {t("press.emailLabel")}
                 </div>
 
-                <div className="font-inter font-semibold">
+                <a
+                  href="mailto:media@duskvorn.com"
+                  className="font-inter font-semibold hover:underline"
+                >
                   media@duskvorn.com
-                </div>
+                </a>
 
               </div>
 
