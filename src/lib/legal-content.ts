@@ -334,7 +334,7 @@ export const TERMS_CONFIG: PageConfig = {
         P("terms.disputes.p1Prefix", "terms.disputes.p1Bold", "terms.disputes.p1Suffix"),
         P("terms.disputes.p2"),
         BULLETS(["terms.disputes.item1"], ["terms.disputes.item2"], ["terms.disputes.item3"]),
-        P("terms.disputes.contactPrefix", "support@duskvorn.com", "terms.disputes.contactSuffix"),
+        P("terms.disputes.contactPrefix", "contact@duskvorn.com", "terms.disputes.contactSuffix"),
       ],
     },
     {
@@ -395,8 +395,8 @@ export const TERMS_CONFIG: PageConfig = {
       body: [
         P("terms.contact.p1"),
         CARDS(
-          card(["terms.contact.generalSupport"], undefined, ["support@duskvorn.com"]),
-          card(["terms.contact.privacyInquiries"], undefined, ["privacy@duskvorn.com"])
+          card(["terms.contact.generalSupport"], undefined, ["contact@duskvorn.com"]),
+          card(["terms.contact.privacyInquiries"], undefined, ["legal@duskvorn.com"])
         ),
         P("terms.contact.p2"),
       ],
@@ -429,8 +429,8 @@ export const PRIVACY_CONFIG: PageConfig = {
       body: [
         P("privacy.controller.p1Bold", "privacy.controller.p1Suffix"),
         CARDS(
-          card(["privacy.controller.privacyInquiries"], undefined, ["privacy@duskvorn.com"]),
-          card(["privacy.controller.generalSupport"], undefined, ["support@duskvorn.com"])
+          card(["privacy.controller.privacyInquiries"], undefined, ["legal@duskvorn.com"]),
+          card(["privacy.controller.generalSupport"], undefined, ["contact@duskvorn.com"])
         ),
         CALLOUT("privacy.controller.calloutBold", "privacy.controller.calloutText"),
       ],
@@ -546,7 +546,7 @@ export const PRIVACY_CONFIG: PageConfig = {
           card(["privacy.rights.withdrawTitle"], ["privacy.rights.withdrawText"]),
           card(["privacy.rights.complaintTitle"], ["privacy.rights.complaintText"])
         ),
-        P("privacy.rights.contactPrefix", "privacy@duskvorn.com", "privacy.rights.contactSuffix"),
+        P("privacy.rights.contactPrefix", "legal@duskvorn.com", "privacy.rights.contactSuffix"),
       ],
     },
     {
@@ -568,7 +568,7 @@ export const PRIVACY_CONFIG: PageConfig = {
       id: "children",
       number: "12",
       title: ["privacy.h.children"],
-      body: [P("privacy.children.p1"), P("privacy.children.p2Prefix", "privacy@duskvorn.com", ".")],
+      body: [P("privacy.children.p1"), P("privacy.children.p2Prefix", "legal@duskvorn.com", ".")],
     },
     {
       id: "moderation",
@@ -621,8 +621,8 @@ export const PRIVACY_CONFIG: PageConfig = {
       body: [
         P("privacy.contact.p1"),
         CARDS(
-          card(["privacy.contact.privacyLabel"], undefined, ["privacy@duskvorn.com"]),
-          card(["privacy.contact.supportLabel"], undefined, ["support@duskvorn.com"])
+          card(["privacy.contact.privacyLabel"], undefined, ["legal@duskvorn.com"]),
+          card(["privacy.contact.supportLabel"], undefined, ["contact@duskvorn.com"])
         ),
         P("privacy.contact.p2"),
       ],
@@ -941,7 +941,7 @@ export const CONTACT_CONFIG: PageConfig = {
     {
       id: "general-support",
       title: ["contact.generalSupport"],
-      body: [P("contact.generalSupportDesc"), CARDS(card([], undefined, ["support@duskvorn.com"]))],
+      body: [P("contact.generalSupportDesc"), CARDS(card([], undefined, ["contact@duskvorn.com"]))],
     },
     {
       id: "report-issue",
@@ -1042,7 +1042,7 @@ export const ABOUT_CONFIG: PageConfig = {
 };
 
 // ─── Careers (src/app/careers/page.tsx) ───────────────────────────────────
-// The hero's own two CTAs (mailto:careers@duskvorn.com, a link back to
+// The hero's own two CTAs (mailto:info@duskvorn.com, a link back to
 // /about) and the closing section's mailto button aren't reproduced as
 // tappable actions - matching CONTACT_CONFIG's own precedent, every
 // address here is plain informational text (LegalCardView's `meta`
@@ -1069,7 +1069,7 @@ export const CAREERS_CONFIG: PageConfig = {
       title: ["careers.openPositionsHeading"],
       body: [
         CARDS(
-          card(["careers.noOpenRolesTitle"], ["careers.noOpenRolesDesc"], ["careers@duskvorn.com"]),
+          card(["careers.noOpenRolesTitle"], ["careers.noOpenRolesDesc"], ["info@duskvorn.com"]),
         ),
       ],
     },
@@ -1088,7 +1088,7 @@ export const CAREERS_CONFIG: PageConfig = {
     {
       id: "closing",
       title: ["careers.closingTitle"],
-      body: [P("careers.closingDesc"), CARDS(card([], undefined, ["careers@duskvorn.com"]))],
+      body: [P("careers.closingDesc"), CARDS(card([], undefined, ["info@duskvorn.com"]))],
     },
   ],
 };
@@ -1373,7 +1373,7 @@ export const HELP_CONFIG: PageConfig = {
           card(["help.support.step2Title"], ["help.support.step2Text"]),
           card(["help.support.step3Title"], ["help.support.step3Text"])
         ),
-        CARDS(card(["help.support.openSupportBtn"], undefined, ["support@duskvorn.com"])),
+        CARDS(card(["help.support.openSupportBtn"], undefined, ["contact@duskvorn.com"])),
       ],
     },
     {
@@ -1662,7 +1662,7 @@ export const PRESS_CONFIG: PageConfig = {
       title: ["press.pressContactHeading"],
       body: [
         CARDS(
-          card(["press.emailLabel"], undefined, ["press@duskvorn.com"]),
+          card(["press.emailLabel"], undefined, ["media@duskvorn.com"]),
           card(["press.websiteLabel"], undefined, ["duskvorn.com"])
         ),
         P("press.mediaInquiriesNote"),
@@ -1842,7 +1842,7 @@ export const INVESTORS_CONFIG: PageConfig = {
       title: ["investors.cta.heading"],
       body: [
         P("investors.cta.body"),
-        CARDS(card([], undefined, ["investors@duskvorn.com"])),
+        CARDS(card([], undefined, ["business@duskvorn.com"])),
       ],
     },
     {
