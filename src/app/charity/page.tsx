@@ -60,21 +60,21 @@ export default function CharityPage() {
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl shadow-sm border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
-              <div className="text-4xl mb-4">💰</div>
+              <div className="mb-4 flex justify-center"><Image src="/charity/icons/profits.svg" alt="" aria-hidden="true" width={64} height={64} className="h-16 w-16 object-contain" /></div>
               <h3 className="text-xl font-semibold text-duskvorn-charcoal dark:text-white font-orbitron">{t("charity.step1Title")}</h3>
               <p className="mt-2 text-duskvorn-charcoal/80 dark:text-white/70 font-inter">
                 {t("charity.step1Desc")} <strong className="text-duskvorn-red">{t("charity.step1Bold")}</strong> {t("charity.step1DescEnd")}
               </p>
             </div>
             <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl shadow-sm border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
-              <div className="text-4xl mb-4">⚖️</div>
+              <div className="mb-4 flex justify-center"><Image src="/charity/icons/allocation.svg" alt="" aria-hidden="true" width={64} height={64} className="h-16 w-16 object-contain" /></div>
               <h3 className="text-xl font-semibold text-duskvorn-charcoal dark:text-white font-orbitron">{t("charity.step2Title")}</h3>
               <p className="mt-2 text-duskvorn-charcoal/80 dark:text-white/70 font-inter">
                 {t("charity.step2Desc")} <strong className="text-duskvorn-red">{t("charity.step2Bold")}</strong>.
               </p>
             </div>
             <div className="text-center p-6 bg-duskvorn-silver/20 dark:bg-duskvorn-charcoal/50 rounded-xl shadow-sm border border-duskvorn-silver/30 dark:border-duskvorn-charcoal">
-              <div className="text-4xl mb-4">🤝</div>
+              <div className="mb-4 flex justify-center"><Image src="/charity/icons/impact.svg" alt="" aria-hidden="true" width={64} height={64} className="h-16 w-16 object-contain" /></div>
               <h3 className="text-xl font-semibold text-duskvorn-charcoal dark:text-white font-orbitron">{t("charity.step3Title")}</h3>
               <p className="mt-2 text-duskvorn-charcoal/80 dark:text-white/70 font-inter">
                 {t("charity.step3Desc")}
