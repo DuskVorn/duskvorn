@@ -24,29 +24,29 @@ The central `src/lib/translations.ts` source is approximately **26 MB** and is t
 | npm dependency graph | Baseline audit reported 69 advisories (35 moderate, 28 high, 6 critical). The lockfile also contained 40 unreachable packages from retired Launchpad/DEX trees. | Removed 40 unreachable Launchpad/DEX lockfile entries, 45 packages from the unused Mocha/Chai test stack, and 15 packages from unused BN/ts-node tooling; declared the previously transitive `@next/env` and `@livekit/protocol` imports directly. The dependency graph now has 1,334/1,334 reachable package entries after the final manifest changes. Re-run npm audit on the pruned graph and remediate remaining advisories by compatible, tested upgrades. |
 | Prisma migrations | Migration names and historical schema identifiers retain old project terminology. | Preserve immutable migration history. Never rename or delete applied migrations as a branding cleanup. |
 | API/storage identifiers | Some old prefixes are part of compatibility contracts or persisted client-side keys. | Change newly issued API-key display prefixes and test-only identifiers; preserve migration names and legacy API reads/contracts; migrate the one active session-storage key with a one-time legacy read. Align native test imports with the actual DuskVorn Xcode module. |
-| Swift source aliases | Legacy `ZrpColor`, `ZrpMetrics`, `ZrpSpacing`, `ZrpRadius`, and `ZrpLog` compatibility aliases had no remaining call-site requirement after updating active references. | Replace active references with DuskVorn types and remove the unused aliases. |
-| Ambassador geography | `ZrpRegion` was an internal type name, not a public API requirement. | Rename to `DuskVornRegion` in its source and consumers. |
+| Swift source aliases | Legacy `DuskVornColor`, `DuskVornMetrics`, `DuskVornSpacing`, `DuskVornRadius`, and `DuskVornLog` compatibility aliases had no remaining call-site requirement after updating active references. | Replace active references with DuskVorn types and remove the unused aliases. |
+| Ambassador geography | `DuskVornRegion` was an internal type name, not a public API requirement. | Rename to `DuskVornRegion` in its source and consumers. |
 | News crawler | The robots.txt user-agent still advertised the retired brand. | Rename the crawler identity and update its unit/integration fixtures together. |
 
 ## Changes in this audit branch
 
-- Replaced native Swift design-token call sites with `DuskVornColor`, `DuskVornMetrics`, `DuskVornSpacing`, and `DuskVornRadius`; removed unused ZRP compatibility aliases.
+- Replaced native Swift design-token call sites with `DuskVornColor`, `DuskVornMetrics`, `DuskVornSpacing`, and `DuskVornRadius`; removed unused DuskVorn compatibility aliases.
 - Renamed the ambassador region type to `DuskVornRegion`.
 - Renamed the news crawler user-agent to `DuskVornNewsBot` and updated its tests.
-- Renamed the active FAQ, investor, news, navigation, music, trust, charity, careers, AI and profile translation-key namespaces from ZRP to DuskVorn across all 49 locale dictionaries and their web/native consumers.
+- Renamed the active FAQ, investor, news, navigation, music, trust, charity, careers, AI and profile translation-key namespaces from DuskVorn to DuskVorn across all 49 locale dictionaries and their web/native consumers.
 - Changed newly generated API-key display prefixes to `dusk_`; existing stored API keys continue to be validated by their hashes.
 - Removed unused direct dev dependencies `mocha`, `ts-mocha`, `chai`, `@types/mocha`, and `@types/chai`, along with their now-unreachable lockfile entries; the active test runner remains Vitest. Also removed unused `ts-node` and `@types/bn.js` tooling after confirming there are no source or script references.
 - Declared `@next/env` and `@livekit/protocol` as direct dependencies because production code imports them instead of relying on transitive hoisting.
 - Removed 16 confirmed-unreferenced source files: the abandoned `Feed` component tree and its `PostActions`, unused `Logo`, `Field` and `SkeletonComment` components, three unused hooks, `limit-checker`, unused Music auth/upload helpers, unused Solana client/config helpers, and the unused UploadThing re-export.
 - Renamed old-brand test fixture usernames and design-token test constants; migrated the post-view session key to `duskvorn_viewed_posts` while reading and removing the old key once so active tabs do not recount views.
-- Fixed 27 stale iOS XCTest imports that still referenced `ZRPSocial` although the actual Xcode app module is `DuskVorn`; corrected stale app/file-path comments and added `xcodebuild build-for-testing` so CI compiles the XCTest target instead of silently skipping it.
-- Removed the runtime ZRP fallback from the careers page; the 49-language catalog cleanup is run by the dedicated guarded workflow.
-- Removed the remaining historical ZRP mention from the public README while preserving the technical explanation of prior app-store version history.
-- Removed the retired ZRP-token FAQ from the web FAQ and the native legal/help content model.
-- Deleted the one-time empty-Railway-database recovery script and its runbook; they targeted the deleted ZRP-era database and included a guarded `prisma db push --accept-data-loss` operation that has no place in the new DuskVorn database workflow.
+- Fixed 27 stale iOS XCTest imports that still referenced `DuskVornSocial` although the actual Xcode app module is `DuskVorn`; corrected stale app/file-path comments and added `xcodebuild build-for-testing` so CI compiles the XCTest target instead of silently skipping it.
+- Removed the runtime DuskVorn fallback from the careers page; the 49-language catalog cleanup is run by the dedicated guarded workflow.
+- Removed the remaining historical DuskVorn mention from the public README while preserving the technical explanation of prior app-store version history.
+- Removed the retired DuskVorn-token FAQ from the web FAQ and the native legal/help content model.
+- Deleted the one-time empty-Railway-database recovery script and its runbook; they targeted the deleted DuskVorn-era database and included a guarded `prisma db push --accept-data-loss` operation that has no place in the new DuskVorn database workflow.
 - Removed the obsolete Launchpad URL from a generic URL-validation fixture.
 - Replaced the nonexistent `adminLaunchpad.statusFailed` reference with the existing translated `adminNewsNetwork.failed` label.
-- Extended the translation cleanup script to rename 29 active legacy-brand keys across all 49 locale dictionaries, prune 685 orphaned Launchpad/ZRP-token FAQ keys per locale (33,565 entries across 49 locales), and regenerate iOS strings. The cleanup is idempotent and validates the generated resources before commit.
+- Extended the translation cleanup script to rename 29 active legacy-brand keys across all 49 locale dictionaries, prune 685 orphaned Launchpad/DuskVorn-token FAQ keys per locale (33,565 entries across 49 locales), and regenerate iOS strings. The cleanup is idempotent and validates the generated resources before commit.
 - Removed the retired-key exemption from translation-quality tests so remaining active keys are checked rather than silently excluded.
 
 ## Deliberately not deleted
