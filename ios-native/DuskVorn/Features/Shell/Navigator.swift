@@ -153,7 +153,7 @@ enum Route: Hashable {
     case team
     case apiKeys
     /// The staff admin console - phase 1: Users, Reports, Appeals, Posts.
-    /// See `ZrpMenuView`'s doc comment for why this entry point exists now
+    /// See `DuskVornAdminMenuView`'s doc comment for why this entry point exists now
     /// and what still doesn't.
     case adminHome
     case adminUsers
