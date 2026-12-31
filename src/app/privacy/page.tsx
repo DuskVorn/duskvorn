@@ -276,43 +276,43 @@ export default function PrivacyPage() {
                   <div className="grid md:grid-cols-2 gap-4">
 
                     <DataCard
-                      icon="👤"
+                      icon="/privacy/icons/account.svg"
                       title={t("privacy.dataCollected.accountTitle")}
                       text={t("privacy.dataCollected.accountText")}
                     />
 
                     <DataCard
-                      icon="📝"
+                      icon="/privacy/icons/profile.svg"
                       title={t("privacy.dataCollected.profileTitle")}
                       text={t("privacy.dataCollected.profileText")}
                     />
 
                     <DataCard
-                      icon="📱"
+                      icon="/privacy/icons/content.svg"
                       title={t("privacy.dataCollected.contentTitle")}
                       text={t("privacy.dataCollected.contentText")}
                     />
 
                     <DataCard
-                      icon="💬"
+                      icon="/privacy/icons/interactions.svg"
                       title={t("privacy.dataCollected.interactionsTitle")}
                       text={t("privacy.dataCollected.interactionsText")}
                     />
 
                     <DataCard
-                      icon="🛡️"
+                      icon="/privacy/icons/security.svg"
                       title={t("privacy.dataCollected.deviceTitle")}
                       text={t("privacy.dataCollected.deviceText")}
                     />
 
                     <DataCard
-                      icon="🍪"
+                      icon="/privacy/icons/cookies.svg"
                       title={t("privacy.dataCollected.cookiesTitle")}
                       text={t("privacy.dataCollected.cookiesText")}
                     />
 
                     <DataCard
-                      icon="🔗"
+                      icon="/privacy/icons/wallet.svg"
                       title={t("privacy.dataCollected.walletTitle")}
                       text={t("privacy.dataCollected.walletText")}
                     />
@@ -1051,8 +1051,15 @@ function DataCard({
   return (
     <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
-      <div className="text-2xl mb-3">
-        {icon}
+      <div className="mb-3 flex h-12 w-12 items-center justify-center">
+        <Image
+          src={icon}
+          alt=""
+          aria-hidden="true"
+          width={48}
+          height={48}
+          className="h-12 w-12 object-contain"
+        />
       </div>
 
       <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
