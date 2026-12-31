@@ -118,7 +118,7 @@ export function MusicPlayerProvider({
 
   /*
    * Create one persistent audio element.
-   * This allows playback to continue while navigating around ZRP.
+   * This allows playback to continue while navigating around DuskVorn.
    */
   useEffect(() => {
     const audio = new Audio();
