@@ -1577,14 +1577,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "What does DuskVorn plan to build next?",
     "investors.faq.a9": "See the Roadmap section above. In short: continued platform hardening, expansion of DuskVorn PLAY's game catalogue, and further build-out of the creator and business tools already live.",
     "investors.faq.q10": "How can investors contact DuskVorn?",
-    "investors.faq.a10": "Email investors@zrp.one. We respond to genuine investor and strategic-partner inquiries directly.",
+    "investors.faq.a10": "Email investors@duskvorn.com. We respond to genuine investor and strategic-partner inquiries directly.",
     "investors.legal.disclaimer": "Information on this page is provided for general informational purposes only and does not constitute an offer, solicitation, investment recommendation, or guarantee of financial returns. DuskVorn does not publish revenue, valuation, or profitability figures, and this page makes no such claims. Any investment opportunity will be subject to applicable legal and regulatory requirements and will require its own diligence, documentation, and legal review, which is not represented as complete by this page.",
     "investors.closing.quote": "“One world. One community. One DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Press Kit",
     "press.heroSubtitle": "Media resources, brand assets, and key information about DuskVorn.",
     "press.versionBadge": "📅 Version 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Overview",
     "press.overviewIntro": "is a European, Swiss-hosted social media platform built on three pillars:",
     "press.pillar1Title": "Freedom of Speech",
@@ -4726,12 +4726,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Action failed",
     "adminSubscriptionDetail.somethingWrong": "Something went wrong",
     "adminSubscriptionDetail.loadFailed": "Failed to load subscription detail",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "You need to be in this room to do that.",
     "liveRoom.errBlocked": "You can't interact with this host.",
     "liveRoom.errNotLive": "This room isn't live right now.",
     "liveRoom.errRateLimited": "You're going too fast. Try again in a moment.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Send a gift",
     "liveGifts.coins": "{n} coins",
     "liveGifts.empty": "No gifts are available right now.",
@@ -4743,7 +4743,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "This gift has already been sent.",
     "liveGifts.received": "Gifts received",
     "liveGifts.receivedEmpty": "No gifts received yet.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Live chat",
     "liveChat.placeholder": "Say something…",
     "liveChat.errMuted": "You've been muted in this room's chat.",
@@ -4753,12 +4753,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} seconds",
     "liveChat.muteUser": "Mute in chat",
     "liveChat.unmuteUser": "Unmute in chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Remind me",
     "liveReminders.reminderSet": "Reminder set",
     "liveReminders.scheduledFor": "Scheduled for {time}",
     "liveReminders.errNotScheduled": "This room has already started or ended.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Replays",
     "liveReplay.empty": "No replays yet.",
     "liveReplay.start": "Start recording",
@@ -6418,14 +6418,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Que prévoit de développer DuskVorn ensuite ?",
     "investors.faq.a9": "Voir la section Feuille de route ci-dessus. En résumé : renforcement continu de la plateforme, extension du catalogue de jeux de DuskVorn PLAY, et poursuite du développement des outils créateurs et entreprises déjà en exploitation.",
     "investors.faq.q10": "Comment les investisseurs peuvent-ils contacter DuskVorn ?",
-    "investors.faq.a10": "Envoyez un e-mail à investors@zrp.one. Nous répondons directement aux demandes authentiques d'investisseurs et de partenaires stratégiques.",
+    "investors.faq.a10": "Envoyez un e-mail à investors@duskvorn.com. Nous répondons directement aux demandes authentiques d'investisseurs et de partenaires stratégiques.",
     "investors.legal.disclaimer": "Les informations figurant sur cette page sont fournies à titre purement informatif et ne constituent ni une offre, ni une sollicitation, ni une recommandation d'investissement, ni une garantie de rendement financier. DuskVorn ne publie pas de chiffres de revenus, de valorisation ou de rentabilité, et cette page ne formule aucune affirmation de ce type. Toute opportunité d'investissement sera soumise aux exigences légales et réglementaires applicables et nécessitera sa propre diligence, sa propre documentation et son propre examen juridique, dont l'exhaustivité n'est pas représentée par cette page.",
     "investors.closing.quote": "« Un monde. Une communauté. Un seul DuskVorn. »",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit presse",
     "press.heroSubtitle": "Ressources médias, éléments de marque et informations clés sur DuskVorn.",
     "press.versionBadge": "📅 Version 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Aperçu",
     "press.overviewIntro": "est une plateforme de réseau social européenne hébergée en Suisse, construite sur trois piliers :",
     "press.pillar1Title": "Liberté d'expression",
@@ -9553,12 +9553,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Échec de l'action",
     "adminSubscriptionDetail.somethingWrong": "Une erreur est survenue",
     "adminSubscriptionDetail.loadFailed": "Échec du chargement du détail de l'abonnement",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Vous devez être dans ce salon pour faire cela.",
     "liveRoom.errBlocked": "Vous ne pouvez pas interagir avec cet hôte.",
     "liveRoom.errNotLive": "Ce salon n'est pas en direct pour le moment.",
     "liveRoom.errRateLimited": "Vous allez trop vite. Réessayez dans un instant.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Envoyer un cadeau",
     "liveGifts.coins": "{n} pièces",
     "liveGifts.empty": "Aucun cadeau n'est disponible pour le moment.",
@@ -9570,7 +9570,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Ce cadeau a déjà été envoyé.",
     "liveGifts.received": "Cadeaux reçus",
     "liveGifts.receivedEmpty": "Aucun cadeau reçu pour le moment.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat en direct",
     "liveChat.placeholder": "Dites quelque chose…",
     "liveChat.errMuted": "Vous avez été réduit au silence dans le chat de ce salon.",
@@ -9580,12 +9580,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} secondes",
     "liveChat.muteUser": "Réduire au silence dans le chat",
     "liveChat.unmuteUser": "Réautoriser dans le chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Me le rappeler",
     "liveReminders.reminderSet": "Rappel activé",
     "liveReminders.scheduledFor": "Prévu le {time}",
     "liveReminders.errNotScheduled": "Ce salon a déjà commencé ou est terminé.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Rediffusions",
     "liveReplay.empty": "Aucune rediffusion pour le moment.",
     "liveReplay.start": "Démarrer l'enregistrement",
@@ -11245,14 +11245,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Was plant DuskVorn als Nächstes zu entwickeln?",
     "investors.faq.a9": "Siehe Abschnitt Roadmap oben. Kurz zusammengefasst: fortlaufende Härtung der Plattform, Erweiterung des Spielekatalogs von DuskVorn PLAY sowie weiterer Ausbau der bereits live verfügbaren Creator- und Business-Tools.",
     "investors.faq.q10": "Wie können Investoren DuskVorn kontaktieren?",
-    "investors.faq.a10": "Per E-Mail an investors@zrp.one. Wir beantworten echte Anfragen von Investoren und strategischen Partnern direkt.",
+    "investors.faq.a10": "Per E-Mail an investors@duskvorn.com. Wir beantworten echte Anfragen von Investoren und strategischen Partnern direkt.",
     "investors.legal.disclaimer": "Die Informationen auf dieser Seite dienen ausschließlich allgemeinen Informationszwecken und stellen weder ein Angebot noch eine Aufforderung, eine Anlageempfehlung oder eine Garantie für finanzielle Erträge dar. DuskVorn veröffentlicht keine Umsatz-, Bewertungs- oder Rentabilitätszahlen, und diese Seite erhebt keine solchen Ansprüche. Jede Investitionsmöglichkeit unterliegt den anwendbaren rechtlichen und regulatorischen Anforderungen und erfordert eine eigene Prüfung, Dokumentation und rechtliche Begutachtung, deren Vollständigkeit durch diese Seite nicht dargestellt wird.",
     "investors.closing.quote": "„Eine Welt. Eine Gemeinschaft. Ein DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Presse-Kit",
     "press.heroSubtitle": "Medienressourcen, Markenmaterial und wichtige Informationen über DuskVorn.",
     "press.versionBadge": "📅 Version 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Überblick",
     "press.overviewIntro": "ist eine europäische, in der Schweiz gehostete Social-Media-Plattform, die auf drei Säulen basiert:",
     "press.pillar1Title": "Meinungsfreiheit",
@@ -14380,12 +14380,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Aktion fehlgeschlagen",
     "adminSubscriptionDetail.somethingWrong": "Etwas ist schiefgelaufen",
     "adminSubscriptionDetail.loadFailed": "Abonnementdetails konnten nicht geladen werden",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Dafür musst du in diesem Raum sein.",
     "liveRoom.errBlocked": "Du kannst mit diesem Gastgeber nicht interagieren.",
     "liveRoom.errNotLive": "Dieser Raum ist gerade nicht live.",
     "liveRoom.errRateLimited": "Du bist zu schnell. Versuch es gleich noch einmal.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Geschenk senden",
     "liveGifts.coins": "{n} Münzen",
     "liveGifts.empty": "Gerade sind keine Geschenke verfügbar.",
@@ -14397,7 +14397,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Dieses Geschenk wurde bereits gesendet.",
     "liveGifts.received": "Erhaltene Geschenke",
     "liveGifts.receivedEmpty": "Noch keine Geschenke erhalten.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Live-Chat",
     "liveChat.placeholder": "Schreib etwas …",
     "liveChat.errMuted": "Du wurdest im Chat dieses Raums stummgeschaltet.",
@@ -14407,12 +14407,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} Sekunden",
     "liveChat.muteUser": "Im Chat stummschalten",
     "liveChat.unmuteUser": "Stummschaltung im Chat aufheben",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Erinnere mich",
     "liveReminders.reminderSet": "Erinnerung aktiv",
     "liveReminders.scheduledFor": "Geplant für {time}",
     "liveReminders.errNotScheduled": "Dieser Raum hat bereits begonnen oder ist beendet.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Aufzeichnungen",
     "liveReplay.empty": "Noch keine Aufzeichnungen.",
     "liveReplay.start": "Aufnahme starten",
@@ -16072,14 +16072,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Cosa prevede di sviluppare DuskVorn in futuro?",
     "investors.faq.a9": "Vedi la sezione Roadmap sopra. In sintesi: continuo rafforzamento della piattaforma, espansione del catalogo di giochi di DuskVorn PLAY, e ulteriore sviluppo degli strumenti per creator e aziende già operativi.",
     "investors.faq.q10": "Come possono gli investitori contattare DuskVorn?",
-    "investors.faq.a10": "Scrivi a investors@zrp.one. Rispondiamo direttamente alle richieste autentiche di investitori e partner strategici.",
+    "investors.faq.a10": "Scrivi a investors@duskvorn.com. Rispondiamo direttamente alle richieste autentiche di investitori e partner strategici.",
     "investors.legal.disclaimer": "Le informazioni contenute in questa pagina sono fornite esclusivamente a scopo informativo generale e non costituiscono un'offerta, una sollecitazione, una raccomandazione di investimento o una garanzia di rendimenti finanziari. DuskVorn non pubblica dati su ricavi, valutazione o redditività, e questa pagina non formula alcuna affermazione in tal senso. Qualsiasi opportunità di investimento sarà soggetta ai requisiti legali e regolamentari applicabili e richiederà una propria due diligence, documentazione e verifica legale, la cui completezza non è rappresentata da questa pagina.",
     "investors.closing.quote": "«Un mondo. Una comunità. Un solo DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Cartella stampa",
     "press.heroSubtitle": "Risorse per i media, elementi del brand e informazioni chiave su DuskVorn.",
     "press.versionBadge": "📅 Versione 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Panoramica",
     "press.overviewIntro": "è una piattaforma social europea, ospitata in Svizzera, costruita su tre pilastri:",
     "press.pillar1Title": "Libertà di parola",
@@ -19207,12 +19207,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Azione non riuscita",
     "adminSubscriptionDetail.somethingWrong": "Qualcosa è andato storto",
     "adminSubscriptionDetail.loadFailed": "Impossibile caricare il dettaglio dell'abbonamento",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Devi essere in questa stanza per farlo.",
     "liveRoom.errBlocked": "Non puoi interagire con questo host.",
     "liveRoom.errNotLive": "Questa stanza non è in diretta in questo momento.",
     "liveRoom.errRateLimited": "Stai andando troppo veloce. Riprova tra un momento.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Invia un regalo",
     "liveGifts.coins": "{n} monete",
     "liveGifts.empty": "Nessun regalo disponibile al momento.",
@@ -19224,7 +19224,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Questo regalo è già stato inviato.",
     "liveGifts.received": "Regali ricevuti",
     "liveGifts.receivedEmpty": "Nessun regalo ricevuto finora.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat dal vivo",
     "liveChat.placeholder": "Scrivi qualcosa…",
     "liveChat.errMuted": "Sei stato silenziato nella chat di questa stanza.",
@@ -19234,12 +19234,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} secondi",
     "liveChat.muteUser": "Silenzia nella chat",
     "liveChat.unmuteUser": "Riattiva nella chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Ricordamelo",
     "liveReminders.reminderSet": "Promemoria attivo",
     "liveReminders.scheduledFor": "In programma per {time}",
     "liveReminders.errNotScheduled": "Questa stanza è già iniziata o terminata.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Registrazioni",
     "liveReplay.empty": "Nessuna registrazione per ora.",
     "liveReplay.start": "Avvia registrazione",
@@ -20899,14 +20899,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Çfarë planifikon DuskVorn të ndërtojë më pas?",
     "investors.faq.a9": "Shihni seksionin Plani i Ardhshëm më sipër. Shkurtimisht: forcim i vazhdueshëm i platformës, zgjerim i katalogut të lojërave të DuskVorn PLAY, dhe zhvillim i mëtejshëm i mjeteve për krijuesit dhe bizneset tashmë aktive.",
     "investors.faq.q10": "Si mund t'i kontaktojnë investitorët DuskVorn-në?",
-    "investors.faq.a10": "Dërgoni email në investors@zrp.one. Ne u përgjigjemi drejtpërdrejt kërkesave të vërteta nga investitorë dhe partnerë strategjikë.",
+    "investors.faq.a10": "Dërgoni email në investors@duskvorn.com. Ne u përgjigjemi drejtpërdrejt kërkesave të vërteta nga investitorë dhe partnerë strategjikë.",
     "investors.legal.disclaimer": "Informacioni në këtë faqe ofrohet vetëm për qëllime të përgjithshme informative dhe nuk përbën ofertë, kërkesë, rekomandim investimi, ose garanci për kthime financiare. DuskVorn nuk publikon shifra të ardhurash, vlerësimi, ose përfitueshmërie, dhe kjo faqe nuk bën asnjë pretendim të tillë. Çdo mundësi investimi do t'i nënshtrohet kërkesave ligjore dhe rregullatore të zbatueshme dhe do të kërkojë verifikimin, dokumentacionin, dhe shqyrtimin e vet ligjor, plotësia e të cilit nuk paraqitet si e kompletuar nga kjo faqe.",
     "investors.closing.quote": "«Një botë. Një komunitet. Një DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kiti i Shtypit",
     "press.heroSubtitle": "Burime mediatike, elementë të markës dhe informacione kryesore rreth DuskVorn.",
     "press.versionBadge": "📅 Versioni 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Përmbledhje",
     "press.overviewIntro": "është një platformë evropiane e mediave sociale, e hostuar në Zvicër, e ndërtuar mbi tre shtylla:",
     "press.pillar1Title": "Liria e Fjalës",
@@ -24034,12 +24034,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Veprimi dështoi",
     "adminSubscriptionDetail.somethingWrong": "Diçka shkoi gabim",
     "adminSubscriptionDetail.loadFailed": "Ngarkimi i detajeve të abonimit dështoi",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Duhet të jesh në këtë dhomë për ta bërë këtë.",
     "liveRoom.errBlocked": "Nuk mund të ndërveprosh me këtë organizator.",
     "liveRoom.errNotLive": "Kjo dhomë nuk është drejtpërdrejt tani.",
     "liveRoom.errRateLimited": "Po shkon shumë shpejt. Provo sërish pas pak.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Dërgo një dhuratë",
     "liveGifts.coins": "{n} monedha",
     "liveGifts.empty": "Nuk ka dhurata të disponueshme tani.",
@@ -24051,7 +24051,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Kjo dhuratë është dërguar tashmë.",
     "liveGifts.received": "Dhurata të marra",
     "liveGifts.receivedEmpty": "Nuk ke marrë ende dhurata.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Bisedë e drejtpërdrejtë",
     "liveChat.placeholder": "Thuaj diçka…",
     "liveChat.errMuted": "Je heshtur në bisedën e kësaj dhome.",
@@ -24061,12 +24061,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekonda",
     "liveChat.muteUser": "Hesht në bisedë",
     "liveChat.unmuteUser": "Lejo sërish në bisedë",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Më kujto",
     "liveReminders.reminderSet": "Kujtesa u vendos",
     "liveReminders.scheduledFor": "Planifikuar për {time}",
     "liveReminders.errNotScheduled": "Kjo dhomë ka nisur ose ka përfunduar tashmë.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Rishfaqje",
     "liveReplay.empty": "Nuk ka ende rishfaqje.",
     "liveReplay.start": "Nis regjistrimin",
@@ -25726,14 +25726,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "¿Qué planea construir DuskVorn a continuación?",
     "investors.faq.a9": "Consulte la sección Hoja de Ruta más arriba. En resumen: refuerzo continuo de la plataforma, expansión del catálogo de juegos de DuskVorn PLAY y mayor desarrollo de las herramientas para creadores y empresas ya activas.",
     "investors.faq.q10": "¿Cómo pueden los inversores contactar con DuskVorn?",
-    "investors.faq.a10": "Escriba a investors@zrp.one. Respondemos directamente a las consultas genuinas de inversores y socios estratégicos.",
+    "investors.faq.a10": "Escriba a investors@duskvorn.com. Respondemos directamente a las consultas genuinas de inversores y socios estratégicos.",
     "investors.legal.disclaimer": "La información de esta página se proporciona únicamente con fines informativos generales y no constituye una oferta, solicitud, recomendación de inversión ni garantía de rentabilidad financiera. DuskVorn no publica cifras de ingresos, valoración ni rentabilidad, y esta página no hace tales afirmaciones. Cualquier oportunidad de inversión estará sujeta a los requisitos legales y regulatorios aplicables y requerirá su propia diligencia debida, documentación y revisión legal, que esta página no presenta como completas.",
     "investors.closing.quote": "«Un mundo. Una comunidad. Un DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit de prensa",
     "press.heroSubtitle": "Recursos para medios, elementos de marca e información clave sobre DuskVorn.",
     "press.versionBadge": "📅 Versión 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Resumen",
     "press.overviewIntro": "es una plataforma social europea alojada en Suiza, construida sobre tres pilares:",
     "press.pillar1Title": "Libertad de expresión",
@@ -28861,12 +28861,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "La acción falló",
     "adminSubscriptionDetail.somethingWrong": "Algo salió mal",
     "adminSubscriptionDetail.loadFailed": "No se pudo cargar el detalle de la suscripción",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Tienes que estar en esta sala para hacer eso.",
     "liveRoom.errBlocked": "No puedes interactuar con este anfitrión.",
     "liveRoom.errNotLive": "Esta sala no está en directo ahora mismo.",
     "liveRoom.errRateLimited": "Vas demasiado rápido. Inténtalo de nuevo en un momento.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Enviar un regalo",
     "liveGifts.coins": "{n} monedas",
     "liveGifts.empty": "No hay regalos disponibles en este momento.",
@@ -28878,7 +28878,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Este regalo ya se ha enviado.",
     "liveGifts.received": "Regalos recibidos",
     "liveGifts.receivedEmpty": "Aún no has recibido regalos.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat en directo",
     "liveChat.placeholder": "Di algo…",
     "liveChat.errMuted": "Se te ha silenciado en el chat de esta sala.",
@@ -28888,12 +28888,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} segundos",
     "liveChat.muteUser": "Silenciar en el chat",
     "liveChat.unmuteUser": "Dejar de silenciar en el chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Recordármelo",
     "liveReminders.reminderSet": "Recordatorio activado",
     "liveReminders.scheduledFor": "Programada para el {time}",
     "liveReminders.errNotScheduled": "Esta sala ya ha empezado o ha terminado.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Repeticiones",
     "liveReplay.empty": "Aún no hay repeticiones.",
     "liveReplay.start": "Iniciar grabación",
@@ -30553,14 +30553,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Что DuskVorn планирует создать в дальнейшем?",
     "investors.faq.a9": "См. раздел «Дорожная карта» выше. Кратко: постоянное укрепление платформы, расширение каталога игр DuskVorn PLAY и дальнейшее развитие уже действующих инструментов для авторов и бизнеса.",
     "investors.faq.q10": "Как инвесторы могут связаться с DuskVorn?",
-    "investors.faq.a10": "Напишите на investors@zrp.one. Мы напрямую отвечаем на подлинные запросы инвесторов и стратегических партнёров.",
+    "investors.faq.a10": "Напишите на investors@duskvorn.com. Мы напрямую отвечаем на подлинные запросы инвесторов и стратегических партнёров.",
     "investors.legal.disclaimer": "Информация на этой странице предоставлена исключительно в общих информационных целях и не является офертой, предложением, инвестиционной рекомендацией или гарантией финансовой доходности. DuskVorn не публикует показатели выручки, оценки стоимости или прибыльности, и эта страница не содержит подобных заявлений. Любая инвестиционная возможность будет подчиняться применимым правовым и регуляторным требованиям и потребует собственной юридической проверки, документации и правового анализа, полнота которых на этой странице не гарантируется.",
     "investors.closing.quote": "«Один мир. Одно сообщество. Один DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Пресс-кит",
     "press.heroSubtitle": "Медиаресурсы, элементы бренда и ключевая информация о DuskVorn.",
     "press.versionBadge": "📅 Версия 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Обзор",
     "press.overviewIntro": ": европейская социальная платформа, размещённая в Швейцарии, построенная на трёх принципах:",
     "press.pillar1Title": "Свобода слова",
@@ -33688,12 +33688,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Не удалось выполнить действие",
     "adminSubscriptionDetail.somethingWrong": "Что-то пошло не так",
     "adminSubscriptionDetail.loadFailed": "Не удалось загрузить данные о подписке",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Для этого нужно находиться в этой комнате.",
     "liveRoom.errBlocked": "Вы не можете взаимодействовать с этим хостом.",
     "liveRoom.errNotLive": "Сейчас эта комната не в эфире.",
     "liveRoom.errRateLimited": "Слишком быстро. Попробуйте ещё раз через мгновение.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Отправить подарок",
     "liveGifts.coins": "Монет: {n}",
     "liveGifts.empty": "Сейчас нет доступных подарков.",
@@ -33705,7 +33705,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Этот подарок уже отправлен.",
     "liveGifts.received": "Полученные подарки",
     "liveGifts.receivedEmpty": "Вы ещё не получали подарков.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Чат эфира",
     "liveChat.placeholder": "Напишите что-нибудь…",
     "liveChat.errMuted": "Вам запретили писать в чате этой комнаты.",
@@ -33715,12 +33715,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} с",
     "liveChat.muteUser": "Запретить писать в чате",
     "liveChat.unmuteUser": "Разрешить писать в чате",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Напомнить мне",
     "liveReminders.reminderSet": "Напоминание включено",
     "liveReminders.scheduledFor": "Запланировано на {time}",
     "liveReminders.errNotScheduled": "Эта комната уже началась или завершилась.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Записи эфиров",
     "liveReplay.empty": "Записей пока нет.",
     "liveReplay.start": "Начать запись",
@@ -35380,14 +35380,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "ماذا تخطط DuskVorn لبناء لاحقًا؟",
     "investors.faq.a9": "راجع قسم خارطة الطريق أعلاه. باختصار: تعزيز مستمر للمنصة، وتوسيع كتالوج ألعاب DuskVorn PLAY، ومزيد من بناء أدوات المبدعين والأعمال الفعّالة بالفعل.",
     "investors.faq.q10": "كيف يمكن للمستثمرين التواصل مع DuskVorn؟",
-    "investors.faq.a10": "راسلونا عبر investors@zrp.one. نرد مباشرة على استفسارات المستثمرين والشركاء الاستراتيجيين الحقيقية.",
+    "investors.faq.a10": "راسلونا عبر investors@duskvorn.com. نرد مباشرة على استفسارات المستثمرين والشركاء الاستراتيجيين الحقيقية.",
     "investors.legal.disclaimer": "المعلومات الواردة في هذه الصفحة مقدَّمة لأغراض إعلامية عامة فقط، ولا تشكل عرضًا أو التماسًا أو توصية استثمارية أو ضمانًا لعوائد مالية. لا تنشر DuskVorn أرقام الإيرادات أو التقييم أو الربحية، ولا تقدم هذه الصفحة أي ادعاءات من هذا القبيل. ستخضع أي فرصة استثمارية للمتطلبات القانونية والتنظيمية المعمول بها، وستتطلب عناية واجبة ووثائق ومراجعة قانونية خاصة بها، وهو ما لا تمثّل هذه الصفحة اكتمالها.",
     "investors.closing.quote": "«عالم واحد. مجتمع واحد. DuskVorn واحدة.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "الحزمة الإعلامية",
     "press.heroSubtitle": "موارد إعلامية وعناصر العلامة التجارية ومعلومات أساسية عن DuskVorn.",
     "press.versionBadge": "📅 الإصدار 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "نظرة عامة",
     "press.overviewIntro": "هي منصة تواصل اجتماعي أوروبية مستضافة في سويسرا، مبنية على ثلاث ركائز:",
     "press.pillar1Title": "حرية التعبير",
@@ -38515,12 +38515,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "فشل الإجراء",
     "adminSubscriptionDetail.somethingWrong": "حدث خطأ ما",
     "adminSubscriptionDetail.loadFailed": "تعذّر تحميل تفاصيل الاشتراك",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "يجب أن تكون في هذه الغرفة للقيام بذلك.",
     "liveRoom.errBlocked": "لا يمكنك التفاعل مع هذا المضيف.",
     "liveRoom.errNotLive": "هذه الغرفة ليست مباشرة الآن.",
     "liveRoom.errRateLimited": "أنت تتصرف بسرعة كبيرة. حاول مرة أخرى بعد قليل.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "إرسال هدية",
     "liveGifts.coins": "{n} عملة",
     "liveGifts.empty": "لا توجد هدايا متاحة حاليًا.",
@@ -38532,7 +38532,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "تم إرسال هذه الهدية بالفعل.",
     "liveGifts.received": "الهدايا المستلمة",
     "liveGifts.receivedEmpty": "لم تستلم أي هدايا بعد.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "الدردشة المباشرة",
     "liveChat.placeholder": "قل شيئًا…",
     "liveChat.errMuted": "تم كتمك في دردشة هذه الغرفة.",
@@ -38542,12 +38542,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} ثانية",
     "liveChat.muteUser": "كتم في الدردشة",
     "liveChat.unmuteUser": "إلغاء الكتم في الدردشة",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "ذكّرني",
     "liveReminders.reminderSet": "تم ضبط التذكير",
     "liveReminders.scheduledFor": "مجدولة في {time}",
     "liveReminders.errNotScheduled": "بدأت هذه الغرفة أو انتهت بالفعل.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "الإعادات",
     "liveReplay.empty": "لا توجد إعادات بعد.",
     "liveReplay.start": "بدء التسجيل",
@@ -40207,14 +40207,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn 计划下一步构建什么？",
     "investors.faq.a9": "请见上文“路线图”部分。简而言之：持续加固平台、扩展 DuskVorn PLAY 的游戏目录，以及进一步拓展现有已上线的创作者与商业工具。",
     "investors.faq.q10": "投资者如何联系 DuskVorn？",
-    "investors.faq.a10": "请发送邮件至 investors@zrp.one。我们会直接回复真实的投资者和战略合作伙伴咨询。",
+    "investors.faq.a10": "请发送邮件至 investors@duskvorn.com。我们会直接回复真实的投资者和战略合作伙伴咨询。",
     "investors.legal.disclaimer": "本页信息仅供一般参考之用，不构成要约、招揽、投资建议或对财务回报的任何保证。DuskVorn 不公布收入、估值或盈利能力数据，本页也不作任何此类声明。任何投资机会均须遵守适用的法律和监管要求，并需经过自身的尽职调查、文件核实和法律审查，本页不代表这些工作已经完成。",
     "investors.closing.quote": "“一个世界。一个社区。一个 DuskVorn。”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "媒体资料包",
     "press.heroSubtitle": "关于 DuskVorn 的媒体资源、品牌素材和重要信息。",
     "press.versionBadge": "📅 版本 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "概览",
     "press.overviewIntro": "是一个欧洲、总部位于瑞士的社交媒体平台，建立在三大支柱之上：",
     "press.pillar1Title": "言论自由",
@@ -43342,12 +43342,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "操作失败",
     "adminSubscriptionDetail.somethingWrong": "出了点问题",
     "adminSubscriptionDetail.loadFailed": "加载订阅详情失败",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "你需要在此房间内才能执行此操作。",
     "liveRoom.errBlocked": "你无法与该主持人互动。",
     "liveRoom.errNotLive": "该房间当前未在直播。",
     "liveRoom.errRateLimited": "操作太快了，请稍后再试。",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "送礼物",
     "liveGifts.coins": "{n} 金币",
     "liveGifts.empty": "当前没有可用的礼物。",
@@ -43359,7 +43359,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "该礼物已经送出。",
     "liveGifts.received": "收到的礼物",
     "liveGifts.receivedEmpty": "还没有收到礼物。",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "直播聊天",
     "liveChat.placeholder": "说点什么…",
     "liveChat.errMuted": "你已在该房间的聊天中被禁言。",
@@ -43369,12 +43369,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} 秒",
     "liveChat.muteUser": "在聊天中禁言",
     "liveChat.unmuteUser": "解除聊天禁言",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "提醒我",
     "liveReminders.reminderSet": "已设置提醒",
     "liveReminders.scheduledFor": "计划于 {time} 开始",
     "liveReminders.errNotScheduled": "该房间已开始或已结束。",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "直播回放",
     "liveReplay.empty": "暂无回放。",
     "liveReplay.start": "开始录制",
@@ -45034,14 +45034,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn sırada ne inşa etmeyi planlıyor?",
     "investors.faq.a9": "Yukarıdaki Yol Haritası bölümüne bakın. Kısaca: sürekli platform sağlamlaştırması, DuskVorn PLAY'in oyun kataloğunun genişletilmesi ve zaten canlı olan içerik üreticisi ve iş araçlarının daha fazla geliştirilmesi.",
     "investors.faq.q10": "Yatırımcılar DuskVorn ile nasıl iletişime geçebilir?",
-    "investors.faq.a10": "investors@zrp.one adresine e-posta gönderin. Gerçek yatırımcı ve stratejik ortak taleplerine doğrudan yanıt veriyoruz.",
+    "investors.faq.a10": "investors@duskvorn.com adresine e-posta gönderin. Gerçek yatırımcı ve stratejik ortak taleplerine doğrudan yanıt veriyoruz.",
     "investors.legal.disclaimer": "Bu sayfadaki bilgiler yalnızca genel bilgilendirme amaçlıdır ve bir teklif, davet, yatırım tavsiyesi veya finansal getiri garantisi teşkil etmez. DuskVorn, gelir, değerleme veya kârlılık rakamlarını yayımlamaz ve bu sayfa da böyle bir iddiada bulunmaz. Herhangi bir yatırım fırsatı, geçerli yasal ve düzenleyici gerekliliklere tabi olacak ve bu sayfada eksiksiz olarak temsil edilmeyen kendi durum tespiti, belgelendirme ve hukuki incelemesini gerektirecektir.",
     "investors.closing.quote": "“Tek dünya. Tek topluluk. Tek DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Basın Kiti",
     "press.heroSubtitle": "DuskVorn hakkında medya kaynakları, marka materyalleri ve önemli bilgiler.",
     "press.versionBadge": "📅 Sürüm 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Genel Bakış",
     "press.overviewIntro": "üç temel ilke üzerine kurulmuş, Avrupa merkezli ve İsviçre'de barındırılan bir sosyal medya platformudur:",
     "press.pillar1Title": "İfade Özgürlüğü",
@@ -48169,12 +48169,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "İşlem başarısız oldu",
     "adminSubscriptionDetail.somethingWrong": "Bir şeyler ters gitti",
     "adminSubscriptionDetail.loadFailed": "Abonelik ayrıntıları yüklenemedi",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Bunu yapmak için bu odada olman gerekiyor.",
     "liveRoom.errBlocked": "Bu sunucuyla etkileşime geçemezsin.",
     "liveRoom.errNotLive": "Bu oda şu anda canlı değil.",
     "liveRoom.errRateLimited": "Çok hızlı gidiyorsun. Birazdan tekrar dene.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Hediye gönder",
     "liveGifts.coins": "{n} jeton",
     "liveGifts.empty": "Şu anda kullanılabilir hediye yok.",
@@ -48186,7 +48186,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Bu hediye zaten gönderildi.",
     "liveGifts.received": "Alınan hediyeler",
     "liveGifts.receivedEmpty": "Henüz hediye almadın.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Canlı sohbet",
     "liveChat.placeholder": "Bir şey söyle…",
     "liveChat.errMuted": "Bu odanın sohbetinde susturuldun.",
@@ -48196,12 +48196,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} saniye",
     "liveChat.muteUser": "Sohbette sustur",
     "liveChat.unmuteUser": "Sohbette susturmayı kaldır",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Bana hatırlat",
     "liveReminders.reminderSet": "Hatırlatıcı kuruldu",
     "liveReminders.scheduledFor": "{time} için planlandı",
     "liveReminders.errNotScheduled": "Bu oda zaten başladı ya da sona erdi.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Tekrar yayınlar",
     "liveReplay.empty": "Henüz tekrar yayın yok.",
     "liveReplay.start": "Kaydı başlat",
@@ -49861,14 +49861,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Apa rencana DuskVorn selanjutnya?",
     "investors.faq.a9": "Lihat bagian Peta Jalan di atas. Singkatnya: pengerasan platform yang berkelanjutan, perluasan katalog permainan DuskVorn PLAY, dan pengembangan lebih lanjut dari alat kreator dan bisnis yang sudah aktif.",
     "investors.faq.q10": "Bagaimana investor dapat menghubungi DuskVorn?",
-    "investors.faq.a10": "Kirim email ke investors@zrp.one. Kami merespons langsung pertanyaan investor dan mitra strategis yang sungguh-sungguh.",
+    "investors.faq.a10": "Kirim email ke investors@duskvorn.com. Kami merespons langsung pertanyaan investor dan mitra strategis yang sungguh-sungguh.",
     "investors.legal.disclaimer": "Informasi pada halaman ini disediakan hanya untuk tujuan informasi umum dan bukan merupakan penawaran, ajakan, rekomendasi investasi, atau jaminan imbal hasil finansial. DuskVorn tidak mempublikasikan angka pendapatan, valuasi, atau profitabilitas, dan halaman ini tidak membuat klaim semacam itu. Setiap peluang investasi akan tunduk pada persyaratan hukum dan regulasi yang berlaku dan akan memerlukan uji tuntas, dokumentasi, dan tinjauan hukumnya sendiri, yang tidak direpresentasikan sebagai lengkap oleh halaman ini.",
     "investors.closing.quote": "“Satu dunia. Satu komunitas. Satu DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit Pers",
     "press.heroSubtitle": "Sumber daya media, aset merek, dan informasi penting tentang DuskVorn.",
     "press.versionBadge": "📅 Versi 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Ikhtisar",
     "press.overviewIntro": "adalah platform media sosial Eropa yang dihosting di Swiss dan dibangun di atas tiga pilar:",
     "press.pillar1Title": "Kebebasan Berbicara",
@@ -52996,12 +52996,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Tindakan gagal",
     "adminSubscriptionDetail.somethingWrong": "Terjadi kesalahan",
     "adminSubscriptionDetail.loadFailed": "Gagal memuat detail langganan",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Kamu harus berada di ruang ini untuk melakukannya.",
     "liveRoom.errBlocked": "Kamu tidak dapat berinteraksi dengan host ini.",
     "liveRoom.errNotLive": "Ruang ini sedang tidak siaran langsung.",
     "liveRoom.errRateLimited": "Kamu terlalu cepat. Coba lagi sebentar lagi.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Kirim hadiah",
     "liveGifts.coins": "{n} koin",
     "liveGifts.empty": "Belum ada hadiah yang tersedia saat ini.",
@@ -53013,7 +53013,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Hadiah ini sudah terkirim.",
     "liveGifts.received": "Hadiah yang diterima",
     "liveGifts.receivedEmpty": "Belum ada hadiah yang diterima.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Obrolan langsung",
     "liveChat.placeholder": "Katakan sesuatu…",
     "liveChat.errMuted": "Kamu telah dibisukan di obrolan ruang ini.",
@@ -53023,12 +53023,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} detik",
     "liveChat.muteUser": "Bisukan di obrolan",
     "liveChat.unmuteUser": "Batalkan bisukan di obrolan",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Ingatkan saya",
     "liveReminders.reminderSet": "Pengingat aktif",
     "liveReminders.scheduledFor": "Dijadwalkan pada {time}",
     "liveReminders.errNotScheduled": "Ruang ini sudah dimulai atau sudah berakhir.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Tayangan ulang",
     "liveReplay.empty": "Belum ada tayangan ulang.",
     "liveReplay.start": "Mulai merekam",
@@ -54688,14 +54688,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "O que a DuskVorn planeja construir a seguir?",
     "investors.faq.a9": "Veja a seção Roteiro acima. Em resumo: fortalecimento contínuo da plataforma, expansão do catálogo de jogos do DuskVorn PLAY, e maior desenvolvimento das ferramentas de criadores e empresas já ativas.",
     "investors.faq.q10": "Como os investidores podem entrar em contato com a DuskVorn?",
-    "investors.faq.a10": "Envie um e-mail para investors@zrp.one. Respondemos diretamente a consultas genuínas de investidores e parceiros estratégicos.",
+    "investors.faq.a10": "Envie um e-mail para investors@duskvorn.com. Respondemos diretamente a consultas genuínas de investidores e parceiros estratégicos.",
     "investors.legal.disclaimer": "As informações nesta página são fornecidas apenas para fins informativos gerais e não constituem uma oferta, solicitação, recomendação de investimento ou garantia de retornos financeiros. A DuskVorn não divulga números de receita, avaliação ou lucratividade, e esta página não faz tais alegações. Qualquer oportunidade de investimento estará sujeita aos requisitos legais e regulatórios aplicáveis e exigirá sua própria due diligence, documentação e revisão jurídica, que não são representadas como completas por esta página.",
     "investors.closing.quote": "“Um mundo. Uma comunidade. Um DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit de Imprensa",
     "press.heroSubtitle": "Recursos para os media, ativos de marca e informações essenciais sobre a DuskVorn.",
     "press.versionBadge": "📅 Versão 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Visão Geral",
     "press.overviewIntro": "é uma plataforma de redes sociais europeia, alojada na Suíça, assente em três pilares:",
     "press.pillar1Title": "Liberdade de Expressão",
@@ -57823,12 +57823,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "A ação falhou",
     "adminSubscriptionDetail.somethingWrong": "Ocorreu um erro",
     "adminSubscriptionDetail.loadFailed": "Falha ao carregar o detalhe da subscrição",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Tens de estar nesta sala para fazer isso.",
     "liveRoom.errBlocked": "Não podes interagir com este anfitrião.",
     "liveRoom.errNotLive": "Esta sala não está em direto neste momento.",
     "liveRoom.errRateLimited": "Estás a ir demasiado depressa. Tenta novamente daqui a pouco.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Enviar um presente",
     "liveGifts.coins": "{n} moedas",
     "liveGifts.empty": "Não há presentes disponíveis de momento.",
@@ -57840,7 +57840,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Este presente já foi enviado.",
     "liveGifts.received": "Presentes recebidos",
     "liveGifts.receivedEmpty": "Ainda não recebeste presentes.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat em direto",
     "liveChat.placeholder": "Diz alguma coisa…",
     "liveChat.errMuted": "Foste silenciado no chat desta sala.",
@@ -57850,12 +57850,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} segundos",
     "liveChat.muteUser": "Silenciar no chat",
     "liveChat.unmuteUser": "Deixar de silenciar no chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Lembrar-me",
     "liveReminders.reminderSet": "Lembrete ativado",
     "liveReminders.scheduledFor": "Agendada para {time}",
     "liveReminders.errNotScheduled": "Esta sala já começou ou já terminou.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Repetições",
     "liveReplay.empty": "Ainda não há repetições.",
     "liveReplay.start": "Iniciar gravação",
@@ -59522,7 +59522,7 @@ export const translations: Record<Language, TranslationDict> = {
     "press.heroTitle": "プレスキット",
     "press.heroSubtitle": "DuskVorn Socialに関するメディア向け資料、ブランドアセット、重要な情報をまとめています。",
     "press.versionBadge": "📅 バージョン 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "概要",
     "press.overviewIntro": "は、3つの柱のもとに構築された、欧州・スイスホスティングのソーシャルメディアプラットフォームです。",
     "press.pillar1Title": "表現の自由",
@@ -62650,12 +62650,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "操作に失敗しました",
     "adminSubscriptionDetail.somethingWrong": "問題が発生しました",
     "adminSubscriptionDetail.loadFailed": "サブスクリプションの詳細を読み込めませんでした",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "この操作を行うには、このルームに参加している必要があります。",
     "liveRoom.errBlocked": "このホストとはやり取りできません。",
     "liveRoom.errNotLive": "このルームは現在ライブ配信中ではありません。",
     "liveRoom.errRateLimited": "操作が速すぎます。少し待ってからもう一度お試しください。",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "ギフトを贈る",
     "liveGifts.coins": "{n}コイン",
     "liveGifts.empty": "現在利用できるギフトはありません。",
@@ -62667,7 +62667,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "このギフトはすでに贈られています。",
     "liveGifts.received": "受け取ったギフト",
     "liveGifts.receivedEmpty": "まだギフトを受け取っていません。",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "ライブチャット",
     "liveChat.placeholder": "メッセージを入力…",
     "liveChat.errMuted": "このルームのチャットでミュートされています。",
@@ -62677,12 +62677,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n}秒",
     "liveChat.muteUser": "チャットでミュート",
     "liveChat.unmuteUser": "チャットのミュートを解除",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "リマインドする",
     "liveReminders.reminderSet": "リマインダー設定済み",
     "liveReminders.scheduledFor": "{time}に開始予定",
     "liveReminders.errNotScheduled": "このルームはすでに開始または終了しています。",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "アーカイブ",
     "liveReplay.empty": "アーカイブはまだありません。",
     "liveReplay.start": "録画を開始",
@@ -64349,7 +64349,7 @@ export const translations: Record<Language, TranslationDict> = {
     "press.heroTitle": "보도자료",
     "press.heroSubtitle": "DuskVorn 소셜에 관한 미디어 자료, 브랜드 에셋 및 주요 정보입니다.",
     "press.versionBadge": "📅 버전 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "개요",
     "press.overviewIntro": "는 세 가지 축을 바탕으로 만들어진 유럽, 스위스 기반의 소셜 미디어 플랫폼입니다:",
     "press.pillar1Title": "표현의 자유",
@@ -67477,12 +67477,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "작업 실패",
     "adminSubscriptionDetail.somethingWrong": "문제가 발생했습니다",
     "adminSubscriptionDetail.loadFailed": "구독 상세를 불러오지 못했습니다",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "이 작업을 하려면 이 방에 참여해 있어야 합니다.",
     "liveRoom.errBlocked": "이 호스트와는 상호작용할 수 없습니다.",
     "liveRoom.errNotLive": "이 방은 지금 라이브 중이 아닙니다.",
     "liveRoom.errRateLimited": "너무 빠릅니다. 잠시 후 다시 시도해 주세요.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "선물 보내기",
     "liveGifts.coins": "{n}코인",
     "liveGifts.empty": "현재 이용 가능한 선물이 없습니다.",
@@ -67494,7 +67494,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "이 선물은 이미 전송되었습니다.",
     "liveGifts.received": "받은 선물",
     "liveGifts.receivedEmpty": "아직 받은 선물이 없습니다.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "라이브 채팅",
     "liveChat.placeholder": "메시지를 입력하세요…",
     "liveChat.errMuted": "이 방의 채팅에서 음소거되었습니다.",
@@ -67504,12 +67504,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n}초",
     "liveChat.muteUser": "채팅에서 음소거",
     "liveChat.unmuteUser": "채팅 음소거 해제",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "알림 받기",
     "liveReminders.reminderSet": "알림 설정됨",
     "liveReminders.scheduledFor": "{time} 시작 예정",
     "liveReminders.errNotScheduled": "이 방은 이미 시작되었거나 종료되었습니다.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "다시 보기",
     "liveReplay.empty": "아직 다시 보기가 없습니다.",
     "liveReplay.start": "녹화 시작",
@@ -69169,14 +69169,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn आगे क्या बनाने की योजना बना रहा है?",
     "investors.faq.a9": "ऊपर दिया गया रोडमैप सेक्शन देखें। संक्षेप में, प्लेटफ़ॉर्म को लगातार मज़बूत बनाना, DuskVorn PLAY के गेम कैटलॉग का विस्तार, और पहले से लाइव क्रिएटर व बिज़नेस टूल्स का और विस्तार।",
     "investors.faq.q10": "निवेशक DuskVorn से कैसे संपर्क कर सकते हैं?",
-    "investors.faq.a10": "investors@zrp.one पर ईमेल करें। हम वास्तविक निवेशकों और रणनीतिक साझेदारों की पूछताछ का सीधे जवाब देते हैं।",
+    "investors.faq.a10": "investors@duskvorn.com पर ईमेल करें। हम वास्तविक निवेशकों और रणनीतिक साझेदारों की पूछताछ का सीधे जवाब देते हैं।",
     "investors.legal.disclaimer": "इस पेज पर दी गई जानकारी केवल सामान्य सूचना के उद्देश्यों के लिए है और यह कोई प्रस्ताव, आग्रह, निवेश सिफ़ारिश, या वित्तीय रिटर्न की गारंटी नहीं है। DuskVorn राजस्व, मूल्यांकन, या लाभप्रदता के आंकड़े प्रकाशित नहीं करता, और यह पेज ऐसा कोई दावा नहीं करता। किसी भी निवेश अवसर पर लागू कानूनी और नियामक आवश्यकताएं लागू होंगी, और उसके लिए अपनी स्वयं की ड्यू डिलिजेंस, दस्तावेज़ीकरण, और कानूनी समीक्षा की आवश्यकता होगी, जिसे यह पेज पूर्ण होने के रूप में प्रस्तुत नहीं करता।",
     "investors.closing.quote": "“एक विश्व। एक कम्युनिटी। एक DuskVorn।”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "प्रेस किट",
     "press.heroSubtitle": "DuskVorn सोशल के बारे में मीडिया संसाधन, ब्रांड एसेट, और मुख्य जानकारी।",
     "press.versionBadge": "📅 वर्शन 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "अवलोकन",
     "press.overviewIntro": "एक यूरोपीय, स्विस-होस्टेड सोशल मीडिया प्लेटफ़ॉर्म है जो तीन स्तंभों पर आधारित है:",
     "press.pillar1Title": "अभिव्यक्ति की आज़ादी",
@@ -72304,12 +72304,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "कार्रवाई विफल",
     "adminSubscriptionDetail.somethingWrong": "कुछ गड़बड़ हो गई",
     "adminSubscriptionDetail.loadFailed": "सब्सक्रिप्शन विवरण लोड नहीं हो सका",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "ऐसा करने के लिए आपका इस कमरे में होना ज़रूरी है।",
     "liveRoom.errBlocked": "आप इस होस्ट के साथ इंटरैक्ट नहीं कर सकते।",
     "liveRoom.errNotLive": "यह कमरा अभी लाइव नहीं है।",
     "liveRoom.errRateLimited": "आप बहुत तेज़ी से कर रहे हैं। थोड़ी देर बाद फिर कोशिश करें।",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "उपहार भेजें",
     "liveGifts.coins": "{n} सिक्के",
     "liveGifts.empty": "अभी कोई उपहार उपलब्ध नहीं है।",
@@ -72321,7 +72321,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "यह उपहार पहले ही भेजा जा चुका है।",
     "liveGifts.received": "मिले हुए उपहार",
     "liveGifts.receivedEmpty": "अभी तक कोई उपहार नहीं मिला।",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "लाइव चैट",
     "liveChat.placeholder": "कुछ कहें…",
     "liveChat.errMuted": "इस कमरे की चैट में आपको म्यूट कर दिया गया है।",
@@ -72331,12 +72331,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} सेकंड",
     "liveChat.muteUser": "चैट में म्यूट करें",
     "liveChat.unmuteUser": "चैट में अनम्यूट करें",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "मुझे याद दिलाएँ",
     "liveReminders.reminderSet": "रिमाइंडर सेट है",
     "liveReminders.scheduledFor": "{time} के लिए निर्धारित",
     "liveReminders.errNotScheduled": "यह कमरा पहले ही शुरू हो चुका है या खत्म हो गया है।",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "रीप्ले",
     "liveReplay.empty": "अभी तक कोई रीप्ले नहीं है।",
     "liveReplay.start": "रिकॉर्डिंग शुरू करें",
@@ -73996,14 +73996,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Wat is de volgende stap voor DuskVorn?",
     "investors.faq.a9": "Zie de sectie Roadmap hierboven. Kort samengevat: voortdurende verharding van het platform, uitbreiding van de spelcatalogus van DuskVorn PLAY, en verdere uitbouw van de al live zijnde tools voor creators en bedrijven.",
     "investors.faq.q10": "Hoe kunnen investeerders contact opnemen met DuskVorn?",
-    "investors.faq.a10": "Stuur een e-mail naar investors@zrp.one. Wij reageren rechtstreeks op oprechte vragen van investeerders en strategische partners.",
+    "investors.faq.a10": "Stuur een e-mail naar investors@duskvorn.com. Wij reageren rechtstreeks op oprechte vragen van investeerders en strategische partners.",
     "investors.legal.disclaimer": "De informatie op deze pagina wordt uitsluitend verstrekt voor algemene informatieve doeleinden en vormt geen aanbod, uitnodiging, beleggingsadvies of garantie op financieel rendement. DuskVorn publiceert geen omzet-, waarderings- of winstgevendheidscijfers, en deze pagina doet geen dergelijke beweringen. Elke investeringsmogelijkheid is onderworpen aan de toepasselijke wettelijke en regelgevende vereisten en vereist eigen due diligence, documentatie en juridische beoordeling, waarvan deze pagina niet beweert dat deze volledig is.",
     "investors.closing.quote": "“Eén wereld. Eén community. Eén DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Perskit",
     "press.heroSubtitle": "Mediabronnen, merkmateriaal en belangrijke informatie over DuskVorn.",
     "press.versionBadge": "📅 Versie 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Overzicht",
     "press.overviewIntro": "is een Europees, Zwitsers gehost socialemediaplatform gebouwd op drie pijlers:",
     "press.pillar1Title": "Vrijheid van meningsuiting",
@@ -77131,12 +77131,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Actie mislukt",
     "adminSubscriptionDetail.somethingWrong": "Er is iets misgegaan",
     "adminSubscriptionDetail.loadFailed": "Kan abonnementsdetails niet laden",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Je moet in deze kamer zijn om dat te doen.",
     "liveRoom.errBlocked": "Je kunt geen interactie hebben met deze host.",
     "liveRoom.errNotLive": "Deze kamer is nu niet live.",
     "liveRoom.errRateLimited": "Je gaat te snel. Probeer het zo meteen opnieuw.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Cadeau sturen",
     "liveGifts.coins": "{n} munten",
     "liveGifts.empty": "Er zijn op dit moment geen cadeaus beschikbaar.",
@@ -77148,7 +77148,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Dit cadeau is al verstuurd.",
     "liveGifts.received": "Ontvangen cadeaus",
     "liveGifts.receivedEmpty": "Nog geen cadeaus ontvangen.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Livechat",
     "liveChat.placeholder": "Zeg iets…",
     "liveChat.errMuted": "Je bent gedempt in de chat van deze kamer.",
@@ -77158,12 +77158,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} seconden",
     "liveChat.muteUser": "Dempen in chat",
     "liveChat.unmuteUser": "Dempen in chat opheffen",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Herinner me",
     "liveReminders.reminderSet": "Herinnering ingesteld",
     "liveReminders.scheduledFor": "Gepland voor {time}",
     "liveReminders.errNotScheduled": "Deze kamer is al begonnen of beëindigd.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Terugkijken",
     "liveReplay.empty": "Nog niets om terug te kijken.",
     "liveReplay.start": "Opname starten",
@@ -78823,14 +78823,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Co DuskVorn planuje zbudować w kolejnym kroku?",
     "investors.faq.a9": "Zobacz sekcję Plan rozwoju powyżej. W skrócie: dalsze wzmacnianie platformy, rozszerzenie katalogu gier DuskVorn PLAY oraz dalsza rozbudowa już dostępnych narzędzi dla twórców i firm.",
     "investors.faq.q10": "Jak inwestorzy mogą skontaktować się z DuskVorn?",
-    "investors.faq.a10": "Napisz na adres investors@zrp.one. Odpowiadamy bezpośrednio na rzeczywiste zapytania inwestorów i partnerów strategicznych.",
+    "investors.faq.a10": "Napisz na adres investors@duskvorn.com. Odpowiadamy bezpośrednio na rzeczywiste zapytania inwestorów i partnerów strategicznych.",
     "investors.legal.disclaimer": "Informacje na tej stronie są udostępniane wyłącznie w celach ogólnoinformacyjnych i nie stanowią oferty, zaproszenia, rekomendacji inwestycyjnej ani gwarancji zwrotu finansowego. DuskVorn nie publikuje danych dotyczących przychodów, wyceny ani rentowności, a niniejsza strona nie zawiera takich twierdzeń. Każda możliwość inwestycyjna podlega obowiązującym wymogom prawnym i regulacyjnym oraz wymaga własnej analizy due diligence, dokumentacji i weryfikacji prawnej, których kompletności ta strona nie deklaruje.",
     "investors.closing.quote": "„Jeden świat. Jedna społeczność. Jedno DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Materiały prasowe",
     "press.heroSubtitle": "Zasoby dla mediów, elementy marki i kluczowe informacje o DuskVorn.",
     "press.versionBadge": "📅 Wersja 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Przegląd",
     "press.overviewIntro": "to europejska platforma mediów społecznościowych, hostowana w Szwajcarii, oparta na trzech filarach:",
     "press.pillar1Title": "Wolność słowa",
@@ -81958,12 +81958,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Operacja nie powiodła się",
     "adminSubscriptionDetail.somethingWrong": "Coś poszło nie tak",
     "adminSubscriptionDetail.loadFailed": "Nie udało się wczytać szczegółów subskrypcji",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Aby to zrobić, musisz być w tym pokoju.",
     "liveRoom.errBlocked": "Nie możesz wchodzić w interakcję z tym gospodarzem.",
     "liveRoom.errNotLive": "Ten pokój nie nadaje teraz na żywo.",
     "liveRoom.errRateLimited": "Za szybko. Spróbuj ponownie za chwilę.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Wyślij prezent",
     "liveGifts.coins": "Monety: {n}",
     "liveGifts.empty": "Obecnie nie ma dostępnych prezentów.",
@@ -81975,7 +81975,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Ten prezent został już wysłany.",
     "liveGifts.received": "Otrzymane prezenty",
     "liveGifts.receivedEmpty": "Nie otrzymano jeszcze żadnych prezentów.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Czat na żywo",
     "liveChat.placeholder": "Napisz coś…",
     "liveChat.errMuted": "Wyciszono cię na czacie tego pokoju.",
@@ -81985,12 +81985,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} s",
     "liveChat.muteUser": "Wycisz na czacie",
     "liveChat.unmuteUser": "Wyłącz wyciszenie na czacie",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Przypomnij mi",
     "liveReminders.reminderSet": "Przypomnienie ustawione",
     "liveReminders.scheduledFor": "Zaplanowano na {time}",
     "liveReminders.errNotScheduled": "Ten pokój już się rozpoczął lub zakończył.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Powtórki",
     "liveReplay.empty": "Brak powtórek.",
     "liveReplay.start": "Rozpocznij nagrywanie",
@@ -83650,14 +83650,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Ce planifică DuskVorn să construiască în continuare?",
     "investors.faq.a9": "Consultați secțiunea Foaie de Parcurs de mai sus. Pe scurt: consolidarea continuă a platformei, extinderea catalogului de jocuri DuskVorn PLAY și dezvoltarea suplimentară a instrumentelor pentru creatori și afaceri deja active.",
     "investors.faq.q10": "Cum pot investitorii să contacteze DuskVorn?",
-    "investors.faq.a10": "Trimiteți un e-mail la investors@zrp.one. Răspundem direct la solicitările genuine venite din partea investitorilor și partenerilor strategici.",
+    "investors.faq.a10": "Trimiteți un e-mail la investors@duskvorn.com. Răspundem direct la solicitările genuine venite din partea investitorilor și partenerilor strategici.",
     "investors.legal.disclaimer": "Informațiile de pe această pagină sunt furnizate exclusiv în scopuri informative generale și nu constituie o ofertă, o solicitare, o recomandare de investiție sau o garanție a randamentelor financiare. DuskVorn nu publică cifre privind veniturile, evaluarea sau profitabilitatea, iar această pagină nu face astfel de afirmații. Orice oportunitate de investiție va fi supusă cerințelor legale și de reglementare aplicabile și va necesita propria diligență, documentație și revizuire juridică, aspecte pe care această pagină nu le prezintă drept complete.",
     "investors.closing.quote": "„O lume. O comunitate. Un DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit de presă",
     "press.heroSubtitle": "Resurse media, materiale de brand și informații esențiale despre DuskVorn.",
     "press.versionBadge": "📅 Versiunea 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Prezentare generală",
     "press.overviewIntro": "este o platformă europeană de socializare, găzduită în Elveția, construită pe trei piloni:",
     "press.pillar1Title": "Libertate de exprimare",
@@ -86785,12 +86785,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Acțiunea a eșuat",
     "adminSubscriptionDetail.somethingWrong": "Ceva nu a mers bine",
     "adminSubscriptionDetail.loadFailed": "Încărcarea detaliilor abonamentului a eșuat",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Trebuie să fii în această cameră pentru a face asta.",
     "liveRoom.errBlocked": "Nu poți interacționa cu această gazdă.",
     "liveRoom.errNotLive": "Această cameră nu este live acum.",
     "liveRoom.errRateLimited": "Mergi prea repede. Încearcă din nou peste câteva momente.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Trimite un cadou",
     "liveGifts.coins": "{n} monede",
     "liveGifts.empty": "Nu există cadouri disponibile momentan.",
@@ -86802,7 +86802,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Acest cadou a fost deja trimis.",
     "liveGifts.received": "Cadouri primite",
     "liveGifts.receivedEmpty": "Nu ai primit încă niciun cadou.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat live",
     "liveChat.placeholder": "Spune ceva…",
     "liveChat.errMuted": "Ai fost amuțit în chatul acestei camere.",
@@ -86812,12 +86812,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} secunde",
     "liveChat.muteUser": "Amuțește în chat",
     "liveChat.unmuteUser": "Anulează amuțirea în chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Amintește-mi",
     "liveReminders.reminderSet": "Memento setat",
     "liveReminders.scheduledFor": "Programată pentru {time}",
     "liveReminders.errNotScheduled": "Această cameră a început deja sau s-a încheiat.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Reluări",
     "liveReplay.empty": "Nicio reluare încă.",
     "liveReplay.start": "Pornește înregistrarea",
@@ -88477,14 +88477,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Co DuskVorn plánuje vytvořit dál?",
     "investors.faq.a9": "Viz sekce Plán rozvoje výše. Stručně řečeno: pokračující zpevňování platformy, rozšiřování herního katalogu DuskVorn PLAY a další rozvoj již aktivních nástrojů pro tvůrce a firmy.",
     "investors.faq.q10": "Jak mohou investoři kontaktovat DuskVorn?",
-    "investors.faq.a10": "Napište e-mail na investors@zrp.one. Na skutečné dotazy od investorů a strategických partnerů odpovídáme přímo.",
+    "investors.faq.a10": "Napište e-mail na investors@duskvorn.com. Na skutečné dotazy od investorů a strategických partnerů odpovídáme přímo.",
     "investors.legal.disclaimer": "Informace na této stránce jsou poskytovány výhradně pro obecné informační účely a nepředstavují nabídku, výzvu, investiční doporučení ani záruku finančních výnosů. DuskVorn nezveřejňuje údaje o tržbách, ocenění ani ziskovosti a tato stránka žádná taková tvrzení neuvádí. Jakákoli investiční příležitost bude podléhat příslušným právním a regulačním požadavkům a bude vyžadovat vlastní due diligence, dokumentaci a právní přezkum, přičemž tato stránka je nepředstavuje jako úplné.",
     "investors.closing.quote": "„Jeden svět. Jedna komunita. Jedno DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Materiály pro tisk",
     "press.heroSubtitle": "Mediální zdroje, materiály značky a klíčové informace o DuskVorn.",
     "press.versionBadge": "📅 Verze 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Přehled",
     "press.overviewIntro": "je evropská sociální platforma hostovaná ve Švýcarsku, postavená na třech pilířích:",
     "press.pillar1Title": "Svoboda projevu",
@@ -91612,12 +91612,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Akce se nezdařila",
     "adminSubscriptionDetail.somethingWrong": "Něco se pokazilo",
     "adminSubscriptionDetail.loadFailed": "Nepodařilo se načíst detail předplatného",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "K tomu musíš být v této místnosti.",
     "liveRoom.errBlocked": "S tímto hostitelem nemůžeš komunikovat.",
     "liveRoom.errNotLive": "Tato místnost teď nevysílá živě.",
     "liveRoom.errRateLimited": "Jdeš na to moc rychle. Zkus to za chvíli znovu.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Poslat dárek",
     "liveGifts.coins": "Mince: {n}",
     "liveGifts.empty": "Momentálně nejsou k dispozici žádné dárky.",
@@ -91629,7 +91629,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Tento dárek už byl odeslán.",
     "liveGifts.received": "Přijaté dárky",
     "liveGifts.receivedEmpty": "Zatím žádné přijaté dárky.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Živý chat",
     "liveChat.placeholder": "Napiš něco…",
     "liveChat.errMuted": "Psaní v chatu této místnosti ti bylo zakázáno.",
@@ -91639,12 +91639,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} s",
     "liveChat.muteUser": "Ztlumit v chatu",
     "liveChat.unmuteUser": "Zrušit ztlumení v chatu",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Připomenout",
     "liveReminders.reminderSet": "Připomenutí nastaveno",
     "liveReminders.scheduledFor": "Naplánováno na {time}",
     "liveReminders.errNotScheduled": "Tato místnost už začala nebo skončila.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Záznamy",
     "liveReplay.empty": "Zatím žádné záznamy.",
     "liveReplay.start": "Spustit nahrávání",
@@ -93304,14 +93304,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Mit tervez legközelebb megépíteni a DuskVorn?",
     "investors.faq.a9": "Lásd a fenti Ütemterv szakaszt. Röviden: a platform folyamatos megerősítése, a DuskVorn PLAY játékkatalógusának bővítése, valamint a már élő alkotói és üzleti eszközök további fejlesztése.",
     "investors.faq.q10": "Hogyan léphetnek kapcsolatba a befektetők a DuskVorn-vel?",
-    "investors.faq.a10": "Írjon e-mailt az investors@zrp.one címre. A valódi befektetői és stratégiai partneri megkeresésekre közvetlenül válaszolunk.",
+    "investors.faq.a10": "Írjon e-mailt az investors@duskvorn.com címre. A valódi befektetői és stratégiai partneri megkeresésekre közvetlenül válaszolunk.",
     "investors.legal.disclaimer": "Az ezen az oldalon található információk kizárólag általános tájékoztatási célt szolgálnak, és nem minősülnek ajánlatnak, felhívásnak, befektetési javaslatnak vagy pénzügyi hozam garanciájának. A DuskVorn nem hoz nyilvánosságra bevételi, értékelési vagy jövedelmezőségi adatokat, és ez az oldal sem tesz ilyen állításokat. Bármely befektetési lehetőség az alkalmazandó jogi és szabályozási követelmények hatálya alá tartozik, és saját átvilágítást, dokumentációt és jogi felülvizsgálatot igényel, amelyeket ez az oldal nem tüntet fel teljesként.",
     "investors.closing.quote": "„Egy világ. Egy közösség. Egy DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Sajtóanyag",
     "press.heroSubtitle": "Médiaforrások, márkaanyagok és a DuskVorn kulcsfontosságú információi.",
     "press.versionBadge": "📅 1.0-8.8.2026 verzió",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Áttekintés",
     "press.overviewIntro": "egy európai, svájci hosztolású közösségimédia-platform, amely három pilléren alapul:",
     "press.pillar1Title": "Szólásszabadság",
@@ -96439,12 +96439,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "A művelet nem sikerült",
     "adminSubscriptionDetail.somethingWrong": "Valami hiba történt",
     "adminSubscriptionDetail.loadFailed": "Nem sikerült betölteni az előfizetés részleteit",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Ehhez ebben a szobában kell lenned.",
     "liveRoom.errBlocked": "Ezzel a házigazdával nem léphetsz kapcsolatba.",
     "liveRoom.errNotLive": "Ez a szoba most nincs élőben.",
     "liveRoom.errRateLimited": "Túl gyors vagy. Próbáld újra egy pillanat múlva.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Ajándék küldése",
     "liveGifts.coins": "{n} érme",
     "liveGifts.empty": "Jelenleg nincs elérhető ajándék.",
@@ -96456,7 +96456,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Ezt az ajándékot már elküldték.",
     "liveGifts.received": "Kapott ajándékok",
     "liveGifts.receivedEmpty": "Még nem kaptál ajándékot.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Élő csevegés",
     "liveChat.placeholder": "Írj valamit…",
     "liveChat.errMuted": "Elnémítottak ennek a szobának a csevegésében.",
@@ -96466,12 +96466,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} másodperc",
     "liveChat.muteUser": "Elnémítás a csevegésben",
     "liveChat.unmuteUser": "Némítás feloldása a csevegésben",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Emlékeztess",
     "liveReminders.reminderSet": "Emlékeztető beállítva",
     "liveReminders.scheduledFor": "Időpont: {time}",
     "liveReminders.errNotScheduled": "Ez a szoba már elkezdődött vagy véget ért.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Visszajátszások",
     "liveReplay.empty": "Még nincs visszajátszás.",
     "liveReplay.start": "Felvétel indítása",
@@ -98131,14 +98131,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Vad planerar DuskVorn att bygga härnäst?",
     "investors.faq.a9": "Se avsnittet Färdplan ovan. Kort sagt: fortsatt härdning av plattformen, utökning av DuskVorn PLAY:s spelkatalog samt vidareutveckling av de kreatörs- och företagsverktyg som redan är aktiva.",
     "investors.faq.q10": "Hur kan investerare kontakta DuskVorn?",
-    "investors.faq.a10": "Mejla investors@zrp.one. Vi svarar direkt på genuina förfrågningar från investerare och strategiska partners.",
+    "investors.faq.a10": "Mejla investors@duskvorn.com. Vi svarar direkt på genuina förfrågningar från investerare och strategiska partners.",
     "investors.legal.disclaimer": "Informationen på den här sidan tillhandahålls endast i allmänt informationssyfte och utgör inte ett erbjudande, en uppmaning, en investeringsrekommendation eller en garanti för ekonomisk avkastning. DuskVorn redovisar inte intäkter, värdering eller lönsamhetssiffror, och den här sidan gör inga sådana påståenden. Alla investeringsmöjligheter kommer att omfattas av tillämpliga juridiska och regulatoriska krav och kommer att kräva egen due diligence, dokumentation och juridisk granskning, vilket inte framställs som fullständigt på den här sidan.",
     "investors.closing.quote": "”En värld. En gemenskap. Ett DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Pressmaterial",
     "press.heroSubtitle": "Medieresurser, varumärkesmaterial och nyckelinformation om DuskVorn.",
     "press.versionBadge": "📅 Version 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Översikt",
     "press.overviewIntro": "är en europeisk, schweiziskt hostad social medieplattform byggd på tre pelare:",
     "press.pillar1Title": "Yttrandefrihet",
@@ -101266,12 +101266,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Åtgärden misslyckades",
     "adminSubscriptionDetail.somethingWrong": "Något gick fel",
     "adminSubscriptionDetail.loadFailed": "Det gick inte att läsa in prenumerationsdetaljerna",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Du måste vara i det här rummet för att göra det.",
     "liveRoom.errBlocked": "Du kan inte interagera med den här värden.",
     "liveRoom.errNotLive": "Det här rummet sänder inte live just nu.",
     "liveRoom.errRateLimited": "Du går för fort fram. Försök igen om en stund.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Skicka en gåva",
     "liveGifts.coins": "{n} mynt",
     "liveGifts.empty": "Det finns inga tillgängliga gåvor just nu.",
@@ -101283,7 +101283,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Den här gåvan har redan skickats.",
     "liveGifts.received": "Mottagna gåvor",
     "liveGifts.receivedEmpty": "Inga gåvor mottagna ännu.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Livechatt",
     "liveChat.placeholder": "Säg något…",
     "liveChat.errMuted": "Du har tystats i det här rummets chatt.",
@@ -101293,12 +101293,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekunder",
     "liveChat.muteUser": "Tysta i chatten",
     "liveChat.unmuteUser": "Häv tystning i chatten",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Påminn mig",
     "liveReminders.reminderSet": "Påminnelse inställd",
     "liveReminders.scheduledFor": "Planerad till {time}",
     "liveReminders.errNotScheduled": "Det här rummet har redan startat eller avslutats.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Repriser",
     "liveReplay.empty": "Inga repriser ännu.",
     "liveReplay.start": "Starta inspelning",
@@ -102958,14 +102958,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Hvad planlægger DuskVorn at bygge fremover?",
     "investors.faq.a9": "Se afsnittet Roadmap ovenfor. Kort fortalt: fortsat styrkelse af platformen, udvidelse af DuskVorn PLAYs spilkatalog samt yderligere udbygning af de værktøjer til indholdsskabere og virksomheder, der allerede er i drift.",
     "investors.faq.q10": "Hvordan kan investorer kontakte DuskVorn?",
-    "investors.faq.a10": "Send en e-mail til investors@zrp.one. Vi svarer direkte på reelle henvendelser fra investorer og strategiske partnere.",
+    "investors.faq.a10": "Send en e-mail til investors@duskvorn.com. Vi svarer direkte på reelle henvendelser fra investorer og strategiske partnere.",
     "investors.legal.disclaimer": "Oplysningerne på denne side gives udelukkende til generel information og udgør ikke et tilbud, en opfordring, en investeringsanbefaling eller en garanti for finansielt afkast. DuskVorn offentliggør ikke tal for omsætning, værdiansættelse eller rentabilitet, og denne side fremsætter ingen sådanne påstande. Enhver investeringsmulighed vil være underlagt gældende lovgivningsmæssige og regulatoriske krav og vil kræve egen due diligence, dokumentation og juridisk gennemgang, hvilket ikke fremstilles som fuldført på denne side.",
     "investors.closing.quote": "»Én verden. Ét fællesskab. Én DuskVorn.«",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Pressemateriale",
     "press.heroSubtitle": "Medieressourcer, brandmateriale og vigtige oplysninger om DuskVorn.",
     "press.versionBadge": "📅 Version 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Overblik",
     "press.overviewIntro": "er en europæisk, schweizisk-hostet social medieplatform bygget på tre søjler:",
     "press.pillar1Title": "Ytringsfrihed",
@@ -106093,12 +106093,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Handlingen mislykkedes",
     "adminSubscriptionDetail.somethingWrong": "Noget gik galt",
     "adminSubscriptionDetail.loadFailed": "Kunne ikke indlæse abonnementsdetaljerne",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Du skal være i dette rum for at gøre det.",
     "liveRoom.errBlocked": "Du kan ikke interagere med denne vært.",
     "liveRoom.errNotLive": "Dette rum sender ikke live lige nu.",
     "liveRoom.errRateLimited": "Du går for hurtigt frem. Prøv igen om lidt.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Send en gave",
     "liveGifts.coins": "{n} mønter",
     "liveGifts.empty": "Der er ingen tilgængelige gaver lige nu.",
@@ -106110,7 +106110,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Denne gave er allerede sendt.",
     "liveGifts.received": "Modtagne gaver",
     "liveGifts.receivedEmpty": "Ingen gaver modtaget endnu.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Livechat",
     "liveChat.placeholder": "Sig noget…",
     "liveChat.errMuted": "Du er sat på lydløs i dette rums chat.",
@@ -106120,12 +106120,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekunder",
     "liveChat.muteUser": "Sæt på lydløs i chatten",
     "liveChat.unmuteUser": "Ophæv lydløs i chatten",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Påmind mig",
     "liveReminders.reminderSet": "Påmindelse oprettet",
     "liveReminders.scheduledFor": "Planlagt til {time}",
     "liveReminders.errNotScheduled": "Dette rum er allerede startet eller afsluttet.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Genudsendelser",
     "liveReplay.empty": "Ingen genudsendelser endnu.",
     "liveReplay.start": "Start optagelse",
@@ -107785,14 +107785,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Što DuskVorn planira razviti dalje?",
     "investors.faq.a9": "Pogledajte odjeljak Plan razvoja iznad. Ukratko: kontinuirano jačanje platforme, proširenje kataloga igara DuskVorn PLAY-a te daljnji razvoj alata za kreatore i poslovne subjekte koji su već aktivni.",
     "investors.faq.q10": "Kako investitori mogu kontaktirati DuskVorn?",
-    "investors.faq.a10": "Pošaljite e-poštu na investors@zrp.one. Izravno odgovaramo na stvarne upite investitora i strateških partnera.",
+    "investors.faq.a10": "Pošaljite e-poštu na investors@duskvorn.com. Izravno odgovaramo na stvarne upite investitora i strateških partnera.",
     "investors.legal.disclaimer": "Informacije na ovoj stranici pružaju se isključivo u opće informativne svrhe i ne predstavljaju ponudu, poziv, investicijsku preporuku niti jamstvo financijskog prinosa. DuskVorn ne objavljuje podatke o prihodu, procjeni vrijednosti ili profitabilnosti, i ova stranica ne iznosi takve tvrdnje. Svaka investicijska prilika podliježe primjenjivim pravnim i regulatornim zahtjevima te će zahtijevati vlastitu dubinsku analizu, dokumentaciju i pravnu reviziju, koje ova stranica ne predstavlja kao dovršene.",
     "investors.closing.quote": "„Jedan svijet. Jedna zajednica. Jedan DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Medijski materijali",
     "press.heroSubtitle": "Medijski resursi, elementi brenda i ključne informacije o DuskVorn Socialu.",
     "press.versionBadge": "📅 Verzija 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Pregled",
     "press.overviewIntro": "je europska platforma društvenih mreža sa sjedištem u Švicarskoj, izgrađena na tri stupa:",
     "press.pillar1Title": "Sloboda govora",
@@ -110920,12 +110920,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Radnja nije uspjela",
     "adminSubscriptionDetail.somethingWrong": "Nešto je pošlo po zlu",
     "adminSubscriptionDetail.loadFailed": "Učitavanje detalja pretplate nije uspjelo",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Za to moraš biti u ovoj sobi.",
     "liveRoom.errBlocked": "Ne možeš komunicirati s ovim domaćinom.",
     "liveRoom.errNotLive": "Ova soba trenutačno nije uživo.",
     "liveRoom.errRateLimited": "Prebrz si. Pokušaj ponovno za trenutak.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Pošalji poklon",
     "liveGifts.coins": "Novčići: {n}",
     "liveGifts.empty": "Trenutačno nema dostupnih poklona.",
@@ -110937,7 +110937,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Ovaj je poklon već poslan.",
     "liveGifts.received": "Primljeni pokloni",
     "liveGifts.receivedEmpty": "Još nema primljenih poklona.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat uživo",
     "liveChat.placeholder": "Reci nešto…",
     "liveChat.errMuted": "Utišan si u chatu ove sobe.",
@@ -110947,12 +110947,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} s",
     "liveChat.muteUser": "Utišaj u chatu",
     "liveChat.unmuteUser": "Poništi utišavanje u chatu",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Podsjeti me",
     "liveReminders.reminderSet": "Podsjetnik postavljen",
     "liveReminders.scheduledFor": "Zakazano za {time}",
     "liveReminders.errNotScheduled": "Ova je soba već počela ili je završila.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Snimke prijenosa",
     "liveReplay.empty": "Još nema snimki.",
     "liveReplay.start": "Pokreni snimanje",
@@ -112612,14 +112612,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Какво планира DuskVorn да разработи по-нататък?",
     "investors.faq.a9": "Вижте раздела Пътна карта по-горе. Накратко: непрекъснато укрепване на платформата, разширяване на каталога от игри на DuskVorn PLAY и по-нататъшно развитие на инструментите за създатели и бизнеси, които вече функционират.",
     "investors.faq.q10": "Как инвеститорите могат да се свържат с DuskVorn?",
-    "investors.faq.a10": "Пишете на investors@zrp.one. Отговаряме директно на истински запитвания от инвеститори и стратегически партньори.",
+    "investors.faq.a10": "Пишете на investors@duskvorn.com. Отговаряме директно на истински запитвания от инвеститори и стратегически партньори.",
     "investors.legal.disclaimer": "Информацията на тази страница се предоставя единствено за обща информационна цел и не представлява предложение, покана, инвестиционна препоръка или гаранция за финансова възвръщаемост. DuskVorn не оповестява данни за приходи, оценка на стойността или рентабилност, и тази страница не прави подобни твърдения. Всяка инвестиционна възможност ще подлежи на приложимите правни и регулаторни изисквания и ще изисква своя собствена комплексна проверка, документация и правен преглед, които не се представят като завършени на тази страница.",
     "investors.closing.quote": "„Един свят. Една общност. Един DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Прес пакет",
     "press.heroSubtitle": "Медийни ресурси, брандинг материали и ключова информация за DuskVorn.",
     "press.versionBadge": "📅 Версия 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Общ преглед",
     "press.overviewIntro": "е европейска социална платформа, хоствана в Швейцария, изградена върху три стълба:",
     "press.pillar1Title": "Свобода на словото",
@@ -115747,12 +115747,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Действието беше неуспешно",
     "adminSubscriptionDetail.somethingWrong": "Нещо се обърка",
     "adminSubscriptionDetail.loadFailed": "Зареждането на детайлите за абонамента беше неуспешно",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Трябва да сте в тази стая, за да направите това.",
     "liveRoom.errBlocked": "Не можете да взаимодействате с този домакин.",
     "liveRoom.errNotLive": "Тази стая в момента не е на живо.",
     "liveRoom.errRateLimited": "Действате твърде бързо. Опитайте отново след малко.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Изпрати подарък",
     "liveGifts.coins": "{n} монети",
     "liveGifts.empty": "В момента няма налични подаръци.",
@@ -115764,7 +115764,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Този подарък вече е изпратен.",
     "liveGifts.received": "Получени подаръци",
     "liveGifts.receivedEmpty": "Все още няма получени подаръци.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Чат на живо",
     "liveChat.placeholder": "Напишете нещо…",
     "liveChat.errMuted": "Заглушени сте в чата на тази стая.",
@@ -115774,12 +115774,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} секунди",
     "liveChat.muteUser": "Заглуши в чата",
     "liveChat.unmuteUser": "Премахни заглушаването в чата",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Напомни ми",
     "liveReminders.reminderSet": "Напомнянето е зададено",
     "liveReminders.scheduledFor": "Насрочено за {time}",
     "liveReminders.errNotScheduled": "Тази стая вече е започнала или е приключила.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Повторения",
     "liveReplay.empty": "Все още няма повторения.",
     "liveReplay.start": "Започни запис",
@@ -117439,14 +117439,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Τι σχεδιάζει να δημιουργήσει στη συνέχεια το DuskVorn;",
     "investors.faq.a9": "Δείτε την ενότητα Χάρτης Πορείας παραπάνω. Εν συντομία: συνεχής ενίσχυση της πλατφόρμας, επέκταση του καταλόγου παιχνιδιών του DuskVorn PLAY και περαιτέρω ανάπτυξη των εργαλείων για δημιουργούς και επιχειρήσεις που είναι ήδη ενεργά.",
     "investors.faq.q10": "Πώς μπορούν οι επενδυτές να επικοινωνήσουν με το DuskVorn;",
-    "investors.faq.a10": "Στείλτε email στο investors@zrp.one. Απαντάμε απευθείας σε γνήσια ερωτήματα επενδυτών και στρατηγικών συνεργατών.",
+    "investors.faq.a10": "Στείλτε email στο investors@duskvorn.com. Απαντάμε απευθείας σε γνήσια ερωτήματα επενδυτών και στρατηγικών συνεργατών.",
     "investors.legal.disclaimer": "Οι πληροφορίες σε αυτή τη σελίδα παρέχονται μόνο για γενικούς ενημερωτικούς σκοπούς και δεν συνιστούν προσφορά, πρόσκληση, επενδυτική σύσταση ή εγγύηση χρηματοοικονομικών αποδόσεων. Το DuskVorn δεν δημοσιοποιεί στοιχεία εσόδων, αποτίμησης ή κερδοφορίας, και αυτή η σελίδα δεν διατυπώνει τέτοιους ισχυρισμούς. Κάθε επενδυτική ευκαιρία θα υπόκειται στις ισχύουσες νομικές και κανονιστικές απαιτήσεις και θα απαιτεί δικό της έλεγχο δέουσας επιμέλειας, τεκμηρίωση και νομική εξέταση, τα οποία δεν παρουσιάζονται ως ολοκληρωμένα από αυτή τη σελίδα.",
     "investors.closing.quote": "«Ένας κόσμος. Μία κοινότητα. Ένα DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Πακέτο Τύπου",
     "press.heroSubtitle": "Πόροι για τα ΜΜΕ, στοιχεία επωνυμίας και βασικές πληροφορίες για το DuskVorn.",
     "press.versionBadge": "📅 Έκδοση 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Επισκόπηση",
     "press.overviewIntro": "είναι μια ευρωπαϊκή πλατφόρμα κοινωνικής δικτύωσης, φιλοξενούμενη στην Ελβετία, χτισμένη πάνω σε τρεις πυλώνες:",
     "press.pillar1Title": "Ελευθερία του λόγου",
@@ -120574,12 +120574,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Η ενέργεια απέτυχε",
     "adminSubscriptionDetail.somethingWrong": "Κάτι πήγε στραβά",
     "adminSubscriptionDetail.loadFailed": "Η φόρτωση των στοιχείων συνδρομής απέτυχε",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Πρέπει να είσαι σε αυτό το δωμάτιο για να το κάνεις αυτό.",
     "liveRoom.errBlocked": "Δεν μπορείς να αλληλεπιδράσεις με αυτόν τον οικοδεσπότη.",
     "liveRoom.errNotLive": "Αυτό το δωμάτιο δεν είναι ζωντανά αυτή τη στιγμή.",
     "liveRoom.errRateLimited": "Πας πολύ γρήγορα. Δοκίμασε ξανά σε λίγο.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Στείλε δώρο",
     "liveGifts.coins": "{n} νομίσματα",
     "liveGifts.empty": "Δεν υπάρχουν διαθέσιμα δώρα αυτή τη στιγμή.",
@@ -120591,7 +120591,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Αυτό το δώρο έχει ήδη σταλεί.",
     "liveGifts.received": "Δώρα που έλαβες",
     "liveGifts.receivedEmpty": "Δεν έχεις λάβει ακόμα δώρα.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Ζωντανή συνομιλία",
     "liveChat.placeholder": "Πες κάτι…",
     "liveChat.errMuted": "Έχεις τεθεί σε σίγαση στη συνομιλία αυτού του δωματίου.",
@@ -120601,12 +120601,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} δευτερόλεπτα",
     "liveChat.muteUser": "Σίγαση στη συνομιλία",
     "liveChat.unmuteUser": "Άρση σίγασης στη συνομιλία",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Υπενθύμισέ μου",
     "liveReminders.reminderSet": "Η υπενθύμιση ορίστηκε",
     "liveReminders.scheduledFor": "Προγραμματίστηκε για {time}",
     "liveReminders.errNotScheduled": "Αυτό το δωμάτιο έχει ήδη ξεκινήσει ή τελειώσει.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Επαναλήψεις",
     "liveReplay.empty": "Δεν υπάρχουν ακόμα επαναλήψεις.",
     "liveReplay.start": "Έναρξη εγγραφής",
@@ -122266,14 +122266,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Hva planlegger DuskVorn å bygge videre?",
     "investors.faq.a9": "Se avsnittet Veikart ovenfor. Kort fortalt: fortsatt herding av plattformen, utvidelse av spillkatalogen i DuskVorn PLAY, og videre utbygging av verktøyene for kreatører og bedrifter som allerede er i drift.",
     "investors.faq.q10": "Hvordan kan investorer kontakte DuskVorn?",
-    "investors.faq.a10": "Send e-post til investors@zrp.one. Vi svarer direkte på genuine henvendelser fra investorer og strategiske partnere.",
+    "investors.faq.a10": "Send e-post til investors@duskvorn.com. Vi svarer direkte på genuine henvendelser fra investorer og strategiske partnere.",
     "investors.legal.disclaimer": "Informasjonen på denne siden er kun gitt til generelle informasjonsformål og utgjør ikke et tilbud, en oppfordring, en investeringsanbefaling eller en garanti for finansiell avkastning. DuskVorn publiserer ikke tall for inntekt, verdsettelse eller lønnsomhet, og denne siden fremsetter ingen slike påstander. Enhver investeringsmulighet vil være underlagt gjeldende lovmessige og regulatoriske krav og vil kreve egen due diligence, dokumentasjon og juridisk gjennomgang, som ikke fremstilles som fullstendig på denne siden.",
     "investors.closing.quote": "«Én verden. Ett fellesskap. Én DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Pressemateriell",
     "press.heroSubtitle": "Medieressurser, merkevareelementer og nøkkelinformasjon om DuskVorn.",
     "press.versionBadge": "📅 Versjon 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Oversikt",
     "press.overviewIntro": "er en europeisk, sveitsisk driftet sosial plattform bygget på tre bærebjelker:",
     "press.pillar1Title": "Ytringsfrihet",
@@ -125401,12 +125401,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Handlingen mislyktes",
     "adminSubscriptionDetail.somethingWrong": "Noe gikk galt",
     "adminSubscriptionDetail.loadFailed": "Kunne ikke laste abonnementsdetaljene",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Du må være i dette rommet for å gjøre det.",
     "liveRoom.errBlocked": "Du kan ikke samhandle med denne verten.",
     "liveRoom.errNotLive": "Dette rommet sender ikke direkte akkurat nå.",
     "liveRoom.errRateLimited": "Du går for fort frem. Prøv igjen om litt.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Send en gave",
     "liveGifts.coins": "{n} mynter",
     "liveGifts.empty": "Ingen gaver er tilgjengelige akkurat nå.",
@@ -125418,7 +125418,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Denne gaven er allerede sendt.",
     "liveGifts.received": "Mottatte gaver",
     "liveGifts.receivedEmpty": "Ingen gaver mottatt ennå.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Direktechat",
     "liveChat.placeholder": "Si noe…",
     "liveChat.errMuted": "Du har blitt dempet i chatten i dette rommet.",
@@ -125428,12 +125428,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekunder",
     "liveChat.muteUser": "Demp i chatten",
     "liveChat.unmuteUser": "Opphev demping i chatten",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Minn meg på det",
     "liveReminders.reminderSet": "Påminnelse satt",
     "liveReminders.scheduledFor": "Planlagt til {time}",
     "liveReminders.errNotScheduled": "Dette rommet har allerede startet eller er avsluttet.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Opptak",
     "liveReplay.empty": "Ingen opptak ennå.",
     "liveReplay.start": "Start opptak",
@@ -127093,14 +127093,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Šta DuskVorn planira da razvija u narednom periodu?",
     "investors.faq.a9": "Pogledajte odeljak Plan razvoja iznad. Ukratko: nastavak jačanja platforme, proširenje kataloga igara u DuskVorn PLAY-u, i dalji razvoj alata za kreatore i kompanije koji su već aktivni.",
     "investors.faq.q10": "Kako investitori mogu da kontaktiraju DuskVorn?",
-    "investors.faq.a10": "Pošaljite e-poštu na investors@zrp.one. Direktno odgovaramo na iskrene upite investitora i strateških partnera.",
+    "investors.faq.a10": "Pošaljite e-poštu na investors@duskvorn.com. Direktno odgovaramo na iskrene upite investitora i strateških partnera.",
     "investors.legal.disclaimer": "Informacije na ovoj stranici date su isključivo u opšte informativne svrhe i ne predstavljaju ponudu, podsticanje, investicionu preporuku niti garanciju finansijskog prinosa. DuskVorn ne objavljuje podatke o prihodu, proceni vrednosti ili profitabilnosti, i ova stranica ne iznosi takve tvrdnje. Svaka investiciona prilika podlegaće važećim pravnim i regulatornim zahtevima i zahtevaće sopstvenu dubinsku analizu, dokumentaciju i pravni pregled, koji ova stranica ne predstavlja kao potpune.",
     "investors.closing.quote": "„Jedan svet. Jedna zajednica. Jedan DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Za medije",
     "press.heroSubtitle": "Resursi za medije, brend materijali i ključne informacije o DuskVorn Socialu.",
     "press.versionBadge": "📅 Verzija 1.0-8.8.2026.",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Pregled",
     "press.overviewIntro": "je evropska platforma društvenih medija sa sedištem u Švajcarskoj, izgrađena na tri stuba:",
     "press.pillar1Title": "Sloboda govora",
@@ -130228,12 +130228,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Radnja nije uspela",
     "adminSubscriptionDetail.somethingWrong": "Nešto je pošlo naopako",
     "adminSubscriptionDetail.loadFailed": "Učitavanje detalja pretplate nije uspelo",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Да би то урадио, мораш бити у овој соби.",
     "liveRoom.errBlocked": "Не можеш да комуницираш са овим домаћином.",
     "liveRoom.errNotLive": "Ова соба тренутно није уживо.",
     "liveRoom.errRateLimited": "Пребрз си. Покушај поново за тренутак.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Пошаљи поклон",
     "liveGifts.coins": "Новчићи: {n}",
     "liveGifts.empty": "Тренутно нема доступних поклона.",
@@ -130245,7 +130245,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Овај поклон је већ послат.",
     "liveGifts.received": "Примљени поклони",
     "liveGifts.receivedEmpty": "Још нема примљених поклона.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Ћаскање уживо",
     "liveChat.placeholder": "Реци нешто…",
     "liveChat.errMuted": "Утишан си у ћаскању ове собе.",
@@ -130255,12 +130255,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} с",
     "liveChat.muteUser": "Утишај у ћаскању",
     "liveChat.unmuteUser": "Поништи утишавање у ћаскању",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Подсети ме",
     "liveReminders.reminderSet": "Подсетник је подешен",
     "liveReminders.scheduledFor": "Заказано за {time}",
     "liveReminders.errNotScheduled": "Ова соба је већ почела или се завршила.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Снимци преноса",
     "liveReplay.empty": "Још нема снимака.",
     "liveReplay.start": "Покрени снимање",
@@ -131920,14 +131920,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Šta DuskVorn planira da razvija u narednom periodu?",
     "investors.faq.a9": "Pogledajte odjeljak Plan razvoja iznad. Ukratko: nastavak jačanja platforme, proširenje kataloga igara u DuskVorn PLAY-u, i dalji razvoj alata za kreatore i kompanije koji su već aktivni.",
     "investors.faq.q10": "Kako investitori mogu da kontaktiraju DuskVorn?",
-    "investors.faq.a10": "Pošaljite e-poštu na investors@zrp.one. Direktno odgovaramo na iskrene upite investitora i strateških partnera.",
+    "investors.faq.a10": "Pošaljite e-poštu na investors@duskvorn.com. Direktno odgovaramo na iskrene upite investitora i strateških partnera.",
     "investors.legal.disclaimer": "Informacije na ovoj stranici date su isključivo u opšte informativne svrhe i ne predstavljaju ponudu, podsticanje, investicionu preporuku niti garanciju finansijskog prinosa. DuskVorn ne objavljuje podatke o prihodu, procjeni vrijednosti ili profitabilnosti, i ova stranica ne iznosi takve tvrdnje. Svaka investiciona prilika podlijegat će važećim pravnim i regulatornim zahtjevima i zahtijevat će sopstvenu dubinsku analizu, dokumentaciju i pravni pregled, koji ova stranica ne predstavlja kao potpune.",
     "investors.closing.quote": "„Jedan svijet. Jedna zajednica. Jedan DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Materijali za medije",
     "press.heroSubtitle": "Medijski resursi, brend materijali i ključne informacije o DuskVorn Socialu.",
     "press.versionBadge": "📅 Verzija 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Pregled",
     "press.overviewIntro": "je evropska platforma društvenih medija hostovana u Švicarskoj, izgrađena na tri stuba:",
     "press.pillar1Title": "Sloboda govora",
@@ -135055,12 +135055,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Radnja nije uspjela",
     "adminSubscriptionDetail.somethingWrong": "Nešto je pošlo po zlu",
     "adminSubscriptionDetail.loadFailed": "Učitavanje detalja pretplate nije uspjelo",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Da bi to uradio, moraš biti u ovoj sobi.",
     "liveRoom.errBlocked": "Ne možeš komunicirati s ovim domaćinom.",
     "liveRoom.errNotLive": "Ova soba trenutno nije uživo.",
     "liveRoom.errRateLimited": "Prebrz si. Pokušaj ponovo za trenutak.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Pošalji poklon",
     "liveGifts.coins": "Novčići: {n}",
     "liveGifts.empty": "Trenutno nema dostupnih poklona.",
@@ -135072,7 +135072,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Ovaj poklon je već poslan.",
     "liveGifts.received": "Primljeni pokloni",
     "liveGifts.receivedEmpty": "Još nema primljenih poklona.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat uživo",
     "liveChat.placeholder": "Reci nešto…",
     "liveChat.errMuted": "Utišan si u chatu ove sobe.",
@@ -135082,12 +135082,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekundi",
     "liveChat.muteUser": "Utišaj u chatu",
     "liveChat.unmuteUser": "Poništi utišavanje u chatu",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Podsjeti me",
     "liveReminders.reminderSet": "Podsjetnik je postavljen",
     "liveReminders.scheduledFor": "Zakazano za {time}",
     "liveReminders.errNotScheduled": "Ova soba je već počela ili se završila.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Snimci prijenosa",
     "liveReplay.empty": "Još nema snimaka.",
     "liveReplay.start": "Pokreni snimanje",
@@ -136747,14 +136747,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Што планира DuskVorn да гради во иднина?",
     "investors.faq.a9": "Погледнете го делот План за развој погоре. Накратко: продолжено зајакнување на платформата, проширување на каталогот на игри во DuskVorn PLAY, и понатамошна надградба на алатките за креатори и компании кои се веќе активни.",
     "investors.faq.q10": "Како инвеститорите можат да контактираат со DuskVorn?",
-    "investors.faq.a10": "Испратете е-пошта на investors@zrp.one. Одговараме директно на искрени прашања од инвеститори и стратешки партнери.",
+    "investors.faq.a10": "Испратете е-пошта на investors@duskvorn.com. Одговараме директно на искрени прашања од инвеститори и стратешки партнери.",
     "investors.legal.disclaimer": "Информациите на оваа страница се дадени исклучиво за општи информативни цели и не претставуваат понуда, поттикнување, инвестициска препорака или гаранција за финансиски принос. DuskVorn не објавува бројки за приход, проценка на вредност или профитабилност, и оваа страница не дава такви тврдења. Секоја инвестициска можност ќе подлежи на важечките законски и регулаторни барања и ќе бара сопствена длабинска анализа, документација и правен преглед, кои не се претставени како целосни на оваа страница.",
     "investors.closing.quote": "„Еден свет. Една заедница. Еден DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Комплет за медиуми",
     "press.heroSubtitle": "Медиумски ресурси, брендирани материјали и клучни информации за DuskVorn.",
     "press.versionBadge": "📅 Верзија 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Преглед",
     "press.overviewIntro": "е европска социјална платформа хостирана во Швајцарија, изградена врз три столба:",
     "press.pillar1Title": "Слобода на говорот",
@@ -139882,12 +139882,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Дејството не успеа",
     "adminSubscriptionDetail.somethingWrong": "Нешто тргна наопаку",
     "adminSubscriptionDetail.loadFailed": "Вчитувањето на деталите за претплатата не успеа",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "За да го направиш тоа, мора да бидеш во оваа соба.",
     "liveRoom.errBlocked": "Не можеш да комуницираш со овој домаќин.",
     "liveRoom.errNotLive": "Оваа соба моментално не е во живо.",
     "liveRoom.errRateLimited": "Премногу брзо. Обиди се повторно за момент.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Испрати подарок",
     "liveGifts.coins": "{n} монети",
     "liveGifts.empty": "Моментално нема достапни подароци.",
@@ -139899,7 +139899,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Овој подарок е веќе испратен.",
     "liveGifts.received": "Добиени подароци",
     "liveGifts.receivedEmpty": "Сè уште немаш добиено подароци.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Разговор во живо",
     "liveChat.placeholder": "Кажи нешто…",
     "liveChat.errMuted": "Замолчен си во разговорот на оваа соба.",
@@ -139909,12 +139909,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} секунди",
     "liveChat.muteUser": "Замолчи во разговорот",
     "liveChat.unmuteUser": "Отстрани замолчување во разговорот",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Потсети ме",
     "liveReminders.reminderSet": "Потсетникот е поставен",
     "liveReminders.scheduledFor": "Закажано за {time}",
     "liveReminders.errNotScheduled": "Оваа соба веќе започна или заврши.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Снимки од преносот",
     "liveReplay.empty": "Сè уште нема снимки.",
     "liveReplay.start": "Започни снимање",
@@ -141574,14 +141574,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Що DuskVorn планує створити далі?",
     "investors.faq.a9": "Дивіться розділ «Дорожня карта» вище. Коротко: подальше зміцнення платформи, розширення каталогу ігор DuskVorn PLAY та подальша розбудова вже наявних інструментів для творців і бізнесу.",
     "investors.faq.q10": "Як інвестори можуть зв'язатися з DuskVorn?",
-    "investors.faq.a10": "Напишіть на investors@zrp.one. Ми напряму відповідаємо на справжні запити інвесторів і стратегічних партнерів.",
+    "investors.faq.a10": "Напишіть на investors@duskvorn.com. Ми напряму відповідаємо на справжні запити інвесторів і стратегічних партнерів.",
     "investors.legal.disclaimer": "Інформація на цій сторінці надається виключно для загальних інформаційних цілей і не є пропозицією, спонуканням, інвестиційною рекомендацією чи гарантією фінансової доходності. DuskVorn не публікує показники доходу, оцінки вартості чи прибутковості, і ця сторінка не містить таких тверджень. Будь-яка інвестиційна можливість підпорядковується чинним юридичним і регуляторним вимогам і вимагатиме власної належної перевірки, документації та юридичного аналізу, повнота яких цією сторінкою не стверджується.",
     "investors.closing.quote": "«Один світ. Одна спільнота. Один DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Прес-кіт",
     "press.heroSubtitle": "Медіаресурси, брендові матеріали та ключова інформація про DuskVorn.",
     "press.versionBadge": "📅 Версія 1.0: 8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Огляд",
     "press.overviewIntro": ": це європейська соціальна медіаплатформа, розміщена у Швейцарії, побудована на трьох стовпах:",
     "press.pillar1Title": "Свобода слова",
@@ -144709,12 +144709,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Дію не вдалося виконати",
     "adminSubscriptionDetail.somethingWrong": "Щось пішло не так",
     "adminSubscriptionDetail.loadFailed": "Не вдалося завантажити деталі підписки",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Для цього потрібно бути в цій кімнаті.",
     "liveRoom.errBlocked": "Ви не можете взаємодіяти з цим ведучим.",
     "liveRoom.errNotLive": "Ця кімната зараз не в ефірі.",
     "liveRoom.errRateLimited": "Надто швидко. Спробуйте ще раз за мить.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Надіслати подарунок",
     "liveGifts.coins": "Монет: {n}",
     "liveGifts.empty": "Зараз немає доступних подарунків.",
@@ -144726,7 +144726,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Цей подарунок уже надіслано.",
     "liveGifts.received": "Отримані подарунки",
     "liveGifts.receivedEmpty": "Ви ще не отримували подарунків.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Чат ефіру",
     "liveChat.placeholder": "Напишіть щось…",
     "liveChat.errMuted": "Вам заборонили писати в чаті цієї кімнати.",
@@ -144736,12 +144736,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} с",
     "liveChat.muteUser": "Заборонити писати в чаті",
     "liveChat.unmuteUser": "Дозволити писати в чаті",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Нагадати мені",
     "liveReminders.reminderSet": "Нагадування встановлено",
     "liveReminders.scheduledFor": "Заплановано на {time}",
     "liveReminders.errNotScheduled": "Ця кімната вже почалася або завершилася.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Записи ефірів",
     "liveReplay.empty": "Записів поки немає.",
     "liveReplay.start": "Почати запис",
@@ -146401,14 +146401,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Mitä DuskVorn aikoo rakentaa seuraavaksi?",
     "investors.faq.a9": "Katso yllä oleva Etenemissuunnitelma-osio. Lyhyesti: jatkuva alustan vahvistaminen, DuskVorn PLAYn pelivalikoiman laajentaminen sekä jo käytössä olevien sisällöntekijä- ja yritystyökalujen edelleen kehittäminen.",
     "investors.faq.q10": "Miten sijoittajat voivat ottaa yhteyttä DuskVorn:hen?",
-    "investors.faq.a10": "Lähetä sähköpostia osoitteeseen investors@zrp.one. Vastaamme suoraan aidoille sijoittaja- ja strategisten kumppanien tiedusteluille.",
+    "investors.faq.a10": "Lähetä sähköpostia osoitteeseen investors@duskvorn.com. Vastaamme suoraan aidoille sijoittaja- ja strategisten kumppanien tiedusteluille.",
     "investors.legal.disclaimer": "Tämän sivun tiedot on tarkoitettu vain yleiseksi informaatioksi, eivätkä ne muodosta tarjousta, kehotusta, sijoitussuositusta tai takuuta taloudellisesta tuotosta. DuskVorn ei julkista liikevaihto-, arvostus- tai kannattavuuslukuja, eikä tämä sivu esitä sellaisia väitteitä. Mahdollinen sijoitusmahdollisuus edellyttää sovellettavien lakisääteisten ja sääntelyvaatimusten noudattamista sekä omaa due diligence -selvitystä, dokumentaatiota ja oikeudellista tarkistusta, joita tämä sivu ei esitä valmiiksi tehdyiksi.",
     "investors.closing.quote": "”Yksi maailma. Yksi yhteisö. Yksi DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Lehdistöpaketti",
     "press.heroSubtitle": "Mediaresursseja, brändimateriaaleja ja keskeisiä tietoja DuskVorn Socialista.",
     "press.versionBadge": "📅 Versio 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Yleiskatsaus",
     "press.overviewIntro": "on eurooppalainen, Sveitsissä isännöity sosiaalisen median alusta, joka rakentuu kolmen pilarin varaan:",
     "press.pillar1Title": "Sananvapaus",
@@ -149536,12 +149536,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Toiminto epäonnistui",
     "adminSubscriptionDetail.somethingWrong": "Jotain meni pieleen",
     "adminSubscriptionDetail.loadFailed": "Tilauksen tietojen lataaminen epäonnistui",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Sinun täytyy olla tässä huoneessa voidaksesi tehdä sen.",
     "liveRoom.errBlocked": "Et voi olla vuorovaikutuksessa tämän isännän kanssa.",
     "liveRoom.errNotLive": "Tämä huone ei ole nyt suorana.",
     "liveRoom.errRateLimited": "Liian nopeasti. Yritä hetken kuluttua uudelleen.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Lähetä lahja",
     "liveGifts.coins": "{n} kolikkoa",
     "liveGifts.empty": "Lahjoja ei ole juuri nyt saatavilla.",
@@ -149553,7 +149553,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Tämä lahja on jo lähetetty.",
     "liveGifts.received": "Saadut lahjat",
     "liveGifts.receivedEmpty": "Et ole vielä saanut lahjoja.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Livechat",
     "liveChat.placeholder": "Sano jotain…",
     "liveChat.errMuted": "Sinut on mykistetty tämän huoneen chatissa.",
@@ -149563,12 +149563,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekuntia",
     "liveChat.muteUser": "Mykistä chatissa",
     "liveChat.unmuteUser": "Poista mykistys chatissa",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Muistuta minua",
     "liveReminders.reminderSet": "Muistutus asetettu",
     "liveReminders.scheduledFor": "Ajoitettu: {time}",
     "liveReminders.errNotScheduled": "Tämä huone on jo alkanut tai päättynyt.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Tallenteet",
     "liveReplay.empty": "Ei vielä tallenteita.",
     "liveReplay.start": "Aloita tallennus",
@@ -151228,14 +151228,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Čo plánuje DuskVorn vybudovať ďalej?",
     "investors.faq.a9": "Pozrite si sekciu Plán do budúcnosti vyššie. V skratke: pokračujúce spevňovanie platformy, rozširovanie katalógu hier DuskVorn PLAY a ďalší rozvoj už dostupných nástrojov pre tvorcov a firmy.",
     "investors.faq.q10": "Ako môžu investori kontaktovať DuskVorn?",
-    "investors.faq.a10": "Napíšte na investors@zrp.one. Na skutočné otázky investorov a strategických partnerov odpovedáme priamo.",
+    "investors.faq.a10": "Napíšte na investors@duskvorn.com. Na skutočné otázky investorov a strategických partnerov odpovedáme priamo.",
     "investors.legal.disclaimer": "Informácie na tejto stránke slúžia výhradne na všeobecné informačné účely a nepredstavujú ponuku, výzvu, investičné odporúčanie ani záruku finančných výnosov. DuskVorn nezverejňuje údaje o príjmoch, ocenení ani ziskovosti a táto stránka takéto tvrdenia neuvádza. Akákoľvek investičná príležitosť bude podliehať platným právnym a regulačným požiadavkám a bude si vyžadovať vlastnú due diligence, dokumentáciu a právne posúdenie, ktoré táto stránka nepredstavuje ako úplné.",
     "investors.closing.quote": "„Jeden svet. Jedna komunita. Jedno DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Materiály pre médiá",
     "press.heroSubtitle": "Mediálne zdroje, brandové materiály a kľúčové informácie o DuskVorn.",
     "press.versionBadge": "📅 Verzia 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Prehľad",
     "press.overviewIntro": "je európska sociálna sieť hostovaná vo Švajčiarsku, postavená na troch pilieroch:",
     "press.pillar1Title": "Sloboda prejavu",
@@ -154363,12 +154363,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Akcia zlyhala",
     "adminSubscriptionDetail.somethingWrong": "Niečo sa pokazilo",
     "adminSubscriptionDetail.loadFailed": "Nepodarilo sa načítať podrobnosti predplatného",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Na to musíš byť v tejto miestnosti.",
     "liveRoom.errBlocked": "S týmto hostiteľom nemôžeš komunikovať.",
     "liveRoom.errNotLive": "Táto miestnosť práve nevysiela naživo.",
     "liveRoom.errRateLimited": "Ideš príliš rýchlo. Skús to znova o chvíľu.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Poslať darček",
     "liveGifts.coins": "Mince: {n}",
     "liveGifts.empty": "Momentálne nie sú k dispozícii žiadne darčeky.",
@@ -154380,7 +154380,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Tento darček už bol odoslaný.",
     "liveGifts.received": "Prijaté darčeky",
     "liveGifts.receivedEmpty": "Zatiaľ žiadne prijaté darčeky.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Živý chat",
     "liveChat.placeholder": "Napíš niečo…",
     "liveChat.errMuted": "Písanie v chate tejto miestnosti ti bolo zakázané.",
@@ -154390,12 +154390,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} s",
     "liveChat.muteUser": "Stlmiť v chate",
     "liveChat.unmuteUser": "Zrušiť stlmenie v chate",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Pripomenúť",
     "liveReminders.reminderSet": "Pripomenutie nastavené",
     "liveReminders.scheduledFor": "Naplánované na {time}",
     "liveReminders.errNotScheduled": "Táto miestnosť sa už začala alebo skončila.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Záznamy",
     "liveReplay.empty": "Zatiaľ žiadne záznamy.",
     "liveReplay.start": "Spustiť nahrávanie",
@@ -156055,14 +156055,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Kaj namerava DuskVorn zgraditi naprej?",
     "investors.faq.a9": "Glejte razdelek Načrt razvoja zgoraj. Skratka: nadaljnja utrditev platforme, širitev nabora iger DuskVorn PLAY in nadaljnja nadgradnja že delujočih orodij za ustvarjalce in podjetja.",
     "investors.faq.q10": "Kako lahko vlagatelji kontaktirajo DuskVorn?",
-    "investors.faq.a10": "Pišite na investors@zrp.one. Na resnična vprašanja vlagateljev in strateških partnerjev odgovarjamo neposredno.",
+    "investors.faq.a10": "Pišite na investors@duskvorn.com. Na resnična vprašanja vlagateljev in strateških partnerjev odgovarjamo neposredno.",
     "investors.legal.disclaimer": "Informacije na tej strani so namenjene zgolj splošnim informativnim namenom in ne predstavljajo ponudbe, vabila, naložbenega priporočila ali jamstva za finančne donose. DuskVorn ne objavlja podatkov o prihodkih, vrednotenju ali dobičkonosnosti, in ta stran ne podaja takšnih trditev. Vsaka naložbena priložnost bo predmet veljavnih pravnih in regulativnih zahtev ter bo zahtevala lastno skrbno preverjanje, dokumentacijo in pravni pregled, za katerega ta stran ne trdi, da je popoln.",
     "investors.closing.quote": "\"En svet. Ena skupnost. En DuskVorn.\"",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Novinarsko gradivo",
     "press.heroSubtitle": "Medijski viri, gradiva blagovne znamke in ključne informacije o DuskVorn.",
     "press.versionBadge": "📅 Različica 1.0: 8. 8. 2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Pregled",
     "press.overviewIntro": "je evropska, švicarsko gostovana platforma družbenih medijev, zgrajena na treh stebrih:",
     "press.pillar1Title": "Svoboda govora",
@@ -159190,12 +159190,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Dejanje ni uspelo",
     "adminSubscriptionDetail.somethingWrong": "Prišlo je do napake",
     "adminSubscriptionDetail.loadFailed": "Nalaganje podrobnosti naročnine ni uspelo",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Za to moraš biti v tej sobi.",
     "liveRoom.errBlocked": "S tem gostiteljem ne moreš komunicirati.",
     "liveRoom.errNotLive": "Ta soba trenutno ni v živo.",
     "liveRoom.errRateLimited": "Prehiter si. Poskusi znova čez trenutek.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Pošlji darilo",
     "liveGifts.coins": "Kovanci: {n}",
     "liveGifts.empty": "Trenutno ni na voljo nobenih daril.",
@@ -159207,7 +159207,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "To darilo je že bilo poslano.",
     "liveGifts.received": "Prejeta darila",
     "liveGifts.receivedEmpty": "Še ni prejetih daril.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Klepet v živo",
     "liveChat.placeholder": "Napiši kaj…",
     "liveChat.errMuted": "V klepetu te sobe si bil utišan.",
@@ -159217,12 +159217,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} s",
     "liveChat.muteUser": "Utišaj v klepetu",
     "liveChat.unmuteUser": "Prekliči utišanje v klepetu",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Opomni me",
     "liveReminders.reminderSet": "Opomnik je nastavljen",
     "liveReminders.scheduledFor": "Načrtovano za {time}",
     "liveReminders.errNotScheduled": "Ta soba se je že začela ali končala.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Posnetki prenosov",
     "liveReplay.empty": "Še ni posnetkov.",
     "liveReplay.start": "Začni snemanje",
@@ -160882,14 +160882,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Ką DuskVorn planuoja kurti toliau?",
     "investors.faq.a9": "Žr. skyrių „Planai“ aukščiau. Trumpai tariant: tolesnis platformos stiprinimas, DuskVorn PLAY žaidimų katalogo plėtra ir tolesnis jau veikiančių kūrėjų bei verslo įrankių tobulinimas.",
     "investors.faq.q10": "Kaip investuotojai gali susisiekti su DuskVorn?",
-    "investors.faq.a10": "Rašykite el. paštu investors@zrp.one. Į tikrus investuotojų ir strateginių partnerių užklausas atsakome tiesiogiai.",
+    "investors.faq.a10": "Rašykite el. paštu investors@duskvorn.com. Į tikrus investuotojų ir strateginių partnerių užklausas atsakome tiesiogiai.",
     "investors.legal.disclaimer": "Šiame puslapyje pateikta informacija skirta tik bendram informavimui ir nėra pasiūlymas, raginimas, investicinė rekomendacija ar finansinės grąžos garantija. DuskVorn neskelbia pajamų, vertinimo ar pelningumo skaičių, ir šis puslapis tokių teiginių neteikia. Bet kokiai investicinei galimybei bus taikomi taikomi teisiniai ir reguliaciniai reikalavimai, reikalaujantys atskiro išsamaus patikrinimo, dokumentacijos ir teisinės peržiūros, kurios šis puslapis nepateikia kaip užbaigtos.",
     "investors.closing.quote": "„Vienas pasaulis. Viena bendruomenė. Vienas DuskVorn.“",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Spaudos rinkinys",
     "press.heroSubtitle": "Žiniasklaidos ištekliai, prekės ženklo elementai ir svarbiausia informacija apie DuskVorn.",
     "press.versionBadge": "📅 Versija 1.0-2026-08-08",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Apžvalga",
     "press.overviewIntro": "yra europietiška, Šveicarijoje talpinama socialinės medijos platforma, sukurta ant trijų ramsčių:",
     "press.pillar1Title": "Žodžio laisvė",
@@ -164017,12 +164017,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Veiksmas nepavyko",
     "adminSubscriptionDetail.somethingWrong": "Kažkas nutiko ne taip",
     "adminSubscriptionDetail.loadFailed": "Nepavyko įkelti prenumeratos informacijos",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Kad tai padarytum, turi būti šiame kambaryje.",
     "liveRoom.errBlocked": "Negali bendrauti su šiuo vedėju.",
     "liveRoom.errNotLive": "Šis kambarys šiuo metu netransliuoja tiesiogiai.",
     "liveRoom.errRateLimited": "Per greitai. Pabandyk dar kartą po akimirkos.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Siųsti dovaną",
     "liveGifts.coins": "Monetos: {n}",
     "liveGifts.empty": "Šiuo metu dovanų nėra.",
@@ -164034,7 +164034,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Ši dovana jau išsiųsta.",
     "liveGifts.received": "Gautos dovanos",
     "liveGifts.receivedEmpty": "Dar negavai dovanų.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Tiesioginis pokalbis",
     "liveChat.placeholder": "Parašyk ką nors…",
     "liveChat.errMuted": "Tau buvo išjungta teisė rašyti šio kambario pokalbyje.",
@@ -164044,12 +164044,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sek.",
     "liveChat.muteUser": "Nutildyti pokalbyje",
     "liveChat.unmuteUser": "Atšaukti nutildymą pokalbyje",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Priminti man",
     "liveReminders.reminderSet": "Priminimas nustatytas",
     "liveReminders.scheduledFor": "Suplanuota: {time}",
     "liveReminders.errNotScheduled": "Šis kambarys jau prasidėjo arba baigėsi.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Įrašai",
     "liveReplay.empty": "Įrašų dar nėra.",
     "liveReplay.start": "Pradėti įrašymą",
@@ -165709,14 +165709,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Mida DuskVorn plaanib järgmisena ehitada?",
     "investors.faq.a9": "Vaata ülalolevat Teekaart jaotist. Lühidalt: platvormi jätkuv turvalisuse tugevdamine, DuskVorn PLAY mängukataloogi laiendamine ning juba toimivate sisulooja- ja ärivahendite edasine arendamine.",
     "investors.faq.q10": "Kuidas saavad investorid DuskVorn-ga ühendust võtta?",
-    "investors.faq.a10": "Kirjuta aadressile investors@zrp.one. Vastame otse ehtsatele investorite ja strateegiliste partnerite päringutele.",
+    "investors.faq.a10": "Kirjuta aadressile investors@duskvorn.com. Vastame otse ehtsatele investorite ja strateegiliste partnerite päringutele.",
     "investors.legal.disclaimer": "Sellel lehel esitatud info on mõeldud ainult üldiseks teavitamiseks ega kujuta endast pakkumist, üleskutset, investeerimissoovitust ega finantstootluse garantiid. DuskVorn ei avalikusta tulu-, väärtustus- ega kasumlikkuse näitajaid ning see leht ei esita selliseid väiteid. Iga investeerimisvõimalus allub kohaldatavatele õigus- ja regulatiivnõuetele ning eeldab omaette hoolsuskohustust, dokumentatsiooni ja õiguslikku ülevaatust, mida see leht ei esita täielikuna.",
     "investors.closing.quote": "„Üks maailm. Üks kogukond. Üks DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Meediakomplekt",
     "press.heroSubtitle": "Meediaressursid, brändimaterjalid ja põhiinfo DuskVorn Socialist.",
     "press.versionBadge": "📅 Versioon 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Ülevaade",
     "press.overviewIntro": "on Euroopa, Šveitsis majutatud sotsiaalmeedia platvorm, mis on üles ehitatud kolmele sambale:",
     "press.pillar1Title": "Sõnavabadus",
@@ -168844,12 +168844,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Tegevus ebaõnnestus",
     "adminSubscriptionDetail.somethingWrong": "Midagi läks valesti",
     "adminSubscriptionDetail.loadFailed": "Tellimuse üksikasjade laadimine ebaõnnestus",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Selleks pead olema selles ruumis.",
     "liveRoom.errBlocked": "Sa ei saa selle korraldajaga suhelda.",
     "liveRoom.errNotLive": "See ruum ei ole praegu otse-eetris.",
     "liveRoom.errRateLimited": "Liiga kiiresti. Proovi hetke pärast uuesti.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Saada kingitus",
     "liveGifts.coins": "{n} münti",
     "liveGifts.empty": "Praegu pole ühtegi kingitust saadaval.",
@@ -168861,7 +168861,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "See kingitus on juba saadetud.",
     "liveGifts.received": "Saadud kingitused",
     "liveGifts.receivedEmpty": "Kingitusi pole veel saadud.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Otsevestlus",
     "liveChat.placeholder": "Ütle midagi…",
     "liveChat.errMuted": "Sind on selle ruumi vestluses vaigistatud.",
@@ -168871,12 +168871,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekundit",
     "liveChat.muteUser": "Vaigista vestluses",
     "liveChat.unmuteUser": "Tühista vaigistus vestluses",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Tuleta mulle meelde",
     "liveReminders.reminderSet": "Meeldetuletus on seatud",
     "liveReminders.scheduledFor": "Planeeritud: {time}",
     "liveReminders.errNotScheduled": "See ruum on juba alanud või lõppenud.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Salvestised",
     "liveReplay.empty": "Salvestisi veel pole.",
     "liveReplay.start": "Alusta salvestamist",
@@ -170536,14 +170536,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Cad atá beartaithe ag DuskVorn a thógáil ina dhiaidh seo?",
     "investors.faq.a9": "Féach ar an rannóg Plean Oibre thuas. I mbeagán focal: neartú leanúnach an ardáin, leathnú ar chatalóg cluichí DuskVorn PLAY, agus tuilleadh forbartha ar na huirlisí cruthaitheora agus gnó atá beo cheana féin.",
     "investors.faq.q10": "Conas is féidir le hinfheisteoirí teagmháil a dhéanamh le DuskVorn?",
-    "investors.faq.a10": "Seol ríomhphost chuig investors@zrp.one. Freagraímid go díreach ar fhiosrúcháin fhíre ó infheisteoirí agus ó chomhpháirtithe straitéiseacha.",
+    "investors.faq.a10": "Seol ríomhphost chuig investors@duskvorn.com. Freagraímid go díreach ar fhiosrúcháin fhíre ó infheisteoirí agus ó chomhpháirtithe straitéiseacha.",
     "investors.legal.disclaimer": "Soláthraítear an fhaisnéis ar an leathanach seo chun críche eolais ghinearálta amháin agus ní hionann í agus tairiscint, agairt, moladh infheistíochta, ná ráthaíocht ar thorthaí airgeadais. Ní fhoilsíonn DuskVorn figiúirí ioncaim, luachála, ná brabúsachta, agus ní dhéanann an leathanach seo aon éileamh dá leithéid. Beidh aon deis infheistíochta faoi réir riachtanas dlíthiúil agus rialála infheidhme agus éileoidh sí a dícheall chuí, doiciméadú, agus athbhreithniú dlíthiúil féin, rud nach léirítear mar rud iomlán ag an leathanach seo.",
     "investors.closing.quote": "\"Domhan amháin. Pobal amháin. DuskVorn amháin.\"",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Pacáiste Preasa",
     "press.heroSubtitle": "Acmhainní meán, sócmhainní branda, agus eolas tábhachtach faoi DuskVorn.",
     "press.versionBadge": "📅 Leagan 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Forbhreathnú",
     "press.overviewIntro": "is ardán meán sóisialta Eorpach, óstáilte san Eilvéis, atá tógtha ar thrí philéar:",
     "press.pillar1Title": "Saoirse Cainte",
@@ -173671,12 +173671,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Theip ar an ngníomh",
     "adminSubscriptionDetail.somethingWrong": "Chuaigh rud éigin ó mhaith",
     "adminSubscriptionDetail.loadFailed": "Theip ar lódáil sonraí an tsíntiúis",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Caithfidh tú a bheith sa seomra seo chun é sin a dhéanamh.",
     "liveRoom.errBlocked": "Ní féidir leat idirghníomhú leis an óstach seo.",
     "liveRoom.errNotLive": "Níl an seomra seo beo faoi láthair.",
     "liveRoom.errRateLimited": "Tá tú ag dul ró-thapa. Bain triail eile as i gceann nóiméid.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Seol bronntanas",
     "liveGifts.coins": "{n} bonn",
     "liveGifts.empty": "Níl aon bhronntanais ar fáil faoi láthair.",
@@ -173688,7 +173688,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Seoladh an bronntanas seo cheana.",
     "liveGifts.received": "Bronntanais a fuarthas",
     "liveGifts.receivedEmpty": "Níor fuarthas aon bhronntanas fós.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Comhrá beo",
     "liveChat.placeholder": "Abair rud éigin…",
     "liveChat.errMuted": "Cuireadh i do thost thú i gcomhrá an tseomra seo.",
@@ -173698,12 +173698,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} soicind",
     "liveChat.muteUser": "Cuir i dtost sa chomhrá",
     "liveChat.unmuteUser": "Bain an tost sa chomhrá",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Cuir i gcuimhne dom",
     "liveReminders.reminderSet": "Meabhrúchán socraithe",
     "liveReminders.scheduledFor": "Sceidealaithe do {time}",
     "liveReminders.errNotScheduled": "Tá an seomra seo tosaithe nó críochnaithe cheana.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Athchraoltaí",
     "liveReplay.empty": "Níl aon athchraoladh ann fós.",
     "liveReplay.start": "Tosaigh ag taifeadadh",
@@ -175363,14 +175363,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Ko DuskVorn plāno veidot tālāk?",
     "investors.faq.a9": "Skati Ceļveža sadaļu augstāk. Īsumā: turpināta platformas nostiprināšana, DuskVorn PLAY spēļu kataloga paplašināšana un turpmāka jau aktīvo satura veidotāju un biznesa rīku attīstība.",
     "investors.faq.q10": "Kā investori var sazināties ar DuskVorn?",
-    "investors.faq.a10": "Raksti uz investors@zrp.one. Mēs tieši atbildam uz patiesiem investoru un stratēģisko partneru jautājumiem.",
+    "investors.faq.a10": "Raksti uz investors@duskvorn.com. Mēs tieši atbildam uz patiesiem investoru un stratēģisko partneru jautājumiem.",
     "investors.legal.disclaimer": "Šajā lapā sniegtā informācija paredzēta tikai vispārīgai informēšanai un nav uzskatāma par piedāvājumu, aicinājumu, investīciju ieteikumu vai finansiālas atdeves garantiju. DuskVorn nepublicē ieņēmumu, novērtējuma vai rentabilitātes skaitļus, un šī lapa nesniedz šādus apgalvojumus. Uz jebkuru investīciju iespēju attiecas piemērojamās juridiskās un regulatīvās prasības, un tai būs nepieciešama sava padziļinātā pārbaude, dokumentācija un juridiskā izvērtēšana, kas šajā lapā nav uzskatāma par pabeigtu.",
     "investors.closing.quote": "\"Viena pasaule. Viena kopiena. Viens DuskVorn.\"",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Preses komplekts",
     "press.heroSubtitle": "Mediju resursi, zīmola materiāli un galvenā informācija par DuskVorn.",
     "press.versionBadge": "📅 Versija 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Pārskats",
     "press.overviewIntro": "ir Eiropas, Šveicē mitināta sociālo mediju platforma, kas balstīta uz trim pīlāriem:",
     "press.pillar1Title": "Vārda brīvība",
@@ -178498,12 +178498,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "Darbība neizdevās",
     "adminSubscriptionDetail.somethingWrong": "Kaut kas nogāja greizi",
     "adminSubscriptionDetail.loadFailed": "Neizdevās ielādēt abonementa detaļas",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Lai to izdarītu, tev jābūt šajā telpā.",
     "liveRoom.errBlocked": "Tu nevari mijiedarboties ar šo rīkotāju.",
     "liveRoom.errNotLive": "Šī telpa pašlaik nav tiešraidē.",
     "liveRoom.errRateLimited": "Tu darbojies pārāk ātri. Mēģini vēlreiz pēc brīža.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Sūtīt dāvanu",
     "liveGifts.coins": "Monētas: {n}",
     "liveGifts.empty": "Pašlaik nav pieejamu dāvanu.",
@@ -178515,7 +178515,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Šī dāvana jau ir nosūtīta.",
     "liveGifts.received": "Saņemtās dāvanas",
     "liveGifts.receivedEmpty": "Dāvanas vēl nav saņemtas.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Tiešraides tērzēšana",
     "liveChat.placeholder": "Saki kaut ko…",
     "liveChat.errMuted": "Tev ir atņemta iespēja rakstīt šīs telpas tērzēšanā.",
@@ -178525,12 +178525,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekundes",
     "liveChat.muteUser": "Apklusināt tērzēšanā",
     "liveChat.unmuteUser": "Atcelt apklusināšanu tērzēšanā",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Atgādināt man",
     "liveReminders.reminderSet": "Atgādinājums iestatīts",
     "liveReminders.scheduledFor": "Ieplānots: {time}",
     "liveReminders.errNotScheduled": "Šī telpa jau ir sākusies vai beigusies.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Ieraksti",
     "liveReplay.empty": "Ierakstu vēl nav.",
     "liveReplay.start": "Sākt ierakstīšanu",
@@ -180190,14 +180190,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "X'tippjana DuskVorn tibni li jmiss?",
     "investors.faq.a9": "Ara t-taqsima tar-Roadmap hawn fuq. Fil-qosor: rinfurzar kontinwu tal-pjattaforma, espansjoni tal-katalgu tal-logħob ta' DuskVorn PLAY, u aktar bini tal-għodod tal-kreaturi u n-negozju diġà attivi.",
     "investors.faq.q10": "Kif jistgħu l-investituri jikkuntattjaw lil DuskVorn?",
-    "investors.faq.a10": "Ibgħat email lil investors@zrp.one. Inwieġbu direttament għal mistoqsijiet ġenwini minn investituri u sħab strateġiċi.",
+    "investors.faq.a10": "Ibgħat email lil investors@duskvorn.com. Inwieġbu direttament għal mistoqsijiet ġenwini minn investituri u sħab strateġiċi.",
     "investors.legal.disclaimer": "L-informazzjoni f'din il-paġna hija pprovduta għal skopijiet informattivi ġenerali biss u ma tikkostitwixxix offerta, solleċitazzjoni, rakkomandazzjoni ta' investiment, jew garanzija ta' redditi finanzjarji. DuskVorn ma tippubblikax ċifri ta' dħul, valutazzjoni, jew profittabbiltà, u din il-paġna ma tagħmel l-ebda pretensjoni bħal din. Kwalunkwe opportunità ta' investiment tkun soġġetta għar-rekwiżiti legali u regolatorji applikabbli u teħtieġ id-diliġenza, id-dokumentazzjoni, u r-reviżjoni legali tagħha stess, li mhijiex rappreżentata bħala kompluta f'din il-paġna.",
     "investors.closing.quote": "\"Dinja waħda. Komunità waħda. DuskVorn waħda.\"",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit tal-Istampa",
     "press.heroSubtitle": "Riżorsi tal-midja, assi tal-marka, u informazzjoni ewlenija dwar DuskVorn.",
     "press.versionBadge": "📅 Verżjoni 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Ħarsa Ġenerali",
     "press.overviewIntro": "hija pjattaforma tal-midja soċjali Ewropea, ospitata fl-Iżvizzera, mibnija fuq tliet pilastri:",
     "press.pillar1Title": "Libertà tal-Kelma",
@@ -183325,12 +183325,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "L-azzjoni falliet",
     "adminSubscriptionDetail.somethingWrong": "Xi ħaġa marret ħażin",
     "adminSubscriptionDetail.loadFailed": "Falla t-tagħbija tad-dettalji tal-abbonament",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Trid tkun f'din il-kamra biex tagħmel dan.",
     "liveRoom.errBlocked": "Ma tistax tinteraġixxi ma' dan l-organizzatur.",
     "liveRoom.errNotLive": "Din il-kamra mhix live bħalissa.",
     "liveRoom.errRateLimited": "Qed tmur malajr wisq. Erġa' pprova ftit wara.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Ibgħat rigal",
     "liveGifts.coins": "{n} munita",
     "liveGifts.empty": "M'hemm l-ebda rigal disponibbli bħalissa.",
@@ -183342,7 +183342,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Dan ir-rigal diġà ntbagħat.",
     "liveGifts.received": "Rigali li rċevejt",
     "liveGifts.receivedEmpty": "Għadek ma rċevejt l-ebda rigal.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat live",
     "liveChat.placeholder": "Għid xi ħaġa…",
     "liveChat.errMuted": "Ġejt imsikket fiċ-chat ta' din il-kamra.",
@@ -183352,12 +183352,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} sekondi",
     "liveChat.muteUser": "Issikket fiċ-chat",
     "liveChat.unmuteUser": "Neħħi s-skiet fiċ-chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Fakkarni",
     "liveReminders.reminderSet": "Tfakkira ssettjata",
     "liveReminders.scheduledFor": "Skedata għal {time}",
     "liveReminders.errNotScheduled": "Din il-kamra diġà bdiet jew spiċċat.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Reġistrazzjonijiet",
     "liveReplay.empty": "Għad m'hemm l-ebda reġistrazzjoni.",
     "liveReplay.start": "Ibda r-reġistrazzjoni",
@@ -185017,14 +185017,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Tge planisescha DuskVorn da construir sco proxim?",
     "investors.faq.a9": "Vesair la secziun «Roadmap» survart. En cuort: cussegut endirezzament da la plattaforma, extensiun dal catalog da gieus da DuskVorn PLAY, e cussegut svilup dals utensils per creaders ed interpresas gia activs.",
     "investors.faq.q10": "Co pon ils investiturs contactar DuskVorn?",
-    "investors.faq.a10": "Scrivai in e-mail a investors@zrp.one. Nus respundain directamain a dumondas genuinas dad investiturs e partenaris strategics.",
+    "investors.faq.a10": "Scrivai in e-mail a investors@duskvorn.com. Nus respundain directamain a dumondas genuinas dad investiturs e partenaris strategics.",
     "investors.legal.disclaimer": "Las infurmaziuns sin questa pagina vegnan furnidas mo per intents infurmativs generals e na constituan nagina offerta, sollicitaziun, recumandaziun d'investiment u garanzia da retgavs finanzials. DuskVorn na publitgescha naginas cifras da retgav, valutaziun u rentabilitad, e questa pagina na fa naginas talas pretensiuns. Mintga pussaivladad d'investiment è suttamessa a las exigenzas legalas e regulatoricas applitgablas e pretenda sia atgna diligenza, documentaziun e controlla giuridica, che na vegn betg represchentada sco cumpletta tras questa pagina.",
     "investors.closing.quote": "«In mund. Ina communitad. In DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kit da premsa",
     "press.heroSubtitle": "Resursas medialas, elements da la marca ed infurmaziuns impurtantas davart DuskVorn.",
     "press.versionBadge": "📅 Versiun 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Survista",
     "press.overviewIntro": "è ina plattaforma da medias socialas europeica, hosteda en Svizra, construida sin trais pilastrs:",
     "press.pillar1Title": "Libertad d'expressiun",
@@ -188152,12 +188152,12 @@ export const translations: Record<Language, TranslationDict> = {
     "adminSubscriptionDetail.actionFailed": "La mesira n'ha betg reussì",
     "adminSubscriptionDetail.somethingWrong": "Insatge è ì mal",
     "adminSubscriptionDetail.loadFailed": "Impussibel da chargiar ils detagls da l'abunament",
-    // --- ZRP Live (shared room errors) ---
+    // --- DuskVorn Live (shared room errors) ---
     "liveRoom.errNotParticipant": "Per far quai stuais Vus esser en questa sala.",
     "liveRoom.errBlocked": "Vus na pudais betg interagir cun quest organisatur.",
     "liveRoom.errNotLive": "Questa sala n'è actualmain betg en direct.",
     "liveRoom.errRateLimited": "Vus agis memia svelt. Empruvai danovamain en in mument.",
-    // --- ZRP Live Gifts ---
+    // --- DuskVorn Live Gifts ---
     "liveGifts.sendGift": "Trametter in regal",
     "liveGifts.coins": "{n} munaidas",
     "liveGifts.empty": "Actualmain n'èn nagins regals disponibels.",
@@ -188169,7 +188169,7 @@ export const translations: Record<Language, TranslationDict> = {
     "liveGifts.errDuplicate": "Quest regal è gia vegnì tramess.",
     "liveGifts.received": "Regals retschavids",
     "liveGifts.receivedEmpty": "Anc nagins regals retschavids.",
-    // --- ZRP Live Chat ---
+    // --- DuskVorn Live Chat ---
     "liveChat.title": "Chat en direct",
     "liveChat.placeholder": "Ditg insatge…",
     "liveChat.errMuted": "Vus na pudais betg pli scriver en il chat da questa sala.",
@@ -188179,12 +188179,12 @@ export const translations: Record<Language, TranslationDict> = {
     "liveChat.slowModeSeconds": "{n} secundas",
     "liveChat.muteUser": "Far mut en il chat",
     "liveChat.unmuteUser": "Annullar il mut en il chat",
-    // --- ZRP Live Reminders ---
+    // --- DuskVorn Live Reminders ---
     "liveReminders.remindMe": "Ma regurdar",
     "liveReminders.reminderSet": "Promemoria activada",
     "liveReminders.scheduledFor": "Planisà per {time}",
     "liveReminders.errNotScheduled": "Questa sala ha gia cumenzà u è gia terminada.",
-    // --- ZRP Live Replay ---
+    // --- DuskVorn Live Replay ---
     "liveReplay.title": "Repetiziuns",
     "liveReplay.empty": "Anc naginas repetiziuns.",
     "liveReplay.start": "Cumenzar la registraziun",
@@ -189844,14 +189844,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn পরবর্তীতে কী তৈরি করার পরিকল্পনা করছে?",
     "investors.faq.a9": "উপরের Roadmap সেকশন দেখুন। সংক্ষেপে: প্ল্যাটফর্ম আরও শক্তিশালীকরণ অব্যাহত রাখা, DuskVorn PLAY-এর গেম ক্যাটালগ সম্প্রসারণ, এবং ইতিমধ্যে চালু থাকা ক্রিয়েটর ও ব্যবসায়িক টুলের আরও উন্নয়ন।",
     "investors.faq.q10": "বিনিয়োগকারীরা কীভাবে DuskVorn-র সাথে যোগাযোগ করতে পারেন?",
-    "investors.faq.a10": "investors@zrp.one-এ ইমেল করুন। আমরা প্রকৃত বিনিয়োগকারী ও কৌশলগত অংশীদারদের অনুসন্ধানের সরাসরি উত্তর দিই।",
+    "investors.faq.a10": "investors@duskvorn.com-এ ইমেল করুন। আমরা প্রকৃত বিনিয়োগকারী ও কৌশলগত অংশীদারদের অনুসন্ধানের সরাসরি উত্তর দিই।",
     "investors.legal.disclaimer": "এই পাতার তথ্য শুধুমাত্র সাধারণ তথ্যগত উদ্দেশ্যে প্রদান করা হয়েছে এবং এটি কোনো প্রস্তাব, অনুরোধ, বিনিয়োগ সুপারিশ বা আর্থিক রিটার্নের নিশ্চয়তা নয়। DuskVorn আয়, মূল্যায়ন বা মুনাফার সংখ্যা প্রকাশ করে না, এবং এই পাতা এমন কোনো দাবি করে না। যেকোনো বিনিয়োগের সুযোগ প্রযোজ্য আইনি ও নিয়ন্ত্রক শর্তসাপেক্ষ হবে এবং এর নিজস্ব ডিউ ডিলিজেন্স, ডকুমেন্টেশন ও আইনি পর্যালোচনার প্রয়োজন হবে, যা এই পাতায় সম্পূর্ণ হিসেবে উপস্থাপিত নয়।",
     "investors.closing.quote": "“একটি পৃথিবী। একটি কমিউনিটি। একটি DuskVorn।”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "প্রেস কিট",
     "press.heroSubtitle": "মিডিয়া রিসোর্স, ব্র্যান্ড অ্যাসেট এবং DuskVorn সম্পর্কে গুরুত্বপূর্ণ তথ্য।",
     "press.versionBadge": "📅 ভার্সন 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "সংক্ষিপ্ত বিবরণ",
     "press.overviewIntro": "তিনটি স্তম্ভের ওপর গড়ে ওঠা একটি ইউরোপীয়, সুইস-হোস্টেড সোশ্যাল মিডিয়া প্ল্যাটফর্ম:",
     "press.pillar1Title": "মতপ্রকাশের স্বাধীনতা",
@@ -194666,14 +194666,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn آگے کیا بنانے کا ارادہ رکھتا ہے؟",
     "investors.faq.a9": "اوپر روڈ میپ سیکشن دیکھیں۔ مختصراً: مسلسل پلیٹ فارم مضبوطی، DuskVorn PLAY کے گیم کیٹلاگ کی توسیع، اور پہلے سے فعال کریئیٹر و کاروباری ٹولز کی مزید تعمیر۔",
     "investors.faq.q10": "سرمایہ کار DuskVorn سے کیسے رابطہ کر سکتے ہیں؟",
-    "investors.faq.a10": "investors@zrp.one پر ای میل کریں۔ ہم حقیقی سرمایہ کاروں اور اسٹریٹیجک شراکت داروں کی پوچھ گچھ کا براہ راست جواب دیتے ہیں۔",
+    "investors.faq.a10": "investors@duskvorn.com پر ای میل کریں۔ ہم حقیقی سرمایہ کاروں اور اسٹریٹیجک شراکت داروں کی پوچھ گچھ کا براہ راست جواب دیتے ہیں۔",
     "investors.legal.disclaimer": "اس صفحے پر موجود معلومات صرف عمومی معلوماتی مقاصد کے لیے فراہم کی گئی ہیں اور یہ کوئی پیشکش، درخواست، سرمایہ کاری کی سفارش، یا مالی منافع کی ضمانت نہیں ہیں۔ DuskVorn آمدنی، قدر، یا منافع بخشی کے اعداد و شمار شائع نہیں کرتا، اور یہ صفحہ ایسا کوئی دعویٰ نہیں کرتا۔ کوئی بھی سرمایہ کاری کا موقع قابلِ اطلاق قانونی اور ریگولیٹری تقاضوں سے مشروط ہوگا اور اسے اپنی تحقیق، دستاویزات، اور قانونی جائزے کی ضرورت ہوگی، جن کے مکمل ہونے کا دعویٰ یہ صفحہ نہیں کرتا۔",
     "investors.closing.quote": "“ایک دنیا۔ ایک کمیونٹی۔ ایک DuskVorn۔”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "پریس کٹ",
     "press.heroSubtitle": "DuskVorn کے بارے میں میڈیا وسائل، برانڈ اثاثے، اور اہم معلومات۔",
     "press.versionBadge": "📅 ورژن 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "تعارف",
     "press.overviewIntro": "ایک یورپی، سوئس ہوسٹڈ سوشل میڈیا پلیٹ فارم ہے جو تین ستونوں پر تعمیر کیا گیا ہے:",
     "press.pillar1Title": "آزادیٔ اظہار",
@@ -199488,14 +199488,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn dự định xây dựng gì tiếp theo?",
     "investors.faq.a9": "Xem phần Lộ trình phát triển ở trên. Tóm lại: tiếp tục củng cố nền tảng, mở rộng danh mục trò chơi của DuskVorn PLAY, và tiếp tục phát triển các công cụ dành cho nhà sáng tạo và doanh nghiệp đã hoạt động.",
     "investors.faq.q10": "Nhà đầu tư có thể liên hệ DuskVorn bằng cách nào?",
-    "investors.faq.a10": "Gửi email tới investors@zrp.one. Chúng tôi phản hồi trực tiếp các yêu cầu thực sự từ nhà đầu tư và đối tác chiến lược.",
+    "investors.faq.a10": "Gửi email tới investors@duskvorn.com. Chúng tôi phản hồi trực tiếp các yêu cầu thực sự từ nhà đầu tư và đối tác chiến lược.",
     "investors.legal.disclaimer": "Thông tin trên trang này chỉ được cung cấp cho mục đích tham khảo chung và không cấu thành một đề nghị, lời mời chào, khuyến nghị đầu tư, hay bảo đảm về lợi nhuận tài chính. DuskVorn không công bố số liệu doanh thu, định giá hay khả năng sinh lời, và trang này không đưa ra bất kỳ tuyên bố nào như vậy. Bất kỳ cơ hội đầu tư nào cũng sẽ phải tuân theo các yêu cầu pháp lý và quy định hiện hành, và sẽ cần quá trình thẩm định, tài liệu và rà soát pháp lý riêng, mà trang này không khẳng định là đã hoàn tất.",
     "investors.closing.quote": "“Một thế giới. Một cộng đồng. Một DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Press Kit",
     "press.heroSubtitle": "Tài nguyên truyền thông, tài sản thương hiệu và thông tin quan trọng về DuskVorn.",
     "press.versionBadge": "📅 Phiên bản 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Tổng quan",
     "press.overviewIntro": "là một nền tảng mạng xã hội châu Âu, được lưu trữ tại Thụy Sĩ, xây dựng trên ba trụ cột:",
     "press.pillar1Title": "Tự do ngôn luận",
@@ -204310,14 +204310,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn पुढे काय घडवण्याची योजना आखत आहे?",
     "investors.faq.a9": "वरील Roadmap विभाग पहा. थोडक्यात: सातत्यपूर्ण प्लॅटफॉर्म बळकटीकरण, DuskVorn PLAY च्या गेम कॅटलॉगचा विस्तार, आणि आधीच कार्यरत असलेल्या क्रिएटर व बिझनेस टूल्सचा पुढील विस्तार.",
     "investors.faq.q10": "गुंतवणूकदार DuskVorn शी संपर्क कसा साधू शकतात?",
-    "investors.faq.a10": "investors@zrp.one वर ईमेल करा. खऱ्या गुंतवणूकदार व धोरणात्मक-भागीदार चौकशींना आम्ही थेट प्रतिसाद देतो.",
+    "investors.faq.a10": "investors@duskvorn.com वर ईमेल करा. खऱ्या गुंतवणूकदार व धोरणात्मक-भागीदार चौकशींना आम्ही थेट प्रतिसाद देतो.",
     "investors.legal.disclaimer": "या पानावरील माहिती केवळ सर्वसाधारण माहितीसाठी दिली आहे आणि ती कोणतीही ऑफर, विनंती, गुंतवणूक शिफारस किंवा आर्थिक परताव्याची हमी ठरत नाही. DuskVorn महसूल, मूल्यांकन किंवा नफ्याचे आकडे प्रकाशित करत नाही, आणि या पानावर असा कोणताही दावा केलेला नाही. कोणतीही गुंतवणूक संधी लागू कायदेशीर व नियामक आवश्यकतांच्या अधीन असेल आणि तिच्यासाठी स्वतंत्र ड्यू डिलिजन्स, दस्तावेजीकरण आणि कायदेशीर पुनरावलोकन आवश्यक असेल, जे या पानाद्वारे पूर्ण झाल्याचे दर्शवले जात नाही.",
     "investors.closing.quote": "“एक जग. एक कम्युनिटी. एक DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Press Kit",
     "press.heroSubtitle": "DuskVorn बद्दल मीडिया संसाधने, ब्रँड असेट्स आणि महत्त्वाची माहिती.",
     "press.versionBadge": "📅 आवृत्ती 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "आढावा",
     "press.overviewIntro": "हा युरोपियन, स्वित्झर्लंडमध्ये होस्ट केलेला सोशल मीडिया प्लॅटफॉर्म आहे, जो तीन स्तंभांवर उभारला आहे:",
     "press.pillar1Title": "अभिव्यक्ती स्वातंत्र्य",
@@ -209132,14 +209132,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn ఇక తర్వాత ఏమి నిర్మించాలని ప్రణాళిక వేసుకుంది?",
     "investors.faq.a9": "పైన ఉన్న Roadmap విభాగం చూడండి. సారాంశంగా: ప్లాట్‌ఫామ్‌ను మరింత పటిష్టం చేయడం కొనసాగింపు, DuskVorn PLAY గేమ్ కేటలాగ్ విస్తరణ, ఇప్పటికే లైవ్‌లో ఉన్న క్రియేటర్, బిజినెస్ టూల్స్‌ను మరింత నిర్మించడం.",
     "investors.faq.q10": "ఇన్వెస్టర్లు DuskVornను ఎలా సంప్రదించవచ్చు?",
-    "investors.faq.a10": "investors@zrp.one కు ఈమెయిల్ చేయండి. నిజమైన ఇన్వెస్టర్, వ్యూహాత్మక భాగస్వామి విచారణలకు మేము నేరుగా స్పందిస్తాము.",
+    "investors.faq.a10": "investors@duskvorn.com కు ఈమెయిల్ చేయండి. నిజమైన ఇన్వెస్టర్, వ్యూహాత్మక భాగస్వామి విచారణలకు మేము నేరుగా స్పందిస్తాము.",
     "investors.legal.disclaimer": "ఈ పేజీలోని సమాచారం కేవలం సాధారణ సమాచార ప్రయోజనాల కోసమే ఇవ్వబడింది, ఇది ఆఫర్, అభ్యర్థన, పెట్టుబడి సిఫార్సు లేదా ఆర్థిక రిటర్న్‌ల గ్యారంటీ కాదు. DuskVorn ఆదాయం, వాల్యుయేషన్ లేదా లాభదాయకత గణాంకాలను ప్రచురించదు, ఈ పేజీ కూడా అలాంటి క్లెయిమ్‌లు చేయడం లేదు. ఏదైనా పెట్టుబడి అవకాశం వర్తించే చట్టపరమైన, నియంత్రణ అవసరాలకు లోబడి ఉంటుంది, దానికి సొంత డిలిజెన్స్, డాక్యుమెంటేషన్, లీగల్ రివ్యూ అవసరం అవుతుంది, ఇది ఈ పేజీ ద్వారా పూర్తయినట్లు చూపించబడదు.",
     "investors.closing.quote": "“ఒక ప్రపంచం. ఒక సమాజం. ఒక DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "ప్రెస్ కిట్",
     "press.heroSubtitle": "మీడియా వనరులు, బ్రాండ్ అసెట్స్, DuskVorn గురించి ముఖ్యమైన సమాచారం.",
     "press.versionBadge": "📅 వెర్షన్ 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "అవలోకనం",
     "press.overviewIntro": "మూడు మూల స్తంభాలపై నిర్మించిన యూరోపియన్, స్విస్-హోస్టెడ్ సోషల్ మీడియా ప్లాట్‌ఫామ్:",
     "press.pillar1Title": "భావ ప్రకటనా స్వేచ్ఛ",
@@ -213954,14 +213954,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn در مرحلهٔ بعد چه می‌سازد؟",
     "investors.faq.a9": "بخش نقشهٔ راه بالا را ببینید. به‌طور خلاصه: تقویت مداوم پلتفرم، گسترش کاتالوگ بازی‌های DuskVorn PLAY و توسعهٔ بیشتر ابزارهای سازندگان محتوا و کسب‌وکار که از پیش فعال‌اند.",
     "investors.faq.q10": "سرمایه‌گذاران چطور می‌توانند با DuskVorn تماس بگیرند؟",
-    "investors.faq.a10": "ایمیل بزنید به investors@zrp.one. ما مستقیماً به درخواست‌های واقعی سرمایه‌گذاران و شرکای راهبردی پاسخ می‌دهیم.",
+    "investors.faq.a10": "ایمیل بزنید به investors@duskvorn.com. ما مستقیماً به درخواست‌های واقعی سرمایه‌گذاران و شرکای راهبردی پاسخ می‌دهیم.",
     "investors.legal.disclaimer": "اطلاعات این صفحه صرفاً برای اهداف اطلاع‌رسانی عمومی ارائه شده و به‌هیچ‌وجه پیشنهاد، درخواست، توصیهٔ سرمایه‌گذاری یا تضمین بازدهی مالی محسوب نمی‌شود. DuskVorn ارقام درآمد، ارزش‌گذاری یا سودآوری را منتشر نمی‌کند و این صفحه چنین ادعایی ندارد. هر فرصت سرمایه‌گذاری تابع الزامات قانونی و نظارتی قابل‌اجرا خواهد بود و نیازمند بررسی دقیق، مستندسازی و بازبینی حقوقی مستقل خواهد بود که این صفحه آن را کامل نمی‌داند.",
     "investors.closing.quote": "«یک جهان. یک کامیونیتی. یک DuskVorn.»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "کیت مطبوعاتی",
     "press.heroSubtitle": "منابع رسانه‌ای، دارایی‌های برند و اطلاعات کلیدی دربارهٔ DuskVorn.",
     "press.versionBadge": "📅 نسخه 1٫0-8٫8٫2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "معرفی کلی",
     "press.overviewIntro": "یک پلتفرم رسانهٔ اجتماعی اروپایی و میزبانی‌شده در سوئیس است که بر سه رکن بنا شده:",
     "press.pillar1Title": "آزادی بیان",
@@ -218776,14 +218776,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn Inapanga Kujenga Nini Ijayo?",
     "investors.faq.a9": "Angalia sehemu ya Ramani ya Njia hapo juu. Kwa kifupi: kuendelea kuimarisha jukwaa, kupanua orodha ya michezo ya DuskVorn PLAY, na kuendeleza zaidi zana za wabunifu na biashara zinazofanya kazi tayari.",
     "investors.faq.q10": "Wawekezaji Wanawezaje Kuwasiliana na DuskVorn?",
-    "investors.faq.a10": "Tuma barua pepe kwa investors@zrp.one. Tunajibu moja kwa moja maswali halisi ya wawekezaji na wabia wa kimkakati.",
+    "investors.faq.a10": "Tuma barua pepe kwa investors@duskvorn.com. Tunajibu moja kwa moja maswali halisi ya wawekezaji na wabia wa kimkakati.",
     "investors.legal.disclaimer": "Taarifa zilizo kwenye ukurasa huu zinatolewa kwa madhumuni ya jumla ya kutoa habari pekee na hazilengi kuwa ofa, mwaliko, ushauri wa uwekezaji, au dhamana ya mapato ya kifedha. DuskVorn haichapishi takwimu za mapato, uthamini, au faida, na ukurasa huu haufanyi madai hayo. Fursa yoyote ya uwekezaji itakuwa chini ya masharti ya kisheria na udhibiti yanayotumika na itahitaji uchunguzi wake, nyaraka, na ukaguzi wa kisheria, ambao haujakamilika kwa mujibu wa ukurasa huu.",
     "investors.closing.quote": "“Dunia moja. Jumuiya moja. DuskVorn moja.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kifurushi cha Habari",
     "press.heroSubtitle": "Rasilimali za vyombo vya habari, mali za chapa, na taarifa muhimu kuhusu DuskVorn.",
     "press.versionBadge": "📅 Toleo 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Muhtasari",
     "press.overviewIntro": "ni jukwaa la mitandao ya kijamii la Ulaya, linalohifadhiwa Uswisi, lililojengwa juu ya nguzo tatu:",
     "press.pillar1Title": "Uhuru wa Kujieleza",
@@ -223598,14 +223598,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn มีแผนจะสร้างอะไรต่อไป?",
     "investors.faq.a9": "ดูรายละเอียดได้ในส่วนแผนงานในอนาคตด้านบน โดยสรุปคือ การเสริมความแข็งแกร่งของแพลตฟอร์มต่อเนื่อง การขยายคลังเกมของ DuskVorn PLAY และการพัฒนาเครื่องมือสำหรับครีเอเตอร์และธุรกิจที่เปิดใช้งานอยู่แล้วต่อไป",
     "investors.faq.q10": "นักลงทุนจะติดต่อ DuskVorn ได้อย่างไร?",
-    "investors.faq.a10": "ส่งอีเมลไปที่ investors@zrp.one เราตอบกลับข้อสงสัยจากนักลงทุนและพาร์ตเนอร์เชิงกลยุทธ์ที่ติดต่อมาโดยตรงด้วยความจริงใจ",
+    "investors.faq.a10": "ส่งอีเมลไปที่ investors@duskvorn.com เราตอบกลับข้อสงสัยจากนักลงทุนและพาร์ตเนอร์เชิงกลยุทธ์ที่ติดต่อมาโดยตรงด้วยความจริงใจ",
     "investors.legal.disclaimer": "ข้อมูลในหน้านี้จัดทำขึ้นเพื่อเป็นข้อมูลทั่วไปเท่านั้น และไม่ถือเป็นการเสนอขาย การชักชวน คำแนะนำการลงทุน หรือการรับประกันผลตอบแทนทางการเงินใด ๆ DuskVorn ไม่เปิดเผยตัวเลขรายได้ มูลค่าบริษัท หรือความสามารถในการทำกำไร และหน้านี้ไม่ได้อ้างข้อมูลดังกล่าวแต่อย่างใด โอกาสการลงทุนใด ๆ จะอยู่ภายใต้ข้อกำหนดทางกฎหมายและข้อบังคับที่เกี่ยวข้อง และต้องผ่านการตรวจสอบ เอกสาร และการพิจารณาทางกฎหมายของตนเอง ซึ่งหน้านี้ไม่ได้ระบุว่าได้ดำเนินการครบถ้วนแล้ว",
     "investors.closing.quote": "“หนึ่งโลก หนึ่งคอมมูนิตี้ หนึ่ง DuskVorn”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "ข้อมูลสำหรับสื่อ",
     "press.heroSubtitle": "ข้อมูลสำหรับสื่อ สินทรัพย์แบรนด์ และข้อมูลสำคัญเกี่ยวกับ DuskVorn",
     "press.versionBadge": "📅 เวอร์ชัน 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "ภาพรวม",
     "press.overviewIntro": "คือแพลตฟอร์มโซเชียลมีเดียจากยุโรป ที่ให้บริการบนโฮสต์ของสวิตเซอร์แลนด์ สร้างขึ้นบนหลัก 3 ประการ",
     "press.pillar1Title": "เสรีภาพในการแสดงออก",
@@ -228420,14 +228420,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "Ano ang balak buuin ng DuskVorn sa susunod?",
     "investors.faq.a9": "Tingnan ang seksyon ng Roadmap sa itaas. Sa madaling salita: tuloy-tuloy na pagpapatibay ng platform, pagpapalawak ng katalogo ng laro ng DuskVorn PLAY, at karagdagang pagpapaunlad ng mga tool para sa creator at negosyo na live na.",
     "investors.faq.q10": "Paano makontak ng mga investor ang DuskVorn?",
-    "investors.faq.a10": "Mag-email sa investors@zrp.one. Direkta kaming tumutugon sa tunay na tanong ng mga investor at strategic partner.",
+    "investors.faq.a10": "Mag-email sa investors@duskvorn.com. Direkta kaming tumutugon sa tunay na tanong ng mga investor at strategic partner.",
     "investors.legal.disclaimer": "Ibinibigay ang impormasyon sa pahinang ito para sa pangkalahatang layuning pang-impormasyon lamang at hindi ito bumubuo ng isang alok, solicitation, rekomendasyon sa pamumuhunan, o garantiya ng pinansyal na kita. Hindi inilalathala ng DuskVorn ang mga numero ng kita, valuation, o profitability, at walang ganitong pag-angkin ang pahinang ito. Ang anumang pagkakataon sa pamumuhunan ay sasailalim sa naaangkop na legal at regulatory na kinakailangan at mangangailangan ng sariling diligence, dokumentasyon, at legal review, na hindi ipinapakita bilang kumpleto ng pahinang ito.",
     "investors.closing.quote": "“Isang mundo. Isang komunidad. Isang DuskVorn.”",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "Kagamitan Para sa Media",
     "press.heroSubtitle": "Mga media resource, brand asset, at mahahalagang impormasyon tungkol sa DuskVorn.",
     "press.versionBadge": "📅 Bersyon 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "Pangkalahatang-ideya",
     "press.overviewIntro": "ay isang Europeo, Swiss-hosted na social media platform na binuo sa tatlong pundasyon:",
     "press.pillar1Title": "Kalayaan sa Pagpapahayag",
@@ -233242,14 +233242,14 @@ export const translations: Record<Language, TranslationDict> = {
     "investors.faq.q9": "DuskVorn ቀጥሎ ምን ለመገንባት አቅዷል?",
     "investors.faq.a9": "ከላይ ያለውን የመንገድ ካርታ ክፍል ይመልከቱ። በአጭሩ፦ ተከታታይ የመድረክ ማጠናከሪያ፣ የDuskVorn PLAY ጨዋታ ዝርዝር ማስፋፋት፣ እና ዛሬ በስራ ላይ ያሉ የፈጣሪና የንግድ መሳሪያዎችን ተጨማሪ ማስፋፋት።",
     "investors.faq.q10": "ባለሀብቶች እንዴት DuskVornን ማግኘት ይችላሉ?",
-    "investors.faq.a10": "investors@zrp.one ላይ ኢሜይል ይላኩ። ለእውነተኛ የባለሀብትና የስትራቴጂካዊ አጋር ጥያቄዎች በቀጥታ ምላሽ እንሰጣለን።",
+    "investors.faq.a10": "investors@duskvorn.com ላይ ኢሜይል ይላኩ። ለእውነተኛ የባለሀብትና የስትራቴጂካዊ አጋር ጥያቄዎች በቀጥታ ምላሽ እንሰጣለን።",
     "investors.legal.disclaimer": "በዚህ ገጽ ላይ ያለው መረጃ ለአጠቃላይ መረጀ አላማ ብቻ የቀረበ ሲሆን ግብዛ፣ ጥያቄ፣ የኢንቬስትመንት ምክር ወይም የፋይናንስ ትርፍ ዋስትና አይደለም። DuskVorn የገቢ፣ የዋጋ ግምት ወይም የትርፋማነት ቁጥሮችን አያወጣም፣ እና ይህ ገጽ እንደዚህ ያለ ይገባኛል ጥያቄ አያቀርብም። ማንኛውም የኢንቬስትመንት እድል ተፈጻሚ የህግና የቁጥጥር መስፈርቶች ተገዢ ይሆናል እንዲሁም የራሱ ጥንቃቄ፣ ሰነድ እና ህጋዊ ግምገማ ያስፈልገዋል፣ በዚህ ገጽ የተጠናቀቀ ተደርጎ አይቀርብም።",
     "investors.closing.quote": "«አንድ ዓለም። አንድ ማህበረሰብ። አንድ DuskVorn።»",
     "investors.closing.brand": "DuskVorn",
     "press.heroTitle": "የፕሬስ ኪት",
     "press.heroSubtitle": "የመገናኛ ብዙኃን ሀብቶች፣ የብራንድ ይዞታዎች እና ስለ DuskVorn ማህበራዊ መድረክ ቁልፍ መረጃ።",
     "press.versionBadge": "📅 ስሪት 1.0-8.8.2026",
-    "press.emailBadge": "📧 press@zrp.one",
+    "press.emailBadge": "📧 press@duskvorn.com",
     "press.overviewHeading": "አጠቃላይ እይታ",
     "press.overviewIntro": "በሶስት ምሰሶዎች ላይ የተገነባ፣ በስዊዘርላንድ የሚተዳደር የአውሮፓ ማህበራዊ ሚዲያ መድረክ ነው፦",
     "press.pillar1Title": "የመናገር ነፃነት",
