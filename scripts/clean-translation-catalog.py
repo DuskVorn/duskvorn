@@ -44,7 +44,7 @@ BARE_DOMAIN = re.compile(
     r"(?i)(?<![A-Z0-9._%+@-])(?:www\.)?" + re.escape(LEGACY) + r"\.one(?=/|\b)"
 )
 BRAND = re.compile(
-    r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"(?=-native\b|\b)"
+    r"(?i)(?<![A-Z0-9._%+@])" + re.escape(LEGACY) + r"(s?)(?![A-Z0-9_])"
 )
 DUSKVORN_SOCIAL = re.compile(r"(?i)\bDuskVorn\s+Social\b")
 
@@ -141,10 +141,9 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
         return "www.duskvorn.com"
 
     value = BARE_DOMAIN.sub(replace_domain, value)
-
     def replace_brand(match: re.Match[str]) -> str:
         counts["brand_words"] += 1
-        return "DuskVorn"
+        return "DuskVorns" if match.group(1) else "DuskVorn"
 
     value = BRAND.sub(replace_brand, value)
     value = DUSKVORN_SOCIAL.sub("DuskVorn", value)
@@ -152,6 +151,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
 
 
 def normalize_value(raw: str) -> tuple[str, dict[str, int]]:
+    raw = re.sub(r"(?i)(?<=@)" + re.escape(LEGACY) + r"\.one", "duskvorn.com", raw)
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     output: list[str] = []
     cursor = 0
@@ -355,6 +355,9 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         return match.group("prefix") + value + match.group("suffix")
 
     cleaned = VALUE_LINE.sub(replace_line, region)
+    # Keep comments in the shared catalog on the current brand as well; keys
+    # are known not to contain the retired brand and are left unchanged.
+    cleaned = re.sub(r"(?i)(?<![A-Z0-9._%@+-])zrp(s?)(?![A-Z0-9_])", lambda match: "DuskVorns" if match.group(1) else "DuskVorn", cleaned)
 
     # Rebuild the exported TranslationKey union from the cleaned source of
     # truth. This prevents stale/retired keys and keeps renamed ambassador and
@@ -532,12 +535,10 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
         after, count = re.subn(r"(?i)\bzrp-red\b", "duskvorn-red", after)
         replacements += count
         after, count = re.subn(
-            r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9._%@+-])",
-            "DuskVorn",
+            r"(?i)(?<![A-Z0-9._%@+-])zrp(s?)(?![A-Z0-9_])",
+            lambda match: "DuskVorns" if match.group(1) else "DuskVorn",
             after,
         )
-        replacements += count
-        after, count = re.subn(r"(?i)\bDuskVorn\s+Social\b", "DuskVorn", after)
         replacements += count
         if after != before:
             changed.append((path, before, after))

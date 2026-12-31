@@ -87,7 +87,7 @@ describe("public/sw.js fetch handler - static-asset vs personalized-route classi
 
     // Exactly what Next's router issues for a <Link>/router.push()/prefetch:
     // a plain fetch() (mode defaults to 'cors') to the page's own path.
-    const request = makeRequest("https://zrp.example/profile/alice", "cors");
+    const request = makeRequest("https://duskvorn.example/profile/alice", "cors");
     const { responded } = fireFetch(listeners.fetch, request);
     await responded;
 
@@ -105,7 +105,7 @@ describe("public/sw.js fetch handler - static-asset vs personalized-route classi
     const { listeners, networkFetch, cacheMatch } = loadServiceWorker(cachedResponse);
     networkFetch.mockResolvedValue({ status: 200, clone: () => "cloned" });
 
-    const request = makeRequest("https://zrp.example/_next/static/chunks/app-abc123.js", "cors");
+    const request = makeRequest("https://duskvorn.example/_next/static/chunks/app-abc123.js", "cors");
     const { responded } = fireFetch(listeners.fetch, request);
     const result = await responded;
 
@@ -119,7 +119,7 @@ describe("public/sw.js fetch handler - static-asset vs personalized-route classi
     const { listeners, networkFetch, cacheMatch } = loadServiceWorker(cachedResponse);
     networkFetch.mockResolvedValue({ status: 200, clone: () => "cloned" });
 
-    const request = makeRequest("https://zrp.example/icon-192.png", "cors");
+    const request = makeRequest("https://duskvorn.example/icon-192.png", "cors");
     const { responded } = fireFetch(listeners.fetch, request);
     const result = await responded;
 
@@ -131,7 +131,7 @@ describe("public/sw.js fetch handler - static-asset vs personalized-route classi
     const { listeners, networkFetch, cacheMatch } = loadServiceWorker();
     networkFetch.mockResolvedValue({ status: 200, clone: () => "cloned" });
 
-    const request = makeRequest("https://zrp.example/messages/bob", "navigate");
+    const request = makeRequest("https://duskvorn.example/messages/bob", "navigate");
     const { responded } = fireFetch(listeners.fetch, request);
     await responded;
 
@@ -142,11 +142,11 @@ describe("public/sw.js fetch handler - static-asset vs personalized-route classi
   it("API calls and non-GET requests are still left untouched (never routed to either rule)", () => {
     const { listeners, networkFetch, cacheMatch } = loadServiceWorker();
 
-    const apiRequest = { url: "https://zrp.example/api/posts", method: "GET", mode: "cors" };
+    const apiRequest = { url: "https://duskvorn.example/api/posts", method: "GET", mode: "cors" };
     const { responded: apiResponded } = fireFetch(listeners.fetch, apiRequest);
     expect(apiResponded).toBeUndefined();
 
-    const postRequest = makeRequest("https://zrp.example/profile/alice", "cors");
+    const postRequest = makeRequest("https://duskvorn.example/profile/alice", "cors");
     (postRequest as any).method = "POST";
     const { responded: postResponded } = fireFetch(listeners.fetch, postRequest);
     expect(postResponded).toBeUndefined();

@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { getAllCountries } from "@/lib/ambassadors/countries";
 import { SUPPORTED_LANGUAGES, type Language } from "@/lib/translations";
 
-// Almost every ZRP-supported language has a registered locale in
+// Almost every DuskVorn-supported language has a registered locale in
 // src/lib/ambassadors/countries.ts (via i18n-iso-countries; Romansh
 // falls back to English country names there - see that file's
 // resolvableLocale()), so this validates the `lang` query param against

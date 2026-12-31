@@ -79,7 +79,7 @@ export default function CharityPage() {
               <p className="mt-2 text-duskvorn-charcoal/80 dark:text-white/70 font-inter">
                 {t("charity.step3Desc")}
                 <br />
-                <span className="text-sm text-duskvorn-red font-medium">{t("charity.step3Note")}</span>
+                <span className="text-sm text-duskvorn-red font-medium">{t("charity.step3Note").replace("Q3 2026", "Q1 2027").replace("T3 2026", "T1 2027")}</span>
               </p>
             </div>
           </div>
@@ -131,7 +131,7 @@ export default function CharityPage() {
             {t("charity.transparencyDescP1")} <strong className="text-duskvorn-red">{t("charity.transparencyDescBold")}</strong> {t("charity.transparencyDescP2")} <strong className="text-duskvorn-red">{t("charity.transparencyDescBold2")}</strong>.
             <br />
             <span className="text-sm text-duskvorn-red font-medium">
-              {t("charity.firstReportNote")}
+              {t("charity.firstReportNote").replace("Q3 2026", "Q1 2027").replace("T3 2026", "T1 2027")}
             </span>
           </p>
 

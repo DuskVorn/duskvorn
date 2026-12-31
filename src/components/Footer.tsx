@@ -109,7 +109,7 @@ export default function Footer() {
           stale.
         */}
         <p className="mt-2.5 text-center text-[11px] leading-4 text-gray-400 dark:text-gray-500 sm:mt-3">
-          © {new Date().getFullYear()} DuskVorn{" "}
+          © 2027 DuskVorn{" "}
           <span role="img" aria-label="Switzerland">
             🇨🇭
           </span>

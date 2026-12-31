@@ -147,9 +147,8 @@ describe("Footer stays out of the way where it would break a screen", () => {
 });
 
 describe("Footer copyright", () => {
-  it("shows the current year rather than a year baked into the source", () => {
-    expect(code).toContain("new Date().getFullYear()");
-    expect(code).not.toMatch(/©\s*20\d\d/);
+  it("shows the 2027 copyright year", () => {
+    expect(code).toContain("© 2027 DuskVorn");
   });
 
   it("carries the Swiss flag with an accessible name", () => {

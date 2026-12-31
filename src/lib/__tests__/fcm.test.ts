@@ -35,8 +35,8 @@ vi.mock("firebase-admin/app", () => ({ initializeApp, getApps, cert }));
 vi.mock("firebase-admin/messaging", () => ({ getMessaging }));
 
 const VALID_SERVICE_ACCOUNT = {
-  project_id: "zrp-test",
-  client_email: "test@zrp-test.iam.gserviceaccount.com",
+  project_id: "duskvorn-test",
+  client_email: "test@duskvorn-test.iam.gserviceaccount.com",
   private_key: "fake-key-not-real-pem",
 };
 

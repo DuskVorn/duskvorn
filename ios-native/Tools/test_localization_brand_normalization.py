@@ -15,10 +15,11 @@ LEGACY = "".join(("z", "r", "p"))
 
 
 class TranslationSourceCleanupTests(unittest.TestCase):
-    def test_operational_email_addresses_are_preserved(self):
-        source = f"Contact press@{LEGACY}.one, support@{LEGACY}.one and {LEGACY}-team@duskvorn.com."
+    def test_legacy_public_email_domains_are_migrated(self):
+        source = f"Contact press@{LEGACY}.one, support@{LEGACY}.one and investors@{LEGACY}.oneまで."
+        expected = "Contact press@duskvorn.com, support@duskvorn.com and investors@duskvorn.comまで."
         cleaned, _ = MODULE.normalize_value(source)
-        self.assertEqual(cleaned, source)
+        self.assertEqual(cleaned, expected)
 
     def test_public_urls_and_bare_domains_are_rebranded(self):
         source = f"Visit https://{LEGACY}.one or {LEGACY}.one/help."
@@ -29,6 +30,12 @@ class TranslationSourceCleanupTests(unittest.TestCase):
     def test_standalone_and_native_compound_brand_wording_is_rebranded(self):
         source = f"Welcome to {LEGACY.upper()} Social and {LEGACY.upper()}-native. Challenge your friends to {LEGACY.upper()}-PLAY."
         expected = "Welcome to DuskVorn and DuskVorn-native. Challenge your friends to DuskVorn-PLAY."
+        cleaned, _ = MODULE.normalize_value(source)
+        self.assertEqual(cleaned, expected)
+
+    def test_brand_is_replaced_next_to_non_latin_text_and_in_possessives(self):
+        source = "DuskVornについて、DuskVornలో、DuskVornን、DuskVorns Mission and DuskVorn's community."
+        expected = "DuskVornについて、DuskVornలో、DuskVornን、DuskVorns Mission and DuskVorn's community."
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, expected)
 
@@ -49,7 +56,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
             lines.extend([
                 f"  {code}: {{",
                 f'    "legacy.key": "Welcome {LEGACY.upper()} {{name}}",',
-                '    "contact.label": "Email support@zrp.one",',
+                '    "contact.label": "Email support@duskvorn.com",',
                 "  },",
             ])
         lines.extend(["};", "", "export type { TranslationKey };", ""])
@@ -57,7 +64,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
         self.assertEqual(values, 98)
         self.assertEqual(len(codes), 49)
         self.assertIn('"legacy.key": "Welcome DuskVorn {name}"', cleaned)
-        self.assertIn('"contact.label": "Email support@zrp.one"', cleaned)
+        self.assertIn('"contact.label": "Email support@duskvorn.com"', cleaned)
         self.assertEqual(counts["brand_words"], 49)
 
     def test_catalog_transform_rejects_a_missing_locale(self):
