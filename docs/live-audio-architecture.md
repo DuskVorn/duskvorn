@@ -35,7 +35,7 @@ Live Audio reuses from this:
   bookkeeping shape, even though the actual mechanism differs: see §3).
 - `emitToUser()` (`src/lib/socket-emit.ts`): the existing bridge that
   lets a plain Next.js API route push a realtime event to a user's
-  Socket.IO room via `globalThis.__zrpIO`. Live Audio's room-state pushes
+  Socket.IO room via `globalThis.__duskvornIO`. Live Audio's room-state pushes
   (someone joined, was promoted, was muted, room ended) go through this
   exact mechanism (extended with a room-broadcast variant), not a new
   parallel signaling channel.
