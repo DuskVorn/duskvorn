@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function PressKitPage() {
@@ -13,6 +14,13 @@ export default function PressKitPage() {
     { title: t("press.feature4Title"), desc: t("press.feature4Desc") },
     { title: t("press.feature5Title"), desc: t("press.feature5Desc") },
     { title: t("press.feature6Title"), desc: t("press.feature6Desc") },
+  ];
+
+  const CHARITY_CAUSES = [
+    { title: t("charity.cause1Title"), icon: "/charity/icons/orphans.svg" },
+    { title: t("charity.cause2Title"), icon: "/charity/icons/education.svg" },
+    { title: t("charity.cause3Title"), icon: "/charity/icons/healthcare.svg" },
+    { title: t("charity.cause4Title"), icon: "/charity/icons/climate.svg" },
   ];
 
   const COLORS = [
@@ -189,8 +197,13 @@ export default function PressKitPage() {
             <div className="grid grid-cols-1 gap-6 max-w-xl">
               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
 
-                <div className="flex gap-2 text-2xl">
-                  👶📚🏥🌍
+                <div className="grid grid-cols-4 gap-3 mb-3" aria-label={t("press.fourCausesLabel")}>
+                  {CHARITY_CAUSES.map((cause) => (
+                    <div key={cause.title} className="flex flex-col items-center gap-2 text-center">
+                      <Image src={cause.icon} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
+                      <span className="text-xs font-inter">{cause.title}</span>
+                    </div>
+                  ))}
                 </div>
 
                 <p className="font-inter text-sm opacity-90">
