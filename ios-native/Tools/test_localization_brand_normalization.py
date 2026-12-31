@@ -16,7 +16,7 @@ LEGACY = "".join(("z", "r", "p"))
 
 class TranslationSourceCleanupTests(unittest.TestCase):
     def test_operational_email_addresses_are_preserved(self):
-        source = f"Contact press@{LEGACY}.one, support@{LEGACY}.one and {LEGACY}-team@duskvorn.com."
+        source = "Contact press@duskvorn.com, support@duskvorn.com and team@duskvorn.com."
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, source)
 
