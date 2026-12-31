@@ -32,6 +32,12 @@ class TranslationSourceCleanupTests(unittest.TestCase):
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, expected)
 
+    def test_brand_is_replaced_next_to_non_latin_text_and_in_possessives(self):
+        source = "ZRPについて、ZRPలో、ZRPን、ZRPs Mission and ZRP's community."
+        expected = "DuskVornについて、DuskVornలో、DuskVornን、DuskVorns Mission and DuskVorn's community."
+        cleaned, _ = MODULE.normalize_value(source)
+        self.assertEqual(cleaned, expected)
+
     def test_placeholders_are_preserved_while_surrounding_copy_is_cleaned(self):
         source = f"Welcome {LEGACY.upper()}, {{name}}."
         expected = "Welcome DuskVorn, {name}."
