@@ -830,7 +830,7 @@ export default function PrivacyPage() {
 
                     <ContactCard
                       title={t("privacy.contact.supportLabel")}
-                      email="legal@duskvorn.com"
+                      email="contact@duskvorn.com"
                     />
 
                   </div>
