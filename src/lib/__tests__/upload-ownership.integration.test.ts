@@ -44,7 +44,7 @@ describe.skipIf(!hasRealDatabaseUrl)("upload ownership guard (integration, real 
   it("finds a key referenced by any host/path form in text columns", async () => {
     const k1 = key(); const k2 = key(); const k3 = key(); const k4 = key();
     const user = await createUser({ avatarUrl: `https://utfs.io/f/${k1}` });
-    await prisma.post.create({ data: { authorId: user.id, content: "p", imageUrl: `https://zrp1abc.ufs.sh/a/zrp1abc/${k2}` } });
+    await prisma.post.create({ data: { authorId: user.id, content: "p", imageUrl: `https://duskvorn.ufs.sh/a/duskvorn/${k2}` } });
     await prisma.message.create({ data: { senderId: user.id, receiverId: user.id, content: "m", imageUrl: `https://utfs.io/f/${k3}` } });
     await prisma.story.create({ data: { userId: user.id, mediaUrl: `https://utfs.io/f/${k4}`, mediaType: "image", expiresAt: new Date(Date.now() + 60_000) } });
     for (const k of [k1, k2, k3, k4]) expect(await isUploadKeyReferenced(k), k).toBe(true);
@@ -67,7 +67,7 @@ describe.skipIf(!hasRealDatabaseUrl)("upload ownership guard (integration, real 
     const result = await deleteUploadsIfUnreferenced([
       `https://utfs.io/f/${referenced}`,
       referenced,
-      `https://zrp1abc.ufs.sh/f/${orphan}`,
+      `https://duskvorn.ufs.sh/f/${orphan}`,
       orphan,
       null,
       undefined,

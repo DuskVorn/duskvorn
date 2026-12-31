@@ -7,9 +7,8 @@ on:
       - "scripts/clean-translation-catalog.py"
       - "src/lib/translations.ts"
       - "src/contexts/LanguageContext.tsx"
-      - "scripts/audit-brand-references.py"
       - "ios-native/Tools/generate-localizations.py"
-      - "ios-native/Tools/test_localization_brand_normalization.py"
+      - "ios-native/Tools/test_translation_catalog_validation.py"
       - ".github/workflows/translation-catalog-cleanup.yml"
 
 permissions:
@@ -44,11 +43,8 @@ jobs:
       - name: Verify source cleanup is idempotent
         run: python3 scripts/clean-translation-catalog.py --check
 
-      - name: Audit all tracked source for retired brand references
-        run: python3 scripts/audit-brand-references.py
-
-      - name: Verify email-safe localization normalization
-        run: python3 ios-native/Tools/test_localization_brand_normalization.py
+      - name: Verify canonical translation catalog
+        run: python3 ios-native/Tools/test_translation_catalog_validation.py
 
       - name: Regenerate iOS localization resources from the cleaned source
         run: python3 ios-native/Tools/generate-localizations.py

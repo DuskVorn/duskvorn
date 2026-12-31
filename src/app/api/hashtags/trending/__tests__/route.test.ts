@@ -77,8 +77,8 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("ranks hashtags by descending post count", async () => {
       const author = await createUser("ranked");
-      const popular = `zrptrend${runId}a`;
-      const rare = `zrptrend${runId}b`;
+      const popular = `duskvorntrend${runId}a`;
+      const rare = `duskvorntrend${runId}b`;
       await createPost(author.id, [popular]);
       await createPost(author.id, [popular]);
       await createPost(author.id, [rare]);
@@ -94,7 +94,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("clamps limit between 1 and 50, defaulting to 10", async () => {
       const author = await createUser("limits");
-      const base = `zrplimit${runId}`;
+      const base = `duskvornlimit${runId}`;
       for (let i = 0; i < 12; i++) {
         await createPost(author.id, [`${base}${String(i).padStart(2, "0")}`]);
       }
@@ -113,9 +113,9 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const bannedAuthor = await createUser("bannedtrend", { banned: true });
       const normalAuthor = await createUser("normaltrend");
 
-      const draftOnlyTag = `zrptdraft${runId}`;
-      const scheduledOnlyTag = `zrptsched${runId}`;
-      const bannedOnlyTag = `zrptbanned${runId}`;
+      const draftOnlyTag = `duskvorntdraft${runId}`;
+      const scheduledOnlyTag = `duskvorntsched${runId}`;
+      const bannedOnlyTag = `duskvorntbanned${runId}`;
 
       await createPost(normalAuthor.id, [draftOnlyTag], { status: "draft" });
       await createPost(normalAuthor.id, [scheduledOnlyTag], {
@@ -134,7 +134,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("a tag from a live, published, non-banned author's post is included", async () => {
       const author = await createUser("livetrend");
-      const tag = `zrptlive${runId}`;
+      const tag = `duskvorntlive${runId}`;
       await createPost(author.id, [tag]);
 
       const res = await GET(req({ limit: "50" }));

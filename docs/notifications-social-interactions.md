@@ -79,7 +79,7 @@ never still fires a push alert.
 
 ## Realtime
 
-`server.js` stashes its one Socket.IO instance on `globalThis.__zrpIO`
+`server.js` stashes its one Socket.IO instance on `globalThis.__duskvornIO`
 right after creating it. `src/lib/socket-emit.ts` is the only place any
 `src/app/api/**` route reads it back from - both run in the same Node
 process (the custom-server pattern this repo already uses for messaging),

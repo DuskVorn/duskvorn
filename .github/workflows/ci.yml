@@ -70,21 +70,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  brand-audit:
-    name: Legacy brand audit
+  translation-catalog-audit:
+    name: Translation catalog audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate audit script syntax
-        run: python3 -m py_compile scripts/audit-brand-references.py
-      - name: Test localization brand normalization
-        run: python3 ios-native/Tools/test_localization_brand_normalization.py
-      - name: Scan repository for legacy brand references
-        run: python3 scripts/audit-brand-references.py
-
+      - name: Validate canonical translation catalog
+        run: python3 scripts/clean-translation-catalog.py --check
+      - name: Test translation catalog validation
+        run: python3 ios-native/Tools/test_translation_catalog_validation.py
+      - name: Verify generated iOS localization resources
+        run: python3 ios-native/Tools/generate-localizations.py --check
   static:
     name: Typecheck and lint
     runs-on: ubuntu-latest

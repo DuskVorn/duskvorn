@@ -529,7 +529,7 @@ android {
         // DuskVorn's first public native Android marketing release is
         // versionName 1.0.0. Keep the Play versionCode at 36: this
         // applicationId previously used versionCodes 1-35 during its
-        // ZRP-era / pre-launch testing history, and Google Play requires
+        // DuskVorn-era / pre-launch testing history, and Google Play requires
         // versionCodes to increase monotonically for the same
         // applicationId. versionCode is an internal upload identifier;
         // users see versionName 1.0.0. Do not reset it to 1 unless the

@@ -21,7 +21,7 @@ const DOUBLE_TAP_SLOP_PX = 25;
 const DRAG_SLOP_PX = 6;
 
 /** The marker this viewer leaves on the history entry it pushes while open. */
-const HISTORY_KEY = "zrpLightbox";
+const HISTORY_KEY = "duskvornLightbox";
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));

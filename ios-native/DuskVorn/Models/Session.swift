@@ -63,7 +63,7 @@ extension CurrentUser {
     /// **Not a security boundary.** Every `/api/admin/**` route re-checks
     /// the role from the database on the server (`requireStaff`/
     /// `requireAdmin` in `src/lib/admin.ts`); this only decides whether
-    /// `ZrpMenuView` shows the row at all. A stale or tampered client
+    /// `DuskVornMenuView` shows the row at all. A stale or tampered client
     /// value here changes nothing about what the server will accept.
     var isStaff: Bool { role == "ADMIN" || role == "MODERATOR" }
 }

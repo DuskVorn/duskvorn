@@ -286,7 +286,7 @@ class LocalizationCompletenessTest {
             "support_message_label",
             "team_col_actions",
             "team_role_admin",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             // "Article" - identical spelling and meaning in French, a
             // genuine cognate (see this file's own header on the
@@ -419,7 +419,7 @@ class LocalizationCompletenessTest {
             "team_role_admin",
             "team_role_editor",
             "trust_category_community",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "it" to setOf(
@@ -506,7 +506,7 @@ class LocalizationCompletenessTest {
             "team_role_admin",
             "team_role_editor",
             "trust_category_community",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "sq" to setOf(
@@ -561,7 +561,7 @@ class LocalizationCompletenessTest {
             "report_reason_spam",
             "stories_video",
             "team_col_email",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "es" to setOf(
@@ -629,7 +629,7 @@ class LocalizationCompletenessTest {
             "support_detail_priority_normal",
             "team_role_admin",
             "team_role_editor",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "ru" to setOf(
@@ -657,7 +657,7 @@ class LocalizationCompletenessTest {
             "pricing_support_247",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "ar" to setOf(
@@ -684,7 +684,7 @@ class LocalizationCompletenessTest {
             "pricing_plan_pro",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "zh" to setOf(
@@ -708,7 +708,7 @@ class LocalizationCompletenessTest {
             "play_xp",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "tr" to setOf(
@@ -752,7 +752,7 @@ class LocalizationCompletenessTest {
             "stories_video",
             "support_detail_priority_normal",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             // "Model" is the established technical/product noun with the same spelling in TR.
             "marketplace_specialist_model",
@@ -849,7 +849,7 @@ class LocalizationCompletenessTest {
             "team_email_placeholder",
             "team_role_admin",
             "team_role_editor",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             // "Model" is the established technical/product noun with the same spelling in ID.
             "marketplace_specialist_model",
@@ -913,7 +913,7 @@ class LocalizationCompletenessTest {
             "team_role_editor",
             "transparency_days_value",
             "transparency_hours_value",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "ja" to setOf(
@@ -943,7 +943,7 @@ class LocalizationCompletenessTest {
             "pricing_plan_pro",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_header_title",
             "trust_out_of_100",
         ),
@@ -962,7 +962,7 @@ class LocalizationCompletenessTest {
             "opportunity_external_url_placeholder",
             "play_xp",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
         ),
         "hi" to setOf(
@@ -987,7 +987,7 @@ class LocalizationCompletenessTest {
             "pricing_support_247",
             "profile_trust_passport_title",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_header_title",
             "trust_out_of_100",
         ),
@@ -1668,7 +1668,7 @@ class LocalizationCompletenessTest {
             "shorts_title",
             "stories_video",
             "support_detail_status_label",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             "upgrade_request_bic_label",
             "upgrade_request_iban_label",
@@ -1702,7 +1702,7 @@ class LocalizationCompletenessTest {
             "pricing_plan_pro",
             "pricing_support_247",
             "team_email_placeholder",
-            "trust_category_zrp",
+            "trust_category_duskvorn",
             "trust_out_of_100",
             "upgrade_request_bic_label",
             "upgrade_request_iban_label",

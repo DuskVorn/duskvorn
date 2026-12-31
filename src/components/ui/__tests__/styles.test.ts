@@ -76,9 +76,9 @@ describe("buttonClasses", () => {
   });
 
   it("only the primary variant carries a brand fill", () => {
-    expect(buttonClasses({ variant: "secondary" })).not.toContain("bg-zrp-");
-    expect(buttonClasses({ variant: "quiet" })).not.toContain("bg-zrp-");
-    expect(buttonClasses({ variant: "destructive" })).not.toContain("bg-zrp-");
+    expect(buttonClasses({ variant: "secondary" })).not.toContain("bg-duskvorn-");
+    expect(buttonClasses({ variant: "quiet" })).not.toContain("bg-duskvorn-");
+    expect(buttonClasses({ variant: "destructive" })).not.toContain("bg-duskvorn-");
   });
 
   it("adds a full-width class only when asked", () => {

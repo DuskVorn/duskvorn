@@ -84,9 +84,9 @@ describe.skipIf(!hasRealDatabaseUrl)(
       expect(body).toEqual({ items: [], nextCursor: null });
     });
 
-    it(`prefix-matches a real hashtag distinct to this test (zrptest${runId})`, async () => {
+    it(`prefix-matches a real hashtag distinct to this test (duskvorntest${runId})`, async () => {
       const author = await createUser("prefix");
-      const tag = `zrptest${runId}`;
+      const tag = `duskvorntest${runId}`;
       await createPost(author.id, [tag]);
 
       const res = await GET(req({ q: tag.slice(0, 5) }));
@@ -96,7 +96,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("accepts a leading # and is case-insensitive", async () => {
       const author = await createUser("hashcase");
-      const tag = `zrpcase${runId}`;
+      const tag = `duskvorncase${runId}`;
       await createPost(author.id, [tag]);
 
       const res = await GET(req({ q: `#${tag.slice(0, 4).toUpperCase()}` }));
@@ -106,14 +106,14 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("ranks matches by descending post count", async () => {
       const author = await createUser("ranked");
-      const popular = `zrprank${runId}a`;
-      const rare = `zrprank${runId}b`;
+      const popular = `duskvornrank${runId}a`;
+      const rare = `duskvornrank${runId}b`;
       await createPost(author.id, [popular]);
       await createPost(author.id, [popular]);
       await createPost(author.id, [popular]);
       await createPost(author.id, [rare]);
 
-      const res = await GET(req({ q: `zrprank${runId}` }));
+      const res = await GET(req({ q: `duskvornrank${runId}` }));
       const body = await res.json();
       const tags = body.items.map((h: { tag: string }) => h.tag);
       expect(tags.indexOf(popular)).toBeLessThan(tags.indexOf(rare));
@@ -125,9 +125,9 @@ describe.skipIf(!hasRealDatabaseUrl)(
       const bannedAuthor = await createUser("banned", { banned: true });
       const normalAuthor = await createUser("normal");
 
-      const draftOnlyTag = `zrpdraft${runId}`;
-      const scheduledOnlyTag = `zrpsched${runId}`;
-      const bannedOnlyTag = `zrpbanned${runId}`;
+      const draftOnlyTag = `duskvorndraft${runId}`;
+      const scheduledOnlyTag = `duskvornsched${runId}`;
+      const bannedOnlyTag = `duskvornbanned${runId}`;
 
       await createPost(normalAuthor.id, [draftOnlyTag], { status: "draft" });
       await createPost(normalAuthor.id, [scheduledOnlyTag], {
@@ -149,7 +149,7 @@ describe.skipIf(!hasRealDatabaseUrl)(
 
     it("paginates results with a numeric offset cursor, visiting every match exactly once", async () => {
       const author = await createUser("paginate");
-      const base = `zrppage${runId}`;
+      const base = `duskvornpage${runId}`;
       const tags = Array.from({ length: 12 }, (_, i) => `${base}${String(i).padStart(2, "0")}`);
       for (const tag of tags) {
         await createPost(author.id, [tag]);
