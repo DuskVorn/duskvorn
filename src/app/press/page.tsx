@@ -56,11 +56,11 @@ export default function PressKitPage() {
 
             <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
               <span className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-white font-medium font-inter">
-                {t("press.versionBadge")}
+                Version 1.0 · 31.12.2026
               </span>
 
               <span className="bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-white font-medium font-inter">
-                {t("press.emailBadge")}
+                press@duskvorn.com
               </span>
             </div>
 
@@ -128,11 +128,10 @@ export default function PressKitPage() {
               <p className="text-duskvorn-charcoal dark:text-white font-semibold font-inter">
                 {t("press.fourCausesLabel")}
               </p>
-              <div className="mt-4 flex justify-center gap-2" aria-hidden="true">
-                <span className="text-2xl">👶</span>
-                <span className="text-2xl">📚</span>
-                <span className="text-2xl">🏥</span>
-                <span className="text-2xl">🌍</span>
+              <div className="mt-4 flex justify-center gap-3" aria-hidden="true">
+                {CHARITY_CAUSES.map((cause) => (
+                  <Image key={cause.icon} src={cause.icon} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                ))}
               </div>
               <Link href="/charity" className="inline-block mt-4 text-sm text-duskvorn-red hover:underline">
                 {t("press.charityCommitmentHeading")}
@@ -194,23 +193,15 @@ export default function PressKitPage() {
               <strong>{t("press.notJustAnotherNetworkBold")}</strong>{t("press.notJustAnotherNetworkRest")}
             </p>
 
-            <div className="grid grid-cols-1 gap-6 max-w-xl">
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
-
-                <div className="grid grid-cols-4 gap-3 mb-3" aria-label={t("press.fourCausesLabel")}>
-                  {CHARITY_CAUSES.map((cause) => (
-                    <div key={cause.title} className="flex flex-col items-center gap-2 text-center">
-                      <Image src={cause.icon} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
-                      <span className="text-xs font-inter">{cause.title}</span>
-                    </div>
-                  ))}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8 w-full py-5" aria-label={t("press.fourCausesLabel")}>
+              {CHARITY_CAUSES.map((cause) => (
+                <div key={cause.title} className="flex flex-col items-center justify-start gap-3 text-center">
+                  <div className="flex h-20 w-20 items-center justify-center">
+                    <Image src={cause.icon} alt="" width={72} height={72} className="h-[72px] w-[72px] object-contain" />
+                  </div>
+                  <span className="max-w-[12rem] text-sm leading-snug font-medium font-inter text-white/90">{cause.title}</span>
                 </div>
-
-                <p className="font-inter text-sm opacity-90">
-                  {t("press.fourCausesLabel")}
-                </p>
-
-              </div>
+              ))}
             </div>
 
             <div className="mt-4 text-sm font-inter opacity-80 border-t border-white/20 pt-4">
@@ -436,10 +427,10 @@ export default function PressKitPage() {
                 </div>
 
                 <a
-                  href="mailto:media@duskvorn.com"
+                  href="mailto:press@duskvorn.com"
                   className="font-inter font-semibold hover:underline"
                 >
-                  media@duskvorn.com
+                  press@duskvorn.com
                 </a>
 
               </div>
