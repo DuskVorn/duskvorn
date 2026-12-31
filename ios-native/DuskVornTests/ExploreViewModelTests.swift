@@ -46,9 +46,6 @@ final class ExploreViewModelTests: XCTestCase {
         func searchCommunitiesCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<Community> {
             fatalError("not exercised by these tests")
         }
-        func searchNewsCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<NewsArticle> {
-            fatalError("not exercised by these tests")
-        }
         func searchMusicCategory(query: String, sort: SearchSortOption, filters: SearchFilters, cursor: String?) async throws -> SearchPage<SearchMusicResult> {
             fatalError("not exercised by these tests")
         }
