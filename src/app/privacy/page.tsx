@@ -71,7 +71,7 @@ export default function PrivacyPage() {
               <div>
 
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-full text-xs text-white/90 font-medium mb-4">
-                  🇨🇭 DuskVorn · {t("privacy.badgeSuffix")}
+                  <Image src="/privacy/icons/switzerland.svg" alt="" aria-hidden="true" width={18} height={18} className="inline-block h-[18px] w-[18px] align-[-4px]" /> DuskVorn · {t("privacy.badgeSuffix")}
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 text-sm text-white/90">
-                🇨🇭 {t("privacy.swissBadge")}
+                <Image src="/privacy/icons/switzerland.svg" alt="" aria-hidden="true" width={18} height={18} className="inline-block h-[18px] w-[18px] align-[-4px]" /> {t("privacy.swissBadge")}
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 text-sm text-white/90">
@@ -685,8 +685,8 @@ export default function PrivacyPage() {
 
                     <div className="flex items-start gap-4">
 
-                      <div className="text-3xl">
-                        🗽
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center">
+                        <Image src="/privacy/icons/expression.svg" alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 object-contain" />
                       </div>
 
                       <div>
