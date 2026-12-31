@@ -1135,21 +1135,11 @@ export default function PostCard({
     hasCountedView.current = true;
 
     const storageKey = "duskvorn_viewed_posts";
-    const legacyStorageKey = "zrp_viewed_posts";
 
     let viewed: string[] = [];
 
     try {
       let stored = sessionStorage.getItem(storageKey);
-      if (stored === null) {
-        // Preserve the current tab's view-deduplication state across the
-        // rebrand, then stop writing to the retired storage key.
-        stored = sessionStorage.getItem(legacyStorageKey);
-        if (stored !== null) {
-          sessionStorage.setItem(storageKey, stored);
-          sessionStorage.removeItem(legacyStorageKey);
-        }
-      }
       viewed = JSON.parse(stored || "[]");
     } catch {
       viewed = [];
