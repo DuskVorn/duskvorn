@@ -669,7 +669,7 @@ export default function TermsPage() {
 
                     <ContactCard
                       title={t("terms.contact.generalSupport")}
-                      email="legal@duskvorn.com"
+                      email="contact@duskvorn.com"
                     />
 
                     <ContactCard
