@@ -137,6 +137,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
         counts["urls"] += 1
         return "https://www.duskvorn.com"
 
+    value = re.sub(r"(?i)(?<=@)" + re.escape(LEGACY) + r"\.one\b", "duskvorn.com", value)
     value = URL.sub(replace_url, value)
 
     def replace_domain(match: re.Match[str]) -> str:
