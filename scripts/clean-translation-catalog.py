@@ -137,7 +137,6 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
         counts["urls"] += 1
         return "https://www.duskvorn.com"
 
-    value = re.sub(r"(?i)(?<=@)" + re.escape(LEGACY) + r"\.one\b", "duskvorn.com", value)
     value = URL.sub(replace_url, value)
 
     def replace_domain(match: re.Match[str]) -> str:
@@ -157,6 +156,7 @@ def normalize_segment(value: str) -> tuple[str, dict[str, int]]:
 
 
 def normalize_value(raw: str) -> tuple[str, dict[str, int]]:
+    raw = re.sub(r"(?i)(?<=@)" + re.escape(LEGACY) + r"\.one\b", "duskvorn.com", raw)
     totals = {"urls": 0, "domains": 0, "brand_words": 0}
     output: list[str] = []
     cursor = 0
@@ -360,6 +360,10 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
         return match.group("prefix") + value + match.group("suffix")
 
     cleaned = VALUE_LINE.sub(replace_line, region)
+    # Keep comments in the shared catalog on the current brand as well; keys
+    # are known not to contain the retired brand and are left unchanged.
+    cleaned = re.sub(r"(?i)(?<![A-Z0-9._%@+-])zrp(?=s(?![A-Z0-9_]))", "DuskVorns", cleaned)
+    cleaned = re.sub(r"(?i)(?<![A-Z0-9._%@+-])zrp(?=-native\\b|(?![A-Z0-9_]))", "DuskVorn", cleaned)
 
     # Rebuild the exported TranslationKey union from the cleaned source of
     # truth. This prevents stale/retired keys and keeps renamed ambassador and
@@ -537,7 +541,13 @@ def clean_legacy_source_references() -> tuple[int, list[tuple[Path, str, str]]]:
         after, count = re.subn(r"(?i)\bzrp-red\b", "duskvorn-red", after)
         replacements += count
         after, count = re.subn(
-            r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9._%@+-])",
+            r"(?i)(?<![A-Z0-9._%@+-])zrp(?=s(?![A-Z0-9_]))",
+            "DuskVorns",
+            after,
+        )
+        replacements += count
+        after, count = re.subn(
+            r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9_])",
             "DuskVorn",
             after,
         )
