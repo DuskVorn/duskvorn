@@ -26,6 +26,13 @@ const nextConfig = {
     workerThreads: false,
   },
 
+  // TypeScript is checked independently by GitHub Actions (npx tsc --noEmit).
+  // Avoid running a second, memory-heavy type-check inside next build on Railway.
+  // CI remains the required type-safety gate before a PR can be merged.
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+
   // geoip-lite (src/lib/geo/ip-lookup.ts, used by POST /api/auth/register)
   // locates its .dat data files via path.resolve(__dirname, '../data/') -
   // correct for a plain `require("geoip-lite")` against the real
