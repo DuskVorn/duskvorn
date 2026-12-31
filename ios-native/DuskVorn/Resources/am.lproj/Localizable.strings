@@ -860,7 +860,7 @@
 "trust.statFollowers" = "ተከታዮች";
 "trust.statOnDuskVorn" = "በDuskVorn ላይ";
 "trust.accountHistoryTitle" = "የመለያ ታሪክ";
-"trust.joinedIn" = "በ{date} DuskVornን ተቀላቅሏል።";
+"trust.joinedIn" = "በ{date} ZRPን ተቀላቅሏል።";
 "trust.accountAgeLabel" = "የመለያ ዕድሜ፦";
 "trust.daysSuffix" = "{days} ቀናት።";
 "trust.accountAgeFootnote" = "የመለያ ዕድሜ ከመጀመሪያው የመለያ መፈጠሪያ ቀን በራስ-ሰር ይሰላል።";
@@ -1069,11 +1069,11 @@
 "ambassadors.hero.title2" = "ሀገርዎን ይወክሉ።";
 "ambassadors.hero.title3" = "ዓለምን ያገናኙ።";
 "ambassadors.levels.ambassador" = "አምባሳደር";
-"ambassadors.levels.ambassadorDesc" = "ሀገርዎን ለመወከል እና የDuskVornን መገኛነት እዚያ ለማሳደግ ፈቃድ አግኝቷል።";
+"ambassadors.levels.ambassadorDesc" = "ሀገርዎን ለመወከል እና የZRPን መገኛነት እዚያ ለማሳደግ ፈቃድ አግኝቷል።";
 "ambassadors.levels.communityLeader" = "የማህበረሰብ መሪ";
 "ambassadors.levels.communityLeaderDesc" = "በDuskVorn ዙሪያ እውነተኛ፣ ገቢር ማህበረሰብ ገንብቶ አስቀጥሏል።";
 "ambassadors.levels.explorer" = "አሳሽ";
-"ambassadors.levels.explorerDesc" = "እያንዳንዱ አምባሳደር እዚህ ይጀምራል - DuskVornን እና በዙሪያው ያለውን ማህበረሰብ ማግኘት።";
+"ambassadors.levels.explorerDesc" = "እያንዳንዱ አምባሳደር እዚህ ይጀምራል - ZRPን እና በዙሪያው ያለውን ማህበረሰብ ማግኘት።";
 "ambassadors.levels.globalAmbassador" = "ዓለም አቀፍ አምባሳደር";
 "ambassadors.levels.globalAmbassadorDesc" = "በDuskVorn ዓለም አቀፍ ማህበረሰብ ውስጥ ላለው ዘላቂ ተጽዕኖ ዕውቅና አግኝቷል።";
 "ambassadors.levels.sectionSubtitle" = "እድገት በትክክለኛ የማህበረሰብ እንቅስቃሴ የሚገኝ ነው፣ በቀላሉ በመመዝገብ ብቻ አይደለም።";
