@@ -363,7 +363,7 @@ def transform_catalog(source: str) -> tuple[str, dict[str, int], int]:
     # Keep comments in the shared catalog on the current brand as well; keys
     # are known not to contain the retired brand and are left unchanged.
     cleaned = re.sub(r"(?i)(?<![A-Z0-9._%@+-])zrp(?=s(?![A-Z0-9_]))", "DuskVorns", cleaned)
-    cleaned = re.sub(r"(?i)(?<![A-Z0-9._%@+-])zrp(?=-native\\b|(?![A-Z0-9_]))", "DuskVorn", cleaned)
+    cleaned = re.sub(r"(?i)(?<![A-Z0-9._%@+-])zrp(?![A-Z0-9_])", "DuskVorn", cleaned)
 
     # Rebuild the exported TranslationKey union from the cleaned source of
     # truth. This prevents stale/retired keys and keeps renamed ambassador and
