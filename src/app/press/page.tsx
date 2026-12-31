@@ -423,7 +423,7 @@ export default function PressKitPage() {
                 </div>
 
                 <div className="font-inter font-semibold">
-                  press@duskvorn.com
+                  media@duskvorn.com
                 </div>
 
               </div>
