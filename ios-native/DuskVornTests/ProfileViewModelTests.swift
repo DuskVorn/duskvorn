@@ -73,6 +73,7 @@ final class ProfileViewModelTests: XCTestCase {
             "publicLikes": false,
             "publicFollowing": false,
             "showCategory": false,
+            "skills": [],
             "_count": {"posts": 0, "followers": 0, "following": 0},
             "isFollowing": false,
             "isBlocked": false
@@ -102,7 +103,7 @@ final class ProfileViewModelTests: XCTestCase {
         {
             "id": "user-1", "username": "priv_user", "createdAt": "2024-01-01T00:00:00Z",
             "isPrivate": true, "banned": false, "publicLikes": false, "publicFollowing": false,
-            "showCategory": false, "_count": {"posts": 0, "followers": 0, "following": 0},
+            "showCategory": false, "skills": [], "_count": {"posts": 0, "followers": 0, "following": 0},
             "isFollowing": false, "isBlocked": false, "followRequestStatus": "pending"
         }
         """.data(using: .utf8)!
