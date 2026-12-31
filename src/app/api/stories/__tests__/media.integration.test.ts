@@ -46,7 +46,7 @@ describe.skipIf(!hasRealDatabaseUrl)("POST /api/stories media trust (integration
 
   it("accepts legitimate UploadThing media (legacy utfs.io and current ufs.sh forms)", async () => {
     await createUser();
-    for (const mediaUrl of ["https://utfs.io/f/abc123story.jpg", "https://duskvorn1abc.ufs.sh/f/abc123story.mp4"]) {
+    for (const mediaUrl of ["https://utfs.io/f/abc123story.jpg", "https://duskvorn.ufs.sh/f/abc123story.mp4"]) {
       const res = await POST(req({ mediaUrl, mediaType: mediaUrl.endsWith(".mp4") ? "video" : "image" }));
       expect(res.status).toBe(200);
       const body = await res.json();
