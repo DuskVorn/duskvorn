@@ -58,12 +58,12 @@ const FAKE_METERED_RESPONSE = [
   { urls: "stun:stun.relay.metered.ca:80" },
   {
     urls: "turn:standard.relay.metered.ca:80",
-    username: "1234567890:zrp-user",
+    username: "1234567890:duskvorn-user",
     credential: "shortLivedCredentialValueNotTheApiKey==",
   },
   {
     urls: "turns:standard.relay.metered.ca:443?transport=tcp",
-    username: "1234567890:zrp-user",
+    username: "1234567890:duskvorn-user",
     credential: "shortLivedCredentialValueNotTheApiKey==",
   },
 ];
