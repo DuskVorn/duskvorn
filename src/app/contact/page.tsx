@@ -85,6 +85,30 @@ export default function ContactPage() {
         </div>
 
         <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+          <h2 className="font-orbitron text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Department contacts
+          </h2>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Business enquiries</p>
+              <a href="mailto:business@duskvorn.com" className="text-duskvorn-red hover:underline font-medium">business@duskvorn.com</a>
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Legal enquiries</p>
+              <a href="mailto:legal@duskvorn.com" className="text-duskvorn-red hover:underline font-medium">legal@duskvorn.com</a>
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Press and media</p>
+              <a href="mailto:media@duskvorn.com" className="text-duskvorn-red hover:underline font-medium">media@duskvorn.com</a>
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">General information</p>
+              <a href="mailto:info@duskvorn.com" className="text-duskvorn-red hover:underline font-medium">info@duskvorn.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg p-6">
           <h2 className="font-orbitron text-lg font-semibold text-gray-900 dark:text-white mb-2">
             {t("contact.moreHelp")}
           </h2>
