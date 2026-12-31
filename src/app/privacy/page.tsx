@@ -71,7 +71,7 @@ export default function PrivacyPage() {
               <div>
 
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-full text-xs text-white/90 font-medium mb-4">
-                  🇨🇭 DuskVorn · {t("privacy.badgeSuffix")}
+                  <Image src="/privacy/icons/switzerland.svg" alt="" aria-hidden="true" width={18} height={18} className="inline-block h-[18px] w-[18px] align-[-4px]" /> DuskVorn · {t("privacy.badgeSuffix")}
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl font-extrabold font-orbitron text-white leading-tight">
@@ -93,11 +93,11 @@ export default function PrivacyPage() {
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 text-sm text-white/90">
-                🇨🇭 {t("privacy.swissBadge")}
+                <Image src="/privacy/icons/switzerland.svg" alt="" aria-hidden="true" width={18} height={18} className="inline-block h-[18px] w-[18px] align-[-4px]" /> {t("privacy.swissBadge")}
               </div>
 
               <div className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 text-sm text-white/90">
-                🔒 {t("privacy.focusedBadge")}
+                <Image src="/privacy/icons/privacy.svg" alt="" aria-hidden="true" width={18} height={18} className="inline-block h-[18px] w-[18px] align-[-3px]" /> {t("privacy.focusedBadge")}
               </div>
 
             </div>
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
               <div className="flex items-start gap-4">
 
                 <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-duskvorn-red/10 dark:bg-duskvorn-red/20 flex items-center justify-center text-duskvorn-red">
-                  🔒
+                  <Image src="/privacy/icons/privacy.svg" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
                 </div>
 
                 <div>
@@ -276,43 +276,43 @@ export default function PrivacyPage() {
                   <div className="grid md:grid-cols-2 gap-4">
 
                     <DataCard
-                      icon="👤"
+                      icon="/privacy/icons/account.svg"
                       title={t("privacy.dataCollected.accountTitle")}
                       text={t("privacy.dataCollected.accountText")}
                     />
 
                     <DataCard
-                      icon="📝"
+                      icon="/privacy/icons/profile.svg"
                       title={t("privacy.dataCollected.profileTitle")}
                       text={t("privacy.dataCollected.profileText")}
                     />
 
                     <DataCard
-                      icon="📱"
+                      icon="/privacy/icons/content.svg"
                       title={t("privacy.dataCollected.contentTitle")}
                       text={t("privacy.dataCollected.contentText")}
                     />
 
                     <DataCard
-                      icon="💬"
+                      icon="/privacy/icons/interactions.svg"
                       title={t("privacy.dataCollected.interactionsTitle")}
                       text={t("privacy.dataCollected.interactionsText")}
                     />
 
                     <DataCard
-                      icon="🛡️"
+                      icon="/privacy/icons/security.svg"
                       title={t("privacy.dataCollected.deviceTitle")}
                       text={t("privacy.dataCollected.deviceText")}
                     />
 
                     <DataCard
-                      icon="🍪"
+                      icon="/privacy/icons/cookies.svg"
                       title={t("privacy.dataCollected.cookiesTitle")}
                       text={t("privacy.dataCollected.cookiesText")}
                     />
 
                     <DataCard
-                      icon="🔗"
+                      icon="/privacy/icons/wallet.svg"
                       title={t("privacy.dataCollected.walletTitle")}
                       text={t("privacy.dataCollected.walletText")}
                     />
@@ -607,25 +607,25 @@ export default function PrivacyPage() {
                   <div className="grid sm:grid-cols-2 gap-4">
 
                     <SecurityCard
-                      icon="🔐"
+                      icon="/privacy/icons/encryption.svg"
                       title={t("privacy.security.encryptionTitle")}
                       text={t("privacy.security.encryptionText")}
                     />
 
                     <SecurityCard
-                      icon="🛡️"
+                      icon="/privacy/icons/access.svg"
                       title={t("privacy.security.accessTitle")}
                       text={t("privacy.security.accessText")}
                     />
 
                     <SecurityCard
-                      icon="🔎"
+                      icon="/privacy/icons/monitoring.svg"
                       title={t("privacy.security.monitoringTitle")}
                       text={t("privacy.security.monitoringText")}
                     />
 
                     <SecurityCard
-                      icon="⚙️"
+                      icon="/privacy/icons/improvements.svg"
                       title={t("privacy.security.improvementsTitle")}
                       text={t("privacy.security.improvementsText")}
                     />
@@ -685,8 +685,8 @@ export default function PrivacyPage() {
 
                     <div className="flex items-start gap-4">
 
-                      <div className="text-3xl">
-                        🗽
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center">
+                        <Image src="/privacy/icons/expression.svg" alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 object-contain" />
                       </div>
 
                       <div>
@@ -846,7 +846,7 @@ export default function PrivacyPage() {
                   <div className="flex items-center gap-3 mb-6">
 
                     <div className="w-10 h-10 rounded-xl bg-duskvorn-red/10 flex items-center justify-center text-duskvorn-red">
-                      🔒
+                      <Image src="/privacy/icons/privacy.svg" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
                     </div>
 
                     <div>
@@ -1051,8 +1051,15 @@ function DataCard({
   return (
     <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
-      <div className="text-2xl mb-3">
-        {icon}
+      <div className="mb-3 flex h-12 w-12 items-center justify-center">
+        <Image
+          src={icon}
+          alt=""
+          aria-hidden="true"
+          width={48}
+          height={48}
+          className="h-12 w-12 object-contain"
+        />
       </div>
 
       <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
@@ -1131,8 +1138,8 @@ function SecurityCard({
   return (
     <div className="rounded-xl border border-duskvorn-silver/30 dark:border-duskvorn-charcoal bg-duskvorn-silver/10 dark:bg-duskvorn-charcoal/40 p-5">
 
-      <div className="text-2xl mb-3">
-        {icon}
+      <div className="mb-3 flex h-12 w-12 items-center justify-center">
+        <Image src={icon} alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 object-contain" />
       </div>
 
       <h3 className="font-orbitron font-bold text-base text-duskvorn-charcoal dark:text-white">
