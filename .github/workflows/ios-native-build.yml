@@ -315,6 +315,43 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO
 
+      # Compile and execute the XCTest suite on a real simulator runtime.
+      # The generic build-for-testing above proves the test target compiles;
+      # this step additionally runs the assertions, which a compile-only
+      # check cannot do. Select an installed iPhone dynamically so the job
+      # does not depend on one simulator model being present on the runner.
+      - name: Run XCTest suite (Debug, Simulator)
+        working-directory: ios-native
+        run: |
+          set -euo pipefail
+
+          simulator_id="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          devices = [
+              device
+              for runtime, entries in data["devices"].items()
+              for device in entries
+              if device.get("isAvailable") and device.get("name", "").startswith("iPhone")
+          ]
+          if devices:
+              print(devices[0]["udid"])
+          ')"
+
+          if [ -z "$simulator_id" ]; then
+            echo "::error::No available iPhone simulator was found on this runner."
+            exit 1
+          fi
+
+          echo "Running XCTest on simulator $simulator_id"
+          xcodebuild test \
+            -project DuskVorn.xcodeproj \
+            -scheme DuskVorn \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$simulator_id" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
       # Release is built too, not just Debug: it compiles with whole-module
       # optimization and without DEBUG, which surfaces a different class of
       # error (and every `#if DEBUG` branch that would otherwise never be
