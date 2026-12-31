@@ -16,8 +16,8 @@ LEGACY = "".join(("z", "r", "p"))
 
 class TranslationSourceCleanupTests(unittest.TestCase):
     def test_legacy_public_email_domains_are_migrated(self):
-        source = f"Contact press@{LEGACY}.one, support@{LEGACY}.one and team@duskvorn.com."
-        expected = "Contact press@duskvorn.com, support@duskvorn.com and team@duskvorn.com."
+        source = f"Contact press@{LEGACY}.one, support@{LEGACY}.one and investors@{LEGACY}.oneまで."
+        expected = "Contact press@duskvorn.com, support@duskvorn.com and investors@duskvorn.comまで."
         cleaned, _ = MODULE.normalize_value(source)
         self.assertEqual(cleaned, expected)
 
