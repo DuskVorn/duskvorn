@@ -971,7 +971,7 @@ version, publication status and corresponding release notes.
 
 **DuskVorn is not open source.**
 
-The source in this repository is proprietary and © 2026 DuskVorn, all rights
+The source in this repository is proprietary and © 2027 DuskVorn, all rights
 reserved. Public visibility does not grant any licence to copy, modify,
 redistribute, sublicense, sell, deploy, rebrand or build derivative works
 from it. The DuskVorn name, logo, product names, brand assets and visual
