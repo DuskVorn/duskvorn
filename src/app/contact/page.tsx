@@ -62,10 +62,10 @@ export default function ContactPage() {
             {t("contact.generalSupportDesc")}
           </p>
           <a
-            href="mailto:legal@duskvorn.com"
+            href="mailto:contact@duskvorn.com"
             className="text-duskvorn-red hover:underline font-medium"
           >
-            legal@duskvorn.com
+            contact@duskvorn.com
           </a>
         </div>
 
@@ -77,10 +77,10 @@ export default function ContactPage() {
             {t("contact.reportIssueDesc")}
           </p>
           <a
-            href="mailto:legal@duskvorn.com"
+            href="mailto:security@duskvorn.com"
             className="text-duskvorn-red hover:underline font-medium"
           >
-            legal@duskvorn.com
+            security@duskvorn.com
           </a>
         </div>
 
