@@ -2334,7 +2334,7 @@ export const FAQ_CONFIG: PageConfig = {
     },
     // ── Web3 & Digital ──
     {
-      id: "web3-zrp",
+      id: "web3-duskvorn",
       title: ["faq.web3DuskVorn.q"],
       body: [
         H("faq.cat.web3Digital"),
