@@ -12,7 +12,7 @@ import { ambassadorEntryHref, ambassadorEntryLabelKey, type MyAmbassadorStatus }
  * (see the design system's "one orchestrated moment beats scattered
  * effects" rule) - a single staggered reveal on load, gated behind
  * useReducedMotion() same as every other framer-motion surface in
- * ZRP. Everything below the hero (map, explorer, levels) is static on
+ * DuskVorn. Everything below the hero (map, explorer, levels) is static on
  * arrival; nothing here loops or re-triggers.
  */
 export default function AmbassadorHero({ myStatus }: { myStatus?: MyAmbassadorStatus | null }) {
