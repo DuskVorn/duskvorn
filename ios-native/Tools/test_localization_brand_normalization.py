@@ -49,7 +49,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
             lines.extend([
                 f"  {code}: {{",
                 f'    "legacy.key": "Welcome {LEGACY.upper()} {{name}}",',
-                '    "contact.label": "Email support@zrp.one",',
+                '    "contact.label": "Email support@duskvorn.com",',
                 "  },",
             ])
         lines.extend(["};", "", "export type { TranslationKey };", ""])
@@ -57,7 +57,7 @@ class TranslationSourceCleanupTests(unittest.TestCase):
         self.assertEqual(values, 98)
         self.assertEqual(len(codes), 49)
         self.assertIn('"legacy.key": "Welcome DuskVorn {name}"', cleaned)
-        self.assertIn('"contact.label": "Email support@zrp.one"', cleaned)
+        self.assertIn('"contact.label": "Email support@duskvorn.com"', cleaned)
         self.assertEqual(counts["brand_words"], 49)
 
     def test_catalog_transform_rejects_a_missing_locale(self):
