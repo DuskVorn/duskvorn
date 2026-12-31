@@ -1188,7 +1188,7 @@ export default function FAQPage() {
     // WEB3 & DIGITAL INFRASTRUCTURE
     // ============================================================
     {
-      id: "web3-zrp",
+      id: "web3-duskvorn",
       category: "Web3 & Digital",
       question: t("faq.web3DuskVorn.q"),
       icon: Wallet,
