@@ -303,6 +303,8 @@ export function MusicPlayerProvider({
     if (playing) {
       audio.play().catch(() => {
         setPlaying(false);
+        setBuffering(false);
+        setError(tRef.current("music.player.playbackError"));
       });
     }
   }, [current]);
@@ -318,6 +320,8 @@ export function MusicPlayerProvider({
     if (playing) {
       audio.play().catch(() => {
         setPlaying(false);
+        setBuffering(false);
+        setError(tRef.current("music.player.playbackError"));
       });
     } else {
       audio.pause();
