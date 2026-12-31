@@ -45,7 +45,7 @@ const JSON_LD = {
   publisher: {
     "@type": "Organization",
     name: "DuskVorn",
-    email: "investors@duskvorn.com",
+    email: "business@duskvorn.com",
     url: "https://duskvorn.com",
   },
 };
