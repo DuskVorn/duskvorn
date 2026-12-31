@@ -216,6 +216,12 @@ const structuredData = {
       contactPoint: [
         {
           "@type": "ContactPoint",
+          contactType: "customer support",
+          email: "contact@duskvorn.com",
+          url: `${SITE_URL}/contact`,
+        },
+        {
+          "@type": "ContactPoint",
           contactType: "security",
           email: "security@duskvorn.com",
           url: `${SITE_URL}/contact`,
