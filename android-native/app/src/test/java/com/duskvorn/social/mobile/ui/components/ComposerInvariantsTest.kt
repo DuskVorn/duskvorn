@@ -26,7 +26,7 @@ import java.io.File
  *     and every message bubble routes the text's long-press to its
  *     actions menu.
  *  4. Composer screens never add navigationBarsPadding() on top of the
- *     Scaffold inset ZrpNavHost already applies (design-system trap 2).
+ *     Scaffold inset duskvornNavHost already applies (design-system trap 2).
  */
 class ComposerInvariantsTest {
 
