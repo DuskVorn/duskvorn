@@ -160,12 +160,6 @@ final class MockAdminRepository: AdminRepositoryProtocol, @unchecked Sendable {
     func approveCreatorWithdrawal(id: String) async throws -> ApiResult { .success }
     func rejectCreatorWithdrawal(id: String) async throws {}
 
-    func journalists(status: AdminJournalistStatusFilter, search: String, page: Int) async throws -> AdminJournalistsPage {
-        AdminJournalistsPage(profiles: [], counts: [:], pagination: .init(page: 1, totalPages: 1, total: 0))
-    }
-    func grantJournalist(username: String) async throws {}
-    func reviewJournalist(userId: String, action: AdminJournalistAction, reason: String?) async throws {}
-
     func musicArtists(status: AdminMusicArtistStatusFilter, search: String, page: Int) async throws -> AdminMusicArtistsPage {
         AdminMusicArtistsPage(artists: [], total: 0, page: 1, totalPages: 1)
     }
@@ -268,42 +262,6 @@ final class MockAdminRepository: AdminRepositoryProtocol, @unchecked Sendable {
         AdminStorageCleanupResult(orphanedCount: 0, orphanedSizeMB: 0, heldForReviewCount: 0, deleted: 0)
     }
 
-    func newsArticles(status: AdminNewsStatusFilter, search: String, page: Int) async throws -> AdminNewsArticlesPage {
-        AdminNewsArticlesPage(articles: [], pagination: .init(page: 1, totalPages: 1, total: 0))
-    }
-    func newsArticle(id: String) async throws -> AdminNewsArticle {
-        AdminNewsArticle(
-            id: id, title: "", slug: "", excerpt: nil, content: "", coverImage: nil, sourceName: nil, sourceUrl: nil,
-            category: "WORLD", status: "DRAFT", views: 0, featured: false, publishedAt: nil, submittedAt: nil,
-            reviewNote: nil, reviewedAt: nil, createdAt: Date(), author: AdminActorRef(id: "u1", username: "author", name: nil)
-        )
-    }
-    func createNewsArticle(_ draft: AdminNewsArticleDraft) async throws -> AdminNewsArticle {
-        try await newsArticle(id: "new")
-    }
-    func updateNewsArticle(id: String, _ draft: AdminNewsArticleDraft) async throws -> AdminNewsArticle {
-        try await newsArticle(id: id)
-    }
-    func deleteNewsArticle(id: String) async throws {}
-
-    func newsNetworkStatus() async throws -> AdminNewsNetworkStatus {
-        AdminNewsNetworkStatus(
-            status: .init(
-                paused: false, lastCycleAt: nil, nextCycleAt: nil, requireHumanReviewForSensitive: false,
-                enabledLanguages: [], maxPublicationsPerCycle: 0, maxPublicationsPerDay: 0, minMinutesBetweenPublications: 0
-            ),
-            lastRun: nil,
-            feeds: .init(total: 0, enabled: 0),
-            publications: .init(today: 0, scheduled: 0, failed: 0),
-            stories: .init(ready: 0, pendingSensitiveReview: 0),
-            duplicatesPreventedToday: 0,
-            sourceHealth: .init(healthy: 0, warning: 0, failed: 0, disabled: 0)
-        )
-    }
-    func setNewsNetworkPaused(_ paused: Bool) async throws {}
-    func runNewsNetworkCycle() async throws -> AdminNewsNetworkRunResult {
-        AdminNewsNetworkRunResult(result: .init(ran: false, reason: "stub", published: nil, scheduled: nil))
-    }
 }
 
 /// A minimal `Error` with a stable message, for tests that just need
