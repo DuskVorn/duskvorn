@@ -175,7 +175,7 @@ export default function InvestorsPage() {
 
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a
-                href="mailto:investors@duskvorn.com"
+                href="mailto:business@duskvorn.com"
                 className="px-6 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 {t("investors.hero.ctaContact")}
@@ -566,11 +566,11 @@ export default function InvestorsPage() {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
               <a
-                href="mailto:investors@duskvorn.com"
+                href="mailto:business@duskvorn.com"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white text-duskvorn-darkRed font-semibold rounded-full shadow-lg hover:bg-gray-200 transition font-inter"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
-                investors@duskvorn.com
+                business@duskvorn.com
               </a>
               <Link
                 href="/about"
