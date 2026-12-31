@@ -1635,7 +1635,7 @@ export const PRESS_CONFIG: PageConfig = {
       title: ["press.charityCommitmentHeading"],
       body: [
         P("DuskVorn", "press.notJustAnotherNetwork", "press.notJustAnotherNetworkBold", "press.notJustAnotherNetworkRest"),
-        CARDS(card(["👶📚🏥🌍"], ["press.fourCausesLabel"])),
+        CARDS(card(["press.fourCausesLabel"])),
         P("duskvorn.com/charity"),
       ],
     },

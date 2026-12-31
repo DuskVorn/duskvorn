@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/contexts/LanguageContext";
 import CharityLedger from "@/components/CharityLedger";
 
@@ -8,10 +9,10 @@ export default function CharityPage() {
   const { t } = useLanguage();
 
   const CAUSES = [
-    { title: t("charity.cause1Title"), description: t("charity.cause1Desc"), icon: "👶", percentage: 35 },
-    { title: t("charity.cause2Title"), description: t("charity.cause2Desc"), icon: "📚", percentage: 25 },
-    { title: t("charity.cause3Title"), description: t("charity.cause3Desc"), icon: "🏥", percentage: 20 },
-    { title: t("charity.cause4Title"), description: t("charity.cause4Desc"), icon: "🌍", percentage: 20 },
+    { title: t("charity.cause1Title"), description: t("charity.cause1Desc"), icon: "/charity/icons/orphans.svg", percentage: 35 },
+    { title: t("charity.cause2Title"), description: t("charity.cause2Desc"), icon: "/charity/icons/education.svg", percentage: 25 },
+    { title: t("charity.cause3Title"), description: t("charity.cause3Desc"), icon: "/charity/icons/healthcare.svg", percentage: 20 },
+    { title: t("charity.cause4Title"), description: t("charity.cause4Desc"), icon: "/charity/icons/climate.svg", percentage: 20 },
   ];
 
   return (
@@ -99,7 +100,7 @@ export default function CharityPage() {
                   key={cause.title}
                   className="bg-white dark:bg-duskvorn-charcoal/80 p-6 rounded-xl shadow-md border border-duskvorn-silver/30 dark:border-duskvorn-charcoal flex items-start gap-4"
                 >
-                  <span className="text-3xl">{cause.icon}</span>
+                  <Image src={cause.icon} alt={cause.title} width={64} height={64} className="h-16 w-16 shrink-0 object-contain" />
                   <div>
                     <h3 className="text-xl font-semibold text-duskvorn-charcoal dark:text-white font-orbitron">
                       {cause.title}
