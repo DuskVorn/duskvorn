@@ -331,7 +331,7 @@ struct AccountDeletionToggle: Decodable, Equatable {
 /// The category picker writes only this field to `PUT /api/user`.
 /// Explicit null clears a previously selected category; it must not be
 /// omitted because the route distinguishes an absent key from a null value.
-private struct ProfessionalCategoryRequest: Encodable {
+struct ProfessionalCategoryRequest: Encodable {
     let category: String?
 
     func encode(to encoder: Encoder) throws {
@@ -345,7 +345,7 @@ private struct ProfessionalCategoryRequest: Encodable {
 }
 
 /// The visibility switch writes only this field to `PUT /api/user`.
-private struct ProfessionalCategoryVisibilityRequest: Encodable {
+struct ProfessionalCategoryVisibilityRequest: Encodable {
     let showCategory: Bool
 }
 
