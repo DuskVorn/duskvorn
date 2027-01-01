@@ -66,7 +66,6 @@ enum AdminFixtures {
             listing: nil,
             challenge: nil,
             opportunity: nil,
-            campaign: nil,
             reportedUser: nil
         )
     }
@@ -89,7 +88,6 @@ enum AdminFixtures {
             listing: nil,
             challenge: nil,
             opportunity: nil,
-            campaign: nil,
             reportedUser: actor(id: "u3", username: reportedUsername)
         )
     }

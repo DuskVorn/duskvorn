@@ -39,7 +39,7 @@ final class DiscoverWatchEventsTests: XCTestCase {
     func testCompleteFiresAtTheCompleteRatioEvenBeforeExactEnd() {
         XCTAssertEqual(
             DiscoverWatchEvents.progressEventsToFire(currentPosition: 9.9, duration: 10, alreadyFired: []),
-            [.progress75, .complete]
+            [.progress25, .progress50, .progress75, .complete]
         )
     }
 

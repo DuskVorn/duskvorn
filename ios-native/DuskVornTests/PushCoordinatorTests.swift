@@ -125,7 +125,7 @@ final class PushCoordinatorTests: XCTestCase {
 
         coordinator.route(userInfo: ["url": "/messages/ada"])
 
-        XCTAssertEqual(deepLinks.pending, URL(string: "https://duskvorn.com/messages/ada"))
+        XCTAssertEqual(deepLinks.pending, URL(string: "https://www.duskvorn.com/messages/ada"))
     }
 
     func testRoute_preservesQueryString_forCommentDeepLinks() {
@@ -135,7 +135,7 @@ final class PushCoordinatorTests: XCTestCase {
 
         coordinator.route(userInfo: ["url": "/post/abc123?commentId=xyz"])
 
-        XCTAssertEqual(deepLinks.pending, URL(string: "https://duskvorn.com/post/abc123?commentId=xyz"))
+        XCTAssertEqual(deepLinks.pending, URL(string: "https://www.duskvorn.com/post/abc123?commentId=xyz"))
     }
 
     func testRoute_missingUrlField_doesNothing() {
@@ -170,7 +170,7 @@ final class PushCoordinatorTests: XCTestCase {
         let deepLinks = DeepLinkInbox()
         coordinator.attach(deepLinks: deepLinks, isSignedIn: { true })
 
-        XCTAssertEqual(deepLinks.pending, URL(string: "https://duskvorn.com/messages/ada"))
+        XCTAssertEqual(deepLinks.pending, URL(string: "https://www.duskvorn.com/messages/ada"))
     }
 
     func testRoute_nonStringUrlField_doesNothing() {

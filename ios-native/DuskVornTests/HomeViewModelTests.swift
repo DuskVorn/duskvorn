@@ -46,13 +46,18 @@ final class HomeViewModelTests: XCTestCase {
         func translate(_ text: String, to targetLang: String) async throws -> String { text }
     }
 
+    private static func makeCounts() -> PostCounts {
+        let json = Data(#"{ "likes": 0, "comments": 0, "reposts": 0, "quotedBy": null }"#.utf8)
+        return try! JSONDecoder().decode(PostCounts.self, from: json)
+    }
+
     private static func makePost(id: String) -> Post {
         Post(
             id: id,
             content: "Post \(id)",
             createdAt: Date(timeIntervalSince1970: 0),
             author: PostAuthor(id: "author-1", username: "leonidas", name: "Leonidas", avatarUrl: nil, badgeType: nil, plan: nil),
-            counts: PostCounts(likes: 0, comments: 0, reposts: 0, quotedBy: nil),
+            counts: Self.makeCounts(),
             imageUrl: nil,
             imageUrls: nil,
             mediaType: nil,

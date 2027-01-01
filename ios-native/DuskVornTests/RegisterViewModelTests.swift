@@ -8,10 +8,9 @@ final class RegisterViewModelTests: XCTestCase {
         viewModel.username = "validname"
         viewModel.email = "person@example.com"
         viewModel.password = "password123"
-        viewModel.ageConfirmed = true
         viewModel.termsAccepted = true
         XCTAssertTrue(viewModel.canSubmit)
-        viewModel.ageConfirmed = false
+        viewModel.termsAccepted = false
         XCTAssertFalse(viewModel.canSubmit)
     }
 
@@ -21,7 +20,6 @@ final class RegisterViewModelTests: XCTestCase {
         viewModel.username = "validname"
         viewModel.email = "person@example.com"
         viewModel.password = "password123"
-        viewModel.ageConfirmed = true
         viewModel.termsAccepted = false
         XCTAssertFalse(viewModel.canSubmit)
     }
