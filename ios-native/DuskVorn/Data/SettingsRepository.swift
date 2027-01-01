@@ -11,6 +11,8 @@ import Foundation
 /// - `POST /api/users/{username}/block` and `POST /api/users/mute` are
 ///   likewise toggles that return the state the server settled on.
 protocol SettingsRepositoryProtocol: Sendable {
+    func updateProfessionalCategory(_ category: String?) async throws
+    func updateProfessionalCategoryVisibility(_ isVisible: Bool) async throws
     func updatePrivacy(_ request: PrivacyRequest) async throws -> PrivacySettings
     func changePassword(current: String?, new: String) async throws
     func blockedUsers() async throws -> [ModeratedUser]
@@ -324,6 +326,29 @@ struct AccountDeletionToggle: Decodable, Equatable {
     var didSchedule: Bool { deletionDate != nil }
 }
 
+// MARK: - Professional category
+
+/// The category picker writes only this field to `PUT /api/user`.
+/// Explicit null clears a previously selected category; it must not be
+/// omitted because the route distinguishes an absent key from a null value.
+private struct ProfessionalCategoryRequest: Encodable {
+    let category: String?
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(category, forKey: .category)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case category
+    }
+}
+
+/// The visibility switch writes only this field to `PUT /api/user`.
+private struct ProfessionalCategoryVisibilityRequest: Encodable {
+    let showCategory: Bool
+}
+
 // MARK: - Repository
 
 struct SettingsRepository: SettingsRepositoryProtocol {
@@ -332,6 +357,25 @@ struct SettingsRepository: SettingsRepositoryProtocol {
 
     init(client: ApiClient = .shared) {
         self.client = client
+    }
+
+    /// Saves the canonical professional category without touching the
+    /// profile editor's other fields.
+    func updateProfessionalCategory(_ category: String?) async throws {
+        try await client.sendIgnoringResponse(
+            try Endpoint.put("user", body: ProfessionalCategoryRequest(category: category))
+        )
+    }
+
+    /// Saves category visibility independently, matching the website's
+    /// immediate toggle and preserving the selected category.
+    func updateProfessionalCategoryVisibility(_ isVisible: Bool) async throws {
+        try await client.sendIgnoringResponse(
+            try Endpoint.put(
+                "user",
+                body: ProfessionalCategoryVisibilityRequest(showCategory: isVisible)
+            )
+        )
     }
 
     func updatePrivacy(_ request: PrivacyRequest) async throws -> PrivacySettings {
